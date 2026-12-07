@@ -1,0 +1,11 @@
+{
+  "name": "terminal-capabilities",
+  "version": "0.0.0",
+  "description": "Which terminal a program is running in, what sits between it and the program, and what it can be sent — with the evidence for each answer.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/promptctl/terminal-capabilities"
+  }
+}
