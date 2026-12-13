@@ -108,7 +108,9 @@ class Client:
         after = termios.tcgetattr(self.slave)
         changed = [i for i, (a, b) in enumerate(zip(self.before, after)) if a != b]
         lflag_delta = self.before[3] ^ after[3]
-        termios.tcsetattr(self.slave, termios.TCSAFLUSH, self.before)
+        # The exited client's final output can block a draining ioctl indefinitely.
+        termios.tcflush(self.slave, termios.TCIOFLUSH)
+        termios.tcsetattr(self.slave, termios.TCSANOW, self.before)
         restored = termios.tcgetattr(self.slave) == self.before
         if code or not restored:
             raise RuntimeError(f"Client exit {code}, termios restored {restored}")

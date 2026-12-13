@@ -1,0 +1,48 @@
+"""Challenge the distinction between pane input, a suppressed frame and silence."""
+import json
+import unittest
+from pathlib import Path
+
+from read_clients import classify, observe, summary
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = (ROOT / "evidence/E04.json").read_bytes()
+
+
+class Clients(unittest.TestCase):
+    def test_sentinels_are_not_a_reply(self):
+        self.assertEqual(classify(b"l\x1b[7;13Rr"), "intact")
+        self.assertEqual(classify(b"l\x1b[1;1Rr"), "different bytes")
+        self.assertEqual(classify(b"lr"), "sentinels only")
+        self.assertEqual(classify(b""), "silent")
+
+    def test_incomplete_window_is_not_silence(self):
+        with self.assertRaisesRegex(ValueError, "Short pane"):
+            observe(dict(elapsed_ns=149_999_999, hex=""))
+
+    def test_excluded_pilot(self):
+        with self.assertRaisesRegex(ValueError, "Excluded"):
+            summary(json.loads((ROOT / "failed/P08b.json").read_bytes()), SOURCE)
+
+    def test_missing_controls(self):
+        for kind, patch in [
+            ("membership", dict(same_pane=False)), ("membership", dict(pane_grid=[79, 24])),
+            ("membership", dict(gate="on")), ("membership", dict(clients={})),
+            ("output", dict(sent="")), ("inject", dict(client="C")), ("queue", dict(pending=0)),
+            ("detach", dict(restored=False)), ("cleanup", dict(session_gone=False)),
+        ]:
+            with self.subTest(kind=kind, patch=patch):
+                record = json.loads((ROOT / "evidence/E13.json").read_bytes())
+                next(e for e in record["events"] if e["kind"] == kind).update(patch)
+                with self.assertRaises(ValueError):
+                    summary(record, SOURCE)
+
+    def test_check_route_before_interpreting_a_missing_response(self):
+        record = json.loads((ROOT / "evidence/E13.json").read_bytes())
+        held = next(e for e in record["events"] if e.get("label") == "held")
+        held["hex"] = b"lr".hex()
+        self.assertIn("held A · sentinels only", "\n".join(summary(record, SOURCE)))
+        forward = next(e for e in record["events"] if e.get("label") == "FORWARD")
+        forward["clients"]["A"]["hex"] = b"FORWARD".hex()
+        with self.assertRaisesRegex(ValueError, "outward request"):
+            summary(record, SOURCE)

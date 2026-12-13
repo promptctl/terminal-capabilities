@@ -1,0 +1,193 @@
+{
+  "method": "M06.1",
+  "question": "Q06.1",
+  "utc": "2026-12-13T11:50:55.199Z",
+  "recorder_sha256": "eb782bcd916d2c6f10f45b60d19c19dcf51c7e52e545aee624a134ebe76e55b4",
+  "node": "v26.15.0",
+  "system": "darwin",
+  "release": "27.2.0",
+  "arch": "arm64",
+  "engine": "6.0.0",
+  "grid": [
+    80,
+    24
+  ],
+  "baseline": [
+    {
+      "ns": 14458,
+      "kind": "write",
+      "data": "\u001b[7;13H"
+    },
+    {
+      "ns": 1629250,
+      "kind": "complete"
+    },
+    {
+      "ns": 1631625,
+      "kind": "write",
+      "data": "\u001b[?2026$p"
+    },
+    {
+      "ns": 2983708,
+      "kind": "data",
+      "data": "\u001b[?2026;2$y"
+    },
+    {
+      "ns": 3008125,
+      "kind": "complete"
+    },
+    {
+      "ns": 3009667,
+      "kind": "write",
+      "data": "\u001b[?2026l"
+    },
+    {
+      "ns": 4273833,
+      "kind": "complete"
+    },
+    {
+      "ns": 4275583,
+      "kind": "write",
+      "data": "\u001b[?2026$p"
+    },
+    {
+      "ns": 4322417,
+      "kind": "data",
+      "data": "\u001b[?2026;2$y"
+    },
+    {
+      "ns": 4340042,
+      "kind": "complete"
+    },
+    {
+      "ns": 4342917,
+      "kind": "write",
+      "data": "\u001b[6n"
+    },
+    {
+      "ns": 5532750,
+      "kind": "data",
+      "data": "\u001b[7;13R"
+    },
+    {
+      "ns": 5548000,
+      "kind": "complete"
+    },
+    {
+      "ns": 5548583,
+      "kind": "write",
+      "data": "\u001b[?2026l"
+    },
+    {
+      "ns": 6735625,
+      "kind": "complete"
+    },
+    {
+      "ns": 6736083,
+      "kind": "write",
+      "data": "\u001b[?2026$p"
+    },
+    {
+      "ns": 7927583,
+      "kind": "data",
+      "data": "\u001b[?2026;2$y"
+    },
+    {
+      "ns": 7944125,
+      "kind": "complete"
+    },
+    {
+      "ns": 8253458,
+      "kind": "disposed"
+    }
+  ],
+  "update": [
+    {
+      "ns": 3209,
+      "kind": "write",
+      "data": "\u001b[7;13H"
+    },
+    {
+      "ns": 1216750,
+      "kind": "complete"
+    },
+    {
+      "ns": 1217917,
+      "kind": "write",
+      "data": "\u001b[?2026$p"
+    },
+    {
+      "ns": 2399250,
+      "kind": "data",
+      "data": "\u001b[?2026;2$y"
+    },
+    {
+      "ns": 2417125,
+      "kind": "complete"
+    },
+    {
+      "ns": 2417834,
+      "kind": "write",
+      "data": "\u001b[?2026h"
+    },
+    {
+      "ns": 3675042,
+      "kind": "complete"
+    },
+    {
+      "ns": 3675875,
+      "kind": "write",
+      "data": "\u001b[?2026$p"
+    },
+    {
+      "ns": 4854459,
+      "kind": "data",
+      "data": "\u001b[?2026;1$y"
+    },
+    {
+      "ns": 4864500,
+      "kind": "complete"
+    },
+    {
+      "ns": 4865084,
+      "kind": "write",
+      "data": "\u001b[6n"
+    },
+    {
+      "ns": 6041250,
+      "kind": "data",
+      "data": "\u001b[7;13R"
+    },
+    {
+      "ns": 6049959,
+      "kind": "complete"
+    },
+    {
+      "ns": 6050625,
+      "kind": "write",
+      "data": "\u001b[?2026l"
+    },
+    {
+      "ns": 7211709,
+      "kind": "complete"
+    },
+    {
+      "ns": 7212084,
+      "kind": "write",
+      "data": "\u001b[?2026$p"
+    },
+    {
+      "ns": 8378000,
+      "kind": "data",
+      "data": "\u001b[?2026;2$y"
+    },
+    {
+      "ns": 8386292,
+      "kind": "complete"
+    },
+    {
+      "ns": 8421125,
+      "kind": "disposed"
+    }
+  ]
+}
