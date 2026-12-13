@@ -25,6 +25,15 @@ class ReplayTest(unittest.TestCase):
             self.assertEqual(replay(data), "Q01.1 / M01.1 / tmux 3.8a / control silent / "
                              "configured 1212/3434/5656 / observed contrast")
 
+    def test_alternate_colour_distinguishes_a_fixed_answer(self):
+        run = json.loads((ROOT / "evidence/E03.json").read_text())
+        self.assertIn("1212/3434/5656, abab/cdcd/efef / observed contrast", replay(run))
+        run["alternate"]["reply_hex"] = run["configured"]["reply_hex"]
+        self.assertIn("different observation", replay(run))
+        run["alternate"]["tmux"] = "3.3"
+        with self.assertRaisesRegex(ValueError, "mismatched alternate"):
+            replay(run)
+
     def test_control_also_answers(self):
         self.run_data["control"]["reply_hex"] = self.run_data["configured"]["reply_hex"]
         self.assertIn("different observation", replay(self.run_data))

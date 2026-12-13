@@ -1,4 +1,4 @@
-"""Replay M01.1 records offline. A changed observation is a result, not a parse error."""
+"""Replay detached background records offline. A changed observation is a result, not a parse error."""
 import json
 import math
 import re
@@ -31,26 +31,36 @@ def observation(case, style):
 
 
 def replay(record):
-    require((record["question"], record["method"]) == ("Q01.1", "M01.1"), "unknown revision")
+    revision = record["question"], record["method"]
+    require(revision in (("Q01.1", "M01.1"), ("Q01.2", "M01.2")), "unknown revision")
+    extended = revision[0] == "Q01.2"
     require(record["window_ms"] == 150, "wrong observation window")
     require(record["hints"] == {"TERM": "xterm-256color", "COLORTERM": "truecolor"}, "wrong hints")
     require(re.fullmatch("[0-9a-f]{64}", record["recorder_sha256"]), "invalid recorder digest")
     require(datetime.fromisoformat(record["captured_utc"]).tzinfo, "missing time zone")
     a, b = record["control"], record["configured"]
     for key in ("tmux", "term"):
-        require(a[key] and a[key] == b[key], f"mismatched {key}")
+        require(isinstance(a[key], str) and a[key] and a[key] == b[key], f"mismatched {key}")
+        if extended:
+            require(record["alternate"][key] == a[key], f"mismatched alternate {key}")
     for key in ("system", "release", "machine", "python"):
         require(isinstance(record[key], str) and record[key], f"missing {key}")
     control = observation(a, "default")
     configured = observation(b, "bg=#123456")
-    # [LAW:verifiable-goals] Compare against the independent expansion of 12, 34, 56.
-    if "unclassified bytes" in (control, configured) or configured == "silent":
+    # [LAW:verifiable-goals] A fixed answer can pass the original pair.
+    readings = [configured]
+    expected = ["1212/3434/5656"]
+    if extended:
+        readings.append(observation(record["alternate"], "bg=#abcdef"))
+        expected.append("abab/cdcd/efef")
+    if "unclassified bytes" in [control, *readings] or "silent" in readings:
         outcome = "inconclusive"
-    elif (control, configured) == ("silent", "1212/3434/5656"):
+    elif control == "silent" and readings == expected:
         outcome = "observed contrast"
     else:
         outcome = "different observation"
-    return f"Q01.1 / M01.1 / tmux {a['tmux']} / control {control} / configured {configured} / {outcome}"
+    return (f"{revision[0]} / {revision[1]} / tmux {a['tmux']} / control {control} / "
+            f"configured {', '.join(readings)} / {outcome}")
 
 
 if __name__ == "__main__":

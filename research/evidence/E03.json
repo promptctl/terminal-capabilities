@@ -1,0 +1,49 @@
+{
+  "question": "Q01.2",
+  "method": "M01.2",
+  "hints": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor"
+  },
+  "window_ms": 150,
+  "captured_utc": "2026-12-13T11:10:01.513099+00:00",
+  "system": "Darwin",
+  "release": "27.2.0",
+  "machine": "arm64",
+  "macos": "27.2.1",
+  "python": "3.15.3",
+  "recorder_sha256": "9757bc5d4324b0104542cc810f87540e35e8e6d42100f2304e30b05b21407521",
+  "control": {
+    "tmux": "3.8a",
+    "window_style": "default",
+    "window_active_style": "default",
+    "attached": 0,
+    "term": "tmux-256color",
+    "request_hex": "1b5d31313b3f07",
+    "reply_hex": "",
+    "restored": true,
+    "elapsed_ms": 152.685083
+  },
+  "configured": {
+    "tmux": "3.8a",
+    "window_style": "bg=#123456",
+    "window_active_style": "bg=#123456",
+    "attached": 0,
+    "term": "tmux-256color",
+    "request_hex": "1b5d31313b3f07",
+    "reply_hex": "1b5d31313b7267623a313231322f333433342f3536353607",
+    "restored": true,
+    "elapsed_ms": 155.034916
+  },
+  "alternate": {
+    "tmux": "3.8a",
+    "window_style": "bg=#abcdef",
+    "window_active_style": "bg=#abcdef",
+    "attached": 0,
+    "term": "tmux-256color",
+    "request_hex": "1b5d31313b3f07",
+    "reply_hex": "1b5d31313b7267623a616261622f636463642f6566656607",
+    "restored": true,
+    "elapsed_ms": 150.431958
+  }
+}
