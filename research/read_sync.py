@@ -39,13 +39,13 @@ def inspect(events, update):
         if not write_indices[index] < positions[match.start()] <= positions[match.end()-1] < end:
             raise ValueError("Mode not confirmed during its control step")
     probes = [m for m in frames if not m[1]]
+    if any(positions[m.start()] < write_indices[4] for m in probes):
+        raise ValueError("CPR preceded probe")
     if not probes:
         return "unanswered through disposal"
     if len(probes) != 1 or probes[0][0] != CPR:
         return "different cursor response"
     first, end = positions[probes[0].start()], positions[probes[0].end()-1]
-    if first < write_indices[4]:
-        raise ValueError("CPR preceded probe")
     if end < write_indices[5]:
         return "complete before close"
     return "split across close" if first < write_indices[5] else "emitted after close"

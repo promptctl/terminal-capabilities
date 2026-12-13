@@ -65,3 +65,17 @@ class Clients(unittest.TestCase):
         record["events"][-1]["server_exited"] = False
         with self.assertRaisesRegex(ValueError, "server_exited"):
             summary(record, SOURCE)
+
+    def test_cross_reader_and_clock_consistency(self):
+        record = json.loads((ROOT / "evidence/E14.json").read_bytes())
+        events = record["events"]
+        output = next(e for e in events if e.get("label") == "SHOWONE")["clients"]["B"]
+        original = output["hex"]
+        output["hex"] += " 0d1b5b4b"
+        with self.assertRaisesRegex(ValueError, "Noncanonical hex"):
+            summary(record, SOURCE)
+        output["hex"] = original
+        held = next(i for i, e in enumerate(events) if e.get("label") == "held")
+        events[held]["ns"] = events[held - 1]["ns"] + 1
+        with self.assertRaisesRegex(ValueError, "Impossible read interval"):
+            summary(record, SOURCE)

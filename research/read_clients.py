@@ -49,13 +49,15 @@ def summary(record, source):
         require(record["server_observed"] is True and record["pane_term"]
                 and len(bytes.fromhex(record["terminfo_sha256"])) == 32, "Missing setup")
     else:
-        rows.append("Historical run · session lookup failed, server exit unverified")
+        rows.append("Caution · historical run · session lookup failed, server exit unverified")
 
     def take(kind, **expected):
         nonlocal last
         event = next(events, None)
         require(event and event["kind"] == kind, f"Expected {kind} {expected}")
         require(event["ns"] >= last, "Reordered events")
+        if kind == "read":
+            require(event["elapsed_ns"] <= event["ns"] - last, "Impossible read interval")
         last = event["ns"]
         for key, value in expected.items():
             require(event[key] == value, f"{kind} {key} should be {value!r}")
@@ -71,7 +73,7 @@ def summary(record, source):
                     and all(isinstance(f, str) and f for f in features), f"Unknown features on {name}")
             relevant = set(FEATURES.split(","))
             if set(features) & relevant != (set() if name == "B" else relevant):
-                rows.append(f"{name} · effective features differ from intended contrast")
+                rows.append(f"Caution · {name} · effective features differ from intended contrast")
         rows.append(f"{gate} · " + " · ".join(n + " " + ",".join(clients[n]["features"]) for n in names))
 
     def frame(names, label, payload):
@@ -80,6 +82,8 @@ def summary(record, source):
         require(set(outputs) == set(names), f"Wrong clients at {label}")
         streams = {n: bytes.fromhex(value["hex"]) for n, value in outputs.items()}
         for name, data in streams.items():
+            # [LAW:single-enforcer] Node stops decoding at whitespace that Python skips.
+            require(data.hex() == outputs[name]["hex"], f"Noncanonical hex at {name} {label}")
             require(marker in data, f"No frame boundary at {name} {label}")
         return streams
 
@@ -152,4 +156,5 @@ def summary(record, source):
 if __name__ == "__main__":
     source = Path(__file__).with_name("evidence") / "E04.json"
     raw = sys.stdin.buffer.read() if sys.argv[1] == "-" else Path(sys.argv[1]).read_bytes()
-    print("\n".join(summary(json.loads(raw), source.read_bytes())))
+    for row in summary(json.loads(raw), source.read_bytes()):
+        print(row, file=sys.stderr if row.startswith("Caution ·") else sys.stdout)

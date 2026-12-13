@@ -35,7 +35,7 @@ if (import.meta.main) {
   const bytes = readFileSync(process.argv[2])
   const reader = fileURLToPath(new URL('../read_clients.py', import.meta.url))
   // Check the same bytes against the full schedule before interpreting cells.
-  execFileSync('python3', ['-I', reader, '-'], {input: bytes})
+  execFileSync('python3', ['-I', reader, '-'], {input: bytes, stdio: ['pipe', 'ignore', 'inherit']})
   const record = JSON.parse(bytes)
   const direct = frames(JSON.parse(readFileSync(new URL('../evidence/E04.json', import.meta.url))))[0]
   for (const result of await compare(record.events, direct)) console.log(JSON.stringify(result))

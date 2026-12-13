@@ -84,7 +84,7 @@ All paths began at the same position. The earlier headless result of 1,2 followe
 
 | Case | Independent control | What the reader received on both paths |
 | --- | --- | --- |
-| Prompt | Release on request 1 before cancellation | Reader 1 received the complete sequence. |
+| Prompt | Answer request 1 without cancellation | Reader 1 received the complete sequence. |
 | Silent | No release during the first observation, 52.496 ms direct and 52.707 ms over SSH | Reader 1 received nothing in that window, then the keys and paste only. A search for the CPR substring would still find a match. |
 | Queued | All 27 bytes readable before cancellation | Reader 2 received the full sequence without sending a query. |
 | Held | Wait until reader 2 has sent request 2, then release the response to request 1 | Reader 2 received the full sequence. |
@@ -129,7 +129,7 @@ Q07.1 remains open for installed builds. Neither absence in a particular table n
 
 ### What each client received
 
-The [grid reader](display/clients.mjs) replays each client’s stream from attachment through each marked frame in xterm.js 6.0.0. Each new row followed an acknowledged erase. All six rows read `PUC[there]END`. The plain and single-underline controls passed, with no inverse video. A scoped link means exactly the five cells of `there` carried the intended target.
+The [grid reader](display/clients.mjs) replays each client’s stream from attachment through each marked frame in xterm.js 6.0.0. Each new row followed an acknowledged erase. All six rows read `PUC[there]END`. The plain and single-underline controls passed, with no inverse video. The table describes the underline on the character `C` separately from the link on `there`. A scoped link means exactly the five cells of `there` carried the intended target.
 
 | Frame | B, defaults | A, both features | C, both features |
 | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ With A and B sharing the pane, a native `CSI 6 n` returned `CSI 2 ; 8 R` to the 
 | Wrapped, gate on | One each to A and B | Silent |
 | Fresh wrapped request after replacement, gate on | One each to A and C | Silent |
 
-Each read lasted at least 150 ms. Ordinary inputs `A`, `B` and `C` reached the pane separately. The controller then compared three explicitly scheduled deliveries. Every read contained **`6c 1b 5b 37 3b 31 33 52 72`**, the CPR for row 7 column 13 between `l` and `r`.
+Each read lasted at least 150 ms. A separate ordinary input from each client reached the pane before that client’s first scripted reply. Each of the three reply reads contained **`6c 1b 5b 37 3b 31 33 52 72`**, the CPR for row 7 column 13 between `l` and `r`.
 
 1. B sent its reply before leaving. All nine bytes were pending at the pane before detach. The program read them after verifying A alone and repainting THREE.
 2. A remained attached. It released its answer to the earlier request only after A and C had both received FOUR.
@@ -165,7 +165,7 @@ The earlier [E13](evidence/E13.json) under [M08.1](comparisons.md#q081--m081) ha
 
 E14 kept passthrough on for all four display stimuli, changing it only for the native and blocked probes. Its outer terminfo digest matches E04. The reader now checks the blank first row and the new second-row marker after every erase, then verifies the new marker again with the styled row. A [synthetic stale row](display/clients.test.mjs) passed the earlier suffix check and fails this one. All three clients exited cleanly. Each left a local flag difference of `0x20000000` (PENDIN). The fixture restored the exact starting settings after exit. The pane restored its own settings and the controller observed the private server process disappear.
 
-**Implication for a host.** A resize-only cache would miss the difference between TWO and FOUR. Reconsider each display on membership change and account separately for input already queued and input still possible on a surviving route. A new client can inherit a shared input stream even when its own displayed content is correct. Recheck [query handling](../design-docs/04-queries.md) and [session lifetimes](../design-docs/07-architecture.md) if those conditions change.
+**Implication for a host.** A resize-only cache would miss the difference between TWO and FOUR. Reconsider each display on membership change and account separately for input already queued and input still possible on a surviving route. The pane’s input stream continued across replacement even though the displays changed. Recheck [query handling](../design-docs/04-queries.md) and [session lifetimes](../design-docs/07-architecture.md) if those conditions change.
 
 ## F09
 

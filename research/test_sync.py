@@ -36,3 +36,9 @@ class Generation(unittest.TestCase):
         for invalid in (premature, schedule(state="2"), schedule("truncated"), schedule()[:-1]):
             with self.assertRaises(ValueError):
                 inspect(invalid, True)
+
+    def test_unsolicited_cpr_is_not_a_different_answer(self):
+        events = schedule(after="\033[7;13R")
+        events.insert(1, dict(ns=0, kind="data", data="\033[1;1R"))
+        with self.assertRaisesRegex(ValueError, "CPR preceded"):
+            inspect(events, True)

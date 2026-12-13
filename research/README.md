@@ -66,7 +66,7 @@ python3 -B -m unittest discover -s research
 
 ## Collect new records
 
-Choose a fresh output directory. Each command below is independent except that browser activation consumes the new frames. Review the [method](comparisons.md) before running it. The PTY collectors use fresh private sessions. Run from a short path because UNIX socket names are bounded. For the recorded runs the host had tmux 3.8a, Screen 4.00.03 and `infocmp`. Browser activation requires a local Chrome installation and the display dependencies above. Package installation and the source comparison require network access.
+Choose a fresh output directory. Run a collector before any reader or activation check that uses its output. Review the [method](comparisons.md) before running it. The PTY collectors use fresh private sessions. Run from a short path because UNIX socket names are bounded. For the recorded runs the host had tmux 3.8a, Screen 4.00.03 and `infocmp`. Browser activation requires a local Chrome installation and the display dependencies above. Package installation and the source comparison require network access.
 
 For the handoff and client studies use POSIX PTYs with `FIONREAD`, Python 3.13+ and the locked display dependencies. The [AsyncSSH](https://asyncssh.readthedocs.io/en/latest/api.html) recorder uses a local socket pair with temporary keys. The command below uses uv to supply Python and the recorded dependencies. No remote account or user terminal is involved. The tmux recorder needs `infocmp`, a private UNIX socket and permission to check its own server process. Its client labels replace PIDs and TTY names. The files contain only synthetic input, controlled outputs and experiment metadata.
 
