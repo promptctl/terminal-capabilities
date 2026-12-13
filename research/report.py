@@ -11,9 +11,10 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT))
 
-from read_clients import summary as clients
-from read_delivery import summary as delivery
-from read_sync import summary as generation
+if __package__:
+    from . import read_clients, read_delivery, read_sync
+else:
+    import read_clients, read_delivery, read_sync
 
 # Each use is a candidate inference with a named reader. Recheck it if the finding changes.
 INDEX = {
@@ -28,13 +29,15 @@ INDEX = {
     "F09": (["Q09.1"], ["E07"], "Text layout · check wrapping and glyphs on the target"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
 }
+# [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
+CONTROLS = {"F08": "E04"}
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def trace(index, records, questions, methods, findings, superseded):
+def trace(index, records, questions, methods, findings, superseded, controls):
     answered = set()
     for finding, (ids, evidence, use) in index.items():
         if finding not in findings:
@@ -58,6 +61,12 @@ def trace(index, records, questions, methods, findings, superseded):
         else:
             answered.update(ids)
         sources = ", ".join(key + "/" + records[key]["method"] for key in evidence)
+        if finding in controls:
+            key = controls[finding]
+            method = records[key]["method"]
+            if method not in methods:
+                raise ValueError(f"Missing control method for {key}")
+            sources = f"Control {key}/{method} · {sources}"
         yield f"{sources} → {' + '.join(ids)} → {finding} → {use}"
     yield "No retained comparison yet · " + ", ".join(sorted(questions - answered))
 
@@ -81,7 +90,7 @@ def report(root):
     methods = set(re.findall(r"^## .*?(M\d+\.\d+)$", procedures, re.M))
     findings = set(re.findall(r"^## (F\d+)$", (root / "findings.md").read_text(), re.M))
     yield "Evidence → question → finding → candidate use"
-    yield from trace(INDEX, data, questions, methods, findings, {})
+    yield from trace(INDEX, data, questions, methods, findings, {}, CONTROLS)
     yield "\nMeasured backgrounds, OSC 11 reply bytes"
     for key in ("E01", "E02", "E03"):
         run = data[key]
@@ -144,11 +153,12 @@ def report(root):
         yield f"{sample['text']} · {end - x} cells"
 
     yield "\nHandoff · direct and same-host SSH · scripted endpoint"
-    yield from delivery(data["E11"])
-    yield from generation(data["E12"])
+    yield from read_delivery.summary(data["E11"])
+    yield from read_sync.summary(data["E12"])
     yield "\nClient changes · replay cell scope separately with display/clients.mjs"
+    control = (files / (CONTROLS["F08"] + ".json")).read_bytes()
     for key in ("E13", "E14"):
-        yield from clients(data[key], (files / "E04.json").read_bytes())
+        yield from read_clients.summary(data[key], control)
 
     yield "\nSource only · named entries at the pinned revisions"
     for pair in data["E09"]["pairs"]:

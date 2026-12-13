@@ -92,7 +92,6 @@ def summary(record, source):
         frame(names, "WIPE" + phase, b"\033[H\033[2J")
         shown = frame(names, "SHOW" + phase, b"\033[H" + stimulus)
         for name, data in shown.items():
-            require(b"]END" in data, f"No fresh row on {name}")
             rows.append(f"{phase} {name} · raw URL occurrences {data.count(b'https://example.org')}")
 
     def probe(names, label, payload):
@@ -133,6 +132,8 @@ def summary(record, source):
     queued = observe(take("read", label="queued"))
     require(pending > 0, "Unverified queue at departure")
     rows.append(f"B · {pending} pending before departure · {len(queued)} read afterwards")
+    if pending != len(ANSWER):
+        rows.append("Caution · pending count differs from the full injected reply")
     take("attach", client="C", features=FEATURES)
     paint("AC", "on", "FOUR")
     take("inject", client="A", hex=ANSWER.hex())
@@ -148,7 +149,7 @@ def summary(record, source):
     else:
         take("cleanup", pane_restored=True, session_gone=True)
     require(next(events, None) is None, "Unexpected trailing events")
-    for case, data in (("queued B", queued), ("held A", held), ("fresh C", fresh)):
+    for case, data in (("after B left", queued), ("held A", held), ("fresh C", fresh)):
         rows.append(f"{case} · {classify(data)} · {data.hex() or 'empty'}")
     return rows
 

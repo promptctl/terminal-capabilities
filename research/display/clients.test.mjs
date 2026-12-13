@@ -7,6 +7,16 @@ import {frames} from './replay.mjs'
 const load = name => JSON.parse(readFileSync(new URL('../evidence/' + name + '.json', import.meta.url)))
 const direct = frames(load('E04'))[0]
 
+test('the shared pane preserves cell effects per client through replacement', async () => {
+  const {events} = load('E14')
+  const results = await compare(events, direct)
+  assert.deepEqual(results.slice(1).map(r => [r.path, r.link, r.underline, r.inverse]), [
+    ['SHOWONE B', 'absent', 0, false], ['SHOWTWO B', 'absent', 0, false],
+    ['SHOWTWO A', 'scoped', 3, false], ['SHOWTHREE A', 'scoped', 3, false],
+    ['SHOWFOUR A', 'scoped', 3, false], ['SHOWFOUR C', 'scoped', 3, false],
+  ])
+})
+
 test('an old row and a freshly painted suffix cannot pass as a new row', async () => {
   const {events} = load('E13')
   const change = (label, text) => {

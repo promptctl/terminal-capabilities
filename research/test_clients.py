@@ -54,7 +54,7 @@ class Clients(unittest.TestCase):
         client["features"].append("hyperlinks")
         lines = "\n".join(summary(record, SOURCE))
         self.assertIn("9 pending before departure · 0 read afterwards", lines)
-        self.assertIn("queued B · silent", lines)
+        self.assertIn("after B left · silent", lines)
         self.assertIn("effective features differ", lines)
         client["features"] = []
         with self.assertRaisesRegex(ValueError, "Unknown features"):
@@ -65,6 +65,16 @@ class Clients(unittest.TestCase):
         record["events"][-1]["server_exited"] = False
         with self.assertRaisesRegex(ValueError, "server_exited"):
             summary(record, SOURCE)
+
+    def test_partial_queue_and_separately_encoded_suffix(self):
+        record = json.loads((ROOT / "evidence/E14.json").read_bytes())
+        events = record["events"]
+        next(e for e in events if e["kind"] == "queue")["pending"] = 1
+        output = next(e for e in events if e.get("label") == "SHOWTWO")["clients"]["B"]
+        output["hex"] = bytes.fromhex(output["hex"]).replace(b"]END", b"]\033[0mEND").hex()
+        lines = "\n".join(summary(record, SOURCE))
+        self.assertIn("pending count differs", lines)
+        self.assertIn("after B left · intact", lines)
 
     def test_cross_reader_and_clock_consistency(self):
         record = json.loads((ROOT / "evidence/E14.json").read_bytes())

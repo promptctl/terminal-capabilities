@@ -38,7 +38,7 @@ class ReportTest(unittest.TestCase):
         self.assertNotIn('Q06.1', remaining)
         self.assertNotIn('Q08.1', remaining)
         self.assertIn('E11/M06.1, E12/M06.1 → Q06.1 → F06', '\n'.join(lines))
-        self.assertIn('E13/M08.1, E14/M08.2 → Q08.1 → F08', '\n'.join(lines))
+        self.assertIn('Control E04/M02.1 · E13/M08.1, E14/M08.2 → Q08.1 → F08', '\n'.join(lines))
         self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', '\n'.join(lines))
         for pair, tags in zip(record('E09')['pairs'], [('v0.10.1', 'v0.11.0'), ('3.2a', '3.3'),
                                                        ('3.3a', '3.4')], strict=True):
@@ -64,7 +64,7 @@ class ReportTest(unittest.TestCase):
         index = {'broad': (['Q01.1'], ['E01'], 'theme defaults'),
                  'scoped': (['Q01.1'], ['E01'], 'pane sample')}
         def exercise(records, changes):
-            return list(trace(index, records, {'Q01.1'}, {'M01.1'}, set(index), changes))
+            return list(trace(index, records, {'Q01.1'}, {'M01.1'}, set(index), changes, {}))
 
         records = {'E01': record('E01')}
         self.assertIn('Superseded by scoped. Recheck theme defaults',
