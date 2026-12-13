@@ -13,16 +13,32 @@ class ReportTest(unittest.TestCase):
     def test_published_instruments(self):
         tools = {'E01': 'capture.py', 'E02': 'capture.py', 'E03': 'replicate.py',
                  'E04': 'display/capture.py', 'E06': 'responders.py', 'E07': 'display/probe.mjs',
-                 'E08': 'display/activate.mjs', 'E09': 'sources.py', 'E10': 'callers.py'}
+                 'E08': 'display/activate.mjs', 'E09': 'sources.py', 'E10': 'callers.py',
+                 'E11': 'delivery.py', 'E14': 'clients.py'}
         for key, path in tools.items():
             item = record(key)
             self.assertEqual(digest(ROOT / path), item.get('recorder_sha256') or item['instrument_sha256'], key)
         for path, expected in record('E05')['capture']['sha256'].items():
             self.assertEqual(digest(ROOT / 'detectors' / path), expected)
 
+    def test_archived_instruments(self):
+        # Verified with git show against 6fe6569 (E12, E13) and ae9592b (P08b).
+        pilot = json.loads((ROOT / 'failed/P08b.json').read_bytes())
+        for item, sha256 in [
+            (record('E12'), 'eb782bcd916d2c6f10f45b60d19c19dcf51c7e52e545aee624a134ebe76e55b4'),
+            (record('E13'), '4469c9a88c7bad14e8f4e03b9ea570b3b36856f6a02ddd1b77046b70814ed807'),
+            (pilot, '66356819250c3cf29735fe1024bdcf3ffe0b6a8278c3a9913a9fce8358a165f4'),
+        ]:
+            self.assertEqual(item['recorder_sha256'], sha256)
+
     def test_index_and_source_boundaries(self):
         lines = list(report(ROOT))
-        self.assertIn('Q06.1', next(line for line in lines if line.startswith('No retained')))
+        remaining = next(line for line in lines if line.startswith('No retained'))
+        self.assertIn('Q10.1', remaining)
+        self.assertNotIn('Q06.1', remaining)
+        self.assertNotIn('Q08.1', remaining)
+        self.assertIn('E11/M06.1, E12/M06.1 → Q06.1 → F06', '\n'.join(lines))
+        self.assertIn('E13/M08.1, E14/M08.2 → Q08.1 → F08', '\n'.join(lines))
         self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', '\n'.join(lines))
         for pair, tags in zip(record('E09')['pairs'], [('v0.10.1', 'v0.11.0'), ('3.2a', '3.3'),
                                                        ('3.3a', '3.4')], strict=True):

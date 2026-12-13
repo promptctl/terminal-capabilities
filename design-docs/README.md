@@ -2,7 +2,7 @@
 
 **The project delivers questions, a repeatable process, tools that implement it and the evidence it produces.** A terminal maintainer can use those results to find a regression. A library author can turn the same findings into a recommendation. The process remains useful if the entire proposed API is replaced.
 
-Start with the [findings](../research/findings.md) or run `python3 -I research/report.py` to compare the ten records offline. The [research guide](../research/README.md) explains how to repeat a measurement, test a contrary explanation or correct a finding.
+Start with the [findings](../research/findings.md) or run `python3 -I research/report.py` to compare the retained records offline. The [research guide](../research/README.md) explains how to repeat a measurement, test a contrary explanation or correct a finding.
 
 ## Follow one investigation
 
@@ -39,6 +39,6 @@ Run `python3 -I research/replay.py research/evidence/E01.json` from the checkout
 | [8. Validation](08-validation.md) | Which results are measured, which come from sources and which need a real host |
 | [9. Implementation backlog](09-backlog.md) | How to extend the studies and build consumers of their findings |
 
-**Next comparisons.** [Q06.1 and Q08.1](../research/questions.md) ask what happens to late replies and changes of client. The earlier measurements had private input paths. They cannot establish that a renderer sharing stdin will preserve every keystroke or reject an old answer after reattachment.
+**What survives a handoff?** In [the reader study](../research/findings.md#f06), a delayed reply to a cancelled request looked identical to a fresh reply in the next reader’s byte stream. In [the shared pane](../research/findings.md#f08), two tmux clients received different styles at the same time. Replacing one client at the same size left earlier input readable. A host needs to track both who can see the output and which earlier requests could still answer.
 
 **Scope.** The records cover macOS PTYs, two multiplexers, specific detector versions, headless xterm.js and browser xterm.js in headless Chrome. The tagged source comparisons identify changes to particular files. Windows, WSL, native Linux, remote paths, native GUI hosts and real browser integrations still need paired observations. The API, preference order and time budgets remain provisional.

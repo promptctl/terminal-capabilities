@@ -2,9 +2,18 @@
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+# Isolated Python omits the script directory. Load only the sibling offline readers.
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(ROOT))
+
+from read_clients import summary as clients
+from read_delivery import summary as delivery
+from read_sync import summary as generation
 
 # Each use is a candidate inference with a named reader. Recheck it if the finding changes.
 INDEX = {
@@ -13,7 +22,9 @@ INDEX = {
     "F03": (["Q03.1"], ["E04", "E08"], "Editor diagnostics · check inverse as well as underline"),
     "F04": (["Q04.1"], ["E05"], "CLI policy · evaluate each operation per writer"),
     "F05": (["Q05.1"], ["E06", "E07"], "Input owners · distinguish reset, unrecognised and silent"),
+    "F06": (["Q06.1"], ["E11", "E12"], "Input owners · check attribution before reusing a reply shape"),
     "F07": (["Q07.1"], ["E09"], "Version catalogue · verify the installed build separately"),
+    "F08": (["Q08.1"], ["E13", "E14"], "Shared panes · evaluate each display and the common input separately"),
     "F09": (["Q09.1"], ["E07"], "Text layout · check wrapping and glyphs on the target"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
 }
@@ -131,6 +142,13 @@ def report(root):
         if x or y != row:
             raise ValueError("Not a fresh line or sample wrapped")
         yield f"{sample['text']} · {end - x} cells"
+
+    yield "\nHandoff · direct and same-host SSH · scripted endpoint"
+    yield from delivery(data["E11"])
+    yield from generation(data["E12"])
+    yield "\nClient changes · replay cell scope separately with display/clients.mjs"
+    for key in ("E13", "E14"):
+        yield from clients(data[key], (files / "E04.json").read_bytes())
 
     yield "\nSource only · named entries at the pinned revisions"
     for pair in data["E09"]["pairs"]:

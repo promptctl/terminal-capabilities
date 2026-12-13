@@ -74,6 +74,43 @@ These are detector responses to injected settings. They cannot identify a physic
 
 All paths began at the same position. The earlier headless result of 1,2 followed a printed A, reproduced as a separate control in E07. Mode 2004 changed from 2 to 1 to 2 on enable and reset. Status 2 means reset, 0 means unrecognised and a silent observation carries neither answer. The PTYs used 150 ms windows. E07 observed data through each write callback. Neither procedure resolves delayed traffic, shared input or which remote display might also understand the same request.
 
+## F06
+
+**A new reader can receive the right answer to the wrong request.** For [Q06.1](questions.md), the controller in [E11](evidence/E11.json) changed which request it answered. In both cases reader 2 wrote the same cursor position query and received exactly the same 27 bytes in one read. That reader could not identify the request from the bytes. The controller could, because it logged the release separately. Elapsed times differed between runs.
+
+### Delivery after cancellation
+
+[M06.1](comparisons.md#q061--m061) used a fresh raw PTY per case. Reader 1 received `a` and sent `CSI 6 n`. For a handoff the recorder closed reader 1’s descriptor and opened a new duplicate of the same slave. No flush occurred between readers. On both the direct and [AsyncSSH](https://asyncssh.readthedocs.io/en/latest/api.html) paths the remaining input was `b`, a cursor position report (CPR) for row 1 column 1, `c`, a bracketed paste containing another copy of that CPR, then `d`. The silent case omitted the standalone CPR.
+
+| Case | Independent control | What the reader received on both paths |
+| --- | --- | --- |
+| Prompt | Release on request 1 before cancellation | Reader 1 received the complete sequence. |
+| Silent | No release during the first observation, 52.496 ms direct and 52.707 ms over SSH | Reader 1 received nothing in that window, then the keys and paste only. A search for the CPR substring would still find a match. |
+| Queued | All 27 bytes readable before cancellation | Reader 2 received the full sequence without sending a query. |
+| Held | Wait until reader 2 has sent request 2, then release the response to request 1 | Reader 2 received the full sequence. |
+| Fresh | Same requests and handoff, release the response to request 2 only | Reader 2 received the full sequence. |
+
+The [offline reader](read_delivery.py) checks the release order, transport bytes, actual reads and cleanup. In all five cases on each path the four keys arrived once in order and one paste arrived intact. All 12 PTYs restored and closed. This demonstrates delivery to the controlled readers. A real application's input parser could still consume the wrong bytes. There was no competing human input.
+
+### How long did it take?
+
+Each series used a warm path, a scripted response at each of 20 successive columns and one monotonic clock from query write to complete read. The table uses nearest ranks 10 and 19. The SSH subsystem carried binary data over a socket pair on this machine. It included the Python relay and encryption with fresh keys. Connection setup, forced handoffs and observation windows are outside the samples.
+
+| Path | Complete | Median | p95 | Over 200 ms | Missing or incomplete |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct PTY | 20 | 0.005667 ms | 0.010209 ms | 0 | 0 |
+| PTY with AsyncSSH 2.24.2 | 20 | 0.245750 ms | 0.367625 ms | 0 | 0 |
+
+The held response was released 0.039792 ms after request 1 reached the direct endpoint and 0.410167 ms on the SSH path. The intervals **after cancellation** were 0.035584 and 0.402833 ms respectively. The explicit handoff caused the lateness. These samples measure neither the frequency of delayed answers nor remote network tails. They cannot validate the [proposed 200 ms budget](../design-docs/04-queries.md).
+
+### Can the terminal generate the reply during a synchronised update?
+
+**Yes in this parser.** In [E12](evidence/E12.json), headless xterm.js 6.0.0 reported mode 2026 as reset, set, reset in the treatment and reset throughout the control. In both, the full `CSI 7 ; 13 R` arrived before the write closing the update. The close depended on parser completion alone. The [reader](read_sync.py) checks the **last** byte against that boundary. The [counterexamples](test_sync.py) include a split reply and a reply emitted entirely after close.
+
+The [reported WezTerm delay](https://github.com/wezterm/wezterm/issues/7918) therefore needs its own host comparison. We measured parser emission, independently of PTY delivery. We did not measure WezTerm, GUI painting or a real remote shell. To locate a delay on another host, observe emission and arrival separately with the frame closed independently of the answer.
+
+**Implication for an input owner.** Retiring an old callback prevents it updating a new target. It cannot label bytes waiting for a new callback. When another indistinguishable request could still answer, keep the result unattributed unless the host can establish an independent boundary. Preserve pasted input even when it resembles an answer.
+
 ## F07
 
 **Three differences between tagged sources survive a second inspection.** [E09](evidence/E09.json) records both peeled commit IDs, file digests, enclosing anchors and matching lines for each pair under M07.1. All six Git blob IDs matched the files retrieved separately through GitHub. Inspect the surrounding code at the pinned links to check the inference.
@@ -85,6 +122,50 @@ All paths began at the same position. The earlier headless result of 1,2 followe
 | [tmux 3.3a](https://github.com/tmux/tmux/blob/0b355ae8114511e1ff6359272b164f1cdf718e80/tty-features.c#L254) | [3.4](https://github.com/tmux/tmux/blob/9ae69c3795ab5ef6b4d760f6398cd9281151f632/tty-features.c#L361-L367) | The later client feature table registers `hyperlinks`. The [Hls capability](https://github.com/tmux/tmux/blob/9ae69c3795ab5ef6b4d760f6398cd9281151f632/tty-features.c#L96-L109) also has a build condition. |
 
 Q07.1 remains open for installed builds. Neither absence in a particular table nor addition of a name settles behaviour on either release. E04 measured a different version.
+
+## F08
+
+**The displays diverged while the pane received unlabelled input.** [E14](evidence/E14.json) follows one tmux 3.8a pane through four changes in the attached set under [M08.2](comparisons.md#q081--m082). The pane process continued throughout with `TERM=tmux-256color`. Every grid remained 80×24. Each outer PTY used `xterm-256color` and supplied no discovery replies. tmux reported `hyperlinks` and `usstyle` for A and C only. Both declarations changed together here. [F02 and F03](#f02) vary them independently.
+
+### What each client received
+
+The [grid reader](display/clients.mjs) replays each client’s stream from attachment through each marked frame in xterm.js 6.0.0. Each new row followed an acknowledged erase. All six rows read `PUC[there]END`. The plain and single-underline controls passed, with no inverse video. A scoped link means exactly the five cells of `there` carried the intended target.
+
+| Frame | B, defaults | A, both features | C, both features |
+| --- | --- | --- | --- |
+| ONE | No link, plain `C` | Detached | Detached |
+| TWO | No link, plain `C` | Scoped link, curly `C` | Detached |
+| THREE | Detached | Scoped link, curly `C` | Detached |
+| FOUR | Detached | Scoped link, curly `C` | Scoped link, curly `C` |
+
+A kept the same cell effects with B, alone and with its new peer. Its third frame encoded the URL twice, once for `ther` and again for `e`. Counting URLs would misdescribe the result. On attachment A also received a repaint of ONE before the new TWO stimulus. The distinct frame markers keep that repaint out of the comparison. Activation and visible appearance on desktop terminals remain unobserved.
+
+### Which direction worked?
+
+With A and B sharing the pane, a native `CSI 6 n` returned `CSI 2 ; 8 R` to the pane. Neither outer stream contained that query. The cursor matched the pane position after the second marker. The [tmux passthrough gate](../design-docs/03-paths-and-versions.md) changed the outcome for the same wrapped move to row 7 column 13 followed by a query.
+
+| Stimulus | Outward requests in the marked output | Raw pane before synthetic input |
+| --- | --- | --- |
+| Native, gate off | None | Row 2 column 8 |
+| Wrapped, gate off | None | Silent |
+| Wrapped, gate on | One each to A and B | Silent |
+| Fresh wrapped request after replacement, gate on | One each to A and C | Silent |
+
+Each read lasted at least 150 ms. Ordinary inputs `A`, `B` and `C` reached the pane separately. The controller then compared three explicitly scheduled deliveries. Every read contained **`6c 1b 5b 37 3b 31 33 52 72`**, the CPR for row 7 column 13 between `l` and `r`.
+
+1. B sent its reply before leaving. All nine bytes were pending at the pane before detach. The program read them after verifying A alone and repainting THREE.
+2. A remained attached. It released its answer to the earlier request only after A and C had both received FOUR.
+3. C answered a fresh request observed on A and C. A supplied no second answer.
+
+The [ordered log reader](read_clients.py) checks which PTY sent the bytes. The pane received no client identifier in those bytes. Here the surrounding requests and reads differ. [F06](#f06) supplies the stricter comparison with matching request histories. These are scripted senders, so the results establish the observed routes and queue lifetime, leaving actual client response choices unmeasured.
+
+### What changed after review?
+
+The earlier [E13](evidence/E13.json) under [M08.1](comparisons.md#q081--m081) has the same cell and input observations. It switched passthrough between TWO and THREE and omitted a fresh terminfo digest. It also recorded a nonzero session lookup as proof of removal. That check cannot distinguish an absent session from a command error. Treat E13 as historical and use E14 for the comparison.
+
+E14 kept passthrough on for all four display stimuli, changing it only for the native and blocked probes. Its outer terminfo digest matches E04. The reader now checks the blank first row and the new second-row marker after every erase, then verifies the new marker again with the styled row. A [synthetic stale row](display/clients.test.mjs) passed the earlier suffix check and fails this one. All three clients exited cleanly. Each left a local flag difference of `0x20000000` (PENDIN). The fixture restored the exact starting settings after exit. The pane restored its own settings and the controller observed the private server process disappear.
+
+**Implication for a host.** A resize-only cache would miss the difference between TWO and FOUR. Reconsider each display on membership change and account separately for input already queued and input still possible on a surviving route. A new client can inherit a shared input stream even when its own displayed content is correct. Recheck [query handling](../design-docs/04-queries.md) and [session lifetimes](../design-docs/07-architecture.md) if those conditions change.
 
 ## F09
 
@@ -114,5 +195,7 @@ The following are method failures. No values from them entered the measured reco
 | Screen client capture | The frame arrived but the client did not exit while the receiver waited | Move acknowledgement outside the input stream and drain teardown output. Exclude teardown from E04. |
 | Detector pilot | Baseline hints leaked into bare rows | Remove baseline hints in those cases. Validate each environment and descriptor in replay. |
 | Browser fixture | Label CSS also affected terminal spans, leaving only two characters visible | Scope CSS to the row caption. Inspect all 13 visible cells in E08 before using the click log. |
+| Q08.1 pilot P08a, 13 December 2026 | On macOS the controlling slave was revoked at B’s detach. The settings check failed and cleanup stalled. No usable capture survived. | Interrupted the isolated recorder and confirmed its private server was gone. Run each client in a fresh session without claiming a controlling terminal. |
+| Q08.1 [pilot P08b](failed/P08b.json), same host and day | Observed a block while restoring B with a draining ioctl after client exit. Interrupted the recorder. Its last event is the pending count. Cleanup is unverified in the record. | Exclude the entire run. Discard only the exited client’s teardown buffers before immediate restoration. The live pane is never flushed during handoff. |
 
 **Correction exercise, synthetic only.** The [background tests](test_replay.py) change copies in memory. Attaching a client invalidates the control, so withdraw any detached claim based on that copy. An answering control is a valid contrary observation. It defeats the claim that only the configured case answers. A fixed reply for both colours preserves the first contrast while defeating the tracking interpretation. Keep F01 and its inputs available. In a real disagreement publish the narrower successor, link both records and mark the old claim disputed or superseded. Recheck theme defaults, cached samples and any catalogue rule that assumed the original attribution. The [report tests](test_report.py) rehearse that change without changing a library API.

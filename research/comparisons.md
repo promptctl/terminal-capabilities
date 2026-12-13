@@ -1,4 +1,4 @@
-# Registered comparisons for the earlier experiments
+# Registered terminal comparisons
 
 The [original notes](../design-docs/02-experiments.md) suggested these contrasts. They are exploratory observations. These procedures are for new runs. Keep the old tables available even where fresh controls change their interpretation.
 

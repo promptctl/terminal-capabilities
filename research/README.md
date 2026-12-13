@@ -16,6 +16,8 @@ python3 -I research/report.py
 | Hyperlinks and style | M02.1 | [Client frames](display/capture.py), [host clicks](display/activate.mjs) | [E04 and E08 → F02 and F03](findings.md#f02) |
 | Detector agreement | M04.1 | [Writer measurements](detectors/capture.mjs) | [E05 → F04](findings.md#f04) |
 | Responder and text behaviour | M05.1 | [Four PTY paths](responders.py), [headless control](display/probe.mjs) | [E06 and E07 → F05](findings.md#f05), [F09](findings.md#f09) |
+| Late responses | [M06.1](comparisons.md#q061--m061) | [PTY and SSH relay](delivery.py), [parser emission](display/sync.mjs) | [E11 and E12 → F06](findings.md#f06) |
+| Shared and replaced clients | [M08.1](comparisons.md#q081--m081) and [M08.2](comparisons.md#q081--m082) | [Private tmux session](clients.py), [client grids](display/clients.mjs) | [E13 and E14 → F08](findings.md#f08) |
 | Version claims | M07.1 | [Tagged source reader](sources.py) | [E09 → F07](findings.md#f07) |
 | Application decisions | M19.1 | [Caller source reader](callers.py) | [E10 → F19](findings.md#f19) |
 
@@ -52,13 +54,21 @@ python3 -I research/responders.py --compare research/evidence/E06.json
 node research/detectors/replay.mjs research/evidence/E05.json
 npm ci --prefix research/display --ignore-scripts
 node research/display/replay.mjs research/evidence/E04.json
-node --test research/display/replay.test.mjs
+python3 -I research/read_delivery.py research/evidence/E11.json
+python3 -I research/read_clients.py research/evidence/E14.json
+node research/display/clients.mjs research/evidence/E13.json
+node research/display/clients.mjs research/evidence/E14.json
+node --test research/display/replay.test.mjs research/display/clients.test.mjs
 python3 -B -m unittest discover -s research
 ```
+
+[Delivery](read_delivery.py), [generation](read_sync.py) and [client schedules](read_clients.py) are included in the offline report. Client grid replay first checks the same bytes with the Python schedule reader. The earlier [M08.1 recorder](https://github.com/promptctl/terminal-capabilities/blob/6fe65696af46ce30d10bcd034506d9a8d4d41161/research/clients.py) recorded a weaker cleanup check. The [E12 recorder](https://github.com/promptctl/terminal-capabilities/blob/6fe65696af46ce30d10bcd034506d9a8d4d41161/research/display/sync.mjs) predates retention of partial parser logs. The [P08b recorder](https://github.com/promptctl/terminal-capabilities/blob/ae9592bb2d048ad2bff09d1fdb3f43abb40fcbe0/research/clients.py) produced an excluded pilot. For those three files the tests check digests verified at the linked revisions.
 
 ## Collect new records
 
 Choose a fresh output directory. Each command below is independent except that browser activation consumes the new frames. Review the [method](comparisons.md) before running it. The PTY collectors use fresh private sessions. Run from a short path because UNIX socket names are bounded. For the recorded runs the host had tmux 3.8a, Screen 4.00.03 and `infocmp`. Browser activation requires a local Chrome installation and the display dependencies above. Package installation and the source comparison require network access.
+
+For the handoff and client studies use POSIX PTYs with `FIONREAD`, Python 3.13+ and the locked display dependencies. The [AsyncSSH](https://asyncssh.readthedocs.io/en/latest/api.html) recorder uses a local socket pair with temporary keys. The command below uses uv to supply Python and the recorded dependencies. No remote account or user terminal is involved. The tmux recorder needs `infocmp`, a private UNIX socket and permission to check its own server process. Its client labels replace PIDs and TTY names. The files contain only synthetic input, controlled outputs and experiment metadata.
 
 ```sh
 mkdir new-study
@@ -72,13 +82,20 @@ node research/detectors/replay.mjs new-study/detectors.json
 python3 -I research/responders.py > new-study/ptys.json
 python3 -I research/responders.py --compare new-study/ptys.json
 node research/display/probe.mjs > new-study/parser.json
+uv run --python 3.13 --with asyncssh==2.24.2 --with cryptography==51.0.1 python -I research/delivery.py > new-study/delivery.json
+python3 -I research/read_delivery.py new-study/delivery.json
+node research/display/sync.mjs > new-study/sync.json
+python3 -I research/read_sync.py new-study/sync.json
+python3 -I research/clients.py > new-study/clients.json
+python3 -I research/read_clients.py new-study/clients.json
+node research/display/clients.mjs new-study/clients.json
 python3 -I research/sources.py > new-study/sources.json
 python3 -I research/callers.py research/evidence/E10.json
 ```
 
 Keep partial output from a failed command separate. Record date, question, method, path, failed check, observations still usable, restoration and reason for excluding the run. A missing host leaves activation unobserved. A completed click with an empty handler log is an observed negative. For a source study, inspect the pinned code around every match and check the earlier branch for alternative handling. The reader only locates candidate lines. The final command verifies the pinned caller files over the network. Running `callers.py` without an argument creates a fresh snapshot from the links in the survey.
 
-To publish a run, assign a new E number, add the scoped finding and link both in the [report index](report.py). Preserve the prior instrument in Git. The [corpus tests](test_report.py) verify the recorded digests against this checkout. If a collector changes, check historical digests against the recorded revision before updating that test. Replays continue to operate on historical data.
+To publish a run, assign a new E number, add the scoped finding and link both in the [report index](report.py). Preserve the prior instrument in Git. The [corpus tests](test_report.py) verify the recorded digests against current or archived instruments. If a collector changes, check historical digests against the recorded revision before updating that test. Replays continue to operate on historical data.
 
 ## What we publish
 

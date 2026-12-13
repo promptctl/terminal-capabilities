@@ -6,7 +6,7 @@ These are work items for implementation. They do not impose a feature threshold 
 
 ## R. Publish a repeatable investigation
 
-The [question register](../research/questions.md) and [procedure](../research/README.md) are the starting points. R1–R2 develop the process, R3–R4 the questions, R5–R6 the instruments and R7–R8 the evidence and findings. Each produces a reviewable contribution of its own.
+The [question register](../research/questions.md) and [procedure](../research/README.md) are the starting points. R1–R2 develop the process, R3–R4 the questions, R5–R6 the instruments and R7–R8 the evidence and findings. R9 applies all four to changes of reader or client. Each produces a reviewable contribution of its own.
 
 | ID | Deliverable | Needs | Acceptance test |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ The [question register](../research/questions.md) and [procedure](../research/RE
 | R6 | Independent replay and visual checks | R5 | Reproduce grid attributes and URI scope without the detector. Exercise rewritten, missing, malformed and misinterpreted output. Require a separate host observation for activation. |
 | R7 | Publish the comparative evidence and scoped findings | R6, R2 | Retain original runs, provenance, failed controls and contrary outcomes. Derive conclusions per operation and build. A reader can rerun the analysis without the package. |
 | R8 | An independent comparison report and traceable evidence index | R7 | Generate a report using only the published questions, methods and evidence. Trace a finding back to individual records and forward to every derived claim. Exercise a correction with no public API change. |
+| R9.1 | Reply ownership across cancellation and client changes | R8 | Independently replay [delivery and emission](../research/findings.md#f06) and [same-size client changes](../research/findings.md#f08). Distinguish queued input from a later write, compare each client’s grid, and check attribution against the controller’s log. |
 
 **Completion standard for research.** Identify the question and method revisions, changed artefact, independent check, remaining gap and reproduction instructions. Retain the observations needed to audit each inference. A well-supported inconclusive result is admissible. No npm release or product change is required to complete a research contribution.
 
@@ -39,10 +40,10 @@ The [question register](../research/questions.md) and [procedure](../research/RE
 | ID | Deliverable | Needs | Acceptance test |
 | --- | --- | --- | --- |
 | B1 | Path model, partial topology and native operations | A3, A4 | Replay [the six client frames](../research/findings.md#f02). Distinguish unknown from blocked, native translation from direct reachability and a missing host from a known direct display. The default client cannot inherit the declared client's result. |
-| B2 | Directional passthrough and multiple clients | B1 | Test both tmux/Screen orders, repeated tmux, visible vs invisible panes and off/on/all gates. Check length and terminator constraints. An outward path alone cannot authorise a query. Two different client results remain visible. |
+| B2 | Directional passthrough and multiple clients | B1 | Test both tmux/Screen orders, repeated tmux, visible vs invisible panes and off/on/all gates. Check length and terminator constraints. An outward path alone cannot authorise a query. Two different client results remain visible as in [E14](../research/findings.md#f08). |
 | B3 | Pure query parsers and independent transcript fixtures | A2 | Parse XTVERSION, DA1 and private DECRPM from [captured replies](../research/findings.md#f05). Distinguish all five statuses from silence. Reject malformed, overlong, unmatched and truncated frames. Test each possible split point and multiple frames per chunk. |
-| B4 | Session coordinator with host-owned I/O | B3, A6 | Run both a host-parser adapter and a raw-byte framer against the [same lifecycle suite](04-queries.md). A reply during write is captured. Concurrent identical requests share one exchange. Each subscriber can cancel. A stuck writer and silent endpoint finish by the injected deadline. No timer or claim remains after close. |
-| B5 | Active refinement and cache invalidation | B1, B4 | Run the [renderer example](07-architecture.md) without delaying the initial frame. A pane reply revises only the pane. Reattach at the same size, deliver an old response, and check that the next client is unaffected. Reissuing an ambiguous query must respect quarantine. |
+| B4 | Session coordinator with host-owned I/O | B3, A6 | Run both a host-parser adapter and a raw-byte framer against the [same lifecycle suite](04-queries.md). A reply during write is captured. Concurrent identical requests share one exchange. Each subscriber can cancel. A stuck writer and silent endpoint finish by the injected deadline. No timer or claim remains after close. Replay [E11](../research/findings.md#f06) without consuming the pasted reply. |
+| B5 | Active refinement and cache invalidation | B1, B4 | Run the [renderer example](07-architecture.md) without delaying the initial frame. A pane reply revises only the pane. Reattach at the same size, deliver an old response, and check that the next client is unaffected. Cover both input already queued by a departed client and a later write by a surviving client. An indistinguishable request remains ambiguous across a local generation change. |
 | B6 | Isolated development encoders and paired restoration | B1, B3 | Exercise links, underlines and bracketed paste with independent captures. Assert both the desired effect and the following unstyled text or prior mode after failure. Remove the development encoder directory and build the package successfully. |
 | B7 | Live end-to-end pilot | B2, B5, B6 | Reproduce the split-stream, proxy, late reply and two-client cases with real PTYs and an independent emulator. Verify no extra input consumer and no forced terminal query through a pipe. Publish redacted fixture provenance and record any divergence. |
 
