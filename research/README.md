@@ -1,0 +1,66 @@
+# How we investigate terminal behaviour
+
+A useful contribution can be a better question, a more discriminating method, an instrument someone else can run or evidence that overturns a long-standing assumption. Each deserves review and can ship independently. The terminal library is one consumer. A terminal author comparing two releases and a developer reproducing a bug should be able to use this work directly.
+
+## Reproduce the first investigation
+
+[Q01.1](questions.md#q011) asks whether a detached tmux pane can supply its own background colour. [M01.1](#m011) defines the comparison. [E01 and E02](findings.md#f01) preserve two runs and the reasoning behind the answer.
+
+Replay the recorded observations with Python 3.10+ and its standard library from the repository root. Replay needs no terminal, tmux, Node, npm or network.
+
+```sh
+python3 -I research/replay.py research/evidence/E01.json
+python3 -I research/replay.py research/evidence/E02.json
+python3 -B research/test_replay.py
+```
+
+To take a **new measurement**, use a POSIX machine with tmux installed. Run in a fresh directory for the output or choose a new file. Inspect the JSON before sharing it.
+
+```sh
+python3 -I research/capture.py > my-run.json
+python3 -I research/replay.py my-run.json
+```
+
+The [recorder](capture.py) makes two private detached servers. Each exits with its only pane. The [reader](replay.py) works from the record alone and never launches the recorder. The [tests](test_replay.py) include counterexamples. A replay checks an interpretation of existing bytes. Only a new capture can tell us what another machine does.
+
+## What we publish
+
+| Deliverable | What someone else must be able to do | Review independently |
+| --- | --- | --- |
+| [Questions](questions.md) | Find a caller need, competing explanations, the population in scope and an observation that separates them. | Would a different answer change our understanding or an action? |
+| Process | Follow a versioned protocol, including controls, failure criteria, permissions and cleanup, without reading its implementation. | Could a wrong conclusion survive the proposed controls? |
+| Implementation | Collect and interpret observations with named tools, fixtures and checks. Substitute another implementation of the same method. | Can it detect a counterexample? Can it run without the product being evaluated? |
+| [Evidence and findings](findings.md) | Inspect what happened, repeat the derivation, see contradictory observations and locate what remains unknown. | Is every claim restricted to subjects and conditions the evidence covers? |
+
+An investigation can stop at a documented uncertainty. A useful negative, conflicting run or demonstration that a proposed measurement cannot distinguish two cases is publishable. A preference such as falling back to plain text belongs to a consumer.
+
+## From a question to a finding
+
+1. **Identify the need.** Start with a call site, failure or incompatible reports. Search the register before assigning a stable question ID. Prioritise by harm, number of callers affected, conflicting evidence and the cost of a discriminating check. Write the question before choosing the convenient measurement.
+2. **Specify the method.** Name the subject, operation, settings, relevant versions and path in both directions. Write down competing outcomes, a control, the single change under test, the independent observation and invalid-run criteria. For a source comparison pin the two revisions and inspect the changed call path. For a visual effect record the actual surface and a negative control. An advertisement alone cannot prove drawing or delivery.
+3. **Implement and challenge the measurement.** Separate collection from interpretation. Include a known counterexample, incomplete data and a failed control. Record instrument versions, invocations, prerequisites and the permissions required. Keep effect generators outside the runtime. Compare an alternative instrument when the detector and the proposed oracle share a parser.
+4. **Run and retain.** Give each run an ID. Preserve the question and method revisions, tool identity, timestamp, build, configuration, path, inputs, outputs, timing, observed effect and cleanup. Distinguish a measured value, an explicit negative, silence, a failed setup and an observation never attempted. Use the [record checklist](../design-docs/08-validation.md). Retain redacted bytes or a durable reference to an artefact with its digest. State what was removed and whether replay remains possible.
+5. **Interpret and challenge.** Link a finding to its inputs, derivation and limits. Compare with prior results. Recheck a disagreement by changing one plausible cause at a time. Preserve both records. A reviewer should be able to reproduce the conclusion, narrow it or mark it disputed. A failed control is evidence about the method and cannot support a product claim.
+6. **Publish and revisit.** Index the records and finding together. Link any catalogue entry, comparison report or user-facing recommendation downstream. New builds, configuration changes, improved instruments and credible counterexamples trigger rechecks. Identify affected findings and consumers. A corrected interpretation can reuse an unchanged record.
+
+## Identity, revisions and corrections
+
+Questions use a stable number and a revision, such as Q01.1. Change the revision when the scope or criterion changes. Create a new question for a distinct phenomenon. Record why a question was selected, split, deferred or retired and link its successor. A method revision changes when its controls, stimulus, observation window or interpretation change. An implementation fix that preserves those semantics changes the tool digest.
+
+Keep earlier revisions accessible by Git commit. Assign new evidence IDs for reruns and cite the exact question, method and tool used. Preserve earlier findings, link any superseding finding and explain the difference. Never quietly widen a point observation to a range of releases. Use a new case for an attached tmux session even if the code is the same.
+
+Keep raw secrets out of the repository. Capture only controlled inputs. Avoid clipboard contents, ordinary keystrokes, arbitrary environment values, machine names and session identifiers. For sensitive effects use an authorised disposable fixture. If a record must be withdrawn, remove the sensitive material, leave its identifier and the reason for withdrawal, and revoke affected findings.
+
+## M01.1
+
+**Question and subject.** [Q01.1](questions.md#q011), the OSC 11 reply from a detached tmux pane. The observational unit is a pair of fresh servers on the same host and tmux build. No client is attached to either.
+
+**Control.** Use a new private socket, empty tmux configuration, a paired child PTY and a minimal launch environment containing the executable search path, `TERM=xterm-256color` and `COLORTERM=truecolor`. Verify both window styles report `default`. In the second fresh server set both `window-style` and `window-active-style` to `bg=#123456`. Read back styles, attached count, pane TERM and version. The pair tests the settings together. It cannot isolate which one mattered.
+
+**Observation.** Save terminal settings, select raw mode, write `1b 5d 31 31 3b 3f 07` once and read the pane for 150 ms. Record every received byte up to the 4096-byte limit, the elapsed window and the configuration. Discard late input only on these disposable PTYs. Restore and compare the original terminal settings. The window is a measurement condition, never a proposed universal timeout.
+
+**Decision rule.** Compare the reply with the configured colour expanded from eight to sixteen bits per component by repeating each byte. A silent control and matching configured reply demonstrate the contrast. A complete different colour or an answering control is a different observation requiring inspection. Silence in the configured case or an unclassified frame leaves this comparison inconclusive. This reader recognises one OSC 11 RGB reply with four hex digits per component and BEL or ST termination. Other valid spellings may need a revised reader.
+
+**Invalid runs.** Reject an attached client, mismatched settings or builds, a short window, wrong stimulus or failed restoration. Abort the capture on an incomplete write, excess input, closed PTY or child failure. Record the failed attempt separately. Never substitute an empty reply for an aborted capture.
+
+This is the first executable method. The broader [validation programme](../design-docs/08-validation.md) still needs source, visual, transport and multi-client procedures. No common framework is required to contribute a second method.

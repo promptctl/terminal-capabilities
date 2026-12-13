@@ -1,5 +1,7 @@
 # How to establish that a capability works
 
+The [research process](../research/README.md) applies even when there is no proposed library behaviour to test. Review the question, method, instrument and inference independently. The [first retained runs](../research/findings.md) demonstrate this for one experiment. This chapter explains how to choose an independent observation and how to use findings to evaluate a library.
+
 The test oracle for a detection rule must come from outside that rule. A screenshot can show an underline and cannot prove that the previous keyboard mode was restored. A transcript can prove a reply arrived and cannot prove an OS showed a notification. Choose the observation that would disprove the claim.
 
 [Contour's terminal comparison](https://github.com/contour-terminal/terminal-comparison/blob/master/REPORT.md) gives a useful example. Its automated underline checks ask XTGETTCAP. The report lists VTE, Konsole and Alacritty as terminals that render styled underlines even though they did not answer the capability query in those tests. Preserve both findings.

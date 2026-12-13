@@ -2,15 +2,25 @@
 
 Can a CLI print a clickable link on stderr while stdout goes to a file? Can an editor draw a curly underline through tmux? If a program asks for the background colour over SSH, who answers?
 
-`terminal-capabilities` tells a program which terminal it is talking to, what sits between them, and which features work along that path. It explains how it knows.
+`terminal-capabilities` investigates what a terminal and its intermediaries actually do. Someone should be able to reproduce a result, question an inference or build a different library using the work we publish.
 
-## Who it is for
+## What the project delivers
 
+1. **Questions.** Maintain a [register](research/questions.md) of what we need to learn, why it matters, who benefits and what observation would distinguish possible answers. Include unanswered questions and the reasons for prioritising them.
+2. **Process.** Publish [repeatable methods](research/README.md) with controls, scope, interpretation criteria, safety limits and a way to handle disagreement. A reader should be able to implement a method independently.
+3. **Implementation of the process.** Supply runnable instruments, fixtures and checks. Make it possible to [collect](research/capture.py) a new observation and [replay](research/replay.py) retained evidence without importing the detection library.
+4. **Evidence and findings.** Preserve [individual runs and scoped conclusions](research/findings.md) with provenance, failures, uncertainty and corrections. A new interpretation must leave the original observation inspectable.
+
+Each is worth publishing independently. Library releases follow their own schedule. A public API can be replaced without renaming the questions, rewriting evidence or repeating the experiments. A library rule must lead back to the supporting findings. A change in user preference can change a recommendation without changing any finding.
+
+## Who uses this work
+
+- **Terminal maintainers and researchers** need to reproduce failures, compare builds and challenge conclusions with new evidence.
 - **A CLI author** wants one call to check a feature on a particular stream and a reason to show when the result surprises a user.
 - **A rendering library author** wants to delegate all terminal detection, choose an encoding or fallback for each feature, and keep control of the bytes written.
 - **An interactive application or framework author** already owns the input loop. They need to ask questions without losing keystrokes, use the replies as they arrive, and recognise when the terminal changes.
 
-## Minimum requirements
+## Minimum requirements for the detection library
 
 1. **Every answer carries its reason.** Even a single-feature check reports the evidence and the rule that led to the answer. A caller can override a finding and see which declaration affected the result. Keep what the terminal can do distinct from what the user wants enabled.
 2. **Use both the environment and live queries.** Accept any relevant information available in a terminal session, including stream properties, terminal descriptions, host APIs and caller observations. A program with no way to read replies must still be able to use the evidence it has.
@@ -37,7 +47,7 @@ Start with these families and extend them as we find needs in real applications.
 
 Ship 0.x releases immediately, with no guarantee of API stability or backwards compatibility. Bump the minor version for every behaviour change, including a fix that changes a detection result. Bump the patch version for all other changes. Publish to npm only from a commit tagged on `origin`. **Do not publish 1.0 until the project owner explicitly authorises it.**
 
-## What to investigate before designing the API
+## Continuing investigations
 
 Start at a real call site. Follow one feature from the evidence available to the program through the library's answer to the effect the user sees. Record where the application has to add a check, correct an answer or work around a missing capability.
 

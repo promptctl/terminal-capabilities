@@ -1,8 +1,25 @@
 # Initial implementation backlog
 
-The first useful result is an explainable link decision on stderr while stdout is piped. The first serious test of the architecture is the same decision through a multiplexer, alongside a live mode query sharing an application's input. Build those paths before expanding the catalogue. Each item can be implemented and verified independently once its listed dependencies exist.
+The first [retained study](../research/findings.md) covers a detached pane. The next milestone is a second independent investigation that another contributor can reproduce and challenge without a library build. The research work below takes priority. A useful API can follow from it and can change independently.
 
 These are work items for implementation. They do not impose a feature threshold for publishing. Follow [PROJECT.md](../PROJECT.md#releases) from the first change. Ship 0.x immediately. Behaviour changes, including corrected detection, bump the minor version. All other changes bump the patch version. Publish only a commit tagged on origin. No stability or compatibility guarantee applies before 1.0, which requires explicit approval from the project owner.
+
+## R. Publish a repeatable investigation
+
+The [question register](../research/questions.md) and [procedure](../research/README.md) are the starting points. R1–R2 develop the process, R3–R4 the questions, R5–R6 the instruments and R7–R8 the evidence and findings. Each produces a reviewable contribution of its own.
+
+| ID | Deliverable | Needs | Acceptance test |
+| --- | --- | --- | --- |
+| R1 | A procedure for comparing terminal effects across paths | — | Specify direct and layered controls, competing outcomes, invalid runs, cleanup and independent checks for bytes, grid state and GUI activation. A second observer can follow it from the text. |
+| R2 | Independent replication and correction procedure | R1 | Reproduce F01 with a separate observer. Exercise a failed control and a conflicting interpretation. Show how to narrow or withdraw a finding and identify affected consumers while retaining prior records. |
+| R3 | Extend and review the question register against caller needs | — | Map the case studies and outstanding gaps to questions. Record why each was selected, deferred or split and what would distinguish competing answers. Preserve previous revisions. |
+| R4 | Register the next hyperlink and style comparisons | R3, R1 | Specify Q02.1 and Q03.1 scope, observable outcomes and controls before collecting new data. Distinguish retained text, style, link target and actual activation. |
+| R5 | Reproducible direct and layered capture tools | R4 | Record fresh controls, both tmux feature sets and Screen with build, path, timing, configuration and cleanup. Prevent partial runs and sensitive inputs from entering usable evidence. |
+| R6 | Independent replay and visual checks | R5 | Reproduce grid attributes and URI scope without the detector. Exercise rewritten, missing, malformed and misinterpreted output. Require a separate host observation for activation. |
+| R7 | Publish the comparative evidence and scoped findings | R6, R2 | Retain original runs, provenance, failed controls and contrary outcomes. Derive conclusions per operation and build. A reader can rerun the analysis without the package. |
+| R8 | An independent comparison report and traceable evidence index | R7 | Generate a report using only the published questions, methods and evidence. Trace a finding back to individual records and forward to every derived claim. Exercise a correction with no public API change. |
+
+**Completion standard for research.** Identify the question and method revisions, changed artefact, independent check, remaining gap and reproduction instructions. Retain the observations needed to audit each inference. A well-supported inconclusive result is admissible. No npm release or product change is required to complete a research contribution.
 
 ## A. Get a useful answer with no I/O
 
@@ -10,7 +27,7 @@ These are work items for implementation. They do not impose a feature threshold 
 | --- | --- | --- | --- |
 | A1 | Package boundary, import tests and release checks | — | Install the packed artifact on Node 20 and a current Node release. Import it in a browser realm with no process and guarded globals. Assert no reads, listeners, timers or writes at import, no Node built-ins in any published entry and zero runtime dependencies. Dry-run a refusal for an untagged commit. |
 | A2 | Immutable target observations and typed reasons | A1 | Supply separate stdout and stderr descriptors plus absent, empty and set variables. Facts stay bound to their target. Mutating the input later cannot change an existing answer. Every result has a nonempty reason and evidence source, including missing inputs. |
-| A3 | Source-backed catalogue and version comparison | A2 | Represent the three [checked version boundaries](03-paths-and-versions.md), unparseable versions, VTE packed and dotted forms, a tmux letter suffix and dated WezTerm builds. Detect conflicting overlap and reject unsourced facts. No unsupported range widening. |
+| A3 | Source-backed catalogue and version comparison | A2, R8 | Trace each applied rule to a scoped finding. Represent the three [checked version boundaries](03-paths-and-versions.md), unparseable versions, VTE packed and dotted forms, a tmux letter suffix and dated WezTerm builds. Detect conflicting overlap and reject unsourced facts. No unsupported range widening. |
 | A4 | Synchronous `check` and snapshot for OSC 8 | A2, A3 | The [CLI example](07-architecture.md) runs against the package. Exercise the baseline, split output, unknown version, unknown path and a declared browser endpoint. Return a candidate or a fallback with the decisive reason. No I/O even for an unknown result. |
 | A5 | Colour, interaction, Unicode hints and preference resolution | A4 | Convert [the environment rows](02-experiments.md) into a compatibility corpus. Assert the [chosen policy](06-policy.md), including documented deviations from existing detectors. Machine output stays plain. Colour preference cannot switch on motion, links or raw input. |
 | A6 | Diagnostic view and explicit corrections | A4 | Display the original evidence, corrected subject, rule, policy and rejected alternatives for the same call. Demonstrate a caller correction without changing the underlying observations. Redaction tests reject raw session IDs, URLs and environment dumps. |
@@ -42,9 +59,10 @@ These are work items for implementation. They do not impose a feature threshold 
 | C5 | Images | B2, B6, C2 | Compare Sixel, kitty and iTerm2, including a rejected medium over SSH. Check placement, resizing, deletion and fallback to text. No implicit file transfer. |
 | C6 | Window state, attention and shell integration | B2, B6 | Distinguish title and restore, cursor and pointer, tab controls, badges, status and shell boundaries. Progress must not accidentally become a notification. A notification with actions requires a return route and cleanup. |
 | C7 | Sensitive operations | B2, B4 | Separate clipboard write, read, denial and ambiguous empty data. Routine detection neither requests nor stores clipboard data. In an isolated authorised fixture validate effect, rejection and cleanup. |
-| C8 | Portability and adoption trials | B7, C1 | Run the [platform comparisons](08-validation.md) including native Linux vs WSL, actual GUI hosts, SSH, Zellij, containers and browser integrations. Port one short CLI, one event-loop renderer and one multi-client host as development fixtures. Record every retained workaround. |
+| C8.1–6 | Independent platform studies | R5 | Run the [platform comparisons](08-validation.md) including native Linux vs WSL, actual GUI hosts, SSH, Zellij, containers and browser integrations. Preserve comparable observations even if the package is unavailable. |
+| C8.7–9 | Library adoption trials | B7, C1 | Port one short CLI, one event-loop renderer and one multi-client host as development fixtures. Record every retained workaround and link uncovered needs to the question register. |
 
-Start A1–A4 in order. Once A4 works, A5, A6 and B1 can proceed independently. B3 needs only A2 and can start early. C items expand the evidence base as their prerequisites land. Reorder them by the frequency and severity of observed gaps.
+Start R1 and R3 independently. A1 and A2 can proceed alongside them. B3 needs only A2. Once A4 works, A5, A6 and B1 can proceed independently. Platform studies can start with R5. The adoption trials test the library later. Reorder work by the frequency and severity of observed gaps.
 
 ## Completion standard for every behaviour change
 

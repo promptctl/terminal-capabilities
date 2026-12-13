@@ -1,5 +1,7 @@
 # Three experiments that change the design
 
+The [question register](../research/questions.md) identifies which comparisons to repeat. The [new background study](../research/findings.md) independently repeated the detached-pane comparison with preserved machine-readable records on 13 December. The tables below remain the original lab notes.
+
 These observations come from isolated processes on macOS 27.2.1 (26B131), arm64, 12 December 2026. Only the environment and PTY tests used a real OS terminal interface. The parser ran headlessly. No desktop click, font, clipboard permission or Windows result is inferred from it.
 
 ## 1. The same stderr, four different answers

@@ -1,6 +1,17 @@
 # Terminal capability research and preliminary design
 
-**Evaluate one operation on one output path.** Give the caller an immediate recommendation, the evidence behind it and a way to refine it. [The investigation](01-current-practice.md) follows the 17 consumers in the project brief plus fzf and k9s, from a command printing a link to a full-screen editor negotiating input.
+**The project delivers questions, a repeatable process, tools that implement it and the evidence it produces.** A terminal maintainer can use those results to find a regression. A library author can turn the same findings into a recommendation. The process remains useful if the entire proposed API is replaced.
+
+## Follow one investigation
+
+| Deliverable | Start here | What you can do |
+| --- | --- | --- |
+| Questions | [Q01.1 and the question register](../research/questions.md) | Find the competing explanations and the observation that could separate them. |
+| Process | [M01.1 and the research method](../research/README.md) | Repeat the comparison with an independently written instrument. |
+| Implementation | [Recorder](../research/capture.py), [offline reader](../research/replay.py) and [counterexamples](../research/test_replay.py) | Collect another run or challenge the interpretation with no dependency on the library. |
+| Evidence and results | [E01](../research/evidence/E01.json), [E02](../research/evidence/E02.json) and [finding F01](../research/findings.md) | Inspect exact bytes, compare both runs and see which conclusions remain out of reach. |
+
+Run `python3 -I research/replay.py research/evidence/E01.json` from the checkout. The retained data show a configured pane answering a background query with no display attached. The same bytes can support a regression report today and a rule in a future detector.
 
 ## Three answers to the opening questions in [PROJECT.md](../PROJECT.md)
 
@@ -12,6 +23,8 @@
 
 ## From evidence to design
 
+[The current practice study](01-current-practice.md) follows the 17 consumers in the project brief plus fzf and k9s. Their workarounds supply research questions. The proposed library is one downstream response to those needs.
+
 | Read | Use it to understand |
 | --- | --- |
 | [1. Current practice](01-current-practice.md) | Where applications rely on libraries, add rules, or correct mistakes |
@@ -22,10 +35,10 @@
 | [6. Policy](06-policy.md) | Where projects disagree and the proposed defaults for weak or conflicting evidence |
 | [7. Architecture](07-architecture.md) | How a CLI and an interactive renderer can use the same evaluator |
 | [8. Validation](08-validation.md) | Which results are measured, which come from sources and which need a real host |
-| [9. Implementation backlog](09-backlog.md) | How to build and test the design in 21 work items with dependencies and acceptance criteria |
+| [9. Implementation backlog](09-backlog.md) | How to extend the studies and build consumers of their findings |
 
-Start with a synchronous, browser-safe check for the stderr link. Keep support, current state, reachability, permission and preference separate so the explanation survives a change of policy. A renderer can supply more observations and request bounded probes through its existing input loop. Each reply produces a new snapshot. The application retains control of rendering.
+**Next research milestone.** Repeat the approach for [Q02.1](../research/questions.md). Can an independent reader distinguish the survival of a rewritten hyperlink from plain text, and what further evidence would establish that it can be clicked? Register the comparison before collecting the next set of captures.
 
-**The first assumption to test** is whether two libraries can share that loop without stealing keystrokes or leaking late replies. Try both a host that already parses replies and one that supplies raw bytes. Keep the synchronous path useful when either host cannot safely probe.
+**Library application.** A synchronous stderr link check can use those findings while preserving caller policy. An interactive renderer can request more evidence. Test whether two libraries can share an input owner without stealing keystrokes or leaking late replies.
 
-This is a preliminary design. The local measurements cover macOS PTYs, tmux, Screen and a headless terminal. The Windows, WSL, native Linux, browser, remote and GUI comparisons include source findings and a plan for live checks. The proposed API, preference order and time budgets remain subject to those tests.
+Local measurements cover macOS PTYs, tmux, Screen and a headless terminal. Only the detached background study has a complete executable comparison and retained records so far. Windows, WSL, native Linux, browser, remote and GUI comparisons still need live checks. The API, preference order and time budgets are provisional.

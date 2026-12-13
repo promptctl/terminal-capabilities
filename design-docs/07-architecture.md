@@ -1,5 +1,33 @@
 # Preliminary architecture
 
+## What survives a new API
+
+The project owns a [question register](../research/questions.md), [methods and instruments](../research/README.md), retained records and [findings](../research/findings.md). The boundaries between them allow a new instrument to repeat an old study and a new reader to challenge an old conclusion. We can replace the consumer without changing any of these inputs.
+
+```text
+question revision + method revision
+                ↓
+        independent instrument → retained run + provenance
+                                        ↓
+                     review and interpretation ← counterexamples
+                                        ↓
+                                scoped finding
+                          ↙                      ↘
+              comparison report           catalogue rule
+                                              ↓
+                       live observations → evaluator ← caller policy
+                                              ↓
+                                      library advice
+```
+
+**Preserve the distinctions.** A retained run records what happened under specified conditions. A finding cites runs or sources and limits the inference. A catalogue rule declares the subjects, builds and conditions where a consumer applies that finding. A live observation is private to the caller. It does not become a research record automatically. A recommendation combines those inputs with intent and failure cost.
+
+**Example.** F01 supports the claim that an unattached tmux 3.8a pane can answer OSC 11 under the tested settings. A comparison report can show the two replies. A future library can use the finding to avoid attributing a pane sample to all clients. Neither consumer can infer the background of an unknown display. A different result on a later build adds evidence to review, without modifying E01 or E02.
+
+**Independence test.** Remove the runtime package. A reader must still be able to locate the question, examine the procedure, replay the records and publish a narrower finding. In the opposite direction, a browser consumer should need only the applicable facts and their references. It never imports the recorder, runs research procedures or bundles the raw corpus. A finding withdrawn after review must be traceable to every rule that used it.
+
+## One possible library
+
 Two callers should get the same explanation from the same evidence. A CLI needs an answer before its first write. A renderer can keep working while better evidence arrives. **Make the result a pure function of a target, observations, the fact catalogue and policy.** A session owns the changing inputs to that function.
 
 These are proposed TypeScript call sites and a narrow contract to exercise the design. There is no package implementation yet. The examples use the same vocabulary as the [policy](06-policy.md) and [probe lifecycle](04-queries.md).
@@ -166,7 +194,7 @@ Use stable operation keys independent of encodings. A notification might have se
 | Record | Minimum information | Example |
 | --- | --- | --- |
 | Observation | Stable ID, target, generation, subject, typed value, method, source, freshness and scope | Adjacent responder returned status 2 for mode 2004 during exchange 7. |
-| Catalogue rule | Stable ID, operation, encoding, subject match, version predicate, required settings, effect or limitation, source locator and evidence type | [tmux 3.4 source](03-paths-and-versions.md) defines a hyperlink feature. Client support remains a separate predicate. |
+| Catalogue rule | Stable ID, operation, encoding, subject match, version predicate, required settings, effect or limitation, finding reference, source locator and evidence type | [tmux 3.4 source](03-paths-and-versions.md) defines a hyperlink feature. Client support remains a separate predicate. |
 | Candidate | Operation, encoding, requirements, route per client, return path if required, risks and contrary evidence | A native OSC 8 consumer must re-emit a link for the outer client. |
 | Assessment | Support, current state or value when applicable, unknowns, route status, applicable and rejected reasons | Pane understands paste mode but reports it reset. |
 | Recommendation | Use one encoding with a route, or fallback with cause, policy rule and deciding evidence | User disabled colour. Report inferred RGB independently. |
