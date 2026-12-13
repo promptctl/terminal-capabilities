@@ -1,0 +1,247 @@
+{
+  "question": "Q19.1",
+  "method": "M19.1",
+  "utc": "2026-12-13T11:20:59.610310+00:00",
+  "python": "3.15.3",
+  "recorder_sha256": "584d061efac26b44f81206eb99b7b24bf053c60c0e5e52e7bcc225b7a81bae1a",
+  "sources": [
+    {
+      "repo": "chalk/chalk",
+      "ref": "main",
+      "commit": "72110019e147683f60e13fa0ff5c14a0c27cd9fe",
+      "path": "source/index.js",
+      "sha256": "2eb26f8fd8f99228650de7cb5e502b9ab66ad2ffc333145eba86756983e80748"
+    },
+    {
+      "repo": "chalk/chalk",
+      "ref": "main",
+      "commit": "72110019e147683f60e13fa0ff5c14a0c27cd9fe",
+      "path": "package.json",
+      "sha256": "8941c7c8032a4de58f3dd643906ba9dfac2154146c70990c2eb7b0fe954fc8db"
+    },
+    {
+      "repo": "chalk/chalk",
+      "ref": "main",
+      "commit": "72110019e147683f60e13fa0ff5c14a0c27cd9fe",
+      "path": "test/chalk.js",
+      "sha256": "cf6009950e6a7bfa78b8332fdeb395fab365be3a724a5074a2b70d3049a8fe61"
+    },
+    {
+      "repo": "sindresorhus/terminal-link",
+      "ref": "main",
+      "commit": "d72dbd41554e3a9033e76749707a94a93a55562e",
+      "path": "index.js",
+      "sha256": "f2893ed6409d2bab59e05518786bac78aff488b41bbec78e50e686826c551196"
+    },
+    {
+      "repo": "sindresorhus/terminal-link",
+      "ref": "main",
+      "commit": "d72dbd41554e3a9033e76749707a94a93a55562e",
+      "path": "test.js",
+      "sha256": "c7d801bfc087abe51dce07228a23c9e06af86f336cbdae28aacaa2554bc21bda"
+    },
+    {
+      "repo": "sindresorhus/ora",
+      "ref": "main",
+      "commit": "413994cb92cc3e895203ac02dae7aa7b75c01e76",
+      "path": "index.js",
+      "sha256": "0942d9c4b9c2a46d3a8655bd874bd0e0204e1f938419f14c3697b9421048ec7f"
+    },
+    {
+      "repo": "sindresorhus/ora",
+      "ref": "main",
+      "commit": "413994cb92cc3e895203ac02dae7aa7b75c01e76",
+      "path": "test.js",
+      "sha256": "bbb00535c856624e2f6e9cb86c8d1f971b095ec79c2eee4c5c939955b4c0fea5"
+    },
+    {
+      "repo": "cli/cli",
+      "ref": "trunk",
+      "commit": "402901daf95f1035868ff9b3ca73ed4e5a9c9e5c",
+      "path": "pkg/iostreams/iostreams.go",
+      "sha256": "cda187154676fd8bbfdb5a1681568cd7fc3ac5cbcddd2db6d2a9949e178f62ac"
+    },
+    {
+      "repo": "BurntSushi/ripgrep",
+      "ref": "master",
+      "commit": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "path": "crates/core/flags/hiargs.rs",
+      "sha256": "0c039ea0b6541ae24a629486048011a033b0af7d52a3ba6d4813ddcd3de8fe6d"
+    },
+    {
+      "repo": "BurntSushi/ripgrep",
+      "ref": "master",
+      "commit": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+      "path": "tests/feature.rs",
+      "sha256": "32d98dd0042312b268a1ffae172a68e3090c89cbc7f4a2329a74755846bdb745"
+    },
+    {
+      "repo": "pypa/pip",
+      "ref": "main",
+      "commit": "4e925389b1d23e9e157e6190e2a700c27434c17f",
+      "path": "src/pip/_internal/utils/logging.py",
+      "sha256": "8464e306e223359c72755eafb38c28c406e190723c2fef6e08ed78382bcf940f"
+    },
+    {
+      "repo": "httpie/cli",
+      "ref": "master",
+      "commit": "5b604c37c6c67e18e7c3e9aee6c88a8c22b98345",
+      "path": "httpie/context.py",
+      "sha256": "e4d2d6d7397158b44341570e27f693bb6e4a4ce57e245af4aef289b9d3957723"
+    },
+    {
+      "repo": "httpie/cli",
+      "ref": "master",
+      "commit": "5b604c37c6c67e18e7c3e9aee6c88a8c22b98345",
+      "path": "tests/test_output.py",
+      "sha256": "a3ac81ed74bf1b216d00ea4f22006f6abb5f2c8a3f117d61214391bd6c01615b"
+    },
+    {
+      "repo": "charmbracelet/bubbletea",
+      "ref": "main",
+      "commit": "919993bda91e21f29e28b646d98bfac722ff72c4",
+      "path": "tea.go",
+      "sha256": "a5c88e3003dc2441d0d1665e42d09394bb11746098a77fe3298562965b023b20"
+    },
+    {
+      "repo": "charmbracelet/lipgloss",
+      "ref": "main",
+      "commit": "22b09d7f356617c2ed6f9fa8a4bdd697c04effef",
+      "path": "writer.go",
+      "sha256": "5424e67a1cd6be62b2cd881bb72f830ca9968cf115a401107340a53821c87505"
+    },
+    {
+      "repo": "charmbracelet/lipgloss",
+      "ref": "v1.1.0",
+      "commit": "f0e45475a64ee60d712b81145172d3739db36a93",
+      "path": "renderer.go",
+      "sha256": "ed1bce08d81c9ba7a7a85c6410a1b7664c8a8a72cfb5cd6311824ac89d77ff18"
+    },
+    {
+      "repo": "rivo/tview",
+      "ref": "master",
+      "commit": "c15b79fa47f27032f26647a75cb5a81720255076",
+      "path": "application.go",
+      "sha256": "aa49d3df5886c01f23558586632971ede20af6af7b8a2e29d980225e090b4c20"
+    },
+    {
+      "repo": "helix-editor/helix",
+      "ref": "master",
+      "commit": "ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4",
+      "path": "helix-tui/src/backend/crossterm.rs",
+      "sha256": "cde031bb73bdc804e85d2946c62712a7fa87ad8d3179ea2eb7b8f0ec88ee1e29"
+    },
+    {
+      "repo": "ratatui/ratatui",
+      "ref": "main",
+      "commit": "f71117211185dc0116bbf69f1ae1fb3b2a6b0c0a",
+      "path": "ratatui-crossterm/src/lib.rs",
+      "sha256": "4a521446405e110822d0e73e790b34c5ede3be0faa7911a9653f2b446a08c743"
+    },
+    {
+      "repo": "ratatui/ratatui",
+      "ref": "main",
+      "commit": "f71117211185dc0116bbf69f1ae1fb3b2a6b0c0a",
+      "path": "ratatui-core/src/backend/test.rs",
+      "sha256": "022eca238ed10dd641fefadc103fc22971689de9976f1a3315aa5010444ceade"
+    },
+    {
+      "repo": "atanunq/viu",
+      "ref": "master",
+      "commit": "5733be5f8b18c54495123725e7f13cc5ec23ee68",
+      "path": "src/app.rs",
+      "sha256": "378fd7115e05fd8ae53b03bf841dfb07924bd535ef797d981bf96fe41b1bb3f9"
+    },
+    {
+      "repo": "atanunq/viuer",
+      "ref": "master",
+      "commit": "b14ce8d4cba739e0db6bb9bf899f025f27ff5c08",
+      "path": "src/lib.rs",
+      "sha256": "6f936d103693d5092362115a822d4c0b5c370ec4fe2b89ca9b87afc389a98945"
+    },
+    {
+      "repo": "openai/codex",
+      "ref": "main",
+      "commit": "b067617d5e9c199c92c0cea85f5bad2bba3dd83c",
+      "path": "codex-rs/cli/src/doctor.rs",
+      "sha256": "bd3cbb89e2f22a764846c771baa6fc0d8702d231295b6094164a027319c6a815"
+    },
+    {
+      "repo": "Textualize/textual",
+      "ref": "main",
+      "commit": "5e5b7ef58b8c5572c13a3ff9027d756623661495",
+      "path": "src/textual/app.py",
+      "sha256": "a1c04e978716b9e36a5e8c81876ac59e2038759c6cfaf92389c8a2a0917009dd"
+    },
+    {
+      "repo": "Textualize/textual",
+      "ref": "main",
+      "commit": "5e5b7ef58b8c5572c13a3ff9027d756623661495",
+      "path": "src/textual/drivers/linux_driver.py",
+      "sha256": "db42ae6006b8bece79ae44baee9e1c1f9ce8e92214d54d8d672516fa53f29ac4"
+    },
+    {
+      "repo": "Textualize/textual",
+      "ref": "main",
+      "commit": "5e5b7ef58b8c5572c13a3ff9027d756623661495",
+      "path": "tests/test_xterm_parser.py",
+      "sha256": "5c57b14486291ee19b974286fd5808041caf9918d32eb6fba447f7830b98f041"
+    },
+    {
+      "repo": "ipython/ipython",
+      "ref": "main",
+      "commit": "65fa4887fa7ae76f87c958202f57b01d635aed61",
+      "path": "IPython/terminal/interactiveshell.py",
+      "sha256": "ee8b9657f08891c5e21b2e2c96bed24a0fa4b8bf19d4132ae655fd9e302bc393"
+    },
+    {
+      "repo": "prompt-toolkit/python-prompt-toolkit",
+      "ref": "main",
+      "commit": "6c7fbc1080dd331a031a2be1f96d4ebc0421f7ea",
+      "path": "src/prompt_toolkit/renderer.py",
+      "sha256": "3c414d3062300d61d74cb5ee1b9182844cb84a14e6ccc01e14e886c20a8c6297"
+    },
+    {
+      "repo": "htop-dev/htop",
+      "ref": "main",
+      "commit": "4cc5576f0b1942e2fbded60901457f45242a4b32",
+      "path": "CRT.c",
+      "sha256": "1b75a0f0faead7a1a62f61e38de4aa95311d1218c4fe26ef0a42b32bae14fa79"
+    },
+    {
+      "repo": "junegunn/fzf",
+      "ref": "master",
+      "commit": "6307f4dd36e7dcc942df3e51749c198259a2c9c7",
+      "path": "src/terminal.go",
+      "sha256": "b18fa4332c6f153abe60af604a36ddb76ab9e3cdaa953aa3fb07d478350d048a"
+    },
+    {
+      "repo": "junegunn/fzf",
+      "ref": "master",
+      "commit": "6307f4dd36e7dcc942df3e51749c198259a2c9c7",
+      "path": "src/tui/tcell.go",
+      "sha256": "fa3fe4a7ac3a764636e59a32c2b353c02fe34db7dc7820fdff350fa3df1df857"
+    },
+    {
+      "repo": "junegunn/fzf",
+      "ref": "master",
+      "commit": "6307f4dd36e7dcc942df3e51749c198259a2c9c7",
+      "path": "src/tui/light.go",
+      "sha256": "d3bfca9a6e2a7128994f19ba881ee29f350637eb6821ad29ee5c319fa52273b2"
+    },
+    {
+      "repo": "derailed/k9s",
+      "ref": "master",
+      "commit": "abdf5a755d45b99df4eaca10cd8257bbea3c0fce",
+      "path": "go.mod",
+      "sha256": "7eb041bd023c93b2a9dd5695053432b175025d2cebaa3d4bc5677c407fe6809c"
+    },
+    {
+      "repo": "derailed/k9s",
+      "ref": "master",
+      "commit": "abdf5a755d45b99df4eaca10cd8257bbea3c0fce",
+      "path": "internal/ui/app.go",
+      "sha256": "c58772a90249cbb567249618673627285a29b1a046016fba09f005fc486fd1a9"
+    }
+  ]
+}
