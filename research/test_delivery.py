@@ -9,7 +9,7 @@ KEYS = b"bc" + PASTE + b"d"
 FULL = b"b" + CPR + KEYS[1:]
 
 
-def fixture():
+def fixture(timeouts=()):
     """One artificial clock. Latencies are 10, 20, ... 190, 201 ms."""
     ns = 0
 
@@ -37,7 +37,7 @@ def fixture():
                 query()
                 data = f"\x1b[1;{i}R".encode()
                 release(i, data)
-                emit("sample", data, 10*i + (i == 20))
+                emit("sample", data, 1000 if i in timeouts else 10*i + (i == 20))
             emit("window")
         else:
             release("keys", b"a")
@@ -91,12 +91,22 @@ class DeliveryTest(unittest.TestCase):
         self.assertIn(">200 ms 0", summary(record)[0])
 
     def test_exclude_missing_and_truncated_from_distribution(self):
-        record = fixture()
+        record = fixture(timeouts=(1, 2))
         first, second, *_ = events(record, "latency", "sample")
         first[2], second[2] = "", "1b5b"
         line = summary(record)[0]
         self.assertIn("n=18", line)
         self.assertIn("missing columns [1], incomplete columns [2]", line)
+
+    def test_short_missing_observation_and_wrong_direct_setup(self):
+        record = fixture()
+        events(record, "latency", "sample")[0][2] = ""
+        with self.assertRaisesRegex(ValueError, "short timing"):
+            summary(record)
+        record = fixture()
+        record["paths"]["direct"]["setup"] = record["paths"]["ssh"]["setup"]
+        with self.assertRaisesRegex(ValueError, "unexpected direct"):
+            summary(record)
 
     def test_split_reads_preserve_the_view(self):
         record = fixture()

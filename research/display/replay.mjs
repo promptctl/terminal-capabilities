@@ -33,12 +33,19 @@ function scope(targets) {
   return targets.slice(4, 9).every(target => target === uri) ? 'scoped' : 'partial'
 }
 
-export async function inspect({path, bytes}) {
+export async function inspect({path, bytes, marker}) {
   const terminal = new headless.Terminal({cols: 80, rows: 24, allowProposedApi: true})
   try {
     await new Promise(done => terminal.write(bytes, done))
     const line = terminal.buffer.active.getLine(0)
     const text = line.translateToString(true)
+    if (marker) {
+      assert.equal(terminal.buffer.active.getLine(1).translateToString(true), marker, path + ' wrong marker')
+      if (marker.startsWith('WIPE')) {
+        assert.equal(text, '', path + ' stale first row')
+        return
+      }
+    }
     assert.equal(text, 'PUC[there]END', path + ' incomplete row')
     const cells = Array.from(text, (_, index) => line.getCell(index))
     // xterm 6 stores a URL index in private extended attributes. Other attributes can set that flag too.

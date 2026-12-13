@@ -43,8 +43,8 @@ class Transcript:
 
     def release(self, source, payload):
         when = self.check(f"release.{source}", payload)
-        self.check("master.write", payload)
-        return when
+        written = self.check("master.write", payload)
+        return when, written
 
     def window(self):
         start = self.check("window")
@@ -72,12 +72,13 @@ def latency(events):
     for column in range(1, 21):
         expected = f"\x1b[1;{column}R".encode()
         start, _ = log.query()
-        log.release(column, expected)
+        _, written = log.release(column, expected)
         end, data = log.take("sample")
         actual = bytes.fromhex(data)
         if actual == expected:
             times.append(end - start)
         elif expected.startswith(actual):
+            require(end - written >= 1_000_000_000, "short timing observation")
             (incomplete if actual else missing).append(column)
         else:
             raise ValueError(f"column {column} unexpected bytes {data}")
@@ -123,11 +124,11 @@ def handoff(events, case):
     else:
         _, second = log.query()
         if case == "held":
-            release = log.release(1, packet)
+            release, _ = log.release(1, packet)
             delay = (f"request 1 at endpoint to held release {(release - first) / 1e6:.6f} ms "
                      f"({(release - cancel) / 1e6:.6f} ms after cancel)")
         else:
-            release = log.release(2, packet)
+            release, _ = log.release(2, packet)
             delay = f"request 2 at endpoint to fresh release {(release - second) / 1e6:.6f} ms"
     actual = log.window()
     log.finish(2)
@@ -142,7 +143,9 @@ def summary(record) -> list[str]:
     previous = 0
     for name in ("direct", "ssh"):
         path = record["paths"][name]
-        if name == "ssh":
+        if name == "direct":
+            require(path["setup"] == {}, "unexpected direct transport")
+        else:
             setup = path["setup"]
             require(setup["subsystem"] == "cpr" and setup["socket"] == "AF_UNIX"
                     and setup["cipher"] and setup["return_cipher"] and setup["closed"] is True,

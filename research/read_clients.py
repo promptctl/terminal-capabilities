@@ -1,4 +1,4 @@
-"""M08.1. Verify the ordered tmux controls, then interpret pane bytes offline."""
+"""Verify the ordered tmux controls, then interpret pane bytes offline."""
 import hashlib
 import json
 import sys
@@ -34,13 +34,22 @@ def observe(event):
 def summary(record, source):
     """source is the E04 file whose exact input is replayed on the shared pane."""
     require("failure" not in record, "Excluded run")
-    require(record["method"] == "M08.1" and record["question"] == "Q08.1", "Wrong study")
+    require(record["method"] in ("M08.1", "M08.2") and record["question"] == "Q08.1", "Wrong study")
+    fixed = record["method"] == "M08.2"
+    initial_gate = "on" if fixed else "off"
+    require(record["config"].splitlines() == ["set -g status off", "set -g set-titles off",
+                                               f"set -g allow-passthrough {initial_gate}"], "Config")
     require(record["discovery_replies"] is False, "Uncontrolled discovery")
     require(hashlib.sha256(source).hexdigest() == record["stimulus_sha256"], "Wrong E04")
     stimulus = bytes.fromhex(json.loads(source)["stimulus_hex"])
     events = iter(record["events"])
     last = 0
-    rows = [f"{record['tmux']} · 80×24 shared pane"]
+    rows = [f"{record['method']} · {record['tmux']} · 80×24 shared pane"]
+    if fixed:
+        require(record["server_observed"] is True and record["pane_term"]
+                and len(bytes.fromhex(record["terminfo_sha256"])) == 32, "Missing setup")
+    else:
+        rows.append("Historical run · session lookup failed, server exit unverified")
 
     def take(kind, **expected):
         nonlocal last
@@ -57,7 +66,12 @@ def summary(record, source):
         require(set(clients) == set(names), f"Expected clients {names}")
         for name, client in clients.items():
             require(client["grid"] == [80, 24] and client["term"] == "xterm-256color", name)
-            require(all(client["features"]), f"Unknown features on {name}")
+            features = client["features"]
+            require(isinstance(features, list) and features
+                    and all(isinstance(f, str) and f for f in features), f"Unknown features on {name}")
+            relevant = set(FEATURES.split(","))
+            if set(features) & relevant != (set() if name == "B" else relevant):
+                rows.append(f"{name} · effective features differ from intended contrast")
         rows.append(f"{gate} · " + " · ".join(n + " " + ",".join(clients[n]["features"]) for n in names))
 
     def frame(names, label, payload):
@@ -97,9 +111,11 @@ def summary(record, source):
 
     # [LAW:verifiable-goals] Establish the sender and timing from the schedule, never the reply.
     take("attach", client="B", features="")
-    paint("B", "off", "ONE")
+    paint("B", initial_gate, "ONE")
     take("attach", client="A", features=FEATURES)
-    paint("BA", "off", "TWO")
+    paint("BA", initial_gate, "TWO")
+    if fixed:
+        membership("BA", "off")
     probe("BA", "NATIVE", QUERY)
     probe("BA", "BLOCKED", WRAPPED)
     membership("BA", "on")
@@ -111,8 +127,8 @@ def summary(record, source):
     detach("B")
     paint("A", "on", "THREE")
     queued = observe(take("read", label="queued"))
-    require(pending == len(queued) and pending > 0, "Unverified queue at departure")
-    rows.append(f"B · {pending} pending before departure")
+    require(pending > 0, "Unverified queue at departure")
+    rows.append(f"B · {pending} pending before departure · {len(queued)} read afterwards")
     take("attach", client="C", features=FEATURES)
     paint("AC", "on", "FOUR")
     take("inject", client="A", hex=ANSWER.hex())
@@ -123,7 +139,10 @@ def summary(record, source):
     fresh = observe(take("read", label="fresh"))
     for name in ("C", "A"):
         detach(name)
-    take("cleanup", pane_restored=True, session_gone=True)
+    if fixed:
+        take("cleanup", pane_restored=True, server_exited=True)
+    else:
+        take("cleanup", pane_restored=True, session_gone=True)
     require(next(events, None) is None, "Unexpected trailing events")
     for case, data in (("queued B", queued), ("held A", held), ("fresh C", fresh)):
         rows.append(f"{case} · {classify(data)} · {data.hex() or 'empty'}")
@@ -132,4 +151,5 @@ def summary(record, source):
 
 if __name__ == "__main__":
     source = Path(__file__).with_name("evidence") / "E04.json"
-    print("\n".join(summary(json.loads(Path(sys.argv[1]).read_text()), source.read_bytes())))
+    raw = sys.stdin.buffer.read() if sys.argv[1] == "-" else Path(sys.argv[1]).read_bytes()
+    print("\n".join(summary(json.loads(raw), source.read_bytes())))

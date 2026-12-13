@@ -46,3 +46,22 @@ class Clients(unittest.TestCase):
         forward["clients"]["A"]["hex"] = b"FORWARD".hex()
         with self.assertRaisesRegex(ValueError, "outward request"):
             summary(record, SOURCE)
+
+    def test_verified_queue_can_be_lost_and_effective_features_can_change(self):
+        record = json.loads((ROOT / "evidence/E14.json").read_bytes())
+        next(e for e in record["events"] if e.get("label") == "queued")["hex"] = ""
+        client = next(e for e in record["events"] if e["kind"] == "membership")["clients"]["B"]
+        client["features"].append("hyperlinks")
+        lines = "\n".join(summary(record, SOURCE))
+        self.assertIn("9 pending before departure · 0 read afterwards", lines)
+        self.assertIn("queued B · silent", lines)
+        self.assertIn("effective features differ", lines)
+        client["features"] = []
+        with self.assertRaisesRegex(ValueError, "Unknown features"):
+            summary(record, SOURCE)
+
+    def test_process_exit_is_required_in_the_fixed_gate_study(self):
+        record = json.loads((ROOT / "evidence/E14.json").read_bytes())
+        record["events"][-1]["server_exited"] = False
+        with self.assertRaisesRegex(ValueError, "server_exited"):
+            summary(record, SOURCE)

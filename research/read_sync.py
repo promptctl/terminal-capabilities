@@ -52,10 +52,17 @@ def inspect(events, update):
 
 
 def summary(record):
-    if ((record["question"], record["method"]) != ("Q06.1", "M06.1")
+    if ("failure" in record or (record["question"], record["method"]) != ("Q06.1", "M06.1")
             or record["grid"] != [80, 24] or record["engine"] != "6.0.0"):
         raise ValueError("Wrong sync fixture")
     plain = inspect(record["baseline"], False)
     if plain != "complete before close":
         raise ValueError(f"Baseline CPR control failed, {plain}")
     return [f"Headless 6.0.0 · reset {plain} · synchronised {inspect(record['update'], True)}"]
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+    from pathlib import Path
+    print(*summary(json.loads(Path(sys.argv[1]).read_text())), sep="\n")

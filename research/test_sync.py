@@ -1,7 +1,7 @@
 """Synthetic schedules, independent of xterm's callback implementation."""
 import unittest
 
-from read_sync import inspect
+from read_sync import inspect, summary
 
 
 def schedule(before="", after="", state="1"):
@@ -28,6 +28,8 @@ class Generation(unittest.TestCase):
         self.assertEqual(inspect(schedule(), True), "unanswered through disposal")
 
     def test_failed_controls(self):
+        with self.assertRaisesRegex(ValueError, "Wrong sync fixture"):
+            summary({"failure": "Error"})
         premature = schedule()
         premature[2], premature[3] = premature[3], premature[2]
         premature[2]["ns"], premature[3]["ns"] = 2, 3

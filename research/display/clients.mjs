@@ -1,5 +1,7 @@
-// M08.1. Reconstruct each display from its own history, including startup and repaint.
+// Reconstruct each display from its own history, including startup and repaint.
 import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
 import {readFileSync} from 'node:fs'
 import {frames, inspect} from './replay.mjs'
 
@@ -14,10 +16,11 @@ export async function compare(events, control) {
       const chunk = Buffer.from(event.clients[name].hex, 'hex')
       assert.ok(chunk.includes(event.label), name + ' missing barrier')
       chunks.push(chunk)
-      if (event.label.startsWith('SHOW')) {
-        const path = event.label + ' ' + name
-        assert.ok(chunk.includes(']END'), path + ' missing new row')
-        const row = await inspect({path, bytes: Buffer.concat(chunks)})
+      const marker = event.label
+      if (marker.startsWith('SHOW') || marker.startsWith('WIPE')) {
+        const path = marker + ' ' + name
+        const row = await inspect({path, bytes: Buffer.concat(chunks), marker})
+        if (marker.startsWith('WIPE')) continue
         assert.ok(row.controls, path + ' failed control cells')
         results.push(row)
       }
@@ -29,7 +32,11 @@ export async function compare(events, control) {
 }
 
 if (import.meta.main) {
-  const record = JSON.parse(readFileSync(process.argv[2]))
+  const bytes = readFileSync(process.argv[2])
+  const reader = fileURLToPath(new URL('../read_clients.py', import.meta.url))
+  // Check the same bytes against the full schedule before interpreting cells.
+  execFileSync('python3', ['-I', reader, '-'], {input: bytes})
+  const record = JSON.parse(bytes)
   const direct = frames(JSON.parse(readFileSync(new URL('../evidence/E04.json', import.meta.url))))[0]
   for (const result of await compare(record.events, direct)) console.log(JSON.stringify(result))
 }

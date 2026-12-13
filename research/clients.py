@@ -1,4 +1,4 @@
-"""M08.1. One private tmux pane, independent client PTYs and a separate control socket."""
+"""M08.2. One private tmux pane, independent client PTYs and a separate control socket."""
 import array
 import fcntl
 import hashlib
@@ -58,7 +58,7 @@ def pane(path):
         before = termios.tcgetattr(0)
         try:
             tty.setraw(0)
-            channel.sendall(b"ready\n")
+            channel.sendall(json.dumps({"pane_term": os.environ["TERM"]}).encode() + b"\n")
             for line in channel.makefile("rb"):
                 op = line.strip()
                 if op == b"stop":
@@ -117,9 +117,26 @@ class Client:
         return dict(exit=code, changed=changed, lflag_delta=lflag_delta, restored=restored)
 
 
+def running(pid):
+    # Signal 0 checks existence without delivering a signal. Never log the PID.
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    return True
+
+
+def wait_for_exit(pid):
+    deadline = time.monotonic() + 4
+    while running(pid):
+        if time.monotonic() >= deadline:
+            raise RuntimeError("Private server still running")
+        time.sleep(0.01)
+
+
 def study(folder, stack, record):
     env = {"PATH": os.environ["PATH"], "HOME": str(folder), "TERM": "xterm-256color"}
-    config = "set -g status off\nset -g set-titles off\nset -g allow-passthrough off\n"
+    config = "set -g status off\nset -g set-titles off\nset -g allow-passthrough on\n"
     (folder / "conf").write_text(config)
     base = ["tmux", "-S", str(folder / "t"), "-f", str(folder / "conf")]
 
@@ -133,12 +150,30 @@ def study(folder, stack, record):
     listener.settimeout(5)
     tmux("new-session", "-d", "-x", "80", "-y", "24", "-s", "lab",
          sys.executable, "-I", str(HERE), "--pane", str(folder / "p"))
-    stack.callback(tmux, "kill-session", "-t", "lab", check=False)
+    server = None
+
+    def cleanup():
+        if server is None or running(server):
+            result = tmux("kill-session", "-t", "lab", check=False)
+            if server is None or (result.returncode and running(server)):
+                result.check_returncode()
+            if server is not None:
+                wait_for_exit(server)
+
+    stack.callback(cleanup)
+    server = int(tmux("display-message", "-p", "#{pid}").stdout)
+    if server <= 1 or not running(server):
+        raise RuntimeError("Cannot identify the private server")
+    record["server_observed"] = True
     channel = stack.enter_context(listener.accept()[0])
     channel.settimeout(5)
     reader = stack.enter_context(channel.makefile("rb"))
-    if reader.readline() != b"ready\n":
-        raise RuntimeError("Pane not ready")
+    record["pane_term"] = json.loads(reader.readline())["pane_term"]
+    info = subprocess.check_output(["infocmp", "-x", env["TERM"]], env=env, timeout=4)
+    entry = b"\n".join(line for line in info.splitlines() if not line.startswith(b"#"))
+    if not entry.startswith(env["TERM"].encode()):
+        raise RuntimeError("Missing outer terminfo")
+    record["terminfo_sha256"] = hashlib.sha256(entry).hexdigest()
 
     def ask(action):
         channel.sendall(action.encode() + b"\n")
@@ -222,6 +257,8 @@ def study(folder, stack, record):
     paint("ONE")
     attach("A", "hyperlinks,usstyle")
     paint("TWO")
+    tmux("set-option", "-w", "allow-passthrough", "off")
+    membership()
     probe("NATIVE", QUERY)
     probe("BLOCKED", WRAPPED)
     tmux("set-option", "-w", "allow-passthrough", "on")
@@ -254,21 +291,17 @@ def study(folder, stack, record):
     detach("C")
     detach("A")
     restored = ask("stop")["restored"]
-    deadline = time.monotonic() + 4
-    while tmux("has-session", "-t", "lab", check=False).returncode == 0:
-        if time.monotonic() >= deadline:
-            raise RuntimeError("Private session still exists")
-        time.sleep(0.01)
+    wait_for_exit(server)
     if not restored:
         raise RuntimeError("Pane termios did not restore")
-    log("cleanup", pane_restored=restored, session_gone=True)
+    log("cleanup", pane_restored=restored, server_exited=True)
 
 
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--pane":
         pane(sys.argv[2])
     elif len(sys.argv) == 1:
-        record = dict(method="M08.1", question="Q08.1", utc=datetime.now(timezone.utc).isoformat(),
+        record = dict(method="M08.2", question="Q08.1", utc=datetime.now(timezone.utc).isoformat(),
                       system=platform.system(), release=platform.release(), arch=platform.machine(),
                       python=platform.python_version(), macos=platform.mac_ver()[0],
                       tmux=subprocess.check_output(["tmux", "-V"], text=True).strip(),
