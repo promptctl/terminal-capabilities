@@ -1,0 +1,60 @@
+# How to establish that a capability works
+
+The [research process](../research/README.md) applies even when there is no proposed library behaviour to test. Review the question, method, instrument and inference independently. The [retained studies](../research/findings.md) include both failed controls and scoped results. This chapter explains how to choose an independent observation and how to use findings to evaluate a library.
+
+The test oracle for a detection rule must come from outside that rule. A screenshot can show an underline and cannot prove that the previous keyboard mode was restored. A transcript can prove a reply arrived and cannot prove an OS showed a notification. Choose the observation that would disprove the claim.
+
+[Contour's terminal comparison](https://github.com/contour-terminal/terminal-comparison/blob/master/REPORT.md) gives a useful example. Its automated underline checks ask XTGETTCAP. The report lists VTE, Konsole and Alacritty as terminals that render styled underlines even though they did not answer the capability query in those tests. Preserve both findings.
+
+## Independent evidence, from cheapest to most specific
+
+| Method | Suitable assertion | What it cannot prove |
+| --- | --- | --- |
+| Pure fixtures from source examples and reported failures | Precedence, version parsing, scope, conflicting evidence, route construction and reproducible explanations | That a terminal implements a documented operation |
+| Replay of captured, redacted bytes through a fake clock and an input dispatcher | Framing, splitting, matching, deadlines, cleanup and the exact unrelated bytes returned | A new terminal or proxy accepts the request |
+| PTY plus actual program or multiplexer | What the child sees, mode changes, descriptor behaviour, transformed bytes at each boundary | What a graphical frontend drew or a service delivered |
+| Independent emulator with inspectable grid | Cells, wraps, cursor, style, hyperlink metadata and mode transitions for that implementation | Another emulator's behaviour, font shaping, permissions or UI handlers |
+| Named host and version with a purpose-built test | Click destination, rendered appearance, native events, user-facing controls, end-to-end recovery | All versions, user settings or other clients of the same session |
+
+Compare [vttest](https://invisible-island.net/vttest/vttest.html) screens for cursor, erase and scrolling behaviour against the same operations in the development harness. Include a known-good operation and a deliberately absent or disabled one. For newer protocols use the vendor's test program or protocol examples independently of the package encoder. Reduce any disagreement to a small reproducer on that build.
+
+## A record someone else can reproduce
+
+For each run keep a stable case ID and date, provenance of the external expectation, exact application and dependency versions, executable architecture, OS/build, terminal product and engine, profile settings, transport and per-client hop order. Record the descriptor topology, relevant environment keys, database source and entries, initial state, ordered bytes with relative times, result, independent observation, cleanup status and any conflicting fact. Include unobserved fields explicitly when they could change the conclusion.
+
+The [redraw study](../research/findings.md#f02) illustrates the distinction between evidence and inference.
+
+| Observation | What can be checked independently |
+| --- | --- |
+| [E04](../research/evidence/E04.json) | Compare exact client bytes through the suffix, command settings, outer terminal description digest, acknowledgement and client exit. The receiver did not answer discovery. |
+| [Grid replay](../research/display/replay.mjs) | Check all 13 cells from a fresh 80×24 buffer. The target, its scope, underline and inverse are separate assertions. |
+| [E08](../research/evidence/E08.json) | Match the frame and screenshot digests. Verify each label cell and both brackets against the local activation handler. Inspect [appearance](../research/evidence/E08.png) independently. |
+| Remaining uncertainty | Both xterm.js builds share code. An independent renderer or native desktop host could give a different result. |
+
+Use isolated processes, empty test directories and dedicated PTYs. Capture only synthetic labels and deliberately supplied input. Never record full environment dumps, user keystrokes, live clipboard data, session identifiers or remote addresses. Test a sensitive operation with an isolated dummy provider and an explicit operator action. If a prior state cannot be read and safely restored, use a disposable session or skip the effect and record why.
+
+## Coverage plan
+
+Run a short control suite on every target in [the platform study](03-paths-and-versions.md). Start with a direct connection, then vary one factor. Cover high-risk combinations deliberately instead of claiming that a Cartesian product has been tested.
+
+| Priority | Comparison | Decisive observations |
+| --- | --- | --- |
+| 1 | Fresh process with stdout/stderr independently redirected, interactive vs redirected stdin, pager, plain file, CI and forced colour | Byte-clean machine stream, independent link and colour output, no unsolicited reads or terminal queries |
+| 1 | Direct, tmux default vs declared features, Screen, Zellij, then both orders of a nested pair | Exact responder and outward bytes, generated link IDs, fallback on a blocked path, ordinary input preserved |
+| 1 | Two windows or clients of different capabilities, attach and detach with unchanged grid size | Per-client differences, generation change, no old replies or restoration sent to a new client |
+| 1 | Keyboard mode, focus, paste and synchronised update while a query is pending, including abort | No startup deadlock, accidental keystrokes, stuck mode or lingering subscriber |
+| 2 | Native Windows console and Windows Terminal vs the same host with WSL, native Ubuntu vs Ubuntu in WSL | Handle modes, bridge versions, forwarded hints, XTVERSION and mode replies, grid and event differences |
+| 2 | macOS system terminal, iTerm2 and the other listed macOS hosts, plus VTE hosts with settings varied | Visible unknown-query debris, different hyperlink handlers, palette restoration, direction and width |
+| 2 | SSH with and without PTY, minimal container with missing terminfo, extra round-trip delay and jitter | Time to first useful answer, complete and partial outcomes, late input and evidence still available |
+| 2 | Direct xterm.js with a registered handler vs a remote PTY in the listed editor and browser hosts | Engine version, handler invocation, resize propagation, permissions and absence of Node globals |
+| 3 | Images, notifications, badges, shell marks and clipboard in disposable environments | User-visible result, geometry, denial, action delivery, no duplicated events or persistent changes |
+
+**What was actually checked.** [Local results](02-experiments.md) cover split output, variable conflicts, headless state and cursor behaviour, two private multiplexers in both orders and four output captures. [Source comparisons](03-paths-and-versions.md) establish three release boundaries. The two [API examples](07-architecture.md) type-check against the proposed declarations using TypeScript 7.0.2, Node 20 types, strict checking, exact optional properties and unchecked index checks. The type check also rejected a route for unsupported use and a paste encoding for a hyperlink. These were declaration tests. No production package, native Windows/WSL run, live SSH measurements, Zellij run or visual host certification is implied.
+
+## Maintenance and performance
+
+* Begin each new fact with a first-party document, pinned source comparison or independently observed fixture. Record whether it establishes recognition, behaviour or visual outcome. Link counterexamples and keep older supported points when adding a regression.
+* Recheck the nearest available earlier and later releases and the setting that changes the result. If the boundary is unknown, retain point observations rather than invent an open-ended range. When sources disagree, reproduce with a clean profile and isolate engine, distribution build and middleware versions.
+* For passive calls measure cold import, first evaluation, repeated queries against a snapshot and allocations. Assert no access to ambient globals on import, zero writes and zero timers. Compare an isolated one-feature consumer with a full report.
+* For active calls measure time to first usable render separately from time to last reply. Report p50, p95, sample count, timeout rate and late-reply rate by host and local/remote path. Include a silent endpoint and a blocked writer. Test a fake deadline exactly in deterministic tests. Report real scheduler overruns separately. Derive latency defaults from those data before claiming an acceptable wait.
+* Keep compact redacted fixtures in regression tests and link larger visual evidence by immutable reference. An update affecting a recommendation is a behaviour change under [the project release policy](../PROJECT.md#releases).

@@ -1,0 +1,82 @@
+"""Cross-check the published corpus and rehearse a correction without editing the records."""
+import json
+import unittest
+
+from report import ROOT, activation, digest, report, trace
+
+
+def record(key):
+    return json.loads((ROOT / 'evidence' / (key + '.json')).read_text())
+
+
+class ReportTest(unittest.TestCase):
+    def test_published_instruments(self):
+        tools = {'E01': 'capture.py', 'E02': 'capture.py', 'E03': 'replicate.py',
+                 'E04': 'display/capture.py', 'E06': 'responders.py', 'E07': 'display/probe.mjs',
+                 'E08': 'display/activate.mjs', 'E09': 'sources.py', 'E10': 'callers.py'}
+        for key, path in tools.items():
+            item = record(key)
+            self.assertEqual(digest(ROOT / path), item.get('recorder_sha256') or item['instrument_sha256'], key)
+        for path, expected in record('E05')['capture']['sha256'].items():
+            self.assertEqual(digest(ROOT / 'detectors' / path), expected)
+
+    def test_index_and_source_boundaries(self):
+        lines = list(report(ROOT))
+        self.assertIn('Q06.1', next(line for line in lines if line.startswith('No retained')))
+        self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', '\n'.join(lines))
+        for pair, tags in zip(record('E09')['pairs'], [('v0.10.1', 'v0.11.0'), ('3.2a', '3.3'),
+                                                       ('3.3a', '3.4')], strict=True):
+            old, new = pair['versions']
+            self.assertEqual((old['tag'], new['tag']), tags)
+            self.assertTrue(old['hits'] and not any(old['hits'].values()))
+            self.assertEqual(old['hits'].keys(), new['hits'].keys())
+            self.assertTrue(all(new['hits'].values()))
+            for item in (old, new):
+                self.assertIn(item['commit'], (ROOT / 'findings.md').read_text())
+
+    def test_caller_links_resolve_to_recorded_revisions(self):
+        survey = (ROOT.parent / 'design-docs/01-current-practice.md').read_text()
+        sources = record('E10')['sources']
+        self.assertEqual(len(sources), 34)
+        self.assertEqual(len({item['repo'] for item in sources}), 21)
+        for item in sources:
+            self.assertIn('https://github.com/{repo}/blob/{commit}/{path}'.format(**item), survey)
+            self.assertRegex(item['sha256'], '^[a-f0-9]{64}$')
+
+    def test_missing_input_and_supersession(self):
+        # [LAW:verifiable-goals] Synthetic interpretations apply to the same bytes.
+        index = {'broad': (['Q01.1'], ['E01'], 'theme defaults'),
+                 'scoped': (['Q01.1'], ['E01'], 'pane sample')}
+        def exercise(records, changes):
+            return list(trace(index, records, {'Q01.1'}, {'M01.1'}, set(index), changes))
+
+        records = {'E01': record('E01')}
+        self.assertIn('Superseded by scoped. Recheck theme defaults',
+                      exercise(records, {'broad': 'scoped'})[0])
+        with self.assertRaises(KeyError):
+            exercise({}, {})
+        with self.assertRaises(ValueError):
+            exercise(records, {'broad': 'missing'})
+        with self.assertRaises(ValueError):
+            exercise({'E01': dict(records['E01'], method='M01.9')}, {})
+
+    def test_unobserved_and_negative_are_distinct(self):
+        self.assertEqual(activation(None), 'unobserved')
+        row = record('E08')['rows'][1]
+        self.assertEqual(activation(row), '0/5 exact, 0 other')
+        row['activations'][-1] = ['https://example.org']
+        with self.assertRaises(ValueError):
+            activation(row)
+
+    def test_elapsed_windows_and_cleanup(self):
+        cases = record('E06')['cases']
+        self.assertEqual(len(cases), 4)
+        for case in cases:
+            self.assertTrue(case['setup']['cleanup_verified'])
+            self.assertTrue(case['child']['restored'])
+            self.assertTrue(case['child']['tty_pair'])
+            self.assertEqual(len(case['child']['probes']), 9)
+            for probe in case['child']['probes']:
+                self.assertEqual(probe['window_ms'], 150)
+                self.assertGreaterEqual(probe['elapsed_ns'], 150_000_000)
+                self.assertEqual(probe['received_bytes'], len(bytes.fromhex(probe['reply_hex'])))

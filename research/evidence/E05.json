@@ -1,0 +1,1030 @@
+{
+  "question": "Q04.1",
+  "method": "M04.1",
+  "capture": {
+    "timestamp": "2026-12-13T11:14:13.269Z",
+    "runtime": "v26.15.0",
+    "python": "Python 3.15.3",
+    "npm": "11.21.3",
+    "platform": "darwin",
+    "release": "27.2.0",
+    "arch": "arm64",
+    "resolved": {
+      "direct": {
+        "supports-color": {
+          "version": "11.0.0",
+          "manifest": "node_modules/supports-color/package.json"
+        },
+        "supports-hyperlinks": {
+          "version": "5.0.0",
+          "manifest": "node_modules/supports-hyperlinks/package.json"
+        },
+        "is-interactive": {
+          "version": "2.0.0",
+          "manifest": "node_modules/is-interactive/package.json"
+        },
+        "is-unicode-supported": {
+          "version": "2.1.0",
+          "manifest": "node_modules/is-unicode-supported/package.json"
+        },
+        "terminal-link": {
+          "version": "5.0.0",
+          "manifest": "node_modules/terminal-link/package.json"
+        }
+      },
+      "terminalLinkDependencies": {
+        "supports-hyperlinks": {
+          "version": "4.6.0",
+          "manifest": "node_modules/terminal-link/node_modules/supports-hyperlinks/package.json"
+        },
+        "supports-color": {
+          "version": "10.2.2",
+          "manifest": "node_modules/terminal-link/node_modules/supports-color/package.json"
+        }
+      }
+    },
+    "sha256": {
+      "package.json": "82905e12de467719708fd598e93f1246d5f6526b2162b9e791ca7d89db8fa76c",
+      "package-lock.json": "0d64f607b571c948696714a4748dab8f1cd90f1893e17f07a7b5eb30443fd42a",
+      "capture.mjs": "42515b52408066d75310bc0a2ede52c58b95f11f07d2fbc1ad8d8117ca65529a",
+      "run_row.py": "ebd8f8710169d49dd20115afe3850031279c17f89710f92bffe69e1e8fcfad96"
+    }
+  },
+  "rows": [
+    {
+      "id": "baseline",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "iTerm.app",
+        "TERM_PROGRAM_VERSION": "3.5.0"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "baseline",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 24,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 24,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "stdout-redirected",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "iTerm.app",
+        "TERM_PROGRAM_VERSION": "3.5.0"
+      },
+      "stdio": [
+        "devnull",
+        "devnull",
+        "pty"
+      ],
+      "measured": {
+        "row": "stdout-redirected",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": false,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": false,
+            "colorLevel": 0,
+            "colorDepthBits": null,
+            "links": false,
+            "interactive": false,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 24,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "no-color",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "iTerm.app",
+        "TERM_PROGRAM_VERSION": "3.5.0",
+        "NO_COLOR": "1"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "no-color",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 1,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 1,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "no-color-force-2",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "iTerm.app",
+        "TERM_PROGRAM_VERSION": "3.5.0",
+        "NO_COLOR": "1",
+        "FORCE_COLOR": "2"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "no-color-force-2",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 2,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": false
+            },
+            "colorLevel": 2,
+            "colorDepthBits": 8,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 2,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": false
+            },
+            "colorLevel": 2,
+            "colorDepthBits": 8,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "force-color-0",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "iTerm.app",
+        "TERM_PROGRAM_VERSION": "3.5.0",
+        "FORCE_COLOR": "0"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "force-color-0",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": false,
+            "colorLevel": 0,
+            "colorDepthBits": 1,
+            "links": false,
+            "interactive": true,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": false,
+            "colorLevel": 0,
+            "colorDepthBits": 1,
+            "links": false,
+            "interactive": true,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "force-color-empty",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "iTerm.app",
+        "TERM_PROGRAM_VERSION": "3.5.0",
+        "FORCE_COLOR": ""
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "force-color-empty",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 4,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 4,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "clicolor-0",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "iTerm.app",
+        "TERM_PROGRAM_VERSION": "3.5.0",
+        "CLICOLOR": "0"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "clicolor-0",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 24,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 24,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "ci-false",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "iTerm.app",
+        "TERM_PROGRAM_VERSION": "3.5.0",
+        "CI": "false"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "ci-false",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": false,
+            "colorLevel": 0,
+            "colorDepthBits": 1,
+            "links": false,
+            "interactive": false,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": false,
+            "colorLevel": 0,
+            "colorDepthBits": 1,
+            "links": false,
+            "interactive": false,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "term-dumb",
+      "env": {
+        "TERM": "dumb"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "term-dumb",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": false,
+            "colorLevel": 0,
+            "colorDepthBits": 1,
+            "links": false,
+            "interactive": false,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": false,
+            "colorLevel": 0,
+            "colorDepthBits": 1,
+            "links": false,
+            "interactive": false,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "term-xterm-only",
+      "env": {
+        "TERM": "xterm-256color"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "term-xterm-only",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 2,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": false
+            },
+            "colorLevel": 2,
+            "colorDepthBits": 8,
+            "links": false,
+            "interactive": true,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 2,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": false
+            },
+            "colorLevel": 2,
+            "colorDepthBits": 8,
+            "links": false,
+            "interactive": true,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "vte-5000",
+      "env": {
+        "TERM": "xterm-256color",
+        "VTE_VERSION": "5000"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "vte-5000",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 2,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": false
+            },
+            "colorLevel": 2,
+            "colorDepthBits": 8,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 2,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": false
+            },
+            "colorLevel": 2,
+            "colorDepthBits": 8,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "vte-0.50.0",
+      "env": {
+        "TERM": "xterm-256color",
+        "VTE_VERSION": "0.50.0"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "vte-0.50.0",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 2,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": false
+            },
+            "colorLevel": 2,
+            "colorDepthBits": 8,
+            "links": false,
+            "interactive": true,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 2,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": false
+            },
+            "colorLevel": 2,
+            "colorDepthBits": 8,
+            "links": false,
+            "interactive": true,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "wezterm",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "WezTerm",
+        "TERM_PROGRAM_VERSION": "0-unstable-2025-02-09"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "wezterm",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 2,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": false
+            },
+            "colorLevel": 2,
+            "colorDepthBits": 8,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 2,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": false
+            },
+            "colorLevel": 2,
+            "colorDepthBits": 8,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "tmux-colorterm",
+      "env": {
+        "TERM": "screen-256color",
+        "TMUX": "/test,123,0",
+        "COLORTERM": "truecolor"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "pty"
+      ],
+      "measured": {
+        "row": "tmux-colorterm",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 24,
+            "links": false,
+            "interactive": true,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          },
+          "stderr": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 24,
+            "links": false,
+            "interactive": true,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "stderr-redirected",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "iTerm.app",
+        "TERM_PROGRAM_VERSION": "3.5.0"
+      },
+      "stdio": [
+        "devnull",
+        "pty",
+        "devnull"
+      ],
+      "measured": {
+        "row": "stderr-redirected",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": true,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": {
+              "level": 3,
+              "hasBasic": true,
+              "has256": true,
+              "has16m": true
+            },
+            "colorLevel": 3,
+            "colorDepthBits": 24,
+            "links": true,
+            "interactive": true,
+            "terminalLink": {
+              "text": "\u001b]8;;https://example.org\u0007label\u001b]8;;\u0007",
+              "utf8Hex": "1b5d383b3b68747470733a2f2f6578616d706c652e6f7267076c6162656c1b5d383b3b07"
+            }
+          },
+          "stderr": {
+            "isTTY": false,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": false,
+            "colorLevel": 0,
+            "colorDepthBits": null,
+            "links": false,
+            "interactive": false,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          }
+        },
+        "unicode": true
+      }
+    },
+    {
+      "id": "both-redirected",
+      "env": {
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "iTerm.app",
+        "TERM_PROGRAM_VERSION": "3.5.0"
+      },
+      "stdio": [
+        "devnull",
+        "devnull",
+        "devnull"
+      ],
+      "measured": {
+        "row": "both-redirected",
+        "stdinIsTTY": false,
+        "writers": {
+          "stdout": {
+            "isTTY": false,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": false,
+            "colorLevel": 0,
+            "colorDepthBits": null,
+            "links": false,
+            "interactive": false,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          },
+          "stderr": {
+            "isTTY": false,
+            "fdType": {
+              "character": true,
+              "fifo": false,
+              "file": false
+            },
+            "supportsColor": false,
+            "colorLevel": 0,
+            "colorDepthBits": null,
+            "links": false,
+            "interactive": false,
+            "terminalLink": {
+              "text": "label https://example.org",
+              "utf8Hex": "6c6162656c2068747470733a2f2f6578616d706c652e6f7267"
+            }
+          }
+        },
+        "unicode": true
+      }
+    }
+  ]
+}

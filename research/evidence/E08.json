@@ -1,0 +1,135 @@
+{
+  "method": "M02.1",
+  "questions": [
+    "Q02.1",
+    "Q03.1"
+  ],
+  "utc": "2026-12-13T11:11:27.737Z",
+  "recorder_sha256": "9ca962348645753a9e4ad6615d9e1a4b7727940104914242714cad4160ea0c56",
+  "input_sha256": "86981e9899c0d97a04f0a283037b485235ee5bca0e159f4d38c3c90ac953ce0d",
+  "node": "v26.15.0",
+  "system": "darwin",
+  "release": "27.2.0",
+  "arch": "arm64",
+  "engine": "6.0.0",
+  "playwright": "1.66.0",
+  "chrome": "159.0.8154.59",
+  "headless": true,
+  "rows": [
+    {
+      "path": "direct",
+      "text": "PUC[there]END",
+      "clicked": "[there]",
+      "activations": [
+        [],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        []
+      ]
+    },
+    {
+      "path": "tmux",
+      "text": "PUC[there]END",
+      "clicked": "[there]",
+      "activations": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "path": "tmux hyperlinks",
+      "text": "PUC[there]END",
+      "clicked": "[there]",
+      "activations": [
+        [],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        []
+      ]
+    },
+    {
+      "path": "tmux usstyle",
+      "text": "PUC[there]END",
+      "clicked": "[there]",
+      "activations": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "path": "tmux hyperlinks,usstyle",
+      "text": "PUC[there]END",
+      "clicked": "[there]",
+      "activations": [
+        [],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        [
+          "https://example.org"
+        ],
+        []
+      ]
+    },
+    {
+      "path": "screen",
+      "text": "PUC[there]END",
+      "clicked": "[there]",
+      "activations": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  ],
+  "screenshot_sha256": "892652926398922da104ca685ddfe506d7762ee2984eaaf72a0317cbea6ad49c"
+}

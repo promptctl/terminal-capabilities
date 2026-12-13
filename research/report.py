@@ -1,0 +1,147 @@
+"""Read the published studies without a terminal, emulator, network or detector."""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+# Each use is a candidate inference with a named reader. Recheck it if the finding changes.
+INDEX = {
+    "F01": (["Q01.1", "Q01.2"], ["E01", "E02", "E03"], "Theme selection · scope samples to a pane"),
+    "F02": (["Q02.1"], ["E04", "E08"], "Link fallback · keep the destination when activation is uncertain"),
+    "F03": (["Q03.1"], ["E04", "E08"], "Editor diagnostics · check inverse as well as underline"),
+    "F04": (["Q04.1"], ["E05"], "CLI policy · evaluate each operation per writer"),
+    "F05": (["Q05.1"], ["E06", "E07"], "Input owners · distinguish reset, unrecognised and silent"),
+    "F07": (["Q07.1"], ["E09"], "Version catalogue · verify the installed build separately"),
+    "F09": (["Q09.1"], ["E07"], "Text layout · check wrapping and glyphs on the target"),
+    "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
+}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def trace(index, records, questions, methods, findings, superseded):
+    answered = set()
+    for finding, (ids, evidence, use) in index.items():
+        if finding not in findings:
+            raise ValueError(f"Missing finding {finding}")
+        inputs = set()
+        for key in evidence:
+            item = records[key]
+            if item["method"] not in methods:
+                raise ValueError(f"Missing method for {key}")
+            scope = set(item.get("questions") or [item["question"]])
+            if not scope.intersection(ids) or not scope <= questions:
+                raise ValueError(f"Question mismatch for {key}")
+            inputs.update(scope)
+        if not set(ids) <= inputs:
+            raise ValueError(f"Missing evidence for {finding}")
+        if finding in superseded:
+            successor = superseded[finding]
+            if successor not in index or successor in superseded:
+                raise ValueError(f"Missing current successor for {finding}")
+            use = f"Superseded by {successor}. Recheck {use}"
+        else:
+            answered.update(ids)
+        sources = ", ".join(key + "/" + records[key]["method"] for key in evidence)
+        yield f"{sources} → {' + '.join(ids)} → {finding} → {use}"
+    yield "No retained comparison yet · " + ", ".join(sorted(questions - answered))
+
+
+def activation(row):
+    if row is None:
+        return "unobserved"
+    clicks = row["activations"]
+    if row["clicked"] != "[there]" or len(clicks) != 7 or clicks[0] or clicks[-1]:
+        raise ValueError("Missing or activated bracket control")
+    hits = sum(destinations == ["https://example.org"] for destinations in clicks[1:-1])
+    other = sum(bool(destinations) for destinations in clicks) - hits
+    return f"{hits}/5 exact, {other} other"
+
+
+def report(root):
+    files = root / "evidence"
+    data = {file.stem: json.loads(file.read_text()) for file in files.glob("E*.json")}
+    questions = set(re.findall(r"^(?:## |\| )(Q\d+\.\d+)", (root / "questions.md").read_text(), re.M))
+    procedures = (root / "README.md").read_text() + "\n" + (root / "comparisons.md").read_text()
+    methods = set(re.findall(r"^## .*?(M\d+\.\d+)$", procedures, re.M))
+    findings = set(re.findall(r"^## (F\d+)$", (root / "findings.md").read_text(), re.M))
+    yield "Evidence → question → finding → candidate use"
+    yield from trace(INDEX, data, questions, methods, findings, {})
+    yield "\nMeasured backgrounds, OSC 11 reply bytes"
+    for key in ("E01", "E02", "E03"):
+        run = data[key]
+        for case in ("control", "configured", "alternate"):
+            if case in run:
+                obs = run[case]
+                yield f"{key} tmux {obs['tmux']} {obs['window_style']} {obs['reply_hex'] or 'silent'}"
+
+    frames, browser = data["E04"], data["E08"]
+    if browser["input_sha256"] != digest(files / "E04.json") or browser["screenshot_sha256"] != digest(files / "E08.png"):
+        raise ValueError("Browser observations do not belong to these artefacts")
+    yield (f"\nClient bytes and host effects · {frames['tmux']}, {frames['screen']}, "
+           f"xterm.js {browser['engine']}, Chrome {browser['chrome']}")
+    for frame, row in zip(frames["frames"], browser["rows"], strict=True):
+        path = (frame["host"] + " " + frame["features"]).strip()
+        if path != row["path"] or frame["client_exit"] != 0 or not frame["acknowledged"]:
+            raise ValueError("Invalid frame or path mismatch")
+        raw = bytes.fromhex(frame["frame_hex"])
+        target = raw.count(b"https://example.org")
+        # The control letters delimit the raw transition. Grid interpretation stays in the emulator.
+        transition = re.search(rb"P\x1b\[4mU(.*?)C", raw, re.DOTALL)
+        controls = repr(transition[1]) if transition else "unclassified"
+        yield f"{path} · U to C {controls}, URL occurrences {target}, label clicks {activation(row)}"
+
+    detectors = data["E05"]
+    yield f"\nDetector output · Node {detectors['capture']['runtime']} · level/bits, links, interactive"
+    for row in detectors["rows"]:
+        values = []
+        for name in ("stdout", "stderr"):
+            writer = row["measured"]["writers"][name]
+            bits = writer["colorDepthBits"]
+            values.append(f"{name} {writer['colorLevel']}/{bits if bits is not None else '-'} "
+                          f"{writer['links']} {writer['interactive']}")
+        yield row["id"] + " · " + " · ".join(values)
+
+    pty, parser = data["E06"], data["E07"]
+    yield f"\nReplies · {pty['tools']['tmux_version']}, {pty['tools']['screen_version']}, headless {parser['engine']}"
+    paths = {case["case"]: case["child"]["probes"] for case in pty["cases"]}
+    for case in pty["cases"]:
+        if not (case["setup"]["cleanup_verified"] and case["child"]["restored"] and case["child"]["tty_pair"]):
+            raise ValueError(f"Failed PTY controls for {case['case']}")
+        for p in case["child"]["probes"]:
+            if p["window_ms"] != 150 or p["elapsed_ns"] < 150_000_000:
+                raise ValueError(f"Invalid window for {p['name']}")
+            if p["received_bytes"] != len(bytes.fromhex(p["reply_hex"])):
+                raise ValueError(f"Truncated reply for {p['name']}")
+    yield "Order · " + ", ".join([*paths, "headless"])
+    for probes in zip(*paths.values(), parser["probes"], strict=True):
+        if len({bytes.fromhex(probe["request_hex"]) for probe in probes}) != 1:
+            raise ValueError("Stimuli differ between responders")
+        yield probes[0]["name"] + " · " + " | ".join(
+            repr(bytes.fromhex(p["reply_hex"])) if p["reply_hex"] else "silent" for p in probes)
+    yield "Cursor after A · " + repr(bytes.fromhex(parser["cursorControl"][1]["reply_hex"]))
+    yield "Paste control · " + " → ".join(repr(bytes.fromhex(p["reply_hex"])) for p in parser["pasteMode"][::2])
+    for sample in parser["samples"]:
+        x, y = sample["origin"]["cursor"]
+        end, row = sample["result"]["cursor"]
+        if x or y != row:
+            raise ValueError("Not a fresh line or sample wrapped")
+        yield f"{sample['text']} · {end - x} cells"
+
+    yield "\nSource only · named entries at the pinned revisions"
+    for pair in data["E09"]["pairs"]:
+        for side in pair["versions"]:
+            yield (f"{pair['repo']} {side['tag']} {side['commit']} {pair['path']} "
+                   f"at {side['anchor_line']} · {side['hits']}")
+
+    yield "Source only · reviewed caller files"
+    for source in data["E10"]["sources"]:
+        yield "https://github.com/{repo}/blob/{commit}/{path}".format(**source)
+
+
+if __name__ == "__main__":
+    print("\n".join(report(ROOT)))
