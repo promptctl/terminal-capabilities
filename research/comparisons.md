@@ -43,3 +43,9 @@ Can we reproduce the three [published source comparisons](../design-docs/03-path
 * In tmux 3.3a and 3.4 look for a registered `hyperlinks` client feature in `tty-features.c`.
 
 Record tag, commit, path, file digest and located entries. If either source is unavailable or the containing code moved, stop that comparison. Presence in both or absence in both contradicts the proposed difference. Absence in this file leaves alternative implementations unresolved. These comparisons cannot establish the first working release, installed patch level, active settings or visible effect.
+
+## Q19.1 · M19.1
+
+Where does a detector’s result enter an application decision? Take the [19 callers](../design-docs/01-current-practice.md#the-call-sites) as a fixed sample. Preserve a reviewable source snapshot for each case, including the extra backend or manifest when the claim depends on it. Resolve the cited refs once per repository and ref, then read the files at those commits. Record the repository, path, ref, commit and digest. An unresolved ref, missing file or mismatched digest cannot support a claim.
+
+For each case inspect the actual use of the result. Check the writer, preference, fallback, cache or event owner against the earlier account. A dependency list without a call site is insufficient. If the source differs, retain the earlier account and identify the changed path. A pinned source observation supplies a testable lead. Verifying actual execution still requires a named installed build and appropriate runtime control.

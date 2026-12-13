@@ -57,3 +57,7 @@ The [19 call sites and applications with their own rules](../design-docs/01-curr
 **Order.** Start with the cheap counterexamples to mistaken attribution and data loss. Split Q02.1 and Q03.1 because link survival and style can vary independently on the same frame. Q04.1 and Q05.1 check how much the writer and nearest responder explain. Q07.1 checks the source basis for version claims. Q09.1 shares the parser control.
 
 The next controlled comparisons are Q06.1 and Q08.1. A late answer can become someone’s keystroke or cross a client change. Q14.1 and Q17.1 require independent control of initial state and event delivery. Q13.1 and Q16.1 require paired hosts and geometry observations. Q18.1 needs the actual display. Q10.1, Q12.1 and Q15.1 need a visible surface, a controlled transfer or the shell lifecycle. Q11.1 requires disposable clipboard contents and separate read and write permissions. The [operation catalogue](../design-docs/05-operations.md) gives the individual effects to check within those comparisons.
+
+## Q19.1
+
+**Where do the surveyed applications change what a detector recommends?** The same dependency can feed two different decisions. Compare what a detector returns with what each caller caches, overrides, presents or leaves to the host. Trace actual uses before attributing behaviour to a package. [M19.1](comparisons.md) revisits the source behind the caller table and [F19](findings.md#f19) records the scope of that check.
