@@ -1,6 +1,12 @@
 # Three experiments that change the design
 
-The [question register](../research/questions.md) identifies which comparisons to repeat. The [new background study](../research/findings.md) independently repeated the detached-pane comparison with preserved machine-readable records on 13 December. The tables below remain the original lab notes.
+These are the original exploratory notes. The [registered comparisons](../research/comparisons.md) and [retained evidence](../research/findings.md) revisit all three studies on 13 December. Use the [reproduction commands](../research/README.md) for a new run.
+
+| Original comparison | What the new evidence adds |
+| --- | --- |
+| Detector answers | [F04](../research/findings.md#f04) checks both writers, reverses redirection and preserves the returned strings. |
+| Query replies | [F01](../research/findings.md#f01) tests another colour. [F05](../research/findings.md#f05) aligns the initial cursor positions and fixes the launch hints across both nesting orders. [F09](../research/findings.md#f09) records each text sample’s origin. |
+| Redraw | [F02 and F03](../research/findings.md#f02) separate the two tmux flags and test cell scope, activation and appearance through the closing bracket. The earlier capture stopped before that boundary. |
 
 These observations come from isolated processes on macOS 27.2.1 (26B131), arm64, 12 December 2026. Only the environment and PTY tests used a real OS terminal interface. The parser ran headlessly. No desktop click, font, clipboard permission or Windows result is inferred from it.
 

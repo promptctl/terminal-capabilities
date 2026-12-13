@@ -39,7 +39,7 @@ A program in a remote tmux pane may talk to tmux, through SSH, to a VS Code term
 
 ## Platform findings
 
-The following are source-based comparisons. Only the configurations in [the lab notes](02-experiments.md) were run locally. Treat the host lists as coverage targets, with exact runtime and settings to record on each run.
+The following are source-based comparisons. The [retained local observations](../research/findings.md) identify the configurations we ran. Treat the host lists as coverage targets, with exact runtime and settings to record on each run.
 
 I kept the five hosts per platform in the project brief. The [terminal survey](https://jvns.ca/terminal-survey/results-mastodon) allows multiple emulators per respondent. [Homebrew cask installs](https://formulae.brew.sh/analytics/cask-install/365d/) put iTerm2 and Warp among the first 40 casks during this review but omit built-in terminals. Use those signals to include common alternatives alongside OS defaults. Neither supplies comparable shares for Windows, WSL and Linux.
 
@@ -91,5 +91,7 @@ In a browser the embedding application can supply [xterm.js options](https://xte
 | OSC 8 parsing in Alacritty | [0.10.1](https://github.com/alacritty/alacritty/blob/v0.10.1/alacritty_terminal/src/ansi.rs) | [0.11.0](https://github.com/alacritty/alacritty/blob/v0.11.0/alacritty_terminal/src/ansi.rs) | The latter ANSI parser includes the hyperlink handler. Check UI activation separately. |
 | Configurable tmux passthrough | [3.2a](https://github.com/tmux/tmux/blob/3.2a/options-table.c) | [3.3](https://github.com/tmux/tmux/blob/3.3/options-table.c) | The later option table contains `allow-passthrough`. An absent option in the old version is not evidence of blocked output. |
 | tmux native links | [3.3a](https://github.com/tmux/tmux/blob/3.3a/tty-features.c) | [3.4](https://github.com/tmux/tmux/blob/3.4/tty-features.c) | The later feature table adds `hyperlinks`. The client still needs to be recognised or configured. |
+
+The [pinned repeat comparison](../research/findings.md#f07) records the commits and source digests for all three pairs, including a build condition on tmux’s hyperlink capability.
 
 Keep the raw token and parse only within its product family. Numeric components, letter suffixes, packed VTE integers, dated builds with hashes and distribution aliases require different comparisons. Prefer a direct scoped observation over a conflicting version inference for that operation. Never sort raw strings or treat an unknown version as the latest. A source diff establishes a code boundary. A vendor backport, disabled build option, fork or runtime setting can still change the result. Keep tested points, documented ranges and extrapolations separately identifiable.

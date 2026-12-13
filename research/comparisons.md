@@ -28,7 +28,7 @@ Retain package resolution including vendored dependencies, both writers’ answe
 
 ## Q05.1 · M05.1
 
-Which responder does a program actually hear? Send the nine requests in experiment 2 in the listed order. Compare fresh detached tmux and Screen sessions with both nesting orders. Keep caller hints fixed across paths. Use clean configuration and private sessions. Record the pane environment, builds, exact requests and replies, timed observation windows and restoration. Preserve mode 0, mode 2 and silence as three different outcomes. Bound reads to 150 ms per query on a private child PTY with no keyboard input. A short write, unpaired streams, truncated collection, failed nesting or failed restoration invalidates that path.
+Which responder does a program actually hear? Send the nine requests in experiment 2 in the listed order. Compare fresh detached tmux and Screen sessions with both nesting orders. Keep caller hints fixed across paths. Use clean configuration and private sessions. Record the pane environment, builds, exact requests and replies, timed observation windows and restoration. Preserve status 0, status 2 and silence as three different outcomes. Bound reads to 150 ms per query on a private child PTY with no keyboard input. A short write, unpaired streams, truncated collection, failed nesting or failed restoration invalidates that path.
 
 For the parser control use a fresh 80×24 xterm.js headless 6.0.0 grid and collect replies in write order. Check initial cursor position without a printed prefix on every path. Separately query mode 2004 before enabling it, while set and after restoring it. For Q09.1 measure cursor advance for the five strings in experiment 2 on fresh lines. No font or visual order is observable there.
 

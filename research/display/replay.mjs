@@ -48,7 +48,8 @@ export async function inspect({path, bytes}) {
     })
     const style = cells.map(cell => [cell.getUnderlineStyle(), Boolean(cell.isInverse())])
     const controls = style.every(([u, inverse], i) => i === 2 || (!inverse && u === Number(i === 1)))
-    const result = {path, text, controls, underline: style[2][0], inverse: style[2][1], link: scope(targets)}
+    const result = {path, text, controls, underline: style[2][0], inverse: style[2][1],
+      link: scope(targets), activation: 'unobserved'}
     if (path === 'direct') {
       assert.ok(controls && result.underline === 3 && !result.inverse && result.link === 'scoped',
         'direct control failed')

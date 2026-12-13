@@ -2,6 +2,8 @@
 
 **The project delivers questions, a repeatable process, tools that implement it and the evidence it produces.** A terminal maintainer can use those results to find a regression. A library author can turn the same findings into a recommendation. The process remains useful if the entire proposed API is replaced.
 
+Start with the [findings](../research/findings.md) or run `python3 -I research/report.py` to compare the ten records offline. The [research guide](../research/README.md) explains how to repeat a measurement, test a contrary explanation or correct a finding.
+
 ## Follow one investigation
 
 | Deliverable | Start here | What you can do |
@@ -15,11 +17,11 @@ Run `python3 -I research/replay.py research/evidence/E01.json` from the checkout
 
 ## Three answers to the opening questions in [PROJECT.md](../PROJECT.md)
 
-**Can a CLI print a link on stderr while stdout goes to a file?** Yes, if stderr has a suitable destination and the user wants links. In the [split-stream experiment](02-experiments.md), the detector accepted stderr and rejected stdout in the same process. Colour, animation and link detectors also disagreed under different environment settings. Check each operation against the actual writer. Keep machine output clean.
+**Can a CLI print a link on stderr while stdout goes to a file?** Yes, if stderr has a suitable destination and the user wants links. In the [split-stream experiment](../research/findings.md#f04), the detector accepted stderr and rejected stdout in the same process. Colour, animation and link detectors also disagreed under different environment settings. Check each operation against the actual writer. Keep machine output clean.
 
-**Can an editor draw a curly underline through tmux?** In our captures, changing only the declared client features changed the result. With `hyperlinks,usstyle`, tmux re-emitted the underline and rewrote the link. With the default features and no upstream discovery replies, both disappeared. GNU Screen 4.00.03 turned the underline into plain underline plus inverse video. All four paths, including the direct control, preserved the text. A test that checked only the text would miss every difference.
+**Can an editor draw a curly underline through tmux?** [Six controlled paths](../research/findings.md#f02) preserved all the text. On tmux 3.8a with no upstream replies, `usstyle` preserved the curly underline and `hyperlinks` preserved activation in the browser fixture. Either effect could survive without the other. Screen 4.00.03 turned the underline into single underline plus inverse video.
 
-**Who answers a background-colour query over SSH?** [SSH with a PTY](03-paths-and-versions.md) can carry the request to a local display or an intervening terminal. In a [local control experiment](02-experiments.md), a detached tmux pane gave no initial answer. Set its background to `#123456` and it returned that exact colour with no display attached. Scope the answer to the responder. The colour of an outer display can remain unknown even after a successful query.
+**Who answers a background-colour query over SSH?** [SSH with a PTY](03-paths-and-versions.md) can carry the request to a local display or an intervening terminal. In a [local control experiment](../research/findings.md#f01), a detached tmux pane gave no initial answer. Set its background to `#123456` and it returned that exact colour with no display attached. Scope the answer to the responder. The colour of an outer display can remain unknown even after a successful query.
 
 ## From evidence to design
 
@@ -37,8 +39,6 @@ Run `python3 -I research/replay.py research/evidence/E01.json` from the checkout
 | [8. Validation](08-validation.md) | Which results are measured, which come from sources and which need a real host |
 | [9. Implementation backlog](09-backlog.md) | How to extend the studies and build consumers of their findings |
 
-**Next research milestone.** Repeat the approach for [Q02.1](../research/questions.md). Can an independent reader distinguish the survival of a rewritten hyperlink from plain text, and what further evidence would establish that it can be clicked? Register the comparison before collecting the next set of captures.
+**Next comparisons.** [Q06.1 and Q08.1](../research/questions.md) ask what happens to late replies and changes of client. The earlier measurements had private input paths. They cannot establish that a renderer sharing stdin will preserve every keystroke or reject an old answer after reattachment.
 
-**Library application.** A synchronous stderr link check can use those findings while preserving caller policy. An interactive renderer can request more evidence. Test whether two libraries can share an input owner without stealing keystrokes or leaking late replies.
-
-Local measurements cover macOS PTYs, tmux, Screen and a headless terminal. Only the detached background study has a complete executable comparison and retained records so far. Windows, WSL, native Linux, browser, remote and GUI comparisons still need live checks. The API, preference order and time budgets are provisional.
+**Scope.** The records cover macOS PTYs, two multiplexers, specific detector versions, headless xterm.js and browser xterm.js in headless Chrome. The tagged source comparisons identify changes to particular files. Windows, WSL, native Linux, remote paths, native GUI hosts and real browser integrations still need paired observations. The API, preference order and time budgets remain provisional.

@@ -1,6 +1,6 @@
 # How to establish that a capability works
 
-The [research process](../research/README.md) applies even when there is no proposed library behaviour to test. Review the question, method, instrument and inference independently. The [first retained runs](../research/findings.md) demonstrate this for one experiment. This chapter explains how to choose an independent observation and how to use findings to evaluate a library.
+The [research process](../research/README.md) applies even when there is no proposed library behaviour to test. Review the question, method, instrument and inference independently. The [retained studies](../research/findings.md) include both failed controls and scoped results. This chapter explains how to choose an independent observation and how to use findings to evaluate a library.
 
 The test oracle for a detection rule must come from outside that rule. A screenshot can show an underline and cannot prove that the previous keyboard mode was restored. A transcript can prove a reply arrived and cannot prove an OS showed a notification. Choose the observation that would disprove the claim.
 
@@ -22,16 +22,14 @@ Compare [vttest](https://invisible-island.net/vttest/vttest.html) screens for cu
 
 For each run keep a stable case ID and date, provenance of the external expectation, exact application and dependency versions, executable architecture, OS/build, terminal product and engine, profile settings, transport and per-client hop order. Record the descriptor topology, relevant environment keys, database source and entries, initial state, ordered bytes with relative times, result, independent observation, cleanup status and any conflicting fact. Include unobserved fields explicitly when they could change the conclusion.
 
-Example drawn from [experiment 3](02-experiments.md), scoped to the actual capture.
+The [redraw study](../research/findings.md#f02) illustrates the distinction between evidence and inference.
 
-| Field | Observation |
+| Observation | What can be checked independently |
 | --- | --- |
-| Case | `tmux-3.8a-declared-osc8`, 2026-12-12, macOS 27.2.1 arm64 |
-| Input and path | Shell printf → PTY → fresh tmux 3.8a client with `-T hyperlinks,usstyle` → BSD script capture. Outer `TERM=xterm-256color`, system ncurses 6.0.20150808. |
-| Control | Same display contract without `-T`. Outer emulator did not answer startup probes. |
-| Expected | If tmux handles links natively, a linked segment with the same target should leave the client. Exact delimiters and IDs may change. |
-| Actual | URI preserved with `id=tmux1`, ST terminator and an explicit close. No URI in control. Replayed on headless xterm.js 6.0.0, text identical and link segment had extended attributes only in the declared run. |
-| Scope and recovery | Client-output behaviour confirmed twice. No GUI click or timing measurement. Single pane exited, alternate screen left and replay instance disposed. |
+| [E04](../research/evidence/E04.json) | Compare exact client bytes through the suffix, command settings, outer terminal description digest, acknowledgement and client exit. The receiver did not answer discovery. |
+| [Grid replay](../research/display/replay.mjs) | Check all 13 cells from a fresh 80×24 buffer. The target, its scope, underline and inverse are separate assertions. |
+| [E08](../research/evidence/E08.json) | Match the frame and screenshot digests. Verify each label cell and both brackets against the local activation handler. Inspect [appearance](../research/evidence/E08.png) independently. |
+| Remaining uncertainty | Both xterm.js builds share code. An independent renderer or native desktop host could give a different result. |
 
 Use isolated processes, empty test directories and dedicated PTYs. Capture only synthetic labels and deliberately supplied input. Never record full environment dumps, user keystrokes, live clipboard data, session identifiers or remote addresses. Test a sensitive operation with an isolated dummy provider and an explicit operator action. If a prior state cannot be read and safely restored, use a disposable session or skip the effect and record why.
 

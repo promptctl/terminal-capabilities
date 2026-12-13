@@ -2,6 +2,25 @@
 
 A useful contribution can be a better question, a more discriminating method, an instrument someone else can run or evidence that overturns a long-standing assumption. Each deserves review and can ship independently. The terminal library is one consumer. A terminal author comparing two releases and a developer reproducing a bug should be able to use this work directly.
 
+## Compare the published evidence
+
+From the repository root, run the [report](report.py) with Python 3.10+ and its standard library. It reads the register, procedure headings, findings and retained records offline. It lists each finding’s inputs and potential uses, unanswered questions, raw observations and source locations. It does not run the collectors or import a detector.
+
+```sh
+python3 -I research/report.py
+```
+
+| Question | [Procedure](comparisons.md) | Collection | Observations and interpretation |
+| --- | --- | --- | --- |
+| Detached background | M01.1 and M01.2 | [First recorder](capture.py), [alternate recorder](replicate.py) | [E01–E03 → F01](findings.md#f01) |
+| Hyperlinks and style | M02.1 | [Client frames](display/capture.py), [host clicks](display/activate.mjs) | [E04 and E08 → F02 and F03](findings.md#f02) |
+| Detector agreement | M04.1 | [Writer measurements](detectors/capture.mjs) | [E05 → F04](findings.md#f04) |
+| Responder and text behaviour | M05.1 | [Four PTY paths](responders.py), [headless control](display/probe.mjs) | [E06 and E07 → F05](findings.md#f05), [F09](findings.md#f09) |
+| Version claims | M07.1 | [Tagged source reader](sources.py) | [E09 → F07](findings.md#f07) |
+| Application decisions | M19.1 | [Caller source reader](callers.py) | [E10 → F19](findings.md#f19) |
+
+[Questions](questions.md) precede the methods. [Findings](findings.md) explain the controls, failed attempts and limits. A record can support more than one comparison. A count of raw URL occurrences in the report is deliberately separate from [grid replay](display/replay.mjs) and browser activation. Only the grid reader resolves per-cell link metadata.
+
 ## Reproduce the first investigation
 
 [Q01.1](questions.md#q011) asks whether a detached tmux pane can supply its own background colour. [M01.1](#m011) defines the comparison. [E01 and E02](findings.md#f01) preserve two runs and the reasoning behind the answer.
@@ -22,6 +41,44 @@ python3 -I research/replay.py my-run.json
 ```
 
 The [recorder](capture.py) makes two private detached servers. Each exits with its only pane. The [reader](replay.py) works from the record alone and never launches the recorder. The [tests](test_replay.py) include counterexamples. A replay checks an interpretation of existing bytes. Only a new capture can tell us what another machine does.
+
+## Replay the other comparisons
+
+Use the following commands from the repository root. The Python suite uses POSIX PTYs for synthetic failures. The detector reader needs Node alone. The display reader needs the locked headless engine. Its URI lookup uses a private xterm.js 6.0.0 interface, so check the reader against the controls before changing that dependency. Node 26.15.0, npm 11.21.3 and Python 3.15.3 were used here.
+
+```sh
+python3 -I research/replay.py research/evidence/E03.json
+python3 -I research/responders.py --compare research/evidence/E06.json
+node research/detectors/replay.mjs research/evidence/E05.json
+npm ci --prefix research/display --ignore-scripts
+node research/display/replay.mjs research/evidence/E04.json
+node --test research/display/replay.test.mjs
+python3 -B -m unittest discover -s research
+```
+
+## Collect new records
+
+Choose a fresh output directory. Each command below is independent except that browser activation consumes the new frames. Review the [method](comparisons.md) before running it. The PTY collectors use fresh private sessions. Run from a short path because UNIX socket names are bounded. For the recorded runs the host had tmux 3.8a, Screen 4.00.03 and `infocmp`. Browser activation requires a local Chrome installation and the display dependencies above. Package installation and the source comparison require network access.
+
+```sh
+mkdir new-study
+python3 -I research/replicate.py > new-study/background.json
+python3 -I research/display/capture.py > new-study/frames.json
+node research/display/replay.mjs new-study/frames.json
+node research/display/activate.mjs new-study/frames.json new-study/rows.png > new-study/activation.json
+npm ci --prefix research/detectors --ignore-scripts
+node research/detectors/capture.mjs > new-study/detectors.json
+node research/detectors/replay.mjs new-study/detectors.json
+python3 -I research/responders.py > new-study/ptys.json
+python3 -I research/responders.py --compare new-study/ptys.json
+node research/display/probe.mjs > new-study/parser.json
+python3 -I research/sources.py > new-study/sources.json
+python3 -I research/callers.py research/evidence/E10.json
+```
+
+Keep partial output from a failed command separate. Record date, question, method, path, failed check, observations still usable, restoration and reason for excluding the run. A missing host leaves activation unobserved. A completed click with an empty handler log is an observed negative. For a source study, inspect the pinned code around every match and check the earlier branch for alternative handling. The reader only locates candidate lines. The final command verifies the pinned caller files over the network. Running `callers.py` without an argument creates a fresh snapshot from the links in the survey.
+
+To publish a run, assign a new E number, add the scoped finding and link both in the [report index](report.py). Preserve the prior instrument in Git. The [corpus tests](test_report.py) verify the recorded digests against this checkout. If a collector changes, check historical digests against the recorded revision before updating that test. Replays continue to operate on historical data.
 
 ## What we publish
 
@@ -63,4 +120,4 @@ Keep raw secrets out of the repository. Capture only controlled inputs. Avoid cl
 
 **Invalid runs.** Reject an attached client, mismatched settings or builds, a short window, wrong stimulus or failed restoration. Abort the capture on an incomplete write, excess input, closed PTY or child failure. Record the failed attempt separately. Never substitute an empty reply for an aborted capture.
 
-This is the first executable method. The broader [validation programme](../design-docs/08-validation.md) still needs source, visual, transport and multi-client procedures. No common framework is required to contribute a second method.
+The [registered comparisons](comparisons.md) extend this procedure. The [validation programme](../design-docs/08-validation.md) covers further transport, host and multi-client studies.
