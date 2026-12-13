@@ -1,0 +1,477 @@
+{
+  "question": "Q05.1",
+  "method": "M05.1",
+  "captured_utc": "2026-12-13T11:16:26.982700+00:00",
+  "instrument": "research/responders.py",
+  "instrument_sha256": "0ea6d534d08c1fe5f9074ca53f6fbd43f89a67e9fd7729cb8b17e7350a8f85de",
+  "host": {
+    "system": "Darwin",
+    "release": "27.2.0",
+    "machine": "arm64",
+    "python": "3.15.3"
+  },
+  "tools": {
+    "tmux_path": "/opt/homebrew/bin/tmux",
+    "tmux_version": "tmux 3.8a",
+    "screen_path": "/usr/bin/screen",
+    "screen_version": "Screen version 4.00.03 (FAU) 23-Oct-06"
+  },
+  "terminfo_entries": {
+    "available": true,
+    "path": "/usr/bin/infocmp",
+    "entries": {
+      "xterm-256color": {
+        "exit_code": 0,
+        "source": null,
+        "entry": "#\tReconstructed via infocmp from file: /usr/share/terminfo/78/xterm-256color\nxterm-256color|xterm with 256 colors,\n\tOTbs, am, bce, ccc, km, mc5i, mir, msgr, npc, xenl, AX, XT,\n\tcolors#256, cols#80, it#8, lines#24, pairs#32767,\n\tacsc=``aaffggiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz{{||}}~~,\n\tbel=^G, blink=\\E[5m, bold=\\E[1m, cbt=\\E[Z, civis=\\E[?25l,\n\tclear=\\E[H\\E[2J, cnorm=\\E[?12l\\E[?25h, cr=^M,\n\tcsr=\\E[%i%p1%d;%p2%dr, cub=\\E[%p1%dD, cub1=^H,\n\tcud=\\E[%p1%dB, cud1=^J, cuf=\\E[%p1%dC, cuf1=\\E[C,\n\tcup=\\E[%i%p1%d;%p2%dH, cuu=\\E[%p1%dA, cuu1=\\E[A,\n\tcvvis=\\E[?12;25h, dch=\\E[%p1%dP, dch1=\\E[P, dim=\\E[2m,\n\tdl=\\E[%p1%dM, dl1=\\E[M, ech=\\E[%p1%dX, ed=\\E[J, el=\\E[K,\n\tel1=\\E[1K, flash=\\E[?5h$<100/>\\E[?5l, home=\\E[H,\n\thpa=\\E[%i%p1%dG, ht=^I, hts=\\EH, ich=\\E[%p1%d@,\n\til=\\E[%p1%dL, il1=\\E[L, ind=^J, indn=\\E[%p1%dS,\n\tinitc=\\E]4;%p1%d;rgb\\:%p2%{255}%*%{1000}%/%2.2X/%p3%{255}%*%{1000}%/%2.2X/%p4%{255}%*%{1000}%/%2.2X\\E\\\\,\n\tinvis=\\E[8m, is2=\\E[!p\\E[?3;4l\\E[4l\\E>, kDC=\\E[3;2~,\n\tkEND=\\E[1;2F, kHOM=\\E[1;2H, kIC=\\E[2;2~, kLFT=\\E[1;2D,\n\tkNXT=\\E[6;2~, kPRV=\\E[5;2~, kRIT=\\E[1;2C, kb2=\\EOE, kbs=^H,\n\tkcbt=\\E[Z, kcub1=\\EOD, kcud1=\\EOB, kcuf1=\\EOC, kcuu1=\\EOA,\n\tkdch1=\\E[3~, kend=\\EOF, kent=\\EOM, kf1=\\EOP, kf10=\\E[21~,\n\tkf11=\\E[23~, kf12=\\E[24~, kf13=\\E[1;2P, kf14=\\E[1;2Q,\n\tkf15=\\E[1;2R, kf16=\\E[1;2S, kf17=\\E[15;2~, kf18=\\E[17;2~,\n\tkf19=\\E[18;2~, kf2=\\EOQ, kf20=\\E[19;2~, kf21=\\E[20;2~,\n\tkf22=\\E[21;2~, kf23=\\E[23;2~, kf24=\\E[24;2~,\n\tkf25=\\E[1;5P, kf26=\\E[1;5Q, kf27=\\E[1;5R, kf28=\\E[1;5S,\n\tkf29=\\E[15;5~, kf3=\\EOR, kf30=\\E[17;5~, kf31=\\E[18;5~,\n\tkf32=\\E[19;5~, kf33=\\E[20;5~, kf34=\\E[21;5~,\n\tkf35=\\E[23;5~, kf36=\\E[24;5~, kf37=\\E[1;6P, kf38=\\E[1;6Q,\n\tkf39=\\E[1;6R, kf4=\\EOS, kf40=\\E[1;6S, kf41=\\E[15;6~,\n\tkf42=\\E[17;6~, kf43=\\E[18;6~, kf44=\\E[19;6~,\n\tkf45=\\E[20;6~, kf46=\\E[21;6~, kf47=\\E[23;6~,\n\tkf48=\\E[24;6~, kf49=\\E[1;3P, kf5=\\E[15~, kf50=\\E[1;3Q,\n\tkf51=\\E[1;3R, kf52=\\E[1;3S, kf53=\\E[15;3~, kf54=\\E[17;3~,\n\tkf55=\\E[18;3~, kf56=\\E[19;3~, kf57=\\E[20;3~,\n\tkf58=\\E[21;3~, kf59=\\E[23;3~, kf6=\\E[17~, kf60=\\E[24;3~,\n\tkf61=\\E[1;4P, kf62=\\E[1;4Q, kf63=\\E[1;4R, kf7=\\E[18~,\n\tkf8=\\E[19~, kf9=\\E[20~, khome=\\EOH, kich1=\\E[2~,\n\tkind=\\E[1;2B, kmous=\\E[M, knp=\\E[6~, kpp=\\E[5~,\n\tkri=\\E[1;2A, mc0=\\E[i, mc4=\\E[4i, mc5=\\E[5i, meml=\\El,\n\tmemu=\\Em, op=\\E[39;49m, rc=\\E8, rev=\\E[7m, ri=\\EM,\n\trin=\\E[%p1%dT, ritm=\\E[23m, rmacs=\\E(B, rmam=\\E[?7l,\n\trmcup=\\E[?1049l, rmir=\\E[4l, rmkx=\\E[?1l\\E>,\n\trmm=\\E[?1034l, rmso=\\E[27m, rmul=\\E[24m, rs1=\\Ec,\n\trs2=\\E[!p\\E[?3;4l\\E[4l\\E>, sc=\\E7,\n\tsetab=\\E[%?%p1%{8}%<%t4%p1%d%e%p1%{16}%<%t10%p1%{8}%-%d%e48;5;%p1%d%;m,\n\tsetaf=\\E[%?%p1%{8}%<%t3%p1%d%e%p1%{16}%<%t9%p1%{8}%-%d%e38;5;%p1%d%;m,\n\tsgr=%?%p9%t\\E(0%e\\E(B%;\\E[0%?%p6%t;1%;%?%p5%t;2%;%?%p2%t;4%;%?%p1%p3%|%t;7%;%?%p4%t;5%;%?%p7%t;8%;m,\n\tsgr0=\\E(B\\E[m, sitm=\\E[3m, smacs=\\E(0, smam=\\E[?7h,\n\tsmcup=\\E[?1049h, smir=\\E[4h, smkx=\\E[?1h\\E=,\n\tsmm=\\E[?1034h, smso=\\E[7m, smul=\\E[4m, tbc=\\E[3g,\n\tu6=\\E[%i%d;%dR, u7=\\E[6n, u8=\\E[?1;2c, u9=\\E[c,\n\tvpa=\\E[%i%p1%dd, Cr=\\E]112\\007, Cs=\\E]12;%p1%s\\007,\n\tE3=\\E[3J, Ms=\\E]52;%p1%s;%p2%s\\007, Se=\\E[2 q,\n\tSs=\\E[%p1%d q, kDC3=\\E[3;3~, kDC4=\\E[3;4~, kDC5=\\E[3;5~,\n\tkDC6=\\E[3;6~, kDC7=\\E[3;7~, kDN=\\E[1;2B, kDN3=\\E[1;3B,\n\tkDN4=\\E[1;4B, kDN5=\\E[1;5B, kDN6=\\E[1;6B, kDN7=\\E[1;7B,\n\tkEND3=\\E[1;3F, kEND4=\\E[1;4F, kEND5=\\E[1;5F,\n\tkEND6=\\E[1;6F, kEND7=\\E[1;7F, kHOM3=\\E[1;3H,\n\tkHOM4=\\E[1;4H, kHOM5=\\E[1;5H, kHOM6=\\E[1;6H,\n\tkHOM7=\\E[1;7H, kIC3=\\E[2;3~, kIC4=\\E[2;4~, kIC5=\\E[2;5~,\n\tkIC6=\\E[2;6~, kIC7=\\E[2;7~, kLFT3=\\E[1;3D, kLFT4=\\E[1;4D,\n\tkLFT5=\\E[1;5D, kLFT6=\\E[1;6D, kLFT7=\\E[1;7D,\n\tkNXT3=\\E[6;3~, kNXT4=\\E[6;4~, kNXT5=\\E[6;5~,\n\tkNXT6=\\E[6;6~, kNXT7=\\E[6;7~, kPRV3=\\E[5;3~,\n\tkPRV4=\\E[5;4~, kPRV5=\\E[5;5~, kPRV6=\\E[5;6~,\n\tkPRV7=\\E[5;7~, kRIT3=\\E[1;3C, kRIT4=\\E[1;4C,\n\tkRIT5=\\E[1;5C, kRIT6=\\E[1;6C, kRIT7=\\E[1;7C, kUP=\\E[1;2A,\n\tkUP3=\\E[1;3A, kUP4=\\E[1;4A, kUP5=\\E[1;5A, kUP6=\\E[1;6A,\n\tkUP7=\\E[1;7A,\n"
+      },
+      "tmux-256color": {
+        "exit_code": 0,
+        "source": null,
+        "entry": "#\tReconstructed via infocmp from file: /usr/share/terminfo/74/tmux-256color\ntmux-256color|tmux with 256 colors,\n\tOTbs, OTpt, am, hs, km, mir, msgr, xenl, AX, G0,\n\tcolors#256, cols#80, it#8, lines#24, pairs#32767, U8#1,\n\tacsc=++\\,\\,--..00``aaffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz{{||}}~~,\n\tbel=^G, blink=\\E[5m, bold=\\E[1m, cbt=\\E[Z, civis=\\E[?25l,\n\tclear=\\E[H\\E[J, cnorm=\\E[34h\\E[?25h, cr=^M,\n\tcsr=\\E[%i%p1%d;%p2%dr, cub=\\E[%p1%dD, cub1=^H,\n\tcud=\\E[%p1%dB, cud1=^J, cuf=\\E[%p1%dC, cuf1=\\E[C,\n\tcup=\\E[%i%p1%d;%p2%dH, cuu=\\E[%p1%dA, cuu1=\\EM,\n\tcvvis=\\E[34l, dch=\\E[%p1%dP, dch1=\\E[P, dim=\\E[2m,\n\tdl=\\E[%p1%dM, dl1=\\E[M, dsl=\\E]0;\\007, ed=\\E[J, el=\\E[K,\n\tel1=\\E[1K, enacs=\\E(B\\E)0, flash=\\Eg, fsl=^G, home=\\E[H,\n\tht=^I, hts=\\EH, ich=\\E[%p1%d@, il=\\E[%p1%dL, il1=\\E[L,\n\tind=^J, is2=\\E)0, kbs=^H, kcbt=\\E[Z, kcub1=\\EOD, kcud1=\\EOB,\n\tkcuf1=\\EOC, kcuu1=\\EOA, kdch1=\\E[3~, kend=\\E[4~, kf1=\\EOP,\n\tkf10=\\E[21~, kf11=\\E[23~, kf12=\\E[24~, kf2=\\EOQ, kf3=\\EOR,\n\tkf4=\\EOS, kf5=\\E[15~, kf6=\\E[17~, kf7=\\E[18~, kf8=\\E[19~,\n\tkf9=\\E[20~, khome=\\E[1~, kich1=\\E[2~, kmous=\\E[M,\n\tknp=\\E[6~, kpp=\\E[5~, nel=\\EE, op=\\E[39;49m, rc=\\E8,\n\trev=\\E[7m, ri=\\EM, ritm=\\E[23m, rmacs=^O, rmcup=\\E[?1049l,\n\trmir=\\E[4l, rmkx=\\E[?1l\\E>, rmso=\\E[27m, rmul=\\E[24m,\n\trs2=\\Ec\\E[?1000l\\E[?25h, sc=\\E7,\n\tsetab=\\E[%?%p1%{8}%<%t4%p1%d%e%p1%{16}%<%t10%p1%{8}%-%d%e48;5;%p1%d%;m,\n\tsetaf=\\E[%?%p1%{8}%<%t3%p1%d%e%p1%{16}%<%t9%p1%{8}%-%d%e38;5;%p1%d%;m,\n\tsgr=\\E[0%?%p6%t;1%;%?%p1%t;3%;%?%p2%t;4%;%?%p3%t;7%;%?%p4%t;5%;%?%p5%t;2%;m%?%p9%t\\016%e\\017%;,\n\tsgr0=\\E[m\\017, sitm=\\E[3m, smacs=^N, smcup=\\E[?1049h,\n\tsmir=\\E[4h, smkx=\\E[?1h\\E=, smso=\\E[7m, smul=\\E[4m,\n\ttbc=\\E[3g, tsl=\\E]0;, Cr=\\E]112\\007, Cs=\\E]12;%p1%s\\007,\n\tE0=\\E(B, S0=\\E(%p1%c, Se=\\E[2 q, Ss=\\E[%p1%d q, TS=\\E]0;,\n"
+      },
+      "screen": {
+        "exit_code": 0,
+        "source": null,
+        "entry": "#\tReconstructed via infocmp from file: /usr/share/terminfo/73/screen\nscreen|VT 100/ANSI X3.64 virtual terminal,\n\tOTbs, OTpt, am, km, mir, msgr, xenl, AX, G0,\n\tcolors#8, cols#80, it#8, lines#24, ncv@, pairs#64, U8#1,\n\tacsc=++\\,\\,--..00``aaffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz{{||}}~~,\n\tbel=^G, blink=\\E[5m, bold=\\E[1m, cbt=\\E[Z, civis=\\E[?25l,\n\tclear=\\E[H\\E[J, cnorm=\\E[34h\\E[?25h, cr=^M,\n\tcsr=\\E[%i%p1%d;%p2%dr, cub=\\E[%p1%dD, cub1=^H,\n\tcud=\\E[%p1%dB, cud1=^J, cuf=\\E[%p1%dC, cuf1=\\E[C,\n\tcup=\\E[%i%p1%d;%p2%dH, cuu=\\E[%p1%dA, cuu1=\\EM,\n\tcvvis=\\E[34l, dch=\\E[%p1%dP, dch1=\\E[P, dim=\\E[2m,\n\tdl=\\E[%p1%dM, dl1=\\E[M, ed=\\E[J, el=\\E[K, el1=\\E[1K,\n\tenacs=\\E(B\\E)0, flash=\\Eg, home=\\E[H, ht=^I, hts=\\EH,\n\tich=\\E[%p1%d@, il=\\E[%p1%dL, il1=\\E[L, ind=^J, is2=\\E)0,\n\tkbs=^H, kcbt=\\E[Z, kcub1=\\EOD, kcud1=\\EOB, kcuf1=\\EOC,\n\tkcuu1=\\EOA, kdch1=\\E[3~, kend=\\E[4~, kf1=\\EOP, kf10=\\E[21~,\n\tkf11=\\E[23~, kf12=\\E[24~, kf2=\\EOQ, kf3=\\EOR, kf4=\\EOS,\n\tkf5=\\E[15~, kf6=\\E[17~, kf7=\\E[18~, kf8=\\E[19~, kf9=\\E[20~,\n\tkhome=\\E[1~, kich1=\\E[2~, kmous=\\E[M, knp=\\E[6~, kpp=\\E[5~,\n\tnel=\\EE, op=\\E[39;49m, rc=\\E8, rev=\\E[7m, ri=\\EM, rmacs=^O,\n\trmcup=\\E[?1049l, rmir=\\E[4l, rmkx=\\E[?1l\\E>, rmso=\\E[23m,\n\trmul=\\E[24m, rs2=\\Ec\\E[?1000l\\E[?25h, sc=\\E7,\n\tsetab=\\E[4%p1%dm, setaf=\\E[3%p1%dm,\n\tsgr=\\E[0%?%p6%t;1%;%?%p1%t;3%;%?%p2%t;4%;%?%p3%t;7%;%?%p4%t;5%;%?%p5%t;2%;m%?%p9%t\\016%e\\017%;,\n\tsgr0=\\E[m\\017, smacs=^N, smcup=\\E[?1049h, smir=\\E[4h,\n\tsmkx=\\E[?1h\\E=, smso=\\E[3m, smul=\\E[4m, tbc=\\E[3g, E0=\\E(B,\n\tS0=\\E(%p1%c,\n"
+      }
+    }
+  },
+  "hints": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "TERM_PROGRAM": "iTerm.app",
+    "TERM_PROGRAM_VERSION": "3.5.0"
+  },
+  "input_policy": "Only the nine recorded synthetic requests were written; no keyboard input was supplied.",
+  "session_policy": "Fresh private detached outer session per case; no normal user session was targeted.",
+  "window_ms": 150,
+  "cases": [
+    {
+      "case": "tmux",
+      "top_server": "tmux",
+      "setup": {
+        "outer_session_detached": true,
+        "gui_client_attached": false,
+        "configuration": "tmux -f /dev/null; Screen -c /dev/null",
+        "pty_paths": [
+          "tmux"
+        ],
+        "cleanup_verified": true
+      },
+      "child": {
+        "term": "tmux-256color",
+        "term_program": "tmux",
+        "term_program_version": "3.8a",
+        "colorterm": "truecolor",
+        "tmux_present": true,
+        "screen_present": false,
+        "tty_pair": true,
+        "restored": true,
+        "probes": [
+          {
+            "name": "xtversion",
+            "request_hex": "1b 5b 3e 30 71",
+            "reply_hex": "1b 50 3e 7c 74 6d 75 78 20 33 2e 38 61 1b 5c",
+            "received_bytes": 15,
+            "elapsed_ns": 155059959,
+            "window_ms": 150,
+            "outcome": "reply"
+          },
+          {
+            "name": "da1",
+            "request_hex": "1b 5b 63",
+            "reply_hex": "1b 5b 3f 31 3b 32 63",
+            "received_bytes": 7,
+            "elapsed_ns": 155071709,
+            "window_ms": 150,
+            "outcome": "reply"
+          },
+          {
+            "name": "decrqm_2004",
+            "request_hex": "1b 5b 3f 32 30 30 34 24 70",
+            "reply_hex": "1b 5b 3f 32 30 30 34 3b 32 24 79",
+            "received_bytes": 11,
+            "elapsed_ns": 155135875,
+            "window_ms": 150,
+            "outcome": "status_2"
+          },
+          {
+            "name": "decrqm_2026",
+            "request_hex": "1b 5b 3f 32 30 32 36 24 70",
+            "reply_hex": "1b 5b 3f 32 30 32 36 3b 32 24 79",
+            "received_bytes": 11,
+            "elapsed_ns": 154788833,
+            "window_ms": 150,
+            "outcome": "status_2"
+          },
+          {
+            "name": "decrqm_2027",
+            "request_hex": "1b 5b 3f 32 30 32 37 24 70",
+            "reply_hex": "1b 5b 3f 32 30 32 37 3b 30 24 79",
+            "received_bytes": 11,
+            "elapsed_ns": 153257584,
+            "window_ms": 150,
+            "outcome": "status_0"
+          },
+          {
+            "name": "keyboard_flags",
+            "request_hex": "1b 5b 3f 75",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 152826542,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "background",
+            "request_hex": "1b 5d 31 31 3b 3f 07",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 155056667,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "xtgettcap_tn",
+            "request_hex": "1b 50 2b 71 35 34 34 65 1b 5c",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 154937041,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "cursor_position",
+            "request_hex": "1b 5b 36 6e",
+            "reply_hex": "1b 5b 31 3b 31 52",
+            "received_bytes": 6,
+            "elapsed_ns": 153262250,
+            "window_ms": 150,
+            "outcome": "reply"
+          }
+        ]
+      }
+    },
+    {
+      "case": "screen",
+      "top_server": "screen",
+      "setup": {
+        "outer_session_detached": true,
+        "gui_client_attached": false,
+        "configuration": "tmux -f /dev/null; Screen -c /dev/null",
+        "pty_paths": [
+          "screen"
+        ],
+        "cleanup_verified": true
+      },
+      "child": {
+        "term": "screen",
+        "term_program": "iTerm.app",
+        "term_program_version": "3.5.0",
+        "colorterm": "truecolor",
+        "tmux_present": false,
+        "screen_present": true,
+        "tty_pair": true,
+        "restored": true,
+        "probes": [
+          {
+            "name": "xtversion",
+            "request_hex": "1b 5b 3e 30 71",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 155040750,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "da1",
+            "request_hex": "1b 5b 63",
+            "reply_hex": "1b 5b 3f 31 3b 32 63",
+            "received_bytes": 7,
+            "elapsed_ns": 155977333,
+            "window_ms": 150,
+            "outcome": "reply"
+          },
+          {
+            "name": "decrqm_2004",
+            "request_hex": "1b 5b 3f 32 30 30 34 24 70",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 150750916,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "decrqm_2026",
+            "request_hex": "1b 5b 3f 32 30 32 36 24 70",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 153612833,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "decrqm_2027",
+            "request_hex": "1b 5b 3f 32 30 32 37 24 70",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 150957209,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "keyboard_flags",
+            "request_hex": "1b 5b 3f 75",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 153454541,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "background",
+            "request_hex": "1b 5d 31 31 3b 3f 07",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 155065125,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "xtgettcap_tn",
+            "request_hex": "1b 50 2b 71 35 34 34 65 1b 5c",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 152078125,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "cursor_position",
+            "request_hex": "1b 5b 36 6e",
+            "reply_hex": "1b 5b 31 3b 31 52",
+            "received_bytes": 6,
+            "elapsed_ns": 152879084,
+            "window_ms": 150,
+            "outcome": "reply"
+          }
+        ]
+      }
+    },
+    {
+      "case": "screen-inside-tmux",
+      "top_server": "tmux",
+      "setup": {
+        "outer_session_detached": true,
+        "gui_client_attached": false,
+        "configuration": "tmux -f /dev/null; Screen -c /dev/null",
+        "pty_paths": [
+          "tmux",
+          "screen"
+        ],
+        "cleanup_verified": true
+      },
+      "child": {
+        "term": "screen",
+        "term_program": "tmux",
+        "term_program_version": "3.8a",
+        "colorterm": "truecolor",
+        "tmux_present": true,
+        "screen_present": true,
+        "tty_pair": true,
+        "restored": true,
+        "probes": [
+          {
+            "name": "xtversion",
+            "request_hex": "1b 5b 3e 30 71",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 155042959,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "da1",
+            "request_hex": "1b 5b 63",
+            "reply_hex": "1b 5b 3f 31 3b 32 63",
+            "received_bytes": 7,
+            "elapsed_ns": 150629167,
+            "window_ms": 150,
+            "outcome": "reply"
+          },
+          {
+            "name": "decrqm_2004",
+            "request_hex": "1b 5b 3f 32 30 30 34 24 70",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 152486667,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "decrqm_2026",
+            "request_hex": "1b 5b 3f 32 30 32 36 24 70",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 155067666,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "decrqm_2027",
+            "request_hex": "1b 5b 3f 32 30 32 37 24 70",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 154265083,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "keyboard_flags",
+            "request_hex": "1b 5b 3f 75",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 155063708,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "background",
+            "request_hex": "1b 5d 31 31 3b 3f 07",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 150156584,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "xtgettcap_tn",
+            "request_hex": "1b 50 2b 71 35 34 34 65 1b 5c",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 155157917,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "cursor_position",
+            "request_hex": "1b 5b 36 6e",
+            "reply_hex": "1b 5b 31 3b 31 52",
+            "received_bytes": 6,
+            "elapsed_ns": 153706875,
+            "window_ms": 150,
+            "outcome": "reply"
+          }
+        ]
+      }
+    },
+    {
+      "case": "tmux-inside-screen",
+      "top_server": "screen",
+      "setup": {
+        "outer_session_detached": true,
+        "gui_client_attached": false,
+        "configuration": "tmux -f /dev/null; Screen -c /dev/null",
+        "pty_paths": [
+          "screen",
+          "tmux"
+        ],
+        "cleanup_verified": true
+      },
+      "child": {
+        "term": "tmux-256color",
+        "term_program": "tmux",
+        "term_program_version": "3.8a",
+        "colorterm": "truecolor",
+        "tmux_present": true,
+        "screen_present": true,
+        "tty_pair": true,
+        "restored": true,
+        "probes": [
+          {
+            "name": "xtversion",
+            "request_hex": "1b 5b 3e 30 71",
+            "reply_hex": "1b 50 3e 7c 74 6d 75 78 20 33 2e 38 61 1b 5c",
+            "received_bytes": 15,
+            "elapsed_ns": 151753958,
+            "window_ms": 150,
+            "outcome": "reply"
+          },
+          {
+            "name": "da1",
+            "request_hex": "1b 5b 63",
+            "reply_hex": "1b 5b 3f 31 3b 32 63",
+            "received_bytes": 7,
+            "elapsed_ns": 150148083,
+            "window_ms": 150,
+            "outcome": "reply"
+          },
+          {
+            "name": "decrqm_2004",
+            "request_hex": "1b 5b 3f 32 30 30 34 24 70",
+            "reply_hex": "1b 5b 3f 32 30 30 34 3b 32 24 79",
+            "received_bytes": 11,
+            "elapsed_ns": 154145542,
+            "window_ms": 150,
+            "outcome": "status_2"
+          },
+          {
+            "name": "decrqm_2026",
+            "request_hex": "1b 5b 3f 32 30 32 36 24 70",
+            "reply_hex": "1b 5b 3f 32 30 32 36 3b 32 24 79",
+            "received_bytes": 11,
+            "elapsed_ns": 155161333,
+            "window_ms": 150,
+            "outcome": "status_2"
+          },
+          {
+            "name": "decrqm_2027",
+            "request_hex": "1b 5b 3f 32 30 32 37 24 70",
+            "reply_hex": "1b 5b 3f 32 30 32 37 3b 30 24 79",
+            "received_bytes": 11,
+            "elapsed_ns": 153948083,
+            "window_ms": 150,
+            "outcome": "status_0"
+          },
+          {
+            "name": "keyboard_flags",
+            "request_hex": "1b 5b 3f 75",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 154847208,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "background",
+            "request_hex": "1b 5d 31 31 3b 3f 07",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 151504542,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "xtgettcap_tn",
+            "request_hex": "1b 50 2b 71 35 34 34 65 1b 5c",
+            "reply_hex": "",
+            "received_bytes": 0,
+            "elapsed_ns": 151201208,
+            "window_ms": 150,
+            "outcome": "silence"
+          },
+          {
+            "name": "cursor_position",
+            "request_hex": "1b 5b 36 6e",
+            "reply_hex": "1b 5b 31 3b 31 52",
+            "received_bytes": 6,
+            "elapsed_ns": 153573208,
+            "window_ms": 150,
+            "outcome": "reply"
+          }
+        ]
+      }
+    }
+  ]
+}

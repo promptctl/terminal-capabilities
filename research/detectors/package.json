@@ -1,0 +1,16 @@
+{
+  "name": "terminal-capabilities-detector-replication",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "review": "node replay.mjs ../evidence/E05.json"
+  },
+  "dependencies": {
+    "is-interactive": "2.0.0",
+    "is-unicode-supported": "2.1.0",
+    "supports-color": "11.0.0",
+    "supports-hyperlinks": "5.0.0",
+    "terminal-link": "5.0.0"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "question": "Q07.1",
+  "method": "M07.1",
+  "utc": "2026-12-13T11:13:10.264525+00:00",
+  "python": "3.15.3",
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "recorder_sha256": "073f741ac0cbcadb593e7daf8d5eb6f3018e2689b0b5dc87aa4b82dc29e9fafc",
+  "pairs": [
+    {
+      "repo": "alacritty/alacritty",
+      "path": "alacritty_terminal/src/ansi.rs",
+      "anchor": "fn osc_dispatch(",
+      "versions": [
+        {
+          "tag": "v0.10.1",
+          "commit": "2844606db8201d40462a01b29299ac3c5a52c523",
+          "sha256": "492bd07991033de20ada08bd78dbb7de4a7292c994dc21112acf6ffea69a46cb",
+          "blob": "06ea0234b27211131c236b57721a82f2a9192935",
+          "anchor_line": 937,
+          "hits": {
+            "b\"8\" if": [],
+            "self.handler.set_hyperlink(None)": [],
+            "self.handler.set_hyperlink(Some(": []
+          }
+        },
+        {
+          "tag": "v0.11.0",
+          "commit": "8dbaa0bbd308a72075910ff32d8ffcca09ae3529",
+          "sha256": "2cde4b6a641f16ae9ab6288ddaf8f9299cc887b70efcea1a3508d9c68203fdc1",
+          "blob": "ff468ffc0d818aa95a06bbdf287a74a49ccf76a8",
+          "anchor_line": 951,
+          "hits": {
+            "b\"8\" if": [
+              1015
+            ],
+            "self.handler.set_hyperlink(None)": [
+              1021
+            ],
+            "self.handler.set_hyperlink(Some(": [
+              1032
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "repo": "tmux/tmux",
+      "path": "options-table.c",
+      "anchor": "options_table[] = {",
+      "versions": [
+        {
+          "tag": "3.2a",
+          "commit": "3b929f332aafa7f1080eacc31feb11ffbb1d1841",
+          "sha256": "2361172d9d2030c299d7159cfd07b1ebef4f6e060f53fcf4613e88ff02aff9d8",
+          "blob": "8264d1b725073e55fa6fb36475e1725a5c6af617",
+          "anchor_line": 191,
+          "hits": {
+            ".name = \"allow-passthrough\"": []
+          }
+        },
+        {
+          "tag": "3.3",
+          "commit": "87fe00e8b44901240fc22d7120c1b31e4331f6f5",
+          "sha256": "dbf0432e6620735554e798a0aef55c5dd2a1021518261fef4b3f93e60989d2b4",
+          "blob": "17be7ec46cc7c189d34897c5f6ff176eb813c1a1",
+          "anchor_line": 203,
+          "hits": {
+            ".name = \"allow-passthrough\"": [
+              804
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "repo": "tmux/tmux",
+      "path": "tty-features.c",
+      "anchor": "tty_features[] = {",
+      "versions": [
+        {
+          "tag": "3.3a",
+          "commit": "0b355ae8114511e1ff6359272b164f1cdf718e80",
+          "sha256": "e8e887dce75235434a8feb15cfc8c3d8970a71c4ed3bb1b5fe763a89b382bef0",
+          "blob": "2848b4d6fb99109479c086528f106835a7d9842f",
+          "anchor_line": 254,
+          "hits": {
+            "&tty_feature_hyperlinks,": []
+          }
+        },
+        {
+          "tag": "3.4",
+          "commit": "9ae69c3795ab5ef6b4d760f6398cd9281151f632",
+          "sha256": "ca17cfc59f2dadc63d7e18be4b8ec28543b403f741b8cddd282d5d287e760c61",
+          "blob": "9bd0d843deb0f9c90e2a8ebe4eb5aedaec1da3ab",
+          "anchor_line": 361,
+          "hits": {
+            "&tty_feature_hyperlinks,": [
+              366
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
