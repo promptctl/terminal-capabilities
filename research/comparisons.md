@@ -33,3 +33,13 @@ Which responder does a program actually hear? Send the nine requests in experime
 For the parser control use a fresh 80×24 xterm.js headless 6.0.0 grid and collect replies in write order. Check initial cursor position without a printed prefix on every path. Separately query mode 2004 before enabling it, while set and after restoring it. For Q09.1 measure cursor advance for the five strings in experiment 2 on fresh lines. No font or visual order is observable there.
 
 If replies track the inner layer across both orders, attribute them to the interface facing the child. Identical replies alone cannot identify a product. Record contradictory observations and their scope. These controlled probes do not establish behaviour in an interactive application sharing input with a user.
+
+## Q07.1 · M07.1
+
+Can we reproduce the three [published source comparisons](../design-docs/03-paths-and-versions.md) from immutable inputs? Resolve both tags in each pair to commits. Compare the same file on each side. Check that the containing dispatch or table exists on both sides. Inspect the surrounding code to distinguish a live handler or entry from a comment, unused string or declaration.
+
+* In Alacritty v0.10.1 and v0.11.0 inspect the OSC dispatch in `alacritty_terminal/src/ansi.rs` for OSC 8 and a call setting a hyperlink.
+* In tmux 3.2a and 3.3 look for the named `allow-passthrough` option in `options-table.c`.
+* In tmux 3.3a and 3.4 look for a registered `hyperlinks` client feature in `tty-features.c`.
+
+Record tag, commit, path, file digest and located entries. If either source is unavailable or the containing code moved, stop that comparison. Presence in both or absence in both contradicts the proposed difference. Absence in this file leaves alternative implementations unresolved. These comparisons cannot establish the first working release, installed patch level, active settings or visible effect.
