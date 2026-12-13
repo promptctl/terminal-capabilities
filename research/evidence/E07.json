@@ -1,0 +1,250 @@
+{
+  "method": "M05.1",
+  "questions": [
+    "Q05.1",
+    "Q09.1"
+  ],
+  "utc": "2026-12-13T11:10:48.715Z",
+  "recorder_sha256": "363221d029ef5e48b7ac17cb118280707ff1d2e376f114b465079f922fa41437",
+  "node": "v26.15.0",
+  "system": "darwin",
+  "release": "27.2.0",
+  "arch": "arm64",
+  "engine": "6.0.0",
+  "unicode": "6",
+  "grid": [
+    80,
+    24
+  ],
+  "probes": [
+    {
+      "request_hex": "1b5b3e3071",
+      "reply_hex": "",
+      "cursor": [
+        0,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b63",
+      "reply_hex": "1b5b3f313b3263",
+      "cursor": [
+        0,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b3f323030342470",
+      "reply_hex": "1b5b3f323030343b322479",
+      "cursor": [
+        0,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b3f323032362470",
+      "reply_hex": "1b5b3f323032363b322479",
+      "cursor": [
+        0,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b3f323032372470",
+      "reply_hex": "1b5b3f323032373b302479",
+      "cursor": [
+        0,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b3f75",
+      "reply_hex": "",
+      "cursor": [
+        0,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5d31313b3f07",
+      "reply_hex": "",
+      "cursor": [
+        0,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b502b71353434651b5c",
+      "reply_hex": "",
+      "cursor": [
+        0,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b366e",
+      "reply_hex": "1b5b313b3152",
+      "cursor": [
+        0,
+        0
+      ]
+    }
+  ],
+  "cursorControl": [
+    {
+      "request_hex": "41",
+      "reply_hex": "",
+      "cursor": [
+        1,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b366e",
+      "reply_hex": "1b5b313b3252",
+      "cursor": [
+        1,
+        0
+      ]
+    }
+  ],
+  "pasteMode": [
+    {
+      "request_hex": "1b5b3f323030342470",
+      "reply_hex": "1b5b3f323030343b322479",
+      "cursor": [
+        1,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b3f3230303468",
+      "reply_hex": "",
+      "cursor": [
+        1,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b3f323030342470",
+      "reply_hex": "1b5b3f323030343b312479",
+      "cursor": [
+        1,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b3f323030346c",
+      "reply_hex": "",
+      "cursor": [
+        1,
+        0
+      ]
+    },
+    {
+      "request_hex": "1b5b3f323030342470",
+      "reply_hex": "1b5b3f323030343b322479",
+      "cursor": [
+        1,
+        0
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "text": "é",
+      "origin": {
+        "request_hex": "0d0a",
+        "reply_hex": "",
+        "cursor": [
+          0,
+          1
+        ]
+      },
+      "result": {
+        "request_hex": "65cc81",
+        "reply_hex": "",
+        "cursor": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "text": "中",
+      "origin": {
+        "request_hex": "0d0a",
+        "reply_hex": "",
+        "cursor": [
+          0,
+          2
+        ]
+      },
+      "result": {
+        "request_hex": "e4b8ad",
+        "reply_hex": "",
+        "cursor": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "text": "👩‍💻",
+      "origin": {
+        "request_hex": "0d0a",
+        "reply_hex": "",
+        "cursor": [
+          0,
+          3
+        ]
+      },
+      "result": {
+        "request_hex": "f09f91a9e2808df09f92bb",
+        "reply_hex": "",
+        "cursor": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "text": "🇺🇸",
+      "origin": {
+        "request_hex": "0d0a",
+        "reply_hex": "",
+        "cursor": [
+          0,
+          4
+        ]
+      },
+      "result": {
+        "request_hex": "f09f87baf09f87b8",
+        "reply_hex": "",
+        "cursor": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "text": "❤️",
+      "origin": {
+        "request_hex": "0d0a",
+        "reply_hex": "",
+        "cursor": [
+          0,
+          5
+        ]
+      },
+      "result": {
+        "request_hex": "e29da4efb88f",
+        "reply_hex": "",
+        "cursor": [
+          1,
+          5
+        ]
+      }
+    }
+  ]
+}
