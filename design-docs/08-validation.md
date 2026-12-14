@@ -33,6 +33,19 @@ The [redraw study](../research/findings.md#f02) illustrates the distinction betw
 
 Use isolated processes, empty test directories and dedicated PTYs. Capture only synthetic labels and deliberately supplied input. Never record full environment dumps, user keystrokes, live clipboard data, session identifiers or remote addresses. Test a sensitive operation with an isolated dummy provider and an explicit operator action. If a prior state cannot be read and safely restored, use a disposable session or skip the effect and record why.
 
+## Follow a task through exit
+
+For an application claim, run the [field comparison procedure](../research/README.md#checking-a-prediction-against-an-application). Preserve negative outcomes even when the primary command succeeds. The independent observations below extend the record checklist.
+
+| Claim under review | Check that could defeat it | Published comparison |
+| --- | --- | --- |
+| A diagnostic is safe | Parse the complete recipient stream on failure, compare separate and shared destinations and inspect exact post-formatter bytes | [F20](../research/findings.md#f20) |
+| The application restored the interaction | Verify the selected item, cancellation, final parsed commands, kernel settings and the next owner's input before resetting the fixture | [F21](../research/findings.md#f21) |
+| A reply is timely | Log the frame schedule, time in the library, independent close, raw reply and subsequent input on a named host | [F22](../research/findings.md#f22) |
+| The framework consumed its reply safely | Compare requested and applied modes, key events, echo samples, printable PTY output and cleanup on every writer | [F23](../research/findings.md#f23) and [F24](../research/findings.md#f24) |
+
+The records cover these paths once per condition. Use independent visual observation for paint, native key generation for encoding, and a real editor for the next edited line. The studies do not supply latency percentiles.
+
 ## Coverage plan
 
 Run a short control suite on every target in [the platform study](03-paths-and-versions.md). Start with a direct connection, then vary one factor. Cover high-risk combinations deliberately instead of claiming that a Cartesian product has been tested.

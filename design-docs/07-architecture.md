@@ -45,7 +45,29 @@ const text = link.action.kind === 'use' ? linkedLabel : labelWithUrl
 process.stderr.write(text)
 ```
 
-Here `linkedLabel` and `labelWithUrl` are already formatted by the caller. `check` performs no terminal I/O, installs no listeners and reads no process globals. Its default intent is automatic human output. The structural descriptor accepts a Node stream. The evaluator snapshots only the relevant properties. For an explicit browser surface, use a host declaration. A caller can inspect `link.reasons` without invoking detection again.
+This direct example assumes a dedicated human destination. For a shared machine sink use the routing check below. Here `linkedLabel` and `labelWithUrl` are already formatted by the caller. `check` performs no terminal I/O, installs no listeners and reads no process globals. Its default intent is automatic human output. The structural descriptor accepts a Node stream. The evaluator snapshots only the relevant properties. For an explicit browser surface, use a host declaration. A caller can inspect `link.reasons` without invoking detection again.
+
+### A diagnostic routed through a logger
+
+A caller handing the same message to a formatter needs to describe that step. [E15](../research/findings.md#f20) found a logger that preserves the URL as text while escaping OSC 8. A different destination can also share a pipe with a machine report. Make these facts optional for direct writes. For a known shared machine destination, the caller needs a distinct action before considering any text fallback.
+
+```ts
+const advice = check('hyperlink', {
+  output: host.diagnostics,
+  env: host.env,
+  delivery: {
+    machineSink: host.reportOverlap,
+    formatter: {hyperlink: 'escapes', source: 'logger integration test'}
+  }
+})
+switch (advice.action.kind) {
+  case 'reroute': host.includeInReport(labelWithUrl); break
+  case 'fallback': host.log(labelWithUrl); break
+  case 'use': host.log(linkedLabel); break
+}
+```
+
+The host supplies known overlap and decides how to include a diagnostic in its structured format. An unknown relationship carries no guarantee of separation. A declaration that an intermediary escapes this operation blocks that encoding even when the downstream terminal supports it. This says nothing about other operations passing through the same formatter.
 
 ### An interactive renderer behind two layers
 
@@ -67,6 +89,7 @@ const session = createSession({
 try {
   const first = session.snapshot()
   host.render(first.check('hyperlink'), first.check('paste.mode'))
+  // The first frame can close without waiting for the following request.
 
   const update = await session.probe(['identity', 'paste.mode'], {
     timeoutMs: 200, signal: host.signal
@@ -142,12 +165,21 @@ type Assessment<E extends string> =
   | {support: 'supported'; action: {kind: 'use'; encoding: E; route: Route} | Fallback}
   | {support: 'unknown'; action: {kind: 'use'; encoding: E; route: Route; forced: true} | Fallback}
   | {support: 'conflict' | 'unsupported'; action: Fallback}
+type LinkAdvice =
+  | Assessment<'osc8'>
+  | {support: 'supported' | 'unknown' | 'conflict' | 'unsupported'
+     action: {kind: 'reroute'; cause: 'shared-machine-sink'}}
 type Advice<K extends Operation> = Readonly<{operation: K; reasons: Reasons} &
   (K extends 'paste.mode'
     ? Assessment<'dec2004'> & {mode: 'set' | 'reset' | 'permanent-set' | 'permanent-reset' | 'unknown'}
-    : Assessment<'osc8'>)>
+    : LinkAdvice)>
 
+type Delivery = {
+  machineSink: 'shared' | 'separate' | 'unknown'
+  formatter?: {hyperlink: 'preserves' | 'escapes' | 'unknown'; source: string}
+}
 type Target = {
+  delivery?: Delivery
   output: {readonly isTTY?: boolean}
   env: Readonly<Record<string, string | undefined>>
   intent?: {kind: 'machine'} | {kind: 'human'; links: 'auto' | 'always' | 'never'}
@@ -169,7 +201,10 @@ type Outcome =
 // [LAW:single-enforcer] One owner offers complete frames and retains unclaimed input.
 type Connection = {
   claim(accept: (frame: Uint8Array) => boolean): () => void
-  write(bytes: Uint8Array, signal: AbortSignal): Promise<void>
+  sendIfReady(bytes: Uint8Array, signal: AbortSignal): Promise<
+    | {kind: 'sent'}
+    | {kind: 'skipped'; reason: string}
+    | {kind: 'failed'; delivery: 'none' | 'possible'; reason: string}>
   now(): number
   schedule(deadline: number, expire: () => void): () => void
 }
@@ -185,7 +220,9 @@ declare function createSession(target: Target & {connection: Connection}): Sessi
 
 The sketch leaves runtime invariants to the boundary parser. Reject an unusable route, a stale generation, a mode report for the wrong subject or a display placed before a layer. A declaration's `at` indexes the supplied application-to-display path starting at zero. Preserve partially known paths with explicit unknown spans. In the full model use operation-specific payloads for grids, colours and bitmasks. Expose candidate-level evidence and a lookup for the reason IDs in the detailed view. A compact convenience result should carry the deciding reasons even without that lookup.
 
-**Connection contract.** The host offers only complete candidate control frames, outside paste, in order. False leaves the frame with the host. The returned function unregisters the claim. A byte-stream adapter implements the same contract with a bounded incremental framer. The host controls raw mode, flushing and restoration. `now` is monotonic. The production scheduler must also provide cancellable timers for deterministic tests. The session must be able to settle on deadline even when a writer never resolves. Report partial delivery and retire the affected exchange.
+**Connection contract.** The host offers only complete candidate control frames, outside paste, in order. False leaves the frame with the host. The returned function unregisters the claim. A byte-stream adapter implements the same contract with a bounded incremental framer. The host controls raw mode, flushing and restoration. It can provide a dedicated interactive pair even when both application data streams are pipes, as in [F21](../research/findings.md#f21).
+
+**Dispatch.** Install the claim first. The host checks current ownership and [readiness](04-queries.md#when-the-owner-can-send) at dispatch, including queued writes. A skip means no bytes were sent. A possibly delivered request, including one whose writer outlives cancellation, leaves an unresolved reply shape with the connection owner. Cancelling the last subscriber releases its callbacks while the owner preserves that history through reuse. Keep cleanup writes on the interactive endpoint. The [Ink observations](../research/findings.md#f23) make other writers independently testable. `now` is monotonic. The production scheduler must also provide cancellable timers for deterministic tests. The session must be able to settle on deadline even when a writer never resolves. Report partial delivery and retire the affected exchange.
 
 ## How facts and rules work
 

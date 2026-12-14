@@ -2,7 +2,7 @@
 
 A record preserves what the instrument observed. A finding is a reviewable inference from one or more records. Anyone can cite the records and offer another interpretation. Follow the [process](README.md) to reproduce the comparison or add a counterexample.
 
-Run `python3 -I research/report.py` from the checkout for a comparison and the list of questions without retained records. The [registered methods](comparisons.md) follow the [exploratory notes](../design-docs/02-experiments.md). The local runs below used the same macOS 27.2.1 arm64 machine on 13 December 2026. Their scope ends at the recorded builds, configurations and observation boundaries.
+Run `python3 -I research/report.py` from the checkout for a comparison and the list of questions without retained records. The [registered methods](comparisons.md) follow the [exploratory notes](../design-docs/02-experiments.md). The first studies used macOS 27.2.1 arm64. E15–E19 used Darwin 27.3.0 arm64 on 14 December 2026 UTC. Their scope ends at the recorded builds, configurations and observation boundaries.
 
 ## F01
 
@@ -185,6 +185,76 @@ E14 kept passthrough on for all four display stimuli, changing it only for the n
 
 This is source evidence for Q19.1. Installed versions, user settings, real outputs and reports of defects need their own observations. The [question register](questions.md#why-these-questions) connects these cases to those checks.
 
+## F20
+
+**A clean JSON writer and an intact link at the formatter's input both failed to predict what reached the recipient.** [E15](evidence/E15.json) answers [Q20.1](questions.md#q201) under [M20.1](comparisons.md#q201--m201). The eleven CLI cases ran npm 11.21.3 on Node v26.15.0. The two projects differ by one deliberately missing dependency. The fixture supplied an iTerm environment hint. There was no iTerm display.
+
+| Actual command path | Clean project | Missing dependency |
+| --- | --- | --- |
+| `npm ls --json`, separate pipes | Valid report, exit 0 | Valid 459-byte report with `missing: true` and `ELSPROBLEMS`, separate 158-byte diagnosis, exit 1 |
+| Same command, stdout and stderr sharing one pipe | Valid report, exit 0 | JSON parse failed, exit 1. The same report sat between diagnostic lines in 617 bytes. Neither stream needed colour to break this. |
+| Separate PTYs, `--color=always` | Unmeasured | JSON had no decoded escapes. Human stdout had eight SGR sequences. Both stderr streams had fourteen. |
+
+With JSON on a pipe and stderr on a PTY, automatic colour, `NO_COLOR=0` and `FORCE_COLOR=0` each yielded fourteen SGR sequences on stderr. Both `--no-color` and `NO_COLOR=1` yielded zero. All five reports parsed. [F04](#f04) measured the detectors separately. Recheck an application's explicit settings and output before using their values as a compatibility target.
+
+The other seven cases exercised a [small integration](npm-display.mjs) with the installed Display and proc-log. The direct stderr control preserved an OSC 8 link. All five `log.error` variants replaced each ESC with printable `^[`. The plain label and URL survived. In the `FORCE_COLOR=0` integration the stderr enable flag was true and the Chalk level was `NaN`. This measures that adapter, without attributing the CLI behaviour to a single dependency. The stock CLI did not generate our link. Activation was unobserved.
+
+## F21
+
+**fzf returned the right record while the next reader lost paste framing.** [E16](evidence/E16.json) answers [Q21.1](questions.md#q211) under [M21.1](comparisons.md#q211--m211). fzf 0.75.0 (Homebrew) ran with `--sync --height=10 --print-query`, piped candidates and results, and a separate foreground terminal. xterm.js 6.0.0 in headless Chrome 159.0.8154.59 encoded the paste and generated the replies.
+
+| Entry and delivery | Enter | Ctrl-C | Next paste after either action |
+| --- | --- | --- | --- |
+| Reset, report forwarded | `brav\nbravo\n`, 0 | Empty, 130 | Plain `next` |
+| Set, report forwarded | Same | Same | `ESC [ 200 ~`, then `next`, then `ESC [ 201 ~` |
+| Set, report withheld | Same | Same | Plain `next` |
+
+The controller typed `b`, pasted `ra` and typed `v`. Omitting the paste selected `bvolt` with query `bv`. Withholding only the generated 2004 set report preserved all three cursor replies. fzf requested reset in those two cases. The successor received exactly what the engine encoded without an intervening flush. Silence was induced. We measured neither its frequency nor a particular shell editor.
+
+In six of seven cases the controller observed exit before parsing the last 2004 command. This orders observations, leaving the application's write time unknown. All seven local flag sets differed by `0x20000000` (Darwin PENDIN) before fixture cleanup. That difference also occurred with normal framing. The fixture restored the original settings after the successor read.
+
+## F22
+
+**Moving the same Crossterm call inside a synchronised update delayed the frame write by about two seconds and left replies for the next reader.** [E17](evidence/E17.json) answers [Q22.1](questions.md#q221) under [M22.1](comparisons.md#q221--m221). Each WezTerm GUI ran one private 80×24 foreground PTY with Kitty keyboard support enabled. Each row is a single observation of [Crossterm 0.29.0](keyboard/Cargo.lock) in the [minimal caller](keyboard/src/main.rs).
+
+| WezTerm build | Call relative to open | API result and time blocked | Frame written since start | Next 300 ms on the same PTY |
+| --- | --- | --- | --- | --- |
+| 20240203-110809-5046fc22 | Before | Supported, 4.420 ms | 4.433 ms | Silent |
+| Same | Inside | Read duration error, 2001.198 ms | 2001.243 ms | Flags 0 and primary device attributes |
+| 20261121-002403-ee6f3044 | Before | Supported, 3.977 ms | 3.986 ms | Silent |
+| Same | Inside | Read duration error, 2001.178 ms | 2001.223 ms | Flags 0 and primary device attributes |
+
+In separate raw exchanges, the controller issued close independently after at least 300 ms and kept reading for at least 250 ms. With mode 2026 reset, both hosts answered the keyboard and cursor queries within 5 ms. With open requested first, both answers were first read after close, including the expected cursor at row 7, column 13. Even the mode inquiry returned **reset after close**. It could not independently confirm the intervening set state. [F06](#f06) observed a cursor response during a confirmed open update in xterm.js. Both observations stand.
+
+The raw exchanges do not trace the library's internal reads. We checked for pending input between cases on a reused PTY. This cannot exclude an arbitrarily late earlier reply. The caller returned an error, distinct from an unsupported result. It closed the frame after the call. The successor read without flushing. Host exits and settings checks succeeded. Both E17 launches reported a path-length warning for an optional GUI socket. The direct PTY commands ran without that socket. These builds and the small caller differ from the [reported incident](https://github.com/wezterm/wezterm/issues/7918). Paint timing, incidence in applications and remote latency remain unmeasured.
+
+## F23
+
+**Ink asked before its first synchronised frame. Prompt and delayed delivery gave the hook the same key and the terminal different modes.** The [E17](evidence/E17.json) outcome prompted [Q23.1](questions.md#q231). [E18](evidence/E18.json) uses [M23.2](comparisons.md#q231--m232) with the same November WezTerm executable and configuration, a relay, and a [small app](ink/app.mjs) on Ink 8.0.0 and React 19.3.1.
+
+| Setting | Observed query to release | Of which relay hold | Push / pop | Host flags at entry, active, after exit |
+| --- | --- | --- | --- | --- |
+| Disabled | No request | — | 0 / 0 | 0 → 0 → 0 |
+| Auto, native response forwarded | 3.666 ms | 0.021 ms | 1 / 1 | 0 → 1 → 0 |
+| Auto, same response held | 331.241 ms | 326.645 ms | 0 / 0 | 0 → 0 → 0 |
+
+These intervals start at the relay's observations. Ink's own timer starts within the framework. The long delay was deliberate and exceeded its 200 ms timer. The relay released the reply while the app was running, before sending the test key. Each public hook reported one ordinary `x`. The key was injected, so this cannot establish physical key encoding or handling of arbitrary modified keys.
+
+Each PTY output contained two show-cursor commands and each piped stderr contained one (`1b5b3f323568`). The installed [restore-cursor 4.0.0](https://github.com/sindresorhus/restore-cursor/blob/v4.0.0/index.js) registers an exit write to stderr. The capture identifies the sink without tracing the individual writer. The prompt case also carried printable `^[[?0u` between delivery and the first frame. That unexpected observation led to a new comparison.
+
+## F24
+
+**The printable reply followed the PTY's echo setting even when keyboard negotiation succeeded.** [E19](evidence/E19.json) answers [Q24.1](questions.md#q241) under [M24.1](comparisons.md#q241--m241), using [E18](evidence/E18.json) as the application and host control.
+
+| Local flags at entry and immediately around reply delivery | Observed query to release | Printable copies before frame | Independent outcomes |
+| --- | --- | --- | --- |
+| `0x5cb`, ECHO on | 4.694 ms | One, hex `5e5b5b3f3075` | Flags 0 → 1 → 0, one plain `x` |
+| `0x5c3`, ECHO off | 4.089 ms | Zero | Same |
+
+Only the ECHO bit differed in the three local flag samples. Before fixture cleanup the local flags differed from the fresh PTY by zero in the first case and by the ECHO bit in the second. We recorded deltas against that original PTY, without retaining the pre-setup flags. Fixture restoration succeeded in both. Both piped stderr streams still received the cursor command. This supports a line discipline explanation on the tested path. Samples cannot exclude a transition between reads. The relay forwarded the printable bytes to the native terminal. There was no independent observation of visible text.
+
+The [field study](../design-docs/10-field-study.md) maps these five findings to changes in the process, caller contract and adoption tests.
+
 ## Failed attempts and corrections
 
 The following are method failures. No values from them entered the measured records.
@@ -197,5 +267,7 @@ The following are method failures. No values from them entered the measured reco
 | Browser fixture | Label CSS also affected terminal spans, leaving only two characters visible | Scope CSS to the row caption. Inspect all 13 visible cells in E08 before using the click log. |
 | Q08.1 pilot P08a, 13 December 2026 | On macOS the controlling slave was revoked at B’s detach. The settings check failed and cleanup stalled. No usable capture survived. | Interrupted the isolated recorder and confirmed its private server was gone. Run each client in a fresh session without claiming a controlling terminal. |
 | Q08.1 [pilot P08b](failed/P08b.json), same host and day | Observed a block while restoring B with a draining ioctl after client exit. Interrupted the recorder. Its last event is the pending count. Cleanup is unverified in the record. | Exclude the entire run. Discard only the exited client’s teardown buffers before immediate restoration. The live pane is never flushed during handoff. |
+| Q21.1 [pilot P21a](failed/P21a.json) | The foreground session ended before the fixture checked restoration. macOS revoked its slave. | Exclude the run. Keep the owner through the final check and verify the highlighted match before accepting. |
+| Q23.1 [pilot P23a](failed/P23a.json) | The first recorder treated any stderr as failure and lost those bytes, even with a successful exit. | Exclude the run. Register M23.2 and observe stderr through exit. E18 established what the new run wrote. |
 
 **Correction exercise, synthetic only.** The [background tests](test_replay.py) change copies in memory. Attaching a client invalidates the control, so withdraw any detached claim based on that copy. An answering control is a valid contrary observation. It defeats the claim that only the configured case answers. A fixed reply for both colours preserves the first contrast while defeating the tracking interpretation. Keep F01 and its inputs available. In a real disagreement publish the narrower successor, link both records and mark the old claim disputed or superseded. Recheck theme defaults, cached samples and any catalogue rule that assumed the original attribution. The [report tests](test_report.py) rehearse that change without changing a library API.

@@ -158,8 +158,6 @@ def summary(record) -> list[str]:
             continue
         route = request["route"]
         stream = sinks["merged" if route == "merged" else "stdout"]
-        if route == "merged":
-            require(controls[broken] in stream, "Missing control report in shared pipe")
         if "--json" in request["argv"]:
             try:
                 result = report(stream, broken)
@@ -175,6 +173,15 @@ def summary(record) -> list[str]:
             result += " · " + diagnosis(sinks["merged" if route == "merged" else "stderr"])
         elif route == "pipes":
             require(not sinks["stderr"], "Unexpected clean diagnostic")
+        if route == "merged":
+            # Test the recipient above on the entire stream. Also check for a
+            # known control report split at line boundaries by diagnostics.
+            intact = controls[broken] in stream
+            if not intact:
+                lines = stream.splitlines(keepends=True)
+                require("".join(line for line in lines if not line.startswith("npm error ")) == controls[broken],
+                        "Missing control report in shared pipe")
+            result += " · report contiguous" if intact else " · report interleaved"
         if route == "pipes":
             controls[broken] = stream
         counts = ", ".join(f"{k} {len(SGR.findall(v))}" for k, v in sinks.items())

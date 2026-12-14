@@ -53,6 +53,11 @@ def example():
 
 
 class Selector(unittest.TestCase):
+    def test_cursor_replies_preserved_in_every_field_case(self):
+        for case in recorded()["cases"]:
+            replies = "".join(e["sent"] for e in case["events"] if e["kind"] == "reply")
+            self.assertEqual(replies.count("\x1b[1;1R"), 3)
+
     def test_correct_selection_changed_paste_and_stale_input_are_distinct(self):
         case = example()
         self.assertIn("next paste reset (changed), reader exact", replay(case))

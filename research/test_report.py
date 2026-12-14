@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from report import ROOT, activation, digest, report, trace
+from report import ROOT, activation, digest, field_comparison, report, trace
 
 
 def record(key):
@@ -14,14 +14,25 @@ class ReportTest(unittest.TestCase):
         tools = {'E01': 'capture.py', 'E02': 'capture.py', 'E03': 'replicate.py',
                  'E04': 'display/capture.py', 'E06': 'responders.py', 'E07': 'display/probe.mjs',
                  'E08': 'display/activate.mjs', 'E09': 'sources.py', 'E10': 'callers.py',
-                 'E11': 'delivery.py', 'E14': 'clients.py'}
+                 'E11': 'delivery.py', 'E14': 'clients.py', 'E15': 'npm_field.py',
+                 'E16': 'fzf_field.py', 'E17': 'native.py', 'E19': 'ink_field.py'}
         for key, path in tools.items():
             item = record(key)
             self.assertEqual(digest(ROOT / path), item.get('recorder_sha256') or item['instrument_sha256'], key)
         for path, expected in record('E05')['capture']['sha256'].items():
             self.assertEqual(digest(ROOT / 'detectors' / path), expected)
+        self.assertEqual(digest(ROOT / 'npm-display.mjs'), record('E15')['display_sha256'])
+        for key, directory in [('E17', 'keyboard'), ('E18', 'ink')]:
+            for path, expected in record(key)['inputs'].items():
+                self.assertEqual(digest(ROOT / directory / path), expected)
 
     def test_archived_instruments(self):
+        # The study registered in read_npm.py at eb85573 predates stricter link validation.
+        self.assertEqual(record('E15')['protocol_sha256'],
+                         '86248006e3f1185e4e808a5b49472d571de9b954f1ba8d5310e40bbc3e559681')
+        # 71efa1c predates the additional ECHO contrast.
+        self.assertEqual(record('E18')['recorder_sha256'],
+                         '391030b7624ec12c62b77946958086fcd79f73ebb49aebd0bf091fef5937b5e2')
         # Verified with git show against 6fe6569 (E12, E13) and ae9592b (P08b).
         pilot = json.loads((ROOT / 'failed/P08b.json').read_bytes())
         for item, sha256 in [
@@ -40,6 +51,10 @@ class ReportTest(unittest.TestCase):
         self.assertIn('E11/M06.1, E12/M06.1 → Q06.1 → F06', '\n'.join(lines))
         self.assertIn('Control E04/M02.1 · E13/M08.1, E14/M08.2 → Q08.1 → F08', '\n'.join(lines))
         self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', '\n'.join(lines))
+        for study in ('E15/M20.1 → Q20.1 → F20', 'E16/M21.1 → Q21.1 → F21',
+                      'E17/M22.1 → Q22.1 → F22', 'Control E17/M22.1 · E18/M23.2 → Q23.1 → F23',
+                      'Control E18/M23.2 · E19/M24.1 → Q24.1 → F24'):
+            self.assertIn(study, '\n'.join(lines))
         for pair, tags in zip(record('E09')['pairs'], [('v0.10.1', 'v0.11.0'), ('3.2a', '3.3'),
                                                        ('3.3a', '3.4')], strict=True):
             old, new = pair['versions']
@@ -49,6 +64,13 @@ class ReportTest(unittest.TestCase):
             self.assertTrue(all(new['hits'].values()))
             for item in (old, new):
                 self.assertIn(item['commit'], (ROOT / 'findings.md').read_text())
+
+    def test_native_comparison_needs_the_same_build_and_config(self):
+        native, ink = record('E17'), record('E18')
+        for changed in (dict(ink, config='default'), dict(ink, gui_sha256='another nightly'),
+                        dict(ink, child=dict(ink['child'], version=native['runs'][0]['child']['version']))):
+            with self.assertRaisesRegex(ValueError, 'controls differ'):
+                list(field_comparison(native, changed))
 
     def test_caller_links_resolve_to_recorded_revisions(self):
         survey = (ROOT.parent / 'design-docs/01-current-practice.md').read_text()

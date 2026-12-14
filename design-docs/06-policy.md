@@ -30,6 +30,8 @@ For each finding distinguish supported, unsupported, unknown and conflicting evi
 
 **First constrain the destination.** The host declares machine data, human output, or a known replay target such as an ANSI-aware pager. For machine data skip decoration and probes even under force variables. Callers deliberately serialising escapes can choose a human/replay contract for that output. A file or pipe without such a declaration gets plain output by default. A known output-only channel cannot be used to acquire replies.
 
+**Check the recipient.** In [the npm cases](../research/findings.md#f20), two pipes with identical TTY properties gave different results when merged. A human message sharing a sink reserved for machine output needs rerouting or structured encoding by the caller. A readable fallback can still corrupt that stream. A logger that escapes OSC 8 can safely receive a plain label and URL on a human channel.
+
 **Then resolve explicit intent.** The application parses its own flags and configuration. It supplies the winning option and source. Recommended integration order is explicit per-call choice, command-line choice, tool configuration, environment conventions, then automatic detection. An explicit `auto` opts back into detection at that point. No argv inspection or environment mutation by the package. Report suppressed conflicting inputs in diagnostics.
 
 For the default environment interpretation, apply the following in order to **colour alone**. Match exact tokens. Absent, empty and malformed inputs are distinct evidence.
@@ -46,6 +48,8 @@ For the default environment interpretation, apply the following in order to **co
 | No applicable preference | Infer from the target and evidence. A human TTY with a plausible colour profile can use it. Unknown, dumb or non-display targets fall back to plain text. |
 
 This intentionally resolves conflicts differently from some implementations. Preserve an extension point for a caller-supplied preference resolver that can reproduce legacy semantics. Model link, motion and Unicode preferences independently. A CLI supporting `--hyperlink=always` or `FORCE_HYPERLINK` can translate that to link intent. A raw output option can suppress all decoration. Disabling colour on its own must not imply those requests.
+
+This proposal diverges from [npm 11.21.3 on the measured PTY](../research/findings.md#f20) for both zero-valued variables. Each still produced styled diagnostics there. A host preserving its own convention can supply the resolved intent and its source.
 
 ## Weigh evidence by the claim it supports
 

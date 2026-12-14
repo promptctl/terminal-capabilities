@@ -44,9 +44,18 @@ class Recipients(unittest.TestCase):
     def test_same_bits_different_reader(self):
         rows = "\n".join(summary(fixture()))
         self.assertIn("pipes/missing · exit 1 · JSON missing", rows)
-        self.assertIn("merged/missing · exit 1 · invalid JSON · diagnosis present · SGR merged 0", rows)
+        self.assertIn("merged/missing · exit 1 · invalid JSON · diagnosis present · report contiguous · SGR merged 0", rows)
         self.assertIn("display/auto · caret escapes, no OSC 8", rows)
         self.assertIn("Chalk NaN", rows)
+
+    def test_diagnostic_inside_report_remains_a_recipient_failure(self):
+        record = fixture()
+        pipes = record["cases"]["pipes/missing"]["sinks"]
+        payload = pipes["stdout"]["utf8"].replace("{", "{\n", 1)
+        pipes["stdout"] = sink("pipe", payload)
+        mixed = payload[:2] + pipes["stderr"]["utf8"] + payload[2:]
+        record["cases"]["merged/missing"]["sinks"]["merged"] = sink("pipe", mixed)
+        self.assertIn("invalid JSON · diagnosis present · report interleaved", "\n".join(summary(record)))
 
     def test_escaped_field_and_diagnostic_are_independent(self):
         record = fixture()
