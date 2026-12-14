@@ -30,6 +30,11 @@ def send(fd, data):
         raise RuntimeError("Short write")
 
 
+def settings(attrs):
+    *fields, chars = attrs
+    return [*fields, bytes(c if isinstance(c, int) else c[0] for c in chars).hex()]
+
+
 def observe(fd):
     start = time.monotonic_ns()
     data = bytearray()
@@ -73,11 +78,14 @@ def owner(fzf):
     # [LAW:no-ambient-temporal-coupling] Only the controller knows when it has
     # parsed the last PTY output and measured termios before the handoff.
     wait_for(b"R")
-    tty.setraw(2, termios.TCSANOW)
-    report(foreground=os.tcgetpgrp(2) == os.getpgrp(), flush=False,
+    when = termios.TCSANOW
+    tty.setraw(2, when)
+    report(foreground=os.tcgetpgrp(2) == os.getpgrp(), flush=when == termios.TCSAFLUSH,
            raw=not bool(termios.tcgetattr(2)[3] & (termios.ICANON | termios.ECHO)))
     wait_for(b"P")
     report(**observe(2))
+    # Darwin revokes the slave on session leader exit.
+    wait_for(b"X")
 
 
 def run_case(case, fzf, terminal, stack):
@@ -98,20 +106,15 @@ def run_case(case, fzf, terminal, stack):
         [sys.executable, "-I", str(HERE), "--owner", fzf],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=slave))
 
-    def finish():
+    def abort():
         if child.poll() is None:
             if os.getpgid(child.pid) == child.pid:
                 os.killpg(child.pid, signal.SIGKILL)
             else:
                 child.kill()
-        status = child.wait(timeout=3)
-        termios.tcsetattr(slave, termios.TCSANOW, before)
-        restored = termios.tcgetattr(slave) == before
-        log("cleanup", owner_exit=status, restored=restored)
-        if status or not restored:
-            raise RuntimeError("Owner or fixture cleanup failed")
+            child.wait(timeout=3)
 
-    stack.callback(finish)
+    stack.callback(abort)
 
     def receive(kind):
         log(kind, **json.loads(child.stdout.readline()))
@@ -129,7 +132,7 @@ def run_case(case, fzf, terminal, stack):
             sent = replies.replace("\x1b[?2004;1$y", "") if mode == "withhold" else replies
             send(master, sent.encode())
             log("reply", sent=sent)
-        return response["lines"]
+        return response
 
     def paste(text):
         encoded = terminal(paste=text)["encoded"]
@@ -140,9 +143,12 @@ def run_case(case, fzf, terminal, stack):
         while True:
             if master not in select.select([master, child.stdout], [], [], 4)[0]:
                 raise RuntimeError(f"Missing fzf screen for {query!r}")
-            lines = parse()
-            if (("> " + query).rstrip() in lines and any(f"{count}/3" in line for line in lines)
-                    and any(re.fullmatch(rf"[^\s\w]+\s*{selected}", line) for line in lines)
+            frame = parse()
+            lines = [row["text"] for row in frame["rows"]]
+            highlighted = [r["text"] for r in frame["rows"] if r["background"] is not None]
+            if (not frame["synchronized"] and ("> " + query).rstrip() in lines
+                    and any(f"{count}/3" in line for line in lines)
+                    and any(re.fullmatch(rf"[^\s\w]+\s*{selected}", line) for line in highlighted)
                     and (query or all(any(line.endswith(c) for line in lines)
                                       for c in CANDIDATES.decode().splitlines()))):
                 break
@@ -166,15 +172,20 @@ def run_case(case, fzf, terminal, stack):
     receive("exit")
     while select.select([master], [], [], 0)[0]:
         parse()
-    after = termios.tcgetattr(slave)
-    log("drained", changed=[i for i, (a, b) in enumerate(zip(before, after)) if a != b],
-        lflag_delta=before[3] ^ after[3])
+    log("drained", before=settings(before), after=settings(termios.tcgetattr(slave)))
     send(child.stdin.fileno(), b"R")
     receive("ready")
     paste("next")
     send(child.stdin.fileno(), b"P")
     receive("read")
-    child.wait(timeout=3)
+    # Only after the read. TCSANOW entering canonical mode leaves PENDIN on Darwin.
+    termios.tcsetattr(slave, termios.TCSAFLUSH, before)
+    restored = termios.tcgetattr(slave) == before
+    send(child.stdin.fileno(), b"X")
+    status = child.wait(timeout=3)
+    log("cleanup", owner_exit=status, restored=restored)
+    if status or not restored:
+        raise RuntimeError("Owner or fixture cleanup failed")
 
 
 def digest(path):

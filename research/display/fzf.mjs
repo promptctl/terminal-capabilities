@@ -36,9 +36,16 @@ try {
         return {encoded: window.data.splice(0).join(''), grid: [terminal.cols, terminal.rows]}
       }
       const buffer = terminal.buffer.active
-      const lines = Array.from({length: terminal.rows}, (_, i) =>
-        buffer.getLine(buffer.baseY + i).translateToString(true).trim()).filter(Boolean)
-      return {lines, replies: window.data.splice(0)}
+      // fzf 0.75 prints the same bar on every row. Keep the background
+      // of the first cell so readers can distinguish the active candidate.
+      const rows = []
+      for (let i = 0; i < terminal.rows; i++) {
+        const row = buffer.getLine(buffer.baseY + i)
+        const text = row.translateToString(true).trim()
+        const cell = row.getCell(0)
+        if (text) rows.push({text, background: cell.isBgDefault() ? null : cell.getBgColor()})
+      }
+      return {rows, synchronized: terminal.modes.synchronizedOutputMode, replies: window.data.splice(0)}
     }, JSON.parse(line))
     console.log(JSON.stringify(reply))
   }
