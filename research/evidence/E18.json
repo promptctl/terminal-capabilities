@@ -1,0 +1,273 @@
+{
+  "question": "Q23.1",
+  "method": "M23.2",
+  "utc": "2026-12-14T06:30:27.137925+00:00",
+  "recorder_sha256": "391030b7624ec12c62b77946958086fcd79f73ebb49aebd0bf091fef5937b5e2",
+  "shared_sha256": "6512eba288fe6ae1bc24a3cbf6f393af28e88669425b5a626c4e3a4a832df80e",
+  "gui_sha256": "a008da852977126e3c1d51051485b038c8b015a3da450b0a8a77e91f27ed8409",
+  "config": "return {\n  enable_kitty_keyboard = true,\n  front_end = 'WebGpu',\n  check_for_updates = false,\n  exit_behavior = 'Close',\n  quit_when_all_windows_are_closed = true,\n  initial_cols = 80, initial_rows = 24,\n  enable_tab_bar = false,\n}\n",
+  "system": "Darwin",
+  "arch": "arm64",
+  "python": "3.15.3",
+  "os_release": "27.3",
+  "node": "v26.15.0",
+  "versions": {
+    "ink": "8.0.0",
+    "react": "19.3.1"
+  },
+  "inputs": {
+    "app.mjs": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+    "package.json": "eac423a1391f64928f64f5922d54c869c224d091def741f60c1afed1558743ee",
+    "package-lock.json": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551"
+  },
+  "host_exit": 0,
+  "child": {
+    "grid": [
+      80,
+      24
+    ],
+    "term": "xterm-256color",
+    "host": "WezTerm",
+    "version": "20261121-002403-ee6f3044",
+    "cases": {
+      "disabled": {
+        "events": [
+          [
+            110140875,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            282492375,
+            "output",
+            "1b5b3f3230323668"
+          ],
+          [
+            282539584,
+            "output",
+            "1b5b3f32356c"
+          ],
+          [
+            282570917,
+            "output",
+            "5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            651822459,
+            "active",
+            "1b5b3f3075"
+          ],
+          [
+            651936959,
+            "key",
+            "78"
+          ],
+          [
+            657468375,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            657858000,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            810416000,
+            "after",
+            "1b5b3f3075"
+          ]
+        ],
+        "exit": 0,
+        "stderr_hex": "1b5b3f323568",
+        "app": {
+          "mode": "disabled",
+          "keys": [
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "changed": [],
+        "lflag_delta": 0,
+        "restored": true
+      },
+      "prompt": {
+        "events": [
+          [
+            110098375,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            300910458,
+            "output",
+            "1b5b3f75"
+          ],
+          [
+            304555958,
+            "response",
+            "1b5b3f3075"
+          ],
+          [
+            304576875,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            304586666,
+            "output",
+            "5e5b5b3f3075"
+          ],
+          [
+            307194541,
+            "output",
+            "1b5b3f3230323668"
+          ],
+          [
+            307257541,
+            "output",
+            "1b5b3f32356c"
+          ],
+          [
+            307294166,
+            "output",
+            "5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            308339500,
+            "output",
+            "1b5b3e3175"
+          ],
+          [
+            677414500,
+            "active",
+            "1b5b3f3175"
+          ],
+          [
+            677438541,
+            "key",
+            "78"
+          ],
+          [
+            680930208,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            681110041,
+            "output",
+            "1b5b3c75"
+          ],
+          [
+            681420916,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            833680250,
+            "after",
+            "1b5b3f3075"
+          ]
+        ],
+        "exit": 0,
+        "stderr_hex": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "changed": [],
+        "lflag_delta": 0,
+        "restored": true
+      },
+      "held": {
+        "events": [
+          [
+            103649583,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            284526583,
+            "output",
+            "1b5b3f75"
+          ],
+          [
+            289122708,
+            "response",
+            "1b5b3f3075"
+          ],
+          [
+            291036250,
+            "output",
+            "1b5b3f3230323668"
+          ],
+          [
+            291090625,
+            "output",
+            "1b5b3f32356c"
+          ],
+          [
+            291121291,
+            "output",
+            "5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            615767250,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            975921375,
+            "active",
+            "1b5b3f3075"
+          ],
+          [
+            975939791,
+            "key",
+            "78"
+          ],
+          [
+            977515666,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            977646333,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            1133751291,
+            "after",
+            "1b5b3f3075"
+          ]
+        ],
+        "exit": 0,
+        "stderr_hex": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "changed": [],
+        "lflag_delta": 0,
+        "restored": true
+      }
+    },
+    "restored": true
+  }
+}

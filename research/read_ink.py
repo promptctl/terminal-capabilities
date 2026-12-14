@@ -1,4 +1,4 @@
-"""M23.1 offline check of Ink's application outcome and native keyboard flags."""
+"""M23.2 offline check of Ink's application outcome and native keyboard flags."""
 import json
 import re
 import sys
@@ -65,11 +65,14 @@ def replay(name, case):
     seen = "one plain x" if keys == [{"input": "x", "ctrl": False, "meta": False}] else repr(keys)
     push = stream.count(b"\033[>1u")
     pop = stream.count(b"\033[<u")
-    return f"{name} · {details} · push/pop {push}/{pop} · flags {flags} · hook {seen}"
+    err = bytes.fromhex(case["stderr_hex"])
+    require(re.fullmatch(rb"(?:\x1b\[\?25h)*", err), "Unexpected stderr")
+    return (f"{name} · {details} · push/pop {push}/{pop} · flags {flags} · hook {seen}"
+            f" · piped stderr {err.hex() or 'empty'}")
 
 
 def summary(record):
-    require(record["question"] == "Q23.1" and record["method"] == "M23.1"
+    require(record["question"] == "Q23.1" and record["method"] == "M23.2"
             and "failure" not in record and record["host_exit"] == 0, "Invalid Ink record")
     child = record["child"]
     require("failure" not in child and child["restored"] is True

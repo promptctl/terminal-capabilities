@@ -1,4 +1,4 @@
-"""M23.1. A native terminal on the outer PTY, unmodified Ink on the inner one."""
+"""M23.2. A native terminal on the outer PTY, unmodified Ink on the inner one."""
 import json
 import os
 import platform
@@ -114,7 +114,13 @@ def trial(node, root, condition, row):
                 while select.select([master], [], [], 0)[0]:
                     route()
                 row["exit"] = child.returncode
-                if child.stderr.read() or child.returncode:
+                # [LAW:behavior-not-structure] A pipe may receive terminal cleanup commands.
+                err = child.stderr.read()
+                if not re.fullmatch(rb"(?:\x1b\[\?25h)*", err):
+                    row["unclassified_stderr_bytes"] = len(err)
+                    raise RuntimeError("Unclassified application stderr")
+                row["stderr_hex"] = err.hex()
+                if child.returncode:
                     raise RuntimeError("Application error")
                 row["app"] = json.loads(report.read_bytes())
                 log("after", flags())
@@ -156,7 +162,7 @@ def observe(node, output):
 def main(app):
     gui = app / "Contents/MacOS/wezterm-gui"
     node = Path(shutil.which("node")).resolve(strict=True)
-    record = dict(question="Q23.1", method="M23.1", utc=datetime.now(timezone.utc).isoformat(),
+    record = dict(question="Q23.1", method="M23.2", utc=datetime.now(timezone.utc).isoformat(),
                   recorder_sha256=digest(HERE), shared_sha256=digest(HERE.with_name("native.py")),
                   gui_sha256=digest(gui), config=CONFIG, system=platform.system(),
                   arch=platform.machine(), python=platform.python_version(), os_release=platform.mac_ver()[0],

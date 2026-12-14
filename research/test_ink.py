@@ -9,10 +9,16 @@ def sample():
         [3, "output", b"\033[?2026hPick x\033[?2026l".hex()],
         [330_000_000, "release", "1b5b3f3075"], [600_000_000, "active", "1b5b3f3075"],
         [600_000_001, "key", "78"], [620_000_000, "after", "1b5b3f3175"]]
-    return dict(exit=0, restored=True, events=events, app=dict(mode="auto", keys=[]))
+    return dict(exit=0, restored=True, events=events, stderr_hex="", app=dict(mode="auto", keys=[]))
 
 
 class Ink(unittest.TestCase):
+    def test_piped_cursor_restoration_survives(self):
+        record = dict(sample(), stderr_hex="1b5b3f323568")
+        self.assertIn("piped stderr 1b5b3f323568", replay("held", record))
+        with self.assertRaisesRegex(ValueError, "stderr"):
+            replay("held", dict(record, stderr_hex="78"))
+
     def test_contrary_outcome(self):
         line = replay("held", sample())
         self.assertIn("flags [0, 0, 1]", line)
