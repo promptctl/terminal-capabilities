@@ -58,10 +58,27 @@ class Recipients(unittest.TestCase):
         self.assertIn("decoded ESC 1 · diagnosis absent · SGR stdout 0", "\n".join(summary(record)))
 
     def test_url_alone_does_not_prove_link_or_scope(self):
-        for message in (LINK[:-5], LINK.replace(".org", ".net"), LINK + "extra"):
+        for message in (LINK[:-5], LINK.replace(".org", ".net"), LINK + "extra",
+                        LINK.replace(".org", ".\x1b[31morg")):
             record = fixture()
             record["cases"]["display/auto"]["sinks"]["stderr"] = sink("pty", "npm error " + message)
             self.assertIn("display/auto · changed payload", "\n".join(summary(record)))
+
+    def test_do_not_repair_an_osc_uri_in_the_positive_control(self):
+        record = fixture()
+        record["cases"]["direct"]["sinks"]["stderr"] = sink("pty", LINK.replace(".org", ".\x1b[31morg"))
+        with self.assertRaisesRegex(ValueError, "Direct link"):
+            summary(record)
+
+    def test_invalid_report_survives_as_an_outcome_only_after_good_controls(self):
+        record = fixture()
+        sinks = record["cases"]["split/auto"]["sinks"]
+        sinks["stdout"] = sink("pipe", "\x1b[0m" + sinks["stdout"]["utf8"])
+        self.assertIn("invalid JSON · diagnosis present · SGR stdout 1", "\n".join(summary(record)))
+        merged = record["cases"]["merged/clean"]["sinks"]
+        merged["merged"] = sink("pipe", "extra" + merged["merged"]["utf8"])
+        with self.assertRaisesRegex(ValueError, "JSON control"):
+            summary(record)
 
     def test_wrong_route_short_read_unrelated_failure_or_broken_control(self):
         for case, stream, mutation in (

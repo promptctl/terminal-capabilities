@@ -86,8 +86,12 @@ def decoded_escapes(value):
     return value.count("\x1b") if isinstance(value, str) else 0
 
 
+def invalid_number(token):
+    raise json.JSONDecodeError("Non-JSON number", token, 0)
+
+
 def report(text, broken):
-    item = json.loads(text)
+    item = json.loads(text, parse_constant=invalid_number)
     require(isinstance(item, dict) and PROJECT.items() <= item.items(), "Wrong project")
     if broken:
         require(item["error"]["code"] == "ELSPROBLEMS" and MISSING in item["problems"],
@@ -110,12 +114,14 @@ def display(request, sinks):
     require(metadata["writer"] == request["writer"] and metadata["message"] == request["message"]
             and metadata["tty"] == [False, True], "Wrong display input")
     stderr = sinks["stderr"]
-    message = SGR.sub("", stderr).removesuffix("\n").removesuffix("\r")
+    line = stderr.removesuffix("\n").removesuffix("\r")
     if request["writer"] == "direct":
-        require(message == LINK, "Direct link control failed")
+        require(line == LINK, "Direct link control failed")
         return "intact OSC 8"
-    require(message.startswith("npm error "), "No formatter prefix")
-    body = message.removeprefix("npm error ")
+    # [LAW:verifiable-goals] Ignore styling on npm's prefix only. Removing an escape
+    # from inside an OSC 8 URI could turn a corrupt destination into the intended one.
+    heading, level_name, body = line.split(" ", 2)
+    require(SGR.sub("", f"{heading} {level_name}") == "npm error", "No formatter prefix")
     if request["message"] == FALLBACK:
         require(body == FALLBACK, "Unreadable fallback")
         result = "readable label and URL"
@@ -150,29 +156,27 @@ def summary(record) -> list[str]:
         if "writer" in request:
             rows.append(f"{name} · {display(request, sinks)}")
             continue
-        if "merged" in sinks:
-            stream = sinks["merged"]
+        route = request["route"]
+        stream = sinks["merged" if route == "merged" else "stdout"]
+        if route == "merged":
             require(controls[broken] in stream, "Missing control report in shared pipe")
+        if "--json" in request["argv"]:
             try:
                 result = report(stream, broken)
             except json.JSONDecodeError:
+                if not broken or route == "pipes":
+                    raise ValueError(f"Invalid JSON control for {name}")
                 result = "invalid JSON"
-            if broken:
-                result += " · " + diagnosis(stream)
         else:
-            stream = sinks["stdout"]
-            if "--json" in request["argv"]:
-                result = report(stream, broken)
-            else:
-                require(f"UNMET DEPENDENCY {PACKAGE}@{VERSION}" in SGR.sub("", stream),
-                        "Missing human dependency control")
-                result = "human tree, unmet dependency"
-            if broken:
-                result += " · " + diagnosis(sinks["stderr"])
-            else:
-                require(not sinks["stderr"], "Unexpected clean diagnostic")
-            if request["route"] == "pipes":
-                controls[broken] = stream
+            require(f"UNMET DEPENDENCY {PACKAGE}@{VERSION}" in SGR.sub("", stream),
+                    "Missing human dependency control")
+            result = "human tree, unmet dependency"
+        if broken:
+            result += " · " + diagnosis(sinks["merged" if route == "merged" else "stderr"])
+        elif route == "pipes":
+            require(not sinks["stderr"], "Unexpected clean diagnostic")
+        if route == "pipes":
+            controls[broken] = stream
         counts = ", ".join(f"{k} {len(SGR.findall(v))}" for k, v in sinks.items())
         rows.append(f"{name} · exit {status} · {result} · SGR {counts}")
     return rows
