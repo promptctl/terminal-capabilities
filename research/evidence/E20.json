@@ -1,0 +1,464 @@
+{
+  "question": "Q25.1",
+  "method": "M25.1",
+  "utc": "2026-12-14T06:43:24.392948+00:00",
+  "python": "3.15.3",
+  "system": "Darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "recorder_sha256": "7f6bf6010f66064020ad6221d82eecc38b3b70af7d28552bbc9616f07b7afee6",
+  "cases": [
+    {
+      "mode": "set",
+      "action": "accept",
+      "suppress": false,
+      "events": [
+        [
+          24517875,
+          "prior",
+          "1b5b3230307e6e6578741b5b3230317e"
+        ],
+        [
+          72815000,
+          "editor",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          74098792,
+          "sent",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          74580167,
+          "input",
+          "1b5b3230307e4101421b5b3230317e0d"
+        ],
+        [
+          75056417,
+          "output",
+          "1b5b376d415e411b5b32376d1b5b376d421b5b32376d"
+        ],
+        [
+          75505750,
+          "output",
+          "080808081b5b32376d411b5b32431b5b32376d421b5b3f323030346c0d0d0a"
+        ],
+        [
+          75845208,
+          "after",
+          "6e657874"
+        ]
+      ],
+      "prior_replies": [
+        "\u001b[1;1R",
+        "\u001b[?2004;1$y",
+        "\u001b[1;1R",
+        "\u001b[1;1R"
+      ],
+      "prompt_rows": [
+        "edit>"
+      ],
+      "exit": 0,
+      "value": "410142",
+      "foreground": true,
+      "lflag_delta": 536870912,
+      "restored": true,
+      "owner_exit": 0
+    },
+    {
+      "mode": "set",
+      "action": "accept",
+      "suppress": true,
+      "events": [
+        [
+          7111959,
+          "prior",
+          "1b5b3230307e6e6578741b5b3230317e"
+        ],
+        [
+          47909459,
+          "editor",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          48940917,
+          "sent",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b"
+        ],
+        [
+          49425084,
+          "input",
+          "1b5b3230307e4101421b5b3230317e0d"
+        ],
+        [
+          49923125,
+          "output",
+          "1b5b376d415e411b5b32376d1b5b376d421b5b32376d080808081b5b32376d411b5b32431b5b32376d421b5b3f323030346c"
+        ],
+        [
+          50457834,
+          "output",
+          "0d0d0a"
+        ],
+        [
+          50807750,
+          "after",
+          "6e657874"
+        ]
+      ],
+      "prior_replies": [
+        "\u001b[1;1R",
+        "\u001b[?2004;1$y",
+        "\u001b[1;1R",
+        "\u001b[1;1R"
+      ],
+      "prompt_rows": [
+        "edit>"
+      ],
+      "exit": 0,
+      "value": "410142",
+      "foreground": true,
+      "lflag_delta": 536870912,
+      "restored": true,
+      "owner_exit": 0
+    },
+    {
+      "mode": "set",
+      "action": "cancel",
+      "suppress": false,
+      "events": [
+        [
+          6128667,
+          "prior",
+          "1b5b3230307e6e6578741b5b3230317e"
+        ],
+        [
+          46602292,
+          "editor",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          47552875,
+          "sent",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          47986000,
+          "input",
+          "1b5b3230307e4101421b5b3230317e0d"
+        ],
+        [
+          48554917,
+          "output",
+          "1b5b376d415e411b5b32376d1b5b376d421b5b32376d080808081b5b32376d411b5b32431b5b32376d421b5b3f323030346c0d0d0a"
+        ],
+        [
+          48894500,
+          "after",
+          "6e657874"
+        ]
+      ],
+      "prior_replies": [
+        "\u001b[1;1R",
+        "\u001b[?2004;1$y",
+        "\u001b[1;1R",
+        "\u001b[1;1R"
+      ],
+      "prompt_rows": [
+        "edit>"
+      ],
+      "exit": 0,
+      "value": "410142",
+      "foreground": true,
+      "lflag_delta": 536870912,
+      "restored": true,
+      "owner_exit": 0
+    },
+    {
+      "mode": "set",
+      "action": "cancel",
+      "suppress": true,
+      "events": [
+        [
+          5707250,
+          "prior",
+          "1b5b3230307e6e6578741b5b3230317e"
+        ],
+        [
+          44996459,
+          "editor",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          45856084,
+          "sent",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b"
+        ],
+        [
+          46279209,
+          "input",
+          "1b5b3230307e4101421b5b3230317e0d"
+        ],
+        [
+          46785209,
+          "output",
+          "1b5b376d415e411b5b32376d1b5b376d421b5b32376d080808081b5b32376d411b5b32431b5b32376d42"
+        ],
+        [
+          47284584,
+          "output",
+          "1b5b3f323030346c0d0d0a"
+        ],
+        [
+          47623375,
+          "after",
+          "6e657874"
+        ]
+      ],
+      "prior_replies": [
+        "\u001b[1;1R",
+        "\u001b[?2004;1$y",
+        "\u001b[1;1R",
+        "\u001b[1;1R"
+      ],
+      "prompt_rows": [
+        "edit>"
+      ],
+      "exit": 0,
+      "value": "410142",
+      "foreground": true,
+      "lflag_delta": 536870912,
+      "restored": true,
+      "owner_exit": 0
+    },
+    {
+      "mode": "withhold",
+      "action": "accept",
+      "suppress": false,
+      "events": [
+        [
+          5690958,
+          "prior",
+          "6e657874"
+        ],
+        [
+          45791916,
+          "editor",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          46704666,
+          "sent",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          47223791,
+          "input",
+          "1b5b3230307e4101421b5b3230317e0d"
+        ],
+        [
+          48022875,
+          "output",
+          "1b5b376d415e411b5b32376d1b5b376d421b5b32376d080808081b5b32376d411b5b32431b5b32376d421b5b3f323030346c0d0d0a"
+        ],
+        [
+          48441208,
+          "after",
+          "6e657874"
+        ]
+      ],
+      "prior_replies": [
+        "\u001b[1;1R",
+        "\u001b[?2004;1$y",
+        "\u001b[1;1R",
+        "\u001b[1;1R"
+      ],
+      "prompt_rows": [
+        "edit>"
+      ],
+      "exit": 0,
+      "value": "410142",
+      "foreground": true,
+      "lflag_delta": 536870912,
+      "restored": true,
+      "owner_exit": 0
+    },
+    {
+      "mode": "withhold",
+      "action": "accept",
+      "suppress": true,
+      "events": [
+        [
+          5892333,
+          "prior",
+          "6e657874"
+        ],
+        [
+          45309833,
+          "editor",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          46217042,
+          "sent",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b"
+        ],
+        [
+          46811375,
+          "input",
+          "4101420d"
+        ],
+        [
+          47302792,
+          "output",
+          "4108424108"
+        ],
+        [
+          47749208,
+          "output",
+          "1b5b3f323030346c0d0d0a"
+        ],
+        [
+          48319833,
+          "after",
+          "6e657874"
+        ]
+      ],
+      "prior_replies": [
+        "\u001b[1;1R",
+        "\u001b[?2004;1$y",
+        "\u001b[1;1R",
+        "\u001b[1;1R"
+      ],
+      "prompt_rows": [
+        "edit>"
+      ],
+      "exit": 0,
+      "value": "4241",
+      "foreground": true,
+      "lflag_delta": 536870912,
+      "restored": true,
+      "owner_exit": 0
+    },
+    {
+      "mode": "withhold",
+      "action": "cancel",
+      "suppress": false,
+      "events": [
+        [
+          5285416,
+          "prior",
+          "6e657874"
+        ],
+        [
+          44929625,
+          "editor",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          45798291,
+          "sent",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          46314666,
+          "input",
+          "1b5b3230307e4101421b5b3230317e0d"
+        ],
+        [
+          46972083,
+          "output",
+          "1b5b376d415e411b5b32376d1b5b376d421b5b32376d080808081b5b32376d411b5b32431b5b32376d421b5b3f323030346c0d0d0a"
+        ],
+        [
+          47463958,
+          "after",
+          "6e657874"
+        ]
+      ],
+      "prior_replies": [
+        "\u001b[1;1R",
+        "\u001b[?2004;1$y",
+        "\u001b[1;1R",
+        "\u001b[1;1R"
+      ],
+      "prompt_rows": [
+        "edit>"
+      ],
+      "exit": 0,
+      "value": "410142",
+      "foreground": true,
+      "lflag_delta": 536870912,
+      "restored": true,
+      "owner_exit": 0
+    },
+    {
+      "mode": "withhold",
+      "action": "cancel",
+      "suppress": true,
+      "events": [
+        [
+          5534166,
+          "prior",
+          "6e657874"
+        ],
+        [
+          45898041,
+          "editor",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+        ],
+        [
+          46733458,
+          "sent",
+          "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b"
+        ],
+        [
+          47200458,
+          "input",
+          "4101420d"
+        ],
+        [
+          47693500,
+          "output",
+          "41084241081b5b3f323030346c"
+        ],
+        [
+          48266833,
+          "output",
+          "0d0d0a"
+        ],
+        [
+          48772083,
+          "after",
+          "6e657874"
+        ]
+      ],
+      "prior_replies": [
+        "\u001b[1;1R",
+        "\u001b[?2004;1$y",
+        "\u001b[1;1R",
+        "\u001b[1;1R"
+      ],
+      "prompt_rows": [
+        "edit>"
+      ],
+      "exit": 0,
+      "value": "4241",
+      "foreground": true,
+      "lflag_delta": 536870912,
+      "restored": true,
+      "owner_exit": 0
+    }
+  ],
+  "source_sha256": "fd256e0b0f8ae7e2610e4b4b587d8b1be105abf187e6f461cf176867659f5472",
+  "helper_sha256": "c6e62fd6231f621763ca5cfa4a841493cc7c5c70e8638f472ce2519685a9fa86",
+  "lock_sha256": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1",
+  "zsh_sha256": "b1d625b06713e183bca33d07bb5a6dd9e8219b46722e6b7b56932fcce04a9f8f",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+  "chrome": "159.0.8154.59",
+  "node": "v26.15.0",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "headless": true,
+  "browser_exit": 0
+}
