@@ -86,9 +86,9 @@ def observe(previous, suppress, engine, row, stack, zsh):
             raise RuntimeError("Incomplete editor capture")
         return block
 
-    # [LAW:no-ambient-temporal-coupling] Frame on the prompt across arbitrary reads.
+    # [LAW:no-ambient-temporal-coupling] ZLE can send the enable after the prompt.
     startup = bytearray()
-    while PROMPT not in startup:
+    while PROMPT not in startup or ENABLE not in startup:
         if master not in select.select([master, proc.stdout], [], [], 4)[0]:
             raise RuntimeError("Missing prompt")
         startup.extend(read())

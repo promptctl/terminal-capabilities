@@ -4,7 +4,7 @@
 
 Start with the [findings](../research/findings.md) or run `python3 -I research/report.py` to compare the retained records offline. The [research guide](../research/README.md) explains how to repeat a measurement, test a contrary explanation or correct a finding.
 
-For the implications for a working library, start with [what the caller actually needs](10-field-study.md). Five field comparisons follow npm, fzf, Crossterm and Ink through errors, rendering, input and cleanup.
+For the implications for a working library, start with [what the caller actually needs](10-field-study.md). Six field comparisons follow npm, fzf, zsh, Crossterm and Ink through errors, rendering, input and cleanup.
 
 ## Follow one investigation
 

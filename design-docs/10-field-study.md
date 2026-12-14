@@ -2,7 +2,7 @@
 
 A user who pipes a dependency report into another command needs that command to parse it. A picker must leave the shell ready for the next paste. An interactive renderer needs its first frame to finish, a usable keyboard and a clean exit. **Every one of those tasks can fail while a narrower capability test passes.**
 
-We tested installed applications and real library calls with synthetic data in isolated sessions. The [five findings](../research/findings.md#f20) include the measurements. Run `python3 -I research/report.py` from the repository root to inspect the evidence without launching a terminal. These comparisons identify failure mechanisms. They do not estimate how often users experience them.
+We tested installed applications and real library calls with synthetic data in isolated sessions. The [six findings](../research/findings.md#f20) include the measurements. Run `python3 -I research/report.py` from the repository root to inspect the evidence without launching a terminal. These comparisons identify failure mechanisms. They do not estimate how often users experience them.
 
 ## Where the earlier predictions broke
 
@@ -11,6 +11,7 @@ We tested installed applications and real library calls with synthetic data in i
 | [F04](../research/findings.md#f04) distinguishes stdout from stderr | Plain output protects machine consumers | [npm](../research/findings.md#f20) emitted valid JSON and useful diagnostics separately. Combining them broke parsing with zero colour escapes. The clean project alone hid the failure. |
 | [F02](../research/findings.md#f02) follows an encoded link through the terminal path | A usable terminal link will survive the logger | [npm's Display](../research/findings.md#f20) escaped the control characters before the terminal could interpret them. A readable URL survived. |
 | [F05](../research/findings.md#f05) distinguishes mode reports from silence | If the result is right, the picker restored the session | [fzf](../research/findings.md#f21) selected the right row even when withholding just one reply changed the next paste. Cancelling exposed the same loss. |
+| [F21](../research/findings.md#f21) sees plain bytes at the next reader | The next shell edit will be broken | [zsh](../research/findings.md#f25) enabled bracketed paste on entry. Its editor accepted the literal text in all four normal starts. Only suppressing that enable on a previously plain path changed the accepted line. |
 | [F06](../research/findings.md#f06) saw a parser answer inside an update | An input owner and a deadline suffice for startup | [Crossterm in WezTerm](../research/findings.md#f22) returned support in about 4 ms before opening. Inside the frame it returned an error after about 2 seconds. The next reader received two replies. |
 | [F22](../research/findings.md#f22) suggests asking before the frame | Moving the call earlier fixes startup | [Ink](../research/findings.md#f23) already asked early. The hook saw only the right key, yet piped stderr received a cursor command. With [terminal echo enabled](../research/findings.md#f24), a printable copy of the reply reached the display path. |
 
@@ -32,7 +33,7 @@ A piped list, a result pipe and a controlling terminal can coexist. Let the call
 
 Knowing how to enable bracketed paste does not tell us how it was set at entry. Store the observed state, its owner and what the application actually changed. Return unknown when a report goes missing. Where the application cannot afford to alter the next interaction, leave a mode alone unless the owner can restore it. The host applies changes and performs cleanup while it still owns the connection.
 
-**Proof of fit.** Check query, selected record, exit and cancellation. Let the terminal process the final writes and inspect what a real successor receives without flushing. Keep terminal-emulator modes, kernel settings and application behaviour as separate observations. Only a shell-editor trial can establish what appears at its prompt.
+**Proof of fit.** Check query, selected record, exit and cancellation. Let the terminal process the final writes and inspect what a real successor receives without flushing. Keep terminal-emulator modes, kernel settings and application behaviour as separate observations. Then inspect the line accepted by an actual editor. In [the ZLE trial](../research/findings.md#f25) the editor repaired the lost framing, and its own reset changed what a still later reader would inherit.
 
 ### A renderer needs a safe time to ask
 
@@ -60,7 +61,7 @@ The path through the application, the initial terminal state and the timing of t
 | Remaining uncertainty | Comparison that would change the design |
 | --- | --- |
 | Can a host provide the missing facts without duplicating detection? | Port one direct diagnostic and one logger into the [CLI trial](09-backlog.md). Count retained special cases. If a caller still names terminals to decide what the logger preserves, the model is missing a boundary. |
-| What does a person see after a picker exits? | Follow [Q17.1](../research/questions.md) through a real shell widget, normal delivery and an actual silent responder. Compare the next edited line after acceptance and interruption. |
+| Does a complete widget on a shared PTY recover as ZLE did in isolation? | Follow [Q17.1](../research/questions.md) through a real shell widget, normal delivery and an actual silent responder. Compare the next edited line after acceptance and interruption. |
 | Can a real renderer offer a safe write without delaying paint? | Use [Q06.1](../research/questions.md) with independent observation of first visible content, physical modified keys and the framework's dispatch log. Compare the same flow on another native engine, Windows console paths, WSL and a remote connection before estimating budget or prevalence. |
 
-The studies used macOS arm64, private PTYs and controlled input. fzf used a real xterm.js engine in headless Chrome. The native trials used actual WezTerm GUI processes with explicit keyboard support, a minimal Rust caller and a minimal React app. We have no user telemetry or usability interviews. The [design changes](07-architecture.md) are proposals for adoption trials. No application here depended on a released version of this project.
+The studies used macOS arm64, private PTYs and controlled input. fzf used a real xterm.js engine in headless Chrome. A zsh editor inherited replayed display history on a fresh PTY. The native trials used actual WezTerm GUI processes with explicit keyboard support, a minimal Rust caller and a minimal React app. We have no user telemetry or usability interviews. The [design changes](07-architecture.md) are proposals for adoption trials. No application here depended on a released version of this project.

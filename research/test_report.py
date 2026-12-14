@@ -33,6 +33,9 @@ class ReportTest(unittest.TestCase):
         # 71efa1c predates the additional ECHO contrast.
         self.assertEqual(record('E18')['recorder_sha256'],
                          '391030b7624ec12c62b77946958086fcd79f73ebb49aebd0bf091fef5937b5e2')
+        # 9cd576b received the prompt and enable together.
+        self.assertEqual(record('E20')['recorder_sha256'],
+                         '7f6bf6010f66064020ad6221d82eecc38b3b70af7d28552bbc9616f07b7afee6')
         # Verified with git show against 6fe6569 (E12, E13) and ae9592b (P08b).
         pilot = json.loads((ROOT / 'failed/P08b.json').read_bytes())
         for item, sha256 in [
@@ -53,7 +56,8 @@ class ReportTest(unittest.TestCase):
         self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', '\n'.join(lines))
         for study in ('E15/M20.1 → Q20.1 → F20', 'E16/M21.1 → Q21.1 → F21',
                       'E17/M22.1 → Q22.1 → F22', 'Control E17/M22.1 · E18/M23.2 → Q23.1 → F23',
-                      'Control E18/M23.2 · E19/M24.1 → Q24.1 → F24'):
+                      'Control E18/M23.2 · E19/M24.1 → Q24.1 → F24',
+                      'Control E16/M21.1 · E20/M25.1 → Q25.1 → F25'):
             self.assertIn(study, '\n'.join(lines))
         for pair, tags in zip(record('E09')['pairs'], [('v0.10.1', 'v0.11.0'), ('3.2a', '3.3'),
                                                        ('3.3a', '3.4')], strict=True):

@@ -12,9 +12,9 @@ if __name__ == "__main__":
     sys.path.insert(0, str(ROOT))
 
 if __package__:
-    from . import read_clients, read_delivery, read_fzf, read_ink, read_native, read_npm, read_sync
+    from . import read_clients, read_delivery, read_editor, read_fzf, read_ink, read_native, read_npm, read_sync
 else:
-    import read_clients, read_delivery, read_fzf, read_ink, read_native, read_npm, read_sync
+    import read_clients, read_delivery, read_editor, read_fzf, read_ink, read_native, read_npm, read_sync
 
 # Each use is a candidate inference with a named reader. Recheck it if the finding changes.
 INDEX = {
@@ -33,9 +33,10 @@ INDEX = {
     "F22": (["Q22.1"], ["E17"], "Frame scheduling · avoid a wait that blocks release"),
     "F23": (["Q23.1"], ["E18"], "Frameworks · observe the input hook, host flags and cleanup writers"),
     "F24": (["Q24.1"], ["E19"], "Input readiness · verify echo before requesting a reply"),
+    "F25": (["Q25.1"], ["E20"], "Shell integration · observe what the returning editor actually accepts"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
-CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18"}
+CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16"}
 
 
 def digest(path):
@@ -185,6 +186,7 @@ def report(root):
     if any(ink[key] != echo[key] for key in ("gui_sha256", "config", "node", "inputs", "versions", "shared_sha256")):
         raise ValueError("Echo contrast changed host or caller")
     yield from read_ink.summary(echo)
+    yield from read_editor.summary(data["E20"], (files / (CONTROLS["F25"] + ".json")).read_bytes())
 
     yield "\nSource only · named entries at the pinned revisions"
     for pair in data["E09"]["pairs"]:

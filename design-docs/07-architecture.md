@@ -201,7 +201,7 @@ type Outcome =
 // [LAW:single-enforcer] One owner offers complete frames and retains unclaimed input.
 type Connection = {
   claim(accept: (frame: Uint8Array) => boolean): () => void
-  sendIfReady(bytes: Uint8Array, signal: AbortSignal): Promise<
+  sendIfReady(bytes: Uint8Array, signal: AbortSignal, arm: () => void): Promise<
     | {kind: 'sent'}
     | {kind: 'skipped'; reason: string}
     | {kind: 'failed'; delivery: 'none' | 'possible'; reason: string}>
@@ -222,7 +222,7 @@ The sketch leaves runtime invariants to the boundary parser. Reject an unusable 
 
 **Connection contract.** The host offers only complete candidate control frames, outside paste, in order. False leaves the frame with the host. The returned function unregisters the claim. A byte-stream adapter implements the same contract with a bounded incremental framer. The host controls raw mode, flushing and restoration. It can provide a dedicated interactive pair even when both application data streams are pipes, as in [F21](../research/findings.md#f21).
 
-**Dispatch.** Install the claim first. The host checks current ownership and [readiness](04-queries.md#when-the-owner-can-send) at dispatch, including queued writes. A skip means no bytes were sent. A possibly delivered request, including one whose writer outlives cancellation, leaves an unresolved reply shape with the connection owner. Cancelling the last subscriber releases its callbacks while the owner preserves that history through reuse. Keep cleanup writes on the interactive endpoint. The [Ink observations](../research/findings.md#f23) make other writers independently testable. `now` is monotonic. The production scheduler must also provide cancellable timers for deterministic tests. The session must be able to settle on deadline even when a writer never resolves. Report partial delivery and retire the affected exchange.
+**Dispatch.** Register interest first. A queued claim stays inactive until the host starts the write. The host checks current ownership and [readiness](04-queries.md#when-the-owner-can-send) at dispatch, including queued writes. It calls `arm` synchronously at that boundary so a reply during the write can match. A skip means no bytes were sent. A possibly delivered request, including one whose writer outlives cancellation, leaves an unresolved reply shape with the connection owner. Cancelling the last subscriber releases its callbacks while the owner preserves that history through reuse. Keep cleanup writes on the interactive endpoint. The [Ink observations](../research/findings.md#f23) make other writers independently testable. `now` is monotonic. The production scheduler must also provide cancellable timers for deterministic tests. The session must be able to settle on deadline even when a writer never resolves. Report partial delivery and retire the affected exchange.
 
 ## How facts and rules work
 

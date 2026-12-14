@@ -25,6 +25,7 @@ python3 -I research/report.py
 | Keyboard query during rendering | M22.1 | [Native host](native.py), [Crossterm](keyboard/src/main.rs), [reader](read_native.py) | [E17 → F22](findings.md#f22) |
 | Framework input and cleanup | M23.2 | [Ink](ink/app.mjs), [relay](ink_field.py), [reader](read_ink.py) | [E18 → F23](findings.md#f23) |
 | Echo before the first frame | M24.1 | [Echo contrast](ink_field.py), [reader](read_ink.py) | [E19 → F24](findings.md#f24) |
+| Shell editor after fzf | M25.1 | [ZLE](editor.py), [reader](read_editor.py) | [E16 and E20 → F25](findings.md#f25) |
 
 [Questions](questions.md) precede the methods. [Findings](findings.md) explain the controls, failed attempts and limits. A record can support more than one comparison. A count of raw URL occurrences in the report is deliberately separate from [grid replay](display/replay.mjs) and browser activation. Only the grid reader resolves per-cell link metadata.
 
@@ -113,7 +114,11 @@ python3 -I research/read_npm.py field-run/npm.json
 npm ci --prefix research/display --ignore-scripts
 python3 -I research/fzf_field.py > field-run/fzf.json
 python3 -I research/read_fzf.py field-run/fzf.json
+python3 -I research/editor.py research/evidence/E16.json > field-run/editor.json
+python3 -I research/read_editor.py field-run/editor.json research/evidence/E16.json
 ```
+
+The last pair uses installed zsh and the original fzf histories. To change the histories, supply the new selector record to both commands. The [E20 recorder](https://github.com/promptctl/terminal-capabilities/blob/9cd576b287746b7ff2d09b7fb17d4721e3b00d84/research/editor.py) received prompt and paste enable in one read in every case. The current collector also waits for the enable if the prompt arrives first.
 
 The native studies open dedicated WezTerm windows on a macOS desktop. Use a short checkout path for the GUI's UNIX socket. Do not type into the windows. The fixture uses private configuration, enables Kitty keyboard support, requests WebGPU and runs only the observer as its child. The Rust caller needs Cargo and rustc. Install the locked JavaScript app separately. Set `STABLE_APP` and `NIGHTLY_APP` to the extracted `WezTerm.app` paths after verifying the downloads, signatures and build identities.
 
@@ -164,7 +169,7 @@ Before turning a finding into advice, name the recipient and predict an outcome 
 1. **Follow the task.** Run an installed program or a minimal caller of the real library. Record the difference. Use a positive control and a consequential failure or interruption. Demonstrate that the input matters, for example by omitting the paste needed to select the right record.
 2. **Map the actual route.** Draw each writer through formatters to final sinks, including destinations shared by multiple descriptors. Identify the interactive endpoint and input owner separately. Check the machine document, human diagnosis, hook or next interaction at its recipient. Preserve each complete sink through exit.
 3. **Record when it happened.** Distinguish a request, native response, relay hold, release, caller return, frame write, visible paint and successor read. State the observer and clock for each. Label induced delay or silence. Observe line discipline and mode state independently where the two can interact. A mode command, a mode report and an effect may disagree.
-4. **Follow the handoff.** Let the endpoint process the last writes. Test the next real action without flushing. Observe the application's restoration before restoring the fixture. A clean fixture after reset says nothing about the state the program left.
+4. **Follow the handoff.** Let the endpoint process the last writes. Test the next real action without flushing. If the observer is a raw reader, compare it with an application that can establish its own state on return, as [ZLE did](findings.md#f25). Observe the application's restoration before restoring the fixture. A clean fixture after reset says nothing about the state the program left.
 5. **Act on a mismatch.** If an outcome failed with controls intact, retain the failure. If the instrument discarded the observation, exclude that attempt, revise the procedure and collect new evidence. Change one plausible cause, check the contrary outcome, then revise the affected design assumption and acceptance test. Keep separate findings for effects that can vary independently.
 
 [The field study](../design-docs/10-field-study.md) follows this sequence from the native delay to a new caller, a failed capture, a revised instrument and an echo comparison.

@@ -19,7 +19,7 @@ The [question register](../research/questions.md) and [procedure](../research/RE
 | R7 | Publish the comparative evidence and scoped findings | R6, R2 | Retain original runs, provenance, failed controls and contrary outcomes. Derive conclusions per operation and build. A reader can rerun the analysis without the package. |
 | R8 | An independent comparison report and traceable evidence index | R7 | Generate a report using only the published questions, methods and evidence. Trace a finding back to individual records and forward to every derived claim. Exercise a correction with no public API change. |
 | R9.1 | Reply ownership across cancellation and client changes | R8 | Independently replay [delivery and emission](../research/findings.md#f06) and [same-size client changes](../research/findings.md#f08). Distinguish queued input from a later write, compare each client’s grid, and check attribution against the controller’s log. |
-| R10.1 | Field comparisons and revisions to the experimental process | R9.1 | Compare [application outcomes](10-field-study.md) with prior predictions. Replay the five findings, including contrary outcomes, through the actual recipient or successor. Feed the discrepancies into the process and adoption checks. |
+| R10.1 | Field comparisons and revisions to the experimental process | R9.1 | Compare [application outcomes](10-field-study.md) with prior predictions. Replay the six findings, including contrary outcomes, through the actual recipient or successor. Feed the discrepancies into the process and adoption checks. |
 
 **Completion standard for research.** Identify the question and method revisions, changed artefact, independent check, remaining gap and reproduction instructions. Retain the observations needed to audit each inference. A well-supported inconclusive result is admissible. No npm release or product change is required to complete a research contribution.
 
@@ -73,8 +73,8 @@ These extend the existing implementation tasks. The [observations](10-field-stud
 | Work | What an adopter must be able to demonstrate |
 | --- | --- |
 | A2, A4, A5, B1, C8.7 | Declare machine-sink overlap independently of TTY status. Compare direct and escaped hyperlinks. Handle the two zero-valued colour preferences explicitly. Keep the error diagnosis and a parseable report with separate and shared destinations. |
-| B4, B5, C2.3, C2.5, C3.3 | Change readiness between planning and write. Distinguish an unsent query from a timed-out one. Exercise early echo, open updates and late answers across an owner change. Measure frame write, caller wait and paint separately. |
-| B6, C3.6 | Use the controlling terminal with both data pipes occupied. Compare set, reset and silent entry evidence. Require the correct selection or cancellation and an independently observed next paste, including the no-safe-restoration case. |
+| B4, B5, C2.3, C2.5, C3.3 | Change readiness between planning and write. Distinguish an unsent query from a timed-out one. Exercise early echo, open updates and late answers across an owner change. Test a lookalike before dispatch and a late reply after restoring echo. Measure frame write, caller wait and paint separately. |
+| B6, C3.6 | Use the controlling terminal with both data pipes occupied. Compare set, reset and silent entry evidence. Require the correct selection or cancellation and an independently observed next paste, including when entry state is unknown. Check what the returning editor accepts with and without its own mode enable. |
 | C3.4, C8.8 | With one existing reader, compare disabled, prompt and delayed responses. Inspect the input hook, actual host flags and printable output. Exit must leave redirected diagnostics free of terminal commands. |
 
 ## Completion standard for every behaviour change

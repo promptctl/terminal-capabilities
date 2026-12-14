@@ -253,7 +253,20 @@ Each PTY output contained two show-cursor commands and each piped stderr contain
 
 Only the ECHO bit differed in the three local flag samples. Before fixture cleanup the local flags differed from the fresh PTY by zero in the first case and by the ECHO bit in the second. We recorded deltas against that original PTY, without retaining the pre-setup flags. Fixture restoration succeeded in both. Both piped stderr streams still received the cursor command. This supports a line discipline explanation on the tested path. Samples cannot exclude a transition between reads. The relay forwarded the printable bytes to the native terminal. There was no independent observation of visible text.
 
-The [field study](../design-docs/10-field-study.md) maps these five findings to changes in the process, caller contract and adoption tests.
+## F25
+
+**zsh repaired the paste state before the next edit.** [F21](#f21) establishes a change at a raw successor. [Q25.1](questions.md#q251) asks what a returning editor does with that change. [E20](evidence/E20.json) follows [M25.1](comparisons.md#q251--m251) using the complete recorded fzf output from [E16](evidence/E16.json), the same browser engine and an installed zsh 5.9 running its ZLE editor via `vared` with Emacs bindings.
+
+| Paste state after replay | Forward ZLE's enable | Withhold only ZLE's enable |
+| --- | --- | --- |
+| Bracketed after normal fzf delivery | Literal A, Ctrl-A, B | Literal A, Ctrl-A, B |
+| Plain after the fzf report was withheld | Literal A, Ctrl-A, B | `BA` |
+
+Each cell held after both acceptance and cancellation. Prior encoding matched the raw successor in every case. ZLE requested bracketed paste on all eight starts. With both interventions, the engine sent plain bytes and Ctrl-A moved the cursor before B. The result pipe carried hex `4241` instead of `410142`. The editor requested reset on every exit and the engine encoded the subsequent paste as plain. Fixture restoration succeeded.
+
+This is a real editor with reconstructed display history on a fresh PTY. We did not run a user's shell configuration or a complete widget on a shared kernel session. The second intervention is a control. The normally delivered ZLE startup handled all four histories correctly. Test how the next application establishes its own state before claiming an inherited failure affects its user.
+
+The [field study](../design-docs/10-field-study.md) maps these six findings to changes in the process, caller contract and adoption tests.
 
 ## Failed attempts and corrections
 

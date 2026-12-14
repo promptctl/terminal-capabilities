@@ -48,7 +48,9 @@ Two libraries in one program can share a caller-owned session. Deduplicate on th
 
 A host can own input and still have an unsafe moment to send. [F24](../research/findings.md#f24) exposed a printable copy of a successful reply before the framework's first frame. [F22](../research/findings.md#f22) measured a different failure when the caller waited inside a frame. The interval between a safe input path and the next frame can be empty.
 
-Check readiness at the actual write. A PTY owner checks pairing, echo exposure and dispatch readiness. A framework that receives parsed events owns the equivalent guarantee for its channel. Defer if paste is active or if a frame depends on the answer to close. Register before sending, release the claim on a confirmed skip, and retain uncertainty on any possible partial write. No raw-mode change or extra listener belongs in the detector. If no safe interval exists, keep using the passive result.
+Check readiness at the actual write. A PTY owner checks pairing, echo exposure and dispatch readiness. A framework that receives parsed events owns the equivalent guarantee for its channel. Defer if paste is active or if a frame depends on the answer to close. Register before sending, release the claim on a confirmed skip, and retain uncertainty on any possible partial write. No raw-mode change or extra listener belongs in the detector. If no safe interval exists, keep using the passive result. A queued request cannot claim an incoming lookalike until dispatch begins. Arm the matcher at that boundary before the first byte can leave.
+
+**Handoff risk to test.** A reply arriving after the owner restores echo could reach the display before a parser can classify it. F22 and F24 motivate this combined test. They measured the two effects separately. If the caller is about to relinquish the terminal and cannot keep the return path safe, skip the request.
 
 ### What a change of owner invalidates
 
