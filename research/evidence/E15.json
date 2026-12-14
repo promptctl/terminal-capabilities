@@ -1,0 +1,1135 @@
+{
+  "question": "Q20.1",
+  "method": "M20.1",
+  "timestamp": "2026-12-14T06:25:35.663192+00:00",
+  "recorder_sha256": "00fcf4b06ab59089ee7a24593dd33828ffbb9e7c277289c00055b78ce3580156",
+  "display_sha256": "b518b6843071534938e6306dc7f50958d54ee1ee9975846e9d1f1162eab033a6",
+  "protocol_sha256": "86248006e3f1185e4e808a5b49472d571de9b954f1ba8d5310e40bbc3e559681",
+  "python": "3.15.3",
+  "system": "Darwin",
+  "kernel": "27.3.0",
+  "arch": "arm64",
+  "os_version": "27.3",
+  "env": {
+    "HOME": "<fixture>/home",
+    "PATH": "/bin:/usr/bin",
+    "TERM": "xterm-256color",
+    "TERM_PROGRAM": "iTerm.app",
+    "TERM_PROGRAM_VERSION": "3.5.0",
+    "npm_config_userconfig": "<fixture>/user.npmrc",
+    "npm_config_globalconfig": "<fixture>/global.npmrc",
+    "npm_config_cache": "<fixture>/cache",
+    "npm_config_offline": "true",
+    "npm_config_ignore_scripts": "true",
+    "npm_config_update_notifier": "false",
+    "npm_config_logs_max": "0",
+    "npm_config_progress": "false"
+  },
+  "stdin": "devnull",
+  "cwd": "<fixture>/project",
+  "user_and_global_npmrc": "empty",
+  "bytes": "UTF-8 with private root replaced by <fixture>. Reads are [ns, original bytes].",
+  "cases": {
+    "pipes/clean": {
+      "request": {
+        "route": "pipes",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0"
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:35.715140+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              200493500,
+              49
+            ]
+          ],
+          "eof": true,
+          "end_ns": 264357834,
+          "utf8": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\"\n}\n",
+          "bytes": 49,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [],
+          "eof": true,
+          "end_ns": 264364000,
+          "utf8": "",
+          "bytes": 0,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "elapsed_ns": 264434542,
+      "removed": true
+    },
+    "pipes/missing": {
+      "request": {
+        "route": "pipes",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:35.981087+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              187501459,
+              459
+            ]
+          ],
+          "eof": true,
+          "end_ns": 190192917,
+          "utf8": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+          "bytes": 459,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              187272250,
+              27
+            ],
+            [
+              187318084,
+              65
+            ],
+            [
+              187716959,
+              66
+            ]
+          ],
+          "eof": true,
+          "end_ns": 190201750,
+          "utf8": "npm error code ELSPROBLEMS\nnpm error missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\nnpm error Log files were not written due to the config logs-max=0\n",
+          "bytes": 158,
+          "replacements": 0
+        }
+      },
+      "exit": 1,
+      "elapsed_ns": 190262417,
+      "removed": true
+    },
+    "merged/clean": {
+      "request": {
+        "route": "merged",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0"
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:36.172631+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "merged": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              180219458,
+              49
+            ]
+          ],
+          "eof": true,
+          "end_ns": 182376083,
+          "utf8": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\"\n}\n",
+          "bytes": 49,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "elapsed_ns": 182435417,
+      "removed": true
+    },
+    "merged/missing": {
+      "request": {
+        "route": "merged",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:36.356332+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "merged": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              177091583,
+              27
+            ],
+            [
+              177131208,
+              65
+            ],
+            [
+              177290125,
+              459
+            ],
+            [
+              177491041,
+              66
+            ]
+          ],
+          "eof": true,
+          "end_ns": 179377291,
+          "utf8": "npm error code ELSPROBLEMS\nnpm error missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\n{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\nnpm error Log files were not written due to the config logs-max=0\n",
+          "bytes": 617,
+          "replacements": 0
+        }
+      },
+      "exit": 1,
+      "elapsed_ns": 179433791,
+      "removed": true
+    },
+    "split/auto": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:36.537038+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              181475583,
+              459
+            ]
+          ],
+          "eof": true,
+          "end_ns": 183593708,
+          "utf8": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+          "bytes": 459,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              181282833,
+              57
+            ],
+            [
+              181323791,
+              85
+            ],
+            [
+              181662791,
+              86
+            ]
+          ],
+          "eof": true,
+          "end_ns": 183598083,
+          "utf8": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m ELSPROBLEMS\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Log files were not written due to the config logs-max=0\r\n",
+          "bytes": 228,
+          "replacements": 0
+        }
+      },
+      "exit": 1,
+      "elapsed_ns": 183650333,
+      "removed": true
+    },
+    "display/auto": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json"
+        ],
+        "writer": "log.error",
+        "message": "Missing tc-absent@2.0.0. See \u001b]8;;https://example.org\u001b\\dependency help\u001b]8;;\u001b\\"
+      },
+      "timestamp": "2026-12-14T06:25:36.722525+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              64324125,
+              178
+            ]
+          ],
+          "eof": true,
+          "end_ns": 66104458,
+          "utf8": "{\"writer\":\"log.error\",\"message\":\"Missing tc-absent@2.0.0. See \\u001b]8;;https://example.org\\u001b\\\\dependency help\\u001b]8;;\\u001b\\\\\",\"enabled\":true,\"level\":3,\"tty\":[false,true]}",
+          "bytes": 178,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              64286541,
+              112
+            ]
+          ],
+          "eof": true,
+          "end_ns": 66108708,
+          "utf8": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Missing tc-absent@2.0.0. See ^[]8;;https://example.org^[\\dependency help^[]8;;^[\\\r\n",
+          "bytes": 112,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "elapsed_ns": 66161875,
+      "removed": true
+    },
+    "split/--no-color": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json",
+          "--no-color"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:36.790227+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              186335750,
+              459
+            ]
+          ],
+          "eof": true,
+          "end_ns": 188787583,
+          "utf8": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+          "bytes": 459,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              186100291,
+              28
+            ],
+            [
+              186151750,
+              66
+            ],
+            [
+              186558375,
+              67
+            ]
+          ],
+          "eof": true,
+          "end_ns": 188792250,
+          "utf8": "npm error code ELSPROBLEMS\r\nnpm error missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\nnpm error Log files were not written due to the config logs-max=0\r\n",
+          "bytes": 161,
+          "replacements": 0
+        }
+      },
+      "exit": 1,
+      "elapsed_ns": 188854416,
+      "removed": true
+    },
+    "display/--no-color": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json",
+          "--no-color"
+        ],
+        "writer": "log.error",
+        "message": "Missing tc-absent@2.0.0. See \u001b]8;;https://example.org\u001b\\dependency help\u001b]8;;\u001b\\"
+      },
+      "timestamp": "2026-12-14T06:25:36.980836+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              75129542,
+              179
+            ]
+          ],
+          "eof": true,
+          "end_ns": 77024542,
+          "utf8": "{\"writer\":\"log.error\",\"message\":\"Missing tc-absent@2.0.0. See \\u001b]8;;https://example.org\\u001b\\\\dependency help\\u001b]8;;\\u001b\\\\\",\"enabled\":false,\"level\":0,\"tty\":[false,true]}",
+          "bytes": 179,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              75102500,
+              93
+            ]
+          ],
+          "eof": true,
+          "end_ns": 77028834,
+          "utf8": "npm error Missing tc-absent@2.0.0. See ^[]8;;https://example.org^[\\dependency help^[]8;;^[\\\r\n",
+          "bytes": 93,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "elapsed_ns": 77091959,
+      "removed": true
+    },
+    "split/NO_COLOR=0": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {
+          "NO_COLOR": "0"
+        },
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:37.060699+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              179685834,
+              459
+            ]
+          ],
+          "eof": true,
+          "end_ns": 181880875,
+          "utf8": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+          "bytes": 459,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              179460084,
+              57
+            ],
+            [
+              179513375,
+              85
+            ],
+            [
+              179892667,
+              86
+            ]
+          ],
+          "eof": true,
+          "end_ns": 181884792,
+          "utf8": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m ELSPROBLEMS\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Log files were not written due to the config logs-max=0\r\n",
+          "bytes": 228,
+          "replacements": 0
+        }
+      },
+      "exit": 1,
+      "elapsed_ns": 181935584,
+      "removed": true
+    },
+    "display/NO_COLOR=0": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {
+          "NO_COLOR": "0"
+        },
+        "argv": [
+          "ls",
+          "--json"
+        ],
+        "writer": "log.error",
+        "message": "Missing tc-absent@2.0.0. See \u001b]8;;https://example.org\u001b\\dependency help\u001b]8;;\u001b\\"
+      },
+      "timestamp": "2026-12-14T06:25:37.244227+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              65163959,
+              178
+            ]
+          ],
+          "eof": true,
+          "end_ns": 66813792,
+          "utf8": "{\"writer\":\"log.error\",\"message\":\"Missing tc-absent@2.0.0. See \\u001b]8;;https://example.org\\u001b\\\\dependency help\\u001b]8;;\\u001b\\\\\",\"enabled\":true,\"level\":3,\"tty\":[false,true]}",
+          "bytes": 178,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              65137584,
+              112
+            ]
+          ],
+          "eof": true,
+          "end_ns": 66818584,
+          "utf8": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Missing tc-absent@2.0.0. See ^[]8;;https://example.org^[\\dependency help^[]8;;^[\\\r\n",
+          "bytes": 112,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "elapsed_ns": 66875625,
+      "removed": true
+    },
+    "split/NO_COLOR=1": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {
+          "NO_COLOR": "1"
+        },
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:37.312542+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              173743958,
+              459
+            ]
+          ],
+          "eof": true,
+          "end_ns": 175768958,
+          "utf8": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+          "bytes": 459,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              173547291,
+              28
+            ],
+            [
+              173591125,
+              66
+            ],
+            [
+              173928875,
+              67
+            ]
+          ],
+          "eof": true,
+          "end_ns": 175772666,
+          "utf8": "npm error code ELSPROBLEMS\r\nnpm error missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\nnpm error Log files were not written due to the config logs-max=0\r\n",
+          "bytes": 161,
+          "replacements": 0
+        }
+      },
+      "exit": 1,
+      "elapsed_ns": 175827541,
+      "removed": true
+    },
+    "display/NO_COLOR=1": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {
+          "NO_COLOR": "1"
+        },
+        "argv": [
+          "ls",
+          "--json"
+        ],
+        "writer": "log.error",
+        "message": "Missing tc-absent@2.0.0. See \u001b]8;;https://example.org\u001b\\dependency help\u001b]8;;\u001b\\"
+      },
+      "timestamp": "2026-12-14T06:25:37.490010+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              63186083,
+              179
+            ]
+          ],
+          "eof": true,
+          "end_ns": 64999917,
+          "utf8": "{\"writer\":\"log.error\",\"message\":\"Missing tc-absent@2.0.0. See \\u001b]8;;https://example.org\\u001b\\\\dependency help\\u001b]8;;\\u001b\\\\\",\"enabled\":false,\"level\":0,\"tty\":[false,true]}",
+          "bytes": 179,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              63170750,
+              93
+            ]
+          ],
+          "eof": true,
+          "end_ns": 65004875,
+          "utf8": "npm error Missing tc-absent@2.0.0. See ^[]8;;https://example.org^[\\dependency help^[]8;;^[\\\r\n",
+          "bytes": 93,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "elapsed_ns": 65066375,
+      "removed": true
+    },
+    "split/FORCE_COLOR=0": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {
+          "FORCE_COLOR": "0"
+        },
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:37.556755+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              181610875,
+              459
+            ]
+          ],
+          "eof": true,
+          "end_ns": 183763459,
+          "utf8": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+          "bytes": 459,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              181413167,
+              57
+            ],
+            [
+              181457834,
+              85
+            ],
+            [
+              181809125,
+              86
+            ]
+          ],
+          "eof": true,
+          "end_ns": 183768459,
+          "utf8": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m ELSPROBLEMS\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Log files were not written due to the config logs-max=0\r\n",
+          "bytes": 228,
+          "replacements": 0
+        }
+      },
+      "exit": 1,
+      "elapsed_ns": 183827000,
+      "removed": true
+    },
+    "display/FORCE_COLOR=0": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {
+          "FORCE_COLOR": "0"
+        },
+        "argv": [
+          "ls",
+          "--json"
+        ],
+        "writer": "log.error",
+        "message": "Missing tc-absent@2.0.0. See \u001b]8;;https://example.org\u001b\\dependency help\u001b]8;;\u001b\\"
+      },
+      "timestamp": "2026-12-14T06:25:37.742250+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              64941000,
+              182
+            ]
+          ],
+          "eof": true,
+          "end_ns": 66610958,
+          "utf8": "{\"writer\":\"log.error\",\"message\":\"Missing tc-absent@2.0.0. See \\u001b]8;;https://example.org\\u001b\\\\dependency help\\u001b]8;;\\u001b\\\\\",\"enabled\":true,\"level\":\"NaN\",\"tty\":[false,true]}",
+          "bytes": 182,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              64919416,
+              112
+            ]
+          ],
+          "eof": true,
+          "end_ns": 66615208,
+          "utf8": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Missing tc-absent@2.0.0. See ^[]8;;https://example.org^[\\dependency help^[]8;;^[\\\r\n",
+          "bytes": 112,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "elapsed_ns": 66670000,
+      "removed": true
+    },
+    "ptys/json": {
+      "request": {
+        "route": "ptys",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json",
+          "--color=always"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:37.810362+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              176257500,
+              480
+            ]
+          ],
+          "eof": true,
+          "end_ns": 178231500,
+          "utf8": "{\r\n  \"version\": \"1.0.0\",\r\n  \"name\": \"tc-fixture\",\r\n  \"problems\": [\r\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\r\n  ],\r\n  \"dependencies\": {\r\n    \"tc-absent\": {\r\n      \"required\": \"2.0.0\",\r\n      \"missing\": true,\r\n      \"problems\": [\r\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\r\n      ]\r\n    }\r\n  },\r\n  \"error\": {\r\n    \"code\": \"ELSPROBLEMS\",\r\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\r\n    \"detail\": \"\"\r\n  }\r\n}\r\n",
+          "bytes": 480,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              176070833,
+              57
+            ],
+            [
+              176111750,
+              85
+            ],
+            [
+              176448916,
+              86
+            ]
+          ],
+          "eof": true,
+          "end_ns": 178235458,
+          "utf8": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m ELSPROBLEMS\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Log files were not written due to the config logs-max=0\r\n",
+          "bytes": 228,
+          "replacements": 0
+        }
+      },
+      "exit": 1,
+      "elapsed_ns": 178294833,
+      "removed": true
+    },
+    "ptys/human": {
+      "request": {
+        "route": "ptys",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--color=always"
+        ]
+      },
+      "timestamp": "2026-12-14T06:25:37.990411+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              174313166,
+              129
+            ]
+          ],
+          "eof": true,
+          "end_ns": 177176208,
+          "utf8": "\u001b[0mtc-fixture@1.0.0 <fixture>/project\u001b[0m\r\n\u001b[0m`-- \u001b[31mUNMET DEPENDENCY\u001b[39m tc-absent@2.0.0\u001b[0m\r\n\u001b[0m\u001b[0m\r\n",
+          "bytes": 110,
+          "replacements": 1
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              175079458,
+              57
+            ],
+            [
+              175101833,
+              85
+            ],
+            [
+              175358041,
+              86
+            ]
+          ],
+          "eof": true,
+          "end_ns": 177180708,
+          "utf8": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m ELSPROBLEMS\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Log files were not written due to the config logs-max=0\r\n",
+          "bytes": 228,
+          "replacements": 0
+        }
+      },
+      "exit": 1,
+      "elapsed_ns": 177244166,
+      "removed": true
+    },
+    "direct": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json"
+        ],
+        "writer": "direct",
+        "message": "Missing tc-absent@2.0.0. See \u001b]8;;https://example.org\u001b\\dependency help\u001b]8;;\u001b\\"
+      },
+      "timestamp": "2026-12-14T06:25:38.169401+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              64033667,
+              175
+            ]
+          ],
+          "eof": true,
+          "end_ns": 65600792,
+          "utf8": "{\"writer\":\"direct\",\"message\":\"Missing tc-absent@2.0.0. See \\u001b]8;;https://example.org\\u001b\\\\dependency help\\u001b]8;;\\u001b\\\\\",\"enabled\":true,\"level\":3,\"tty\":[false,true]}",
+          "bytes": 175,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              64003125,
+              79
+            ]
+          ],
+          "eof": true,
+          "end_ns": 65605250,
+          "utf8": "Missing tc-absent@2.0.0. See \u001b]8;;https://example.org\u001b\\dependency help\u001b]8;;\u001b\\\r\n",
+          "bytes": 79,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "elapsed_ns": 65665125,
+      "removed": true
+    },
+    "fallback": {
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json"
+        ],
+        "writer": "log.error",
+        "message": "Missing tc-absent@2.0.0. See dependency help (https://example.org)"
+      },
+      "timestamp": "2026-12-14T06:25:38.236556+00:00",
+      "prefix_bytes": 28,
+      "sinks": {
+        "stdout": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              60126875,
+              145
+            ]
+          ],
+          "eof": true,
+          "end_ns": 61968917,
+          "utf8": "{\"writer\":\"log.error\",\"message\":\"Missing tc-absent@2.0.0. See dependency help (https://example.org)\",\"enabled\":true,\"level\":3,\"tty\":[false,true]}",
+          "bytes": 145,
+          "replacements": 0
+        },
+        "stderr": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              60093583,
+              97
+            ]
+          ],
+          "eof": true,
+          "end_ns": 61973083,
+          "utf8": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Missing tc-absent@2.0.0. See dependency help (https://example.org)\r\n",
+          "bytes": 97,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "elapsed_ns": 62021583,
+      "removed": true
+    }
+  },
+  "versions": {
+    "npm": "11.21.3",
+    "proc-log": "6.1.0",
+    "@npmcli/config": "10.14.1",
+    "chalk": "5.6.2",
+    "supports-color": "10.2.2",
+    "@npmcli/redact": "4.0.0"
+  },
+  "node": "v26.15.0 arm64",
+  "node_sha256": "f0a53698dfa06df3828937b6af7ffa7e37e34bc1e2b4eccdf49bef52528bf638",
+  "npm_sha256": {
+    "bin/npm-cli.js": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+    "lib/commands/ls.js": "776de711b1060d71510976bee6e98d5d71ffdc33cfe351529f97ae19d726775e",
+    "lib/utils/display.js": "ec7af29eebcb43c362818ad2386518758a31692155f6363d8285182320972d8c",
+    "lib/utils/format.js": "ac0fa4fd962101ff38db72bd5d67d5e5d8361630cd158f7d39178ad3a5a06df6",
+    "node_modules/@npmcli/config/lib/definitions/definitions.js": "762f20dd1b7f982bcf8bd0ebab269e56e9fe58f444dd6b91f371f1fa52c00852"
+  }
+}
