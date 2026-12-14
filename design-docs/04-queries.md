@@ -44,6 +44,14 @@ The notation follows [xterm control sequences](https://invisible-island.net/xter
 
 Two libraries in one program can share a caller-owned session. Deduplicate on the physical exchange, give each subscriber its own deadline and cancellation, and keep the exchange alive for the remaining subscribers. Separate processes cannot coordinate through a module cache. When the host cannot grant exclusive responsibility for replies, use declared observations instead.
 
+### What a change of owner invalidates
+
+[The paired histories](../research/findings.md#f06) give a test for the coordinator. In each history the new reader sends the same query and receives the same keys, reply and paste. Only the test controller knows which request was answered. An implementation that accepts the fresh response and rejects the old one must identify the additional information it used. Timing, a reopened descriptor and a locally incremented generation supply no such evidence in this fixture. The recorded same-host SSH timings exclude a network and cannot set a remote deadline.
+
+In [the tmux comparison](../research/findings.md#f08), a wrapped query reached both displays. One answer remained queued when a client left. Another arrived from a surviving client after the replacement had attached. Track unresolved exchanges on the shared input path across a display change. If the host cannot separate the answers, leave the observation unknown and keep unmatched input available to the host. Flushing would discard keys alongside replies.
+
+[The parser comparison](../research/findings.md#can-the-terminal-generate-the-reply-during-a-synchronised-update) confirms that xterm.js 6.0.0 could generate the complete response during an active update. A host that waits for the answer before closing the update still risks the reported WezTerm stall. Close the update independently.
+
 ## Tests that would falsify the design
 
 * Split each captured response at every byte, including between ESC and the ST backslash. Interleave unrelated complete frames, ordinary text and a bracketed paste containing a fake reply. The output events must preserve the non-reply bytes exactly once.

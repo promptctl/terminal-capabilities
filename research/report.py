@@ -2,9 +2,19 @@
 import hashlib
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+# Isolated Python omits the script directory. Load only the sibling offline readers.
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(ROOT))
+
+if __package__:
+    from . import read_clients, read_delivery, read_sync
+else:
+    import read_clients, read_delivery, read_sync
 
 # Each use is a candidate inference with a named reader. Recheck it if the finding changes.
 INDEX = {
@@ -13,17 +23,21 @@ INDEX = {
     "F03": (["Q03.1"], ["E04", "E08"], "Editor diagnostics · check inverse as well as underline"),
     "F04": (["Q04.1"], ["E05"], "CLI policy · evaluate each operation per writer"),
     "F05": (["Q05.1"], ["E06", "E07"], "Input owners · distinguish reset, unrecognised and silent"),
+    "F06": (["Q06.1"], ["E11", "E12"], "Input owners · check attribution before reusing a reply shape"),
     "F07": (["Q07.1"], ["E09"], "Version catalogue · verify the installed build separately"),
+    "F08": (["Q08.1"], ["E13", "E14"], "Shared panes · evaluate each display and the common input separately"),
     "F09": (["Q09.1"], ["E07"], "Text layout · check wrapping and glyphs on the target"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
 }
+# [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
+CONTROLS = {"F08": "E04"}
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def trace(index, records, questions, methods, findings, superseded):
+def trace(index, records, questions, methods, findings, superseded, controls):
     answered = set()
     for finding, (ids, evidence, use) in index.items():
         if finding not in findings:
@@ -47,6 +61,12 @@ def trace(index, records, questions, methods, findings, superseded):
         else:
             answered.update(ids)
         sources = ", ".join(key + "/" + records[key]["method"] for key in evidence)
+        if finding in controls:
+            key = controls[finding]
+            method = records[key]["method"]
+            if method not in methods:
+                raise ValueError(f"Missing control method for {key}")
+            sources = f"Control {key}/{method} · {sources}"
         yield f"{sources} → {' + '.join(ids)} → {finding} → {use}"
     yield "No retained comparison yet · " + ", ".join(sorted(questions - answered))
 
@@ -70,7 +90,7 @@ def report(root):
     methods = set(re.findall(r"^## .*?(M\d+\.\d+)$", procedures, re.M))
     findings = set(re.findall(r"^## (F\d+)$", (root / "findings.md").read_text(), re.M))
     yield "Evidence → question → finding → candidate use"
-    yield from trace(INDEX, data, questions, methods, findings, {})
+    yield from trace(INDEX, data, questions, methods, findings, {}, CONTROLS)
     yield "\nMeasured backgrounds, OSC 11 reply bytes"
     for key in ("E01", "E02", "E03"):
         run = data[key]
@@ -131,6 +151,14 @@ def report(root):
         if x or y != row:
             raise ValueError("Not a fresh line or sample wrapped")
         yield f"{sample['text']} · {end - x} cells"
+
+    yield "\nHandoff · direct and same-host SSH · scripted endpoint"
+    yield from read_delivery.summary(data["E11"])
+    yield from read_sync.summary(data["E12"])
+    yield "\nClient changes · replay cell scope separately with display/clients.mjs"
+    control = (files / (CONTROLS["F08"] + ".json")).read_bytes()
+    for key in ("E13", "E14"):
+        yield from read_clients.summary(data[key], control)
 
     yield "\nSource only · named entries at the pinned revisions"
     for pair in data["E09"]["pairs"]:

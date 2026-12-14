@@ -35,6 +35,8 @@ A program in a remote tmux pane may talk to tmux, through SSH, to a VS Code term
 
 **Nesting.** For app → inner tmux → outer tmux → display, construct the outer envelope first and wrap that for the inner hop. Each forwarding hop must accept its immediate payload, length and terminator. For Screen → tmux or the reverse, verify both encodings and where each ST is consumed. If the inner layer interprets the request, evaluate what it re-emits. A stack of wrappers cannot repair a missing native implementation. [tmux issue 5530](https://github.com/tmux/tmux/issues/5530) reports competing identity queries leaving response text in a pane. A permissive outward route is insufficient evidence to send a query.
 
+**One pane, two displays.** In the [shared tmux comparison](../research/findings.md#f08), A received a scoped link and curly underline while B received plain text in those cells. Both saw the same ordinary underline. After B left, the pane still had its reply queued. A could also answer the earlier query after C joined. An outer request observed on two clients established two possible senders. The nine bytes read from the pane contained no sender identifier.
+
 **Multiple clients.** Evaluate each known client path. For a shared pane, a native operation that tmux degrades per client can remain useful. A direct palette mutation that requires restoration on every receiving client needs stronger guarantees. Return the per-client differences and flag an unknown audience. After attach, detach or resume, invalidate old client-specific observations even when the dimensions match.
 
 ## Platform findings
