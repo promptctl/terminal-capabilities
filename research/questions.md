@@ -85,3 +85,7 @@ See [F20–F24](findings.md#f20) for the first observations. Q21.1 and Q23.1 nar
 ### Q24.1
 
 **Can a keyboard reply reach the screen path even when the framework delivers only the expected key?** [E18](evidence/E18.json) recorded printable `^[[?0u` between delivery and Ink's first frame. The public hook never reported it. Test terminal echo against an application writing those characters independently. [Method](comparisons.md#q241--m241).
+
+### Q25.1
+
+**Does a shell editor inherit the broken paste behaviour seen by the raw successor?** [F21](findings.md#f21) observed the next bytes on either side of a withheld report. A shell editor can set its own mode when it resumes. Inspect the line it accepts after the recorded handoff with and without its normal startup writes. [Method](comparisons.md#q251--m251).
