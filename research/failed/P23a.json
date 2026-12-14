@@ -1,0 +1,91 @@
+{
+  "question": "Q23.1",
+  "method": "M23.1",
+  "utc": "2026-12-14T06:29:44.577830+00:00",
+  "recorder_sha256": "7ff800726b78013b2dfcb82494054e3118f3f2bbda49aadffa75a26a5b6b0740",
+  "shared_sha256": "6512eba288fe6ae1bc24a3cbf6f393af28e88669425b5a626c4e3a4a832df80e",
+  "gui_sha256": "a008da852977126e3c1d51051485b038c8b015a3da450b0a8a77e91f27ed8409",
+  "config": "return {\n  enable_kitty_keyboard = true,\n  front_end = 'WebGpu',\n  check_for_updates = false,\n  exit_behavior = 'Close',\n  quit_when_all_windows_are_closed = true,\n  initial_cols = 80, initial_rows = 24,\n  enable_tab_bar = false,\n}\n",
+  "system": "Darwin",
+  "arch": "arm64",
+  "python": "3.15.3",
+  "os_release": "27.3",
+  "node": "v26.15.0",
+  "versions": {
+    "ink": "8.0.0",
+    "react": "19.3.1"
+  },
+  "inputs": {
+    "app.mjs": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+    "package.json": "eac423a1391f64928f64f5922d54c869c224d091def741f60c1afed1558743ee",
+    "package-lock.json": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551"
+  },
+  "host_exit": 0,
+  "child": {
+    "grid": [
+      80,
+      24
+    ],
+    "term": "xterm-256color",
+    "host": "WezTerm",
+    "version": "20261121-002403-ee6f3044",
+    "cases": {
+      "disabled": {
+        "events": [
+          [
+            110144375,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            277303750,
+            "output",
+            "1b5b3f3230323668"
+          ],
+          [
+            277346042,
+            "output",
+            "1b5b3f32356c"
+          ],
+          [
+            277372709,
+            "output",
+            "5069636b20780d0a"
+          ],
+          [
+            277378250,
+            "output",
+            "1b5b3f323032366c"
+          ],
+          [
+            646738625,
+            "active",
+            "1b5b3f3075"
+          ],
+          [
+            646810917,
+            "key",
+            "78"
+          ],
+          [
+            652928000,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            653599750,
+            "output",
+            "1b5b3f323568"
+          ]
+        ],
+        "exit": 0,
+        "changed": [],
+        "lflag_delta": 0,
+        "restored": true
+      }
+    },
+    "failure": "RuntimeError",
+    "restored": true
+  },
+  "failure": "RuntimeError"
+}
