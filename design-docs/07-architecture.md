@@ -67,7 +67,7 @@ switch (advice.action.kind) {
 }
 ```
 
-The host supplies known overlap and decides how to include a diagnostic in its structured format. An unknown relationship carries no guarantee of separation. A declaration that an intermediary escapes this operation blocks that encoding even when the downstream terminal supports it. This says nothing about other operations passing through the same formatter.
+The host supplies known overlap and decides how to include a diagnostic in its structured format. For a human diagnostic, a shared machine sink takes precedence over all formatter choices. An unknown relationship carries no guarantee of separation. Omitting the formatter describes a direct write. An untested formatter can declare its behaviour unknown. A declaration that an intermediary escapes this operation blocks that encoding even when the downstream terminal supports it. This says nothing about other operations passing through the same formatter.
 
 ### An interactive renderer behind two layers
 
@@ -174,6 +174,7 @@ type Advice<K extends Operation> = Readonly<{operation: K; reasons: Reasons} &
     ? Assessment<'dec2004'> & {mode: 'set' | 'reset' | 'permanent-set' | 'permanent-reset' | 'unknown'}
     : LinkAdvice)>
 
+// [LAW:types-are-the-program] Destination overlap and formatter behaviour can vary independently.
 type Delivery = {
   machineSink: 'shared' | 'separate' | 'unknown'
   formatter?: {hyperlink: 'preserves' | 'escapes' | 'unknown'; source: string}
@@ -201,10 +202,11 @@ type Outcome =
 // [LAW:single-enforcer] One owner offers complete frames and retains unclaimed input.
 type Connection = {
   claim(accept: (frame: Uint8Array) => boolean): () => void
-  sendIfReady(bytes: Uint8Array, signal: AbortSignal, arm: () => void): Promise<
+  // [LAW:single-enforcer] The session records possible delivery when it arms the matcher.
+  sendIfReady(bytes: Uint8Array, signal: AbortSignal, arm: () => boolean): Promise<
     | {kind: 'sent'}
     | {kind: 'skipped'; reason: string}
-    | {kind: 'failed'; delivery: 'none' | 'possible'; reason: string}>
+    | {kind: 'failed'; reason: string}>
   now(): number
   schedule(deadline: number, expire: () => void): () => void
 }
@@ -222,7 +224,11 @@ The sketch leaves runtime invariants to the boundary parser. Reject an unusable 
 
 **Connection contract.** The host offers only complete candidate control frames, outside paste, in order. False leaves the frame with the host. The returned function unregisters the claim. A byte-stream adapter implements the same contract with a bounded incremental framer. The host controls raw mode, flushing and restoration. It can provide a dedicated interactive pair even when both application data streams are pipes, as in [F21](../research/findings.md#f21).
 
-**Dispatch.** Register interest first. A queued claim stays inactive until the host starts the write. The host checks current ownership and [readiness](04-queries.md#when-the-owner-can-send) at dispatch, including queued writes. It calls `arm` synchronously at that boundary so a reply during the write can match. A skip means no bytes were sent. A possibly delivered request, including one whose writer outlives cancellation, leaves an unresolved reply shape with the connection owner. Cancelling the last subscriber releases its callbacks while the owner preserves that history through reuse. Keep cleanup writes on the interactive endpoint. The [Ink observations](../research/findings.md#f23) make other writers independently testable. `now` is monotonic. The production scheduler must also provide cancellable timers for deterministic tests. The session must be able to settle on deadline even when a writer never resolves. Report partial delivery and retire the affected exchange.
+**Dispatch.** Register interest first. A queued claim stays inactive until the host starts the write. The host checks current ownership and [readiness](04-queries.md#when-the-owner-can-send) at dispatch, including queued writes. It calls `arm` synchronously at that boundary so a reply during the write can match. If the request has expired or lost its owner, `arm` returns false and the host must skip the write.
+
+**Delivery and handoff.** The session records possible delivery as soon as it grants permission to write. A skip is valid only before that grant. A contradictory skip or a failure after it leaves the reply shape unresolved unless the answer already arrived. This also covers a writer that outlives cancellation. Releasing the last subscriber removes its callbacks while the connection owner preserves unresolved history through reuse. Keep cleanup writes on the interactive endpoint. The [Ink observations](../research/findings.md#f23) make other writers independently testable.
+
+**Deadlines.** `now` is monotonic. The production scheduler must also provide cancellable timers for deterministic tests. The session must be able to settle on deadline even when a writer never resolves. Report partial delivery and retire the affected exchange.
 
 ## How facts and rules work
 
