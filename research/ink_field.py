@@ -1,4 +1,5 @@
-"""M23.2. A native terminal on the outer PTY, unmodified Ink on the inner one."""
+"""M23.2 and M24.1. Native host on the outer PTY, unmodified Ink on the inner one."""
+import argparse
 import json
 import os
 import platform
@@ -69,6 +70,14 @@ def trial(node, root, condition, row):
     try:
         termios.tcsetwinsize(slave, (24, 80))
         initial = termios.tcgetattr(slave)
+        contrast = condition in ("echo", "quiet")
+        if contrast:
+            chosen = initial.copy()
+            chosen[3] = (chosen[3] | termios.ECHO if condition == "echo"
+                         else chosen[3] & ~termios.ECHO)
+            termios.tcsetattr(slave, termios.TCSANOW, chosen)
+            row["echo_mask"] = termios.ECHO
+            row["lflags"] = [termios.tcgetattr(slave)[3]]
         log("entry", flags())
         env = {key: os.environ[key] for key in ("TERM", "TERM_PROGRAM", "TERM_PROGRAM_VERSION")}
         command = [node, APP / "app.mjs", mode, report]
@@ -95,13 +104,17 @@ def trial(node, root, condition, row):
                             raise RuntimeError("Unexpected terminal input")
                         if FLAGS.fullmatch(answer):
                             log("response", answer)
-                            if condition == "prompt":
+                            if condition != "held":
+                                if contrast:
+                                    row["lflags"].append(termios.tcgetattr(slave)[3])
                                 send("release", answer)
+                                if contrast:
+                                    row["lflags"].append(termios.tcgetattr(slave)[3])
                                 released = True
                 if condition == "held":
                     drain(time.monotonic_ns() + 320_000_000)
                     send("release", answer)
-                elif condition == "prompt" and not released:
+                elif condition != "disabled" and not released:
                     raise RuntimeError("No prompt delivery")
                 drain(time.monotonic_ns() + 250_000_000)
                 log("active", flags())
@@ -139,7 +152,7 @@ def trial(node, root, condition, row):
         os.close(slave)
 
 
-def observe(node, output):
+def observe(node, output, study):
     record = dict(grid=list(os.get_terminal_size(0)), term=os.environ["TERM"],
                   host=os.environ["TERM_PROGRAM"], version=os.environ["TERM_PROGRAM_VERSION"], cases={})
     before = termios.tcgetattr(0)
@@ -147,7 +160,8 @@ def observe(node, output):
         if os.ttyname(0) != os.ttyname(1) or os.tcgetpgrp(0) != os.getpgrp():
             raise RuntimeError("Expected paired foreground PTY")
         tty.setraw(0, termios.TCSANOW)
-        for condition in ("disabled", "prompt", "held"):
+        conditions = ("echo", "quiet") if study == "echo" else ("disabled", "prompt", "held")
+        for condition in conditions:
             row = record["cases"][condition] = {}
             trial(node, output.parent, condition, row)
     except BaseException as error:
@@ -159,10 +173,11 @@ def observe(node, output):
         output.write_text(json.dumps(record))
 
 
-def main(app):
+def main(app, study):
     gui = app / "Contents/MacOS/wezterm-gui"
     node = Path(shutil.which("node")).resolve(strict=True)
-    record = dict(question="Q23.1", method="M23.2", utc=datetime.now(timezone.utc).isoformat(),
+    question, method = ("Q24.1", "M24.1") if study == "echo" else ("Q23.1", "M23.2")
+    record = dict(question=question, method=method, utc=datetime.now(timezone.utc).isoformat(),
                   recorder_sha256=digest(HERE), shared_sha256=digest(HERE.with_name("native.py")),
                   gui_sha256=digest(gui), config=CONFIG, system=platform.system(),
                   arch=platform.machine(), python=platform.python_version(), os_release=platform.mac_ver()[0],
@@ -179,7 +194,7 @@ def main(app):
             env = dict(HOME=str(root), PATH=os.environ["PATH"], XDG_CONFIG_HOME=str(root),
                        XDG_CACHE_HOME=str(root), XDG_RUNTIME_DIR=str(root))
             command = [gui, "--config-file", config, "start", "--always-new-process", "--no-auto-connect",
-                       "--cwd", root, "--", sys.executable, "-I", HERE, "--child", node, output]
+                       "--cwd", root, "--", sys.executable, "-I", HERE, "--child", node, output, study]
             try:
                 host = subprocess.run(command, env=env, stdin=subprocess.DEVNULL,
                                       stdout=subprocess.DEVNULL, timeout=20)
@@ -199,6 +214,10 @@ def main(app):
 
 if __name__ == "__main__":
     if sys.argv[1] == "--child":
-        observe(sys.argv[2], Path(sys.argv[3]))
+        observe(sys.argv[2], Path(sys.argv[3]), sys.argv[4])
     else:
-        main(Path(sys.argv[1]).resolve())
+        parser = argparse.ArgumentParser(description=__doc__)
+        parser.add_argument("app", type=Path)
+        parser.add_argument("--echo", action="store_true", help="run the M24.1 echo contrast")
+        options = parser.parse_args()
+        main(options.app.resolve(), "echo" if options.echo else "delivery")

@@ -1,4 +1,4 @@
-"""M23.2 offline check of Ink's application outcome and native keyboard flags."""
+"""M23.2 and M24.1 offline checks of Ink, native flags and the PTY output path."""
 import json
 import re
 import sys
@@ -21,6 +21,7 @@ def replay(name, case):
     require(case["app"]["mode"] == ("disabled" if disabled else "auto"), "Wrong Ink option")
     controls = {}
     stream = bytearray()
+    query_ns = None
     last = 0
     for ns, kind, data in case["events"]:
         require(ns >= last, "Invalid chronology")
@@ -28,6 +29,8 @@ def replay(name, case):
         raw = bytes.fromhex(data)
         if kind == "output":
             stream.extend(raw)
+            if query_ns is None and QUERY in stream:
+                query_ns = ns
         else:
             require(kind not in controls, "Duplicate control")
             controls[kind] = (ns, raw, len(stream))
@@ -50,16 +53,24 @@ def replay(name, case):
     details = "no query"
     if not disabled:
         ns, sent, position = controls["response"]
-        release, delivered, _ = controls["release"]
+        release, delivered, released_at = controls["release"]
         require(QUERY in stream[:position] and sent == delivered == controls["entry"][1],
                 "Missing request or changed answer")
         delay = release - ns
-        require((delay >= 320_000_000 if name == "held" else delay < 200_000_000)
+        elapsed = release - query_ns
+        require((delay >= 320_000_000 if name == "held" else elapsed < 200_000_000)
                 and active_ns - release >= 250_000_000, "Wrong delivery interval")
         offset = stream.index(QUERY)
         when = ("before" if offset < initial.index(OPEN) else
                 "during" if offset < initial.index(CLOSE) else "after")
-        details = f"query {when} first frame, held {delay/1e6:.3f} ms"
+        details = (f"query {when} first frame, observed to release {elapsed/1e6:.3f} ms, "
+                   f"held {delay/1e6:.3f} ms")
+        frame = initial.index(OPEN)
+        printable = b"^[" + delivered[1:]
+        if name in ("echo", "quiet"):
+            require(released_at <= frame, "Release after frame began")
+        if released_at <= frame:
+            details += f", printable copies before frame {initial[released_at:frame].count(printable)}"
     # [LAW:behavior-not-structure] Check the application's public event, independent of pushes and pops.
     keys = case["app"]["keys"]
     seen = "one plain x" if keys == [{"input": "x", "ctrl": False, "meta": False}] else repr(keys)
@@ -67,19 +78,34 @@ def replay(name, case):
     pop = stream.count(b"\033[<u")
     err = bytes.fromhex(case["stderr_hex"])
     require(re.fullmatch(rb"(?:\x1b\[\?25h)*", err), "Unexpected stderr")
-    return (f"{name} · {details} · push/pop {push}/{pop} · flags {flags} · hook {seen}"
+    shows = stream.count(b"\033[?25h")
+    return (f"{name} · {details} · push/pop {push}/{pop} · flags {flags} · hook {seen} · PTY cursor shows {shows}"
             f" · piped stderr {err.hex() or 'empty'}")
 
 
+def echo_control(cases):
+    on, off = cases["echo"], cases["quiet"]
+    mask = on["echo_mask"]
+    require(mask > 0 and mask & (mask - 1) == 0 and off["echo_mask"] == mask, "Missing ECHO mask")
+    before, quiet = on["lflags"], off["lflags"]
+    require(len(before) == len(quiet) == 3 and before[0] ^ quiet[0] == mask and before[0] & mask,
+            "Entry flags differ outside ECHO or wrong polarity")
+    require(before == [before[0]] * 3 and quiet == [quiet[0]] * 3, "Flags changed during delivery")
+    return f"Entry and both delivery samples · ECHO {mask:#x} · on {before[0]:#x} · off {quiet[0]:#x}"
+
+
 def summary(record):
-    require(record["question"] == "Q23.1" and record["method"] == "M23.2"
+    study = record["question"], record["method"]
+    echo = study == ("Q24.1", "M24.1")
+    require((echo or study == ("Q23.1", "M23.2"))
             and "failure" not in record and record["host_exit"] == 0, "Invalid Ink record")
     child = record["child"]
     require("failure" not in child and child["restored"] is True
             and child["host"] == "WezTerm" and child["grid"] == [80, 24], "Host control")
     cases = child["cases"]
-    require(list(cases) == ["disabled", "prompt", "held"], "Missing Ink case")
+    require(list(cases) == (["echo", "quiet"] if echo else ["disabled", "prompt", "held"]), "Missing Ink case")
     return [f"Ink {record['versions']['ink']} · WezTerm {child['version']}",
+            *([echo_control(cases)] if echo else []),
             *(replay(name, case) for name, case in cases.items())]
 
 
