@@ -124,3 +124,9 @@ E17 found a slow call, an error and keyboard replies for the next reader. Check 
 ## Q23.1 · M23.2
 
 The [pilot](failed/P23a.json) exited successfully but the recorder treated any stderr output as a failure. It discarded that stream. Repeat M23.1 with the same piped stderr, keeping it as a separate observed sink through process exit. Preserve cursor-show commands if present even though stderr is a pipe. Report other content as a separate failure after checking it for local identifiers. Confirm the zero status and public hook record independently. Bind the native host and configuration to the E17 build being compared. Compare actual flags with the requested operations and account for both stdout and stderr restoration.
+
+## Q24.1 · M24.1
+
+Repeat the prompt Ink route from M23.2 with a fresh inner PTY per case. Change only the starting ECHO bit of that PTY. Keep the native executable, application, flags query, child options and injection of x fixed. Record the starting local flags and sample them immediately before and after forwarding the complete answer. Read output continuously. Look for the caret representation of the actual answer after release and before the first frame, including across read boundaries. Check flags and the public hook as separate outcomes.
+
+If local echo explains the printable bytes, they should appear with echo on and disappear with echo off. A copy in both cases would weaken that explanation. If Ink changes either state before or during delivery, or a response arrives after the first frame, report the schedule and withhold that contrast. Require the same frame, timing, ownership and cleanup checks as M23.2. Sampled flags cannot rule out a change between samples. Bytes forwarded for display do not establish what was painted.

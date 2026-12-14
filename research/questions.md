@@ -81,3 +81,7 @@ These start at the recipient. A result at an earlier boundary is a prediction to
 ### Q23.1
 
 **Does an interactive JavaScript framework keep keyboard detection out of the user's input and release the mode it enabled?** After the late native responses in [Q22.1](#q221), check a different caller on the same build. Observe its own query schedule, the mode the host actually applies, a key delivered through its public input hook and the state left for the next owner. [Method](comparisons.md#q231--m231).
+
+### Q24.1
+
+**Can a keyboard reply reach the screen path even when the framework delivers only the expected key?** [E18](evidence/E18.json) recorded printable `^[[?0u` between delivery and Ink's first frame. The public hook never reported it. Test terminal echo against an application writing those characters independently. [Method](comparisons.md#q241--m241).
