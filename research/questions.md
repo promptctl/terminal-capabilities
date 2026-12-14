@@ -61,3 +61,19 @@ We paired Q06.1 with Q08.1 because an old answer can reach another reader or cro
 ## Q19.1
 
 **Where do the surveyed applications change what a detector recommends?** The same dependency can feed two different decisions. Compare what a detector returns with what each caller caches, overrides, presents or leaves to the host. Trace actual uses before attributing behaviour to a package. [M19.1](comparisons.md) revisits the source behind the caller table and [F19](findings.md#f19) records the scope of that check.
+
+## Field questions
+
+These start at the recipient. A result at an earlier boundary is a prediction to check against the later one. Each builds on an existing question without changing its scope.
+
+### Q20.1
+
+**Can automation consume the report while a person can still diagnose a broken dependency?** A CLI author has a machine format and a human error on the same invocation. Compare separate and aliased sinks even when their TTY bits match. Follow a link through the application's formatter. This extends Q04.1 and Q19.1 beyond the detector return value. [Method](comparisons.md#q201--m201).
+
+### Q21.1
+
+**Does a shell widget return the selected record and leave the next paste usable?** The picker can receive candidates on a pipe and write a pipe while owning a third endpoint. A selection can succeed even when the next reader inherits the wrong mode. Compare the next paste after success and cancellation with the entry behaviour, including when an answer is withheld. This joins Q14.1, Q16.1 and Q17.1. [Method](comparisons.md#q211--m211).
+
+### Q22.1
+
+**Does a real keyboard detector give the same answer during first-frame rendering as at a quiet prompt?** A framework can mistake an exchange delayed by its own frame for a lack of support. Compare real library results, completion time and later input with the native host's response to the same operation. This extends Q06.1 beyond a single parser and a scripted relay. [Method](comparisons.md#q221--m221).
