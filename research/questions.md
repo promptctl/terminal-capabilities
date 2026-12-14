@@ -77,3 +77,7 @@ These start at the recipient. A result at an earlier boundary is a prediction to
 ### Q22.1
 
 **Does a real keyboard detector give the same answer during first-frame rendering as at a quiet prompt?** A framework can mistake an exchange delayed by its own frame for a lack of support. Compare real library results, completion time and later input with the native host's response to the same operation. This extends Q06.1 beyond a single parser and a scripted relay. [Method](comparisons.md#q221--m221).
+
+### Q23.1
+
+**Does an interactive JavaScript framework keep keyboard detection out of the user's input and release the mode it enabled?** After the late native responses in [Q22.1](#q221), check a different caller on the same build. Observe its own query schedule, the mode the host actually applies, a key delivered through its public input hook and the state left for the next owner. [Method](comparisons.md#q231--m231).
