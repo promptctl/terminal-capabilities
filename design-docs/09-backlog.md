@@ -6,9 +6,9 @@ These are work items for implementation. They do not impose a feature threshold 
 
 ## R. Publish a repeatable investigation
 
-[R11](../research/foundations/README.md) uses the [field comparisons](https://github.com/promptctl/terminal-capabilities/tree/0620b05dee5efc16f881b160009d8c42885ffd58/research) and fresh observations to challenge the proposed architecture. The [implementation checks](11-foundations.md#what-an-observation-has-to-preserve) explain which distinctions survived and how to test them. The corresponding Lit tickets carry the specific cases.
+The [question register](../research/questions.md) and [procedure](../research/README.md) are the starting points. R1–R2 develop the process, R3–R4 the questions, R5–R6 the instruments and R7–R8 the evidence and findings. R9 applies all four to changes of reader or client. R10 challenges those predictions with application outcomes. Each produces a reviewable contribution of its own.
 
-The [question register](../research/questions.md) and [procedure](../research/README.md) are the starting points. R1–R2 develop the process, R3–R4 the questions, R5–R6 the instruments and R7–R8 the evidence and findings. R9 applies all four to changes of reader or client. Each produces a reviewable contribution of its own.
+[R11](../research/foundations/README.md) uses the [field comparisons](10-field-study.md) and fresh observations to challenge the proposed architecture. The [implementation checks](11-foundations.md#what-an-observation-has-to-preserve) explain which distinctions survived and how to test them. The corresponding Lit tickets carry the specific cases.
 
 | ID | Deliverable | Needs | Acceptance test |
 | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ The [question register](../research/questions.md) and [procedure](../research/RE
 | R7 | Publish the comparative evidence and scoped findings | R6, R2 | Retain original runs, provenance, failed controls and contrary outcomes. Derive conclusions per operation and build. A reader can rerun the analysis without the package. |
 | R8 | An independent comparison report and traceable evidence index | R7 | Generate a report using only the published questions, methods and evidence. Trace a finding back to individual records and forward to every derived claim. Exercise a correction with no public API change. |
 | R9.1 | Reply ownership across cancellation and client changes | R8 | Independently replay [delivery and emission](../research/findings.md#f06) and [same-size client changes](../research/findings.md#f08). Distinguish queued input from a later write, compare each client’s grid, and check attribution against the controller’s log. |
-| R10.1 | Field comparisons | R9.1 | Follow [six application outcomes](https://github.com/promptctl/terminal-capabilities/blob/0620b05dee5efc16f881b160009d8c42885ffd58/design-docs/10-field-study.md) through to their recipients and use discrepancies to improve the method. |
+| R10.1 | Field comparisons and revisions to the experimental process | R9.1 | Compare [application outcomes](10-field-study.md) with prior predictions. Replay the six findings, including contrary outcomes, through the actual recipient or successor. Feed the discrepancies into the process and adoption checks. |
 | R11.1–10 and C8.1–6 | Challenge the evidence model | R10.1 for the first comparison | [Replay the studies](../research/foundations/README.md). Find cases with the same information before dispatch and different outcomes. Identify which facts would help, who could supply them and which questions remain undecidable from the caller’s position. |
 
 **Completion standard for research.** Identify the question and method revisions, changed artefact, independent check, remaining gap and reproduction instructions. Retain the observations needed to audit each inference. A well-supported inconclusive result is admissible. No npm release or product change is required to complete a research contribution.
@@ -67,7 +67,18 @@ The [question register](../research/questions.md) and [procedure](../research/RE
 | C8.1–6 | Independent platform studies | R5 | Run the [platform comparisons](08-validation.md) including native Linux vs WSL, actual GUI hosts, SSH, Zellij, containers and browser integrations. Preserve comparable observations even if the package is unavailable. |
 | C8.7–9 | Library adoption trials | B7, C1 | Port one short CLI, one event-loop renderer and one multi-client host as development fixtures. Record every retained workaround and link uncovered needs to the question register. |
 
-Start implementation with A1 and A2. Use [the R11 cases](11-foundations.md) to check A2 before encoding rules in A3. B3 needs only A2. Once A4 works, A5, A6 and B1 can proceed independently. Keep running independent platform checks alongside implementation. Reorder work by the frequency and severity of observed gaps before the adoption trials.
+The [implementation studies](../research/README.md#check-the-library-against-the-studies) record the A and B comparisons. Use them alongside the [R11 cases](11-foundations.md) when revisiting a rule or prioritising an adoption trial. The table records dependencies and acceptance criteria. Lit tracks current status and order.
+
+## Acceptance checks from the field study
+
+These extend the existing implementation tasks. The [observations](10-field-study.md) describe the failure a new integration should prevent. A port passes by meeting the recipient's need even where an existing caller failed.
+
+| Work | What an adopter must be able to demonstrate |
+| --- | --- |
+| A2, A4, A5, B1, C8.7 | Declare machine-sink overlap independently of TTY status. Compare direct and escaped hyperlinks. Handle the two zero-valued colour preferences explicitly. Keep the error diagnosis and a parseable report with separate and shared destinations. |
+| B4, B5, C2.3, C2.5, C3.3 | Change readiness between planning and write. Distinguish an unsent query from a timed-out one. Exercise early echo, open updates and late answers across an owner change. Test a lookalike before dispatch and a late reply after restoring echo. Measure frame write, caller wait and paint separately. |
+| B6, C3.6 | Use the controlling terminal with both data pipes occupied. Compare set, reset and silent entry evidence. Require the correct selection or cancellation and an independently observed next paste, including when entry state is unknown. Check what the returning editor accepts with and without its own mode enable. |
+| C3.4, C8.8 | With one existing reader, compare disabled, prompt and delayed responses. Inspect the input hook, actual host flags and printable output. Exit must leave redirected diagnostics free of terminal commands. |
 
 ## Completion standard for every behaviour change
 

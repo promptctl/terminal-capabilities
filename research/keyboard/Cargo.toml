@@ -1,0 +1,8 @@
+[package]
+name = "keyboard-observer"
+edition = "2021"
+version = "0.1.0"
+publish = false
+
+[dependencies]
+crossterm = "=0.29.0"

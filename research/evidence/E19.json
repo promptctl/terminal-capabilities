@@ -1,0 +1,233 @@
+{
+  "question": "Q24.1",
+  "method": "M24.1",
+  "utc": "2026-12-14T06:35:49.320719+00:00",
+  "recorder_sha256": "d46639bfe851c76de76ebf35f8271e675bc2bfb92d4d681168cb75e88b4732fd",
+  "shared_sha256": "6512eba288fe6ae1bc24a3cbf6f393af28e88669425b5a626c4e3a4a832df80e",
+  "gui_sha256": "a008da852977126e3c1d51051485b038c8b015a3da450b0a8a77e91f27ed8409",
+  "config": "return {\n  enable_kitty_keyboard = true,\n  front_end = 'WebGpu',\n  check_for_updates = false,\n  exit_behavior = 'Close',\n  quit_when_all_windows_are_closed = true,\n  initial_cols = 80, initial_rows = 24,\n  enable_tab_bar = false,\n}\n",
+  "system": "Darwin",
+  "arch": "arm64",
+  "python": "3.15.3",
+  "os_release": "27.3",
+  "node": "v26.15.0",
+  "versions": {
+    "ink": "8.0.0",
+    "react": "19.3.1"
+  },
+  "inputs": {
+    "app.mjs": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+    "package.json": "eac423a1391f64928f64f5922d54c869c224d091def741f60c1afed1558743ee",
+    "package-lock.json": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551"
+  },
+  "host_exit": 0,
+  "child": {
+    "grid": [
+      80,
+      24
+    ],
+    "term": "xterm-256color",
+    "host": "WezTerm",
+    "version": "20261121-002403-ee6f3044",
+    "cases": {
+      "echo": {
+        "events": [
+          [
+            110135000,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            281009375,
+            "output",
+            "1b5b3f75"
+          ],
+          [
+            285678500,
+            "response",
+            "1b5b3f3075"
+          ],
+          [
+            285703583,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            285724208,
+            "output",
+            "5e5b5b3f3075"
+          ],
+          [
+            288298000,
+            "output",
+            "1b5b3f3230323668"
+          ],
+          [
+            288355791,
+            "output",
+            "1b5b3f32356c"
+          ],
+          [
+            288386708,
+            "output",
+            "5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            289534166,
+            "output",
+            "1b5b3e3175"
+          ],
+          [
+            652599833,
+            "active",
+            "1b5b3f3175"
+          ],
+          [
+            652641291,
+            "key",
+            "78"
+          ],
+          [
+            657030541,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            657363708,
+            "output",
+            "1b5b3c75"
+          ],
+          [
+            657413333,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            814647250,
+            "after",
+            "1b5b3f3075"
+          ]
+        ],
+        "echo_mask": 8,
+        "lflags": [
+          1483,
+          1483,
+          1483
+        ],
+        "exit": 0,
+        "stderr_hex": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "changed": [],
+        "lflag_delta": 0,
+        "restored": true
+      },
+      "quiet": {
+        "events": [
+          [
+            110199916,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            311656250,
+            "output",
+            "1b5b3f75"
+          ],
+          [
+            315729750,
+            "response",
+            "1b5b3f3075"
+          ],
+          [
+            315745375,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            317608583,
+            "output",
+            "1b5b3f3230323668"
+          ],
+          [
+            317671708,
+            "output",
+            "1b5b3f32356c"
+          ],
+          [
+            317706333,
+            "output",
+            "5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            318728875,
+            "output",
+            "1b5b3e3175"
+          ],
+          [
+            680880333,
+            "active",
+            "1b5b3f3175"
+          ],
+          [
+            680937166,
+            "key",
+            "78"
+          ],
+          [
+            686120916,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            686524500,
+            "output",
+            "1b5b3c75"
+          ],
+          [
+            686577291,
+            "output",
+            "1b5b3f323568"
+          ],
+          [
+            837224625,
+            "after",
+            "1b5b3f3075"
+          ]
+        ],
+        "echo_mask": 8,
+        "lflags": [
+          1475,
+          1475,
+          1475
+        ],
+        "exit": 0,
+        "stderr_hex": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "changed": [
+          3
+        ],
+        "lflag_delta": 8,
+        "restored": true
+      }
+    },
+    "restored": true
+  }
+}

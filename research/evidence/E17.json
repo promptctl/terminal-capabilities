@@ -1,0 +1,302 @@
+{
+  "question": "Q22.1",
+  "method": "M22.1",
+  "utc": "2026-12-14T06:25:02.040911+00:00",
+  "system": "Darwin",
+  "os_release": "27.3",
+  "arch": "arm64",
+  "python": "3.15.3",
+  "recorder_sha256": "6512eba288fe6ae1bc24a3cbf6f393af28e88669425b5a626c4e3a4a832df80e",
+  "keyboard_sha256": "b4a43cc59cd37df54f641302d2ac5702d43e7496fdd3b3830b87f7de1d366487",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+  "inputs": {
+    "Cargo.toml": "dd132b2970f5eaa0feed19106c234f70f5b43580bc2296b8e9bfc7c06b80ae9d",
+    "Cargo.lock": "f530e6ac14261407808248aba3bba61a99aaf370d603ae9ad381aee3d4281049",
+    "src/main.rs": "bf572b603b764eb04a94e78fc997b84d52f3a1e84b610b440aa2e46e21fead1f"
+  },
+  "config": "return {\n  enable_kitty_keyboard = true,\n  front_end = 'WebGpu',\n  check_for_updates = false,\n  exit_behavior = 'Close',\n  quit_when_all_windows_are_closed = true,\n  initial_cols = 80, initial_rows = 24,\n  enable_tab_bar = false,\n}\n",
+  "runs": [
+    {
+      "gui_sha256": "994efe1b96a5d02df9405ef95f22f1836d34f9474a99b7c768b152e47e0dca7b",
+      "build": "wezterm 20240203-110809-5046fc22",
+      "host_exit": 0,
+      "child": {
+        "grid": [
+          80,
+          24
+        ],
+        "term": "xterm-256color",
+        "host": "WezTerm",
+        "version": "20240203-110809-5046fc22",
+        "foreground": true,
+        "probes": {
+          "mode": {
+            "reset": {
+              "request": "1b5b3f323032366c1b5b3f323032362470",
+              "written_ns": 11292,
+              "early": [
+                [
+                  3986708,
+                  "1b5b3f323032363b322479"
+                ]
+              ],
+              "close_ns": 302355333,
+              "closed_ns": 302370417,
+              "late": [],
+              "end_ns": 556079250
+            },
+            "update": {
+              "request": "1b5b3f32303236681b5b3f323032362470",
+              "written_ns": 13916,
+              "early": [],
+              "close_ns": 305094041,
+              "closed_ns": 305129583,
+              "late": [
+                [
+                  305269500,
+                  "1b5b3f323032363b322479"
+                ]
+              ],
+              "end_ns": 559332541
+            }
+          },
+          "cursor": {
+            "reset": {
+              "request": "1b5b3f323032366c1b5b373b3133481b5b366e",
+              "written_ns": 53792,
+              "early": [
+                [
+                  4330667,
+                  "1b5b373b313352"
+                ]
+              ],
+              "close_ns": 303566292,
+              "closed_ns": 303590500,
+              "late": [],
+              "end_ns": 558721084
+            },
+            "update": {
+              "request": "1b5b3f32303236681b5b373b3133481b5b366e",
+              "written_ns": 51875,
+              "early": [],
+              "close_ns": 304843917,
+              "closed_ns": 304913750,
+              "late": [
+                [
+                  305193625,
+                  "1b5b373b313352"
+                ]
+              ],
+              "end_ns": 557832292
+            }
+          },
+          "keyboard": {
+            "reset": {
+              "request": "1b5b3f323032366c1b5b3f751b5b63",
+              "written_ns": 50875,
+              "early": [
+                [
+                  4228584,
+                  "1b5b3f30751b5b3f36353b343b363b31383b323263"
+                ]
+              ],
+              "close_ns": 305124709,
+              "closed_ns": 305182959,
+              "late": [],
+              "end_ns": 558301042
+            },
+            "update": {
+              "request": "1b5b3f32303236681b5b3f751b5b63",
+              "written_ns": 36459,
+              "early": [],
+              "close_ns": 304329250,
+              "closed_ns": 304396167,
+              "late": [
+                [
+                  304533167,
+                  "1b5b3f30751b5b3f36353b343b363b31383b323263"
+                ]
+              ],
+              "end_ns": 558375917
+            }
+          }
+        },
+        "calls": {
+          "before": {
+            "open_ns": 4429958,
+            "call_ns": 41,
+            "return_ns": 4419541,
+            "frame_ns": 4432625,
+            "close_ns": 4435000,
+            "result": "supported",
+            "exit": 0,
+            "remaining": [],
+            "observed_ns": 302107125,
+            "settings_unchanged": true
+          },
+          "inside": {
+            "open_ns": 30625,
+            "call_ns": 31166,
+            "return_ns": 2001228791,
+            "frame_ns": 2001242666,
+            "close_ns": 2001245500,
+            "result": "error Other The keyboard enhancement status could not be read within a normal duration",
+            "exit": 0,
+            "remaining": [
+              [
+                28750,
+                "1b5b3f30751b5b3f36353b343b363b31383b323263"
+              ]
+            ],
+            "observed_ns": 305188417,
+            "settings_unchanged": true
+          }
+        },
+        "restored": true
+      }
+    },
+    {
+      "gui_sha256": "a008da852977126e3c1d51051485b038c8b015a3da450b0a8a77e91f27ed8409",
+      "build": "wezterm 20261121-002403-ee6f3044",
+      "host_exit": 0,
+      "child": {
+        "grid": [
+          80,
+          24
+        ],
+        "term": "xterm-256color",
+        "host": "WezTerm",
+        "version": "20261121-002403-ee6f3044",
+        "foreground": true,
+        "probes": {
+          "mode": {
+            "reset": {
+              "request": "1b5b3f323032366c1b5b3f323032362470",
+              "written_ns": 8541,
+              "early": [
+                [
+                  3961041,
+                  "1b5b3f323032363b322479"
+                ]
+              ],
+              "close_ns": 301946541,
+              "closed_ns": 301961208,
+              "late": [],
+              "end_ns": 557009791
+            },
+            "update": {
+              "request": "1b5b3f32303236681b5b3f323032362470",
+              "written_ns": 11209,
+              "early": [],
+              "close_ns": 302561792,
+              "closed_ns": 302581209,
+              "late": [
+                [
+                  302667250,
+                  "1b5b3f323032363b322479"
+                ]
+              ],
+              "end_ns": 557611417
+            }
+          },
+          "cursor": {
+            "reset": {
+              "request": "1b5b3f323032366c1b5b373b3133481b5b366e",
+              "written_ns": 34583,
+              "early": [
+                [
+                  4153000,
+                  "1b5b373b313352"
+                ]
+              ],
+              "close_ns": 303997708,
+              "closed_ns": 304141458,
+              "late": [],
+              "end_ns": 556781042
+            },
+            "update": {
+              "request": "1b5b3f32303236681b5b373b3133481b5b366e",
+              "written_ns": 32500,
+              "early": [],
+              "close_ns": 302334833,
+              "closed_ns": 302383625,
+              "late": [
+                [
+                  302797917,
+                  "1b5b373b313352"
+                ]
+              ],
+              "end_ns": 555703792
+            }
+          },
+          "keyboard": {
+            "reset": {
+              "request": "1b5b3f323032366c1b5b3f751b5b63",
+              "written_ns": 44916,
+              "early": [
+                [
+                  4075291,
+                  "1b5b3f3075"
+                ],
+                [
+                  4113291,
+                  "1b5b3f36353b343b363b31383b32323b353263"
+                ]
+              ],
+              "close_ns": 303993000,
+              "closed_ns": 304027750,
+              "late": [],
+              "end_ns": 559148166
+            },
+            "update": {
+              "request": "1b5b3f32303236681b5b3f751b5b63",
+              "written_ns": 39917,
+              "early": [],
+              "close_ns": 301259292,
+              "closed_ns": 301321625,
+              "late": [
+                [
+                  301508125,
+                  "1b5b3f30751b5b3f36353b343b363b31383b32323b353263"
+                ]
+              ],
+              "end_ns": 554453375
+            }
+          }
+        },
+        "calls": {
+          "before": {
+            "open_ns": 3983459,
+            "call_ns": 0,
+            "return_ns": 3977167,
+            "frame_ns": 3986417,
+            "close_ns": 3988292,
+            "result": "supported",
+            "exit": 0,
+            "remaining": [],
+            "observed_ns": 306120333,
+            "settings_unchanged": true
+          },
+          "inside": {
+            "open_ns": 29250,
+            "call_ns": 29416,
+            "return_ns": 2001207291,
+            "frame_ns": 2001222666,
+            "close_ns": 2001225541,
+            "result": "error Other The keyboard enhancement status could not be read within a normal duration",
+            "exit": 0,
+            "remaining": [
+              [
+                66375,
+                "1b5b3f30751b5b3f36353b343b363b31383b32323b353263"
+              ]
+            ],
+            "observed_ns": 304278250,
+            "settings_unchanged": true
+          }
+        },
+        "restored": true
+      }
+    }
+  ]
+}

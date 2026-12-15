@@ -1,6 +1,6 @@
 # Questions worth investigating
 
-[Foundations](foundations/README.md) applies the questions below to particular builds, participants and recipients. Each study states the narrower comparison under the relevant question ID. The [field revision](https://github.com/promptctl/terminal-capabilities/blob/0620b05dee5efc16f881b160009d8c42885ffd58/research/questions.md) supplies Q20–Q25.
+[Foundations](foundations/README.md) applies the questions below to particular builds, participants and recipients. Each study states the narrower comparison under the relevant question ID. See the [field questions](#field-questions) for Q20–Q25.
 
 These questions outlive a particular API. Give a proposed question a reader, a reason it matters and an observation that could change our understanding. Preserve the wording and revision used by a study. The [method](README.md) explains how to change or retire one.
 
@@ -58,11 +58,39 @@ The [19 call sites and applications with their own rules](../design-docs/01-curr
 
 **Order.** Start with the cheap counterexamples to mistaken attribution and data loss. Split Q02.1 and Q03.1 because link survival and style can vary independently on the same frame. Q04.1 and Q05.1 check how much the writer and nearest responder explain. Q07.1 checks the source basis for version claims. Q09.1 shares the parser control.
 
-We paired Q06.1 with Q08.1 because an old answer can reach another reader or cross a client change. The controlled cases distinguish delayed release from delayed reading. The [input study](foundations/input/study.md#f36) now contrasts an early matching answer with a delayed real one in an interactive program. Long-distance network delays still need independent observations. Q14.1 and Q17.1 require independent control of initial state and event delivery. Q13.1 and Q16.1 require paired hosts and geometry observations. Q18.1 needs the actual display. Q10.1, Q12.1 and Q15.1 need a visible surface, a controlled transfer or the shell lifecycle. Q11.1 requires disposable clipboard contents and separate read and write permissions. The [operation catalogue](../design-docs/05-operations.md) gives the individual effects to check within those comparisons.
+We paired Q06.1 with Q08.1 because an old answer can reach another reader or cross a client change. The controlled cases distinguish delayed release from delayed reading. The [field questions](#field-questions) follow this into a live input loop and native desktop responses. The [input study](foundations/input/study.md#f36) now contrasts an early matching answer with a delayed real one in an interactive program. Long-distance network delays still need independent observations. Q14.1 and Q17.1 require independent control of initial state and event delivery. Q13.1 and Q16.1 require paired hosts and geometry observations. Q18.1 needs the actual display. Q10.1, Q12.1 and Q15.1 need a visible surface, a controlled transfer or the shell lifecycle. Q11.1 requires disposable clipboard contents and separate read and write permissions. The [operation catalogue](../design-docs/05-operations.md) gives the individual effects to check within those comparisons.
 
 ## Q19.1
 
 **Where do the surveyed applications change what a detector recommends?** The same dependency can feed two different decisions. Compare what a detector returns with what each caller caches, overrides, presents or leaves to the host. Trace actual uses before attributing behaviour to a package. [M19.1](comparisons.md) revisits the source behind the caller table and [F19](findings.md#f19) records the scope of that check.
+
+## Field questions
+
+See [F20–F25](findings.md#f20) for the first observations. Q21.1 and Q23.1 narrow parts of Q14.1 and Q17.1 to specific workflows. Those broader questions still need screen transitions, other input modes and additional paths. The field questions start at the recipient. A result at an earlier boundary is a prediction to check against the later one. Each builds on an existing question without changing its scope.
+
+### Q20.1
+
+**Can automation consume the report while a person can still diagnose a broken dependency?** A CLI author has a machine format and a human error on the same invocation. Compare separate and aliased sinks even when their TTY bits match. Follow a link through the application's formatter. This extends Q04.1 and Q19.1 beyond the detector return value. [Method](comparisons.md#q201--m201).
+
+### Q21.1
+
+**Does a shell widget return the selected record and leave the next paste usable?** The picker can receive candidates on a pipe and write a pipe while owning a third endpoint. A selection can succeed even when the next reader inherits the wrong mode. Compare the next paste after success and cancellation with the entry behaviour, including when an answer is withheld. This joins Q14.1, Q16.1 and Q17.1. [Method](comparisons.md#q211--m211).
+
+### Q22.1
+
+**Does a real keyboard detector give the same answer during first-frame rendering as at a quiet prompt?** A framework can mistake an exchange delayed by its own frame for a lack of support. Compare real library results, completion time and later input with the native host's response to the same operation. This extends Q06.1 beyond a single parser and a scripted relay. [Method](comparisons.md#q221--m221).
+
+### Q23.1
+
+**Does an interactive JavaScript framework keep keyboard detection out of the user's input and release the mode it enabled?** After the late native responses in [Q22.1](#q221), check a different caller on the same build. Observe its own query schedule, the mode the host actually applies, a key delivered through its public input hook and the state left for the next owner. [Method](comparisons.md#q231--m231).
+
+### Q24.1
+
+**Can a keyboard reply reach the screen path even when the framework delivers only the expected key?** [E18](evidence/E18.json) recorded printable `^[[?0u` between delivery and Ink's first frame. The public hook never reported it. Test terminal echo against an application writing those characters independently. [Method](comparisons.md#q241--m241).
+
+### Q25.1
+
+**Does a shell editor inherit the broken paste behaviour seen by the raw successor?** [F21](findings.md#f21) observed the next bytes on either side of a withheld report. A shell editor can set its own mode when it resumes. Inspect the line it accepts after the recorded handoff with and without its normal startup writes. [Method](comparisons.md#q251--m251).
 
 ## Q26.1
 

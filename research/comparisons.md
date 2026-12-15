@@ -84,6 +84,63 @@ Repeat [M08.1](#q081--m081) with stronger controls. The earlier recorder treated
 * At every WIPE inspect the entire first row for emptiness and the second row for the new marker. At SHOW verify the new marker and the complete styled row. Challenge with an old row, new suffix and missing erase. Report effective feature mismatches separately. A changed or missing post-detach read after a verified queue is a transport observation.
 * Check that the private server process exists during setup and is gone after the pane finishes. Verify client exits, exact fixture restoration after teardown, pane restoration and session removal. An arbitrary command failure cannot establish cleanup. Preserve failures separately from valid comparisons.
 
+## Q20.1 · M20.1
+
+Use the installed [npm ls](https://docs.npmjs.com/cli/v11/commands/npm-ls/) offline in a disposable project with no inherited configuration, scripts, update check or user cache. Contrast a valid manifest with one unmet required dependency. The failed command should return nonzero, supply a parseable JSON document identifying the missing dependency and give a useful error on stderr. Treat those as separate outcomes. Save actual sink bytes and status. Use controlled paths or explicitly substitute a stable token for private prefixes. Inspect decoded fields as well as raw bytes.
+
+* Change stderr between a PTY and a pipe with stdout piped. Compare two separate plain pipes with redirection into one plain pipe. Identical TTY bits predict the same colour advice in the latter pair. Does that suffice for the machine reader? Keep one transcript for a merged sink.
+* Compare automatic styling, explicit denial, `NO_COLOR=0` and `FORCE_COLOR=0` on the same topology. Compare human and JSON output with the same forced colour and descriptors. Keep parse success, the actual diagnosis and SGR distinct.
+* Separately exercise an integration using npm's installed display layer. Give the same linked diagnostic to a direct writer and to the actual formatter. Verify whether a complete OSC 8 link to the intended destination survives on the receiving side. Check a readable fallback. Keep client support, encoded bytes, and activation separate. Record any information the adapter needed outside the [proposed call](../design-docs/07-architecture.md).
+
+A missing fixture, changed routing, truncated capture, unrelated application failure or failed positive control invalidates the affected comparison. A lost link or unparseable merged report is an outcome. Keep control cases distinguishable from the unmodified CLI.
+
+## Q21.1 · M21.1
+
+Use installed fzf with piped candidates and a separate result pipe on a fresh foreground controlling terminal. Supply only synthetic data. Verify the descriptor layout. Keep the actual interactive program, including any terminal queries. Use a real terminal engine to receive output, generate replies and encode paste according to its current mode. [A reported shell-widget regression](https://github.com/junegunn/fzf/issues/4887) makes the next reader an independent observer.
+
+* Start bracketed paste set and reset. Verify the starting behaviour. Await the prompt and candidate state, type part of a non-default match, paste a necessary substring, then type the final part. Wait for evidence of the selected match before accepting. Check the actual query, selected record and exit. Include a cancellation control. A different result with part of the input omitted must be possible.
+* Contrast normal delivery with a set-mode run withholding the mode report alone. Log the request and actual generated reply before withholding it. Preserve other traffic. Only claim an intervention when the target reply was observed. Distinguish a failure to restore from a wrong initial assumption.
+* After application exit and terminal processing, inspect terminal settings and pass ownership without flushing to an acknowledged successor. Generate another paste through the same engine. Inspect actual input at that reader. A clean result pipe predicts neither correct paste boundaries nor clean input on return.
+
+Record tool and engine versions, PTY geometry, output, reply and input order, status and teardown. Missing activation of the intended route, failed setup, timeouts and unverified ordering limit conclusions. A real selector with scripted input is evidence about the program and that engine. It cannot establish how a particular shell editor consumes the result.
+
+## Q22.1 · M22.1
+
+Follow [the WezTerm startup report](https://github.com/wezterm/wezterm/issues/7918) on a named native build with keyboard support enabled. Use isolated processes with a private configuration and fresh paired PTYs. No user keystrokes, clipboard, shell or remote account. Record the executable and configuration, actual grid, invocation, relative monotonic times, bytes, application outcome and cleanup. Keep the original report's version and the measured build distinct.
+
+* Compare the keyboard flags query followed by primary device attributes, and a cursor position report at a known location. Use a quiet control and an update requested with DEC private mode 2026. Check mode queries separately from the keyboard exchange. When testing the raw operation, issue the close independently of replies after a bounded interval beyond the proposed 200 ms budget. Keep a continuous read across close. A response buffered past that boundary is different from silence throughout. Confirm the passive and active states if the host reports them. A missing mode answer limits state claims.
+* Run the installed or built [Crossterm keyboard capability call](https://docs.rs/crossterm/0.29.0/crossterm/terminal/fn.supports_keyboard_enhancement.html) with sole input ownership, both before the update and inside it. Hold all other choices fixed. Capture the library result including errors, elapsed time to return and the point the application can finish the frame. Observe later input on the same PTY after release, without a competing reader or a flush between owners. Compare with the raw exchange. A quick answer in both, a late answer, a different result and no response are distinct outcomes. The user's concern is first-frame delay and lost capability. Command completion alone cannot establish paint timing.
+* The [parser result](findings.md#f06) predicts that a cursor answer need not wait for close. Explicitly check whether the host, query family and call order change that result. If delivery differs, isolate the effect by changing when the same application asks before proposing a general timeout.
+
+Use fresh boundaries between cases, enforce a watchdog, restore terminal state, and verify exit of the dedicated host. A missing launch, invalid control, unexpected input, disturbed clock order, failed restoration or unverified termination cannot establish a negative. Retain incident details without arbitrary input or identifying metadata.
+
+## Q23.1 · M23.1
+
+E17 found a slow call, an error and keyboard replies for the next reader. Check which parts survive a change of caller. Run a minimal [Ink](https://github.com/vadimdemedes/ink) application using the public render and input hooks under native WezTerm with the E17 configuration. Keep the native host, child PTY, application text and key fixed. Record versions, child output through shutdown, application key events, native flags, reply release order and cleanup. Do not install a second reader on Ink's input.
+
+* Use keyboard detection disabled as a negative control, auto with the native answer delivered promptly, then auto with only that answer held past Ink's 200 ms detection timer. This last delay is induced. Observe the real request, reply and first completed output independently. Measure where the request sits relative to the application's actual synchronised writes. Look for an enable and a matching release, even if the control or baseline disagrees with expectations.
+* On the native side of the relay, query active flags before starting the child, after receiving a complete frame and giving the child time to process its answer, and after it exits. Keep these three independent observations out of the child PTY. A mode change in the host and an application's decision to request one are distinct. When the controller withholds a reply, release it to the still-running input owner before sending the test key.
+* Supply one ordinary synthetic key through the child PTY. Check exactly what the application's public hook receives and whether the child exits. A first frame, a valid mode or a clean teardown cannot prove key delivery. Do not infer physical keyboard encoding from this injection.
+* A missing entry control, unverified timing, extra host input, incomplete frame, competing reader or failed teardown limits the comparison. Record failures explicitly. An absent enable after the delayed release, leaked control bytes or altered terminal state is a result.
+
+## Q23.1 · M23.2
+
+The [pilot](failed/P23a.json) exited successfully but the recorder treated any stderr output as a failure. It discarded that stream. Repeat M23.1 with the same piped stderr, keeping it as a separate observed sink through process exit. Preserve cursor-show commands if present even though stderr is a pipe. Report other content as a separate failure after checking it for local identifiers. Confirm the zero status and public hook record independently. Bind the native host and configuration to the E17 build being compared. Compare actual flags with the requested operations and account for both stdout and stderr restoration.
+
+## Q24.1 · M24.1
+
+Repeat the prompt Ink route from M23.2 with a fresh inner PTY per case. Change only the starting ECHO bit of that PTY. Keep the native executable, application, flags query, child options and injection of x fixed. Record the starting local flags and sample them immediately before and after forwarding the complete answer. Read output continuously. Look for the caret representation of the actual answer after release and before the first frame, including across read boundaries. Check flags and the public hook as separate outcomes.
+
+If local echo explains the printable bytes, they should appear with echo on and disappear with echo off. A copy in both cases would weaken that explanation. If Ink changes either state before or during delivery, or a response arrives after the first frame, report the schedule and withhold that contrast. Require the same frame, timing, ownership and cleanup checks as M23.2. Sampled flags cannot rule out a change between samples. Bytes forwarded for display do not establish what was painted.
+
+## Q25.1 · M25.1
+
+Replay the complete fzf output from the four initially set E16 comparisons, report delivered or withheld and accept or cancel. Use the same xterm.js engine and check paste encoding against the recorded successor before running a new owner. This reconstructs terminal state. It does not continue the old kernel session.
+
+Start an installed zsh with its native line editor on a private foreground PTY, controlled settings and no user startup files. Read a variable without executing the text. Compare normal editor output with a relay withholding only its bracketed-paste enable before the prompt. Keep the editor's own key bindings intact in both. Log the actual command before suppressing it. A reset on entry could persist, or the editor could repair it before the next paste. An effect in the withheld case alone would show that the holder of the terminal matters.
+
+Use an engine-generated paste of A, Ctrl-A and B. In Emacs editing mode Ctrl-A outside a paste moves to the start, so an unbracketed sequence could yield BA. Check the exact accepted value in a separate result pipe. Inspect the engine encoding, editor output through exit, final paste encoding and restoration separately. Missing prior state, absent intervention, extra replies, invalid editor readiness, incomplete delivery or cleanup failure invalidates the contrast. This measures a real line editor with replayed history and scripted keys. It does not reproduce a user's plugins or an entire interactive shell widget.
+
 ## Q04.1 · M04.2
 
 Follow the [installed writer protocol](implementation/A4.md#registered-comparison). Collect the four combinations with a new process each, private descriptors, no stdin and a dedicated report file. Record the archive, collector and child digests. Use the same condition for the one-shot call and held snapshot. Inspect the entire stream at EOF, including framing around the non-URL label and a separate visible destination. A different answer under valid controls is a result. An absent stream, incomplete trial matrix, mismatched descriptor or failed child invalidates the comparison.

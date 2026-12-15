@@ -4,7 +4,7 @@
 
 Read the [findings](../research/findings.md) or run `python3 -I research/report.py` to compare the retained records offline. The [research guide](../research/README.md) explains how to repeat a measurement, test a contrary explanation or correct a finding.
 
-Start with [what the sixteen foundational studies changed](11-foundations.md) for the design implications, or open the [study index](../research/foundations/README.md) for methods, measurements, limits and offline replay.
+Start with [six field comparisons](10-field-study.md) that follow npm, fzf, zsh, Crossterm and Ink through errors, rendering, input and cleanup. Then read [what the sixteen foundational studies changed](11-foundations.md) or open the [study index](../research/foundations/README.md) for methods, measurements, limits and offline replay.
 
 ## Follow one investigation
 
@@ -19,7 +19,7 @@ Run `python3 -I research/replay.py research/evidence/E01.json` from the checkout
 
 ## Three answers to the opening questions in [PROJECT.md](../PROJECT.md)
 
-**Can a CLI print a link on stderr while stdout goes to a file?** Yes, if stderr has a suitable destination and the user wants links. In the [split-stream experiment](../research/findings.md#f04), the detector accepted stderr and rejected stdout in the same process. Colour, animation and link detectors also disagreed under different environment settings. Check each operation against the actual writer. Keep machine output clean.
+**Can a CLI print a link on stderr while stdout goes to a file?** Yes, if stderr has a suitable destination and the user wants links. In the [split-stream experiment](../research/findings.md#f04), the detector accepted stderr and rejected stdout in the same process. Colour, animation and link detectors also disagreed under different environment settings. [Testing npm's actual formatter](../research/findings.md#f20) exposed an additional condition. The logger must preserve the link. A shared pipe can also mix diagnostics into the machine report even with all styling disabled.
 
 **Can an editor draw a curly underline through tmux?** [Six controlled paths](../research/findings.md#f02) preserved all the text. On tmux 3.8a with no upstream replies, `usstyle` preserved the curly underline and `hyperlinks` preserved activation in the browser fixture. Either effect could survive without the other. Screen 4.00.03 turned the underline into single underline plus inverse video.
 
@@ -40,7 +40,7 @@ Run `python3 -I research/replay.py research/evidence/E01.json` from the checkout
 | [7. Architecture](07-architecture.md) | How a CLI and an interactive renderer can use the same evaluator |
 | [8. Validation](08-validation.md) | Which results are measured, which come from sources and which need a real host |
 | [9. Implementation backlog](09-backlog.md) | How to extend the studies and build consumers of their findings |
-| [10. Field comparisons](https://github.com/promptctl/terminal-capabilities/blob/0620b05dee5efc16f881b160009d8c42885ffd58/design-docs/10-field-study.md) | Where application outcomes contradicted the earlier predictions |
+| [10. Field comparisons](10-field-study.md) | Where application outcomes contradicted the earlier predictions |
 | [11. Foundations](11-foundations.md) | What the sixteen comparisons change about the design and implementation checks |
 
 **What survives a handoff?** In [the reader study](../research/findings.md#f06), a delayed reply to a cancelled request looked identical to a fresh reply in the next reader’s byte stream. In [the shared pane](../research/findings.md#f08), two tmux clients received different styles at the same time. The pane read one client’s queued input after it detached. The surviving client answered the earlier query after a same-size replacement joined. A host needs to track both who can see the output and which earlier requests could still answer.

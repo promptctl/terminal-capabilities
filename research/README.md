@@ -22,6 +22,12 @@ python3 -I research/report.py
 | Shared and replaced clients | [M08.1](comparisons.md#q081--m081) and [M08.2](comparisons.md#q081--m082) | [Private tmux session](clients.py), [client grids](display/clients.mjs) | [E13 and E14 → F08](findings.md#f08) |
 | Version claims | M07.1 | [Tagged source reader](sources.py) | [E09 → F07](findings.md#f07) |
 | Application decisions | M19.1 | [Caller source reader](callers.py) | [E10 → F19](findings.md#f19) |
+| Machine reports and diagnostics | M20.1 | [npm](npm_field.py), [Display](npm-display.mjs), [reader](read_npm.py) | [E15 → F20](findings.md#f20) |
+| Selection and subsequent paste | M21.1 | [fzf](fzf_field.py), [browser](display/fzf.mjs), [reader](read_fzf.py) | [E16 → F21](findings.md#f21) |
+| Keyboard query during rendering | M22.1 | [Native host](native.py), [Crossterm](keyboard/src/main.rs), [reader](read_native.py) | [E17 → F22](findings.md#f22) |
+| Framework input and cleanup | M23.2 | [Ink](ink/app.mjs), [relay](ink_field.py), [reader](read_ink.py) | [E18 → F23](findings.md#f23) |
+| Echo before the first frame | M24.1 | [Echo contrast](ink_field.py), [reader](read_ink.py) | [E19 → F24](findings.md#f24) |
+| Shell editor after fzf | M25.1 | [ZLE](editor.py), [reader](read_editor.py) | [E16 and E20 → F25](findings.md#f25) |
 
 [Questions](questions.md) precede the methods. [Findings](findings.md) explain the controls, failed attempts and limits. A record can support more than one comparison. A count of raw URL occurrences in the report is deliberately separate from [grid replay](display/replay.mjs) and browser activation. Only the grid reader resolves per-cell link metadata.
 
@@ -99,6 +105,61 @@ Keep partial output from a failed command separate. Record date, question, metho
 
 To publish a run, assign a new E number, add the scoped finding and link both in the [report index](report.py). Preserve the prior instrument in Git. The [corpus tests](test_report.py) verify the recorded digests against current or archived instruments. If a collector changes, check historical digests against the recorded revision before updating that test. Replays continue to operate on historical data.
 
+## Reproduce the application studies
+
+For offline replay use the [combined report](report.py) and run these readers on the original inputs. The final command also challenges the interpretations with missing controls and contrary outcomes. These checks require no Git history, GUI, Node packages or runtime library.
+
+```sh
+python3 -IB research/read_npm.py research/evidence/E15.json
+python3 -IB research/read_fzf.py research/evidence/E16.json
+python3 -IB research/read_native.py research/evidence/E17.json
+python3 -IB research/read_ink.py research/evidence/E18.json
+python3 -IB research/read_ink.py research/evidence/E19.json
+python3 -IB research/read_editor.py research/evidence/E20.json research/evidence/E16.json
+python3 -B -m unittest discover -s research
+```
+
+The registrations precede the corresponding observations in the [field branch history](https://github.com/promptctl/terminal-capabilities/commits/0620b05dee5efc16f881b160009d8c42885ffd58). Review the [three initial comparisons](https://github.com/promptctl/terminal-capabilities/commit/a18324977e381d546a085be48d5f23f63fb1521f), [Ink on the native host](https://github.com/promptctl/terminal-capabilities/commit/5ad358e29fa5e6aa7136b74c2daee08f6bbfcddf), [revised stderr control](https://github.com/promptctl/terminal-capabilities/commit/66dd38b22e5fab08ae1ac356cd89cd4a229cff8e), [echo intervention](https://github.com/promptctl/terminal-capabilities/commit/1de5ec69e69d409bece148e20e63b01b0620ff53) and [editor handoff](https://github.com/promptctl/terminal-capabilities/commit/c6ad6e1117653fd0b0c67a3159c72b5cbea7782b). The [corpus tests](test_report.py) check the inputs reused by the [evidence model](foundations/model/study.md) and the [npm colour comparison](implementation/A5.md).
+
+### Collect new observations
+
+Use Python 3.11+ on POSIX with Node on PATH. The installed npm must resolve to `npm-cli.js` with its bundled modules. The adapter uses private npm interfaces. The fixture uses an empty home, offline mode and controlled manifests. For fzf install Chrome and fzf and use the locked browser dependencies. The page loads the local engine and does not use the system clipboard. Run from the checkout with a fresh output directory.
+
+```sh
+mkdir field-run
+python3 -I research/npm_field.py > field-run/npm.json
+python3 -I research/read_npm.py field-run/npm.json
+npm ci --prefix research/display --ignore-scripts
+python3 -I research/fzf_field.py > field-run/fzf.json
+python3 -I research/read_fzf.py field-run/fzf.json
+python3 -I research/editor.py research/evidence/E16.json > field-run/editor.json
+python3 -I research/read_editor.py field-run/editor.json research/evidence/E16.json
+```
+
+The last pair uses installed zsh and the original fzf histories. To change the histories, supply the new selector record to both commands. The [E20 recorder](https://github.com/promptctl/terminal-capabilities/blob/9cd576b287746b7ff2d09b7fb17d4721e3b00d84/research/editor.py) received prompt and paste enable in one read in every case. The current collector also waits for the enable if the prompt arrives first.
+
+The native studies open dedicated WezTerm windows on a macOS desktop. Use a short checkout path for the GUI's UNIX socket. Do not type into the windows. The fixture uses private configuration, enables Kitty keyboard support, requests WebGPU and runs only the observer as its child. The Rust caller needs Cargo and rustc. Install the locked JavaScript app separately. Set `STABLE_APP` and `NIGHTLY_APP` to the extracted `WezTerm.app` paths after verifying the downloads, signatures and build identities.
+
+| Measured distribution | SHA-256 of downloaded archive |
+| --- | --- |
+| [20240203-110809-5046fc22](https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-macos-20240203-110809-5046fc22.zip) | `e77388cad55f2e9da95a220a89206a6c58f865874a629b7c3ea3c162f5692224` |
+| [Nightly](https://github.com/wezterm/wezterm/releases/download/nightly/WezTerm-macos-nightly.zip) 20261121-002403-ee6f3044 | `b617e93bcca4fa8d7492bbcbf485d122589f413387c72adb83c746ec9192723a` |
+
+The nightly URL moves. A different build is a new comparison. Check the GUI executable digests in each record before comparing callers. Collecting the dependencies can require network access. The Python readers work independently of those downloads.
+
+```sh
+cargo build --locked --manifest-path research/keyboard/Cargo.toml -j 2
+python3 -I research/native.py research/keyboard/target/debug/keyboard-observer "$STABLE_APP" "$NIGHTLY_APP" > field-run/native.json
+python3 -I research/read_native.py field-run/native.json
+npm ci --prefix research/ink --ignore-scripts
+python3 -I research/ink_field.py "$NIGHTLY_APP" > field-run/ink.json
+python3 -I research/read_ink.py field-run/ink.json
+python3 -I research/ink_field.py --echo "$NIGHTLY_APP" > field-run/echo.json
+python3 -I research/read_ink.py field-run/echo.json
+```
+
+The [original npm protocol](https://github.com/promptctl/terminal-capabilities/blob/eb855731ca38322cf084eae67d8f66e3b2c4f4d4/research/read_npm.py) predates stricter link and shared-stream replay checks. The [E18 recorder](https://github.com/promptctl/terminal-capabilities/blob/71efa1c81a7934bb2011a8ecc3c72bd53c96bf24/research/ink_field.py) predates the ECHO option. The excluded [fzf pilot](https://github.com/promptctl/terminal-capabilities/tree/04088d22f004690a50495e0174c34fce2c0c01c2/research) and [Ink pilot](https://github.com/promptctl/terminal-capabilities/tree/6304d0db84a93c840a7ed153a8a495242cffcdff/research) retain the instruments that failed. Use the current readers for the published records.
+
 ## What we publish
 
 | Deliverable | What someone else must be able to do | Review independently |
@@ -118,6 +179,18 @@ An investigation can stop at a documented uncertainty. A useful negative, confli
 4. **Run and retain.** Give each run an ID. Preserve the question and method revisions, tool identity, timestamp, build, configuration, path, inputs, outputs, timing, observed effect and cleanup. Distinguish a measured value, an explicit negative, silence, a failed setup and an observation never attempted. Use the [record checklist](../design-docs/08-validation.md). Retain redacted bytes or a durable reference to an artefact with its digest. State what was removed and whether replay remains possible.
 5. **Interpret and challenge.** Link a finding to its inputs, derivation and limits. Compare with prior results. Recheck a disagreement by changing one plausible cause at a time. Preserve both records. A reviewer should be able to reproduce the conclusion, narrow it or mark it disputed. A failed control is evidence about the method and cannot support a product claim.
 6. **Publish and revisit.** Index the records and finding together. Link any catalogue entry, comparison report or user-facing recommendation downstream. New builds, configuration changes, improved instruments and credible counterexamples trigger rechecks. Identify affected findings and consumers. A corrected interpretation can reuse an unchanged record.
+
+## Checking a prediction against an application
+
+Before turning a finding into advice, name the recipient and predict an outcome it could disprove. Keep the earlier measurement. Register a narrower comparison for the first boundary the earlier method could not see.
+
+1. **Follow the task.** Run an installed program or a minimal caller of the real library. Record the difference. Use a positive control and a consequential failure or interruption. Demonstrate that the input matters, for example by omitting the paste needed to select the right record.
+2. **Map the actual route.** Draw each writer through formatters to final sinks, including destinations shared by multiple descriptors. Identify the interactive endpoint and input owner separately. Check the machine document, human diagnosis, hook or next interaction at its recipient. Preserve each complete sink through exit.
+3. **Record when it happened.** Distinguish a request, native response, relay hold, release, caller return, frame write, visible paint and successor read. State the observer and clock for each. Label induced delay or silence. Observe line discipline and mode state independently where the two can interact. A mode command, a mode report and an effect may disagree.
+4. **Follow the handoff.** Let the endpoint process the last writes. Test the next real action without flushing. If the observer is a raw reader, compare it with an application that can establish its own state on return, as [ZLE did](findings.md#f25). Observe the application's restoration before restoring the fixture. A clean fixture after reset says nothing about the state the program left.
+5. **Act on a mismatch.** If an outcome failed with controls intact, retain the failure. If the instrument discarded the observation, exclude that attempt, revise the procedure and collect new evidence. Change one plausible cause, check the contrary outcome, then revise the affected design assumption and acceptance test. Keep separate findings for effects that can vary independently.
+
+[The field study](../design-docs/10-field-study.md) follows this sequence from the native delay to a new caller, a failed capture, a revised instrument and an echo comparison.
 
 ### Test the information available at the time
 

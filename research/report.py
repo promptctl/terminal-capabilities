@@ -11,11 +11,12 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT))
 
+# [LAW:one-way-deps] Both entry points compose offline readers without importing collectors.
 if __package__:
-    from . import read_clients, read_delivery, read_sync
+    from . import read_clients, read_delivery, read_editor, read_fzf, read_ink, read_native, read_npm, read_sync
     from .foundations.catalogue import STUDIES
 else:
-    import read_clients, read_delivery, read_sync
+    import read_clients, read_delivery, read_editor, read_fzf, read_ink, read_native, read_npm, read_sync
     from foundations.catalogue import STUDIES
 
 # Each use is a candidate inference with a named reader. Recheck it if the finding changes.
@@ -44,9 +45,15 @@ INDEX = {
             "Editor · pair the live guest with the widget and check the actual callback after replacement"),
     "F53": (["Q13.1"], ["E48b"], "Windows and WSL · check the foreground writer against the visible grid"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
+    "F20": (["Q20.1"], ["E15"], "CLI output · check the formatter and the final sink"),
+    "F21": (["Q21.1"], ["E16"], "Shell widgets · test the next paste after accept and cancel"),
+    "F22": (["Q22.1"], ["E17"], "Frame scheduling · avoid a wait that blocks release"),
+    "F23": (["Q23.1"], ["E18"], "Frameworks · observe the input hook, host flags and cleanup writers"),
+    "F24": (["Q24.1"], ["E19"], "Input readiness · verify echo before requesting a reply"),
+    "F25": (["Q25.1"], ["E20"], "Shell integration · observe what the returning editor actually accepts"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
-CONTROLS = {"F08": "E04"}
+CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16"}
 
 
 def digest(path):
@@ -99,10 +106,30 @@ def activation(row):
     return f"{hits}/5 exact, {other} other"
 
 
+def field_comparison(native, ink, echo):
+    # [LAW:single-enforcer] Only the comparison sees both the executable and the child
+    # terminal observed by all three studies. Each reader checks its own run.
+    def terminal(run):
+        child = run["child"]
+        return run["gui_sha256"], child["version"], child["grid"], child["term"]
+
+    host = terminal(ink)
+    if (native["config"] != ink["config"] or native["recorder_sha256"] != ink["shared_sha256"]
+            or not any(terminal(run) == host for run in native["runs"])):
+        raise ValueError("Ink and native host controls differ")
+    # [LAW:verifiable-goals] M24.1 changes ECHO while keeping the M23.2 application fixed.
+    controls = ("config", "node", "inputs", "versions", "shared_sha256")
+    if terminal(echo) != host or any(ink[key] != echo[key] for key in controls):
+        raise ValueError("Echo contrast changed host or caller")
+    yield from read_native.summary(native)
+    yield from read_ink.summary(ink)
+    yield from read_ink.summary(echo)
+
+
 def report(root):
     files = root / "evidence"
     data = {file.stem: json.loads(file.read_text()) for file in files.glob("E*.json")}
-    questions = set(re.findall(r"^(?:## |\| )(Q\d+\.\d+)", (root / "questions.md").read_text(), re.M))
+    questions = set(re.findall(r"^(?:#{2,3} |\| )(Q\d+\.\d+)", (root / "questions.md").read_text(), re.M))
     procedures = (root / "README.md").read_text() + "\n" + (root / "comparisons.md").read_text()
     methods = set(re.findall(r"^## .*?(M\d+\.\d+[a-z]?)$", procedures, re.M))
     findings = set(re.findall(r"^## (F\d+)$", (root / "findings.md").read_text(), re.M))
@@ -182,6 +209,12 @@ def report(root):
     control = (files / (CONTROLS["F08"] + ".json")).read_bytes()
     for key in ("E13", "E14"):
         yield from read_clients.summary(data[key], control)
+
+    yield "\nApplications · final sinks, next input owner and native host"
+    yield from read_npm.summary(data["E15"])
+    yield from read_fzf.summary(data["E16"])
+    yield from field_comparison(data[CONTROLS["F23"]], data[CONTROLS["F24"]], data["E19"])
+    yield from read_editor.summary(data["E20"], (files / (CONTROLS["F25"] + ".json")).read_bytes())
 
     yield "\nSource only · named entries at the pinned revisions"
     for pair in data["E09"]["pairs"]:

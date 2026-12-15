@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from foundations.catalogue import Study
-from report import ROOT, activation, digest, report, trace
+from report import ROOT, activation, digest, field_comparison, report, trace
 
 
 def record(key):
@@ -37,15 +37,46 @@ class ReportTest(unittest.TestCase):
         tools = {'E01': 'capture.py', 'E02': 'capture.py', 'E03': 'replicate.py',
                  'E04': 'display/capture.py', 'E06': 'responders.py', 'E07': 'display/probe.mjs',
                  'E08': 'display/activate.mjs', 'E09': 'sources.py', 'E10': 'callers.py',
-                 'E11': 'delivery.py', 'E14': 'clients.py', 'E45': 'implementation/warp/guest.py',
+                 'E11': 'delivery.py', 'E14': 'clients.py', 'E15': 'npm_field.py',
+                 'E16': 'fzf_field.py', 'E17': 'native.py', 'E19': 'ink_field.py',
+                 'E45': 'implementation/warp/guest.py',
                  'E46f': 'implementation/desktop.py', 'E46g': 'implementation/desktop.py'}
         for key, path in tools.items():
             item = record(key)
             self.assertEqual(digest(ROOT / path), item.get('recorder_sha256') or item['instrument_sha256'], key)
         for path, expected in record('E05')['capture']['sha256'].items():
             self.assertEqual(digest(ROOT / 'detectors' / path), expected)
+        self.assertEqual(digest(ROOT / 'npm-display.mjs'), record('E15')['display_sha256'])
+        for key, directory in [('E17', 'keyboard'), ('E18', 'ink')]:
+            for path, expected in record(key)['inputs'].items():
+                self.assertEqual(digest(ROOT / directory / path), expected)
+
+    def test_field_inputs_used_by_model_and_colour_policy(self):
+        # [LAW:verifiable-goals] F26 and A5 should replay from this export without Git.
+        model = json.loads((ROOT / 'foundations/model/E21.json').read_bytes())
+        for key, expected in model['sources'].items():
+            self.assertEqual(digest(ROOT / 'evidence' / (key + '.json')), expected, key)
+        npm = json.loads((ROOT / 'implementation/npm-pairs.json').read_bytes())
+        self.assertEqual(npm['sha256'], model['sources']['E15'])
+        split = {key: value for key, value in record('E15')['cases'].items() if key.startswith('split/')}
+        self.assertCountEqual([row['key'] for row in npm['pairs']], split.keys())
+        for row in npm['pairs']:
+            case = split[row['key']]
+            self.assertEqual(row['request'], case['request'])
+            self.assertEqual(row['exit'], case['exit'])
+            for stream in ('stdout', 'stderr'):
+                self.assertEqual(row[stream], case['sinks'][stream]['utf8'])
 
     def test_archived_instruments(self):
+        # The study registered in read_npm.py at eb85573 predates stricter link validation.
+        self.assertEqual(record('E15')['protocol_sha256'],
+                         '86248006e3f1185e4e808a5b49472d571de9b954f1ba8d5310e40bbc3e559681')
+        # 71efa1c predates the additional ECHO contrast.
+        self.assertEqual(record('E18')['recorder_sha256'],
+                         '391030b7624ec12c62b77946958086fcd79f73ebb49aebd0bf091fef5937b5e2')
+        # 9cd576b received the prompt and enable together.
+        self.assertEqual(record('E20')['recorder_sha256'],
+                         '7f6bf6010f66064020ad6221d82eecc38b3b70af7d28552bbc9616f07b7afee6')
         # Verified with git show against 6fe6569 (E12, E13) and ae9592b (P08b).
         pilot = json.loads((ROOT / 'failed/P08b.json').read_bytes())
         for item, sha256 in [
@@ -79,8 +110,9 @@ class ReportTest(unittest.TestCase):
 
     def test_index_and_source_boundaries(self):
         lines = list(report(ROOT))
+        output = '\n'.join(lines)
         self.assertFalse(any(line.startswith('No retained') for line in lines))
-        self.assertIn('E35a/M10.1, E35b/M10.1 → Q10.1 → F40', '\n'.join(lines))
+        self.assertIn('E35a/M10.1, E35b/M10.1 → Q10.1 → F40', output)
         model = next(line for line in lines if 'E21/M26.1 → Q26.1 → F26' in line)
         self.assertIn('browser/E26/M13.5b (Q13.1)', model)
         self.assertIn('clipboard/E32/M11.1 (Q11.1)', model)
@@ -88,9 +120,14 @@ class ReportTest(unittest.TestCase):
         self.assertIn('linux/evidence/ubuntu-24.04/E23/M13.2 (Q13.1)', wsl)
         host_findings = [line.split('→ Q13.1 → ')[1].split()[0] for line in lines if '→ Q13.1 → ' in line]
         self.assertCountEqual(host_findings, ['F27', 'F28', 'F29', 'F30', 'F31', 'F50', 'F51', 'F52', 'F53'])
-        self.assertIn('E11/M06.1, E12/M06.1 → Q06.1 → F06', '\n'.join(lines))
-        self.assertIn('Control E04/M02.1 · E13/M08.1, E14/M08.2 → Q08.1 → F08', '\n'.join(lines))
-        self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', '\n'.join(lines))
+        self.assertIn('E11/M06.1, E12/M06.1 → Q06.1 → F06', output)
+        self.assertIn('Control E04/M02.1 · E13/M08.1, E14/M08.2 → Q08.1 → F08', output)
+        self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', output)
+        for study in ('E15/M20.1 → Q20.1 → F20', 'E16/M21.1 → Q21.1 → F21',
+                      'E17/M22.1 → Q22.1 → F22', 'Control E17/M22.1 · E18/M23.2 → Q23.1 → F23',
+                      'Control E18/M23.2 · E19/M24.1 → Q24.1 → F24',
+                      'Control E16/M21.1 · E20/M25.1 → Q25.1 → F25'):
+            self.assertIn(study, output)
         for pair, tags in zip(record('E09')['pairs'], [('v0.10.1', 'v0.11.0'), ('3.2a', '3.3'),
                                                        ('3.3a', '3.4')], strict=True):
             old, new = pair['versions']
@@ -100,6 +137,21 @@ class ReportTest(unittest.TestCase):
             self.assertTrue(all(new['hits'].values()))
             for item in (old, new):
                 self.assertIn(item['commit'], (ROOT / 'findings.md').read_text())
+
+    def test_native_comparison_needs_the_same_build_and_config(self):
+        native, ink, echo = record('E17'), record('E18'), record('E19')
+        for changed in (dict(ink, config='default'), dict(ink, gui_sha256='another nightly'),
+                        dict(ink, child=dict(ink['child'], version=native['runs'][0]['child']['version']))):
+            with self.assertRaisesRegex(ValueError, 'controls differ'):
+                list(field_comparison(native, changed, echo))
+
+    def test_echo_contrast_needs_the_same_application_and_child_terminal(self):
+        native, ink, echo = record('E17'), record('E18'), record('E19')
+        for changed in (dict(echo, node='different runtime'),
+                        dict(echo, child=dict(echo['child'], version='different build')),
+                        dict(echo, child=dict(echo['child'], term='dumb'))):
+            with self.assertRaisesRegex(ValueError, 'Echo contrast'):
+                list(field_comparison(native, ink, changed))
 
     def test_caller_links_resolve_to_recorded_revisions(self):
         survey = (ROOT.parent / 'design-docs/01-current-practice.md').read_text()
