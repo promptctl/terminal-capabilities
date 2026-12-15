@@ -98,7 +98,7 @@ async def measure(root, app, mode, row, master, slave, transfer):
                 raise
             row["startup"].append(time.monotonic_ns() - start)
             time.sleep(.04)
-    if mode == "early":
+    if mode in ("early", "stale"):
         await deliver("preload", entry)
         await drain(.03)
     env = dict(TERM="xterm-kitty", HOME=str(root), PATH="/opt/homebrew/bin:/usr/bin:/bin",
@@ -122,7 +122,7 @@ async def measure(root, app, mode, row, master, slave, transfer):
                 if re.fullmatch(FLAGS, answer):
                     log("answer", answer)
                     row["reply_echo"] = bool(termios.tcgetattr(slave)[3] & termios.ECHO)
-                    if mode != "late":
+                    if mode in ("normal", "early"):
                         await deliver("release", bytes(answer))
         row["samples"] = []
         while time.monotonic() < deadline:
@@ -163,7 +163,7 @@ async def measure(root, app, mode, row, master, slave, transfer):
                 raise RuntimeError("no handoff")
             row["next"] = json.loads(reader.stdout.readline())
             log("ready")
-            if mode == "late":
+            if mode in ("late", "stale"):
                 await deliver("release", bytes(answer))
             await deliver("ordinary", b"NEXT\n")
             line, err = reader.communicate(timeout=2)
@@ -190,14 +190,14 @@ async def local(direction, data):
     return data
 
 
-async def study(root, path, row, app):
+async def study(root, path, row, app, modes):
     row["warmup"] = surface.ask(b"\x1b[3;7H\x1b[6n", rb"(?:\x1b\[3;7R)?", 1)
     if not row["warmup"]["reply"]:
         raise RuntimeError("no cursor control")
     row.update(node=subprocess.check_output(["node", "--version"], text=True).strip(),
                lock=surface.digest(app / "package-lock.json"), fixture=surface.digest(app / "app.mjs"),
                channel_sha256=surface.digest(channel.__file__), cases={})
-    for mode in ("normal", "early", "late"):
+    for mode in modes:
         sample = row["cases"][mode] = {}
         master, slave = os.openpty()
         try:
@@ -211,7 +211,7 @@ async def study(root, path, row, app):
             os.close(slave)
 
 
-def collect(root, path, row, app):
+def collect(root, path, row, app, *options):
     def timed_out(signum, frame):
         row["waiting"] = []
         while frame:
@@ -222,7 +222,8 @@ def collect(root, path, row, app):
     signal.signal(signal.SIGALRM, timed_out)
     signal.alarm(26)
     with surface.owner(row):
-        asyncio.run(study(root, path, row, Path(app)))
+        modes = ("stale",) if "--stale" in options else ("normal", "early", "late")
+        asyncio.run(study(root, path, row, Path(app), modes))
     signal.alarm(0)
 
 
@@ -231,4 +232,5 @@ if __name__ == "__main__":
         next_owner()
     else:
         import channel
-        surface.run("Q17.1", "M17.1c", collect, ("direct", "ssh"), timeout=35)
+        surface.run("Q17.1", "M17.1d" if "--stale" in sys.argv else "M17.1c",
+                    collect, ("direct", "ssh"), timeout=35)
