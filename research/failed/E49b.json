@@ -1,0 +1,84 @@
+{
+  "captured_ns": 1797364851765875000,
+  "cases": [
+    {
+      "case": "absent",
+      "child_status": 0,
+      "frame_seen": true,
+      "report": {
+        "am": false,
+        "colors": null,
+        "cup": null,
+        "frame_hex": "1b5d383b3b68747470733a2f2f6578616d706c652e696e76616c69642f63312e31076c6162656c1b5d383b3b07",
+        "infocmp_status": 1,
+        "term": "pctlc11x",
+        "tty": true
+      },
+      "timed_out": false
+    },
+    {
+      "case": "present",
+      "child_status": 0,
+      "frame_seen": true,
+      "report": {
+        "am": true,
+        "colors": 256,
+        "cup": "\\E[%i%p1%d;%p2%dH",
+        "frame_hex": "1b5d383b3b68747470733a2f2f6578616d706c652e696e76616c69642f63312e31076c6162656c1b5d383b3b07",
+        "infocmp_status": 0,
+        "term": "pctlc11x",
+        "tty": true
+      },
+      "timed_out": false
+    }
+  ],
+  "cleanup": {
+    "child_processes_reaped": true,
+    "private_source_and_databases_removed": true,
+    "pty_descriptors_closed": true
+  },
+  "commands": {
+    "compile": [
+      "tic",
+      "-x",
+      "-o",
+      "<private present database>",
+      "<private description>"
+    ],
+    "lookup_in_each_pty_child": [
+      "infocmp",
+      "-A",
+      "<case private database>",
+      "-1",
+      "-x",
+      "pctlc11x"
+    ],
+    "private_path_policy": "All private paths are used by the capture but omitted from this export.",
+    "writer": "python3 -I -c <embedded child> <TERM> <private database> <frame hex>"
+  },
+  "evidence": "E49b",
+  "host": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.15.3"
+  },
+  "input": {
+    "description": "pctlc11x|promptctl C1.1 synthetic description,\n\tam,\n\tcolors#256,\n\tcup=\\E[%i%p1%d;%p2%dH,\n",
+    "description_sha256": "160d071827fa0f4f4c3c87048f19e2cf9c032072f461240f31355cb1f2ac6232",
+    "frame_hex": "1b5d383b3b68747470733a2f2f6578616d706c652e696e76616c69642f63312e31076c6162656c1b5d383b3b07",
+    "frame_sha256": "106f69946a6ca4f4350935b31508fb3c3a733612fcfabddbcabde254071b53b0",
+    "name": "pctlc11x"
+  },
+  "installation": {
+    "status": 0
+  },
+  "method": "M16.2",
+  "question": [
+    "Q07.1",
+    "Q16.1"
+  ],
+  "started_ns": 1797364851700512000,
+  "tools": {
+    "infocmp": "ncurses 6.0.20150808",
+    "tic": "ncurses 6.0.20150808"
+  }
+}
