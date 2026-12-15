@@ -154,6 +154,6 @@ Keep an OSC 8 label and adjacent brackets on row one. Use hover only, with no ex
 
 For a dedicated authorised Codespace and Google Cloud Shell, identify the frontend and backend independently. Use the same foreground marker, paired resize and neighbour observations where available. Record service access separately. Missing workspace access leaves the operation unattempted. Do not draw conclusions about a hosted session from a local editor or a provider's documentation.
 
-### M13.7b · Provider positive after replacement
+## Q13.1 · Provider positive after replacement · M13.7b
 
 E47a saw A at the stationary point after registering B, but the return click produced no callback. Keep the label, target and gesture. Check B first in a fresh editor and compare replacement in both orders. Before and after replacement pass through both brackets before a further centre click. Require the active terminal, unchanged screen and child pair. Retain the order of offers and callbacks per click and distinguish a missing positive from a callback to the prior provider. Record an unlinked comparison with the local provider disposed after leaving the row. Do not click the OSC 8 row. A callback log following replacement cannot prove the provider fired on an unrelated path.

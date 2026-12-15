@@ -241,3 +241,7 @@ The same signed Warp binary as the [failed E22 launch](foundations/macos/failed/
 ## F51
 
 [The composited comparison](implementation/B7.1.md) paired all 20 initial launches with a real child. Title matching would miss Konsole and the Alacritty pane. Requesting cell units brought back the kitty patches in the client. The [absolute crop](evidence/E46e.json) recovered both first-row colours where an offset desktop sample had missed them. In [E46d](evidence/E46d.json) the same direct kitty and Ptyxis children with silent startup controls returned 3,7 after a key and resize. Use the specific operation and observation interval. None of these results verifies a link handler.
+
+## F52
+
+[VS Code 1.150.0 on macOS](implementation/B7.2.md) paired the same foreground process and a visible marker through a sidebar resize in three private profiles. The OSC 8 label had a pointer indication between two plain neighbours. Its handler was unobserved. On a separate plain label the extension logged its original callback after replacing the provider without moving the pointer in [E47a](evidence/E47a.json). Reversing the order in [E47b](evidence/E47b.json) and restoring it in [E47c](evidence/E47c.json) gave the old provider each time. The first return produced no callback. Both new providers received a later centre click after visiting both brackets. The absent local callback after disposal does not describe browser navigation or the hosted services.
