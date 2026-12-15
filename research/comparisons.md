@@ -300,3 +300,7 @@ Use [matched browser selections](implementation/C4.md#c44--m092) and the text co
 ## Q08.1 · M08.4
 
 [Server adoption](implementation/C8.md) changes one client at equal dimensions and challenges the replacement with the old reply.
+
+## Q08.1 · M08.5
+
+[Observed labels and browser callbacks](implementation/activation.md) test activation independently at the cells emitted by each client.
