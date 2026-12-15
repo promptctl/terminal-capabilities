@@ -134,3 +134,11 @@ const panel = capture({output: {kind: 'browser'}, scope: widget, observations: [
 if (cells.lookup({grid: 'panel', text: '中', row: 1, column: 1})?.cells !== 2 ||
     !planText(panel, '中').copy.usable || planPalette(panel, 67).action.kind !== 'skip' ||
     diagnostic.check('bold').support !== 'unknown') throw Error('Presentation evidence')
+
+import {planAppearance, planAttention, planLifecycle, planProgress} from 'terminal-capabilities'
+if (planAppearance(input, 'cursor.shape').action.kind !== 'skip' ||
+    planProgress(input).action.kind !== 'in-band' ||
+    planAttention(input, {protocol: 99, recipients: 1}).action.kind !== 'skip' ||
+    planLifecycle(input, {protocol: 633, owner: 'ordinary', emitter: 'unknown'}).marks.action.kind !== 'skip') {
+  throw Error('Unsupported host effects')
+}
