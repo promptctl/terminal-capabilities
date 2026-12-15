@@ -6,12 +6,31 @@ on:
         description: One collector to run
         type: choice
         required: true
-        options: [linux, windows]
+        options: [linux, windows, container]
   push:
     branches: [codex/foundational-research]
 permissions:
   contents: read
 jobs:
+  container:
+    if: inputs.study == 'container' || contains(github.event.head_commit.message, '[measure container]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Change the available description in a disposable container
+        run: |
+          docker pull ubuntu:24.04
+          image=$(docker image inspect ubuntu:24.04 --format '{{index .RepoDigests 0}}')
+          python3 -I research/foundations/transport/container.py "$image" > "$RUNNER_TEMP/container.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: container
+          path: ${{ runner.temp }}/container.json
+          if-no-files-found: error
+          retention-days: 5
   desktop:
     if: inputs.study == 'linux' || contains(github.event.head_commit.message, '[measure linux]')
     strategy:
