@@ -12,6 +12,7 @@ compare = runpy.run_path(str(MAC / "read.py"))["compare"]
 
 def marker(sample):
     """Require an initially absent, solid ten-cell bar within the same window."""
+    # [LAW:verifiable-goals] A mask clipping the marker can leave a solid but short rectangle.
     if not sample or not sample["after_bounds"] or sample["before_green"] or sample["before_bounds"]:
         return None
     left, top, right, bottom = sample["after_bounds"]
@@ -29,6 +30,10 @@ def requests(route):
 
 
 def read(record):
+    # [LAW:parse-dont-validate] The launch marker attests to actual entry on the US keyboard.
+    # An attempted command alone cannot identify the child or a responding terminal.
+    if (record["question"], record["method"]) != ("Q13.1", "M13.6"):
+        raise ValueError("wrong registration")
     trial = record["trial"]
     if (record["warp"]["Identifier"] != "dev.warp.Warp-Stable" or
             trial["launch"] != dict(warp_ancestor=True, foreground=True, paired_pty=True)

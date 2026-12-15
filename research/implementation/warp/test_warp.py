@@ -44,7 +44,8 @@ class Warp(unittest.TestCase):
 
     def test_ownership_restoration_and_timing_are_required(self):
         direct = self.trial["direct"]["queries"]
-        for source, key, bad in [(self.trial["launch"], "warp_ancestor", False),
+        for source, key, bad in [(self.record, "method", "M13.1"),
+                                 (self.trial["launch"], "warp_ancestor", False),
                                  (self.trial["tmux"], "restored", False),
                                  (self.trial, "no_server", False),
                                  (direct["position"], "reads", []),
