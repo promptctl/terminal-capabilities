@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import os
+import re
 from pathlib import Path
 import shlex
 import shutil
@@ -73,9 +74,15 @@ def inspect(server, wid, title, row):
     command("xdotool", "windowactivate", "--sync", wid)
     time.sleep(.35)
     before = row["before"] = window_geometry(wid)
-    for source in ("client", "composite"):
+    # [LAW:verifiable-goals] Resolve the client origin independently of window decorations.
+    info = command("env", "LC_ALL=C", "xwininfo", "-id", wid)
+    coords = re.findall(r"Absolute upper-left ([XY]):\s*(-?\d+)", info)
+    if [key for key, _ in coords] != ["X", "Y"]:
+        raise ValueError("missing client coordinates")
+    absolute = row["absolute"] = {**before, **{k.lower(): int(v) for k, v in coords}}
+    for source in ("client", "composite", "aligned"):
         try:
-            row[source] = raster(wid, before, source == "composite")
+            row[source] = raster(wid, absolute if source == "aligned" else before, source != "client")
         except (OSError, subprocess.SubprocessError) as exc:
             row[source] = {"error": type(exc).__name__}
     command("xdotool", "windowsize", wid, "1100", "700")
@@ -99,7 +106,7 @@ def settled_child(case, result, ready):
                                  cpr=query(0, "settled", b"\x1b[3;7H\x1b[6n"))
     finally:
         termios.tcsetattr(0, termios.TCSANOW, before)
-        record["settled"]["restored"] = termios.tcgetattr(0) == before
+    record["settled"]["restored"] = termios.tcgetattr(0) == before
     result.write_text(json.dumps(record))
 
 
@@ -174,6 +181,7 @@ def main(directory, settled):
         applications = [a for a in APPS if shutil.which(a)]
         record["packages"] = {a: command("dpkg-query", "-W", "-f=" + "$" + "{Version}", a)
                               for a in applications + ["tmux", "xvfb", "openbox", "xcompmgr"]}
+        record["aligned"] = True
         record["settled"] = settled
         for app in applications:
             if settled:
