@@ -34,7 +34,7 @@ class ReportTest(unittest.TestCase):
             self.assertIn("host/E26/M13.5b (Q13.1)", study.trace(root))
 
     def test_published_instruments(self):
-        tools = {'E01': 'capture.py', 'E02': 'capture.py', 'E03': 'replicate.py',
+        tools = {'E01': 'capture.py', 'E53': 'capture.py', 'E02': 'capture.py', 'E03': 'replicate.py',
                  'E04': 'display/capture.py', 'E06': 'responders.py', 'E07': 'display/probe.mjs',
                  'E08': 'display/activate.mjs', 'E09': 'sources.py', 'E10': 'callers.py',
                  'E11': 'delivery.py', 'E14': 'clients.py', 'E15': 'npm_field.py',

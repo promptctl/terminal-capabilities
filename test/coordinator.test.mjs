@@ -22,7 +22,7 @@ for (const raw of [false, true]) {
     }
     const result = await h.coordinator.probe(keyboard)
     assert.deepEqual(result, {kind: 'reply', reply: {kind: 'keyboard', flags: 0}, origin: 'ordered',
-      key: 'keyboard', possibleLateReply: false})
+      key: 'keyboard', possibleLateReply: false, timing: {sentAt: 0, receivedAt: 0}})
     assert.deepEqual(h.received(), Buffer.concat([key, flags]))
     h.clean()
   })

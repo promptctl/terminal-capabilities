@@ -23,7 +23,7 @@ else:
 
 # Each use is a candidate inference with a named reader. Recheck it if the finding changes.
 INDEX = {
-    "F01": (["Q01.1", "Q01.2"], ["E01", "E02", "E03"], "Theme selection · scope samples to a pane"),
+    "F01": (["Q01.1", "Q01.2"], ["E01", "E02", "E03", "E53"], "Theme selection · scope samples to a pane"),
     "F02": (["Q02.1"], ["E04", "E08"], "Link fallback · keep the destination when activation is uncertain"),
     "F03": (["Q03.1"], ["E04", "E08"], "Editor diagnostics · check inverse as well as underline"),
     "F44": (["Q02.1", "Q03.1"], ["E39"], "Second parser · separate native link scope and changed styles"),
@@ -48,6 +48,7 @@ INDEX = {
     "F53": (["Q13.1"], ["E48b"], "Windows and WSL · check the foreground writer against the visible grid"),
     "F54": (["Q07.1"], ["E49c"], "Separate a local lookup from delivery to the PTY"),
     "F55": (["Q05.2"], ["E50"], "Named advertisements · measure the visible mark separately"),
+    "F56": (["Q16.2"], ["E51"], "Position · preserve the reported coordinate system and wrap state"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
     "F20": (["Q20.1"], ["E15"], "CLI output · check the formatter and the final sink"),
     "F21": (["Q21.1"], ["E16"], "Shell widgets · test the next paste after accept and cancel"),
@@ -148,7 +149,7 @@ def report(root):
     entry = description(data["E49c"])
     yield f"Installed description · {entry['colors']} colours · {entry['frames']} intact PTY frames"
     yield "\nMeasured backgrounds, OSC 11 reply bytes"
-    for key in ("E01", "E02", "E03"):
+    for key in ("E01", "E02", "E03", "E53"):
         run = data[key]
         for case in ("control", "configured", "alternate"):
             if case in run:

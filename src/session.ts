@@ -1,14 +1,16 @@
 import type {Target} from './evidence.js'
 import {snapshot, type Snapshot} from './snapshot.js'
 import {statuses, copyCapability, replyKey, type Reply, type Query} from './replies.js'
-import type {createCoordinator, ProbeOptions, ProbeResult} from './coordinator.js'
+import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
+import {tracePath} from './routes.js'
 
 type InputOwner = ReturnType<typeof createCoordinator>
 type Source = 'declared' | 'injected' | 'probe'
 // [LAW:types-are-the-program] Each reading identifies one subject and a source within that attachment.
-type Reading = Readonly<{at: number; generation: number; source: Source; reply: Reply}>
+type Reading = Readonly<{at: number; generation: number; source: Source; reply: Reply
+  responder?: number; timing?: ReplyTiming}>
 type Status = 'attached' | 'suspended' | 'detached' | 'closed'
-type Change = 'resize' | 'theme' | Readonly<{mode: number}>
+type Change = 'resize' | 'output' | 'theme' | Readonly<{mode: number}>
 export type SessionSnapshot = Snapshot & Readonly<{
   generation: number
   status: Status
@@ -64,11 +66,11 @@ export function createSession(target: Target, owner?: InputOwner) {
   let subject = base.input.scope ?? Symbol()
   let status: Status = 'attached'
   const readings = new Map<string, Reading>()
-  type Interest = {query: Query; retire?: () => void}
+  type Interest = {query: Query; at: number; retire?: () => void}
   const pending = new Set<Interest>()
 
-  function retireWhere(affected: (query: Query) => boolean) {
-    for (const entry of [...pending]) if (affected(entry.query)) {
+  function retireWhere(affected: (query: Query, at: number) => boolean) {
+    for (const entry of [...pending]) if (affected(entry.query, entry.at)) {
       pending.delete(entry)
       entry.retire?.()
     }
@@ -83,35 +85,47 @@ export function createSession(target: Target, owner?: InputOwner) {
     return Object.freeze(result)
   }
 
-  function remember(reply: Reply, source: Source, at: number) {
+  function checkHop(at: number) {
     const path = base.input.path
     const maximum = typeof path === 'object' && 'hops' in path ? path.hops.length : 0
     if (status !== 'attached' || !Number.isSafeInteger(at) || at < 0 || at > maximum) {
       throw new RangeError('Observation needs an attached subject')
     }
+  }
+
+  function remember(reply: Reply, source: Source, at: number, timing?: ReplyTiming, responder?: number) {
+    checkHop(at)
     const saved = copy(reply)
     const key = slot(saved, at)
     // [LAW:no-ambient-temporal-coupling] Commit before invoking cleanup that can change the attachment.
-    readings.set(key, Object.freeze({at, generation, source, reply: saved}))
-    if (source !== 'probe' && at === 0) retireWhere(query => slot(query, 0) === key)
+    readings.set(key, Object.freeze({at, generation, source, reply: saved, ...(timing && {timing}),
+      ...(responder !== undefined && {responder})}))
+    if (source !== 'probe') retireWhere((query, position) => slot(query, position) === key)
   }
 
-  async function probe(query: Query, options?: ProbeOptions) {
+  async function probe(query: Query, options?: ProbeOptions & {readonly responder?: number}) {
     if (status !== 'attached' || !owner) {
       const outcome: ProbeResult = Object.freeze({kind: 'skipped', key: replyKey(query),
         reason: status === 'attached' ? 'no-owner' : status, possibleLateReply: false})
       return Object.freeze({outcome, applied: false, snapshot: view()})
     }
     // [LAW:no-ambient-temporal-coupling] Retirement can happen after acceptance but before this continuation.
-    const entry: Interest = {query: Object.freeze({...query})}
+    // [LAW:domain-language] The observation point defaults to the writer. Only a declared path identifies a responder.
+    const route = query.kind === 'cursor' ? tracePath(base.input, 'cursor.query') : undefined
+    const known = route?.outcome === 'answered' && typeof route.at === 'number' ? route.at : undefined
+    const responder = options?.responder ?? known
+    if (known !== undefined && known !== responder) throw new RangeError('Contradictory responder')
+    const at = responder ?? 0
+    checkHop(at)
+    const entry: Interest = {query: Object.freeze({...query}), at}
     pending.add(entry)
     try {
       const outcome = await owner.subscribe(entry.query, options, subject, retire => {
         entry.retire = retire
         return pending.has(entry)
-      })
+      }, responder)
       const applied = pending.has(entry) && outcome.kind === 'reply' && outcome.origin === 'ordered'
-      if (applied) remember(outcome.reply, 'probe', 0)
+      if (applied) remember(outcome.reply, 'probe', at, outcome.timing, responder)
       return Object.freeze({outcome, applied, snapshot: view()})
     } finally {
       pending.delete(entry)
@@ -120,7 +134,7 @@ export function createSession(target: Target, owner?: InputOwner) {
 
   // [LAW:single-enforcer] Readings and pending requests expire under the same change predicate.
   function invalidate(change: Change) {
-    const affects = (q: Query) => change === 'resize' ? q.kind === 'cursor'
+    const affects = (q: Query) => change === 'resize' || change === 'output' ? q.kind === 'cursor'
       : change === 'theme' ? q.kind === 'colour' : q.kind === 'mode' && q.mode === change.mode
     for (const [key, reading] of readings) if (affects(reading.reply)) readings.delete(key)
     retireWhere(affects)

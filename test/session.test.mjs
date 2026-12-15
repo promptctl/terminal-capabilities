@@ -27,7 +27,8 @@ test('nested renderer • the first paint needs no round trip and a pane answer 
   assert.ok(results.every(r => r.applied))
   const updated = session.snapshot()
   assert.equal(updated.read(version).reply.identity, 'tmux 3.8a')
-  assert.deepEqual(updated.read(mode), {reply: {...mode, status: 'reset'}, generation: 1, source: 'probe', at: 0})
+  assert.deepEqual(updated.read(mode), {reply: {...mode, status: 'reset'}, generation: 1, source: 'probe', at: 0,
+    timing: {sentAt: 0, receivedAt: 0}})
   assert.equal(updated.read(mode, 2), undefined)
   assert.equal(first.read(version), undefined)
   assert.deepEqual(updated.explain('hyperlink'), snapshot(target).explain('hyperlink'))

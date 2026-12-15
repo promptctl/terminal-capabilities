@@ -342,3 +342,7 @@ In [E49c](evidence/E49c.json), changing the private terminfo database under [M07
 ## F55
 
 In [E50](evidence/E50.json), direct kitty returned TN and Smulx and refused the invented name. The [same writer through tmux](implementation/C2.md#c21--m052) saw no answer in any 350 ms window. Both paths showed 210 red pixels across the five styled cells and zero in the plain and reset regions. An unanswered name therefore cannot rule out the observed mark. Neither the name nor the red count certifies the precise underline shape. See [the independent reader](implementation/named_read.py).
+
+## F56
+
+In [E51](evidence/E51.json), the [origin-mode comparison](implementation/C2.md#c24--m163) gave two reports for a move two rows into a region starting at row 4. Kitty reported row 2, tmux reported row 5. After printing in the last column of row 5, kitty reported 6,1 and tmux 5,81 on an 80-column grid. At the bottom margin they reported 8,80 and 8,81 respectively. The following printable character yielded 6,2 or 8,2 on both paths. Preserve the report even when it exceeds the width. These observations include an intervening query. They do not establish the outcome without one.

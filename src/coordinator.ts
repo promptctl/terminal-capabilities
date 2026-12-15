@@ -11,6 +11,7 @@ export type Readiness = Readonly<{
   frameOpen: boolean
   buffered: 'empty' | 'pending' | 'unknown'
   history: 'ordered' | 'uncertain'
+  cursor?: 'ambiguous' | 'exclusive'
 }>
 export type ProbeHost = Readonly<{
   now(): number
@@ -28,8 +29,9 @@ export type ProbeOptions = Readonly<{
   }
 }>
 type Stop = 'timeout' | 'cancelled' | 'suspended' | 'closed' | 'retired'
+export type ReplyTiming = Readonly<{sentAt: number; receivedAt: number}>
 type Decision =
-  | {kind: 'reply'; reply: Reply; origin: 'ordered' | 'uncertain'}
+  | {kind: 'reply'; reply: Reply; origin: 'ordered' | 'uncertain'; timing: ReplyTiming}
   | {kind: 'skipped' | 'failed'; reason: string}
   | {kind: Stop}
 export type ProbeResult = Readonly<Decision & {key: string; possibleLateReply: boolean; cleanupFailed?: true}>
@@ -44,7 +46,8 @@ function sameSubject(a: Subject, b: Subject) {
 
 type Exchange = {
   key: string
-  phase: 'queued' | 'started'
+  sentAt?: number
+  responder: number | undefined
   subject: Subject
   joinable: boolean
   ordered: boolean
@@ -53,13 +56,14 @@ type Exchange = {
 }
 
 // [LAW:single-enforcer] Planning and the last synchronous check enforce the same host conditions.
-function obstacle(state: Readiness) {
+function obstacle(state: Readiness, query: Query) {
   if (!state.paired) return 'unpaired'
   if (!state.owned) return 'not-owner'
   if (state.echo !== false) return 'echo'
   if (state.paste !== false) return 'paste'
   if (state.frameOpen !== false) return 'open-frame'
   if (state.buffered !== 'empty') return 'buffered-input'
+  if (query.kind === 'cursor' && state.cursor === 'ambiguous') return 'cursor-key-overlap'
   return undefined
 }
 
@@ -82,7 +86,7 @@ export function createCoordinator(host: ProbeHost) {
     // [LAW:no-ambient-temporal-coupling] A remaining subscriber may still need the pre-invalidation reply.
     if (decision.kind === 'retired') exchange.joinable = false
     const last = !exchange.subscribers.size
-    const possibleLateReply = exchange.phase === 'started' && (decision.kind !== 'reply' || !exchange.ordered)
+    const possibleLateReply = exchange.sentAt !== undefined && (decision.kind !== 'reply' || !exchange.ordered)
     if (last) {
       active.delete(exchange.key)
       if (possibleLateReply) unresolved.add(exchange.key)
@@ -109,6 +113,7 @@ export function createCoordinator(host: ProbeHost) {
     for (const user of [...exchange.subscribers]) {
       if (user.deadline <= now) settle(exchange, {kind: 'timeout'}, user)
     }
+    return now
   }
 
   function offer(frame: Uint8Array): boolean {
@@ -116,31 +121,34 @@ export function createCoordinator(host: ProbeHost) {
     if (!reply) return false
     const exchange = active.get(replyKey(reply))
     if (!exchange) return false
-    expire(exchange)
+    const receivedAt = expire(exchange)
     if (!live(exchange)) return false
-    if (exchange.phase === 'queued') {
+    if (exchange.sentAt === undefined) {
       settle(exchange, {kind: 'skipped', reason: 'preexisting-reply'})
       return false
     }
     const current = host.inspect()
     if (!current.owned || !current.paired || current.paste) return false
+    // [LAW:domain-language] A modified function key can look exactly like a position report.
+    if (reply.kind === 'cursor' && current.cursor === 'ambiguous') return false
     exchange.ordered &&= current.history === 'ordered'
-    settle(exchange, {kind: 'reply', reply, origin: exchange.ordered ? 'ordered' : 'uncertain'})
+    const timing = Object.freeze({sentAt: exchange.sentAt, receivedAt})
+    settle(exchange, {kind: 'reply', reply, timing, origin: exchange.ordered ? 'ordered' : 'uncertain'})
     return true
   }
 
   function launch(exchange: Exchange, query: Query) {
     // [LAW:effects-at-boundaries] The host calls begin immediately before committing bytes, after queueing.
     function begin() {
-      if (!live(exchange) || exchange.phase !== 'queued') return false
-      expire(exchange)
-      if (!live(exchange)) return false
+      if (!live(exchange) || exchange.sentAt !== undefined) return false
       const current = host.inspect()
-      const reason = obstacle(current)
+      const sentAt = expire(exchange)
+      if (!live(exchange)) return false
+      const reason = obstacle(current, query)
       if (reason) settle(exchange, {kind: 'skipped', reason})
       if (!live(exchange)) return false
       exchange.ordered = current.history === 'ordered'
-      exchange.phase = 'started'
+      exchange.sentAt = sentAt
       return true
     }
     let failure = 'claim.failed'
@@ -153,9 +161,9 @@ export function createCoordinator(host: ProbeHost) {
       if (!live(exchange)) return
       failure = 'write.failed'
       const cancel = host.write(query, begin, status => {
-        if (status === 'skipped' && exchange.phase === 'queued') {
+        if (status === 'skipped' && exchange.sentAt === undefined) {
           settle(exchange, {kind: 'skipped', reason: 'host-declined'})
-        } else if (status !== 'sent' || exchange.phase !== 'started') {
+        } else if (status !== 'sent' || exchange.sentAt === undefined) {
           settle(exchange, {kind: 'failed', reason: 'write.' + status})
         }
       })
@@ -167,7 +175,8 @@ export function createCoordinator(host: ProbeHost) {
     }
   }
 
-  function subscribe(request: Query, options: ProbeOptions = {}, subject?: Subject, register?: (retire: Cleanup) => boolean): Promise<ProbeResult> {
+  function subscribe(request: Query, options: ProbeOptions = {}, subject?: Subject,
+    register?: (retire: Cleanup) => boolean, responder?: number): Promise<ProbeResult> {
     const query = Object.freeze({...request})
     const key = replyKey(query)
     const {timeoutMs = 200, signal} = options
@@ -182,14 +191,14 @@ export function createCoordinator(host: ProbeHost) {
     if (unresolved.has(key)) return immediate({kind: 'skipped', reason: 'unresolved-reply'})
     const deadline = host.now() + timeoutMs
     const existing = active.get(key)
-    if (existing && (!existing.joinable || !sameSubject(existing.subject, subject))) {
+    if (existing && (!existing.joinable || existing.responder !== responder || !sameSubject(existing.subject, subject))) {
       return immediate({kind: 'skipped', reason: 'prior-subject'})
     }
     if (!existing) {
-      const reason = obstacle(host.inspect())
+      const reason = obstacle(host.inspect(), query)
       if (reason) return immediate({kind: 'skipped', reason})
     }
-    const exchange: Exchange = existing ?? {key, subject, joinable: true, ordered: false, phase: 'queued', subscribers: new Set()}
+    const exchange: Exchange = existing ?? {key, subject, responder, joinable: true, ordered: false, subscribers: new Set()}
     active.set(key, exchange)
     return new Promise<ProbeResult>(finish => {
       const user: Subscriber = {deadline, finish, cleanup: []}
