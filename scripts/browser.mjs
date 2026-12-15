@@ -25,7 +25,8 @@ async function load(guarded) {
         }
       }
     }
-    const {check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint} = await import('/index.js')
+    const {check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
+      createSession, interpretKeyboard} = await import('/index.js')
     const panel = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}, handlers: {hyperlink: 'v2'}})
     if (panel.widget.columns !== 80 || panel.backend.columns !== 64 ||
@@ -60,6 +61,17 @@ async function load(guarded) {
     })
     const reply = await coordinator.probe({kind: 'keyboard'})
     if (reply.kind !== 'reply' || reply.reply.flags !== 0 || timers || offerFrame) throw Error('Inline reply')
+    if (reply.timing.sentAt !== 1 || reply.timing.receivedAt !== 1 || interpretKeyboard(reply).kind !== 'flags') {
+      throw Error('Browser flags')
+    }
+    const live = createSession({output: panel.output})
+    const ad = matchReply({kind: 'capability', name: 'TN'}, new TextEncoder().encode('\x1bP0+r544e\x1b\\'))
+    if (ad.kind !== 'matched' || ad.reply.status !== 'refused') throw Error('Browser named refusal')
+    live.inject(ad.reply)
+    live.inject({kind: 'cursor', row: 5, column: 81})
+    live.invalidate('output')
+    if (live.snapshot().read({kind: 'cursor'}) || !live.snapshot().read(ad.reply)) throw Error('Grid expiry')
+    live.close()
     const scope = {target: 'widget', recipient: 'display', generation: 0}
     const result = check('hyperlink', {output: {kind: 'browser'}, scope, observations: [
       {scope, operation: 'hyperlink', when: 'before', source: 'widget', kind: 'support', value: true}

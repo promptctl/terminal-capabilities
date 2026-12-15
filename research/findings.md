@@ -8,6 +8,8 @@ Run `python3 -I research/report.py` from the checkout for a comparison and the l
 
 ## F01
 
+The new [E53 pair](evidence/E53.json) on 15 December 2026 reproduced the detached contrast. See [the host comparison](implementation/theme.md).
+
 **A detached tmux 3.8a pane returned its configured background without an attached display.** This is a point observation for [Q01.1](questions.md#q011) under [M01.1](README.md#m011). Two local repetitions agree. Independent replication on another machine remains open.
 
 | Run | UTC start, 13 December 2026 | Default styles | Both styles set to `bg=#123456` |
@@ -338,3 +340,15 @@ In [E48b](evidence/E48b.json) the [Windows and WSL pairs](implementation/B7.3.md
 ## F54
 
 In [E49c](evidence/E49c.json), changing the private terminfo database under [M07.2](implementation/C1.1.md) changed what the writer could look up for the same TERM. The installed entry reported 256 colours, automatic margins and a cursor template. Both PTY masters received the same framed label. Together with the [container pair](foundations/transport/study.md), this supports separating local lookup from direct delivery. Neither PTY establishes rendering or activation.
+
+## F55
+
+In [E50](evidence/E50.json), direct kitty returned TN and Smulx and refused the invented name. The [same writer through tmux](implementation/C2.md#c21--m052) saw no answer in any 350 ms window. Both paths showed 210 red pixels across the five styled cells and zero in the plain and reset regions. An unanswered name therefore cannot rule out the observed mark. Neither the name nor the red count certifies the precise underline shape. See [the independent reader](implementation/named_read.py).
+
+## F56
+
+In [E51](evidence/E51.json), the [origin-mode comparison](implementation/C2.md#c24--m163) gave two reports for a move two rows into a region starting at row 4. Kitty reported row 2, tmux reported row 5. After printing in the last column of row 5, kitty reported 6,1 and tmux 5,81 on an 80-column grid. At the bottom margin they reported 8,80 and 8,81 respectively. The following printable character yielded 6,2 or 8,2 on both paths. Preserve the report even when it exceeds the width. These observations include an intervening query. They do not establish the outcome without one.
+
+## F57
+
+In [E52](evidence/E52.json) a 200 ms budget admitted all ten responses delayed by 180 ms. All ten responses delayed by 220 ms reached the next reader after timeout. The [installed trial](implementation/latency.md) used an artificial host. The [real PTY, frame and application comparisons](implementation/C2.md) show why this deadline is a configurable wait limit. It cannot establish terminal support, guarantee paint or drain a stream. Keep a useful first write independent of probing.

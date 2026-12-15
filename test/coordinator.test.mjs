@@ -22,7 +22,7 @@ for (const raw of [false, true]) {
     }
     const result = await h.coordinator.probe(keyboard)
     assert.deepEqual(result, {kind: 'reply', reply: {kind: 'keyboard', flags: 0}, origin: 'ordered',
-      key: 'keyboard', possibleLateReply: false})
+      key: 'keyboard', possibleLateReply: false, timing: {sentAt: 0, receivedAt: 0}})
     assert.deepEqual(h.received(), Buffer.concat([key, flags]))
     h.clean()
   })
@@ -227,4 +227,35 @@ test('registration and write errors preserve the phase without exposing raw host
     assert.ok(!JSON.stringify(result).includes('private session label'))
     h.clean()
   }
+})
+
+test('The default 200 ms boundary holds even before a delayed scheduler callback', async () => {
+  for (const elapsed of [199, 200, 201]) {
+    const h = fixture(true)
+    const pending = h.coordinator.probe(keyboard)
+    h.advance(elapsed, false)
+    h.send(flags)
+    const outcome = await pending
+    assert.equal(outcome.kind, elapsed < 200 ? 'reply' : 'timeout')
+    assert.equal(outcome.possibleLateReply, elapsed >= 200)
+    assert.deepEqual(h.received(), elapsed < 200 ? Buffer.alloc(0) : flags)
+    h.clean()
+  }
+})
+
+test('A reordered marker does not suppress a later flags response or consume pasted reports', async () => {
+  const {interpretKeyboard} = await import('terminal-capabilities')
+  const proof = {responder: 'same', keyboardWrite: 'complete'}
+  const owner = fixture(true)
+  const flags = owner.coordinator.probe(keyboard)
+  const barrier = owner.coordinator.probe({kind: 'attributes'})
+  const paste = Buffer.from('x\x1b[200~\x1b[?0u\x1b[201~y')
+  owner.send(Buffer.from('\x1b[?1;2c'))
+  owner.send(paste)
+  owner.advance(150)
+  owner.send(Buffer.from('\x1b[?3u'))
+  assert.deepEqual(interpretKeyboard(await flags, {...proof, pathOrder: 'reordered', result: await barrier}),
+    {kind: 'flags', flags: 3, origin: 'ordered', timing: {sentAt: 0, receivedAt: 150}})
+  assert.deepEqual(owner.received(), paste)
+  owner.clean()
 })

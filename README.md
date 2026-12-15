@@ -159,6 +159,22 @@ const {snapshot: next, outcome} = await session.probe({kind: 'mode', mode: 2004}
 render(next.check('hyperlink'), next.read({kind: 'mode', mode: 2004}))
 ```
 
-The initial view is synchronous. A probe addresses the adjacent responder at hop 0. `read(query, at)` returns a scoped reading or undefined. A local reply has no authority over the outer display. Use `declare(reply, at)` for host declarations or `inject(reply, at)` for already parsed observations. Both work without a coordinator. Only inject a result after attributing it to the current attachment. Uncertain replies stay in the outcome without updating the view.
+The initial view is synchronous. `read(query, at)` returns a scoped reading or undefined. Observations default to the writer's slot at hop 0. A reading's `responder` is unknown unless the host supplies a verified hop with `session.probe(query, {responder: 1})` or a declared layer answers the cursor query. A local reply has no authority over the outer display. The host's monotonic `timing.sentAt` and `timing.receivedAt` measure from write commitment to the complete offered frame. This interval excludes time spent waiting to write.
+
+Use `declare(reply, at)` for host declarations or `inject(reply, at)` for already parsed observations. Both work without a coordinator. Only inject a result after attributing it to the current attachment. Uncertain replies stay in the outcome without updating the view.
+
+### Ask one question at a time
+
+```js
+const name = {kind: 'capability', name: 'Smulx'}
+const {snapshot: sampled, outcome: reply} = await session.probe(name)
+const advertisement = sampled.read(name)?.reply
+const style = sampled.check('underline.curly')
+```
+
+* XTGETTCAP returns `present`, `refused` or a `value` with inert `valueHex` bytes. Ask for each name separately. A missing member can time out while another succeeds. Check `reply` for the exchange outcome. Local terminfo stays separate. The [measured underline](research/implementation/C2.md) survived a silent advertisement.
+* For foreground or background use `{kind: 'colour', selector: 10}` or selector 11. The three hexadecimal components retain their precision. A pane default does not measure the [visible contrast](research/implementation/theme.md).
+* For keyboard flags call `interpretKeyboard(outcome)` after probing `{kind: 'keyboard'}`. Zero is an observed mask. A DA1 response is a separate exchange. Supply a fence only with independent evidence of a complete write, ordered replies and the same responder. A timeout alone cannot prove absence. See [the keyboard study](research/implementation/keyboard.md).
+* For `{kind: 'cursor'}` report `cursor: 'ambiguous'` in host readiness while a key could look like the response. The owner keeps unclaimed input. Call `session.invalidate('output')` on competing writes. Keep the raw coordinates. An [80-column pane reported column 81](research/findings.md#f56) at pending wrap.
 
 Use `invalidate('resize')`, `invalidate('theme')` or `invalidate({mode: 2004})` as state changes. A session can suspend and resume. After `detach()`, `attach(nextTarget)` requires a new generation for a scoped target even if its dimensions are unchanged. `close()` releases this renderer’s interests. Keep the same coordinator across owners of a continuing input stream. Use a shared explicit scope for renderers observing the same client. For a physical ownership change retire all old interests through the coordinator. A new client cannot join an exchange still serving another scope. See the [handoff study](research/implementation/B5.md).

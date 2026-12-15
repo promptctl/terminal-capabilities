@@ -232,3 +232,15 @@ Collect the new-console mapping and direct console-server children even when no 
 ## Q07.1 · M07.2
 
 Use the [C1.1 writer comparison](implementation/C1.1.md) to test whether a description lookup and direct delivery can be distinguished. This corrects the pilot numbering under M16, which concerns dimensions. On the same local build, alternate an empty database and one compiled synthetic entry. Capture the exact tool versions. Expect only the installed lookup to describe colours and cursor addressing while the literal frame survives both. Reject loss of a writer control, compilation, bounded read or cleanup. Limit the conclusion to the PTY master.
+
+## Q05.2 · M05.2
+
+Pair each [named advertisement and styled patch](implementation/C2.md#c21--m052) on the same foreground path.
+
+## Q16.2 · M16.3
+
+Compare [reported coordinates and subsequent movement](implementation/C2.md#c24--m163) under origin, wrap and scrolling.
+
+## Q06.1 · M06.4
+
+Separate the [host budget and independent paint observations](implementation/C2.md#c25--m064) from forced deadline interleavings.

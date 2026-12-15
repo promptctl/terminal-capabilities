@@ -1,6 +1,7 @@
 import {capture, type Capture, type Target} from './evidence.js'
 import {catalogue} from './catalogue.js'
 import {linkDecision} from './links.js'
+import {underlineDecision} from './underline.js'
 import {colourDecision, independent} from './presentation.js'
 import {amend, details, type Correction, type Replacement} from './diagnostics.js'
 
@@ -8,6 +9,7 @@ type Catalogue = ReturnType<typeof catalogue>
 function decisions(input: Capture, rules: Catalogue) {
   return {
     hyperlink: linkDecision(input, rules),
+    'underline.curly': underlineDecision(input),
     colour: colourDecision(input),
     motion: independent(input, 'motion'),
     glyph: independent(input, 'glyph'),
@@ -19,6 +21,7 @@ type Decisions = ReturnType<typeof decisions>
 export type Advice = {[K in keyof Decisions]: Decisions[K]['advice']}
 function adviceOf(results: Decisions): Advice {
   return {hyperlink: results.hyperlink.advice, colour: results.colour.advice,
+    'underline.curly': results['underline.curly'].advice,
     motion: results.motion.advice, glyph: results.glyph.advice, 'input.raw': results['input.raw'].advice}
 }
 
