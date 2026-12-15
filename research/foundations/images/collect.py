@@ -1,10 +1,8 @@
 """One 8×8 RGB tile, placed at column 5 row 3 across four columns and two rows."""
 import asyncio
 import base64
-import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 import time
@@ -76,7 +74,9 @@ async def collect_arms(root, path, row, exchange):
         arm["replies"] = answer.replace(os.fsencode(root), b"<private>").hex()
         arm["placed"] = observe(root)
         if path == "tmux":
-            subprocess.run(["tmux", "-S", root / "tmux", "refresh-client", "-t", "study"],
+            client, = subprocess.check_output(["tmux", "-S", root / "tmux", "list-clients", "-F",
+                                               "#{client_name}"], text=True, timeout=3).splitlines()
+            subprocess.run(["tmux", "-S", root / "tmux", "refresh-client", "-t", client],
                            check=True, timeout=3)
         else:
             surface.control(root, "action", "clear_terminal", "scrollback", "active")
@@ -104,10 +104,11 @@ async def trial(root, path, row):
         await collect_arms(root, path, row, passthrough)
 
 
-def collect(root, path, row):
+def collect(root, path, row, *options):
     with surface.owner(row):
         asyncio.run(trial(root, path, row))
 
 
 if __name__ == "__main__":
-    surface.run("Q10.1", "M10.1", collect, ("direct", "ssh", "tmux"), timeout=35)
+    routes = ("tmux",) if "--pane-only" in sys.argv else ("direct", "ssh", "tmux")
+    surface.run("Q10.1", "M10.1", collect, routes, timeout=35)
