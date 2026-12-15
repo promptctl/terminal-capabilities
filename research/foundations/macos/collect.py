@@ -107,10 +107,13 @@ def activation(root, pid, row, route):
                 raise RuntimeError(f"lost private window: {front=} {hit=} {error=}")
             click = q.CGEventCreateMouseEvent(None, event, pos, q.kCGMouseButtonLeft)
             q.CGEventSetIntegerValueField(click, q.kCGMouseEventClickState, 1)
-            if route != "calibrate":
-                q.CGEventSetFlags(click, q.kCGEventFlagMaskShift)
+            q.CGEventSetFlags(click, 0 if route == "calibrate" else q.kCGEventFlagMaskShift)
             q.CGEventPost(q.kCGSessionEventTap, click)
             time.sleep(.08)
+        if route != "calibrate":
+            move = q.CGEventCreateMouseEvent(None, q.kCGEventMouseMoved, pos, q.kCGMouseButtonLeft)
+            q.CGEventSetFlags(move, 0)
+            q.CGEventPost(q.kCGSessionEventTap, move)
         if tuple(q.CGEventGetLocation(q.CGEventCreate(None))) == pos:
             q.CGWarpMouseCursorPosition(previous)
         time.sleep(.45)
