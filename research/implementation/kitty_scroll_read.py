@@ -1,4 +1,4 @@
-"""Compare typed acknowledgements, lexical text and calibrated image motion offline."""
+"""Compare typed acknowledgements, ordinary text and calibrated image motion offline."""
 import base64
 import json
 from pathlib import Path
@@ -13,10 +13,11 @@ REFERENCE = b"\x1b[H\x1b[48;2;0;240;32m          \x1b[0m"
 
 
 def placement(screen):
+    require("failure" not in screen, "missing stripe")
     w, h = stripe(screen, 80)
     x, y = screen["stripe"][:2]
     box, count = screen["box"], screen["pixels"]
-    require(screen["size"] == [80, 24] and y + 24*h <= screen["dimensions"][1], "viewport")
+    require(y + 24*h <= screen["dimensions"][1], "viewport")
     require(count >= 0 and (box is None) == (count == 0), "pixel data")
     if not count:
         return "absent"
@@ -33,8 +34,6 @@ def inspect(sample, data, cursor, lines, colour, image_id=None):
     require(450_000_000 <= sample["end_ns"] <= sample["observed_ns"], "response window")
     require(raw.count(cursor) == 1 and (raw.startswith(cursor) or raw.endswith(cursor)), "cursor")
     require(sample["lines"] == lines, "text movement or following output")
-    r, g, b = sample["marker"]
-    require((r - max(g, b) if colour[0] else b - max(r, g)) > 100, "stale frame")
     message = raw.replace(cursor, b"")
     if not message:
         return None
@@ -43,16 +42,36 @@ def inspect(sample, data, cursor, lines, colour, image_id=None):
     return match[2].decode()
 
 
+def series(row, key):
+    require(placement(row["blank"][key]) == "absent", "contaminated reference")
+    results = {}
+    for arm in ("normal", "quiet"):
+        states = results[arm] = {}
+        for phase in ("query", "placed", "scrolled", "deleted"):
+            screen = row[arm][phase][key]
+            states[phase] = placement(screen)
+            r, g, b = screen["marker"]
+            difference = r - max(g, b) if phase in ("query", "scrolled") else b - max(r, g)
+            require(difference > 100, f"stale frame at {arm} {phase}")
+        require(states["query"] == "absent", "uncleared surface")
+    require(results["normal"]["placed"] == "placed", "positive placement")
+    return results
+
+
 def read(record):
-    require((record["question"], record["method"]) == ("Q10.1", "M10.3c"), "wrong comparison")
+    require((record["question"], record["method"]) == ("Q10.1", "M10.3d"), "wrong comparison")
     (_, row), = children(record, ("direct",))
     require(reply(row["warmup"], b"\x1b[3;7H\x1b[6n") == b"\x1b[3;7R", "warmup")
     blank = row["blank"]
     require(bytes.fromhex(blank["sent"]) == REFERENCE and blank["lines"] == []
-            and placement(blank) == "absent" and 0 < blank["observed_ns"]
+            and 0 < blank["observed_ns"]
             and all(0 < t < min(4_000_000_000, blank["observed_ns"]) for t in blank["missing_ns"]),
             "blank reference")
 
+    for sample in (blank, *row["normal"].values(), *row["quiet"].values()):
+        require(sample["size"] == [80, 24], "viewport")
+        require(sample.get("end_ns", 0) < sample["kitty"]["elapsed_ns"] < sample["quartz"]["elapsed_ns"]
+                <= sample["observed_ns"], "observation order")
     red, blue = (255, 0, 0), (0, 0, 255)
     label, moved = [[7, "[tile]"]], [[6, "[tile]"]]
     tile = base64.b64encode(b"\xff\x00\xf0" * 64)
@@ -67,11 +86,16 @@ def read(record):
         inspect(steps["scrolled"], b"\x1b[S" + REFERENCE + b"\x1b[8;1H", b"\x1b[8;1R", moved, red)
         inspect(steps["deleted"], b"\x1b_Ga=d,d=I,i=73\x1b\\AFTER", b"\x1b[8;6R",
                 moved + [[8, "AFTER"]], blue)
-        states = {stage: placement(steps[stage]) for stage in ("query", "placed", "scrolled", "deleted")}
-        require(states["query"] == "absent", "uncleared surface")
-        results[name] = dict(query=query, transfer=transfer, states=states)
-    require(results["normal"]["states"]["placed"] == "placed", "positive placement")
-    return results
+        results[name] = dict(query=query, transfer=transfer)
+
+    surfaces = {}
+    for key in ("kitty", "quartz"):
+        try:
+            surfaces[key] = series(row, key)
+        except ValueError as error:
+            surfaces[key] = dict(excluded=str(error))
+    require(any("excluded" not in value for value in surfaces.values()), f"no calibrated surface {surfaces}")
+    return dict(replies=results, surfaces=surfaces)
 
 
 if __name__ == "__main__":

@@ -32,3 +32,40 @@ Run one private Kitty at a time. After each operation paint a witness cell in co
 [The isolated trial](../evidence/E73c.json) used [0766ae7](https://github.com/promptctl/terminal-capabilities/commit/0766ae7801f437307b8dc3b661f9ca25d5e4e76d). All eight text grids matched and no Quartz capture showed the requested row 15 marker. The marker stayed near the background (21, 34, 50). The [reader](kitty_scroll_read.py) rejected the first sample. This invalidates a claim of image absence based on those screenshots. Both PTY restoration and temporary-directory removal passed.
 
 Keep M10.3c's stimuli, controls and timing. Add a second raster observer to distinguish the rendered frame from the desktop capture. Use the signed build's `kitten @ screenshot` on the same private socket to save the active Kitty OS window as PNG in the private directory. Sample this first, remove it, then sample that process's single Quartz window. Calibrate each raster independently with the same thresholds. Require blank startup, each alternating witness and normal placement for a raster series. A failed witness or missing stripe withdraws that series only. Reject the comparison if neither observer passes. Keep both sets of measurements and report any disagreement. A valid private PNG without a valid Quartz series establishes the Kitty renderer's output only. The additional screenshot request may itself trigger a repaint.
+
+## Result · E73d
+
+[The isolated run](../evidence/E73d.json) with [this collector](https://github.com/promptctl/terminal-capabilities/commit/06265da30ffc5768daf56f6d49477f2352d5994e) passed both raster controls on Kitty 0.51.1, macOS 27.3 arm64 and Python 3.13.15. The startup stripe measured 19 × 35 pixels per cell. Both observers saw the correct red or blue witness at all eight steps.
+
+| Step | Normal image reply | With `q=2` | Both arms, both observers |
+| --- | --- | --- | --- |
+| Query ID 72 | OK | Silent | No tile, label on row 7 |
+| Display ID 73 | OK | Silent | 76 × 70 tile at row 3 column 5 |
+| Scroll up | No image sent | No image sent | Same size at row 2 column 5, label on row 6 |
+| Delete ID 73 | No image reply | No image reply | No tile, label on row 6 and `AFTER` on row 8 |
+
+The default image replies preceded the cursor replies. With suppression the later cursor replies still arrived. Both tiles moved up 35 pixels. The top of the bounding box moved from 71 to 36 in Kitty's PNG and from 135 to 100 in Quartz. Each retained 5,296 and 5,280 magenta-dominant pixels respectively during the move, then zero after deletion. The final cursor was at row 8 column 6. The child restored its PTY, the process exited cleanly and the temporary directory was removed.
+
+The query response identified a request. Paint followed a separate display command. Deliberate suppression produced the same observed movement and deletion without an image reply in the 450 ms window. Silence alone leaves support unknown. The private screenshot request could have induced a repaint. This run cannot establish unprompted repaint timing or scrolling through a pane. Animation, composition and Unicode placeholders require their own evidence.
+
+Replaying [E35a](../foundations/images/E35a.json) with [E35b](../foundations/images/E35b.json) reproduced F40's visible inline and shared-file tiles, missing-file `EBADF` and absent tile, retained placement after the scrollback action or pane refresh and resize, and cleared pixels after deletion. On the pane route the later cursor reply preceded the graphics reply. Local SSH shared the filesystem. Those observations leave file and shared-memory reachability on a different machine unresolved.
+
+### Offline reproduction
+
+From the repository root, no active terminal required. The [counterexamples](test_kitty_scroll.py) include a valid reply with a stationary image, a surviving tile despite current paint, a stale witness, foreign ID and a broken text scroll.
+
+```sh
+python3 -IB research/foundations/images/read.py research/foundations/images/E35a.json research/foundations/images/E35b.json
+python3 -B -m unittest discover -s research/foundations/images
+python3 -IB research/implementation/kitty_scroll_read.py research/evidence/E73d.json
+python3 -B -m unittest discover -s research/implementation -p 'test_kitty_scroll.py'
+```
+
+### Fresh collection
+
+Use the [F40 signed build and display permissions](../foundations/colour/study.md#reproduction), an idle display and no concurrent terminal trials. Choose a new file. The host harness also reads `tmux -V` for provenance. Only the new direct terminal receives the image.
+
+```sh
+uv run --no-project --python 3.13 --with pyobjc-framework-Quartz==13.1 --with pillow==13.0.0 python -IB research/implementation/kitty_scroll.py /Applications/kitty.app > fresh-kitty.json
+python3 -IB research/implementation/kitty_scroll_read.py fresh-kitty.json
+```
