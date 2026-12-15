@@ -368,3 +368,19 @@ In [E56a](evidence/E56a.json) the flag starting at column 80 yielded column 5 of
 ## F61
 
 [E57](evidence/E57.json) preserved the exact wrapped logical string in both xterm.js selections and both isolated copy events. Two characters absent from the primary font produced identical nonempty patches. Inserting a non-joiner changed the Arabic raster. [These comparisons](implementation/C4.md) leave glyph identity, shaping correctness, visual order and the system clipboard unverified.
+
+## F62
+
+In [E58b](evidence/E58b.json) the resized widget reported 80 × 21 before the writer moved from 64 × 16. The controlling PTY remained 37 × 11. The last occupied column was 80, the cursor reported 81, and multiplying 10 reported pixels per cell by 80 overstated the reported width of 768. [Keep the observers separate](implementation/geometry.md).
+
+## F63
+
+[E59](evidence/E59.json) returned to the main marker, original history, visible cursor and original position after normal and interrupted drawing. Omitting the exit left ALT on the active buffer even after showing the cursor. The [cell and native comparisons](implementation/C3.md) support checking both operations and the starting state before changing screens.
+
+## F64
+
+In [E60](evidence/E60.json), both kitty and a tmux pane returned 2026 reset before a frame and set during it. In each open screenshot the five-cell region was still uniform. In each subsequent closed screenshot 985 pixels differed from the dominant background. Compare [F22](#f22), where waiting inside a different host's update delayed progress. [Close independently](implementation/C3.md), and distinguish the observed reply from display timing.
+
+## F67
+
+In [E63](evidence/E63.json) the browser widget emitted focus-out as soon as reporting was enabled. Withholding both initial reports and leaving the original settings in place preserved all successor pastes. Filtering the focus events left the measured paste untouched. A reply-shaped substring in plain paste lacks the framing that protects it in bracketed paste. [Interpret it only with the input owner's context](implementation/C3.md).

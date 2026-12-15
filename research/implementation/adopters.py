@@ -30,6 +30,13 @@ if __name__ == '__main__':
                       result=json.loads(run.stdout), diagnostics=run.stderr.hex(), exit=run.returncode)
         if payload:
             record['audience'] = digest(audience)
+        else:
+            tool = Path(__file__).resolve().parents[1]/'display/adopt-grid.mjs'
+            outputs = [row['output'] for row in record['result']]
+            record['observer'] = digest(tool)
+            record['engine'] = json.loads((tool.parent / 'node_modules/@xterm/headless/package.json').read_bytes())['version']
+            record['screens'] = json.loads(subprocess.check_output([node, tool], timeout=5,
+                                             input=json.dumps(outputs).encode()))
         with (root / (key + '.json')).open('x') as stream:
             json.dump(record, stream, indent=2)
             stream.write('\n')

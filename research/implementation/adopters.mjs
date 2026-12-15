@@ -62,6 +62,9 @@ async function renderer(trial) {
   const picker = createSession(destination, h.owner)
   const question = {kind: 'mode', mode: 2004}
   const first = app.snapshot()
+  const output = []
+  const draw = (stage, data) => output.push({stage, hex: Buffer.from(data).toString('hex')})
+  draw('first', '\x1b[HREADY')
   h.timeline.push(['frame', 0, 'READY'])
   const summary = view => ({mode: planMode(view, 2004).action, depth: view.check('colour').action,
     style: view.check('underline.curly').action, lineColour: view.check('underline.colour').action,
@@ -69,6 +72,7 @@ async function renderer(trial) {
   const initial = summary(first)
   h.state.frameOpen = true
   const unsafe = app.probe(question)
+  draw('close', '\x1b[2;1HINPUT')
   h.timeline.push(['close', 0])
   h.state.frameOpen = false
   h.state.paired = trial !== 'disabled'
@@ -85,14 +89,17 @@ async function renderer(trial) {
   const revised = summary(app.snapshot())
   let failed = false
   if (revised.mode.kind === 'pair') {
+    draw('enter', '\x1b[?2004h')
     h.timeline.push(['enter', revised.mode.operation])
     try {
       if (trial === 'error') throw Error('render interrupted')
-      h.timeline.push(['redraw', 'READY'])
+      draw('redraw', '\x1b[2;1HPASTE')
+      h.timeline.push(['redraw', 'PASTE'])
     } catch (e) {
       if (e.message !== 'render interrupted') throw e
       failed = true
     } finally {
+      draw('release', '\x1b[?2004l')
       h.timeline.push(['release', revised.mode.finally])
       app.invalidate({mode: 2004})
     }
@@ -103,7 +110,13 @@ async function renderer(trial) {
   const resumed = summary(app.snapshot())
   picker.close()
   app.close()
-  return {trial, initial, revised, resumed, failed, results, ...h.finish()}
+  const result = h.finish()
+  // The renderer parses released application input, including a possible unclaimed escape sequence.
+  const events = Buffer.from(result.bytes, 'hex').toString()
+    .split(/(\x1b\[200~[\s\S]*?\x1b\[201~|\x1b\[\?\d+;\d+\$y)/).filter(Boolean)
+    .map(text => text.startsWith('\x1b[200~') ? {paste: text.slice(6, -6)}
+      : text.startsWith('\x1b') ? {unhandled: text} : {text})
+  return {trial, initial, revised, resumed, failed, output, events, results, ...result}
 }
 
 async function server(clients) {
