@@ -1,3 +1,5 @@
+import type {Build} from './versions.js'
+
 const operations = ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw'] as const
 export type Operation = typeof operations[number]
 export type Scope = Readonly<{target: string; generation: number; recipient: string}>
@@ -33,6 +35,10 @@ export type Target = Readonly<{
   role?: typeof roles[number]
   overlap?: typeof overlaps[number]
   formatter?: Readonly<Formatter>
+  build?: Build
+  path?: 'direct' | 'unknown' | Readonly<{blockedAt: number}>
+  activation?: 'exact' | 'unknown' | 'unsafe'
+  links?: 'always' | 'never' | 'auto'
 } & ({scope: Scope; observations?: readonly Observation[]} | {scope?: never; observations?: never})>
 
 // [LAW:parse-dont-validate] Turn untrusted JavaScript inputs into owned, immutable facts.
@@ -65,10 +71,34 @@ function copyObservation({scope, source, operation, kind, when, value}: Observat
   throw new TypeError('Invalid observation value or phase')
 }
 
+function copyBuild(build: Build) {
+  const {product, version, binary, variant = 'upstream'} = build
+  if (!['alacritty', 'tmux', 'vte', 'wezterm', 'xterm.js'].includes(product) ||
+    !['upstream', 'fork', 'backport', 'unknown'].includes(variant) ||
+    (version !== undefined && typeof version !== 'string') ||
+    (binary !== undefined && typeof binary !== 'string')) throw new TypeError('Invalid build')
+  return Object.freeze({product, variant, ...(version === undefined ? {} : {version}),
+    ...(binary === undefined ? {} : {binary})})
+}
+
+// [LAW:domain-language] F32 shows why a layer hint defeats the ordinary direct-writer assumption.
+function pathOf(path: Target['path'], env: Environment) {
+  if (path === undefined) {
+    const layered = env.TMUX !== undefined || env.STY !== undefined || /^(tmux|screen)(-|$)/.test(env.TERM ?? '')
+    return layered ? 'unknown' : 'direct'
+  }
+  if (path === 'direct' || path === 'unknown') return path
+  if (!Number.isSafeInteger(path.blockedAt) || path.blockedAt < 0) throw new TypeError('Invalid blocking hop')
+  return Object.freeze({blockedAt: path.blockedAt})
+}
+
 // [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
 export function capture(target: Target) {
   const {output, env, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
   const {kind, isTTY} = output
+  const {links, activation = 'unknown', build} = target
+  if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
+  if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
   if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
   if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
   if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
@@ -91,6 +121,7 @@ export function capture(target: Target) {
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,
     output: Object.freeze({kind, isTTY}),
+    build: build && copyBuild(build), activation, links, path: pathOf(target.path, selected),
     role, overlap, formatter: Object.freeze(transforms),
     env: Object.freeze(selected) as Environment,
     observations: Object.freeze((observations ?? []).map(copyObservation))

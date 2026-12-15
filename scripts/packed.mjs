@@ -40,6 +40,11 @@ try {
   node(root, resolve('node_modules/typescript/bin/tsc'), '--module', 'NodeNext', '--lib', 'ES2022',
     '--strict', '--exactOptionalPropertyTypes', 'consumer.mts')
   assert.equal(node(root, 'consumer.mjs'), '')
+  if (process.argv[2] === '--writers') {
+    writeFileSync(join(root, 'writer.mjs'), readFileSync('research/implementation/writer.mjs'))
+    execFileSync('python3', ['-IB', resolve('research/implementation/writers.py'), process.execPath,
+      process.version, sha256, pkg.version, resolve(process.argv[3])], {cwd: root, stdio: 'inherit'})
+  }
   const chrome = await browserCheck(modules)
   console.log(JSON.stringify({version: pkg.version, node: process.version, chrome, sha256, modules: [...modules.keys()]}))
 } finally {

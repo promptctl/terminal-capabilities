@@ -1,0 +1,341 @@
+{
+  "question": "Q04.1",
+  "method": "M04.2",
+  "utc": "2026-12-15T04:44:01.991509+00:00",
+  "node": "v26.15.0",
+  "package": "0.4.0",
+  "sha256": "b59076ddb2edc654396a63fce37a238c3bec30fea10b6eae3a5581032078f3ec",
+  "recorder_sha256": "aa22b06fe90c96c0d225b772d309dd387b82a95c58cf5eaa4672135b648cc6ac",
+  "child_sha256": "4d188257b6c9600caab2bd896a67f6f8a3d7b49d8932be6961fc0318a2c83090",
+  "platform": "darwin",
+  "trials": [
+    {
+      "importNs": 2886417,
+      "iterations": 1000,
+      "writers": [
+        {
+          "tty": true,
+          "link": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "firstNs": 1145333,
+          "repeatedNs": 82416,
+          "channel": "pty",
+          "hex": "5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d2068747470733a2f2f6578616d706c652e6f72672f7374756479"
+        },
+        {
+          "tty": true,
+          "link": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "firstNs": 115584,
+          "repeatedNs": 30625,
+          "channel": "pty",
+          "hex": "5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d2068747470733a2f2f6578616d706c652e6f72672f7374756479"
+        }
+      ]
+    },
+    {
+      "importNs": 3050291,
+      "iterations": 1000,
+      "writers": [
+        {
+          "tty": true,
+          "link": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "firstNs": 1209125,
+          "repeatedNs": 88917,
+          "channel": "pty",
+          "hex": "5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d2068747470733a2f2f6578616d706c652e6f72672f7374756479"
+        },
+        {
+          "tty": false,
+          "link": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "sink.redirected",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "fallback",
+              "cause": "sink.redirected",
+              "text": "plain-url"
+            }
+          },
+          "firstNs": 118208,
+          "repeatedNs": 33500,
+          "channel": "pipe",
+          "hex": "5b74686572655d2068747470733a2f2f6578616d706c652e6f72672f7374756479"
+        }
+      ]
+    },
+    {
+      "importNs": 3326541,
+      "iterations": 1000,
+      "writers": [
+        {
+          "tty": false,
+          "link": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "sink.redirected",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "fallback",
+              "cause": "sink.redirected",
+              "text": "plain-url"
+            }
+          },
+          "firstNs": 1160417,
+          "repeatedNs": 94333,
+          "channel": "pipe",
+          "hex": "5b74686572655d2068747470733a2f2f6578616d706c652e6f72672f7374756479"
+        },
+        {
+          "tty": true,
+          "link": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "firstNs": 151375,
+          "repeatedNs": 32208,
+          "channel": "pty",
+          "hex": "5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d2068747470733a2f2f6578616d706c652e6f72672f7374756479"
+        }
+      ]
+    },
+    {
+      "importNs": 2810583,
+      "iterations": 1000,
+      "writers": [
+        {
+          "tty": false,
+          "link": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "sink.redirected",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "fallback",
+              "cause": "sink.redirected",
+              "text": "plain-url"
+            }
+          },
+          "firstNs": 1235000,
+          "repeatedNs": 91667,
+          "channel": "pipe",
+          "hex": "5b74686572655d2068747470733a2f2f6578616d706c652e6f72672f7374756479"
+        },
+        {
+          "tty": false,
+          "link": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "sink.redirected",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "fallback",
+              "cause": "sink.redirected",
+              "text": "plain-url"
+            }
+          },
+          "firstNs": 117292,
+          "repeatedNs": 33167,
+          "channel": "pipe",
+          "hex": "5b74686572655d2068747470733a2f2f6578616d706c652e6f72672f7374756479"
+        }
+      ]
+    }
+  ]
+}

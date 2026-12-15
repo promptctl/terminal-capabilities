@@ -11,3 +11,9 @@ const parser = catalogue().lookup({product: 'alacritty', version: '0.11.0'}, 'os
 if (parser.inferred !== 'supported' || parser.matches[0]?.citation.finding !== 'F07') {
   throw new Error('Expected a sourced parser claim')
 }
+
+import {check, snapshot} from 'terminal-capabilities'
+const target = {output: {isTTY: true}, env: {TERM_PROGRAM: 'Alacritty', TERM_PROGRAM_VERSION: '0.11.0'}}
+const link = check('hyperlink', target)
+if (link.action.kind !== 'use' || link.action.encoding !== 'osc8' ||
+    snapshot(target).check('hyperlink').action.text !== 'include-url') throw Error('Installed link advice')

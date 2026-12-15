@@ -24,6 +24,7 @@ INDEX = {
     "F02": (["Q02.1"], ["E04", "E08"], "Link fallback · keep the destination when activation is uncertain"),
     "F03": (["Q03.1"], ["E04", "E08"], "Editor diagnostics · check inverse as well as underline"),
     "F04": (["Q04.1"], ["E05"], "CLI policy · evaluate each operation per writer"),
+    "F42": (["Q04.1"], ["E37b"], "Installed CLI · compare link advice with the bytes on each writer"),
     "F05": (["Q05.1"], ["E06", "E07"], "Input owners · distinguish reset, unrecognised and silent"),
     "F06": (["Q06.1"], ["E11", "E12"], "Input owners · check attribution before reusing a reply shape"),
     "F07": (["Q07.1"], ["E09"], "Version catalogue · verify the installed build separately"),
