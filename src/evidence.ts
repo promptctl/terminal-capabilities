@@ -55,7 +55,7 @@ export function copyScope({target, generation, recipient}: Scope): Scope {
   return Object.freeze({target, generation, recipient})
 }
 
-function copyObservation({scope, source, operation, kind, when, value}: Observation): Observation {
+export function copyObservation({scope, source, operation, kind, when, value}: Observation): Observation {
   const subject = {scope: copyScope(scope), operation, source}
   if (!sources.includes(source) || !operations.includes(operation)) throw new TypeError('Observation needs an operation and source')
   switch (kind) {

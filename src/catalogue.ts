@@ -20,7 +20,7 @@ function compatible(a: Conditions, b: Conditions): boolean {
 }
 
 // [LAW:parse-dont-validate] Freeze the normalized point and its provenance together.
-function compile(rule: Rule) {
+function compile(rule: Rule, extensionIndex?: number) {
   const {id, product, feature, version, citation, supported} = rule
   const token = parseVersion(product, version).exact
   if (!id?.trim() || !token || typeof supported !== 'boolean' || !feature) {
@@ -36,7 +36,7 @@ function compile(rule: Rule) {
       throw new TypeError('Invalid condition ' + key)
     }
   }
-  return Object.freeze({id, product, feature, version: token, supported,
+  return Object.freeze({id, product, feature, version: token, supported, extensionIndex,
     citation: Object.freeze({finding, question, method, evidence}), conditions: Object.freeze(filters)})
 }
 
@@ -66,7 +66,8 @@ function measured(subject: Subject, feature: Feature, observation: Measurement) 
 export function catalogue(extension?: Extension, withdrawn: readonly string[] = []) {
   const additions = extension ? extensions(extension) : []
   const rules: ReturnType<typeof compile>[] = []
-  for (const rule of [...published(), ...additions].map(compile)) {
+  const builtins = published().map(rule => compile(rule))
+  for (const rule of [...builtins, ...additions.map((rule, index) => compile(rule, index))]) {
     for (const earlier of rules) {
       if (earlier.id === rule.id) throw new TypeError('Duplicate rule ' + rule.id)
       if (earlier.product === rule.product && earlier.version === rule.version &&

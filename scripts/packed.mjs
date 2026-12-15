@@ -40,14 +40,15 @@ try {
   node(root, resolve('node_modules/typescript/bin/tsc'), '--module', 'NodeNext', '--lib', 'ES2022',
     '--strict', '--exactOptionalPropertyTypes', 'consumer.mts')
   assert.equal(node(root, 'consumer.mjs'), '')
-  if (process.argv[2]) {
-    const instrument = new Map([['--writers', 'writer'], ['--pipes', 'pipe']]).get(process.argv[2])
-    if (!instrument || !process.argv[3]) throw new Error('Expected --writers or --pipes and a new output path')
-    const child = instrument + '.mjs'
-    const recorder = instrument === 'writer' ? 'writers.py' : 'pipe.py'
+  // [LAW:verifiable-goals] Multiple comparisons can share one installed archive and hash.
+  const instruments = new Map([['--writers', ['writer.mjs', 'writers.py']], ['--pipes', ['pipe.mjs', 'pipe.py']]])
+  for (let i = 2; i < process.argv.length; i += 2) {
+    const instrument = instruments.get(process.argv[i])
+    if (!instrument || !process.argv[i + 1]) throw new Error('Expected --writers or --pipes and a new output path')
+    const [child, recorder] = instrument
     writeFileSync(join(root, child), readFileSync(join('research/implementation', child)))
     execFileSync('python3', ['-IB', resolve('research/implementation', recorder), process.execPath,
-      process.version, sha256, pkg.version, resolve(process.argv[3])], {cwd: root, stdio: 'inherit'})
+      process.version, sha256, pkg.version, resolve(process.argv[i + 1])], {cwd: root, stdio: 'inherit'})
   }
   const chrome = await browserCheck(modules)
   console.log(JSON.stringify({version: pkg.version, node: process.version, chrome, sha256, modules: [...modules.keys()]}))

@@ -44,7 +44,7 @@ export function colourDecision(input: Capture) {
   const action = blocks.length
     ? Object.freeze({kind: 'fallback', text: 'plain', cause: lead.rule} as const)
     : Object.freeze({kind: 'use', encoding, forced} as const)
-  return Object.freeze({operation: 'colour' as const, support, inferred, requested, source, reasons, action})
+  return {facts, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, reasons, action})}
 }
 
 type Independent = 'motion' | 'input.raw' | 'glyph'
@@ -85,5 +85,5 @@ export function independent<K extends Independent>(input: Capture, operation: K)
     : operation === 'glyph'
       ? Object.freeze({kind: 'use', encoding: 'unicode', fallback: 'ascii'} as const)
       : Object.freeze({kind: 'use', encoding: operation} as const)
-  return Object.freeze({operation, support, reasons, action})
+  return {facts, advice: Object.freeze({operation, support, reasons, action})}
 }

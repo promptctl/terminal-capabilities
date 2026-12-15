@@ -24,3 +24,12 @@ if (colour.action.kind !== 'use' || colour.action.encoding !== 'rgb' || colour.i
   throw Error('Forced output should preserve uncertainty')
 }
 if (diagnostic.check('motion').action.kind !== 'fallback') throw Error('Independent motion')
+
+const scope = {target: 'stderr', recipient: 'view', generation: 1}
+const observation = {scope, source: 'host', operation: 'hyperlink', when: 'before',
+  kind: 'support', value: false} as const
+const initial = snapshot({output: {isTTY: true}, scope, observations: [observation]})
+const corrected = initial.correct(0, {...observation, value: true})
+const report = corrected.explain('hyperlink')
+if (report.original.action.kind !== 'fallback' || report.advice !== corrected.check('hyperlink') ||
+    report.advice.action.kind !== 'use') throw Error('Corrected report')
