@@ -107,7 +107,7 @@ public static class NativeHost
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
     static extern bool CreateProcessW(string app, StringBuilder command, IntPtr procAttr, IntPtr threadAttr, bool inherit,
         uint flags, IntPtr env, string cwd, ref STARTUPINFOEX startup, out PROCESS_INFORMATION process);
-    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    [DllImport("kernel32.dll", EntryPoint = "CreateProcessW", SetLastError = true, CharSet = CharSet.Unicode)]
     static extern bool CreateProcessSimpleW(string app, StringBuilder command, IntPtr procAttr, IntPtr threadAttr, bool inherit,
         uint flags, IntPtr env, string cwd, ref STARTUPINFO startup, out PROCESS_INFORMATION process);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool GetExitCodeProcess(IntPtr process, out uint code);
@@ -314,10 +314,20 @@ public static class NativeHost
         bool injectOk = WriteConsoleInputW(input, key, 1, out injected);
         var received = new INPUT_RECORD[1];
         uint receivedCount = 0;
-        bool receiveOk = injectOk && ReadConsoleInputW(input, received, 1, out receivedCount);
+        bool receiveOk = false;
+        bool matchingEvent = false;
+        var inputDeadline = Stopwatch.GetTimestamp() + Stopwatch.Frequency;
+        while (injectOk && Stopwatch.GetTimestamp() < inputDeadline && !matchingEvent) {
+            uint waited = WaitForSingleObject(input, 50);
+            if (waited != WAIT_OBJECT_0) continue;
+            if (!ReadConsoleInputW(input, received, 1, out receivedCount) || receivedCount != 1) break;
+            receiveOk = true;
+            matchingEvent = received[0].EventType == KEY_EVENT && received[0].Event.KeyEvent.bKeyDown && received[0].Event.KeyEvent.UnicodeChar == 'x';
+        }
         result["input_events"] = new Dictionary<string, object> {
-            ["status"] = injectOk && receiveOk && receivedCount == 1 && received[0].Event.KeyEvent.UnicodeChar == 'x' ? "observed" : "failed_setup",
-            ["stimulus_hex"] = "78", ["response_hex"] = receiveOk && receivedCount == 1 ? ((int)received[0].Event.KeyEvent.UnicodeChar).ToString("x2") : "",
+            ["status"] = injectOk && matchingEvent ? "observed" : "failed_setup",
+            ["stimulus_hex"] = "78", ["response_hex"] = matchingEvent ? "78" : "",
+            ["nonmatching_events_skipped"] = receiveOk && !matchingEvent,
             ["synthetic_console_api_event"] = true
         };
 
@@ -678,9 +688,9 @@ public static class NativeHost
                     exited = true;
                     GetExitCodeProcess(process.hProcess, out exitCode);
                     // Drain any bytes written before the child exited.
-                    uint available;
-                    if (PeekNamedPipe(outputRead, IntPtr.Zero, 0, IntPtr.Zero, out available, IntPtr.Zero) && available > 0) {
-                        byte[] buffer = new byte[(int)Math.Min(available, 65536u)]; uint got;
+                    uint availableAfterExit;
+                    if (PeekNamedPipe(outputRead, IntPtr.Zero, 0, IntPtr.Zero, out availableAfterExit, IntPtr.Zero) && availableAfterExit > 0) {
+                        byte[] buffer = new byte[(int)Math.Min(availableAfterExit, 65536u)]; uint got;
                         if (ReadFile(outputRead, buffer, (uint)buffer.Length, out got, IntPtr.Zero) && got > 0) allBytes.Write(buffer, 0, (int)got);
                     }
                     break;
