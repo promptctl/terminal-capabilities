@@ -260,3 +260,23 @@ Compare [the two edges](implementation/C4.md#c43--m091) on the named recipient g
 ## Q09.2 · M09.2
 
 Use [matched browser selections](implementation/C4.md#c44--m092) and the text copied by the widget independently of raster evidence.
+
+## Q10.1 · M10.2
+
+Compare [Sixel delivery and independent raster controls](implementation/C5.md) through scroll and resize.
+
+## Q10.1 · M10.3
+
+Compare [Kitty placement and acknowledgement](implementation/C5.md) during scrolling and deletion with F40.
+
+## Q10.1 · M10.4
+
+Measure [inline display, multipart and a private transfer sink](implementation/C5.md).
+
+## Q11.1 · M11.2
+
+Check [tmux copy policy](implementation/C7.md) on a private client.
+
+## Q11.1 · M11.3
+
+Compare [clipboard outcomes](implementation/C7.md) in a memory-only receiver with independent directional grants.
