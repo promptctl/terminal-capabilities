@@ -56,6 +56,12 @@ class Editor(unittest.TestCase):
         data["empty"]["raster"]["count"] = 3248
         self.assertNotIn("provider", read(data))
 
+    def test_early_reply_does_not_replace_a_full_read_window(self):
+        data = record()
+        data["child"]["sizes"][0]["elapsed_ns"] = 1
+        with self.assertRaisesRegex(ValueError, "unpaired read"):
+            read(data)
+
     def test_click_windows_and_positive(self):
         data = record()
         data["editor"]["callbacks"][0]["name"] = "A"

@@ -49,7 +49,9 @@ def clicks(record):
         observations[name] = events[cursor:end]
         cursor = end
     require(cursor == len(events), "unassigned callback")
-    expected = lambda name: [dict(name=name, start=1, length=5)]
+    def expected(name):
+        return [dict(name=name, start=1, length=5)]
+
     if observations["positive"] != expected(before):
         return dict(incomplete="no first provider positive", events=observations)
     return dict(events=observations, new_positive=any(
@@ -70,15 +72,19 @@ def read(record):
     first, second = child["sizes"]
     samples = []
     for name, sample in zip(("first", "second"), (first, second), strict=True):
+        # [LAW:verifiable-goals] Cover the entire read window so a second reply cannot disappear.
         require(sample["foreground"] and sample["grid"] == sample["final"] and
                 sample["sent"] == len(REQUEST) and sample["elapsed_ns"] >= 500_000_000, "unpaired read")
         view = record[name]
+        require(all(n > 0 for n in (*sample["grid"], *view["css"])) and
+                sample["grid"][0] >= 28 and sample["grid"][1] >= 4, "insufficient geometry")
         samples.append(dict(grid=sample["grid"], css=view["css"], cpr=sample["reply"],
                             marker=marker(view["raster"], sample["grid"])))
     result = dict(sizes=samples)
     empty = record["empty"]
     # [LAW:verifiable-goals] Preserve the resize evidence if pointer attribution fails.
     if (empty["css"] != record["first"]["css"] or empty["raster"]["count"] or empty["raster"]["bounds"]
+            or any(empty["raster"][k] != record["first"]["raster"][k] for k in ("width", "height"))
             or not all(s["marker"] and s["cpr"] == "1b5b333b3752" for s in samples)):
         return dict(result, incomplete="missing stripe or cursor control")
     left, centre, right = record["hover"]
