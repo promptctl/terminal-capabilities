@@ -96,3 +96,17 @@ test('no write, query, timer or subscription even when evidence is missing', t =
   assert.equal(advise({output}).action.text, 'plain-url')
   assert.equal(advise({output, env}).action.kind, 'use')
 })
+
+test('explicit force is visible even on a supported endpoint behind an uncertain path', () => {
+  const result = advise({...widget, path: 'unknown', activation: 'exact', links: 'always'})
+  assert.equal(result.action.forced, true)
+  assert.equal(result.action.text, 'include-url')
+  assert.ok(result.reasons.some(r => r.rule === 'path.unknown'))
+})
+
+test('a declared fork defeats the upstream environment inference', () => {
+  assert.ok(advise(direct).reasons.some(r => r.rule === 'identity.environment-hint'))
+  const fork = advise({...direct, build: {product: 'alacritty', version: '0.11.0', variant: 'fork'}})
+  assert.equal(fork.support, 'unknown')
+  assert.equal(fork.action.kind, 'fallback')
+})

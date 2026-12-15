@@ -81,6 +81,7 @@ function copyBuild(build: Build) {
     ...(binary === undefined ? {} : {binary})})
 }
 
+// [LAW:domain-language] F32 shows why a layer hint defeats the ordinary direct-writer assumption.
 function pathOf(path: Target['path'], env: Environment) {
   if (path === undefined) {
     const layered = env.TMUX !== undefined || env.STY !== undefined || /^(tmux|screen)(-|$)/.test(env.TERM ?? '')

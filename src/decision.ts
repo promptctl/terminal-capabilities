@@ -1,5 +1,6 @@
 import {assess, reason, type Capture, type Operation, type Reason} from './evidence.js'
 
+// [LAW:one-source-of-truth] A declared writer kind is more specific than its TTY hint.
 export function display(input: Capture) {
   const {kind, isTTY} = input.output
   return kind === 'browser' || kind === 'tty' || (!kind && isTTY === true)

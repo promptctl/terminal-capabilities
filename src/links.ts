@@ -7,6 +7,7 @@ type Fallback = Readonly<{kind: 'fallback'; text: 'plain-url' | 'reroute'; cause
 type Use = Readonly<{
   kind: 'use'
   encoding: 'osc8'
+  forced?: true
   route: readonly [Readonly<{kind: 'native'; at: 0}>]
   text: 'include-url' | 'linked-label'
 }>
@@ -21,6 +22,7 @@ export type LinkAdvice = Readonly<{
   | {support: 'conflict' | 'unsupported'; action: Fallback}
 )>
 
+// [LAW:effects-at-boundaries] A caller declaration supersedes inherited process hints.
 function identity(input: Capture): Build | undefined {
   if (input.build) return input.build
   const {TERM_PROGRAM: name, TERM_PROGRAM_VERSION: version} = input.env
@@ -36,6 +38,7 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   const parser = build && rules.lookup(build, 'osc8.parser')
   const support: Support = facts.support === 'unknown' ? parser?.inferred ?? 'unknown' : facts.support
   const preferences = active.filter(x => x.kind === 'preference')
+  // [LAW:single-enforcer] Explicit intent can cross uncertainty, never denial or a shared sink.
   const preference = input.links ?? (preferences.some(p => p.value === 'never') ? 'never'
     : preferences.some(p => p.value === 'always') ? 'always' : 'auto')
   const forced = preference === 'always'
@@ -49,7 +52,8 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   }
   const lead = blocks[0] ?? reason(forced ? 'links.forced' : 'links.available')
   const reasons: Reasons<string> = Object.freeze([lead, ...blocks.slice(1), ...facts.reasons,
-    ...(parser ? [reason('parser.' + parser.inferred)] : []),
+    ...(parser ? [reason(input.build ? 'identity.declared' : 'identity.environment-hint'),
+      reason('parser.' + parser.inferred)] : []),
     ...(forced && input.path === 'unknown' ? [reason('path.unknown')] : []),
     ...(input.activation === 'unsafe' ? [] : [reason('activation.' + input.activation)])] as const)
   const base = {operation: 'hyperlink', preference, reasons} as const
@@ -62,7 +66,7 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
     const route = Object.freeze([Object.freeze({kind: 'native', at: 0} as const)] as const)
     const action: Use = Object.freeze({kind: 'use', encoding: 'osc8', route,
       text: input.activation === 'exact' && input.path === 'direct' ? 'linked-label' : 'include-url'})
-    if (support === 'unknown') return {...base, support, action: Object.freeze({...action, forced: true})}
+    if (support === 'unknown' || forced) return {...base, support, action: Object.freeze({...action, forced: true})}
     return {...base, support, action}
   }
   return {advice: Object.freeze(decide()), parser, facts}
