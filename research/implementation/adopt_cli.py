@@ -54,7 +54,7 @@ if __name__ == '__main__':
     cases = json.loads(field.read_bytes())['cases']
     record = dict(question="Q20.1", method="M20.2", utc=datetime.now(timezone.utc).isoformat(),
                   package=package, sha256=sha, node=version, python=platform.python_version(), system=platform.platform(),
-                  recorder=digest(HERE), logger=digest("adopt-cli.mjs"), grid=digest(GRID), source=digest(field),
+                  recorder=digest(HERE), logger=digest(Path("adopt-cli.mjs")), grid=digest(GRID), source=digest(field),
                   helper=digest(ROOT/'npm_field.py'), observer=digest(ROOT/'display/adopt-grid.mjs'), engine=json.loads((ROOT/'display/node_modules/@xterm/headless/package.json').read_bytes())['version'])
     record["trials"] = [run(node, cases['pipes/'+name]['request']['manifest'], route)
                         for name in ['clean', 'missing'] for route in ['split', 'reverse', 'pipes', 'ci', 'pager', 'merged']]
