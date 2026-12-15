@@ -57,7 +57,7 @@ export function createSession(target: Target, owner?: InputOwner) {
   let generation = base.input.scope?.generation ?? 0
   let status: Status = 'attached'
   const readings = new Map<string, Reading>()
-  type Interest = {query: Query; subject: string; retire?: () => void}
+  type Interest = {query: Query; retire?: () => void}
   const pending = new Set<Interest>()
 
   function retireWhere(affected: (query: Query) => boolean) {
@@ -84,8 +84,9 @@ export function createSession(target: Target, owner?: InputOwner) {
     }
     const saved = copy(reply)
     const key = slot(saved, at)
-    if (source !== 'probe' && at === 0) retireWhere(query => slot(query, 0) === key)
+    // [LAW:no-ambient-temporal-coupling] Commit before invoking cleanup that can change the attachment.
     readings.set(key, Object.freeze({at, generation, source, reply: saved}))
+    if (source !== 'probe' && at === 0) retireWhere(query => slot(query, 0) === key)
   }
 
   async function probe(query: Query, options?: ProbeOptions) {
@@ -95,12 +96,14 @@ export function createSession(target: Target, owner?: InputOwner) {
       return Object.freeze({outcome, applied: false, snapshot: view()})
     }
     // [LAW:no-ambient-temporal-coupling] Retirement can happen after acceptance but before this continuation.
-    const scope = base.input.scope
-    const subject = JSON.stringify([scope?.target, generation, scope?.recipient])
-    const entry: Interest = {query: Object.freeze({...query}), subject}
+    const subject = base.input.scope ?? generation
+    const entry: Interest = {query: Object.freeze({...query})}
     pending.add(entry)
     try {
-      const outcome = await owner.probe(entry.query, options, entry)
+      const outcome = await owner.subscribe(entry.query, options, subject, retire => {
+        entry.retire = retire
+        return pending.has(entry)
+      })
       const applied = pending.has(entry) && outcome.kind === 'reply' && outcome.origin === 'ordered'
       if (applied) remember(outcome.reply, 'probe', 0)
       return Object.freeze({outcome, applied, snapshot: view()})
@@ -109,6 +112,7 @@ export function createSession(target: Target, owner?: InputOwner) {
     }
   }
 
+  // [LAW:single-enforcer] Readings and pending requests expire under the same change predicate.
   function invalidate(change: Change) {
     const affects = (q: Query) => change === 'resize' ? q.kind === 'cursor'
       : change === 'theme' ? q.kind === 'colour' : q.kind === 'mode' && q.mode === change.mode
@@ -121,19 +125,21 @@ export function createSession(target: Target, owner?: InputOwner) {
     if (status === 'closed') return
     status = next
     readings.clear()
-    retireWhere(() => true)
     if (next !== 'suspended') base = snapshot({output: {}})
+    retireWhere(() => true)
   }
 
+  // [LAW:no-ambient-temporal-coupling] Same-size replacement still needs a fresh generation.
   function attach(next: Target) {
     if (status === 'closed') throw new Error('Session is closed')
     const fresh = snapshot(next)
     const nextGeneration = fresh.input.scope?.generation ?? generation + 1
     if (!Number.isSafeInteger(nextGeneration) || nextGeneration <= generation) throw new RangeError('Attachment needs a fresh generation')
-    leave('detached')
+    readings.clear()
     generation = nextGeneration
     base = fresh
     status = 'attached'
+    retireWhere(() => true)
   }
   return Object.freeze({snapshot: view, probe, invalidate, attach,
     declare(reply: Reply, at = 0) { remember(reply, 'declared', at) },

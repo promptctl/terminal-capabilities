@@ -186,3 +186,27 @@ test('an invalid declaration cannot overwrite a valid reading or cancel the live
   assert.equal((await request).applied, true)
   h.clean()
 })
+
+test('host cleanup can synchronously replace the attachment while an observation retires a claim', async () => {
+  const h = fixture(false), session = createSession(target, h.coordinator)
+  const claim = h.host.claim
+  h.host.claim = offer => {
+    const release = claim(offer)
+    return () => { release(); session.attach(next) }
+  }
+  const request = session.probe(mode)
+  session.declare({...mode, status: 'set'})
+  assert.equal((await request).outcome.kind, 'retired')
+  assert.equal(session.snapshot().generation, 2)
+  assert.equal(session.snapshot().read(mode), undefined)
+  h.clean()
+})
+
+test('a client switch inside preflight cannot emit a request for the retired renderer', async () => {
+  const h = fixture(false), session = createSession(target, h.coordinator)
+  const inspect = h.host.inspect
+  h.host.inspect = () => { session.attach(next); return inspect() }
+  assert.equal((await session.probe(mode)).outcome.kind, 'retired')
+  assert.deepEqual(h.writes, [])
+  h.clean()
+})

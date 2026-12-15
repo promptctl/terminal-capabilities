@@ -1,3 +1,4 @@
+import {sameScope, type Scope} from './evidence.js'
 import type {Offer} from './framer.js'
 import {parseReply, replyKey, type Query, type Reply} from './replies.js'
 
@@ -34,10 +35,17 @@ type Decision =
 export type ProbeResult = Readonly<Decision & {key: string; possibleLateReply: boolean; cleanupFailed?: true}>
 
 type Subscriber = {deadline: number; finish: (result: ProbeResult) => void; cleanup: Cleanup[]}
+// [LAW:domain-language] An unscoped session still has a generation. A bare probe has neither.
+type Subject = Scope | number | undefined
+
+function sameSubject(a: Subject, b: Subject) {
+  return typeof a === 'object' && typeof b === 'object' ? sameScope(a, b) : a === b
+}
+
 type Exchange = {
   key: string
   phase: 'queued' | 'started'
-  subject: string
+  subject: Subject
   joinable: boolean
   ordered: boolean
   subscribers: Set<Subscriber>
@@ -159,7 +167,7 @@ export function createCoordinator(host: ProbeHost) {
     }
   }
 
-  function probe(request: Query, options: ProbeOptions = {}, interest?: {subject: string; retire?: Cleanup}): Promise<ProbeResult> {
+  function subscribe(request: Query, options: ProbeOptions = {}, subject?: Subject, register?: (retire: Cleanup) => boolean): Promise<ProbeResult> {
     const query = Object.freeze({...request})
     const key = replyKey(query)
     const {timeoutMs = 200, signal} = options
@@ -174,8 +182,7 @@ export function createCoordinator(host: ProbeHost) {
     if (unresolved.has(key)) return immediate({kind: 'skipped', reason: 'unresolved-reply'})
     const deadline = host.now() + timeoutMs
     const existing = active.get(key)
-    const subject = interest?.subject ?? ''
-    if (existing && (!existing.joinable || existing.subject !== subject)) {
+    if (existing && (!existing.joinable || !sameSubject(existing.subject, subject))) {
       return immediate({kind: 'skipped', reason: 'prior-subject'})
     }
     if (!existing) {
@@ -189,7 +196,11 @@ export function createCoordinator(host: ProbeHost) {
       exchange.subscribers.add(user)
       const abort = () => settle(exchange, {kind: 'cancelled'}, user)
       try {
-        if (interest) interest.retire = () => settle(exchange, {kind: 'retired'}, user)
+        // [LAW:no-ambient-temporal-coupling] Host inspection may already have changed the subject.
+        if (register && !register(() => settle(exchange, {kind: 'retired'}, user))) {
+          settle(exchange, {kind: 'retired'}, user)
+          return
+        }
         if (signal) {
           signal.addEventListener('abort', abort)
           user.cleanup.push(() => signal.removeEventListener('abort', abort))
@@ -214,7 +225,10 @@ export function createCoordinator(host: ProbeHost) {
     if (active.size) throw new Error('Retire active exchanges before certifying ordering')
     unresolved.clear()
   }
-  return Object.freeze({probe, retire, boundary, unresolved: () => Object.freeze([...unresolved]),
+  function probe(request: Query, options?: ProbeOptions) {
+    return subscribe(request, options)
+  }
+  return Object.freeze({probe, subscribe, retire, boundary, unresolved: () => Object.freeze([...unresolved]),
     suspend: () => retire('suspended'), close: () => retire('closed'),
     resume() { if (state === 'suspended') state = 'open' }})
 }
