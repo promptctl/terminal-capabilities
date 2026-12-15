@@ -116,7 +116,7 @@ public static class NativeHost
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)] static extern IntPtr CreateFileW(string name, uint access, uint share, IntPtr security, uint creation, uint flags, IntPtr template);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool GetConsoleScreenBufferInfoEx(IntPtr h, IntPtr info);
     [DllImport("kernel32.dll")] static extern IntPtr GetConsoleWindow();
-    [DllImport("kernel32.dll", SetLastError = true)] static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
+    [DllImport("user32.dll", SetLastError = true)] static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr hwnd);
     [DllImport("user32.dll", SetLastError = true)] static extern bool SetForegroundWindow(IntPtr hwnd);
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
@@ -128,7 +128,8 @@ public static class NativeHost
     [DllImport("user32.dll")] static extern bool EnumWindows(EnumWindowsProc callback, IntPtr parameter);
     delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr parameter);
     [StructLayout(LayoutKind.Sequential)] struct INPUT { public uint type; public INPUT_UNION data; }
-    [StructLayout(LayoutKind.Explicit)] struct INPUT_UNION { [FieldOffset(0)] public KEYBDINPUT keyboard; }
+    [StructLayout(LayoutKind.Explicit)] struct INPUT_UNION { [FieldOffset(0)] public MOUSEINPUT mouse; [FieldOffset(0)] public KEYBDINPUT keyboard; }
+    [StructLayout(LayoutKind.Sequential)] struct MOUSEINPUT { public int dx, dy; public uint mouseData, flags, time; public IntPtr extraInfo; }
     [StructLayout(LayoutKind.Sequential)] struct KEYBDINPUT { public ushort virtualKey, scanCode; public uint flags, time; public IntPtr extraInfo; }
     const uint INPUT_KEYBOARD = 1, KEYEVENTF_KEYUP = 0x0002, WM_CLOSE = 0x0010;
     [DllImport("user32.dll", SetLastError = true)] static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint processId);
@@ -207,252 +208,9 @@ public static class NativeHost
         return result;
     }
 
-    static Dictionary<string, object> ReadControlSample(IntPtr output)
-    {
-        byte[] bytes = Encoding.ASCII.GetBytes("\u001b[31mC8_A2_CELL\u001b[0m");
-        uint written;
-        bool writeOk = WriteFile(output, bytes, (uint)bytes.Length, out written, IntPtr.Zero);
-        var result = new Dictionary<string, object> {
-            ["stimulus_hex"] = BitConverter.ToString(bytes).Replace("-", "").ToLowerInvariant(),
-            ["write_status"] = writeOk && written == bytes.Length ? "observed" : "failed_setup",
-            ["written_bytes"] = written
-        };
-        var text = new StringBuilder(32);
-        uint read;
-        bool textOk = ReadConsoleOutputCharacterW(output, text, 16, new COORD(0, 0), out read);
-        ushort[] attrs = new ushort[16];
-        uint attrRead;
-        bool attrOk = ReadConsoleOutputAttribute(output, attrs, 16, new COORD(0, 0), out attrRead);
-        result["screen_text"] = textOk ? text.ToString(0, (int)read).TrimEnd('\0') : null;
-        result["screen_attributes"] = attrOk ? attrs : null;
-        result["surface_status"] = textOk && attrOk ? "observed" : "failed_setup";
-        return result;
-    }
-
-    static Dictionary<string, object> ReadInput(IntPtr input, int timeoutMs)
-    {
-        uint waited = WaitForSingleObject(input, (uint)timeoutMs);
-        if (waited == WAIT_TIMEOUT) return new Dictionary<string, object> { ["status"] = "silent", ["response_hex"] = "" };
-        if (waited != WAIT_OBJECT_0) return new Dictionary<string, object> { ["status"] = "failed_setup", ["error_code"] = Marshal.GetLastWin32Error() };
-        byte[] data = new byte[4096];
-        uint count;
-        bool ok = ReadFile(input, data, (uint)data.Length, out count, IntPtr.Zero);
-        return new Dictionary<string, object> {
-            ["status"] = ok && count > 0 ? "observed" : "failed_setup",
-            ["response_hex"] = ok ? BitConverter.ToString(data, 0, (int)count).Replace("-", "").ToLowerInvariant() : "",
-            ["error_code"] = ok ? (object)null : Marshal.GetLastWin32Error()
-        };
-    }
-
-    public static Dictionary<string, object> CaptureCurrentConsole(string outputFile)
-    {
-        var result = new Dictionary<string, object> {
-            ["case"] = "windows-new-console",
-            ["status"] = "failed_setup",
-            ["input_events"] = new Dictionary<string, object> { ["status"] = "not_attempted" },
-            ["queries"] = new Dictionary<string, object>(),
-            ["cleanup"] = new Dictionary<string, object> { ["status"] = "not_started" }
-        };
-        IntPtr input = CreateFileW("CONIN$", GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
-        IntPtr output = CreateFileW("CONOUT$", GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
-        if (input == new IntPtr(-1) || output == new IntPtr(-1)) {
-            result["error_code"] = Marshal.GetLastWin32Error();
-            return result;
-        }
-        uint inBefore, outBefore;
-        bool inModeOk = GetConsoleMode(input, out inBefore);
-        bool outModeOk = GetConsoleMode(output, out outBefore);
-        if (!inModeOk || !outModeOk) {
-            result["error_code"] = Marshal.GetLastWin32Error();
-            CloseHandle(input); CloseHandle(output);
-            return result;
-        }
-        result["status"] = "observed";
-        result["handles"] = new Dictionary<string, object> {
-            ["stdin"] = Handle(GetStdHandle(STD_INPUT_HANDLE)),
-            ["stdout"] = Handle(GetStdHandle(STD_OUTPUT_HANDLE)),
-            ["stderr"] = Handle(GetStdHandle(STD_ERROR_HANDLE)),
-            ["console_input"] = Handle(input), ["console_output"] = Handle(output)
-        };
-        result["dimensions_before"] = Cells(output);
-        IntPtr hwnd = GetConsoleWindow();
-        result["window"] = Window(hwnd);
-        var queryResults = (Dictionary<string, object>)result["queries"];
-        uint inChanged = inBefore | ENABLE_VIRTUAL_TERMINAL_INPUT;
-        uint outChanged = outBefore | ENABLE_VIRTUAL_TERMINAL_PROCESSING | ENABLE_PROCESSED_OUTPUT | ENABLE_LVB_GRID_WORLDWIDE;
-        bool inSet = SetConsoleMode(input, inChanged);
-        bool outSet = SetConsoleMode(output, outChanged);
-        result["control_sample"] = outSet ? ReadControlSample(output) : new Dictionary<string, object> { ["surface_status"] = "failed_setup", ["reason"] = "vt_mode_unavailable" };
-        result["mode_experiment"] = new Dictionary<string, object> {
-            ["input_before"] = inBefore, ["output_before"] = outBefore,
-            ["input_set_succeeded"] = inSet, ["output_set_succeeded"] = outSet
-        };
-        if (inSet && outSet) {
-            string[] labels = { "cursor_position", "device_attributes", "terminal_version", "foreground_color", "background_color", "unknown_private" };
-            string[] hex = { "1b5b366e", "1b5b63", "1b5b3e71", "1b5d31303b3f1b5c", "1b5d31313b3f1b5c", "1b5d3939393b43382d636f6e74726f6c1b5c" };
-            for (int i = 0; i < labels.Length; i++) {
-                byte[] stimulus = new byte[hex[i].Length / 2];
-                for (int j = 0; j < stimulus.Length; j++) stimulus[j] = Convert.ToByte(hex[i].Substring(j * 2, 2), 16);
-                uint written;
-                var started = Stopwatch.GetTimestamp();
-                bool wrote = WriteFile(output, stimulus, (uint)stimulus.Length, out written, IntPtr.Zero);
-                var observed = wrote && written == stimulus.Length ? ReadInput(input, 250) : new Dictionary<string, object> { ["status"] = "invalid_control", ["response_hex"] = "" };
-                observed["stimulus_hex"] = hex[i];
-                observed["elapsed_ticks"] = Stopwatch.GetTimestamp() - started;
-                queryResults[labels[i]] = observed;
-            }
-        } else {
-            foreach (string label in new[] { "cursor_position", "device_attributes", "terminal_version", "foreground_color", "background_color", "unknown_private" })
-                queryResults[label] = new Dictionary<string, object> { ["status"] = "failed_setup", ["reason"] = "mode_change_failed" };
-        }
-
-        // Synthetic input is injected only into this new console's input buffer.
-        var key = new INPUT_RECORD[1];
-        key[0].EventType = (ushort)KEY_EVENT;
-        key[0].Event.KeyEvent = new KEY_EVENT_RECORD { bKeyDown = true, wRepeatCount = 1, wVirtualKeyCode = 88, wVirtualScanCode = 0x2d, UnicodeChar = 'x', dwControlKeyState = 0 };
-        uint injected;
-        bool injectOk = WriteConsoleInputW(input, key, 1, out injected);
-        var received = new INPUT_RECORD[1];
-        uint receivedCount = 0;
-        bool receiveOk = false;
-        bool matchingEvent = false;
-        var inputDeadline = Stopwatch.GetTimestamp() + Stopwatch.Frequency;
-        while (injectOk && Stopwatch.GetTimestamp() < inputDeadline && !matchingEvent) {
-            uint waited = WaitForSingleObject(input, 50);
-            if (waited != WAIT_OBJECT_0) continue;
-            if (!ReadConsoleInputW(input, received, 1, out receivedCount) || receivedCount != 1) break;
-            receiveOk = true;
-            matchingEvent = received[0].EventType == KEY_EVENT && received[0].Event.KeyEvent.bKeyDown && received[0].Event.KeyEvent.UnicodeChar == 'x';
-        }
-        result["input_events"] = new Dictionary<string, object> {
-            ["status"] = injectOk && matchingEvent ? "observed" : "failed_setup",
-            ["stimulus_hex"] = "78", ["response_hex"] = matchingEvent ? "78" : "",
-            ["nonmatching_events_skipped"] = receiveOk && !matchingEvent,
-            ["synthetic_console_api_event"] = true
-        };
-
-        uint currentIn, currentOut;
-        bool readIn = GetConsoleMode(input, out currentIn);
-        bool readOut = GetConsoleMode(output, out currentOut);
-        bool restoreIn = SetConsoleMode(input, inBefore);
-        bool restoreOut = SetConsoleMode(output, outBefore);
-        uint afterIn, afterOut;
-        bool verifiedIn = GetConsoleMode(input, out afterIn) && afterIn == inBefore;
-        bool verifiedOut = GetConsoleMode(output, out afterOut) && afterOut == outBefore;
-        result["mode_restoration"] = new Dictionary<string, object> {
-            ["input_before"] = inBefore, ["output_before"] = outBefore,
-            ["input_during"] = readIn ? (object)currentIn : null, ["output_during"] = readOut ? (object)currentOut : null,
-            ["input_restore_call"] = restoreIn, ["output_restore_call"] = restoreOut,
-            ["input_after"] = verifiedIn ? (object)afterIn : null, ["output_after"] = verifiedOut ? (object)afterOut : null,
-            ["exactly_restored"] = verifiedIn && verifiedOut
-        };
-        result["dimensions_after"] = Cells(output);
-        result["cleanup"] = new Dictionary<string, object> { ["status"] = verifiedIn && verifiedOut ? "completed" : "failed", ["handles_closed"] = true };
-        if (!verifiedIn || !verifiedOut) result["status"] = "invalid_control";
-        CloseHandle(input); CloseHandle(output);
-        return result;
-    }
-
-    public static Dictionary<string, object> CaptureWindowsConPtyChild(string readyFile)
-    {
-        var result = new Dictionary<string, object> {
-            ["case"] = "windows-child-conpty", ["status"] = "failed_setup",
-            ["queries"] = new Dictionary<string, object>(),
-            ["cleanup"] = new Dictionary<string, object> { ["status"] = "not_started" }
-        };
-        IntPtr input = GetStdHandle(STD_INPUT_HANDLE), output = GetStdHandle(STD_OUTPUT_HANDLE), error = GetStdHandle(STD_ERROR_HANDLE);
-        result["handles"] = new Dictionary<string, object> {
-            ["stdin"] = Handle(input), ["stdout"] = Handle(output), ["stderr"] = Handle(error)
-        };
-        uint inputBefore, outputBefore, errorBefore;
-        bool inputModeOk = GetConsoleMode(input, out inputBefore);
-        bool outputModeOk = GetConsoleMode(output, out outputBefore);
-        bool errorModeOk = GetConsoleMode(error, out errorBefore);
-        result["dimensions_before"] = Cells(output);
-        if (!inputModeOk || !outputModeOk) {
-            result["status"] = "failed_setup";
-            result["mode_error_code"] = Marshal.GetLastWin32Error();
-            result["cleanup"] = new Dictionary<string, object> { ["status"] = "not_applicable" };
-            return result;
-        }
-        uint inputChanged = inputBefore | ENABLE_VIRTUAL_TERMINAL_INPUT;
-        uint outputChanged = outputBefore | ENABLE_VIRTUAL_TERMINAL_PROCESSING | ENABLE_PROCESSED_OUTPUT;
-        bool setInput = SetConsoleMode(input, inputChanged);
-        bool setOutput = SetConsoleMode(output, outputChanged);
-        result["mode_experiment"] = new Dictionary<string, object> {
-            ["input_before"] = inputBefore, ["output_before"] = outputBefore,
-            ["stderr_get_console_mode"] = errorModeOk,
-            ["stderr_mode_flags"] = errorModeOk ? (object)errorBefore : null,
-            ["input_set_succeeded"] = setInput, ["output_set_succeeded"] = setOutput
-        };
-        if (!setInput || !setOutput) {
-            result["status"] = "failed_setup";
-            bool restoreInput = !setInput || SetConsoleMode(input, inputBefore);
-            bool restoreOutput = !setOutput || SetConsoleMode(output, outputBefore);
-            uint afterInput = 0, afterOutput = 0;
-            bool exact = restoreInput && restoreOutput && GetConsoleMode(input, out afterInput) && afterInput == inputBefore &&
-                GetConsoleMode(output, out afterOutput) && afterOutput == outputBefore;
-            result["cleanup"] = new Dictionary<string, object> { ["status"] = exact ? "completed" : "failed", ["modes_restored"] = exact };
-            return result;
-        }
-        string[] labels = { "cursor_position", "device_attributes", "terminal_version", "foreground_color", "background_color", "unknown_private" };
-        string[] hex = { "1b5b366e", "1b5b63", "1b5b3e71", "1b5d31303b3f1b5c", "1b5d31313b3f1b5c", "1b5d3939393b43382d636f6e74726f6c1b5c" };
-        var queries = (Dictionary<string, object>)result["queries"];
-        try {
-            for (int i = 0; i < labels.Length; i++) {
-                byte[] stimulus = new byte[hex[i].Length / 2];
-                for (int j = 0; j < stimulus.Length; j++) stimulus[j] = Convert.ToByte(hex[i].Substring(j * 2, 2), 16);
-                uint written;
-                long started = Stopwatch.GetTimestamp();
-                bool wrote = WriteFile(output, stimulus, (uint)stimulus.Length, out written, IntPtr.Zero);
-                var observation = wrote && written == stimulus.Length ? ReadInput(input, 250) : new Dictionary<string, object> { ["status"] = "invalid_control", ["response_hex"] = "" };
-                observation["stimulus_hex"] = hex[i];
-                observation["elapsed_ticks"] = Stopwatch.GetTimestamp() - started;
-                queries[labels[i]] = observation;
-            }
-            byte[] style = Encoding.UTF8.GetBytes("\u001b]0;C8_WINDOWS_CHILD\u0007\u001b[H\u001b[2J\u001b[48;2;27;77;115m    \u001b[0m \u001b[38;2;250;190;70mC8_FG\u001b[0m \u001b]8;;https://example.org/c8\u001b\\C8_LINK\u001b]8;;\u001b\\\r\nC8_INPUT_READY\r\n");
-            uint styleWritten;
-            bool styleOk = WriteFile(output, style, (uint)style.Length, out styleWritten, IntPtr.Zero);
-            result["visual_stimulus_hex"] = BitConverter.ToString(style).Replace("-", "").ToLowerInvariant();
-            result["visual_stimulus_status"] = styleOk && styleWritten == style.Length ? "observed" : "failed_setup";
-            if (styleOk && styleWritten == style.Length && !String.IsNullOrEmpty(readyFile)) {
-                File.WriteAllText(readyFile, "ready\n", new UTF8Encoding(false));
-            }
-            var inputResult = ReadInput(input, 5000);
-            result["input"] = new Dictionary<string, object> {
-                ["status"] = inputResult["status"], ["stimulus_hex"] = "78",
-                ["response_hex"] = inputResult["response_hex"], ["synthetic_input_source"] = "ConPTY host harness"
-            };
-            result["dimensions_after"] = Cells(output);
-            uint inputAfter = 0, outputAfter = 0;
-            bool restoredIn = SetConsoleMode(input, inputBefore) && GetConsoleMode(input, out inputAfter) && inputAfter == inputBefore;
-            bool restoredOut = SetConsoleMode(output, outputBefore) && GetConsoleMode(output, out outputAfter) && outputAfter == outputBefore;
-            result["mode_restoration"] = new Dictionary<string, object> {
-                ["input_after"] = restoredIn ? (object)inputAfter : null,
-                ["output_after"] = restoredOut ? (object)outputAfter : null,
-                ["exactly_restored"] = restoredIn && restoredOut
-            };
-            result["status"] = styleOk && inputResult["status"].ToString() == "observed" && restoredIn && restoredOut ? "observed" : "invalid_control";
-            result["cleanup"] = new Dictionary<string, object> { ["status"] = restoredIn && restoredOut ? "completed" : "failed" };
-            if (!String.IsNullOrEmpty(readyFile) && File.Exists(readyFile)) File.Delete(readyFile);
-        } catch (Exception ex) {
-            result["exception_type"] = ex.GetType().Name;
-            result["status"] = "failed_setup";
-            bool restoreInput = SetConsoleMode(input, inputBefore);
-            bool restoreOutput = SetConsoleMode(output, outputBefore);
-            uint afterInput = 0, afterOutput = 0;
-            bool exact = restoreInput && restoreOutput && GetConsoleMode(input, out afterInput) && afterInput == inputBefore &&
-                GetConsoleMode(output, out afterOutput) && afterOutput == outputBefore;
-            result["cleanup"] = new Dictionary<string, object> { ["status"] = exact ? "completed" : "failed", ["modes_restored"] = exact };
-            if (!String.IsNullOrEmpty(readyFile) && File.Exists(readyFile)) {
-                try { File.Delete(readyFile); } catch { }
-            }
-        }
-        return result;
-    }
-
     static string Quote(string value)
     {
+        if (value.Length > 0 && value.IndexOfAny(new char[] { ' ', '\t', '"', '&', '|', '<', '>', '^', '(', ')', '%', '!' }) < 0) return value;
         var quoted = new StringBuilder("\"");
         int slashes = 0;
         foreach (char c in value) {
@@ -647,9 +405,20 @@ public static class NativeHost
             var startup = new STARTUPINFOEX { StartupInfo = new STARTUPINFO { cb = Marshal.SizeOf(typeof(STARTUPINFOEX)) }, lpAttributeList = attrList };
             var quotedArguments = new List<string>();
             foreach (string argument in arguments) quotedArguments.Add(Quote(argument));
-            var command = new StringBuilder(Quote(application) + " " + String.Join(" ", quotedArguments));
+            string processApplication = application;
+            StringBuilder command;
+            if (String.Equals(Path.GetFileName(application), "wsl.exe", StringComparison.OrdinalIgnoreCase)) {
+                string commandProcessor = Path.Combine(Environment.SystemDirectory, "cmd.exe");
+                string wslCommand = Quote(application) + " " + String.Join(" ", quotedArguments) + " < CONIN$ > CONOUT$ 2>&1";
+                command = new StringBuilder(Quote(commandProcessor) + " /d /s /c \"" + wslCommand + "\"");
+                processApplication = commandProcessor;
+                result["stdio_bridge"] = "cmd_console_device_redirection";
+            } else {
+                command = new StringBuilder(Quote(application) + " " + String.Join(" ", quotedArguments));
+                result["stdio_bridge"] = "direct_conpty_child";
+            }
             env = EnvironmentBlock();
-            bool created = CreateProcessW(application, command, IntPtr.Zero, IntPtr.Zero, false,
+            bool created = CreateProcessW(processApplication, command, IntPtr.Zero, IntPtr.Zero, false,
                 EXTENDED_STARTUPINFO_PRESENT | CREATE_UNICODE_ENVIRONMENT, env, cwd, ref startup, out process);
             if (!created) { result["error_code"] = Marshal.GetLastWin32Error(); return result; }
             var allBytes = new MemoryStream();

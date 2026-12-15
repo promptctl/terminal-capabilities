@@ -1,14 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string]$OutputDirectory,
-    [switch]$ConsoleChild,
-    [string]$ConsoleOutput,
-    [switch]$WindowsConPtyChild,
-    [string]$ChildOutput,
-    [string]$ReadyFile,
-    [switch]$PipeChild,
-    [string]$PipeOutput
+    [string]$OutputDirectory
 )
 
 Set-StrictMode -Version Latest
@@ -21,43 +14,6 @@ function Write-JsonFile([string]$Path, [object]$Value) {
     $json = ConvertTo-Json -InputObject $Value -Depth 30
     $encoding = [System.Text.UTF8Encoding]::new($false)
     [System.IO.File]::WriteAllText($Path, $json + "`n", $encoding)
-}
-
-if ($ConsoleChild) {
-    try { $result = [NativeHost]::CaptureCurrentConsole($ConsoleOutput) }
-    catch { $result = @{ case = 'windows-new-console'; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name; inner_failure_type = if ($_.Exception.InnerException) { $_.Exception.InnerException.GetType().Name } else { $null }; cleanup = @{ status = 'failed' } } }
-    Write-JsonFile -Path $ConsoleOutput -Value $result
-    if ($result.status -eq 'observed' -and $result.cleanup.status -eq 'completed') { exit 0 }
-    exit 1
-}
-
-if ($WindowsConPtyChild) {
-    try { $result = [NativeHost]::CaptureWindowsConPtyChild($ReadyFile) }
-    catch { $result = @{ case = 'windows-child-conpty'; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name; inner_failure_type = if ($_.Exception.InnerException) { $_.Exception.InnerException.GetType().Name } else { $null }; cleanup = @{ status = 'failed' } } }
-    Write-JsonFile -Path $ChildOutput -Value $result
-    if ($result.status -eq 'observed' -and $result.cleanup.status -eq 'completed') { exit 0 }
-    exit 1
-}
-
-if ($PipeChild) {
-    $modes = [NativeHost]::ObserveProcessHandles()
-    $inputText = [Console]::ReadLine()
-    $result = [ordered]@{
-        case = 'redirected-pipe-control'
-        console_api_handles = $modes
-        console_redirected = @{
-            stdin = [Console]::IsInputRedirected
-            stdout = [Console]::IsOutputRedirected
-            stderr = [Console]::IsErrorRedirected
-        }
-        synthetic_input_hex = if ($inputText -eq 'x') { '78' } else { '' }
-        exit_status = if ($inputText -eq 'x') { 'observed' } else { 'invalid_control' }
-    }
-    Write-JsonFile -Path $PipeOutput -Value $result
-    [Console]::Out.Write('C8_STDOUT')
-    [Console]::Error.Write('C8_STDERR')
-    if ($inputText -eq 'x') { exit 0 }
-    exit 1
 }
 
 if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
@@ -309,7 +265,7 @@ function Invoke-FrontendProbe([string]$CaseName, [string]$AppName, [string]$Exe,
         if ($started) { $result.host_cleanup_window = [NativeHost]::CloseWindow($title) }
         if ($started -and -not $process.HasExited) {
             try {
-                if (-not $process.WaitForExit(2000)) { $process.Kill($true); $process.WaitForExit(5000) }
+                if (-not $process.WaitForExit(2000)) { $process.Kill($true); $null = $process.WaitForExit(5000) }
             } catch { }
         }
         $result.cleanup = if ($started) { @{ status = if ($process.HasExited) { 'completed' } else { 'failed' }; process_exited = $process.HasExited } } else { @{ status = 'not_applicable'; process_exited = $true } }
@@ -461,7 +417,8 @@ try {
         $output = Join-Path $stagingDirectory ($case + '.json')
         $ready = Join-Path $stagingDirectory ($case + '.ready')
         $childArguments = @('--case', $case, '--output', $output, '--ready-file', $ready)
-        $windowsRecord.frontends[$spec.key] = Invoke-C8FrontendCase $frontendAppMap[$spec.package] $case 'native' $nativeChildExe $childArguments $output $ready
+        try { $windowsRecord.frontends[$spec.key] = Invoke-C8FrontendCase $frontendAppMap[$spec.package] $case 'native' $nativeChildExe $childArguments $output $ready }
+        catch { $windowsRecord.frontends[$spec.key] = @{ case = $case; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name } }
     }
 } catch {
     $windowsRecord.collector_failure = $_.Exception.GetType().Name
@@ -655,7 +612,8 @@ try {
         $childArguments = @('--distribution', $distroName, '--user', 'root', '--exec', '/usr/bin/env', "C8_CASE=$case",
             $probePythonExecutable, '-I', $linuxProbe, '--output', $linuxOutputPath, '--case', $case,
             '--input-wait-ms', '12000', '--ready-file', $linuxReadyPath)
-        $wslRecord.frontend_attempts[$spec.key] = Invoke-C8FrontendCase $frontendAppMap[$spec.package] $case 'wsl' $wslExe $childArguments $output $ready
+        try { $wslRecord.frontend_attempts[$spec.key] = Invoke-C8FrontendCase $frontendAppMap[$spec.package] $case 'wsl' $wslExe $childArguments $output $ready }
+        catch { $wslRecord.frontend_attempts[$spec.key] = @{ case = $case; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name } }
     }
 } catch {
     $wslRecord.wsl.failure_type = $_.Exception.GetType().Name

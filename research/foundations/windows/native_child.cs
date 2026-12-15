@@ -161,15 +161,15 @@ public static class NativeChild
             var queries=(Dictionary<string,object>)result["queries"];
             bool inputApiAvailable=(bool)Handle(queryInput)["get_console_mode"];
             bool inputPipe=!inputApiAvailable;
-            queries["cursor_position"]=Query(queryInput,output,"cursor_position","1b5b366e",inputPipe);
-            queries["device_attributes"]=Query(queryInput,output,"device_attributes","1b5b63",inputPipe);
-            queries["terminal_version"]=Query(queryInput,output,"terminal_version","1b5b3e71",inputPipe);
-            queries["foreground_color"]=Query(queryInput,output,"foreground_color","1b5d31303b3f1b5c",inputPipe);
-            queries["background_color"]=Query(queryInput,output,"background_color","1b5d31313b3f1b5c",inputPipe);
-            queries["unknown_private"]=Query(queryInput,output,"unknown_private","1b5d3939393b43382d636f6e74726f6c1b5c",inputPipe);
-            queries["window_size_before"]=Query(queryInput,output,"window_size_before","1b5b313874",inputPipe);
+            queries["cursor_position"]=Query(queryInput,modeOutput,"cursor_position","1b5b366e",inputPipe);
+            queries["device_attributes"]=Query(queryInput,modeOutput,"device_attributes","1b5b63",inputPipe);
+            queries["terminal_version"]=Query(queryInput,modeOutput,"terminal_version","1b5b3e71",inputPipe);
+            queries["foreground_color"]=Query(queryInput,modeOutput,"foreground_color","1b5d31303b3f1b5c",inputPipe);
+            queries["background_color"]=Query(queryInput,modeOutput,"background_color","1b5d31313b3f1b5c",inputPipe);
+            queries["unknown_private"]=Query(queryInput,modeOutput,"unknown_private","1b5d3939393b43382d636f6e74726f6c1b5c",inputPipe);
+            queries["window_size_before"]=Query(queryInput,modeOutput,"window_size_before","1b5b313874",inputPipe);
             byte[] visual=Encoding.UTF8.GetBytes("\u001b]0;"+title+"\u0007\u001b[H\u001b[2J\u001b[48;2;27;77;115m    \u001b[0m \u001b[38;2;250;190;70mC8_FG\u001b[0m \u001b]8;;https://example.org/c8\u001b\\C8_LINK\u001b]8;;\u001b\\\r\nC8_INPUT_READY\r\n");
-            uint written; bool visualOk=WriteFile(output,visual,(uint)visual.Length,out written,IntPtr.Zero);
+            uint written; bool visualOk=WriteFile(modeOutput,visual,(uint)visual.Length,out written,IntPtr.Zero);
             result["visual_stimulus_hex"]=BitConverter.ToString(visual).Replace("-","").ToLowerInvariant();
             result["visual_stimulus_status"]=visualOk&&written==visual.Length?"observed":"failed_setup";
             var sample=new Dictionary<string,object>();
@@ -187,7 +187,7 @@ public static class NativeChild
             result["input"]=ReadInput(queryInput,5000,inputPipe);
             ((Dictionary<string,object>)result["input"])["stimulus_hex"]="78";
             if(!String.IsNullOrEmpty(readyFile)&&File.Exists(readyFile)) File.Delete(readyFile);
-            if(conpty) queries["window_size_after"]=Query(queryInput,output,"window_size_after","1b5b313874",inputPipe);
+            if(conpty) queries["window_size_after"]=Query(queryInput,modeOutput,"window_size_after","1b5b313874",inputPipe);
         }
         if(conpty) result["input_events"]=new Dictionary<string,object>{{"status","not_applicable"},{"reason","ConPTY input is a byte stream"}};
         else {
