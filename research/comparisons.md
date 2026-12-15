@@ -344,3 +344,7 @@ Compare [clipboard outcomes](implementation/C7.md) in a memory-only receiver wit
 ## Q15.1 · M15.2
 
 [Shell navigation](implementation/C6.md) contrasts direct, duplicate and consumed boundaries with explicit and omitted statuses.
+
+## Q17.1 · M17.2b
+
+Observe [Ink's actual slave PTY](implementation/key-events.md) through suspension, cancellation and the next input.

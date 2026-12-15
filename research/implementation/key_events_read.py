@@ -181,13 +181,8 @@ def _termios_cleanup(record, route):
     require(initial["iflag"] == final["iflag"] and initial["oflag"] == final["oflag"] and
             initial["cflag"] == final["cflag"] and (initial["lflag"] ^ final["lflag"]) == 536870912,
             f"{route} final terminal flags differ beyond the PENDIN queue bit")
-    framework = child.get("termios_after_app")
-    sampled_after_app = child.get("app_exit") is not None
     return {"substantive_flags_restored": True, "full_termios_equal": child["termios_restored"],
-            "pre_cleanup_flags_observed_after_app": sampled_after_app,
-            "app_left_substantive_flags_changed": (bool(framework and
-                (framework["iflag"], framework["oflag"], framework["lflag"])
-                != (initial["iflag"], initial["oflag"], initial["lflag"])) if sampled_after_app else None)}
+            "endpoint": "outer collector PTY", "app_started": child.get("app_exit") is not None}
 
 
 def read(record, e18, e19, e31c, proxy_record=None, termios_record=None):
@@ -203,8 +198,6 @@ def read(record, e18, e19, e31c, proxy_record=None, termios_record=None):
     termios = {}
     if termios_record is not None:
         termios = {route: _termios_cleanup(termios_record, route) for route in ("direct", "tmux")}
-        routes["direct"]["lifecycle"]["termios_cleanup"] = termios["direct"]
-        routes["tmux"]["lifecycle"]["termios_cleanup"] = termios["tmux"]
     controls = read_prior(e18, e19, e31c)
     return {"evidence": "E61d", "routes": routes, "proxy_supplement": proxy,
             "termios_supplement": termios, "prior_controls": controls,
@@ -224,5 +217,5 @@ if __name__ == "__main__":
                json.loads((base / "evidence/E19.json").read_bytes()),
                json.loads((base / "foundations/input/E31c.json").read_bytes())]
     proxy = json.loads((base / "evidence/E61g.json").read_bytes())
-    termios = json.loads((base / "evidence/E61g.json").read_bytes())
+    termios = proxy
     print(json.dumps(read(*records, proxy_record=proxy, termios_record=termios), ensure_ascii=False, sort_keys=True))
