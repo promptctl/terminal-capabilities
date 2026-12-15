@@ -2,6 +2,7 @@ import {context, display} from './decision.js'
 import {reason, type Capture, type Reasons, type Support} from './evidence.js'
 import type {Depth} from './preferences.js'
 
+// [LAW:single-enforcer] Colour and motion share the explicit false-like exceptions in the E05 comparison.
 function continuousIntegration(input: Capture) {
   const value = input.env.CI
   return !!value && value !== 'false' && value !== '0'
@@ -34,7 +35,9 @@ export function colourDecision(input: Capture) {
   }
   const lead = blocks[0] ?? reason(forced ? 'colour.forced' : input.role === 'pager' ? 'colour.pager' : 'colour.auto')
   const reasons: Reasons<string> = Object.freeze([lead, ...blocks.slice(1), reason('intent.' + source),
-    ...(malformed ? [reason('intent.malformed-force')] : []), ...suppressed.map(s => reason('suppressed.' + s)),
+    ...(malformed ? [reason('intent.malformed-force')] : []),
+    ...(input.colour.unrecognisedCli ? [reason('intent.malformed-clicolor')] : []),
+    ...suppressed.map(s => reason('suppressed.' + s)),
     ...facts.reasons] as const)
   const automatic = inferred === 'unknown' || inferred === 'none' ? 'basic' : inferred
   const encoding: Depth = requested === 'basic' || requested === 'indexed' || requested === 'rgb' ? requested : automatic
@@ -51,14 +54,15 @@ export function independent<K extends Independent>(input: Capture, operation: K)
   const {facts, active, blocks} = context(input, operation)
   const allow = active.some(item => item.kind === 'permission' && item.value === 'allow')
   const off = active.some(item => item.kind === 'preference' && item.value === 'never')
-  const locale = input.env.LC_ALL || input.env.LC_CTYPE || input.env.LANG
-  const utf8 = /(?:^|[.])utf-?8(?:@.*)?$/i.test(locale ?? '')
-  const support = operation === 'glyph' && utf8 && facts.support === 'unknown' ? 'supported' : facts.support
+  // [LAW:domain-language] Locale suggests a usable encoding. Only a scoped observation speaks for glyph coverage.
+  const support = facts.support
   if (support === 'unsupported' || support === 'conflict') blocks.push(reason('operation.' + support))
   if (off) blocks.push(reason('operation.disabled'))
   if (operation === 'glyph') {
+    const locale = input.env.LC_ALL || input.env.LC_CTYPE || input.env.LANG
+    const utf8 = /(?:^|[.])utf-?8(?:@.*)?$/i.test(locale ?? '')
     if (input.glyph === 'ascii') blocks.push(reason('glyph.ascii'))
-    if (input.glyph === 'auto' && support === 'unknown') blocks.push(reason('glyph.unknown'))
+    if (input.glyph === 'auto' && !utf8 && support === 'unknown') blocks.push(reason('glyph.unknown'))
   } else {
     if (!display(input) || input.role === 'pager') blocks.push(reason('sink.noninteractive'))
     if (input.path === 'unknown') blocks.push(reason('path.unknown'))
@@ -71,10 +75,15 @@ export function independent<K extends Independent>(input: Capture, operation: K)
       }
     }
   }
-  const lead = blocks[0] ?? reason(operation + '.available')
+  const tentative = operation === 'glyph' && support === 'unknown'
+  const lead = blocks[0] ?? reason(tentative
+    ? input.glyph === 'unicode' ? 'glyph.requested' : 'glyph.utf8-locale'
+    : operation + '.available')
   const reasons: Reasons<string> = Object.freeze([lead, ...blocks.slice(1), ...facts.reasons] as const)
   const fallback = operation === 'glyph' ? 'ascii' : operation === 'motion' ? 'static' : 'cooked'
   const action = blocks.length ? Object.freeze({kind: 'fallback', text: fallback, cause: lead.rule} as const)
-    : Object.freeze({kind: 'use', encoding: operation === 'glyph' ? 'unicode' : operation} as const)
+    : operation === 'glyph'
+      ? Object.freeze({kind: 'use', encoding: 'unicode', fallback: 'ascii'} as const)
+      : Object.freeze({kind: 'use', encoding: operation} as const)
   return Object.freeze({operation, support, reasons, action})
 }

@@ -4,6 +4,7 @@ export type ColourChoice = 'auto' | 'never' | 'minimum' | Depth
 export type ColourIntent = Readonly<{source: 'call' | 'flag' | 'config' | 'host'; value: ColourChoice}>
 export type Resolver = (env: Readonly<Record<string, string | undefined>>) => ColourChoice | undefined
 
+// [LAW:one-source-of-truth] This order and the exact tokens implement design-docs/06-policy.md.
 const sources = ['NO_COLOR', 'FORCE_COLOR', 'CLICOLOR_FORCE', 'CLICOLOR'] as const
 type Convention = typeof sources[number]
 
@@ -48,5 +49,7 @@ export function preferences(env: Parameters<Resolver>[0], explicit?: ColourInten
       source = key
     }
   }
-  return Object.freeze({requested: requested ?? 'auto', source, malformed, suppressed: Object.freeze(suppressed)})
+  const token = env.CLICOLOR
+  const unrecognisedCli = !!token && !/^(?:false|true|[0-9]+)$/.test(token)
+  return Object.freeze({requested: requested ?? 'auto', source, malformed, unrecognisedCli, suppressed: Object.freeze(suppressed)})
 }

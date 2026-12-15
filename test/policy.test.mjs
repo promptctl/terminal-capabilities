@@ -52,8 +52,10 @@ test('exact tokens, conflicting conventions, suppression and resolver precedence
   }
   for (const token of ['', 'false', '0']) {
     assert.equal(level(choose({...defaults, CLICOLOR_FORCE: token})), 'plain')
-    assert.equal(level(choose({CLICOLOR: '1'}, pipe)), 'plain')
   }
+  assert.equal(level(choose({CLICOLOR: '1'}, pipe)), 'plain')
+  assert.ok(choose({CLICOLOR: 'maybe'}).reasons.some(r => r.rule === 'intent.malformed-clicolor'))
+  assert.equal(level(choose({CLICOLOR_FORCE: 'maybe'}, pipe)), 'basic')
   const env = {...defaults, NO_COLOR: '1'}
   for (const source of ['flag', 'config', 'call', 'host']) {
     const result = choose(env, {...tty, colour: {source, value: 'auto'}, resolveColour: assert.fail})
@@ -153,6 +155,11 @@ test('colour cannot enable motion, input, glyphs or links and cannot bypass deni
   const denied = {...grant, operation: 'colour', value: 'deny'}
   assert.equal(check('colour', {...target, observations: [denied]}).action.cause, 'permission.denied')
   assert.equal(check('motion', {...target, observations: [{...support, operation: 'motion'}]}).action.kind, 'use')
-  assert.equal(check('glyph', {...target, glyph: 'auto'}).action.encoding, 'unicode')
+  const unicode = check('glyph', {...target, glyph: 'auto'})
+  assert.deepEqual(unicode.action, {kind: 'use', encoding: 'unicode', fallback: 'ascii'})
+  assert.equal(unicode.support, 'unknown')
+  assert.equal(unicode.reasons[0].rule, 'glyph.utf8-locale')
+  assert.equal(check('glyph', {...target, glyph: 'auto', observations: [
+    {...support, operation: 'glyph', value: false}]}).action.text, 'ascii')
   assert.equal(choose({TERM: 'xterm', CI: '1'}).action.cause, 'sink.ci')
 })
