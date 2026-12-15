@@ -36,8 +36,16 @@ def validate(record):
         raise ValueError("WSL cleanup completed without confirming unregister")
     host = record.get("host_harness", {})
     probe = host.get("probe")
-    if status(host) == "observed" and (not isinstance(probe, dict) or probe.get("schema") != "promptctl-linux-probe/1"):
-        raise ValueError("WSL host observed without the POSIX child record")
+    if status(host) == "observed":
+        if not isinstance(probe, dict) or probe.get("schema") != "promptctl-linux-probe/1":
+            raise ValueError("WSL host observed without the POSIX child record")
+        if (probe.get("case") != "wsl-conpty"
+                or status(probe.get("ordinary_input")) != "observed"
+                or probe.get("ordinary_input", {}).get("response_hex") != "78"
+                or status(probe.get("resize_observation")) != "observed"
+                or probe.get("termios_restored") is not True
+                or status(probe.get("cleanup")) != "completed"):
+            raise ValueError("WSL host observed without input, resize, restoration, and cleanup controls")
 
 
 def find_native_probe(pair):

@@ -44,6 +44,16 @@ class WslReaderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             read.find_native_probe({"evidence": "E23", "schema": "promptctl-linux-evidence/1", "runs": []})
 
+    def test_broken_pair_digest_is_reported_invalid(self):
+        record = self.record()
+        record["host_harness"] = {"status": "observed", "result": {"status": "observed"},
+                                  "probe": probe("wsl-conpty")}
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            read.render(record, self.pair("b" * 64))
+        self.assertIn("same_probe_bytes=False", output.getvalue())
+        self.assertEqual(record["comparison"]["pair_status"], "invalid_control")
+
     def test_rejects_wrong_schema(self):
         record = self.record()
         record["schema"] = "future"

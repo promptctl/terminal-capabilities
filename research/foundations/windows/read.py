@@ -33,7 +33,8 @@ def validate(record):
         and status(direct_child) == "observed"
         and status(direct_child.get("cleanup")) == "completed"
         and direct_child.get("mode_restoration", {}).get("exactly_restored") is True
-        and status(direct_child.get("input_events")) == "observed")
+        and status(direct_child.get("input_events")) == "observed"
+        and direct_child.get("input_events", {}).get("response_hex") == "78")
     if status(direct) == "observed" and not direct_control_valid:
         raise ValueError("new-console observed without child, input, or restoration controls")
     if status(direct) == "failed_setup" and direct_control_valid:
@@ -60,7 +61,9 @@ def validate(record):
         status(host) == "observed" and isinstance(child, dict) and status(child) == "observed"
         and status(host.get("resize")) == "observed" and status(host.get("input")) == "observed"
         and status(host.get("cleanup")) == "completed"
-        and status(child.get("cleanup")) == "completed")
+        and status(child.get("cleanup")) == "completed"
+        and status(child.get("input")) == "observed"
+        and child.get("input", {}).get("response_hex") == "78")
     if status(conpty) == "observed" and not conpty_control_valid:
         raise ValueError("ConPTY observed without resize, synthetic-input, child, or cleanup controls")
     if status(conpty) == "failed_setup" and conpty_control_valid:

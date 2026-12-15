@@ -35,6 +35,39 @@ class WindowsReaderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             read.validate(record)
 
+    def test_rejects_missing_positive_console_key_marker(self):
+        record = self.record()
+        record["direct_console"] = {
+            "status": "observed", "launch": {"status": "observed"},
+            "child": {"status": "observed", "cleanup": {"status": "completed"},
+                      "mode_restoration": {"exactly_restored": True},
+                      "input_events": {"status": "observed", "response_hex": ""}},
+        }
+        with self.assertRaises(ValueError):
+            read.validate(record)
+
+    def test_rejects_observed_console_with_invalid_cleanup(self):
+        record = self.record()
+        record["direct_console"] = {
+            "status": "observed", "launch": {"status": "observed"},
+            "child": {"status": "observed", "cleanup": {"status": "failed"},
+                      "mode_restoration": {"exactly_restored": True},
+                      "input_events": {"status": "observed", "response_hex": "78"}},
+        }
+        with self.assertRaises(ValueError):
+            read.validate(record)
+
+    def test_rejects_passing_console_mislabeled_failed_setup(self):
+        record = self.record()
+        record["direct_console"] = {
+            "status": "failed_setup", "launch": {"status": "observed"},
+            "child": {"status": "observed", "cleanup": {"status": "completed"},
+                      "mode_restoration": {"exactly_restored": True},
+                      "input_events": {"status": "observed", "response_hex": "78"}},
+        }
+        with self.assertRaises(ValueError):
+            read.validate(record)
+
 
 if __name__ == "__main__":
     unittest.main()
