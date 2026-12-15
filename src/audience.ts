@@ -12,6 +12,7 @@ export type Transmission = Readonly<{
   reply: 'required' | 'none'
 }>
 
+// [LAW:one-source-of-truth] tmux applies visibility only to 'on'. Native redrawing never uses this gate.
 function gate(layer: Forwarder) {
   if (layer.kind === 'screen') return layer.enabled === 'unknown' ? 'gate.unknown'
     : layer.enabled ? 'open' : 'gate.off'
@@ -42,7 +43,11 @@ type Envelope = Readonly<{at: number; kind: Forwarder['kind']; size: number;
 function forwarding(input: Capture, shape: ReturnType<typeof measure>, operation: Operation) {
   const {path} = input
   const steps: Envelope[] = []
-  const result = (reason: string, at?: number) => Object.freeze({reason, at, steps: Object.freeze(steps)})
+  function result(reason: string, at?: number) {
+    const ordered = Object.freeze(steps.reverse())
+    const failed = reason === 'open' ? ordered.find(s => s.reason !== 'open') : undefined
+    return Object.freeze({reason: failed?.reason ?? reason, at: failed?.at ?? at, steps: ordered})
+  }
   const formatter = input.formatter[operation]
   if (formatter && formatter !== 'preserve') return result('formatter.' + formatter)
   if (typeof path !== 'object' || !('hops' in path) || !path.hops.length) return result('no-wrapper')
@@ -67,9 +72,7 @@ function forwarding(input: Capture, shape: ReturnType<typeof measure>, operation
     steps.push(Object.freeze({at, kind: layer.kind, size: length, reason}))
     terminated = true
   }
-  steps.reverse()
-  const failed = steps.find(s => s.reason !== 'open')
-  return failed ? result(failed.reason, failed.at) : result('open')
+  return result('open')
 }
 
 // [LAW:domain-language] A broadcast needs one representation. Independent per-client successes may differ.

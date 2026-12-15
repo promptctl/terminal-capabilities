@@ -98,3 +98,13 @@ test('F40 • CPR settles only the pane operation, even without the client ackno
     assert.equal(pending.size, transcript === raw ? 0 : 1)
   }
 })
+
+test('partial wrappers preserve application order even when sizing stops early', () => {
+  const both = plan(query, {...tmux, setting: 'off'}, {...screen, enabled: false})
+  assert.equal(both.audience[0].opaque.at, 0)
+  const incomplete = client([{kind: 'unknown'}, layer(tmux), layer(screen)])
+  const {opaque} = planAudience(query, [incomplete], true).audience[0]
+  assert.equal(opaque.reason, 'wrapper.unknown')
+  assert.equal(opaque.at, 0)
+  assert.deepEqual(opaque.steps.map(s => s.at), [1, 2])
+})
