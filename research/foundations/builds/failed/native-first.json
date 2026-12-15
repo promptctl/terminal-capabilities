@@ -1,0 +1,174 @@
+{
+  "question": "Q07.1",
+  "method": "M07.4",
+  "utc": "2026-12-15T01:47:07.888842+00:00",
+  "recorder_sha256": "969a00c3e0afe227ca5c7b30c035d2f9cc59521c843a5a4d725226771cb4a61a",
+  "provenance": {
+    "tmux_3.3a_url": "https://github.com/tmux/tmux/releases/download/3.3a/tmux-3.3a.tar.gz",
+    "tmux_3.3a_tar_sha256": "e4fd347843bd0772c4f48d6dde625b0b109b7a380ff15db21e97c11a4dcdf93f",
+    "tmux_3.3a_configure": "--prefix isolated --disable-utf8proc",
+    "tmux_3.4_url": "https://github.com/tmux/tmux/releases/download/3.4/tmux-3.4.tar.gz",
+    "tmux_3.4_tar_sha256": "551ab8dea0bf505c0ad6b7bb35ef567cdde0ccb84357df142c254f35a23e19aa",
+    "tmux_3.4_configure": "--prefix isolated --disable-utf8proc",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "libevent": "2.1.13-stable",
+    "platform": {
+      "system": "Darwin",
+      "release": "27.3.0",
+      "arch": "arm64"
+    },
+    "python": "3.15.3"
+  },
+  "controls": {
+    "synthetic_only": true,
+    "description": "xterm-256color",
+    "terminfo_sha256": "9bf1d9f75886134b6a7d94d31ce14684fa2b3d8a9156debc9be85709d9f88b39",
+    "frame_hex": "1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c4c494e4b1b5d383b3b1b5c20534146455f434f4e54524f4c0d0a",
+    "neighbor_control": "SAFE_CONTROL",
+    "actual_attached_client_pty": true,
+    "passthrough": false
+  },
+  "cases": [
+    {
+      "label": "3.3a",
+      "version": "tmux 3.3a",
+      "binary_sha256": "81a5b3236458257d6338ac1d69bb6202e719f83c30239e1056db1ff5b498c3e4",
+      "feature_requested": "default",
+      "feature_enabled": false,
+      "client_report": "xterm-256color|80|24|bpaste,ccolour,clipboard,cstyle,focus,title",
+      "term": "xterm-256color",
+      "geometry": [
+        80,
+        24
+      ],
+      "configuration": {
+        "status": "off",
+        "titles": "off",
+        "default_terminal": "xterm-256color",
+        "allow_passthrough": "unset"
+      },
+      "config_sha256": "dd4d5794dc3bbc674ea608ab8a69cd4f57f9e9e10b7269cbdae4c40cc4dfaa85",
+      "input_frame_hex": "1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c4c494e4b1b5d383b3b1b5c20534146455f434f4e54524f4c0d0a",
+      "pane_input_bytes": 70,
+      "output_hex": "4c494e4b20534146455f434f4e54524f4c0d0a",
+      "osc8_delivered": false,
+      "control_delivered": true,
+      "capture_window_ms": 500,
+      "response_elapsed_ns": 506694917,
+      "client_exit": 0,
+      "termios_changed_fields": [
+        3
+      ],
+      "pendin_after_client": true,
+      "fixture_restored": true,
+      "server_cleaned": true,
+      "elapsed_ns": 810096709
+    },
+    {
+      "label": "3.3a",
+      "version": "tmux 3.3a",
+      "binary_sha256": "81a5b3236458257d6338ac1d69bb6202e719f83c30239e1056db1ff5b498c3e4",
+      "feature_requested": "hyperlinks",
+      "feature_enabled": true,
+      "client_report": "xterm-256color|80|24|bpaste,ccolour,clipboard,cstyle,focus,title",
+      "term": "xterm-256color",
+      "geometry": [
+        80,
+        24
+      ],
+      "configuration": {
+        "status": "off",
+        "titles": "off",
+        "default_terminal": "xterm-256color",
+        "allow_passthrough": "unset"
+      },
+      "config_sha256": "dd4d5794dc3bbc674ea608ab8a69cd4f57f9e9e10b7269cbdae4c40cc4dfaa85",
+      "input_frame_hex": "1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c4c494e4b1b5d383b3b1b5c20534146455f434f4e54524f4c0d0a",
+      "pane_input_bytes": 70,
+      "output_hex": "4c494e4b20534146455f434f4e54524f4c0d0a",
+      "osc8_delivered": false,
+      "control_delivered": true,
+      "capture_window_ms": 500,
+      "response_elapsed_ns": 508450167,
+      "client_exit": 0,
+      "termios_changed_fields": [
+        3
+      ],
+      "pendin_after_client": true,
+      "fixture_restored": true,
+      "server_cleaned": true,
+      "elapsed_ns": 818464791
+    },
+    {
+      "label": "3.4",
+      "version": "tmux 3.4",
+      "binary_sha256": "80f890e82e297ac51a6571a7e2922de7abcffc1ec3a82512328cfab8dfbfc0dd",
+      "feature_requested": "default",
+      "feature_enabled": false,
+      "client_report": "xterm-256color|80|24|bpaste,ccolour,clipboard,cstyle,focus,title",
+      "term": "xterm-256color",
+      "geometry": [
+        80,
+        24
+      ],
+      "configuration": {
+        "status": "off",
+        "titles": "off",
+        "default_terminal": "xterm-256color",
+        "allow_passthrough": "unset"
+      },
+      "config_sha256": "dd4d5794dc3bbc674ea608ab8a69cd4f57f9e9e10b7269cbdae4c40cc4dfaa85",
+      "input_frame_hex": "1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c4c494e4b1b5d383b3b1b5c20534146455f434f4e54524f4c0d0a",
+      "pane_input_bytes": 70,
+      "output_hex": "4c494e4b20534146455f434f4e54524f4c0d0a",
+      "osc8_delivered": false,
+      "control_delivered": true,
+      "capture_window_ms": 500,
+      "response_elapsed_ns": 506095500,
+      "client_exit": 0,
+      "termios_changed_fields": [
+        3
+      ],
+      "pendin_after_client": true,
+      "fixture_restored": true,
+      "server_cleaned": true,
+      "elapsed_ns": 813987084
+    },
+    {
+      "label": "3.4",
+      "version": "tmux 3.4",
+      "binary_sha256": "80f890e82e297ac51a6571a7e2922de7abcffc1ec3a82512328cfab8dfbfc0dd",
+      "feature_requested": "hyperlinks",
+      "feature_enabled": true,
+      "client_report": "xterm-256color|80|24|bpaste,ccolour,clipboard,hyperlinks,cstyle,focus,title",
+      "term": "xterm-256color",
+      "geometry": [
+        80,
+        24
+      ],
+      "configuration": {
+        "status": "off",
+        "titles": "off",
+        "default_terminal": "xterm-256color",
+        "allow_passthrough": "unset"
+      },
+      "config_sha256": "dd4d5794dc3bbc674ea608ab8a69cd4f57f9e9e10b7269cbdae4c40cc4dfaa85",
+      "input_frame_hex": "1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c4c494e4b1b5d383b3b1b5c20534146455f434f4e54524f4c0d0a",
+      "pane_input_bytes": 70,
+      "output_hex": "1b5d383b69643d746d7578313b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c4c494e4b1b5d383b3b1b5c20534146455f434f4e54524f4c0d0a",
+      "osc8_delivered": false,
+      "control_delivered": true,
+      "capture_window_ms": 500,
+      "response_elapsed_ns": 508640541,
+      "client_exit": 0,
+      "termios_changed_fields": [
+        3
+      ],
+      "pendin_after_client": true,
+      "fixture_restored": true,
+      "server_cleaned": true,
+      "elapsed_ns": 819542958
+    }
+  ],
+  "failures": []
+}

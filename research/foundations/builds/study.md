@@ -92,8 +92,32 @@ Build the official 3.3a and 3.4 release assets into separate private prefixes un
 
 E28c is valid only if all four cells use the same literal frame, `SAFE_CONTROL` arrives intact in every cell, the client actually attaches with the requested 80×24 description, each build has a stable binary identity across its feature settings, the declared feature intervention is read back as applied, and each private server/PTY is cleaned up or its adverse cleanup state is retained. A failure of any control is a setup failure, not a negative forwarding result. Keep release conditions and any changed output explicit; a changed frame with all controls holding supports only this tested version, description and client feature configuration. It says nothing about activation, visual decoration, arbitrary terminal descriptions, or the first release containing the code. The experiment must retain only synthetic text and terminal protocol bytes.
 
-The registered evidence ID is E28c and the finding is the native-feature supplement to F33. After protocol registration, collect and replay with `python3 -IB research/foundations/builds/native.py > research/foundations/builds/E28c.json` and `python3 -IB research/foundations/builds/read_native.py research/foundations/builds/E28c.json`; validate both changed valid outcomes and broken controls with `python3 -B -m unittest discover -s research/foundations/builds`.
+The registered evidence ID is E28c and the finding is the native-feature supplement to F33. After protocol registration, collect to the fresh path `.lit/builds/runs/native-fresh.json` with `python3 -IB research/foundations/builds/native.py > .lit/builds/runs/native-fresh.json`, then replay it with `python3 -IB research/foundations/builds/read_native.py .lit/builds/runs/native-fresh.json`; validate changed outcomes and broken controls with `python3 -B -m unittest discover -s research/foundations/builds`.
 
 ### M07.4 evaluation amendment
 
 The first four-cell capture showed that tmux 3.3a accepts `-T hyperlinks` syntactically but does not report `hyperlinks` in the attached client's effective feature list. That requested arm is therefore a feature-recognition/setup contrast, not a feature-enabled delivery condition. Preserve its bytes and report the failure explicitly; do not compare its delivery outcome as if the feature were applied. The `3.3a` default arm and both `3.4` arms remain interpretable if their fixed controls hold. For delivery, recognize OSC 8 from the actual raw output even if tmux rewrites the supplied hyperlink ID. This amendment re-evaluates the existing capture only; it authorizes no repeat live run.
+
+### F33 · Native feature result (E28c)
+
+[E28c](E28c.json) records the four original attached-client captures, build provenance and exact PTY output. Official archives were tmux 3.3a (`e4fd347843bd0772c4f48d6dde625b0b109b7a380ff15db21e97c11a4dcdf93f`) and tmux 3.4 (`551ab8dea0bf505c0ad6b7bb35ef567cdde0ccb84357df142c254f35a23e19aa`), both built with Apple clang 21.0.0, libevent 2.1.13, `--disable-utf8proc`, `make -j2`, and separate isolated prefixes on macOS 27.3 arm64. Both builds used the same synthetic plain OSC 8 frame, `xterm-256color`, 80×24 client, private configuration and actual attached-client PTY. Passthrough was unset. The neighboring `SAFE_CONTROL` text arrived intact in all four captures.
+
+| Build | Request | Feature reported by attached client | Raw OSC 8 delivery |
+| --- | --- | --- | --- |
+| 3.3a | default | absent | absent |
+| 3.3a | `-T hyperlinks` | absent | absent; excluded because the requested control did not apply |
+| 3.4 | default | absent | absent |
+| 3.4 | `-T hyperlinks` | present | present |
+
+In the 3.4 enabled case the client output contains the OSC 8 open with destination `https://synthetic.invalid/id`, `LINK`, the close, and `SAFE_CONTROL`; tmux rewrote the supplied ID from `sample` to `tmux1`. Therefore the valid evidence supports a bounded result: this tmux 3.4 build forwarded the tested OSC 8 frame when its attached client reported `hyperlinks`, and did not forward it in the tested default condition. The 3.3a default capture is a valid no-feature/no-delivery observation. Its explicit request is preserved as a failed feature-application control, not a negative forwarding result. The evidence does not identify an activation action or appearance, arbitrary terminal descriptions, other builds, or the first supporting release.
+
+Each client exited zero and its private server was cleaned up. The disposable PTY reported termios field 3 changed with `PENDIN` set after each client; the recorder flushed only that fixture, restored its original termios, and verified restoration. The initial JSON summary incorrectly required the unchanged `sample` ID and therefore marked 3.4's rewritten-ID frame absent. It is retained at [failed/native-first.json](failed/native-first.json), SHA-256 `4fe320efbf0940e6a0271be42c149c38d2486ec07ce6e43b9e546eb22c9c2b12`. E28c retains corrected summaries derived from those raw bytes, the initial capture and recorder digests, and the amendment provenance; no live run was repeated.
+
+Replay the published record and controls from the repository root:
+
+```sh
+python3 -IB research/foundations/builds/read_native.py research/foundations/builds/E28c.json
+python3 -B -m unittest discover -s research/foundations/builds
+```
+
+The standard-library reader validates the raw sequence, neighboring text, reported client feature list, applied intervention, identical build/configuration across each pair, and cleanup. It accepts changed valid raw outcomes and feature readbacks, and rejects stale summaries, failed adjacent controls and incomplete cleanup. To collect a future comparison without replacing E28c, run `python3 -IB research/foundations/builds/native.py > .lit/builds/runs/native-fresh.json` and replay that file with `python3 -IB research/foundations/builds/read_native.py .lit/builds/runs/native-fresh.json`.
