@@ -40,3 +40,8 @@ const layered = snapshot({...target, path: {hops: [{kind: 'layer', handles: {
 if (layered.check('hyperlink').action.kind !== 'use' ||
     layered.explain('hyperlink').delivery.steps.length !== 2 ||
     tracePath(layered.input, 'underline.curly').at !== 0) throw Error('Ordered delivery')
+
+import {planAudience} from 'terminal-capabilities'
+const broadcast = planAudience({operation: 'cursor.query', payload: new Uint8Array([27, 91, 54, 110]),
+  reply: 'required'}, [{input: layered.input, endpoint: 'supported', channel: 'unpaired'}], true)
+if (broadcast.reason !== 'return.unpaired') throw Error('An output path cannot establish an input route')
