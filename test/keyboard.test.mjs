@@ -32,7 +32,7 @@ test('an untrusted arrival retains the mask but reports uncertain origin', async
   }
   const result = await h.coordinator.probe(keyboard)
   assert.deepEqual(interpretKeyboard(result), {
-    kind: 'uncertain-origin', flags: 0, timing: {sentAt: 0, receivedAt: 0}
+    kind: 'uncertain-origin', flags: 0, origin: 'uncertain', timing: {sentAt: 0, receivedAt: 0}
   })
   h.clean()
 })
