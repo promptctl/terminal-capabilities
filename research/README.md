@@ -148,3 +148,7 @@ Keep raw secrets out of the repository. Capture only controlled inputs. Avoid cl
 **Invalid runs.** Reject an attached client, mismatched settings or builds, a short window, wrong stimulus or failed restoration. Abort the capture on an incomplete write, excess input, closed PTY or child failure. Record the failed attempt separately. Never substitute an empty reply for an aborted capture.
 
 The [registered comparisons](comparisons.md) extend this procedure. The [validation programme](../design-docs/08-validation.md) covers further transport, host and multi-client studies.
+
+## Check the library against the studies
+
+The [package boundary](implementation/A1.md), [scoped observations](implementation/A2.md), [version claims](implementation/A3.md) and [writer comparison](implementation/A4.md) record the implementation questions, controls, scripts and results. Replay the installed writers without npm using `python3 -IB research/implementation/read.py research/evidence/E37b.json`. A fresh POSIX measurement needs Node, Chrome, Python 3.10+ and the root development dependencies. Run `npm run test:packed -- --writers /path/to/new.json` with a fresh filename.

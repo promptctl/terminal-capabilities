@@ -25,7 +25,12 @@ async function load(guarded) {
         }
       }
     }
-    await import('/index.js')
+    const {check} = await import('/index.js')
+    const scope = {target: 'widget', recipient: 'display', generation: 0}
+    const result = check('hyperlink', {output: {kind: 'browser'}, scope, observations: [
+      {scope, operation: 'hyperlink', when: 'before', source: 'widget', kind: 'support', value: true}
+    ]})
+    if (result.action.kind !== 'use' || result.action.text !== 'include-url') throw Error('Browser advice')
     return hits
   } finally {
     for (const [key, descriptor] of original) {

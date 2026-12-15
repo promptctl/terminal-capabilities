@@ -32,7 +32,7 @@ question revision + method revision
 
 Two callers should get the same explanation from the same evidence. A CLI needs an answer before its first write. A renderer can keep working while better evidence arrives. **Make the result a pure function of a target, observations, the fact catalogue and policy.** A session owns the changing inputs to that function.
 
-These are proposed TypeScript call sites and a narrow contract to exercise the design. There is no package implementation yet. The examples use the same vocabulary as the [policy](06-policy.md) and [probe lifecycle](04-queries.md).
+The installed package implements the passive writer example below. The later session and probe examples remain proposals. See the [package guide](../README.md) for the current contract. The examples use the same vocabulary as the [policy](06-policy.md) and [probe lifecycle](04-queries.md).
 
 ## Start with the calls
 
@@ -47,7 +47,7 @@ const text = link.action.kind === 'use' ? linkedLabel : labelWithUrl
 process.stderr.write(text)
 ```
 
-Here `linkedLabel` and `labelWithUrl` are already formatted by the caller. `check` performs no terminal I/O, installs no listeners and reads no process globals. Its default intent is automatic human output. The structural descriptor accepts a Node stream. The evaluator snapshots only the relevant properties. For an explicit browser surface, use a host declaration. A caller can inspect `link.reasons` without invoking detection again.
+Here `linkedLabel` and `labelWithUrl` are already formatted by the caller. The linked form includes a readable destination as well. For a shared machine sink, inspect `link.action.text` and reroute the diagnostic before writing. `check` performs no terminal I/O, installs no listeners and reads no process globals. Its default intent is automatic human output. The structural descriptor accepts a Node stream. The evaluator snapshots only the relevant properties. For an explicit browser surface, use a host declaration. A caller can inspect `link.reasons` without invoking detection again.
 
 ### An interactive renderer behind two layers
 

@@ -7,10 +7,9 @@ import itertools
 import json
 import os
 from pathlib import Path
+import select
 import subprocess
 import sys
-
-HERE = Path(__file__).parent
 
 
 def digest(file):
@@ -31,8 +30,15 @@ def trial(node, terminals):
                        env={'TERM': 'xterm-256color', 'TERM_PROGRAM': 'Alacritty', 'TERM_PROGRAM_VERSION': '0.11.0'})
         sample = json.loads(metadata.read_text())
         for tty, (reader, writer), info in zip(terminals, pairs, sample['writers'], strict=True):
-            writer.close()
+            # [LAW:effects-at-boundaries] The final slave close can discard unread PTY output.
             received = bytearray()
+            if tty:
+                while select.select([reader], [], [], 0)[0]:
+                    part = os.read(reader.fileno(), 4096)
+                    if not part:
+                        break
+                    received.extend(part)
+            writer.close()
             while True:
                 try:
                     part = os.read(reader.fileno(), 4096)

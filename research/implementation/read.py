@@ -22,6 +22,8 @@ def compare(record):
             if writer["tty"] is not (writer["channel"] == "pty"):
                 raise ValueError("Wrong descriptor")
             wire = bytes.fromhex(writer["hex"])
+            if not wire:
+                raise ValueError("Empty writer sample")
             observed = "framed" if wire == framed else "plain" if wire == plain else "other"
             reason = writer["link"]["reasons"][0]["rule"]
             results.append((name, writer["channel"], observed, reason))

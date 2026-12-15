@@ -1,0 +1,69 @@
+import {catalogue} from './catalogue.js'
+import {context, display} from './decision.js'
+import {reason, type Capture, type Reasons, type Support} from './evidence.js'
+import type {Build} from './versions.js'
+
+type Fallback = Readonly<{kind: 'fallback'; text: 'plain-url' | 'reroute'; cause: string}>
+type Use = Readonly<{
+  kind: 'use'
+  encoding: 'osc8'
+  route: readonly [Readonly<{kind: 'native'; at: 0}>]
+  text: 'include-url' | 'linked-label'
+}>
+// [LAW:types-are-the-program] A negative or conflicting answer carries no usable route.
+export type LinkAdvice = Readonly<{
+  operation: 'hyperlink'
+  reasons: Reasons<string>
+  preference: 'always' | 'never' | 'auto'
+} & (
+  | {support: 'supported'; action: Use | Fallback}
+  | {support: 'unknown'; action: (Use & {forced: true}) | Fallback}
+  | {support: 'conflict' | 'unsupported'; action: Fallback}
+)>
+
+function identity(input: Capture): Build | undefined {
+  if (input.build) return input.build
+  const {TERM_PROGRAM: name, TERM_PROGRAM_VERSION: version} = input.env
+  if (name?.toLowerCase() === 'alacritty') {
+    return version ? {product: 'alacritty', version} : {product: 'alacritty'}
+  }
+  return undefined
+}
+
+export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>) {
+  const {facts, active, blocks} = context(input, 'hyperlink')
+  const build = identity(input)
+  const parser = build && rules.lookup(build, 'osc8.parser')
+  const support: Support = facts.support === 'unknown' ? parser?.inferred ?? 'unknown' : facts.support
+  const preferences = active.filter(x => x.kind === 'preference')
+  const preference = input.links ?? (preferences.some(p => p.value === 'never') ? 'never'
+    : preferences.some(p => p.value === 'always') ? 'always' : 'auto')
+  const forced = preference === 'always'
+  if (preference === 'never') blocks.push(reason('links.disabled'))
+  if (support === 'unsupported' || support === 'conflict') blocks.push(reason('links.' + support))
+  if (input.activation === 'unsafe') blocks.push(reason('activation.unsafe'))
+  if (!forced) {
+    if (!display(input)) blocks.push(reason('sink.redirected'))
+    if (input.path === 'unknown') blocks.push(reason('path.unknown'))
+    if (support === 'unknown') blocks.push(reason('links.unknown'))
+  }
+  const lead = blocks[0] ?? reason(forced ? 'links.forced' : 'links.available')
+  const reasons: Reasons<string> = Object.freeze([lead, ...blocks.slice(1), ...facts.reasons,
+    ...(parser ? [reason('parser.' + parser.inferred)] : []),
+    ...(forced && input.path === 'unknown' ? [reason('path.unknown')] : []),
+    ...(input.activation === 'unsafe' ? [] : [reason('activation.' + input.activation)])] as const)
+  const base = {operation: 'hyperlink', preference, reasons} as const
+  function decide(): LinkAdvice {
+    if (blocks.length || support === 'unsupported' || support === 'conflict') {
+      const reroute = input.role === 'machine' || input.overlap === 'machine'
+      return {...base, support, action: Object.freeze({kind: 'fallback', cause: lead.rule,
+        text: reroute ? 'reroute' : 'plain-url'} as const)}
+    }
+    const route = Object.freeze([Object.freeze({kind: 'native', at: 0} as const)] as const)
+    const action: Use = Object.freeze({kind: 'use', encoding: 'osc8', route,
+      text: input.activation === 'exact' && input.path === 'direct' ? 'linked-label' : 'include-url'})
+    if (support === 'unknown') return {...base, support, action: Object.freeze({...action, forced: true})}
+    return {...base, support, action}
+  }
+  return {advice: Object.freeze(decide()), parser, facts}
+}
