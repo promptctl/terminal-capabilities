@@ -148,6 +148,8 @@ public static class NativeChild
         bool apiModesAvailable=inputOk&&outputOk;
         if(!apiModesAvailable&&!conpty) { result["failure_type"]="console_mode_unavailable"; WriteJson(outputPath,result); return 1; }
         bool setInput=true,setOutput=true;
+        bool exact=false;
+        try {
         if(apiModesAvailable) {
             uint inputChanged=(inputBefore|ENABLE_VIRTUAL_TERMINAL_INPUT)&~(ENABLE_LINE_INPUT|ENABLE_ECHO_INPUT);
             setInput=SetConsoleMode(modeInput,inputChanged);
@@ -200,14 +202,21 @@ public static class NativeChild
         }
         result["input_events"]=new Dictionary<string,object>{{"status",injectOk&&eventSeen?"observed":"failed_setup"},{"stimulus_hex","78"},{"response_hex",eventSeen?"78":""},{"synthetic_console_api_event",true}};
         }
-        bool restoreInput=apiModesAvailable?SetConsoleMode(modeInput,inputBefore):true, restoreOutput=apiModesAvailable?SetConsoleMode(modeOutput,outputBefore):true;
-        uint inputAfter=0,outputAfter=0;
-        bool exact=apiModesAvailable?restoreInput&&restoreOutput&&GetConsoleMode(modeInput,out inputAfter)&&inputAfter==inputBefore&&GetConsoleMode(modeOutput,out outputAfter)&&outputAfter==outputBefore:true;
-        result["mode_restoration"]=new Dictionary<string,object>{{"status",apiModesAvailable?(exact?"completed":"failed"):"not_applicable"},{"input_before",apiModesAvailable?(object)inputBefore:null},{"output_before",apiModesAvailable?(object)outputBefore:null},{"input_after",exact&&apiModesAvailable?(object)inputAfter:null},{"output_after",exact&&apiModesAvailable?(object)outputAfter:null},{"exactly_restored",apiModesAvailable? (object)exact:null}};
-        result["dimensions_after"]=Cells(modeOutput);
-        bool inputControl=conpty?((Dictionary<string,object>)result["input"]).ContainsKey("status")&&((Dictionary<string,object>)result["input"])["status"].ToString()=="observed"&&((Dictionary<string,object>)result["input"])["response_hex"].ToString()=="78":((Dictionary<string,object>)result["input_events"])["status"].ToString()=="observed"&&((Dictionary<string,object>)result["input_events"])["response_hex"].ToString()=="78";
-        result["status"]=(exact&&setInput&&setOutput&&inputControl)?"observed":"invalid_control";
-        result["cleanup"]=new Dictionary<string,object>{{"status",exact?"completed":"failed"},{"process_exit_closes_child_handles",true}};
+        } catch(Exception ex) {
+            result["failure_type"]=ex.GetType().Name;
+            result["status"]="failed_setup";
+        } finally {
+            uint inputAfter=0,outputAfter=0;
+            bool restoreInput=apiModesAvailable?SetConsoleMode(modeInput,inputBefore):true;
+            bool restoreOutput=apiModesAvailable?SetConsoleMode(modeOutput,outputBefore):true;
+            exact=apiModesAvailable?restoreInput&&restoreOutput&&GetConsoleMode(modeInput,out inputAfter)&&inputAfter==inputBefore&&GetConsoleMode(modeOutput,out outputAfter)&&outputAfter==outputBefore:true;
+            result["mode_restoration"]=new Dictionary<string,object>{{"status",apiModesAvailable?(exact?"completed":"failed"):"not_applicable"},{"input_before",apiModesAvailable?(object)inputBefore:null},{"output_before",apiModesAvailable?(object)outputBefore:null},{"input_after",exact&&apiModesAvailable?(object)inputAfter:null},{"output_after",exact&&apiModesAvailable?(object)outputAfter:null},{"exactly_restored",apiModesAvailable? (object)exact:null}};
+            result["dimensions_after"]=Cells(modeOutput);
+            result["cleanup"]=new Dictionary<string,object>{{"status",exact?"completed":"failed"},{"process_exit_closes_child_handles",true}};
+        }
+        bool inputControl=false;
+        if(!result.ContainsKey("failure_type")) inputControl=conpty?((Dictionary<string,object>)result["input"]).ContainsKey("status")&&((Dictionary<string,object>)result["input"])["status"].ToString()=="observed"&&((Dictionary<string,object>)result["input"])["response_hex"].ToString()=="78":((Dictionary<string,object>)result["input_events"])["status"].ToString()=="observed"&&((Dictionary<string,object>)result["input_events"])["response_hex"].ToString()=="78";
+        if(!result.ContainsKey("failure_type")) result["status"]=(exact&&setInput&&setOutput&&inputControl)?"observed":"invalid_control";
         WriteJson(outputPath,result);
         return exact?0:1;
     }
