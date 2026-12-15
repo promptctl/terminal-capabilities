@@ -109,3 +109,7 @@ Generate a private OSC 8 link on a non-URL label and single, double and curly un
 ## Q14.1 · M14.2
 
 On fresh private foreground PTYs with separate input and output pipes, establish bracketed paste independently as set or reset in xterm.js. Obtain the adjacent DECRQM 2004 answer through the terminal. Enable paste for the app if needed, accept a fixed selection or cancel, interrupt the foreground child or fail a write after enabling. Observe a separate restoration fault as a positive control for a leak. Bound waits and check the actual child, descriptors, data, raw terminal traffic, return bytes, status and local flags. Compare the next browser-generated paste immediately after application exit with the prior mode, before fixture teardown. Preserve restoration errors even if another operation failed. A failed setup, wrong foreground process, missing input control or failed observer cleanup invalidates the run. A complete changed paste is evidence. Use E30 separately for the resumed editor's accepted bytes.
+
+### M03.1 amendment after the first pointer control
+
+The first pilot moved outside the widget between frames. Its cleared pixels and empty grid still gave the earlier click target. The plain control failed. Keep that trial separate. Vary pointer travel by visiting another row inside the widget before re-entering row one, so the browser can refresh the hit test. Keep the other stimuli unchanged. Interpret a successful contrast only for the observed pointer path.
