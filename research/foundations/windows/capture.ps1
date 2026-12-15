@@ -492,9 +492,11 @@ try {
         elseif ($line -match '\s+1\s*$') { $wslRecord.wsl.generation = 1 }
     }
     if ($wslRecord.wsl.generation -ne 2) { throw 'wsl_generation_not_two' }
-    $releaseCode = "import platform; from pathlib import Path; d={}; [d.update({k.lower():v.strip().strip(chr(34)) for k,v in [line.partition('=') for line in Path('/etc/os-release').read_text().splitlines()] if v and k in ('ID','VERSION_ID','PRETTY_NAME')})]; print(d.get('id','')+'|'+d.get('version_id','')+'|'+platform.release()+'|'+platform.python_version())"
+    $releaseCode = '. /etc/os-release && printf "%s|%s|%s|" "$ID" "$VERSION_ID" "$(uname -r)" && (python3 --version 2>&1 || true)'
     $wslStage = 'ubuntu_release_verification'
-    $release = New-ProcessResult $wslExe @('--distribution', $distroName, '--user', 'root', '--exec', 'python3', '-c', $releaseCode) 30000
+    $release = New-ProcessResult $wslExe @('--distribution', $distroName, '--user', 'root', '--exec', '/bin/sh', '-c', $releaseCode) 30000
+    $wslRecord.wsl.release_exit_code = $release.exit_code
+    $wslRecord.wsl.release_stdout_sha256 = if ($release.stdout) { [Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData([System.Text.Encoding]::UTF8.GetBytes($release.stdout))).ToLowerInvariant() } else { $null }
     if ($release.status -ne 'completed' -or $release.exit_code -ne 0) { throw 'wsl_release_probe_failed' }
     $releaseParts = $release.stdout.Trim().Split('|')
     if ($releaseParts.Count -ge 4) {

@@ -610,10 +610,7 @@ public static class NativeHost
         if (bytes == IntPtr.Zero) return IntPtr.Zero;
         IntPtr list = Marshal.AllocHGlobal(bytes);
         if (!InitializeProcThreadAttributeList(list, 1, 0, ref bytes)) { Marshal.FreeHGlobal(list); return IntPtr.Zero; }
-        IntPtr value = Marshal.AllocHGlobal(IntPtr.Size);
-        Marshal.WriteIntPtr(value, pseudoConsole);
-        bool updated = UpdateProcThreadAttribute(list, 0, new IntPtr(PROC_THREAD_ATTRIBUTE_PSEUDOCONSOLE), value, new IntPtr(IntPtr.Size), IntPtr.Zero, IntPtr.Zero);
-        Marshal.FreeHGlobal(value);
+        bool updated = UpdateProcThreadAttribute(list, 0, new IntPtr(PROC_THREAD_ATTRIBUTE_PSEUDOCONSOLE), pseudoConsole, new IntPtr(IntPtr.Size), IntPtr.Zero, IntPtr.Zero);
         if (!updated) { Marshal.FreeHGlobal(list); return IntPtr.Zero; }
         return list;
     }

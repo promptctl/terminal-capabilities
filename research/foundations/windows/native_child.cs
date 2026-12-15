@@ -12,6 +12,7 @@ public static class NativeChild
 {
     const int STD_INPUT_HANDLE = -10, STD_OUTPUT_HANDLE = -11, STD_ERROR_HANDLE = -12;
     const uint ENABLE_VIRTUAL_TERMINAL_INPUT = 0x0200, ENABLE_VIRTUAL_TERMINAL_PROCESSING = 0x0004;
+    const uint ENABLE_LINE_INPUT = 0x0002, ENABLE_ECHO_INPUT = 0x0004;
     const uint WAIT_OBJECT_0 = 0, WAIT_TIMEOUT = 0x102;
     [StructLayout(LayoutKind.Sequential)] struct COORD { public short X, Y; }
     [StructLayout(LayoutKind.Sequential)] struct SMALL_RECT { public short Left, Top, Right, Bottom; }
@@ -19,6 +20,7 @@ public static class NativeChild
     [StructLayout(LayoutKind.Sequential)] struct KEY_EVENT_RECORD { [MarshalAs(UnmanagedType.Bool)] public bool Down; public ushort Repeat, Vk, Scan; public char Unicode; public uint Control; }
     [StructLayout(LayoutKind.Explicit)] struct INPUT_UNION { [FieldOffset(0)] public KEY_EVENT_RECORD Key; }
     [StructLayout(LayoutKind.Sequential)] struct INPUT_RECORD { public ushort Type; public INPUT_UNION Event; }
+    [StructLayout(LayoutKind.Sequential)] struct RECT { public int Left, Top, Right, Bottom; }
     [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr GetStdHandle(int kind);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool GetConsoleMode(IntPtr h, out uint mode);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool SetConsoleMode(IntPtr h, uint mode);
@@ -30,6 +32,13 @@ public static class NativeChild
     [DllImport("kernel32.dll", SetLastError = true)] static extern uint WaitForSingleObject(IntPtr h, uint ms);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool WriteConsoleInputW(IntPtr h, INPUT_RECORD[] events, uint count, out uint written);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool ReadConsoleInputW(IntPtr h, [Out] INPUT_RECORD[] events, uint count, out uint read);
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)] static extern bool SetConsoleTitleW(string title);
+    [DllImport("kernel32.dll")] static extern IntPtr GetConsoleWindow();
+    [DllImport("user32.dll", SetLastError = true)] static extern bool GetWindowRect(IntPtr hwnd, out RECT rect);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr hwnd);
+    [DllImport("user32.dll", SetLastError = true)] static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
+    [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr OpenProcess(uint access, bool inherit, uint pid);
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)] static extern bool QueryFullProcessImageNameW(IntPtr process, uint flags, StringBuilder path, ref uint size);
 
     static Dictionary<string, object> Handle(IntPtr h)
     {
@@ -43,6 +52,33 @@ public static class NativeChild
         if (!GetConsoleScreenBufferInfo(h, out info)) return null;
         return new Dictionary<string, object> { { "buffer_columns", info.Size.X }, { "buffer_rows", info.Size.Y }, { "window_columns", info.Window.Right-info.Window.Left+1 }, { "window_rows", info.Window.Bottom-info.Window.Top+1 } };
     }
+    static object Window()
+    {
+        IntPtr hwnd=GetConsoleWindow();
+        var result=new Dictionary<string,object>{{"available",hwnd!=IntPtr.Zero}};
+        if(hwnd==IntPtr.Zero) return result;
+        result["visible"]=IsWindowVisible(hwnd);
+        RECT rect;
+        if(GetWindowRect(hwnd,out rect)) {
+            result["geometry_status"]="observed";
+            result["screen_left"]=rect.Left; result["screen_top"]=rect.Top;
+            result["pixel_width"]=rect.Right-rect.Left; result["pixel_height"]=rect.Bottom-rect.Top;
+        } else result["geometry_status"]="failed_setup";
+        uint pid=0; GetWindowThreadProcessId(hwnd,out pid);
+        IntPtr process=OpenProcess(0x1000,false,pid);
+        if(process!=IntPtr.Zero) {
+            try {
+                var path=new StringBuilder(1024); uint size=(uint)path.Capacity;
+                if(QueryFullProcessImageNameW(process,0,path,ref size)) {
+                    string fullPath=path.ToString(); result["serving_process"]=Path.GetFileName(fullPath);
+                    try { result["serving_process_version"]=FileVersionInfo.GetVersionInfo(fullPath).FileVersion; }
+                    catch { result["serving_process_version"]=null; }
+                }
+            } finally { CloseHandle(process); }
+        }
+        return result;
+    }
+    [DllImport("kernel32.dll", SetLastError = true)] static extern bool CloseHandle(IntPtr h);
     static Dictionary<string, object> ReadInput(IntPtr input, int wait)
     {
         uint waited = WaitForSingleObject(input, (uint)wait);
@@ -66,20 +102,25 @@ public static class NativeChild
     }
     public static int Main(string[] args)
     {
-        string outputPath=null, caseName="windows-native-child";
+        string outputPath=null, caseName="windows-native-child", readyFile=null;
         for(int i=0;i<args.Length;i++) {
             if(args[i]=="--output" && i+1<args.Length) outputPath=args[++i];
             else if(args[i]=="--case" && i+1<args.Length) caseName=args[++i];
+            else if(args[i]=="--ready-file" && i+1<args.Length) readyFile=args[++i];
         }
         var result=new Dictionary<string,object>{{"case",caseName},{"status","failed_setup"},{"queries",new Dictionary<string,object>()},{"cleanup",new Dictionary<string,object>{{"status","not_started"}}}};
         if(String.IsNullOrEmpty(outputPath)) return 2;
+        string title="C8_READY_"+caseName;
+        SetConsoleTitleW(title);
         IntPtr input=GetStdHandle(STD_INPUT_HANDLE), output=GetStdHandle(STD_OUTPUT_HANDLE), error=GetStdHandle(STD_ERROR_HANDLE);
         result["handles"]=new Dictionary<string,object>{{"stdin",Handle(input)},{"stdout",Handle(output)},{"stderr",Handle(error)}};
+        result["window"]=Window();
         uint inputBefore=0, outputBefore=0, errorBefore=0;
         bool inputOk=GetConsoleMode(input,out inputBefore), outputOk=GetConsoleMode(output,out outputBefore), errorOk=GetConsoleMode(error,out errorBefore);
         result["dimensions_before"]=Cells(output);
         if(!inputOk || !outputOk) { result["failure_type"]="console_mode_unavailable"; WriteJson(outputPath,result); return 1; }
-        bool setInput=SetConsoleMode(input,inputBefore|ENABLE_VIRTUAL_TERMINAL_INPUT);
+        uint inputChanged=(inputBefore|ENABLE_VIRTUAL_TERMINAL_INPUT)&~(ENABLE_LINE_INPUT|ENABLE_ECHO_INPUT);
+        bool setInput=SetConsoleMode(input,inputChanged);
         bool setOutput=SetConsoleMode(output,outputBefore|ENABLE_VIRTUAL_TERMINAL_PROCESSING);
         result["mode_experiment"]=new Dictionary<string,object>{{"input_before",inputBefore},{"output_before",outputBefore},{"stderr_get_console_mode",errorOk},{"stderr_mode_flags",errorOk?(object)errorBefore:null},{"input_set_succeeded",setInput},{"output_set_succeeded",setOutput}};
         if(setInput&&setOutput) {
@@ -90,7 +131,7 @@ public static class NativeChild
             queries["foreground_color"]=Query(input,output,"foreground_color","1b5d31303b3f1b5c");
             queries["background_color"]=Query(input,output,"background_color","1b5d31313b3f1b5c");
             queries["unknown_private"]=Query(input,output,"unknown_private","1b5d3939393b43382d636f6e74726f6c1b5c");
-            byte[] visual=Encoding.UTF8.GetBytes("\u001b]0;C8_WINDOWS_CHILD\u0007\u001b[H\u001b[2J\u001b[48;2;27;77;115m    \u001b[0m \u001b[38;2;250;190;70mC8_FG\u001b[0m \u001b]8;;https://example.org/c8\u001b\\C8_LINK\u001b]8;;\u001b\\\r\nC8_INPUT_READY\r\n");
+            byte[] visual=Encoding.UTF8.GetBytes("\u001b]0;"+title+"\u0007\u001b[H\u001b[2J\u001b[48;2;27;77;115m    \u001b[0m \u001b[38;2;250;190;70mC8_FG\u001b[0m \u001b]8;;https://example.org/c8\u001b\\C8_LINK\u001b]8;;\u001b\\\r\nC8_INPUT_READY\r\n");
             uint written; bool visualOk=WriteFile(output,visual,(uint)visual.Length,out written,IntPtr.Zero);
             result["visual_stimulus_hex"]=BitConverter.ToString(visual).Replace("-","").ToLowerInvariant();
             result["visual_stimulus_status"]=visualOk&&written==visual.Length?"observed":"failed_setup";
@@ -103,8 +144,10 @@ public static class NativeChild
             sample["screen_text"]=textOk?text.ToString(0,(int)textRead).TrimEnd('\0'):null;
             sample["screen_attributes"]=attributesOk?(object)attributes:null;
             result["control_sample"]=sample;
+            if(visualOk&&written==visual.Length&&!String.IsNullOrEmpty(readyFile)) File.WriteAllText(readyFile,"ready\n",new UTF8Encoding(false));
             result["input"]=ReadInput(input,5000);
             ((Dictionary<string,object>)result["input"])["stimulus_hex"]="78";
+            if(!String.IsNullOrEmpty(readyFile)&&File.Exists(readyFile)) File.Delete(readyFile);
         }
         INPUT_RECORD[] key=new INPUT_RECORD[1]; key[0].Type=1; key[0].Event.Key=new KEY_EVENT_RECORD{Down=true,Repeat=1,Vk=88,Scan=0x2d,Unicode='x'};
         uint injected=0; bool injectOk=WriteConsoleInputW(input,key,1,out injected); bool eventSeen=false;
