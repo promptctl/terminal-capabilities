@@ -256,3 +256,7 @@ Use a [disposable palette](implementation/C4.md#c41--m182) and read the same ent
 ## Q09.1 · M09.1
 
 Compare [the two edges](implementation/C4.md#c43--m091) on the named recipient grids, retaining the next character and mode report.
+
+## Q09.2 · M09.2
+
+Use [matched browser selections](implementation/C4.md#c44--m092) and the text copied by the widget independently of raster evidence.

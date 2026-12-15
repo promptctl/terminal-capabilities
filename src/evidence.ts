@@ -1,10 +1,9 @@
+import {operations} from './operations.js'
 import {copyPath, type Path} from './routes.js'
 import {preferences, type ColourIntent, type Depth, type Resolver} from './preferences.js'
 import type {Build} from './versions.js'
 import {describeTerminfo, type Terminfo} from './terminfo.js'
 
-const operations = ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw',
-  'text', 'underline.single', 'underline.curly', 'cursor.query', 'prompt.mark', 'image'] as const
 export type Operation = typeof operations[number]
 export type Scope = Readonly<{target: string; generation: number; recipient: string}>
 const sources = ['writer', 'launcher', 'widget', 'provider', 'host', 'measurement'] as const
