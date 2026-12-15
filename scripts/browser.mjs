@@ -6,18 +6,24 @@ async function load(guarded) {
   const hits = []
   const original = new Map()
   const keys = ['process', 'navigator', 'console', 'Deno', 'Bun', 'setTimeout', 'setInterval',
-    'requestAnimationFrame', 'addEventListener', 'queueMicrotask', 'fetch', 'document']
+    'requestAnimationFrame', 'addEventListener', 'queueMicrotask', 'fetch', 'localStorage', 'performance']
   try {
     if (guarded) {
       for (const key of keys) {
         const descriptor = Object.getOwnPropertyDescriptor(globalThis, key)
-        if (descriptor && !descriptor.configurable) continue
+        // [LAW:no-silent-failure] A changed host descriptor must fail the control.
+        if (descriptor && !descriptor.configurable) throw new Error('Cannot instrument ' + key)
         original.set(key, descriptor)
         Object.defineProperty(globalThis, key, {configurable: true,
           get() { hits.push('read ' + key) }, set() { hits.push('write ' + key) }})
       }
-      void globalThis.process
-      globalThis.process = null
+      for (const key of keys) {
+        void globalThis[key]
+        globalThis[key] = null
+        if (hits.shift() !== 'read ' + key || hits.shift() !== 'write ' + key) {
+          throw new Error('Missing observation for ' + key)
+        }
+      }
     }
     await import('/index.js')
     return hits
@@ -42,7 +48,7 @@ export async function browserCheck(modules) {
         return body ? route.fulfill({contentType: 'text/javascript', body}) : route.abort()
       })
       await page.goto('https://fixture.invalid/')
-      assert.deepEqual(await page.evaluate(load, guarded), guarded ? ['read process', 'write process'] : [])
+      assert.deepEqual(await page.evaluate(load, guarded), [])
       await page.close()
     }
     return browser.version()
