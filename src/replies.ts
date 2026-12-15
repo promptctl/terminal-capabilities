@@ -1,4 +1,10 @@
+type Named = Readonly<{kind: 'capability'; name: string}>
+type Advertisement = Named & Readonly<
+  | {status: 'present' | 'refused'}
+  | {status: 'value'; valueHex: string}
+>
 export type Query =
+  | Named
   | Readonly<{kind: 'version' | 'attributes' | 'keyboard' | 'cursor'}>
   | Readonly<{kind: 'mode'; mode: number}>
   | Readonly<{kind: 'colour'; selector: 10 | 11}>
@@ -6,6 +12,7 @@ export type Query =
 
 export const statuses = ['unrecognised', 'set', 'reset', 'permanent-set', 'permanent-reset'] as const
 export type Reply =
+  | Advertisement
   | Readonly<{kind: 'version'; identity: string}>
   | Readonly<{kind: 'attributes'; codes: readonly number[]}>
   | Readonly<{kind: 'keyboard'; flags: number}>
@@ -17,9 +24,32 @@ export type Reply =
 // [LAW:one-source-of-truth] Both input adapters use the same per-candidate budget registered in B3.
 export const frameLimit = 512
 
+// [LAW:single-enforcer] Budget the echoed name in the reply, including DCS, status, +r and ST.
+function named(name: string) {
+  return typeof name === 'string' && 7 + 2 * name.length <= frameLimit && /^[!-~]+$/.test(name)
+}
+
+// [LAW:parse-dont-validate] A bare positive and an explicitly empty byte string differ.
+export function copyCapability({name, status, valueHex}: {
+  name: string; status: Advertisement['status']; valueHex?: string | undefined
+}): Advertisement | undefined {
+  if (!named(name)) return
+  if ((status === 'present' || status === 'refused') && valueHex === undefined) {
+    return Object.freeze({kind: 'capability', name, status})
+  }
+  if (status === 'value' && typeof valueHex === 'string' &&
+      8 + 2 * name.length + valueHex.length <= frameLimit && /^(?:[\da-fA-F]{2})*$/.test(valueHex)) {
+    return Object.freeze({kind: 'capability', name, status, valueHex})
+  }
+  return
+}
+
 // [LAW:single-enforcer] The selector that identifies interest also defines which claims can collide.
 export function replyKey(query: Query): string {
   switch (query.kind) {
+    case 'capability':
+      if (named(query.name)) return 'capability/' + query.name
+      break
     case 'version':
     case 'attributes':
     case 'keyboard':
@@ -40,6 +70,14 @@ export function replyKey(query: Query): string {
 export function parseReply(frame: Uint8Array): Reply | undefined {
   if (frame.length > frameLimit || frame[0] !== 27) return
   const text = String.fromCharCode(...frame)
+  const capability = /^\x1bP([01])\+r((?:[\da-fA-F]{2})+)(?:=(.*))?\x1b\\$/.exec(text)
+  if (capability) {
+    const echo = capability[2]!, valueHex = capability[3]
+    let name = ''
+    for (let i = 0; i < echo.length; i += 2) name += String.fromCharCode(parseInt(echo.slice(i, i + 2), 16))
+    const status = capability[1] === '0' ? 'refused' : valueHex === undefined ? 'present' : 'value'
+    return copyCapability({name, status, valueHex})
+  }
   const version = /^\x1bP>\|([ -~]{1,256})\x1b\\$/.exec(text)
   if (version) return Object.freeze({kind: 'version', identity: version[1]!})
   const attrs = /^\x1b\[\?(\d{1,5}(?:;\d{1,5}){0,63})c$/.exec(text)
@@ -78,6 +116,7 @@ export function queryBytes(query: Query): Uint8Array {
   replyKey(query)
   function encode() {
     switch (query.kind) {
+      case 'capability': return '\x1bP+q' + Array.from(query.name, c => c.charCodeAt(0).toString(16)).join('') + '\x1b\\'
       case 'attributes': return '\x1b[c'
       case 'version': return '\x1b[>0q'
       case 'cursor': return '\x1b[6n'

@@ -1,6 +1,6 @@
 import type {Target} from './evidence.js'
 import {snapshot, type Snapshot} from './snapshot.js'
-import {statuses, replyKey, type Reply, type Query} from './replies.js'
+import {statuses, copyCapability, replyKey, type Reply, type Query} from './replies.js'
 import type {createCoordinator, ProbeOptions, ProbeResult} from './coordinator.js'
 
 type InputOwner = ReturnType<typeof createCoordinator>
@@ -20,6 +20,11 @@ function copy(reply: Reply): Reply {
   replyKey(reply)
   const positive = (v: number) => Number.isSafeInteger(v) && v > 0
   switch (reply.kind) {
+    case 'capability': {
+      const saved = copyCapability(reply)
+      if (saved) return saved
+      break
+    }
     case 'version':
       if (typeof reply.identity !== 'string' || !reply.identity) break
       return Object.freeze({kind: reply.kind, identity: reply.identity})
