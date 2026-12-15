@@ -1,4 +1,5 @@
 """M14.2. Measure a foreground consumer with a browser terminal and two independent pipes."""
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import fcntl
 import json
@@ -72,6 +73,19 @@ def send(fd, data):
         raise RuntimeError("short stimulus")
 
 
+@contextmanager
+def foreground(node, case, slave, wait):
+    # [LAW:effects-at-boundaries] A failed observer must also release its private session and child.
+    with subprocess.Popen([sys.executable, "-IB", str(HERE), "supervise", node, case, str(slave), str(wait)],
+                          pass_fds=(slave, wait), start_new_session=True, stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE) as app:
+        try:
+            yield app
+        finally:
+            if app.poll() is None:
+                os.killpg(app.pid, signal.SIGKILL)
+
+
 def trial(node, browser, initial, case):
     start = time.monotonic_ns()
     row = dict(case=case, initial=initial)
@@ -81,9 +95,7 @@ def trial(node, browser, initial, case):
         termios.tcsetwinsize(slave, (24, 80))
         setup = b"\x1b[?2004" + (b"h" if initial else b"l")
         row["before"] = observe(browser, start=True, bytes=list(setup))
-        with subprocess.Popen([sys.executable, "-IB", str(HERE), "supervise", node, case, str(slave), str(wait)],
-                              pass_fds=(slave, wait), start_new_session=True, stdin=subprocess.PIPE,
-                              stdout=subprocess.PIPE, stderr=subprocess.PIPE) as app:
+        with foreground(node, case, slave, wait) as app:
             app.stdin.write(CANDIDATES)
             app.stdin.close()
             pid = line(app.stderr)
@@ -131,8 +143,12 @@ def capture(node, version, sha, package, path):
             rows = [trial(node, browser, mode, case) for mode, case in matrix]
         finally:
             browser.stdin.close()
-            if browser.wait(timeout=8):
-                raise RuntimeError("browser observer failed")
+            try:
+                if browser.wait(timeout=8):
+                    raise RuntimeError("browser observer failed")
+            except subprocess.TimeoutExpired:
+                browser.kill()
+                raise
     record = dict(question="Q14.1", method="M14.2", utc=datetime.now(timezone.utc).isoformat(),
                   system=platform.platform(), node=version, python=platform.python_version(), package=package,
                   sha256=sha, recorder_sha256=digest(HERE), observer_sha256=digest(BROWSER),

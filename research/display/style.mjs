@@ -60,6 +60,9 @@ async function observe(page, phase, row) {
   }, [...frame])
   const {x, y, dx, dy} = sample
   const pixels = await capture(page, {x, y, width: dx * label.length, height: dy})
+  // [LAW:no-ambient-temporal-coupling] M13.5b found cached targets after a same-line replacement.
+  const via = [x + dx / 2, y + dy * 2.5]
+  await page.mouse.move(...via)
   const clicks = []
   for (let column = label.indexOf('['); column < label.length; column++) {
     const point = [x + (column + 0.5) * dx, y + dy / 2]
@@ -68,7 +71,7 @@ async function observe(page, phase, row) {
     await page.mouse.click(...point)
     clicks.push(await page.evaluate(() => window.targets.splice(0)))
   }
-  return {...sample, frame: frame.toString('hex'), pixels, clicks, elapsed_ms: performance.now() - start}
+  return {...sample, via, frame: frame.toString('hex'), pixels, clicks, elapsed_ms: performance.now() - start}
 }
 
 const record = {

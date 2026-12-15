@@ -24,6 +24,8 @@ INDEX = {
     "F02": (["Q02.1"], ["E04", "E08"], "Link fallback · keep the destination when activation is uncertain"),
     "F03": (["Q03.1"], ["E04", "E08"], "Editor diagnostics · check inverse as well as underline"),
     "F44": (["Q02.1", "Q03.1"], ["E39"], "Second parser · separate native link scope and changed styles"),
+    "F46": (["Q02.1", "Q03.1"], ["E41"], "Development renderer · compare activation with cleared cells and pixels"),
+    "F47": (["Q14.1"], ["E42"], "Picker · check paste restoration before an editor can change the mode"),
     "F04": (["Q04.1"], ["E05"], "CLI policy · evaluate each operation per writer"),
     "F42": (["Q04.1"], ["E37b", "E37c"], "Installed CLI · compare link advice with the bytes on each writer"),
     "F43": (["Q04.1"], ["E38", "E38b"], "Colour policy · a force request changes encoding without proving capability"),

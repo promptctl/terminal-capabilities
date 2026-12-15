@@ -217,3 +217,11 @@ The [second parser replay](evidence/E39.json) reproduced [F02](#f02) and [F03](#
 ## F45
 
 In [M06.2](comparisons.md#q061--m062), the input owner retained both unresolved reply shapes after a renderer timed out and closed. [E40](evidence/E40.json) shows that declining both requests still left the keyboard and device replies ahead of NEXT in the new renderer’s line. Disabling echo hid the master output and preserved the contaminated input. The control without replies delivered only NEXT and LF. A host needs evidence of input ordering even when the display looks clean. This measures scripted post-handoff delivery on Darwin PTYs. It cannot predict when a specific terminal will send either reply. See [B5](implementation/B5.md) for the invalid pilot and reproduction.
+
+## F46
+
+[E41](evidence/E41.json) records the [M03.1](comparisons.md#q021-and-q031--m031) application frame, grid, cropped pixels and browser callbacks. The grid distinguished single, double and curly underlines. Single and double each changed just two contiguous scanlines in the sampled interiors at this font and grid. Curly changed three. All five label cells activated the intended target after crossing another row. The [first pilot](failed/E41-pointer.json) retained the previous target across a clear and replacement despite blank pixels and cells. It failed the negative click control, consistent with [M13.5b](foundations/browser/study.md). Neither cell metadata nor a freshly painted label establishes the current activation target.
+
+## F47
+
+On ten [foreground PTYs](evidence/E42.json) under [M14.2](comparisons.md#q141--m142), the kernel flags matched at picker entry and return. The next xterm.js paste kept its initial framing after acceptance, cancellation, SIGINT and a failed application write, at both starting modes. Two failed restoration writes left the next paste bracketed despite an initially reset mode. One still returned the selected record. The other reported a failed application write independently. Compare [the returning editor](foundations/widget/study.md) for what an actual shell accepted. [B6](implementation/B6.md) distinguishes these observations.
