@@ -1,3 +1,5 @@
+export {tracePath} from './routes.js'
+export type {Path, Hop, RouteStep} from './routes.js'
 export {capture, assess} from './evidence.js'
 export type {Capture, Environment, Observation, Operation, Reason, Reasons, Scope, Source, Support, Target} from './evidence.js'
 export {parseVersion} from './versions.js'

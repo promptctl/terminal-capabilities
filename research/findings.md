@@ -209,3 +209,7 @@ The following are method failures. No values from them entered the measured reco
 ## F43
 
 [The installed renderer](implementation/pipe.mjs) sent the same document through a real pipe in four fresh processes. [E38](evidence/E38.json) retained complete bytes and decisions under [M04.3](comparisons.md#q041--m043). Automatic human and forced machine output were plain. Explicit human force selected RGB. The declared pager selected indexed colour and less 668 with redirected output preserved all of those bytes. This check says nothing about interactive display or colour accuracy. The [0.6.0 replication](evidence/E38b.json) used the same installed archive as E37c and preserved all four payloads. See [A5](implementation/A5.md) for the caller contrasts.
+
+## F44
+
+The [second parser replay](evidence/E39.json) reproduced [F02](#f02) and [F03](#f03) on all six E04 rows. With kitty 0.51.1 defaults, only the direct and two hyperlink-enabled paths linked exactly the five label cells. Only the direct and two usstyle-enabled paths kept the curly underline. Screen 4.00.03 produced a single underline and inverse. Ordinary text and the reset survived everywhere. This is a second interpretation of the same captured bytes. E08 alone measured activation in its browser. The uninitialized parser had no direct URI and failed the positive control. See [B1](implementation/B1.md) for reproduction.

@@ -156,3 +156,5 @@ The [package boundary](implementation/A1.md), [scoped observations](implementati
 [Colour policy](implementation/A5.md) adds the real-pipe and pager comparison. Inspect [E38](evidence/E38.json) or run `npm run test:packed -- --pipes /path/to/new.json` with a POSIX host and less. The original caller measurements are accessible independently of the renderer.
 
 [Explanation and correction](implementation/A6.md) uses the original observations and private synthetic markers to test which facts are visible in the package's diagnostic output.
+
+[Native paths](implementation/B1.md) compares the same six frames in two terminal engines and checks local consumption separately from display delivery.

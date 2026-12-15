@@ -91,3 +91,7 @@ Follow the [installed writer protocol](implementation/A4.md#registered-compariso
 ## Q04.1 · M04.3
 
 Compare an installed colour renderer with the same child stdout pipe in automatic, explicit force, pager and machine cases. Set TERM to xterm-256color, supply no input terminal, and use the same JSON document for every case. Change only the declared role and FORCE_COLOR. Check a real FIFO descriptor in the child, the complete output bytes at the next process, and exact payload recovery after stripping the chosen style. Pass the pager sample through `less -R` with output redirected to the observer, which measures transport only. An invalid descriptor or incomplete read invalidates the comparison. A styled machine document or invalid JSON fails the caller. Record the reasons independently on stderr.
+
+## Q02.1 and Q03.1 · M02.2
+
+Replay the six complete E04 frames without modification in fresh 80 × 24 kitty parsers as a second engine beside xterm.js. Record the engine and system version, source and tool digests, text, cell URI, underline and inverse flags. Keep the label, brackets and following reset in view. Check the direct positive and the plain and single-underline neighbours. Reject a mismatched source, incomplete row, failed direct effect or missing control. Report a changed test effect as an observation. A differing ID with the same target and scope preserves the link. Compare separately to E08 browser callbacks. This replay measures grid interpretation only. It cannot establish painting or a click in kitty.

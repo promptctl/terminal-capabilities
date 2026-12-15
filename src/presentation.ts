@@ -20,7 +20,7 @@ function profile(input: Capture): Depth | 'none' | 'unknown' {
 }
 
 export function colourDecision(input: Capture) {
-  const {facts, blocks} = context(input, 'colour')
+  const {facts, blocks, delivery} = context(input, 'colour')
   const {requested, source, malformed, suppressed} = input.colour
   const inferred = profile(input)
   const support: Support = facts.support !== 'unknown' ? facts.support
@@ -44,14 +44,14 @@ export function colourDecision(input: Capture) {
   const action = blocks.length
     ? Object.freeze({kind: 'fallback', text: 'plain', cause: lead.rule} as const)
     : Object.freeze({kind: 'use', encoding, forced} as const)
-  return {facts, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, reasons, action})}
+  return {facts, delivery, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, reasons, action})}
 }
 
 type Independent = 'motion' | 'input.raw' | 'glyph'
 
 // [LAW:single-enforcer] Each permission, preference and support claim belongs to just one operation.
 export function independent<K extends Independent>(input: Capture, operation: K) {
-  const {facts, active, blocks} = context(input, operation)
+  const {facts, active, blocks, delivery} = context(input, operation)
   const allow = active.some(item => item.kind === 'permission' && item.value === 'allow')
   const off = active.some(item => item.kind === 'preference' && item.value === 'never')
   // [LAW:domain-language] Locale suggests a usable encoding. Only a scoped observation speaks for glyph coverage.
@@ -65,7 +65,7 @@ export function independent<K extends Independent>(input: Capture, operation: K)
     if (input.glyph === 'auto' && !utf8 && support === 'unknown') blocks.push(reason('glyph.unknown'))
   } else {
     if (!display(input) || input.role === 'pager') blocks.push(reason('sink.noninteractive'))
-    if (input.path === 'unknown') blocks.push(reason('path.unknown'))
+    if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
     if (operation === 'input.raw') {
       if (!allow || support !== 'supported') blocks.push(reason('input.grant-required'))
     } else {
@@ -85,5 +85,5 @@ export function independent<K extends Independent>(input: Capture, operation: K)
     : operation === 'glyph'
       ? Object.freeze({kind: 'use', encoding: 'unicode', fallback: 'ascii'} as const)
       : Object.freeze({kind: 'use', encoding: operation} as const)
-  return {facts, advice: Object.freeze({operation, support, reasons, action})}
+  return {facts, delivery, advice: Object.freeze({operation, support, reasons, action})}
 }

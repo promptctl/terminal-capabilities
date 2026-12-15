@@ -33,3 +33,10 @@ const corrected = initial.correct(0, {...observation, value: true})
 const report = corrected.explain('hyperlink')
 if (report.original.action.kind !== 'fallback' || report.advice !== corrected.check('hyperlink') ||
     report.advice.action.kind !== 'use') throw Error('Corrected report')
+
+import {tracePath} from 'terminal-capabilities'
+const layered = snapshot({...target, path: {hops: [{kind: 'layer', handles: {
+  hyperlink: 'native', 'underline.curly': 'blocked'}}], end: 'display'}})
+if (layered.check('hyperlink').action.kind !== 'use' ||
+    layered.explain('hyperlink').delivery.steps.length !== 2 ||
+    tracePath(layered.input, 'underline.curly').at !== 0) throw Error('Ordered delivery')

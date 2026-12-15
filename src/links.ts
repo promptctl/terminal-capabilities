@@ -8,7 +8,7 @@ type Use = Readonly<{
   kind: 'use'
   encoding: 'osc8'
   forced?: true
-  route: readonly [Readonly<{kind: 'native'; at: 0}>]
+  route: readonly Readonly<{kind: 'native' | 'unknown'; at: number}>[]
   text: 'include-url' | 'linked-label'
 }>
 // [LAW:types-are-the-program] A negative or conflicting answer carries no usable route.
@@ -33,7 +33,7 @@ function identity(input: Capture): Build | undefined {
 }
 
 export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>) {
-  const {facts, active, blocks} = context(input, 'hyperlink')
+  const {facts, active, blocks, delivery} = context(input, 'hyperlink')
   const build = identity(input)
   const parser = build && rules.lookup(build, 'osc8.parser')
   const support: Support = facts.support === 'unknown' ? parser?.inferred ?? 'unknown' : facts.support
@@ -47,27 +47,30 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   if (input.activation === 'unsafe') blocks.push(reason('activation.unsafe'))
   if (!forced) {
     if (!display(input)) blocks.push(reason('sink.redirected'))
-    if (input.path === 'unknown') blocks.push(reason('path.unknown'))
+    if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
     if (support === 'unknown') blocks.push(reason('links.unknown'))
   }
   const lead = blocks[0] ?? reason(forced ? 'links.forced' : 'links.available')
   const reasons: Reasons<string> = Object.freeze([lead, ...blocks.slice(1), ...facts.reasons,
     ...(parser ? [reason(input.build ? 'identity.declared' : 'identity.environment-hint'),
       reason('parser.' + parser.inferred)] : []),
-    ...(forced && input.path === 'unknown' ? [reason('path.unknown')] : []),
+    ...(forced && delivery.outcome === 'unknown' ? [reason('path.unknown')] : []),
     ...(input.activation === 'unsafe' ? [] : [reason('activation.' + input.activation)])] as const)
   const base = {operation: 'hyperlink', preference, reasons} as const
   function decide(): LinkAdvice {
     if (blocks.length || support === 'unsupported' || support === 'conflict') {
-      const reroute = input.role === 'machine' || input.overlap === 'machine'
+      const plain = delivery.alternatives.find(candidate => candidate.operation === 'text')
+      const textLost = plain?.outcome === 'blocked' || plain?.outcome === 'consumed'
+      const reroute = input.role === 'machine' || input.overlap === 'machine' || textLost
       return {...base, support, action: Object.freeze({kind: 'fallback', cause: lead.rule,
         text: reroute ? 'reroute' : 'plain-url'} as const)}
     }
-    const route = Object.freeze([Object.freeze({kind: 'native', at: 0} as const)] as const)
+    const route = Object.freeze(delivery.steps.map(({kind, at}) =>
+      Object.freeze({kind: kind === 'native' ? 'native' : 'unknown', at} as const)))
     const action: Use = Object.freeze({kind: 'use', encoding: 'osc8', route,
-      text: input.activation === 'exact' && input.path === 'direct' ? 'linked-label' : 'include-url'})
+      text: input.activation === 'exact' && delivery.outcome === 'delivered' ? 'linked-label' : 'include-url'})
     if (support === 'unknown' || forced) return {...base, support, action: Object.freeze({...action, forced: true})}
     return {...base, support, action}
   }
-  return {advice: Object.freeze(decide()), parser, facts}
+  return {advice: Object.freeze(decide()), parser, facts, delivery}
 }
