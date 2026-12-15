@@ -34,3 +34,13 @@ Keep scope to the named endpoint, tmux build, widget geometry and event schedule
 E22 records the earlier direct and tmux client paths, SGR coordinates, local click outcomes, startup and cleanup traffic. It is a control for fixture ownership and ordinary SGR reports, not for modes 1002, 1003 or 1016. E62 adds the isolated browser and pane event matrix.
 
 The next reader is an editor author deciding which mouse event path to use and whether to retain a keyboard command for the same action.
+
+## Observed result
+
+E62d completed 13 direct and pane cases on xterm.js 6.0.0, Playwright 1.66.0, Chrome 159.0.8154.59 and tmux 3.8a. Every case recorded the ordinary `x` control, resized to 64 × 20, restored the PTY state and closed its browser page. All temporary pane sessions were absent at teardown. The private tmux server socket remained, which does not mean the measured session remained.
+
+The reset control emitted no mouse events. Mode 1000 reported click, release, wheel and modifier events without hover or drag motion. Mode 1002 added held-button motion. Mode 1003 added hover motion; repeating the same pointer position emitted no duplicate event. Clicking outside the widget emitted no event. Both direct and `mouse off` pane routes matched cell coordinates after resize. Direct 1016 reported coordinates within one CSS pixel of the measured browser point; the pane route reported 1016 as unrecognised and continued to report cells.
+
+Wire encoding came from the child bytes. In the `mouse off` pane run for legacy 1000, the widget produced SGR bytes and tmux delivered legacy bytes to the child. Other sampled routes retained SGR. This shows why the 1006 report, the incoming encoding and coordinate units are separate outcomes. The tested Shift+middle gesture reached the child with tmux `mouse on`; this gesture was not consumed by the reserved-action control on this build. No broader pane policy is inferred.
+
+E62b is retained as a failed control: teardown stopped reading the host input pipe before the child's final mode replies, so cleanup state could not be established. The amended host keeps the relay open through final queries with a bounded wait. E62d is the usable comparison. Its mode write ledger records complete enable and restore writes only when the corresponding entry report was reset. The offline reader is [mouse_read.py](mouse_read.py); its tests mutate the retained event bytes, mode reply and stationary-pointer control.

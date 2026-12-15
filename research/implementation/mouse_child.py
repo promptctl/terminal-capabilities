@@ -47,10 +47,22 @@ def run(record_path, selected, mouse_option):
     original = termios.tcgetattr(0)
     record = {"route": "direct" if mouse_option == "none" else "pane", "mouse_option": mouse_option,
               "size_before": size(), "queries_before": [], "queries_after_set": [],
-              "segments": [], "cleanup": [], "unexpected": []}
+              "segments": [], "cleanup": [], "mode_writes": [], "unexpected": []}
     changed = []
     active = bytearray()
     stopped = False
+
+    def mode_write(mode, action):
+        final = "h" if action == "enable" else "l"
+        data = f"\x1b[?{mode}{final}".encode()
+        row = {"mode": mode, "action": action, "hex": data.hex(), "written": 0, "complete": False}
+        record["mode_writes"].append(row)
+        count = os.write(1, data)
+        row["written"] = count
+        row["complete"] = count == len(data)
+        if count != len(data):
+            raise RuntimeError("short mode " + action + " write")
+
     tty.setraw(0, termios.TCSANOW)
     signal.signal(signal.SIGWINCH, lambda *_: record.update(size_signal=size()))
     try:
@@ -58,8 +70,8 @@ def run(record_path, selected, mouse_option):
         before = {row["mode"]: row["status"] for row in record["queries_before"]}
         for mode in selected:
             if before.get(mode) == 2:
-                emit(f"\x1b[?{mode}h".encode())
                 changed.append(mode)
+                mode_write(mode, "enable")
         record["queries_after_set"] = [query(mode) for mode in MODES]
         emit(b"\x1b[0m\x1b[H\x1b[2JREADY\r\n")
         part = bytearray()
@@ -82,12 +94,20 @@ def run(record_path, selected, mouse_option):
                     break
                 else:
                     part.append(byte)
-        for mode in reversed(changed):
-            emit(f"\x1b[?{mode}l".encode())
-        record["cleanup"] = [query(mode) for mode in MODES]
-        record["size_after"] = size()
-        emit(b"\r\nDONE\r\n")
     finally:
+        restored = {row["mode"] for row in record["mode_writes"] if row["action"] == "restore" and row["complete"]}
+        for mode in reversed(changed):
+            if mode not in restored:
+                try:
+                    mode_write(mode, "restore")
+                except (OSError, RuntimeError):
+                    record["restore_error"] = True
+        try:
+            record["cleanup"] = [query(mode) for mode in MODES]
+            record["size_after"] = size()
+            emit(b"\r\nDONE\r\n")
+        except (OSError, RuntimeError):
+            record["cleanup_error"] = True
         termios.tcsetattr(0, termios.TCSAFLUSH, original)
         record["restored"] = termios.tcgetattr(0) == original
         record["exit_ns"] = time.monotonic_ns()

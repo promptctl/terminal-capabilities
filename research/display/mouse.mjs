@@ -20,20 +20,21 @@ const record = {question: 'Q17.1', method: 'M17.3', utc: new Date().toISOString(
   engine: (await pkg('@xterm/xterm')).version, playwright: (await pkg('playwright-core')).version,
   digests: {}, cases: [], cleanup: {browser_closed: false}}
 for (const name of ['mouse.mjs', 'mouse_host.py', 'mouse_child.py', 'mouse_read.py', 'test_mouse.py', 'package-lock.json']) {
-  const filename = name === 'mouse.mjs' ? local(name) : impl(name)
+  const filename = name === 'mouse.mjs' || name === 'package-lock.json' ? local(name) : impl(name)
   record.digests[name] = await hash(filename)
 }
 record.prior_e22_sha256 = await hash(path.join(repo, 'research/foundations/macos/E22.json'))
 
 const modes = [
+  {id: 'reset-control', set: []},
   {id: 'legacy-1000', set: [1000]},
   {id: 'sgr-1000', set: [1000, 1006]},
   {id: 'sgr-1002', set: [1002, 1006]},
   {id: 'sgr-1003', set: [1003, 1006]},
-  {id: 'pixel-1016', set: [1000, 1006, 1016]},
-  {id: 'tmux-reserved', set: [1002, 1006]}
+  {id: 'pixel-1016', set: [1000, 1006, 1016]}
 ]
 const routes = [{name: 'direct', option: 'none'}, {name: 'pane', option: 'off'}]
+const reserved = {id: 'tmux-reserved', set: [1002, 1006]}
 
 function input(child, value) {
   if (!child.stdin.write(JSON.stringify(value) + '\n')) return new Promise(resolve => child.stdin.once('drain', resolve))
@@ -46,14 +47,14 @@ async function exercise(browser, item, route) {
   const child = spawn('python3', ['-I', impl('mouse_host.py'), '--route', route.name,
     '--mouse-option', route.option, '--modes', item.set.join(','), '--record', path.join(temp, 'app.json'),
     '--root', temp, '--child', impl('mouse_child.py')], {stdio: ['pipe', 'pipe', 'pipe']})
-  const lines = createInterface(child.stdout)
+  let lines
   const completed = once(child, 'close')
   const result = {id: item.id, set: item.set, route: route.name, mouse_option: route.option,
     stimuli: [], outer: [], errors: [], host_stderr: '', cleanup: {page_closed: false}}
   let active = 'setup'
   let stream = Promise.resolve()
-  const sendInput = async bytes => {
-    const hex = Buffer.from(bytes, 'utf8').toString('hex')
+  const sendInput = async (bytes, binary = false) => {
+    const hex = (binary ? Buffer.from(Array.from(bytes, value => value.charCodeAt(0))) : Buffer.from(bytes, 'utf8')).toString('hex')
     result.outer.push({stimulus: active, hex})
     await input(child, {input: hex})
   }
@@ -66,6 +67,8 @@ async function exercise(browser, item, route) {
     await page.exposeFunction('sendInput', sendInput)
     await page.evaluate(() => {
       document.body.style.margin = '0'
+      document.body.style.overflow = 'hidden'
+      document.documentElement.style.overflow = 'hidden'
       document.body.style.width = 'fit-content'
       window.term = new Terminal({cols: 80, rows: 24, fontSize: 18, allowProposedApi: true,
         windowOptions: {getWinSizePixels: true, getCellSizePixels: true, getWinSizeChars: true}})
@@ -73,11 +76,15 @@ async function exercise(browser, item, route) {
       term.onData(data => {
         window.mouseData = (window.mouseData || Promise.resolve()).then(() => window.sendInput(data))
       })
+      term.onBinary(data => {
+        window.mouseData = (window.mouseData || Promise.resolve()).then(() => window.sendInput(data, true))
+      })
       term.focus()
       window.flushMouseData = () => window.mouseData || Promise.resolve()
     })
 
     const hostEvents = []
+    lines = createInterface(child.stdout)
     lines.on('line', line => {
       const event = JSON.parse(line)
       hostEvents.push(event)
@@ -88,14 +95,14 @@ async function exercise(browser, item, route) {
       else if (event.kind === 'closed') result.host = event.host
     })
     const pageText = () => page.evaluate(() => Array.from({length: term.rows}, (_, row) =>
-      term.buffer.active.getLine(row)?.translateToString(true) ?? '').join('\n'))
+      term.buffer.active.getLine(term.buffer.active.baseY + row)?.translateToString(true) ?? '').join('\n'))
     async function flush() {
       await page.evaluate(() => window.flushMouseData())
       await stream
     }
     async function waitForText(text, timeout = 4000) {
       await page.waitForFunction(value => Array.from({length: term.rows}, (_, row) =>
-        term.buffer.active.getLine(row)?.translateToString(true) ?? '').join('\n').includes(value), text, {timeout})
+        term.buffer.active.getLine(term.buffer.active.baseY + row)?.translateToString(true) ?? '').join('\n').includes(value), text, {timeout})
       await flush()
     }
     async function boundary(label) {
@@ -137,6 +144,24 @@ async function exercise(browser, item, route) {
     await flush()
     await boundary('press-release')
     samples.move = await moveTo('motion', 7, 4)
+    active = 'stationary'
+    const stationary = await point(7, 4)
+    await page.mouse.move(stationary.x, stationary.y)
+    await flush()
+    await boundary('stationary')
+    samples.stationary = {position: stationary, geometry: await geometry()}
+    active = 'outside-cell'
+    const outside = await page.evaluate(() => {
+      const rect = document.querySelector('.xterm-screen').getBoundingClientRect()
+      return {x: rect.right + 12, y: rect.bottom + 12}
+    })
+    await page.mouse.move(outside.x, outside.y)
+    await page.mouse.down()
+    await page.mouse.up()
+    await flush()
+    await boundary('outside-cell')
+    samples.outside = {position: outside, geometry: await geometry()}
+    await page.evaluate(() => term.focus())
     samples.drag = await moveTo('drag-position', 9, 4)
     active = 'drag-down'
     await page.mouse.down()
@@ -207,23 +232,43 @@ async function exercise(browser, item, route) {
     await stream
     const app = JSON.parse(await readFile(path.join(temp, 'app.json'), 'utf8'))
     result.app = app
-    if (result.host?.cleanup?.server_stopped === false) throw new Error('private server cleanup failed')
+    if (route.name === 'pane' && result.host?.cleanup?.session_absent !== true) throw new Error('private session cleanup failed')
   } catch (error) {
     result.failure = error.name
     result.message = error.message
     if (child.exitCode === null) {
-      try { await input(child, {close: true}) } catch {}
-      child.kill('SIGTERM')
+      try {
+        await input(child, {close: true})
+        const exited = await Promise.race([completed.then(() => true), new Promise(resolve => setTimeout(() => resolve(false), 1500))])
+        if (!exited && child.exitCode === null) child.kill('SIGTERM')
+      } catch (cleanupError) {
+        result.cleanup.host_error = cleanupError.name
+        if (child.exitCode === null) child.kill('SIGTERM')
+      }
+      await completed
     }
-    await completed
   } finally {
     try {
       await page.evaluate(() => term?.dispose())
       result.cleanup.page_disposed = true
-    } catch {}
-    await page.close().catch(() => {})
-    result.cleanup.page_closed = true
-    await rm(temp, {recursive: true, force: true})
+    } catch (cleanupError) {
+      result.cleanup.page_disposed = false
+      result.cleanup.page_dispose_error = cleanupError.name
+    }
+    try {
+      await page.close()
+      result.cleanup.page_closed = page.isClosed()
+    } catch (cleanupError) {
+      result.cleanup.page_closed = page.isClosed()
+      result.cleanup.page_close_error = cleanupError.name
+    }
+    try {
+      await rm(temp, {recursive: true, force: true})
+      result.cleanup.temp_removed = true
+    } catch (cleanupError) {
+      result.cleanup.temp_removed = false
+      result.cleanup.temp_remove_error = cleanupError.name
+    }
   }
   return result
 }
@@ -237,7 +282,7 @@ try {
       record.cases.push(await exercise(browser, item, route))
     }
   }
-  record.cases.push(await exercise(browser, modes.at(-1), {name: 'pane', option: 'on'}))
+  record.cases.push(await exercise(browser, reserved, {name: 'pane', option: 'on'}))
 } catch (error) {
   record.failure = error.name
   record.message = error.message
