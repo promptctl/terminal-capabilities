@@ -41,6 +41,7 @@ Selected first because it tests attribution with a cheap controlled pair, needs 
 | Q16.2 | What position does the reporting grid expose at margins and pending wrap? | A layout engine needs a scoped coordinate. | Vary origin and the next printable character, and compare pane and outer positions. |
 | Q17.1 | When does an enabled input mode deliver the event the caller needs? | An editor may lose paste boundaries, keys or mouse coordinates. | Generate the same known events before and after enablement on direct and proxied paths. Compare raw input and decoded events. [Input](../design-docs/04-queries.md). |
 | Q18.1 | Can a reported palette or background predict readable contrast? | A theme can hide important text. | Compare queried values with rendered foreground and background patches, including transparency and reverse video. [Colour cases](../design-docs/05-operations.md). |
+| Q18.2 | Can a palette mutation restore the actual starting value after interruption? | A theme must survive an aborted preview. | Compare a verified custom entry with a changed entry, stack recovery and independent reset on a disposable host. |
 
 ## Why these questions
 

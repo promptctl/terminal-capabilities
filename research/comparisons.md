@@ -244,3 +244,15 @@ Compare [reported coordinates and subsequent movement](implementation/C2.md#c24-
 ## Q06.1 · M06.4
 
 Separate the [host budget and independent paint observations](implementation/C2.md#c25--m064) from forced deadline interleavings.
+
+## Q03.1 and Q18.1 · M03.2
+
+Record the [swatches, styles and selective resets](implementation/attributes.md) in two independent parser instances.
+
+## Q18.2 · M18.2
+
+Use a [disposable palette](implementation/C4.md#c41--m182) and read the same entry after each change, interruption and restoration.
+
+## Q09.1 · M09.1
+
+Compare [the two edges](implementation/C4.md#c43--m091) on the named recipient grids, retaining the next character and mode report.
