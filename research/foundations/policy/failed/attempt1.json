@@ -1,0 +1,8 @@
+{
+  "synthetic_only": true,
+  "excluded_from_E29": true,
+  "method": "M19.3",
+  "failure": "Post-exit PTY ioctl returned ENOTTY after fzf exited as session leader.",
+  "usable_outcomes": [],
+  "note": "The recorder had completed the ripgrep matrix in memory, but the combined record was not emitted when fzf cleanup failed. Those CLI observations were discarded rather than inferred or reconstructed. No user configuration or input was used."
+}

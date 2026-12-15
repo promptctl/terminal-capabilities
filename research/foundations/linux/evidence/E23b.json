@@ -1,0 +1,61 @@
+{
+  "question": "Q13.1",
+  "method": "M13.2b",
+  "evidence": "E23b",
+  "utc": "2026-12-15T01:31:54.343049+00:00",
+  "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+  "package": "linux-image-6.8.0-155-generic_6.8.0-155.155_amd64.deb",
+  "sha256": {
+    "console.c": "1a023ceef0d3141a9505ea76d121a8fd6ebf0edb570fa08273dd418b52464f7f",
+    "console.sh": "fc324208e8e43d4995bd491eb83a28422e6e00d3feea22bed69d4fe2fef7ed3a",
+    "vmlinuz-6.8.0-155-generic": "83c9ad01c3198d234cdf451e416bb10f969c369b04855be1b5bcf9133b0c13cd",
+    "init": "449e06f47ebebfa726a799d7ce483280634653d166f1141de79f054dfa5e88b4"
+  },
+  "guest": {
+    "kernel": "6.8.0-155-generic",
+    "active": 1,
+    "kd_mode": 0,
+    "grid": [
+      25,
+      80
+    ],
+    "pattern_hex": "1b5b324a1b5b481b5b33316d581b5b306d591b5b333b3748",
+    "before_hex": "1950060258045907",
+    "queries": [
+      {
+        "stimulus_hex": "1b5b366e",
+        "response_hex": "1b5b333b3752",
+        "elapsed_ns": 251294107
+      },
+      {
+        "stimulus_hex": "1b5b63",
+        "response_hex": "1b5b3f3663",
+        "elapsed_ns": 250974593
+      },
+      {
+        "stimulus_hex": "1b5b3e71",
+        "response_hex": "",
+        "elapsed_ns": 250682650
+      },
+      {
+        "stimulus_hex": "1b5d31303b3f1b5c",
+        "response_hex": "",
+        "elapsed_ns": 250984421
+      },
+      {
+        "stimulus_hex": "1b5d31313b3f1b5c",
+        "response_hex": "",
+        "elapsed_ns": 250876721
+      },
+      {
+        "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c",
+        "response_hex": "",
+        "elapsed_ns": 251038992
+      }
+    ],
+    "after_hex": "1950060258045907",
+    "termios_before": "0045000005000000bf0400003b8a000000031c7f150400010011131a00120f1716000000000000000000000000000000000000000f0000000f000000",
+    "termios_after": "0045000005000000bf0400003b8a000000031c7f150400010011131a00120f1716000000000000000000000000000000000000000f0000000f000000"
+  },
+  "qemu_exit": 0
+}

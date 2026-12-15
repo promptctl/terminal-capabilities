@@ -1,0 +1,54 @@
+{
+  "question": "Q17.1",
+  "method": "M17.1",
+  "utc": "2026-12-15T01:04:13.053124+00:00",
+  "recorder_sha256": "d961e75be836ee065cc52d39fdabd8cfd942064963de54e168a50f3aa760e61a",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.13.15",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "direct": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "node": "v26.15.0",
+        "lock": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+        "fixture": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "channel_sha256": "abd74e9a23982ac04aefa776ba421c11fcce16832ffa289afefac604d43afc81",
+        "cases": {
+          "normal": {
+            "events": [],
+            "entry_echo": true
+          }
+        },
+        "restored": true,
+        "failure": "RuntimeError",
+        "control": "unrelated input excluded"
+      }
+    }
+  },
+  "tmux": "tmux 3.8a",
+  "failure": "RuntimeError"
+}

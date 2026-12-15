@@ -1,0 +1,1544 @@
+{
+  "question": "Q14.1",
+  "method": "M14.1",
+  "utc": "2026-12-15T00:32:31.443830+00:00",
+  "recorder_sha256": "46ff82115136e0cf95f8449f60ae063f04736f38a3f304c1048fef0cd1c896d7",
+  "engine_sha256": "a5bddafa56e08f69ac9e758664623b822f15c2ee4ddaafa8bc1298c2aa3010c4",
+  "engine_package_sha256": "6c39530ee759998113bd8bcc306d1b725c0b1d5b0cdc04e071f6945a5f5edf1a",
+  "system": "Darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "python": "3.15.3",
+  "node": "v26.15.0",
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+  "zsh_sha256": "b1d625b06713e183bca33d07bb5a6dd9e8219b46722e6b7b56932fcce04a9f8f",
+  "fzf": "0.75.0 (Homebrew)",
+  "fzf_sha256": "9788763e4e47330f0441169e39ea6dd9aefd06dc5d0245ed3cccfe96120d03d0",
+  "engine": "6.0.0",
+  "geometry": [
+    80,
+    24
+  ],
+  "term": "xterm-256color",
+  "synthetic_only": true,
+  "cases": [
+    {
+      "id": "accept-forward",
+      "picker_outcome": "accept",
+      "report_treatment": "forward",
+      "events": [
+        {
+          "ns": 14581125,
+          "kind": "output",
+          "phase": "shell-start",
+          "hex": "1b5b316d1b5b376d251b5b32376d1b5b316d1b5b306d202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d200d",
+          "mode_commands": [],
+          "screen": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": false,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 21320917,
+          "kind": "output",
+          "phase": "shell-start",
+          "hex": "0d1b5b306d1b5b32376d1b5b32346d1b5b4a523131343e201b5b4b1b5b3f3230303468",
+          "mode_commands": [
+            {
+              "mode": 2004,
+              "action": "set"
+            }
+          ],
+          "screen": [
+            "R114>",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 21417667,
+          "kind": "key",
+          "phase": "setup",
+          "label": "widget definition",
+          "hex": "66756e6374696f6e20723131345f7069636b2829207b206c6f63616c20726573756c74207069636b65725f7374617475733b206c6f63616c202d61206669656c64733b20726573756c743d24287072696e7466202725735c6e2720616c7068612062766f6c7420627261766f207c20667a66202d2d6865696768743d3130202d2d7072696e742d7175657279202d2d6e6f2d6d756c7469293b207069636b65725f7374617475733d243f3b207072696e74202d726e202d2d2022247069636b65725f73746174757322203e202224484f4d452f667a662d737461747573223b206966202828207069636b65725f737461747573203d3d20302029293b207468656e206669656c64733d2822247b28406629726573756c747d22293b207072696e74202d726e202d2d2022247b6669656c64735b2d315d7d22203e202224484f4d452f73656c65637465642e62696e223b204c4255464645522b3d22247b6669656c64735b2d315d7d223b2066693b207d3b207a6c65202d4e20723131345f7069636b3b2062696e646b657920275e472720723131345f7069636b3b2066756e6374696f6e20723131345f6163636570742829207b207072696e74202d726e202d2d20222442554646455222203e202224484f4d452f61636365707465642e62696e223b204255464645523d27273b207a6c65202e6163636570742d6c696e653b207d3b207a6c65202d4e20723131345f6163636570743b2062696e646b657920275e4d2720723131345f6163636570743b207072696e74202d726e202d2d207265616479203e202224484f4d452f73657475702d636f6d706c65746522"
+        },
+        {
+          "ns": 21425875,
+          "kind": "key",
+          "phase": "setup",
+          "label": "run setup",
+          "hex": "0d"
+        },
+        {
+          "ns": 23023833,
+          "kind": "output",
+          "phase": "setup",
+          "hex": "660866756e6374696f6e20723131345f7069636b2829207b",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() {",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 24536958,
+          "kind": "output",
+          "phase": "setup",
+          "hex": "206c6f63616c20726573756c74207069636b65725f7374617475733b206c6f63616c202d61206669656c64733b20726573756c74200d1b5b4b3d0d3d24287072696e7466202725735c6e2720616c7068612062766f6c7420627261766f207c20667a66202d2d6865696768743d3130202d2d7072696e742d7175657279202d2d6e6f2d6d756c7469293b20200d1b5b4b700d7069636b65725f7374617475733d243f3b207072696e74202d726e202d2d2022247069636b65725f73746174757322203e202224484f4d452f667a662d737461747573223b206966202828207069636b200d1b5b4b650d65725f737461747573203d3d20302029293b207468656e2066",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then f",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 26162042,
+          "kind": "output",
+          "phase": "setup",
+          "hex": "69656c64733d2822247b28406629726573756c747d22293b207072696e74202d726e202d2d2022247b6669656c64735b2d315d7d22203e200d1b5b4b200d202224484f4d452f73656c65637465642e62696e223b204c4255464645522b3d22247b6669656c64735b2d315d7d223b2066693b207d3b207a6c65202d4e20723131345f7069636b3b2062696e",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bin",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 27789750,
+          "kind": "output",
+          "phase": "setup",
+          "hex": "646b65200d1b5b4b790d7920275e472720723131345f7069636b3b2066756e6374696f6e20723131345f6163636570742829207b207072696e74202d726e202d2d20222442554646455222203e202224484f4d452f6163636570200d1b5b4b740d7465642e62696e223b204255464645523d27273b207a6c65202e6163636570742d6c696e653b207d3b207a",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; z",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 29475667,
+          "kind": "output",
+          "phase": "setup",
+          "hex": "6c65202d4e20723131345f6163636570743b2062696e646b657920275e4d2720723131345f200d1b5b4b610d6163636570743b207072696e74202d726e202d2d207265616479203e202224484f4d452f73657475702d636f6d706c657465221b5b3f323030346c0d0d0a",
+          "mode_commands": [
+            {
+              "mode": 2004,
+              "action": "reset"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": false,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 30904167,
+          "kind": "output",
+          "phase": "setup",
+          "hex": "1b5b316d1b5b376d251b5b32376d1b5b316d1b5b306d202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d200d",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": false,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 32367917,
+          "kind": "output",
+          "phase": "setup",
+          "hex": "0d1b5b306d1b5b32376d1b5b32346d1b5b4a523131343e201b5b4b1b5b3f3230303468",
+          "mode_commands": [
+            {
+              "mode": 2004,
+              "action": "set"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114>",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 72647208,
+          "kind": "key",
+          "phase": "widget-entry",
+          "label": "prefix",
+          "hex": "707265666978"
+        },
+        {
+          "ns": 72652000,
+          "kind": "key",
+          "phase": "widget-entry",
+          "label": "invoke ZLE widget",
+          "hex": "07"
+        },
+        {
+          "ns": 72675250,
+          "kind": "key",
+          "phase": "fzf",
+          "label": "type b",
+          "hex": "62"
+        },
+        {
+          "ns": 74257125,
+          "kind": "output",
+          "phase": "fzf-filter-b",
+          "hex": "7008707265",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> pre",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 75672458,
+          "kind": "output",
+          "phase": "fzf-filter-b",
+          "hex": "666978",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefix",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 224526125,
+          "kind": "output",
+          "phase": "fzf-filter-b",
+          "hex": "1b5b3f32303236681b5b3f376c1b5b3f32356c1b5b366e1b5b3f3230303424701b5b366e1b5b306d1b5b3f3235681b5b3f37681b5b3f323032366c",
+          "mode_commands": [
+            {
+              "mode": 25,
+              "action": "reset"
+            },
+            {
+              "mode": 25,
+              "action": "set"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefix",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": [
+            "1b5b393b313352",
+            "1b5b3f323030343b312479",
+            "1b5b393b313352"
+          ]
+        },
+        {
+          "ns": 224564292,
+          "kind": "terminal_reply",
+          "phase": "fzf-filter-b",
+          "generated_hex": "1b5b393b3133521b5b3f323030343b3124791b5b393b313352",
+          "sent_hex": "1b5b393b3133521b5b3f323030343b3124791b5b393b313352",
+          "withheld_hex": ""
+        },
+        {
+          "ns": 228887875,
+          "kind": "output",
+          "phase": "fzf-filter-b",
+          "hex": "1b5b3f32303236681b5b3f376c1b5b3f32356c0a1b5b471b5b4a0a1b5b470a1b5b470a1b5b470a1b5b470a1b5b470a1b5b470a1b5b470a1b5b470a1b5b471b5b3f31303030681b5b3f31303032681b5b3f31303036681b5b3f32303034681b5b39411b5b471b5b4b1b5b366e1b5b3f3235681b5b3f37681b5b3f323032366c",
+          "mode_commands": [
+            {
+              "mode": 25,
+              "action": "reset"
+            },
+            {
+              "mode": 2004,
+              "action": "set"
+            },
+            {
+              "mode": 25,
+              "action": "set"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefix",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": [
+            "1b5b31303b3152"
+          ]
+        },
+        {
+          "ns": 228917042,
+          "kind": "terminal_reply",
+          "phase": "fzf-filter-b",
+          "generated_hex": "1b5b31303b3152",
+          "sent_hex": "1b5b31303b3152",
+          "withheld_hex": ""
+        },
+        {
+          "ns": 252049917,
+          "kind": "output",
+          "phase": "fzf-filter-b",
+          "hex": "1b5b3f32303236681b5b3f376c1b5b3f32356c0d0d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b39410d1b5b39420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b3b313b33383b353b3131306d3e1b5b3b33383b353b3131306d201b5b3b316d621b5b31410d1b5b3b313b33383b353b3134386de2a08f1b",
+          "mode_commands": [
+            {
+              "mode": 25,
+              "action": "reset"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefix",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "\u280f",
+            "> b",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 252316125,
+          "kind": "paste",
+          "phase": "fzf",
+          "text_hex": "7261",
+          "mode_before": true,
+          "encoded_hex": "1b5b3230307e72611b5b3230317e"
+        },
+        {
+          "ns": 253954917,
+          "kind": "output",
+          "phase": "fzf-filter-bra",
+          "hex": "5b306d201b5b3b33383b353b3134346d302f301b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b34471b5b32410d1b5b3b313b33383b353b3136313b34383b353b3233366de2968c1b5b3b34383b353b3233366d201b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d621b5b3b313b33383b353b3235343b34383b353b3233366d766f6c741b5b306d2020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020201b5b383047201b5b3830471b5b31410d1b5b3b33383b353b3233366de2968c1b5b306d201b5b3b33383b353b3130386d621b5b306d7261766f2020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020201b5b383047201b5b3830471b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31410d202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefix",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "\u258c bravo",
+            "\u258c bvolt",
+            "\u280f 0/0 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> b",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 255496333,
+          "kind": "output",
+          "phase": "fzf-filter-bra",
+          "hex": "20200d1b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b38420d1b5b3b313b33383b353b3134386de2a08f1b5b306d201b5b3b33383b353b3134346d322f321b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b34471b5b34471b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c1b5b31410d20201b5b3b33383b353b3134346d322f331b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b34471b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c0d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b3b313b33383b353b3131306d3e1b5b3b33383b353b3131306d201b5b3b316d6272611b5b36471b5b306d1b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c0d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b3b313b33383b353b3131306d3e1b5b3b33383b353b3131306d201b5b3b316d6272611b5b32410d1b5b3b313b33383b353b3136313b3438",
+          "mode_commands": [
+            {
+              "mode": 25,
+              "action": "set"
+            },
+            {
+              "mode": 25,
+              "action": "reset"
+            },
+            {
+              "mode": 25,
+              "action": "set"
+            },
+            {
+              "mode": 25,
+              "action": "reset"
+            },
+            {
+              "mode": 25,
+              "action": "set"
+            },
+            {
+              "mode": 25,
+              "action": "reset"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefix",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "\u258c bravo",
+            "\u258c bvolt",
+            "  2/3 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> bra",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 255537917,
+          "kind": "key",
+          "phase": "fzf",
+          "label": "type v",
+          "hex": "76"
+        },
+        {
+          "ns": 257067625,
+          "kind": "output",
+          "phase": "fzf-filter-brav",
+          "hex": "3b353b3233366de2968c1b5b3b34383b353b3233366d201b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d621b5b3b313b33383b353b3235343b34383b353b3233366d766f6c741b5b31410d1b5b3b33383b353b3233366de2968c1b5b306d201b5b3b33383b353b3130386d621b5b306d7261766f1b5b32420d20201b5b3b33383b353b3134346d322f331b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b36471b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c1b5b32410d1b5b3b313b33383b353b3136313b34383b353b3233366de2968c1b5b3b34383b353b3233366d201b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d621b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d721b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d611b5b3b313b33383b353b3235343b34383b353b3233366d766f1b5b31410d1b5b306d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b32420d20201b5b3b33383b353b3134346d312f331b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b36471b5b3f3235681b5b3f3768",
+          "mode_commands": [
+            {
+              "mode": 25,
+              "action": "set"
+            },
+            {
+              "mode": 25,
+              "action": "reset"
+            },
+            {
+              "mode": 25,
+              "action": "set"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefix",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "\u258c bravo",
+            "  1/3 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> bra",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 258792000,
+          "kind": "output",
+          "phase": "fzf-filter-brav",
+          "hex": "1b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c0d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b3b313b33383b353b3131306d3e1b5b3b33383b353b3131306d201b5b3b316d627261761b5b37471b5b306d1b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c1b5b32410d1b5b3b313b33383b353b3136313b34383b353b3233366de2968c1b5b3b34383b353b3233366d201b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d621b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d721b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d611b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d761b5b3b313b33383b353b3235343b34383b353b3233366d6f1b5b31420d1b5b306d20201b5b3b33383b353b3134346d312f331b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b37471b5b3f3235681b5b3f37681b5b3f323032366c",
+          "mode_commands": [
+            {
+              "mode": 25,
+              "action": "reset"
+            },
+            {
+              "mode": 25,
+              "action": "set"
+            },
+            {
+              "mode": 25,
+              "action": "reset"
+            },
+            {
+              "mode": 25,
+              "action": "set"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefix",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "\u258c bravo",
+            "  1/3 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> brav",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 258840333,
+          "kind": "key",
+          "phase": "fzf",
+          "label": "accept picker",
+          "hex": "0d"
+        },
+        {
+          "ns": 260414125,
+          "kind": "output",
+          "phase": "zle-resume-drain",
+          "hex": "1b5b3f32303236681b5b3f376c1b5b3f32356c1b5b39410d1b5b4a1b5b411b5b3133471b5b3f313030306c1b5b3f313030326c1b5b3f313030366c1b5b3f32303034681b5b3f3235681b5b3f37681b5b3f323032366c",
+          "mode_commands": [
+            {
+              "mode": 25,
+              "action": "reset"
+            },
+            {
+              "mode": 2004,
+              "action": "set"
+            },
+            {
+              "mode": 25,
+              "action": "set"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefix",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 262068333,
+          "kind": "output",
+          "phase": "zle-resume-drain",
+          "hex": "627261766f",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefixbravo",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 411719292,
+          "kind": "paste",
+          "phase": "zle-resumed",
+          "text_hex": "410142",
+          "mode_before": true,
+          "encoded_hex": "1b5b3230307e4101421b5b3230317e"
+        },
+        {
+          "ns": 413185667,
+          "kind": "output",
+          "phase": "zle-paste-observation",
+          "hex": "1b5b376d415e411b5b32376d1b5b376d421b5b32376d",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114> prefixbravoA^AB",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 512508333,
+          "kind": "key",
+          "phase": "zle-resumed",
+          "label": "capture accepted line without executing it",
+          "hex": "0d"
+        },
+        {
+          "ns": 515574542,
+          "kind": "output",
+          "phase": "zle-accept",
+          "hex": "1b5b31354420202020202020202020201b5b32376d201b5b32376d201b5b32376d201b5b32376d201b5b3135441b5b3f323030346c0d0d0a",
+          "mode_commands": [
+            {
+              "mode": 2004,
+              "action": "reset"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114>",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": false,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 517736292,
+          "kind": "output",
+          "phase": "zle-accept",
+          "hex": "1b5b316d1b5b376d251b5b32376d1b5b316d1b5b306d202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d200d",
+          "mode_commands": [],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114>",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": false,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 519634958,
+          "kind": "output",
+          "phase": "zle-accept",
+          "hex": "0d1b5b306d1b5b32376d1b5b32346d1b5b4a523131343e201b5b4b1b5b3f3230303468",
+          "mode_commands": [
+            {
+              "mode": 2004,
+              "action": "set"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114>",
+            "R114>",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": true,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        },
+        {
+          "ns": 565509333,
+          "kind": "key",
+          "phase": "cleanup",
+          "label": "EOF on empty prompt",
+          "hex": "04"
+        },
+        {
+          "ns": 567258917,
+          "kind": "output",
+          "phase": "shell-exit",
+          "hex": "1b5b3f323030346c0d0d0a",
+          "mode_commands": [
+            {
+              "mode": 2004,
+              "action": "reset"
+            }
+          ],
+          "screen": [
+            "R114> function r114_pick() { local result picker_status; local -a fields; result",
+            "=$(printf '%s\\n' alpha bvolt bravo | fzf --height=10 --print-query --no-multi);",
+            "picker_status=$?; print -rn -- \"$picker_status\" > \"$HOME/fzf-status\"; if (( pick",
+            "er_status == 0 )); then fields=(\"${(@f)result}\"); print -rn -- \"${fields[-1]}\" >",
+            " \"$HOME/selected.bin\"; LBUFFER+=\"${fields[-1]}\"; fi; }; zle -N r114_pick; bindke",
+            "y '^G' r114_pick; function r114_accept() { print -rn -- \"$BUFFER\" > \"$HOME/accep",
+            "ted.bin\"; BUFFER=''; zle .accept-line; }; zle -N r114_accept; bindkey '^M' r114_",
+            "accept; print -rn -- ready > \"$HOME/setup-complete\"",
+            "R114>",
+            "R114>",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "engine": {
+            "bracketed_paste": false,
+            "buffer": "normal",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "replies_generated": []
+        }
+      ],
+      "output_hex": "1b5b316d1b5b376d251b5b32376d1b5b316d1b5b306d202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d200d0d1b5b306d1b5b32376d1b5b32346d1b5b4a523131343e201b5b4b1b5b3f3230303468660866756e6374696f6e20723131345f7069636b2829207b206c6f63616c20726573756c74207069636b65725f7374617475733b206c6f63616c202d61206669656c64733b20726573756c74200d1b5b4b3d0d3d24287072696e7466202725735c6e2720616c7068612062766f6c7420627261766f207c20667a66202d2d6865696768743d3130202d2d7072696e742d7175657279202d2d6e6f2d6d756c7469293b20200d1b5b4b700d7069636b65725f7374617475733d243f3b207072696e74202d726e202d2d2022247069636b65725f73746174757322203e202224484f4d452f667a662d737461747573223b206966202828207069636b200d1b5b4b650d65725f737461747573203d3d20302029293b207468656e206669656c64733d2822247b28406629726573756c747d22293b207072696e74202d726e202d2d2022247b6669656c64735b2d315d7d22203e200d1b5b4b200d202224484f4d452f73656c65637465642e62696e223b204c4255464645522b3d22247b6669656c64735b2d315d7d223b2066693b207d3b207a6c65202d4e20723131345f7069636b3b2062696e646b65200d1b5b4b790d7920275e472720723131345f7069636b3b2066756e6374696f6e20723131345f6163636570742829207b207072696e74202d726e202d2d20222442554646455222203e202224484f4d452f6163636570200d1b5b4b740d7465642e62696e223b204255464645523d27273b207a6c65202e6163636570742d6c696e653b207d3b207a6c65202d4e20723131345f6163636570743b2062696e646b657920275e4d2720723131345f200d1b5b4b610d6163636570743b207072696e74202d726e202d2d207265616479203e202224484f4d452f73657475702d636f6d706c657465221b5b3f323030346c0d0d0a1b5b316d1b5b376d251b5b32376d1b5b316d1b5b306d202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d200d0d1b5b306d1b5b32376d1b5b32346d1b5b4a523131343e201b5b4b1b5b3f323030346870087072656669781b5b3f32303236681b5b3f376c1b5b3f32356c1b5b366e1b5b3f3230303424701b5b366e1b5b306d1b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c0a1b5b471b5b4a0a1b5b470a1b5b470a1b5b470a1b5b470a1b5b470a1b5b470a1b5b470a1b5b470a1b5b471b5b3f31303030681b5b3f31303032681b5b3f31303036681b5b3f32303034681b5b39411b5b471b5b4b1b5b366e1b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c0d0d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b39410d1b5b39420d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b3b313b33383b353b3131306d3e1b5b3b33383b353b3131306d201b5b3b316d621b5b31410d1b5b3b313b33383b353b3134386de2a08f1b5b306d201b5b3b33383b353b3134346d302f301b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b34471b5b32410d1b5b3b313b33383b353b3136313b34383b353b3233366de2968c1b5b3b34383b353b3233366d201b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d621b5b3b313b33383b353b3235343b34383b353b3233366d766f6c741b5b306d2020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020201b5b383047201b5b3830471b5b31410d1b5b3b33383b353b3233366de2968c1b5b306d201b5b3b33383b353b3130386d621b5b306d7261766f2020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020201b5b383047201b5b3830471b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b31410d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b38420d1b5b3b313b33383b353b3134386de2a08f1b5b306d201b5b3b33383b353b3134346d322f321b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b34471b5b34471b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c1b5b31410d20201b5b3b33383b353b3134346d322f331b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b34471b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c0d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b3b313b33383b353b3131306d3e1b5b3b33383b353b3131306d201b5b3b316d6272611b5b36471b5b306d1b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c0d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b3b313b33383b353b3131306d3e1b5b3b33383b353b3131306d201b5b3b316d6272611b5b32410d1b5b3b313b33383b353b3136313b34383b353b3233366de2968c1b5b3b34383b353b3233366d201b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d621b5b3b313b33383b353b3235343b34383b353b3233366d766f6c741b5b31410d1b5b3b33383b353b3233366de2968c1b5b306d201b5b3b33383b353b3130386d621b5b306d7261766f1b5b32420d20201b5b3b33383b353b3134346d322f331b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b36471b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c1b5b32410d1b5b3b313b33383b353b3136313b34383b353b3233366de2968c1b5b3b34383b353b3233366d201b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d621b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d721b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d611b5b3b313b33383b353b3235343b34383b353b3233366d766f1b5b31410d1b5b306d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b32420d20201b5b3b33383b353b3134346d312f331b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b36471b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c0d20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d1b5b3b313b33383b353b3131306d3e1b5b3b33383b353b3131306d201b5b3b316d627261761b5b37471b5b306d1b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c1b5b32410d1b5b3b313b33383b353b3136313b34383b353b3233366de2968c1b5b3b34383b353b3233366d201b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d621b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d721b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d611b5b3b313b33383b353b3235343b34383b353b3233366d1b5b3b313b33383b353b3135313b34383b353b3233366d761b5b3b313b33383b353b3235343b34383b353b3233366d6f1b5b31420d1b5b306d20201b5b3b33383b353b3134346d312f331b5b3b33383b353b35396d20e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e29480e294801b5b306d201b5b31421b5b37471b5b3f3235681b5b3f37681b5b3f323032366c1b5b3f32303236681b5b3f376c1b5b3f32356c1b5b39410d1b5b4a1b5b411b5b3133471b5b3f313030306c1b5b3f313030326c1b5b3f313030366c1b5b3f32303034681b5b3f3235681b5b3f37681b5b3f323032366c627261766f1b5b376d415e411b5b32376d1b5b376d421b5b32376d1b5b31354420202020202020202020201b5b32376d201b5b32376d201b5b32376d201b5b32376d201b5b3135441b5b3f323030346c0d0d0a1b5b316d1b5b376d251b5b32376d1b5b316d1b5b306d202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020200d200d0d1b5b306d1b5b32376d1b5b32346d1b5b4a523131343e201b5b4b1b5b3f32303034681b5b3f323030346c0d0d0a",
+      "started_ns": 66605672022333,
+      "termios_initial": {
+        "iflag": 11010,
+        "oflag": 3,
+        "cflag": 19200,
+        "lflag": 1483,
+        "ispeed": 9600,
+        "ospeed": 9600,
+        "cc_hex": [
+          "04",
+          "ff",
+          "ff",
+          "7f",
+          "17",
+          "15",
+          "12",
+          "ff",
+          "03",
+          "1c",
+          "1a",
+          "19",
+          "11",
+          "13",
+          "16",
+          "0f",
+          "01",
+          "00",
+          "14",
+          "ff"
+        ]
+      },
+      "slave": 6,
+      "natural_silence_baseline": {
+        "mode_query_count": 0,
+        "mode_report_count": 0,
+        "interpretation": "no query and no report before the widget"
+      },
+      "termios_before_widget": {
+        "iflag": 11074,
+        "oflag": 3,
+        "cflag": 19200,
+        "lflag": 1219,
+        "ispeed": 9600,
+        "ospeed": 9600,
+        "cc_hex": [
+          "04",
+          "ff",
+          "ff",
+          "7f",
+          "17",
+          "15",
+          "12",
+          "ff",
+          "03",
+          "ff",
+          "ff",
+          "ff",
+          "11",
+          "13",
+          "ff",
+          "ff",
+          "01",
+          "00",
+          "14",
+          "ff"
+        ]
+      },
+      "engine_before_widget": {
+        "bracketed_paste": true,
+        "buffer": "normal",
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "termios_fzf": {
+        "iflag": 11074,
+        "oflag": 3,
+        "cflag": 19200,
+        "lflag": 1219,
+        "ispeed": 9600,
+        "ospeed": 9600,
+        "cc_hex": [
+          "04",
+          "ff",
+          "ff",
+          "7f",
+          "17",
+          "15",
+          "12",
+          "ff",
+          "03",
+          "ff",
+          "ff",
+          "ff",
+          "11",
+          "13",
+          "ff",
+          "ff",
+          "01",
+          "00",
+          "14",
+          "ff"
+        ]
+      },
+      "engine_fzf_entry": {
+        "bracketed_paste": true,
+        "buffer": "normal",
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "termios_after_picker": {
+        "iflag": 11074,
+        "oflag": 3,
+        "cflag": 19200,
+        "lflag": 1219,
+        "ispeed": 9600,
+        "ospeed": 9600,
+        "cc_hex": [
+          "04",
+          "ff",
+          "ff",
+          "7f",
+          "17",
+          "15",
+          "12",
+          "ff",
+          "03",
+          "ff",
+          "ff",
+          "ff",
+          "11",
+          "13",
+          "ff",
+          "ff",
+          "01",
+          "00",
+          "14",
+          "ff"
+        ]
+      },
+      "engine_after_picker": {
+        "bracketed_paste": true,
+        "buffer": "normal",
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "fzf_status": "0",
+      "selected_hex": "627261766f",
+      "paste_before": true,
+      "termios_after_paste": {
+        "iflag": 11074,
+        "oflag": 3,
+        "cflag": 19200,
+        "lflag": 1219,
+        "ispeed": 9600,
+        "ospeed": 9600,
+        "cc_hex": [
+          "04",
+          "ff",
+          "ff",
+          "7f",
+          "17",
+          "15",
+          "12",
+          "ff",
+          "03",
+          "ff",
+          "ff",
+          "ff",
+          "11",
+          "13",
+          "ff",
+          "ff",
+          "01",
+          "00",
+          "14",
+          "ff"
+        ]
+      },
+      "engine_before_accept": {
+        "bracketed_paste": true,
+        "buffer": "normal",
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "accepted_hex": "707265666978627261766f410142",
+      "termios_before_exit": {
+        "iflag": 11074,
+        "oflag": 3,
+        "cflag": 19200,
+        "lflag": 1219,
+        "ispeed": 9600,
+        "ospeed": 9600,
+        "cc_hex": [
+          "04",
+          "ff",
+          "ff",
+          "7f",
+          "17",
+          "15",
+          "12",
+          "ff",
+          "03",
+          "ff",
+          "ff",
+          "ff",
+          "11",
+          "13",
+          "ff",
+          "ff",
+          "01",
+          "00",
+          "14",
+          "ff"
+        ]
+      },
+      "engine_before_exit": {
+        "bracketed_paste": true,
+        "buffer": "normal",
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "shell_exit": 0
+    }
+  ],
+  "failure": "error",
+  "failure_detail": "(25, 'Inappropriate ioctl for device')"
+}

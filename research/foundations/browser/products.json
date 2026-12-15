@@ -1,0 +1,121 @@
+{
+  "question": "Q13.1",
+  "method": "M13.5d",
+  "utc": "2026-12-15T00:38:59.202Z",
+  "recorder_sha256": "9765f30b8950c044d3ac6df4bd0e0ee730192c18f0ae8156add8230ba39a0aab",
+  "guest_sha256": "aeea0893a4d42611f40ea5ba30a097d40037dc2e097440165e0e930359bdb1cd",
+  "system": "darwin",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "hosts": {
+    "jupyter": {
+      "version": "4.6.5",
+      "chrome": "159.0.8154.59",
+      "before": {
+        "widget": [
+          714,
+          585
+        ],
+        "child": [
+          102,
+          39,
+          0,
+          0
+        ],
+        "marker": 837
+      },
+      "after": {
+        "widget": [
+          497,
+          450
+        ],
+        "child": [
+          71,
+          30,
+          0,
+          0
+        ],
+        "marker": 837
+      },
+      "guest": {
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "foreground": true,
+        "term": "xterm-256color",
+        "sizes": [
+          [
+            89375,
+            [
+              80,
+              24,
+              0,
+              0
+            ]
+          ],
+          [
+            592402333,
+            [
+              102,
+              39,
+              0,
+              0
+            ]
+          ],
+          [
+            783195541,
+            [
+              71,
+              30,
+              0,
+              0
+            ]
+          ]
+        ],
+        "reply": "1b5b333b3752",
+        "observed_ns": 506687333,
+        "restored": true
+      },
+      "shutdown": [
+        0,
+        null
+      ],
+      "removed": true
+    },
+    "code": {
+      "version": "1.150.0",
+      "widgets": 1,
+      "guest": {
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "foreground": true,
+        "term": "xterm-256color",
+        "sizes": [
+          [
+            90167,
+            [
+              112,
+              14,
+              809,
+              196
+            ]
+          ]
+        ],
+        "reply": "1b5b333b3752",
+        "observed_ns": 507929875,
+        "restored": true
+      },
+      "shutdown": [
+        null,
+        "SIGKILL"
+      ],
+      "failure": "TimeoutError",
+      "removed": true
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "question": "Q11.1",
+  "method": "M11.1",
+  "utc": "2026-12-15T00:18:09.634Z",
+  "recorder_sha256": "5e68c1fc9851b5114130bd8b7af962feee8ffbda52207d743553a47d9a50cbb0",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.59",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "addon": {
+    "name": "@xterm/addon-clipboard",
+    "version": "0.2.0"
+  },
+  "disconnected": true
+}

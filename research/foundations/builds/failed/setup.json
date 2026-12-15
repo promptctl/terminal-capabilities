@@ -1,0 +1,9 @@
+{
+  "synthetic_only": true,
+  "excluded_from_E28": true,
+  "attempts": [
+    {"stage": "tmux 3.2a configure", "failure": "Requested --enable-utf8proc but header was unavailable; retried without optional dependency."},
+    {"stage": "tmux 3.3 configure", "failure": "Configure required an explicit utf8proc choice; retried with --disable-utf8proc."},
+    {"stage": "initial PTY cleanup harness", "failure": "SIGINT did not detach the client; changed to the isolated tmux detach key, then re-ran the registered cases."}
+  ]
+}

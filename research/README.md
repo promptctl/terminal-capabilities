@@ -1,5 +1,7 @@
 # How we investigate terminal behaviour
 
+For the sixteen [foundational studies](foundations/README.md), run `python3 -I research/foundations/catalogue.py --details`. Add `--tests` for the offline challenges. The [architecture synthesis](../design-docs/11-foundations.md) links the observations to concrete implementation checks.
+
 A useful contribution can be a better question, a more discriminating method, an instrument someone else can run or evidence that overturns a long-standing assumption. Each deserves review and can ship independently. The terminal library is one consumer. A terminal author comparing two releases and a developer reproducing a bug should be able to use this work directly.
 
 ## Compare the published evidence
@@ -116,6 +118,14 @@ An investigation can stop at a documented uncertainty. A useful negative, confli
 4. **Run and retain.** Give each run an ID. Preserve the question and method revisions, tool identity, timestamp, build, configuration, path, inputs, outputs, timing, observed effect and cleanup. Distinguish a measured value, an explicit negative, silence, a failed setup and an observation never attempted. Use the [record checklist](../design-docs/08-validation.md). Retain redacted bytes or a durable reference to an artefact with its digest. State what was removed and whether replay remains possible.
 5. **Interpret and challenge.** Link a finding to its inputs, derivation and limits. Compare with prior results. Recheck a disagreement by changing one plausible cause at a time. Preserve both records. A reviewer should be able to reproduce the conclusion, narrow it or mark it disputed. A failed control is evidence about the method and cannot support a product claim.
 6. **Publish and revisit.** Index the records and finding together. Link any catalogue entry, comparison report or user-facing recommendation downstream. New builds, configuration changes, improved instruments and credible counterexamples trigger rechecks. Identify affected findings and consumers. A corrected interpretation can reuse an unchanged record.
+
+### Test the information available at the time
+
+Before the first trial, list the facts the caller can obtain before writing. Make a second list for the observer who can see the consequences. Use [the model comparison](foundations/model/study.md) to try to construct two cases with the same first list and different outcomes. Identify who could supply an extra observation and when. A callback, controller log or eventual reply may explain the outcome without being available to predict it.
+
+Choose a control at each boundary the claim depends on. For an intervention, read back the effective setting. For a visual claim, sample the same locations before the operation and after it. For a handoff, watch the next owner through its first real action. Report each comparison separately when only some controls pass. [E28c](foundations/builds/study.md), [E31c](foundations/input/study.md) and [E30](foundations/widget/study.md) show why those checks matter.
+
+Challenge the reader in two ways. Preserve the controls and change the outcome, then keep the apparent outcome while breaking a control. The first change should yield a different interpretation. The second should withdraw the affected comparison. A checksum can protect the historical record independently of both tests.
 
 ## Identity, revisions and corrections
 

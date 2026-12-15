@@ -1,0 +1,678 @@
+{
+  "question": "Q13.1",
+  "method": "M13.5b",
+  "utc": "2026-12-15T00:34:01.834Z",
+  "recorder_sha256": "d08456fc4f95f0214db4fe047aedee42590dfd43bde0532c9df6b4c0eb65cf65",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.59",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "backend_sha256": "e20ca6c404c73c402b7a8cbe69b86602a73b8e74b51e74f433782c564e09bb7c",
+  "environment": {
+    "process": "undefined",
+    "require": "undefined",
+    "permission": {
+      "clipboard-read": "denied",
+      "clipboard-write": "denied"
+    },
+    "secure": false
+  },
+  "cases": [
+    {
+      "history": "reuse",
+      "active": true,
+      "route": "direct",
+      "text": "[\u001b]8;;https://example.org/study\u001b\\there\u001b]8;;\u001b\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          [
+            {
+              "uri": "https://example.org/study",
+              "accepted": true
+            }
+          ]
+        ],
+        [
+          6,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "reuse",
+      "active": true,
+      "route": "formatter",
+      "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          37,
+          []
+        ],
+        [
+          49,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "reuse",
+      "active": true,
+      "route": "plain",
+      "text": "[there] https://example.org/study",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there] https://example.org/study"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          [
+            {
+              "uri": "https://example.org/study",
+              "accepted": true
+            }
+          ]
+        ],
+        [
+          6,
+          []
+        ],
+        [
+          11,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "reuse",
+      "active": false,
+      "route": "direct",
+      "text": "[\u001b]8;;https://example.org/study\u001b\\there\u001b]8;;\u001b\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          [
+            {
+              "uri": "https://example.org/study",
+              "accepted": true
+            }
+          ]
+        ],
+        [
+          6,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "reuse",
+      "active": false,
+      "route": "formatter",
+      "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          37,
+          []
+        ],
+        [
+          49,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "reuse",
+      "active": false,
+      "route": "plain",
+      "text": "[there] https://example.org/study",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there] https://example.org/study"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          [
+            {
+              "uri": "https://example.org/study",
+              "accepted": true
+            }
+          ]
+        ],
+        [
+          6,
+          []
+        ],
+        [
+          11,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "move",
+      "active": true,
+      "route": "direct",
+      "text": "[\u001b]8;;https://example.org/study\u001b\\there\u001b]8;;\u001b\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          [
+            {
+              "uri": "https://example.org/study",
+              "accepted": true
+            }
+          ]
+        ],
+        [
+          6,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "move",
+      "active": true,
+      "route": "formatter",
+      "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          37,
+          []
+        ],
+        [
+          49,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "move",
+      "active": true,
+      "route": "plain",
+      "text": "[there] https://example.org/study",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there] https://example.org/study"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          []
+        ],
+        [
+          6,
+          []
+        ],
+        [
+          11,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "move",
+      "active": false,
+      "route": "direct",
+      "text": "[\u001b]8;;https://example.org/study\u001b\\there\u001b]8;;\u001b\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          [
+            {
+              "uri": "https://example.org/study",
+              "accepted": false
+            }
+          ]
+        ],
+        [
+          6,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "move",
+      "active": false,
+      "route": "formatter",
+      "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          37,
+          []
+        ],
+        [
+          49,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "move",
+      "active": false,
+      "route": "plain",
+      "text": "[there] https://example.org/study",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there] https://example.org/study"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          []
+        ],
+        [
+          6,
+          []
+        ],
+        [
+          11,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "fresh",
+      "active": true,
+      "route": "direct",
+      "text": "[\u001b]8;;https://example.org/study\u001b\\there\u001b]8;;\u001b\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          [
+            {
+              "uri": "https://example.org/study",
+              "accepted": true
+            }
+          ]
+        ],
+        [
+          6,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "fresh",
+      "active": true,
+      "route": "formatter",
+      "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          37,
+          []
+        ],
+        [
+          49,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "fresh",
+      "active": true,
+      "route": "plain",
+      "text": "[there] https://example.org/study",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there] https://example.org/study"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          []
+        ],
+        [
+          6,
+          []
+        ],
+        [
+          11,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "fresh",
+      "active": false,
+      "route": "direct",
+      "text": "[\u001b]8;;https://example.org/study\u001b\\there\u001b]8;;\u001b\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          [
+            {
+              "uri": "https://example.org/study",
+              "accepted": false
+            }
+          ]
+        ],
+        [
+          6,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "fresh",
+      "active": false,
+      "route": "formatter",
+      "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[^[]8;;https://example.org/study^[\\there^[]8;;^[\\]"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          37,
+          []
+        ],
+        [
+          49,
+          []
+        ]
+      ]
+    },
+    {
+      "history": "fresh",
+      "active": false,
+      "route": "plain",
+      "text": "[there] https://example.org/study",
+      "widget": {
+        "x": 8,
+        "y": 8,
+        "w": 9.6,
+        "h": 18,
+        "text": "[there] https://example.org/study"
+      },
+      "clicks": [
+        [
+          0,
+          []
+        ],
+        [
+          3,
+          []
+        ],
+        [
+          6,
+          []
+        ],
+        [
+          11,
+          []
+        ]
+      ]
+    }
+  ],
+  "relay": {
+    "steps": [
+      {
+        "widget": [
+          64,
+          16,
+          615,
+          288
+        ],
+        "forward": true,
+        "sent": {
+          "ns": 7960042,
+          "master": [
+            64,
+            16,
+            0,
+            0
+          ],
+          "writer": [
+            64,
+            16,
+            0,
+            0
+          ],
+          "request": "1b5b3939393b393939481b5b366e"
+        },
+        "reply": "1b5b31363b363452",
+        "receiver": {
+          "ns": 8794333,
+          "received": "1b5b31363b363452"
+        }
+      },
+      {
+        "widget": [
+          80,
+          21,
+          768,
+          378
+        ],
+        "forward": false,
+        "sent": {
+          "ns": 41284125,
+          "master": [
+            64,
+            16,
+            0,
+            0
+          ],
+          "writer": [
+            64,
+            16,
+            0,
+            0
+          ],
+          "request": "1b5b3939393b393939481b5b366e"
+        },
+        "reply": "1b5b32313b383052",
+        "receiver": {
+          "ns": 41888292,
+          "received": "1b5b32313b383052"
+        }
+      },
+      {
+        "widget": [
+          80,
+          21,
+          768,
+          378
+        ],
+        "forward": true,
+        "sent": {
+          "ns": 74608292,
+          "master": [
+            80,
+            21,
+            0,
+            0
+          ],
+          "writer": [
+            80,
+            21,
+            0,
+            0
+          ],
+          "request": "1b5b3939393b393939481b5b366e"
+        },
+        "reply": "1b5b32313b383052",
+        "receiver": {
+          "ns": 75117000,
+          "received": "1b5b32313b383052"
+        }
+      }
+    ],
+    "cleanup": {
+      "ns": 75276208,
+      "restored": true
+    },
+    "status": 0
+  },
+  "errors": [],
+  "disconnected": true
+}

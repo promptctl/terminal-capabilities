@@ -1,0 +1,1029 @@
+{
+  "question": "Q26.1",
+  "method": "M26.1",
+  "utc": "2026-12-15T00:11:21.776950+00:00",
+  "recorder_sha256": "adecdc0e3f49fbf67da427c9f04dfa4f70634c55543d2a35f2ba55d5611d31ac",
+  "commit": "0620b05dee5efc16f881b160009d8c42885ffd58",
+  "sources": {
+    "E11": "b569afe1d2e68b1cae0f6539aee7ae8b01ecc45004f6dfcfe0a1efe2aceadb28",
+    "E14": "48d85466cd985bb5e05091c37a6e95aa98f5488cc8d3f6a6e07538f787f16737",
+    "E15": "d8d1357c412263c28633952f114682e74755596f25e3c4a36a5fe1f5ca335890",
+    "E16": "fd256e0b0f8ae7e2610e4b4b587d8b1be105abf187e6f461cf176867659f5472",
+    "E17": "00406dc569fb787e2e7cd885091296a64f06a1e496e5d7ed80c49f22b4090a8b",
+    "E18": "210e13994d5afe658b326612bfb7555d182f85740300be64b6bbdf3cc07d5951",
+    "E19": "4d2189e3bd80f8e4c3161f0fa2dcdcabbce065ebe985ab2d1145d29bba3f5650",
+    "E20": "7df30edb916c31228b8dec88562166d85aa36fab3d880d156d593d1dcde8541c"
+  },
+  "slices": {
+    "E11": {
+      "held": [
+        [
+          266211917,
+          "raw",
+          null
+        ],
+        [
+          266236792,
+          "acquired",
+          1
+        ],
+        [
+          266238459,
+          "release.keys",
+          "61"
+        ],
+        [
+          266251542,
+          "master.write",
+          "61"
+        ],
+        [
+          266267750,
+          "prefix",
+          "61"
+        ],
+        [
+          266269292,
+          "query",
+          "1b5b366e"
+        ],
+        [
+          266279792,
+          "master.read",
+          "1b5b366e"
+        ],
+        [
+          266280792,
+          "endpoint.read",
+          "1b5b366e"
+        ],
+        [
+          266285000,
+          "cancel",
+          1
+        ],
+        [
+          266288709,
+          "retired",
+          1
+        ],
+        [
+          266300959,
+          "acquired",
+          2
+        ],
+        [
+          266301917,
+          "query",
+          "1b5b366e"
+        ],
+        [
+          266310542,
+          "master.read",
+          "1b5b366e"
+        ],
+        [
+          266311209,
+          "endpoint.read",
+          "1b5b366e"
+        ],
+        [
+          266320584,
+          "release.1",
+          "621b5b313b3152631b5b3230307e1b5b313b31521b5b3230317e64"
+        ],
+        [
+          266327250,
+          "master.write",
+          "621b5b313b3152631b5b3230307e1b5b313b31521b5b3230317e64"
+        ],
+        [
+          266328459,
+          "window",
+          null
+        ],
+        [
+          266333459,
+          "read",
+          "621b5b313b3152631b5b3230307e1b5b313b31521b5b3230317e64"
+        ],
+        [
+          317163084,
+          "window.end",
+          null
+        ],
+        [
+          317202000,
+          "retired",
+          2
+        ],
+        [
+          317318875,
+          "restored",
+          true
+        ],
+        [
+          317379959,
+          "closed",
+          null
+        ]
+      ],
+      "fresh": [
+        [
+          318273500,
+          "raw",
+          null
+        ],
+        [
+          318366459,
+          "acquired",
+          1
+        ],
+        [
+          318369167,
+          "release.keys",
+          "61"
+        ],
+        [
+          318389292,
+          "master.write",
+          "61"
+        ],
+        [
+          318408042,
+          "prefix",
+          "61"
+        ],
+        [
+          318410209,
+          "query",
+          "1b5b366e"
+        ],
+        [
+          318424167,
+          "master.read",
+          "1b5b366e"
+        ],
+        [
+          318425417,
+          "endpoint.read",
+          "1b5b366e"
+        ],
+        [
+          318429542,
+          "cancel",
+          1
+        ],
+        [
+          318435542,
+          "retired",
+          1
+        ],
+        [
+          318456209,
+          "acquired",
+          2
+        ],
+        [
+          318457875,
+          "query",
+          "1b5b366e"
+        ],
+        [
+          318468959,
+          "master.read",
+          "1b5b366e"
+        ],
+        [
+          318469750,
+          "endpoint.read",
+          "1b5b366e"
+        ],
+        [
+          318473125,
+          "release.2",
+          "621b5b313b3152631b5b3230307e1b5b313b31521b5b3230317e64"
+        ],
+        [
+          318482375,
+          "master.write",
+          "621b5b313b3152631b5b3230307e1b5b313b31521b5b3230317e64"
+        ],
+        [
+          318495917,
+          "window",
+          null
+        ],
+        [
+          318502292,
+          "read",
+          "621b5b313b3152631b5b3230307e1b5b313b31521b5b3230317e64"
+        ],
+        [
+          373574000,
+          "window.end",
+          null
+        ],
+        [
+          373622917,
+          "retired",
+          2
+        ],
+        [
+          373859209,
+          "restored",
+          true
+        ],
+        [
+          373972042,
+          "closed",
+          null
+        ]
+      ]
+    },
+    "E14": [
+      {
+        "kind": "membership",
+        "ns": 36802709,
+        "clients": {
+          "B": {
+            "grid": [
+              80,
+              24
+            ],
+            "term": "xterm-256color",
+            "features": [
+              "bpaste",
+              "ccolour",
+              "clipboard",
+              "cstyle",
+              "focus",
+              "title"
+            ]
+          },
+          "A": {
+            "grid": [
+              80,
+              24
+            ],
+            "term": "xterm-256color",
+            "features": [
+              "bpaste",
+              "ccolour",
+              "clipboard",
+              "hyperlinks",
+              "cstyle",
+              "focus",
+              "title",
+              "usstyle"
+            ]
+          }
+        },
+        "pane_grid": [
+          80,
+          24
+        ],
+        "same_pane": true,
+        "gate": "on"
+      },
+      {
+        "kind": "output",
+        "ns": 36936375,
+        "label": "WIPETWO",
+        "clients": {
+          "B": {
+            "hex": "1b5b481b5b4a0d0a5749504554574f",
+            "elapsed_ns": 16417
+          },
+          "A": {
+            "hex": "1b5b3f31303439681b5b32323b303b30741b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b323b38481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b48501b5b346d551b28421b5b6d1b5b343a336d431b28421b5b6d5b1b5d383b69643d746d7578313b68747470733a2f2f6578616d706c652e6f72671b5c74686572651b5d383b3b1b5c5d454e441b5b4b0d0a53484f574f4e451b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b323b38481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b323b38481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b481b5b4b0d0a5749504554574f1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b323b3848",
+            "elapsed_ns": 24750
+          }
+        },
+        "sent": "1b5b481b5b324a1b5b323b31485749504554574f"
+      },
+      {
+        "kind": "output",
+        "ns": 36977167,
+        "label": "SHOWTWO",
+        "clients": {
+          "B": {
+            "hex": "1b5b48501b5b346d551b28421b5b6d431b28421b5b6d5b74686572655d454e440d0a53484f5754574f",
+            "elapsed_ns": 12084
+          },
+          "A": {
+            "hex": "1b5b48501b5b346d551b28421b5b6d1b5b343a336d431b28421b5b6d5b1b5d383b69643d746d7578323b68747470733a2f2f6578616d706c652e6f72671b5c74686572651b5d383b3b1b5c5d454e440d0a53484f5754574f",
+            "elapsed_ns": 2167
+          }
+        },
+        "sent": "1b5b48501b5b346d551b5b306d1b5b343a336d431b5b306d5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72670774686572651b5d383b3b075d454e441b5b323b314853484f5754574f"
+      }
+    ],
+    "E15": {
+      "pipes/missing": {
+        "request": {
+          "route": "pipes",
+          "manifest": {
+            "name": "tc-fixture",
+            "version": "1.0.0",
+            "dependencies": {
+              "tc-absent": "2.0.0"
+            }
+          },
+          "env": {},
+          "argv": [
+            "ls",
+            "--json"
+          ]
+        },
+        "timestamp": "2026-12-14T06:25:35.981087+00:00",
+        "prefix_bytes": 28,
+        "sinks": {
+          "stdout": {
+            "kind": "pipe",
+            "grid": null,
+            "reads": [
+              [
+                187501459,
+                459
+              ]
+            ],
+            "eof": true,
+            "end_ns": 190192917,
+            "utf8": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+            "bytes": 459,
+            "replacements": 0
+          },
+          "stderr": {
+            "kind": "pipe",
+            "grid": null,
+            "reads": [
+              [
+                187272250,
+                27
+              ],
+              [
+                187318084,
+                65
+              ],
+              [
+                187716959,
+                66
+              ]
+            ],
+            "eof": true,
+            "end_ns": 190201750,
+            "utf8": "npm error code ELSPROBLEMS\nnpm error missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\nnpm error Log files were not written due to the config logs-max=0\n",
+            "bytes": 158,
+            "replacements": 0
+          }
+        },
+        "exit": 1,
+        "elapsed_ns": 190262417,
+        "removed": true
+      },
+      "merged/missing": {
+        "request": {
+          "route": "merged",
+          "manifest": {
+            "name": "tc-fixture",
+            "version": "1.0.0",
+            "dependencies": {
+              "tc-absent": "2.0.0"
+            }
+          },
+          "env": {},
+          "argv": [
+            "ls",
+            "--json"
+          ]
+        },
+        "timestamp": "2026-12-14T06:25:36.356332+00:00",
+        "prefix_bytes": 28,
+        "sinks": {
+          "merged": {
+            "kind": "pipe",
+            "grid": null,
+            "reads": [
+              [
+                177091583,
+                27
+              ],
+              [
+                177131208,
+                65
+              ],
+              [
+                177290125,
+                459
+              ],
+              [
+                177491041,
+                66
+              ]
+            ],
+            "eof": true,
+            "end_ns": 179377291,
+            "utf8": "npm error code ELSPROBLEMS\nnpm error missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\n{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\nnpm error Log files were not written due to the config logs-max=0\n",
+            "bytes": 617,
+            "replacements": 0
+          }
+        },
+        "exit": 1,
+        "elapsed_ns": 179433791,
+        "removed": true
+      },
+      "direct": {
+        "request": {
+          "route": "split",
+          "manifest": {
+            "name": "tc-fixture",
+            "version": "1.0.0",
+            "dependencies": {
+              "tc-absent": "2.0.0"
+            }
+          },
+          "env": {},
+          "argv": [
+            "ls",
+            "--json"
+          ],
+          "writer": "direct",
+          "message": "Missing tc-absent@2.0.0. See \u001b]8;;https://example.org\u001b\\dependency help\u001b]8;;\u001b\\"
+        },
+        "timestamp": "2026-12-14T06:25:38.169401+00:00",
+        "prefix_bytes": 28,
+        "sinks": {
+          "stdout": {
+            "kind": "pipe",
+            "grid": null,
+            "reads": [
+              [
+                64033667,
+                175
+              ]
+            ],
+            "eof": true,
+            "end_ns": 65600792,
+            "utf8": "{\"writer\":\"direct\",\"message\":\"Missing tc-absent@2.0.0. See \\u001b]8;;https://example.org\\u001b\\\\dependency help\\u001b]8;;\\u001b\\\\\",\"enabled\":true,\"level\":3,\"tty\":[false,true]}",
+            "bytes": 175,
+            "replacements": 0
+          },
+          "stderr": {
+            "kind": "pty",
+            "grid": [
+              80,
+              24
+            ],
+            "reads": [
+              [
+                64003125,
+                79
+              ]
+            ],
+            "eof": true,
+            "end_ns": 65605250,
+            "utf8": "Missing tc-absent@2.0.0. See \u001b]8;;https://example.org\u001b\\dependency help\u001b]8;;\u001b\\\r\n",
+            "bytes": 79,
+            "replacements": 0
+          }
+        },
+        "exit": 0,
+        "elapsed_ns": 65665125,
+        "removed": true
+      },
+      "display/auto": {
+        "request": {
+          "route": "split",
+          "manifest": {
+            "name": "tc-fixture",
+            "version": "1.0.0",
+            "dependencies": {
+              "tc-absent": "2.0.0"
+            }
+          },
+          "env": {},
+          "argv": [
+            "ls",
+            "--json"
+          ],
+          "writer": "log.error",
+          "message": "Missing tc-absent@2.0.0. See \u001b]8;;https://example.org\u001b\\dependency help\u001b]8;;\u001b\\"
+        },
+        "timestamp": "2026-12-14T06:25:36.722525+00:00",
+        "prefix_bytes": 28,
+        "sinks": {
+          "stdout": {
+            "kind": "pipe",
+            "grid": null,
+            "reads": [
+              [
+                64324125,
+                178
+              ]
+            ],
+            "eof": true,
+            "end_ns": 66104458,
+            "utf8": "{\"writer\":\"log.error\",\"message\":\"Missing tc-absent@2.0.0. See \\u001b]8;;https://example.org\\u001b\\\\dependency help\\u001b]8;;\\u001b\\\\\",\"enabled\":true,\"level\":3,\"tty\":[false,true]}",
+            "bytes": 178,
+            "replacements": 0
+          },
+          "stderr": {
+            "kind": "pty",
+            "grid": [
+              80,
+              24
+            ],
+            "reads": [
+              [
+                64286541,
+                112
+              ]
+            ],
+            "eof": true,
+            "end_ns": 66108708,
+            "utf8": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Missing tc-absent@2.0.0. See ^[]8;;https://example.org^[\\dependency help^[]8;;^[\\\r\n",
+            "bytes": 112,
+            "replacements": 0
+          }
+        },
+        "exit": 0,
+        "elapsed_ns": 66161875,
+        "removed": true
+      }
+    },
+    "E16": [
+      {
+        "mode": "set",
+        "events": [
+          {
+            "kind": "exit",
+            "ns": 72653958,
+            "stdout": "brav\nbravo\n",
+            "status": 0
+          },
+          {
+            "kind": "ready",
+            "ns": 73212750,
+            "foreground": true,
+            "flush": false,
+            "raw": true
+          },
+          {
+            "kind": "read",
+            "ns": 227903167,
+            "hex": "1b5b3230307e6e6578741b5b3230317e",
+            "elapsed_ns": 153854125
+          },
+          {
+            "kind": "cleanup",
+            "ns": 235705333,
+            "owner_exit": 0,
+            "restored": true
+          }
+        ]
+      },
+      {
+        "mode": "withhold",
+        "events": [
+          {
+            "kind": "exit",
+            "ns": 75650542,
+            "stdout": "brav\nbravo\n",
+            "status": 0
+          },
+          {
+            "kind": "ready",
+            "ns": 75749459,
+            "foreground": true,
+            "flush": false,
+            "raw": true
+          },
+          {
+            "kind": "read",
+            "ns": 231254792,
+            "hex": "6e657874",
+            "elapsed_ns": 155074333
+          },
+          {
+            "kind": "cleanup",
+            "ns": 239062875,
+            "owner_exit": 0,
+            "restored": true
+          }
+        ]
+      }
+    ],
+    "E17": [
+      {
+        "build": "wezterm 20240203-110809-5046fc22",
+        "calls": {
+          "before": {
+            "open_ns": 4429958,
+            "call_ns": 41,
+            "return_ns": 4419541,
+            "frame_ns": 4432625,
+            "close_ns": 4435000,
+            "result": "supported",
+            "exit": 0,
+            "remaining": [],
+            "observed_ns": 302107125,
+            "settings_unchanged": true
+          },
+          "inside": {
+            "open_ns": 30625,
+            "call_ns": 31166,
+            "return_ns": 2001228791,
+            "frame_ns": 2001242666,
+            "close_ns": 2001245500,
+            "result": "error Other The keyboard enhancement status could not be read within a normal duration",
+            "exit": 0,
+            "remaining": [
+              [
+                28750,
+                "1b5b3f30751b5b3f36353b343b363b31383b323263"
+              ]
+            ],
+            "observed_ns": 305188417,
+            "settings_unchanged": true
+          }
+        }
+      },
+      {
+        "build": "wezterm 20261121-002403-ee6f3044",
+        "calls": {
+          "before": {
+            "open_ns": 3983459,
+            "call_ns": 0,
+            "return_ns": 3977167,
+            "frame_ns": 3986417,
+            "close_ns": 3988292,
+            "result": "supported",
+            "exit": 0,
+            "remaining": [],
+            "observed_ns": 306120333,
+            "settings_unchanged": true
+          },
+          "inside": {
+            "open_ns": 29250,
+            "call_ns": 29416,
+            "return_ns": 2001207291,
+            "frame_ns": 2001222666,
+            "close_ns": 2001225541,
+            "result": "error Other The keyboard enhancement status could not be read within a normal duration",
+            "exit": 0,
+            "remaining": [
+              [
+                66375,
+                "1b5b3f30751b5b3f36353b343b363b31383b32323b353263"
+              ]
+            ],
+            "observed_ns": 304278250,
+            "settings_unchanged": true
+          }
+        }
+      }
+    ],
+    "E18": {
+      "gui_sha256": "a008da852977126e3c1d51051485b038c8b015a3da450b0a8a77e91f27ed8409",
+      "config": "return {\n  enable_kitty_keyboard = true,\n  front_end = 'WebGpu',\n  check_for_updates = false,\n  exit_behavior = 'Close',\n  quit_when_all_windows_are_closed = true,\n  initial_cols = 80, initial_rows = 24,\n  enable_tab_bar = false,\n}\n",
+      "inputs": {
+        "app.mjs": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "package.json": "eac423a1391f64928f64f5922d54c869c224d091def741f60c1afed1558743ee",
+        "package-lock.json": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551"
+      }
+    },
+    "E19": {
+      "gui_sha256": "a008da852977126e3c1d51051485b038c8b015a3da450b0a8a77e91f27ed8409",
+      "config": "return {\n  enable_kitty_keyboard = true,\n  front_end = 'WebGpu',\n  check_for_updates = false,\n  exit_behavior = 'Close',\n  quit_when_all_windows_are_closed = true,\n  initial_cols = 80, initial_rows = 24,\n  enable_tab_bar = false,\n}\n",
+      "inputs": {
+        "app.mjs": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "package.json": "eac423a1391f64928f64f5922d54c869c224d091def741f60c1afed1558743ee",
+        "package-lock.json": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551"
+      },
+      "child": {
+        "grid": [
+          80,
+          24
+        ],
+        "term": "xterm-256color",
+        "host": "WezTerm",
+        "version": "20261121-002403-ee6f3044",
+        "cases": {
+          "echo": {
+            "events": [
+              [
+                110135000,
+                "entry",
+                "1b5b3f3075"
+              ],
+              [
+                281009375,
+                "output",
+                "1b5b3f75"
+              ],
+              [
+                285678500,
+                "response",
+                "1b5b3f3075"
+              ],
+              [
+                285703583,
+                "release",
+                "1b5b3f3075"
+              ],
+              [
+                285724208,
+                "output",
+                "5e5b5b3f3075"
+              ],
+              [
+                288298000,
+                "output",
+                "1b5b3f3230323668"
+              ],
+              [
+                288355791,
+                "output",
+                "1b5b3f32356c"
+              ],
+              [
+                288386708,
+                "output",
+                "5069636b20780d0a1b5b3f323032366c"
+              ],
+              [
+                289534166,
+                "output",
+                "1b5b3e3175"
+              ],
+              [
+                652599833,
+                "active",
+                "1b5b3f3175"
+              ],
+              [
+                652641291,
+                "key",
+                "78"
+              ],
+              [
+                657030541,
+                "output",
+                "1b5b3f323568"
+              ],
+              [
+                657363708,
+                "output",
+                "1b5b3c75"
+              ],
+              [
+                657413333,
+                "output",
+                "1b5b3f323568"
+              ],
+              [
+                814647250,
+                "after",
+                "1b5b3f3075"
+              ]
+            ],
+            "echo_mask": 8,
+            "lflags": [
+              1483,
+              1483,
+              1483
+            ],
+            "exit": 0,
+            "stderr_hex": "1b5b3f323568",
+            "app": {
+              "mode": "auto",
+              "keys": [
+                {
+                  "input": "x",
+                  "ctrl": false,
+                  "meta": false
+                }
+              ]
+            },
+            "changed": [],
+            "lflag_delta": 0,
+            "restored": true
+          },
+          "quiet": {
+            "events": [
+              [
+                110199916,
+                "entry",
+                "1b5b3f3075"
+              ],
+              [
+                311656250,
+                "output",
+                "1b5b3f75"
+              ],
+              [
+                315729750,
+                "response",
+                "1b5b3f3075"
+              ],
+              [
+                315745375,
+                "release",
+                "1b5b3f3075"
+              ],
+              [
+                317608583,
+                "output",
+                "1b5b3f3230323668"
+              ],
+              [
+                317671708,
+                "output",
+                "1b5b3f32356c"
+              ],
+              [
+                317706333,
+                "output",
+                "5069636b20780d0a1b5b3f323032366c"
+              ],
+              [
+                318728875,
+                "output",
+                "1b5b3e3175"
+              ],
+              [
+                680880333,
+                "active",
+                "1b5b3f3175"
+              ],
+              [
+                680937166,
+                "key",
+                "78"
+              ],
+              [
+                686120916,
+                "output",
+                "1b5b3f323568"
+              ],
+              [
+                686524500,
+                "output",
+                "1b5b3c75"
+              ],
+              [
+                686577291,
+                "output",
+                "1b5b3f323568"
+              ],
+              [
+                837224625,
+                "after",
+                "1b5b3f3075"
+              ]
+            ],
+            "echo_mask": 8,
+            "lflags": [
+              1475,
+              1475,
+              1475
+            ],
+            "exit": 0,
+            "stderr_hex": "1b5b3f323568",
+            "app": {
+              "mode": "auto",
+              "keys": [
+                {
+                  "input": "x",
+                  "ctrl": false,
+                  "meta": false
+                }
+              ]
+            },
+            "changed": [
+              3
+            ],
+            "lflag_delta": 8,
+            "restored": true
+          }
+        },
+        "restored": true
+      }
+    },
+    "E20": {
+      "source_sha256": "fd256e0b0f8ae7e2610e4b4b587d8b1be105abf187e6f461cf176867659f5472",
+      "cases": [
+        {
+          "mode": "withhold",
+          "action": "accept",
+          "suppress": false,
+          "events": [
+            [
+              5690958,
+              "prior",
+              "6e657874"
+            ],
+            [
+              45791916,
+              "editor",
+              "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+            ],
+            [
+              46704666,
+              "sent",
+              "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+            ],
+            [
+              47223791,
+              "input",
+              "1b5b3230307e4101421b5b3230317e0d"
+            ],
+            [
+              48022875,
+              "output",
+              "1b5b376d415e411b5b32376d1b5b376d421b5b32376d080808081b5b32376d411b5b32431b5b32376d421b5b3f323030346c0d0d0a"
+            ],
+            [
+              48441208,
+              "after",
+              "6e657874"
+            ]
+          ],
+          "prior_replies": [
+            "\u001b[1;1R",
+            "\u001b[?2004;1$y",
+            "\u001b[1;1R",
+            "\u001b[1;1R"
+          ],
+          "prompt_rows": [
+            "edit>"
+          ],
+          "exit": 0,
+          "value": "410142",
+          "foreground": true,
+          "lflag_delta": 536870912,
+          "restored": true,
+          "owner_exit": 0
+        },
+        {
+          "mode": "withhold",
+          "action": "accept",
+          "suppress": true,
+          "events": [
+            [
+              5892333,
+              "prior",
+              "6e657874"
+            ],
+            [
+              45309833,
+              "editor",
+              "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+            ],
+            [
+              46217042,
+              "sent",
+              "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b"
+            ],
+            [
+              46811375,
+              "input",
+              "4101420d"
+            ],
+            [
+              47302792,
+              "output",
+              "4108424108"
+            ],
+            [
+              47749208,
+              "output",
+              "1b5b3f323030346c0d0d0a"
+            ],
+            [
+              48319833,
+              "after",
+              "6e657874"
+            ]
+          ],
+          "prior_replies": [
+            "\u001b[1;1R",
+            "\u001b[?2004;1$y",
+            "\u001b[1;1R",
+            "\u001b[1;1R"
+          ],
+          "prompt_rows": [
+            "edit>"
+          ],
+          "exit": 0,
+          "value": "4241",
+          "foreground": true,
+          "lflag_delta": 536870912,
+          "restored": true,
+          "owner_exit": 0
+        }
+      ]
+    }
+  }
+}
