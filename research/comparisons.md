@@ -288,3 +288,15 @@ Use [matched browser selections](implementation/C4.md#c44--m092) and the text co
 ## Q17.1 · M17.3
 
 [Mouse events](implementation/mouse.md) compare tracking, encoding and units separately on direct and pane paths before and after resize.
+
+## Q20.1 · M20.2
+
+[Installed dependency command](implementation/C8.md) checks whole machine output, shared sinks and the human logger in fresh processes.
+
+## Q06.1 · M06.5
+
+[Renderer adoption](implementation/C8.md) compares two components sharing an input owner with real PTY handoff and failure controls.
+
+## Q08.1 · M08.4
+
+[Server adoption](implementation/C8.md) changes one client at equal dimensions and challenges the replacement with the old reply.
