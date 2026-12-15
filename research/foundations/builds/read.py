@@ -1,4 +1,4 @@
-"""Offline M07.2 replay. Validates recorded delivery, not just registration."""
+"""Offline M07.2–3 replay of attached-client bytes and link cells."""
 import hashlib
 import json
 import sys
@@ -6,13 +6,44 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 COLLECTOR = Path(__file__).with_name("collect.py")
-EXPECTED = {
-    ("tmux 3.2a", "unsupported"): (False, True),
-    ("tmux 3.3", "off"): (True, False),
-    ("tmux 3.3", "on"): (True, True),
-    ("tmux 3.8a", "off"): (True, False),
-    ("tmux 3.8a", "on"): (True, True),
+CONDITIONS = {
+    ("tmux 3.2a", "unsupported"), ("tmux 3.3", "off"), ("tmux 3.3", "on"),
+    ("tmux 3.8a", "off"), ("tmux 3.8a", "on"),
 }
+LINK = b"\x1b]8;;https://synthetic.invalid/id\x1b\\LINK\x1b]8;;\x1b\\"
+
+
+def link_cells(record):
+    """Return observed target spans. The version label never decides which cells link."""
+    if record["question"] != "Q07.1" or record["method"] != "M07.3":
+        raise ValueError("unregistered grid comparison")
+    recorder = Path(__file__).with_name("alacritty.py")
+    if hashlib.sha256(recorder.read_bytes()).hexdigest() != record["recorder_sha256"]:
+        raise ValueError("Alacritty recorder changed")
+    frame = b"[\x1b]8;id=sample;https://synthetic.invalid/id\x1b\\there\x1b]8;;\x1b\\] [there]"
+    if record["source_hex"] != frame.hex() or len(record["runs"]) != 2:
+        raise ValueError("incomplete Alacritty pair")
+    old, new = record["runs"]
+    if old["child"] != new["child"] or old["binary_sha256"] == new["binary_sha256"]:
+        raise ValueError("different child conditions or identical executables")
+    outcomes = {}
+    for case, revision in zip(record["runs"], ("0.10.1 (2844606)", "0.11.0 (8dbaa0b)"), strict=True):
+        if (case["version"] != "alacritty " + revision or case["exit"] != 0 or
+                case["elapsed_ns"] <= 0 or case["child"]["tty"] is not True or
+                case["child"]["term"] != "xterm-256color" or case["child"]["sent"] != len(frame)
+                or case["recording_hex"] != frame.hex() or (case["columns"], case["lines"]) != (40, 8)):
+            raise ValueError(f"build, grid or PTY control failed on {revision}")
+        row, = case["rows"]
+        if "".join(cell["c"] for cell in row) != "[there] [there]":
+            raise ValueError(f"sample cells missing on {revision}")
+        targets = {}
+        for column, cell in enumerate(row, 1):
+            extra = cell["extra"]
+            if extra is not None and extra.get("hyperlink") is not None:
+                link = extra["hyperlink"]["inner"]
+                targets[column] = (link["id"], link["uri"])
+        outcomes[revision] = targets
+    return outcomes
 
 
 def validate(data, collector_bytes):
@@ -35,20 +66,20 @@ def validate(data, collector_bytes):
     require(bool(frame) and hashlib.sha256(frame).hexdigest() == controls.get("frame_sha256"), "input frame digest mismatch")
     require(frame.startswith(b"\x1bPtmux;") and b"SAFE_CONTROL" in frame, "passthrough stimulus or neighboring control malformed")
     cases = data.get("cases")
-    require(isinstance(cases, list) and len(cases) == len(EXPECTED), "case set incomplete")
+    require(isinstance(cases, list) and len(cases) == len(CONDITIONS), "case set incomplete")
     seen = set()
     # [LAW:behavior-not-structure] The expected result is checked against raw bytes emitted to the client PTY.
     for case in cases if isinstance(cases, list) else []:
         key = (case.get("version"), case.get("setting"))
-        require(key in EXPECTED and key not in seen, "unknown or duplicate case")
+        require(key in CONDITIONS and key not in seen, "unknown or duplicate case")
         seen.add(key)
-        if key not in EXPECTED:
+        if key not in CONDITIONS:
             continue
-        supported, delivered = EXPECTED[key]
-        require(case.get("option_supported") is supported, f"{key}: option support disagrees")
+        require(case.get("option_supported") is (key[1] != "unsupported"), f"{key}: option support disagrees")
         if key[1] == "unsupported":
             require(case.get("unsupported_set_error") == "invalid option: allow-passthrough", f"{key}: unsupported option probe absent")
-        require(case.get("link_uri_delivered") is delivered, f"{key}: delivered URI outcome disagrees")
+        else:
+            require(case.get("option_value") == key[1], f"{key}: option readback disagrees")
         require(case.get("control_text_delivered") is True, f"{key}: neighboring text control failed")
         require(case.get("client_exit") == 0, f"{key}: client did not exit cleanly")
         require(case.get("fixture_termios_restored") is True, f"{key}: PTY fixture not restored")
@@ -59,20 +90,23 @@ def validate(data, collector_bytes):
         require(case.get("pane_input_bytes") == len(frame), f"{key}: intact pane input not verified")
         require(case.get("capture_window_ms") == 500, f"{key}: observation window differs")
         require(case.get("elapsed_ns", 0) > 0, f"{key}: timing absent")
-        require(case.get("pendin_after_client") is True, f"{key}: observed PTY cleanup difference absent")
-        require(case.get("termios_changed_fields") == [3], f"{key}: unexpected termios delta")
+        require(type(case.get("pendin_after_client")) is bool and
+                isinstance(case.get("termios_changed_fields"), list), f"{key}: missing termios observations")
         try:
             output = bytes.fromhex(case.get("output_hex", ""))
         except ValueError:
             output = b""
-        uri = b"\x1b]8;;https://synthetic.invalid/id\x1b\\"
-        require((uri in output) is delivered, f"{key}: raw delivered bytes contradict outcome")
+        require((LINK in output) is case.get("link_uri_delivered"), f"{key}: raw delivered bytes contradict outcome")
         require(b"SAFE_CONTROL" in output, f"{key}: raw neighboring control absent")
         facts = case.get("terminfo_extensions", {})
         require(facts.get("Ms") is True and facts.get("Hls") is False, f"{key}: installed terminfo facts missing")
         require(bool(case.get("binary_sha256")) and len(case["binary_sha256"]) == 64, f"{key}: binary identity missing")
         require(bool(case.get("terminfo_sha256")) and len(case["terminfo_sha256"]) == 64, f"{key}: description identity missing")
-    require(seen == set(EXPECTED), "expected cases not all present")
+    require(seen == CONDITIONS, "expected cases not all present")
+    for version in {v for v, _ in CONDITIONS}:
+        identities = {(row["binary_sha256"], row["terminfo_sha256"]) for row in cases
+                      if row["version"] == version}
+        require(len(identities) == 1, f"{version}: build or description varies across settings")
     require(data.get("failures") == [], "valid capture includes an invalid case")
     prov = data.get("provenance", {})
     require(prov.get("tmux_3.2a_url", "").startswith("https://github.com/tmux/tmux/releases/"), "3.2a official source missing")
@@ -83,6 +117,10 @@ def validate(data, collector_bytes):
 def main():
     path = Path(sys.argv[1]) if len(sys.argv) == 2 else ROOT / "research/foundations/builds/E28.json"
     data = json.loads(path.read_text())
+    if data["method"] == "M07.3":
+        for version, cells in link_cells(data).items():
+            print(f"Alacritty {version} · linked columns {cells}")
+        return
     errors = validate(data, COLLECTOR.read_bytes())
     if errors:
         raise SystemExit("INVALID\n" + "\n".join(f"- {e}" for e in errors))

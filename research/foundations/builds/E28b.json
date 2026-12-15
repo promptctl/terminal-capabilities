@@ -1,0 +1,490 @@
+{
+  "question": "Q07.1",
+  "method": "M07.3",
+  "evidence": "E28b",
+  "utc": "2026-12-15T01:39:14.186585+00:00",
+  "macOS": "27.3",
+  "arch": "arm64",
+  "recorder_sha256": "9b168ddf14620ac9f32aea3049146d0288aee19d3a3fe484375f9fb5b72a32db",
+  "config": "window:\n  dimensions:\n    columns: 40\n    lines: 8\n  title: Synthetic link cells\n  dynamic_title: false\nenv:\n  TERM: xterm-256color\n",
+  "source_hex": "5b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d205b74686572655d",
+  "runs": [
+    {
+      "image_sha256": "08b59c3b41bdf369a8ce8ed65c8607eeac2e73672298a04ebf53e7a802b56939",
+      "binary_sha256": "c8759bac3b5a51753e34ac94a1858f8e25c2b875a4f0e163c59266d1ba5167c0",
+      "version": "alacritty 0.10.1 (2844606)",
+      "exit": 0,
+      "elapsed_ns": 1036128875,
+      "child": {
+        "term": "xterm-256color",
+        "terminfo_sha256": "9bf1d9f75886134b6a7d94d31ce14684fa2b3d8a9156debc9be85709d9f88b39",
+        "tty": true,
+        "sent": 66
+      },
+      "recording_hex": "5b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d205b74686572655d",
+      "rows": [
+        [
+          {
+            "c": "[",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "t",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "h",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "e",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "r",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "e",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "]",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": " ",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "[",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "t",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "h",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "e",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "r",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "e",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "]",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          }
+        ]
+      ],
+      "columns": 40,
+      "lines": 8,
+      "grid_sha256": "79f520a85609bd6ac8b9b753a5cd08c6a721540861c4c9aebe953cf2d589822c"
+    },
+    {
+      "image_sha256": "b230a1c9f0ad1442f46fac22ba3bfe9296b560c8a1d42bf593de721ab24fc023",
+      "binary_sha256": "74ed82887d335d4cf81f1e1bbffa2078beb605fbc81c15e65c9e9bc27e26348d",
+      "version": "alacritty 0.11.0 (8dbaa0b)",
+      "exit": 0,
+      "elapsed_ns": 1051313708,
+      "child": {
+        "term": "xterm-256color",
+        "terminfo_sha256": "9bf1d9f75886134b6a7d94d31ce14684fa2b3d8a9156debc9be85709d9f88b39",
+        "tty": true,
+        "sent": 66
+      },
+      "recording_hex": "5b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d205b74686572655d",
+      "rows": [
+        [
+          {
+            "c": "[",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "t",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": {
+              "zerowidth": [],
+              "underline_color": null,
+              "hyperlink": {
+                "inner": {
+                  "id": "sample",
+                  "uri": "https://synthetic.invalid/id"
+                }
+              }
+            }
+          },
+          {
+            "c": "h",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": {
+              "zerowidth": [],
+              "underline_color": null,
+              "hyperlink": {
+                "inner": {
+                  "id": "sample",
+                  "uri": "https://synthetic.invalid/id"
+                }
+              }
+            }
+          },
+          {
+            "c": "e",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": {
+              "zerowidth": [],
+              "underline_color": null,
+              "hyperlink": {
+                "inner": {
+                  "id": "sample",
+                  "uri": "https://synthetic.invalid/id"
+                }
+              }
+            }
+          },
+          {
+            "c": "r",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": {
+              "zerowidth": [],
+              "underline_color": null,
+              "hyperlink": {
+                "inner": {
+                  "id": "sample",
+                  "uri": "https://synthetic.invalid/id"
+                }
+              }
+            }
+          },
+          {
+            "c": "e",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": {
+              "zerowidth": [],
+              "underline_color": null,
+              "hyperlink": {
+                "inner": {
+                  "id": "sample",
+                  "uri": "https://synthetic.invalid/id"
+                }
+              }
+            }
+          },
+          {
+            "c": "]",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": " ",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "[",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "t",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "h",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "e",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "r",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "e",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          },
+          {
+            "c": "]",
+            "fg": {
+              "Named": "Foreground"
+            },
+            "bg": {
+              "Named": "Background"
+            },
+            "flags": {
+              "bits": 0
+            },
+            "extra": null
+          }
+        ]
+      ],
+      "columns": 40,
+      "lines": 8,
+      "grid_sha256": "f2eae95f9ddda28474e5b05029eccc099fb0bb4f6b51b82ebd3da06f81e95dee"
+    }
+  ]
+}

@@ -54,13 +54,13 @@ def sample(root, version):
                               "-I", HERE, "--child", d / "child.json"],
                              cwd=d, env=env, capture_output=True, timeout=15)
         result.update(exit=run.returncode, elapsed_ns=time.monotonic_ns() - started)
-        if run.returncode or not all((d / f).exists() for f in ("child.json", "recording", "grid.json")):
+        if run.returncode or not all((d / f).exists() for f in ("child.json", "alacritty.recording", "grid.json")):
             return {**result, "failed": "startup or missing dump",
-                    "files": [f for f in ("child.json", "grid.json", "recording") if (d / f).exists()]}
+                    "files": [f for f in ("child.json", "grid.json", "alacritty.recording") if (d / f).exists()]}
         grid = json.loads((d / "grid.json").read_bytes())
         rows = [row["inner"][:15] for row in grid["raw"]["inner"] if row["occ"]]
         result.update(child=json.loads((d / "child.json").read_bytes()),
-                      recording_hex=(d / "recording").read_bytes().hex(), rows=rows,
+                      recording_hex=(d / "alacritty.recording").read_bytes().hex(), rows=rows,
                       columns=grid["columns"], lines=grid["lines"], grid_sha256=digest(d / "grid.json"))
     return result
 
