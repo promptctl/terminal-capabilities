@@ -11,3 +11,31 @@ The [installed audience trial](C8.md) observes what reaches each terminal. A sav
 Move through a different row, then click the centre of each of the seven cells in `[there]` on CLI, APP and REF in order. Retain each point and all callback destinations. Use the direct reference as a working positive, both brackets as negatives, and the space after END as a blank neighbour. Check the grid, crop, row framing through FINISH, feature contrast, source cleanup, browser errors, navigation, disposal, versions, digests and monotonic intervals. A missing control invalidates the affected comparison. Change a legitimate client callback on a copy, then break a control while leaving apparent successes intact.
 
 This measures the replayed client bytes at configured Chrome widgets. The PTYs supplied the histories. The observation cannot establish native desktop gestures, legibility or any visit to a destination.
+
+## Reading the observations
+
+The [offline reader](activation_read.py) uses [M08.3](audience_read.py) to check the source histories, identities, frame boundaries and teardown. It verifies each input digest before matching the three independent observations.
+
+* `metadata.exact` counts the earlier parser's cells carrying the intended URI.
+* `ink.label` and `ink.address` count cells with nonzero red in the screenshot, omitting the two boundary columns of pixels within each cell. The label spans five letters and the printed URL spans 25 characters. A dirty blank crop, missing END strokes or ink in the intervening space withdraws this measurement.
+* `exact` counts letters whose individual clicks yielded the intended destination exactly once. `silent` counts letters with no callback. `other` includes wrong and duplicate destinations. An active bracket or a failed direct REF control invalidates the click comparison.
+
+The [counterexamples](test_activation.py) change a client destination without changing paint or metadata, contaminate the baseline, remove a positive callback, activate a bracket and substitute another stream digest.
+
+## Replay and fresh observation
+
+Replay the saved files at the repository root using Python's standard library.
+
+```sh
+python3 -IB research/implementation/activation_read.py research/evidence/E66b.json research/evidence/E66c.json
+python3 -B -m unittest discover -s research/implementation -p test_activation.py
+```
+
+For a fresh observer run use Chrome, Node and the [collector](../display/adopt-links.mjs) against the same source or a freshly collected M08.3 file. Save the new run under its own ID.
+
+```sh
+npm ci --prefix research/display --ignore-scripts
+node research/display/adopt-links.mjs research/evidence/E66b.json > fresh-activation.json
+python3 -IB research/implementation/activation_read.py research/evidence/E66b.json fresh-activation.json
+python3 -IB research/implementation/test_activation.py research/evidence/E66b.json fresh-activation.json
+```
