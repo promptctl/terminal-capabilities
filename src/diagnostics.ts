@@ -26,6 +26,7 @@ export function amend(input: Capture, index: number, replacement: Replacement) {
   }
 }
 
+// [LAW:effects-at-boundaries] Local aliases preserve equality across observations without exposing resource names.
 function aliases() {
   const names = new Map<string, number>()
   function alias(name: string) {
@@ -56,7 +57,7 @@ function discarded(scope: Scope | undefined, item: Observation, op: string) {
 
 type Parser = ReturnType<typeof linkDecision>['parser']
 
-function describeParser(parser: Parser, input: Capture) {
+function describeParser(parser: Parser, input: Capture, facts: ReturnType<typeof assess>) {
   if (!parser) return undefined
   const {version, inferred, matches} = parser
   // [LAW:domain-language] Extension positions identify caller rules without logging their free-form IDs.
@@ -65,7 +66,9 @@ function describeParser(parser: Parser, input: Capture) {
     : Object.freeze({origin: 'caller', index: rule.extensionIndex} as const))
   return Object.freeze({
     product: version.product, version: version.exact ?? 'unknown',
-    variant: input.build?.variant ?? 'environment-hint', inferred, rules: Object.freeze(rules)
+    variant: input.build?.variant ?? 'environment-hint', inferred, rules: Object.freeze(rules),
+    disposition: inferred === 'unknown' ? 'no-match' : facts.support === 'unknown' ? 'applied'
+      : facts.support === inferred ? 'corroborated' : 'superseded'
   })
 }
 
@@ -90,7 +93,7 @@ export function details(input: Capture, facts: ReturnType<typeof assess>, parser
     scope, output: input.output, role: input.role, overlap: input.overlap,
     path: input.path, formatter: input.formatter[op] ?? 'preserve',
     evidence, before: facts.before, after: facts.after, discarded: facts.discarded,
-    observedSupport: facts.support, parser: describeParser(parser, input),
+    observedSupport: facts.support, parser: describeParser(parser, input, facts),
     conventions, corrections: Object.freeze(corrections)
   })
 }
