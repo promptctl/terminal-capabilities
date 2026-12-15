@@ -25,7 +25,17 @@ async function load(guarded) {
         }
       }
     }
-    const {check, snapshot} = await import('/index.js')
+    const {check, snapshot, createFramer, matchReply} = await import('/index.js')
+    let accepted = 0
+    const unclaimed = []
+    const input = createFramer(frame => {
+      if (matchReply({kind: 'keyboard'}, frame).kind !== 'matched') return false
+      ++accepted
+      return true
+    }, bytes => unclaimed.push(...bytes))
+    input.feed(Uint8Array.of(65, 27, 91, 63))
+    input.feed(Uint8Array.of(48, 117, 66))
+    if (accepted !== 1 || unclaimed.join() !== '65,66') throw Error('Browser reply routing')
     const scope = {target: 'widget', recipient: 'display', generation: 0}
     const result = check('hyperlink', {output: {kind: 'browser'}, scope, observations: [
       {scope, operation: 'hyperlink', when: 'before', source: 'widget', kind: 'support', value: true}
