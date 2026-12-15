@@ -1,0 +1,11 @@
+{
+  "synthetic_only": true,
+  "excluded_from_E29": true,
+  "method": "M19.4",
+  "failures": [
+    "The first PTY harness wrote synthetic Enter to the slave output side, so fzf never received a selection key and timed out.",
+    "The fzf option --color=always is not accepted by fzf 0.75.0; the application uses color specifications rather than ripgrep's WHEN syntax."
+  ],
+  "usable_outcomes": [],
+  "note": "The failed fzf captures and the preceding CLI outputs were excluded from product findings. No user configuration or input was used."
+}
