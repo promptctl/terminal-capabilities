@@ -245,3 +245,7 @@ The same signed Warp binary as the [failed E22 launch](foundations/macos/failed/
 ## F52
 
 [VS Code 1.150.0 on macOS](implementation/B7.2.md) paired the same foreground process and a visible marker through a sidebar resize in three private profiles. The OSC 8 label had a pointer indication between two plain neighbours. Its handler was unobserved. On a separate plain label the extension logged its original callback after replacing the provider without moving the pointer in [E47a](evidence/E47a.json). Reversing the order in [E47b](evidence/E47b.json) and restoring it in [E47c](evidence/E47c.json) gave the old provider each time. The first return produced no callback. Both new providers received a later centre click after visiting both brackets. The absent local callback after disposal does not describe browser navigation or the hosted services.
+
+## F53
+
+In [E48b](evidence/E48b.json) the [Windows and WSL pairs](implementation/B7.3.md) followed real host-window changes. At both sizes on Windows Terminal, ConEmu, WezTerm and VS Code the writer, foreground child and returned cell counts agreed. Pixel estimates rounded to those grids. The same editor window size yielded 114 columns locally and 81 remotely. Its device attributes also differed. The separate new console mapped a zero-size OpenConsole window while a direct conhost child existed. No qualifying visible window was found for that case. A process association alone cannot supply display geometry. The [first run](failed/E48a.json) failed final scratch cleanup and remains excluded.

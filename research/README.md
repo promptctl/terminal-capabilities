@@ -168,3 +168,5 @@ The [package boundary](implementation/A1.md), [scoped observations](implementati
 [Desktop launch, input and paint](implementation/B7.1.md) compares Warp with its four controls in [E45](evidence/E45.json) and tests window discovery, crop coordinates and cursor timing on two composited Ubuntu desktops in [E46](implementation/B7.1.md#linux-desktop).
 
 [The editor comparison](implementation/B7.2.md) follows the same foreground guest through resize and distinguishes registration from actual callback delivery in [F52](findings.md#f52). Replay with `python3 -IB research/implementation/editor_read.py research/evidence/E47*.json`.
+
+[Host-window resizes](implementation/B7.3.md) compare each writer, API report and marked surface on Windows and WSL in [F53](findings.md#f53). Replay with `python3 -IB research/implementation/windows_read.py research/evidence/E48b.json`.
