@@ -22,7 +22,7 @@ Use the same common configuration on every build; on builds supporting `allow-pa
 
 The common status/title/default-terminal configuration, workload, explicit `TERMINFO=/usr/share/terminfo`, and 80×24 client geometry were held fixed. The 3.2a release predates the option, so its default is an unavoidable unmatched setting and is reported separately from the 3.3/3.8a off/on interventions. The raw bytes resolve the central comparison. tmux 3.2a rejects `allow-passthrough` as an invalid option, yet its attached-client PTY received the exact synthetic OSC 8 open/close frame. tmux 3.3 has the option, reports its configured value, and delivers the same frame when set to `on` but not `off`. The installed 3.8a binary shows the same off/on contrast as 3.3. The adjacent `SAFE_CONTROL` text outside the passthrough frame arrived in every case. Therefore, in this tested path, a missing option does not mean passthrough is absent; a present option's setting gates delivery on the two later builds. Option registration, release label and delivered bytes are separate evidence.
 
-The fixed outer description was `xterm-256color` in each run. Its installed terminfo record hash and selected extension observations are retained separately: `Ms` was present; `Hls`, `Smulx`, `Sync`, `Tc`, and `RGB` were absent. `Hls` absence did not prevent the raw OSC 8 passthrough in the `on` cases; this experiment exercises tmux's DCS passthrough route, not tmux's native hyperlink feature negotiation. The 3.3a/3.4 `tty-features.c` change and its Hls build condition therefore remain source-only. The later Alacritty build in E23 could not answer the earlier parser comparison. M07.3 below uses both original releases.
+The fixed outer description was `xterm-256color` in each run. Its installed terminfo record hash and selected extension observations are retained separately: `Ms` was present; `Hls`, `Smulx`, `Sync`, `Tc`, and `RGB` were absent. `Hls` absence did not prevent the raw OSC 8 passthrough in the `on` cases; this experiment exercises tmux's DCS passthrough route, not tmux's native hyperlink feature negotiation. M07.4 below tests native forwarding on 3.3a and 3.4. This passthrough comparison alone cannot test the Hls build condition. The later Alacritty build in E23 could not answer the earlier parser comparison. M07.3 below uses both original releases.
 
 The attached tmux client exited 0 and the private server exited in every case. After client exit the disposable PTY had `PENDIN` set (termios field 3 changed) in all cases. The recorder records this adverse state, flushes only the disposable PTY's synthetic pending input, restores its original termios and verifies restoration before disposing the fixture. It does not claim the application left the PTY byte-for-byte unchanged. No user terminal or ordinary input was involved.
 
@@ -82,7 +82,7 @@ Both official macOS builds passed strict code signature verification and reporte
 
 Thus the E09 parser difference predicted per-cell storage on these builds. Gesture activation remains unmeasured here. For A3, retain the exact release and method with the storage claim. A4 still needs a gesture and edge checks as illustrated by [F27](../macos/study.md#f27).
 
-Run `python3 -IB research/foundations/catalogue.py builds --details` to compare the two grids and all five tmux cases. To collect again, put the two release images named `Alacritty-v0.10.1.dmg` and `Alacritty-v0.11.0.dmg` in a private directory. Compare the SHA-256 digests with E28b. Copy each Alacritty.app into that directory as `v0.10.1.app` and `v0.11.0.app` respectively, then eject both images. From the repository root run `python3 -IB research/foundations/builds/alacritty.py /path/to/private-directory > new-grid.json`. This opens two temporary test windows in succession. Check the result with `python3 -IB research/foundations/builds/read.py new-grid.json`.
+Run `python3 -IB research/foundations/catalogue.py builds --details` to compare the two grids, five passthrough cases and four native tmux cases. To collect again, put the two release images named `Alacritty-v0.10.1.dmg` and `Alacritty-v0.11.0.dmg` in a private directory. Compare the SHA-256 digests with E28b. Copy each Alacritty.app into that directory as `v0.10.1.app` and `v0.11.0.app` respectively, then eject both images. From the repository root run `python3 -IB research/foundations/builds/alacritty.py /path/to/private-directory > new-grid.json`. This opens two temporary test windows in succession. Check the result with `python3 -IB research/foundations/builds/read.py new-grid.json`.
 
 ## M07.4 · Native tmux hyperlink feature
 
@@ -120,4 +120,23 @@ python3 -IB research/foundations/builds/read_native.py research/foundations/buil
 python3 -B -m unittest discover -s research/foundations/builds
 ```
 
-The standard-library reader validates the raw sequence, neighboring text, reported client feature list, applied intervention, identical build/configuration across each pair, and cleanup. It accepts changed valid raw outcomes and feature readbacks, and rejects stale summaries, failed adjacent controls and incomplete cleanup. To collect a future comparison without replacing E28c, run `python3 -IB research/foundations/builds/native.py > .lit/builds/runs/native-fresh.json` and replay that file with `python3 -IB research/foundations/builds/read_native.py .lit/builds/runs/native-fresh.json`.
+The standard-library reader validates the raw sequence, neighboring text, reported client feature list, applied intervention, identical build/configuration across each pair, and cleanup. It accepts changed valid raw outcomes and feature readbacks, and rejects stale summaries, failed adjacent controls and incomplete cleanup. To collect again on macOS, use the prerequisites from M07.2, with a fresh scratch directory. Check the official archive digests above before extracting. Both builds must use the same toolchain.
+
+```sh
+mkdir -p .lit/builds/src .lit/builds/prefixes .lit/builds/runs
+for v in 3.3a 3.4; do
+  curl -fL "https://github.com/tmux/tmux/releases/download/$v/tmux-$v.tar.gz" -o ".lit/builds/src/tmux-$v.tar.gz"
+  shasum -a 256 ".lit/builds/src/tmux-$v.tar.gz"
+done
+```
+
+Once verified, build both into isolated prefixes and compare their attached clients.
+
+```sh
+for v in 3.3a 3.4; do
+  tar -xzf ".lit/builds/src/tmux-$v.tar.gz" -C .lit/builds/src
+  (cd ".lit/builds/src/tmux-$v" && ./configure --prefix="$PWD/../../prefixes/tmux-$v" --disable-utf8proc && make -j2 && make install) || break
+done
+python3 -IB research/foundations/builds/native.py > .lit/builds/runs/native-fresh.json
+python3 -IB research/foundations/builds/read_native.py .lit/builds/runs/native-fresh.json
+```

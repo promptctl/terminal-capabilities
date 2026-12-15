@@ -6,8 +6,6 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-RECORDER = HERE / "native.py"
-INITIAL = HERE / "failed/native-first.json"
 URL = b"https://synthetic.invalid/id"
 OPEN = re.compile(rb"\x1b\]8;id=([^;]+);" + re.escape(URL) + rb"\x1b\\")
 FRAME = b"\x1b]8;id=sample;https://synthetic.invalid/id\x1b\\LINK\x1b]8;;\x1b\\ SAFE_CONTROL\r\n"
@@ -77,7 +75,8 @@ def validate(data, base=HERE):
         report = case.get("client_report", "")
         pieces = report.split("|", 3)
         features = pieces[3].split(",") if len(pieces) == 4 else []
-        need(pieces[:3] == ["xterm-256color", "80", "24"], f"{key}: attached-client description/geometry differs")
+        need(len(pieces) == 4 and pieces[:3] == ["xterm-256color", "80", "24"],
+             f"{key}: attached-client feature report incomplete or description/geometry differs")
         need(case.get("observed_client_features") == features, f"{key}: feature readback stale")
         need(case.get("feature_applied") is ("hyperlinks" in features), f"{key}: applied-feature summary stale")
         eligible = request == "default" or case.get("feature_applied") is True
@@ -104,10 +103,11 @@ def validate(data, base=HERE):
         observed = has_osc8(output)
         need(case.get("osc8_delivered") is observed, f"{key}: delivery summary contradicts raw bytes")
         need(b"SAFE_CONTROL" in output, f"{key}: raw neighboring control absent")
+        need(b"LINK" in output, f"{key}: test label absent from attached-client output")
         if eligible:
             accepted.append((version, request, observed))
         else:
-            excluded.append((version, request, "hyperlinks" not in features))
+            excluded.append((version, request))
     need(seen == EXPECTED, "expected four build/feature cases not all present")
     if isinstance(cases, list):
         for version in ("3.3a", "3.4"):
@@ -132,8 +132,8 @@ def main():
         raise SystemExit("INVALID\n" + "\n".join("- " + error for error in errors))
     for version, request, outcome in accepted:
         print(f"tmux {version} requested={request}: OSC 8 {'delivered' if outcome else 'not delivered'}")
-    for version, request, missing in excluded:
-        print(f"tmux {version} requested={request}: excluded because attached-client feature readback omitted hyperlinks={missing}")
+    for version, request in excluded:
+        print(f"tmux {version} requested={request}: excluded because the client did not report hyperlinks")
     print("Valid native-feature evidence; outcomes were derived from raw attached-client PTY bytes.")
 
 

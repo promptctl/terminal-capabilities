@@ -21,7 +21,30 @@ class NativeEvidenceTests(unittest.TestCase):
         self.assertEqual(len(accepted), 3)
         self.assertIn(("3.4", "hyperlinks", True), accepted)
         self.assertNotIn(("3.3a", "hyperlinks", False), accepted)
-        self.assertEqual(excluded, [("3.3a", "hyperlinks", True)])
+        self.assertEqual(excluded, [("3.3a", "hyperlinks")])
+
+    def test_amendment_preserves_the_captures_it_reinterprets(self):
+        original = json.loads((EVIDENCE.parent / "failed/native-first.json").read_bytes())
+        self.assertEqual(original["recorder_sha256"], self.record["capture_recorder_sha256"])
+        self.assertEqual(original["controls"], self.record["controls"])
+        for before, after in zip(original["cases"], self.record["cases"], strict=True):
+            for field, value in before.items():
+                if field != "osc8_delivered":
+                    self.assertEqual(value, after[field], field)
+
+    def test_missing_label_cannot_establish_link_loss(self):
+        changed = copy.deepcopy(self.record)
+        case = changed["cases"][0]
+        case["output_hex"] = bytes.fromhex(case["output_hex"]).replace(b"LINK", b"").hex()
+        errors, _, _ = read_native.validate(changed)
+        self.assertTrue(any("test label absent" in error for error in errors))
+
+    def test_missing_feature_report_does_not_mean_empty_feature_set(self):
+        changed = copy.deepcopy(self.record)
+        case = changed["cases"][0]
+        case.update(client_report="xterm-256color|80|24", observed_client_features=[])
+        errors, _, _ = read_native.validate(changed)
+        self.assertTrue(any("feature report incomplete" in error for error in errors))
 
     def test_fresh_recorder_schema_is_valid_without_publication_correction(self):
         fresh = copy.deepcopy(self.record)
