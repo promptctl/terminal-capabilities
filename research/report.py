@@ -49,6 +49,7 @@ INDEX = {
     "F54": (["Q07.1"], ["E49c"], "Separate a local lookup from delivery to the PTY"),
     "F55": (["Q05.2"], ["E50"], "Named advertisements · measure the visible mark separately"),
     "F56": (["Q16.2"], ["E51"], "Position · preserve the reported coordinate system and wrap state"),
+    "F57": (["Q06.1"], ["E52"], "Deadline · account for the next reader after timeout"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
     "F20": (["Q20.1"], ["E15"], "CLI output · check the formatter and the final sink"),
     "F21": (["Q21.1"], ["E16"], "Shell widgets · test the next paste after accept and cancel"),

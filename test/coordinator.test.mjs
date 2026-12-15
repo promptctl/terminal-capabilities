@@ -243,21 +243,9 @@ test('The default 200 ms boundary holds even before a delayed scheduler callback
   }
 })
 
-test('The same DA1 and timeout require independent order and responder evidence', async () => {
+test('A reordered marker does not suppress a later flags response or consume pasted reports', async () => {
   const {interpretKeyboard} = await import('terminal-capabilities')
-  const h = fixture(true)
-  const pending = h.coordinator.probe(keyboard)
-  const marker = h.coordinator.probe({kind: 'attributes'})
-  h.send(Buffer.from('\x1b[?1;2c'))
-  h.advance(200)
-  const proof = {result: await marker, responder: 'same', keyboardWrite: 'complete', pathOrder: 'keyboard-before-da1'}
-  const outcome = await pending
-  assert.equal(interpretKeyboard(outcome, proof).kind, 'absent-before-fence')
-  for (const change of [{pathOrder: 'unknown'}, {pathOrder: 'reordered'}, {responder: 'unknown'}, {keyboardWrite: 'unknown'}]) {
-    assert.equal(interpretKeyboard(outcome, {...proof, ...change}).kind, 'unknown')
-  }
-  h.clean()
-
+  const proof = {responder: 'same', keyboardWrite: 'complete'}
   const owner = fixture(true)
   const flags = owner.coordinator.probe(keyboard)
   const barrier = owner.coordinator.probe({kind: 'attributes'})

@@ -19,7 +19,6 @@ export type SessionSnapshot = Snapshot & Readonly<{
 
 // [LAW:parse-dont-validate] Copy caller-owned lists and keep only fields belonging to the observation.
 function copy(reply: Reply): Reply {
-  replyKey(reply)
   const positive = (v: number) => Number.isSafeInteger(v) && v > 0
   switch (reply.kind) {
     case 'capability': {

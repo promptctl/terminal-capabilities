@@ -348,3 +348,7 @@ In [E50](evidence/E50.json), direct kitty returned TN and Smulx and refused the 
 ## F56
 
 In [E51](evidence/E51.json), the [origin-mode comparison](implementation/C2.md#c24--m163) gave two reports for a move two rows into a region starting at row 4. Kitty reported row 2, tmux reported row 5. After printing in the last column of row 5, kitty reported 6,1 and tmux 5,81 on an 80-column grid. At the bottom margin they reported 8,80 and 8,81 respectively. The following printable character yielded 6,2 or 8,2 on both paths. Preserve the report even when it exceeds the width. These observations include an intervening query. They do not establish the outcome without one.
+
+## F57
+
+In [E52](evidence/E52.json) a 200 ms budget admitted all ten responses delayed by 180 ms. All ten responses delayed by 220 ms reached the next reader after timeout. The [installed trial](implementation/latency.md) used an artificial host. The [real PTY, frame and application comparisons](implementation/C2.md) show why this deadline is a configurable wait limit. It cannot establish terminal support, guarantee paint or drain a stream. Keep a useful first write independent of probing.

@@ -223,3 +223,19 @@ test('unscoped renderers cannot assert a common client by generation number alon
   assert.equal(b.snapshot().read(mode), undefined)
   h.clean()
 })
+
+test('Different named responders cannot join an otherwise identical exchange', async () => {
+  const h = fixture(true)
+  const session = createSession(target, h.coordinator)
+  const sample = {kind: 'colour', selector: 11}
+  // [LAW:single-enforcer] A shared application scope is insufficient for two different grids.
+  const one = session.probe(sample, {responder: 1})
+  const two = await session.probe(sample, {responder: 2})
+  assert.equal(two.outcome.reason, 'prior-subject')
+  h.send(Buffer.from('\x1b]11;rgb:1/2/3\x07'))
+  const {snapshot} = await one
+  assert.equal(snapshot.read(sample, 1).responder, 1)
+  assert.equal(snapshot.read(sample, 2), undefined)
+  assert.equal(h.writes.length, 1)
+  h.clean()
+})

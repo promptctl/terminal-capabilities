@@ -75,6 +75,7 @@ test('Known upstream answer belongs to the pane, even with a display beyond it',
   const {snapshot} = await pending
   const pane = snapshot.read(cursor, 1)
   assert.equal(pane.responder, 1)
+  // [LAW:verifiable-goals] Subtract two observations on the host clock. Exclude queueing time.
   assert.deepEqual(pane.timing, {sentAt: 7, receivedAt: 18})
   assert.equal(snapshot.read(cursor, 2), undefined)
   session.invalidate('resize')

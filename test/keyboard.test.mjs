@@ -50,13 +50,22 @@ test('only a committed keyboard request and ordered same-responder DA1 fence est
   assert.equal(flagsResult.kind, 'timeout')
   assert.equal(flagsResult.possibleLateReply, true)
   assert.equal(fenceResult.kind, 'reply')
+  assert.deepEqual(h.writes.map(query => query.kind), ['keyboard', 'attributes'])
   assert.deepEqual(interpretKeyboard(flagsResult, {
     result: fenceResult, keyboardWrite: 'complete', pathOrder: 'keyboard-before-da1', responder: 'same'
   }), {kind: 'absent-before-fence', keyboard: flagsResult, fence: fenceResult})
+  for (const evidence of [
+    {result: fenceResult, keyboardWrite: 'complete', pathOrder: 'keyboard-before-da1', responder: 'unknown'},
+    {result: fenceResult, keyboardWrite: 'complete', pathOrder: 'reordered', responder: 'same'},
+    {result: fenceResult, keyboardWrite: 'complete', pathOrder: 'unknown', responder: 'same'},
+    {result: fenceResult, keyboardWrite: 'unknown', pathOrder: 'keyboard-before-da1', responder: 'same'}
+  ]) {
+    assert.equal(interpretKeyboard(flagsResult, evidence).kind, 'unknown')
+  }
   h.clean()
 })
 
-test('an uncommitted or partial write, a marker alone, and reordered evidence stay unknown', async () => {
+test('a partial keyboard write cannot become absence even when a separate DA1 is returned', async () => {
   const h = fixture(false)
   h.host.transmit = (query, report) => {
     if (query.kind === 'keyboard') report('partial')
@@ -69,14 +78,9 @@ test('an uncommitted or partial write, a marker alone, and reordered evidence st
   const fence = await h.coordinator.probe(attributes)
   assert.equal(failed.kind, 'failed')
   assert.equal(fence.kind, 'reply')
-  for (const evidence of [
-    {result: fence, keyboardWrite: 'complete', pathOrder: 'keyboard-before-da1', responder: 'same'},
-    {result: fence, keyboardWrite: 'complete', pathOrder: 'keyboard-before-da1', responder: 'unknown'},
-    {result: fence, keyboardWrite: 'complete', pathOrder: 'reordered', responder: 'same'},
-    {result: fence, keyboardWrite: 'unknown', pathOrder: 'keyboard-before-da1', responder: 'same'}
-  ]) {
-    assert.equal(interpretKeyboard(failed, evidence).kind, 'unknown')
-  }
+  assert.equal(interpretKeyboard(failed, {
+    result: fence, keyboardWrite: 'complete', pathOrder: 'keyboard-before-da1', responder: 'same'
+  }).kind, 'unknown')
   h.clean()
 })
 
