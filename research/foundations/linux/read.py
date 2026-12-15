@@ -19,6 +19,11 @@ EXPECTED_QUERIES = {
     "unknown_private": "1b5d3939393b43382d636f6e74726f6c1b5c",
 }
 ALLOWED = {"observed", "silent", "not_attempted", "failed_setup", "invalid_control", "unchanged"}
+RETAINED_EXPECTED = {
+    "24.04": {"alacritty-direct", "gnome-terminal-direct", "vte-policy"},
+    "26.04": {"alacritty-direct", "gnome-terminal-direct", "gnome-terminal-tmux",
+              "ptyxis-tmux", "vte-policy"},
+}
 
 
 def require(condition, message):
@@ -251,12 +256,34 @@ def check_record(record, evidence_path=None, verify_files=True):
     return summaries
 
 
+def retained_replay_problems(record, summaries):
+    version = record.get("source_versions", {}).get("distro", {}).get("version_id")
+    expected = RETAINED_EXPECTED.get(version)
+    if expected is None:
+        return [f"no retained evidence contract for distro release {version!r}"]
+    by_case = {item.get("case"): item for item in summaries}
+    problems = []
+    for case in sorted(expected):
+        item = by_case.get(case)
+        if item is None:
+            problems.append(f"published positive case is missing: {case}")
+        elif item.get("not_attempted") or item.get("problems"):
+            problems.append(f"published positive case lost its controls: {case}")
+    return problems
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence", type=Path)
+    parser.add_argument("--retained", action="store_true",
+                        help="replay a published E23 record, allowing explicitly classified invalid pilot cases")
     args = parser.parse_args(argv)
-    record = json.loads(args.evidence.read_bytes())
-    summaries = check_record(record, args.evidence)
+    try:
+        record = json.loads(args.evidence.read_bytes())
+        summaries = check_record(record, args.evidence)
+    except (OSError, json.JSONDecodeError, ValueError) as error:
+        print(f"evidence invalid: {error}")
+        return 2
     for item in summaries:
         if item.get("not_attempted"):
             status = "not attempted"
@@ -270,6 +297,11 @@ def main(argv=None):
                   f"{item.get('unknown_private_status')}")
         if "link_targets_by_setting" in item:
             print(f"  OSC 8 target by allow_hyperlink false/true: {item['link_targets_by_setting']}")
+    if args.retained:
+        problems = retained_replay_problems(record, summaries)
+        for problem in problems:
+            print(f"retained evidence failed: {problem}")
+        return 1 if problems else 0
     if any(item.get("problems") for item in summaries):
         return 1
     return 0

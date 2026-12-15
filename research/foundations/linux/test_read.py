@@ -75,6 +75,17 @@ def record():
 
 
 class ReaderTest(unittest.TestCase):
+    def test_retained_replay_requires_every_declared_positive_case(self):
+        record_value = record()
+        summaries = read.check_record(record_value, verify_files=False)
+        self.assertEqual(read.retained_replay_problems(record_value, summaries), [
+            "no retained evidence contract for distro release None"])
+        record_value["source_versions"]["distro"]["version_id"] = "24.04"
+        self.assertEqual(read.retained_replay_problems(record_value, summaries), [
+            "published positive case is missing: alacritty-direct",
+            "published positive case is missing: gnome-terminal-direct",
+        ])
+
     def test_intact_controls_allow_a_measured_silent_query(self):
         summary = read.check_record(record(), verify_files=False)[0]
         self.assertTrue(summary["positive_query_control"])
