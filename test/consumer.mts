@@ -1,4 +1,11 @@
-import {assess, capture} from 'terminal-capabilities'
+import {assess, capture, inspectEndpoint} from 'terminal-capabilities'
+
+const stdout = inspectEndpoint({platform: 'windows', direction: 'output', handle: 'stdout',
+  transport: 'conpty', mode: {status: 'read', flags: 7}})
+const unavailable = inspectEndpoint({platform: 'windows', direction: 'input', handle: 'stdin',
+  mode: {status: 'unavailable'}})
+if (!stdout.vt || stdout.output.kind !== 'tty' || unavailable.vt !== undefined ||
+    'output' in unavailable) throw Error('Per-handle evidence lost')
 
 const input = capture({output: {kind: 'browser'}, scope: {target: 'widget', generation: 1, recipient: 'view'}})
 const claim = assess(input, 'hyperlink')
