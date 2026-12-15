@@ -4,6 +4,10 @@ We investigate which terminal operations work, along which paths and under which
 
 Start with the [project brief](PROJECT.md), [replay a real investigation](research/README.md) or explore the [research and design](design-docs/README.md).
 
+## Capture evidence
+
+`capture({output, env})` copies selected facts from a stream or an explicit `{kind: 'browser'}` endpoint. Use `assess(capture, 'hyperlink')` to inspect support. Supply a scope with a target, generation and recipient when attaching observations. Advance the generation when the client changes. The result indexes the original observations by applicability and time. Permission, preference, state and effects remain separate. See [A2](research/implementation/A2.md) and the [examples](test/evidence.test.mjs).
+
 ## Verify the package
 
 Use Node 20 or newer and npm. Run `npm ci` and `npm test`. With Google Chrome installed, run `npm run test:packed` under both Node 20 and a current Node. This builds a fresh archive, installs it offline in a disposable project, type-checks a consumer and loads the shipped ESM graph in Node and Chrome. See the [A1 protocol](research/implementation/A1.md). Only the root entry is public. It has no runtime dependencies and reads nothing at import.

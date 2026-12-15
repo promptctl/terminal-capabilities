@@ -1,0 +1,134 @@
+const operations = ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw'] as const
+export type Operation = typeof operations[number]
+export type Scope = Readonly<{target: string; generation: number; recipient: string}>
+const sources = ['writer', 'launcher', 'widget', 'provider', 'host', 'measurement'] as const
+export type Source = typeof sources[number]
+export type Support = 'supported' | 'unsupported' | 'unknown' | 'conflict'
+
+// [LAW:types-are-the-program] Only a witness of dispatch can describe its effect.
+export type Observation = Readonly<{
+  scope: Scope
+  operation: Operation
+  source: Source
+} & (
+  | {when: 'before'; kind: 'support'; value: boolean}
+  | {when: 'before'; kind: 'permission'; value: 'allow' | 'deny'}
+  | {when: 'before'; kind: 'state'; value: 'enabled' | 'disabled'}
+  | {when: 'before'; kind: 'preference'; value: 'always' | 'never' | 'auto'}
+  | {when: 'after'; kind: 'effect'; value: 'succeeded' | 'failed' | 'unobserved'}
+)>
+
+const keys = [
+  'TERM', 'TERM_PROGRAM', 'TERM_PROGRAM_VERSION', 'VTE_VERSION', 'COLORTERM', 'TMUX', 'STY',
+  'NO_COLOR', 'FORCE_COLOR', 'CLICOLOR', 'CLICOLOR_FORCE', 'CI', 'LANG', 'LC_ALL', 'LC_CTYPE'
+] as const
+export type Environment = Readonly<Partial<Record<typeof keys[number], string>>>
+type Formatter = Partial<Record<Operation, 'preserve' | 'escape' | 'unknown'>>
+export type Target = Readonly<{
+  output: {readonly isTTY?: boolean | undefined; readonly kind?: 'file' | 'pipe' | 'tty' | 'browser'}
+  env?: Readonly<Record<string, string | undefined>>
+  role?: 'human' | 'machine' | 'pager'
+  overlap?: 'unknown' | 'separate' | 'machine'
+  formatter?: Readonly<Formatter>
+} & ({scope: Scope; observations?: readonly Observation[]} | {scope?: never; observations?: never})>
+
+function copyScope({target, generation, recipient}: Scope): Scope {
+  if (typeof target !== 'string' || !target || typeof recipient !== 'string' || !recipient || !Number.isSafeInteger(generation) || generation < 0) {
+    throw new TypeError('A scope needs a target, recipient and non-negative generation')
+  }
+  return Object.freeze({target, generation, recipient})
+}
+
+function copyObservation({scope, source, operation, kind, when, value}: Observation): Observation {
+  const subject = {scope: copyScope(scope), operation, source}
+  if (!sources.includes(source) || !operations.includes(operation)) throw new TypeError('Observation needs an operation and source')
+  switch (kind) {
+    case 'support':
+      if (when === 'before' && typeof value === 'boolean') return Object.freeze({...subject, kind, when, value})
+      break
+    case 'permission':
+      if (when === 'before' && (value === 'allow' || value === 'deny')) return Object.freeze({...subject, kind, when, value})
+      break
+    case 'state':
+      if (when === 'before' && (value === 'enabled' || value === 'disabled')) return Object.freeze({...subject, kind, when, value})
+      break
+    case 'preference':
+      if (when === 'before' && (value === 'always' || value === 'never' || value === 'auto')) return Object.freeze({...subject, kind, when, value})
+      break
+    case 'effect':
+      if (when === 'after' && (value === 'succeeded' || value === 'failed' || value === 'unobserved')) return Object.freeze({...subject, kind, when, value})
+  }
+  throw new TypeError('Invalid observation value or phase')
+}
+
+// [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
+export function capture(target: Target) {
+  const {output, env, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
+  if (observations && !scope) throw new TypeError('Observations require an explicit target scope')
+  const selected: Partial<Record<typeof keys[number], string>> = {}
+  for (const key of keys) {
+    const value = env?.[key]
+    if (value !== undefined) {
+      if (typeof value !== 'string') throw new TypeError('Expected string for ' + key)
+      selected[key] = value
+    }
+  }
+  const transforms: Formatter = {}
+  for (const op of operations) {
+    const value = formatter[op]
+    if (value === undefined) continue
+    if (value !== 'escape' && value !== 'preserve' && value !== 'unknown') throw new TypeError('Invalid formatter')
+    transforms[op] = value
+  }
+  return Object.freeze({
+    scope: scope ? copyScope(scope) : undefined,
+    output: Object.freeze({kind: output.kind, isTTY: output.isTTY}),
+    role, overlap, formatter: Object.freeze(transforms),
+    env: Object.freeze(selected) as Environment,
+    observations: Object.freeze((observations ?? []).map(copyObservation))
+  })
+}
+export type Capture = ReturnType<typeof capture>
+
+export function sameScope(a: Scope, b: Scope): boolean {
+  return a.target === b.target && a.generation === b.generation && a.recipient === b.recipient
+}
+
+type EvidenceRule = 'support.present' | 'support.absent' | 'support.missing' | 'support.conflict'
+export type Reason<R extends string = EvidenceRule> = Readonly<{rule: R; evidence: readonly number[]}>
+export type Reasons<R extends string = EvidenceRule> = readonly [Reason<R>, ...Reason<R>[]]
+
+export function reason<R extends string>(rule: R, evidence: readonly number[] = []): Reason<R> {
+  return Object.freeze({rule, evidence: Object.freeze([...evidence])})
+}
+
+export function supportOf(positive: boolean, negative: boolean): Support {
+  if (positive) return negative ? 'conflict' : 'supported'
+  return negative ? 'unsupported' : 'unknown'
+}
+
+// [LAW:single-enforcer] The index always refers to the unfiltered capture, including later events.
+export function assess(input: Capture, operation: Operation) {
+  const before: number[] = [], after: number[] = [], discarded: number[] = [], claims: number[] = []
+  let positive = false, negative = false
+  input.observations.forEach((item, i) => {
+    if (!input.scope || item.operation !== operation || !sameScope(input.scope, item.scope)) {
+      discarded.push(i)
+    } else if (item.when === 'after') {
+      after.push(i)
+    } else {
+      before.push(i)
+      if (item.kind === 'support') {
+        claims.push(i)
+        if (item.value) positive = true
+        else negative = true
+      }
+    }
+  })
+  const support = supportOf(positive, negative)
+  const rules = {supported: 'support.present', unsupported: 'support.absent',
+    conflict: 'support.conflict', unknown: 'support.missing'} as const
+  const reasons: Reasons = Object.freeze([reason(rules[support], claims)])
+  return Object.freeze({scope: input.scope, operation, support, reasons,
+    before: Object.freeze(before), after: Object.freeze(after), discarded: Object.freeze(discarded)})
+}
