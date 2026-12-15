@@ -13,6 +13,11 @@ if (parser.inferred !== 'supported' || parser.matches[0]?.citation.finding !== '
 }
 
 import {check, snapshot} from 'terminal-capabilities'
+const provided = snapshot({output: {isTTY: true}, terminfo: {origin: 'ssh', term: 'study',
+  status: 'found', values: {colors: 8, Sync: {status: 'unavailable'}}, corrections: {colors: 256}}})
+if (provided.check('colour').inferred !== 'indexed' ||
+    provided.input.terminfo?.lookup('Sync').result.status !== 'unavailable' ||
+    !provided.explain('colour').terminfo?.colors.corrected) throw Error('Lost description evidence')
 const target = {output: {isTTY: true}, env: {TERM_PROGRAM: 'Alacritty', TERM_PROGRAM_VERSION: '0.11.0'}}
 const link = check('hyperlink', target)
 if (link.action.kind !== 'use' || link.action.encoding !== 'osc8' ||

@@ -8,6 +8,22 @@ Start with the [project brief](PROJECT.md), [replay a real investigation](resear
 
 `capture({output, env})` copies selected facts from a stream or an explicit `{kind: 'browser'}` endpoint. Use `assess(capture, 'hyperlink')` to inspect support. Supply a scope with a target, generation and recipient when attaching observations. Advance the generation when the client changes. The result indexes the original observations by applicability and time. Permission, preference, state and effects remain separate. See [A2](research/implementation/A2.md) and the [examples](test/evidence.test.mjs).
 
+## Supply an installed description
+
+The host reads its own database. Pass a normalised subset, or report a missing, failed or unavailable lookup. Strings are inert. The [comparison](research/implementation/C1.1.md) shows why an entry cannot grant display support.
+
+```ts
+const view = snapshot({output: {kind: 'tty'}, env: {TERM: 'remote'}, terminfo: {
+  term: 'remote', origin: 'SSH host', status: 'found',
+  values: {colors: 8, Sync: {status: 'unavailable'}, Smulx: {status: 'cancelled'}},
+  corrections: {colors: 256}
+}})
+view.input.terminfo?.lookup('Sync', 'string').result // unavailable
+view.explain('colour').terminfo?.colors // original 8, corrected to 256
+```
+
+Use `describeTerminfo(entry).lookup(name, type)` independently of a writer. An omitted name is unqueried. Supply the distinction your provider actually makes. A matching entry can refine the automatic colour profile after explicit depth and truecolour hints. A scoped rejection still blocks use. The local lookup preserves arbitrary names, origins and values. Shared explanations include the colour inputs without exporting database paths or control strings.
+
 ## Verify the package
 
 Use Node 20 or newer and npm. Run `npm ci` and `npm test`. With Google Chrome installed, run `npm run test:packed` under both Node 20 and a current Node. This builds a fresh archive, installs it offline in a disposable project, type-checks a consumer and loads the shipped ESM graph in Node and Chrome. See the [A1 protocol](research/implementation/A1.md). Only the root entry is public. It has no runtime dependencies and reads nothing at import.

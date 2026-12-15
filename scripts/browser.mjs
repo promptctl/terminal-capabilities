@@ -26,6 +26,9 @@ async function load(guarded) {
       }
     }
     const {check, snapshot, createFramer, matchReply, createCoordinator} = await import('/index.js')
+    const described = snapshot({output: {kind: 'browser'}, terminfo: {
+      term: 'widget', origin: 'adapter', status: 'found', values: {colors: 256}}})
+    if (described.check('colour').inferred !== 'indexed') throw Error('Browser description')
     let accepted = 0
     const unclaimed = []
     const input = createFramer(frame => {
