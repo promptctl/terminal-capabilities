@@ -1,4 +1,4 @@
-"""M16.4 · The writer speaks through a different PTY from /dev/tty."""
+"""M16.4b · The writer speaks through a different PTY from /dev/tty."""
 import fcntl
 import json
 import os

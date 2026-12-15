@@ -1,4 +1,4 @@
-/** M16.4 · Round-trip each writer frame through an isolated browser widget. */
+/** M16.4b · Round-trip each writer frame through an isolated browser widget. */
 import {chromium} from 'playwright-core'
 import {createHash} from 'node:crypto'
 import {spawn} from 'node:child_process'
@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url'
 const file = name => fileURLToPath(new URL(name, import.meta.url))
 const digest = name => createHash('sha256').update(readFileSync(file(name))).digest('hex')
 const version = name => JSON.parse(readFileSync(file('node_modules/' + name + '/package.json'))).version
-const record = {question: 'Q16.1', method: 'M16.4', utc: new Date().toISOString(), node: process.version,
+const record = {question: 'Q16.1', method: 'M16.4b', utc: new Date().toISOString(), node: process.version,
   system: process.platform, release: release(), arch: process.arch, engine: version('@xterm/xterm'),
   playwright: version('playwright-core'), digests: Object.fromEntries(
     ['geometry.mjs', 'geometry.py', 'package-lock.json'].map(name => [name, digest(name)])), steps: [], errors: []}
