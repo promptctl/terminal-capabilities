@@ -90,10 +90,13 @@ def run_policy(allow, screenshot_path):
     visual = screenshot(window, screenshot_path)
 
     terminal.feed(b"\x1b[H\x1b[2J\x1b[1;1H\x1b[48;2;27;77;115mC8_MAIN\x1b[0m\r\n")
+    pump_until_ready()
     main_before = screenshot(window, screenshot_path.with_name(screenshot_path.stem + "-main.png"))
     terminal.feed(b"\x1b[?1049h\x1b[H\x1b[2J\x1b[1;1H\x1b[48;2;250;190;70mC8_ALT\x1b[0m\r\n")
+    pump_until_ready()
     alternate = screenshot(window, screenshot_path.with_name(screenshot_path.stem + "-alternate.png"))
     terminal.feed(b"\x1b[?1049l")
+    pump_until_ready()
     restored = screenshot(window, screenshot_path.with_name(screenshot_path.stem + "-restored.png"))
     allow_readback = terminal.get_allow_hyperlink()
     window.destroy()
