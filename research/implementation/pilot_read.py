@@ -26,6 +26,7 @@ def writer(fd, row, child):
     source = child["writers"][fd-1]
     result = child["outcomes"][fd-1]
     tty = flags[fd] == "T"
+    # [LAW:effects-at-boundaries] This fixture has just one slave. Only a pair of T descriptors shares it.
     paired = tty and flags[0] == "T"
     require(source["fd"] == fd and source["cli"] == source["interactive"], "explanations")
     advice = source["cli"]["advice"]
@@ -73,6 +74,12 @@ def read(record):
         remaining.remove(case)
         require(child["streams"] == ["tty" if c == "T" else "pipe" for c in flags], "descriptor mismatch")
         require(row["launch"] == row["during" if row["raw_launch"] else "initial"], "launch control")
+        def configured(sample):
+            values = list(sample)
+            values[3] &= ~record["pending_mask"]
+            return values
+        require(configured(row["at_handoff"]) == configured(row["initial"]), "handoff flags")
+        require(not row["final"] or configured(row["at_exit"]) == configured(row["initial"]), "exit flags")
         require(row["initial"] != row["during"] and row["app_unchanged"] and row["restored"] and row["cleanup"],
                 "failed host control")
         require(0 < row["keys_ns"] <= row["handoff_ns"] <= row["released_ns"], "barrier order")
