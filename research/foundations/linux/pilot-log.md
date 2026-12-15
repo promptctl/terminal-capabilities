@@ -2,7 +2,7 @@
 
 ## Scope and registration
 
-The Linux method was registered in `study.md` by commit `bb64a9d` before the first collector run. The final collected records are the two files under `evidence/`; the exploratory attempts below are retained in the session's `.lit/linux/run1` through `.lit/linux/run6` scratch area and are not part of the published comparison. Exploratory runs were used to repair collector and control failures. The final interpretation uses only cases whose positive controls pass in the published records.
+The Linux method was registered in `study.md` by commit `bb64a9d` before the first collector run. [The ten exploratory records](failed/vte.json) preserve the child counts, instrument identities, original record digests and VTE control observations on each Ubuntu build. Only the final desktop runs retain the referenced rasters for independent pixel inspection. The results below use cases whose positive controls pass in the published records. The later guest console run is a separate comparison under M13.2b.
 
 The GTK3 hyperlink event route, the screen-raster mode route, the event-loop settling step, and the real pointer-warp route were not all specified before exploratory trials. They were revisions in response to failed controls, not preregistered branches. This was method development, so the final contrast must be read as a targeted measurement of the named engine builds and fixtures, rather than as a preregistered broad terminal survey. No failed or unsupported application row was recast as a terminal negative.
 

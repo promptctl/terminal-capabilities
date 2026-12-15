@@ -1,0 +1,937 @@
+{
+  "question": "Q13.1",
+  "method": "M13.2",
+  "use": "exploratory control failures only",
+  "pilots": [
+    {
+      "workflow": "49431212804",
+      "ubuntu": "24.04",
+      "utc": "2026-12-15T00:43:16.531867+00:00",
+      "source_record_sha256": "dc69ba88803b547ecd00808b5ddca21f675e7f3104538dcfcda5890308556cc8",
+      "collector_digests": {
+        "assemble.py": "ec0bcab25a526a57625d12838b2c022116d6c5ca28374840628c443442c67af3",
+        "host_actions.py": "dfd6d996a0f1b55f59809c11957f7df9def162923ae2d8307185c2b9089259de",
+        "probe.py": "18ab723dd970cf9af79ca4093607c5332a254244a7dc0afd0e3c027ed8edd082",
+        "profile_state.py": "db23e69c7e7675bad7606faeeffc250b0cded9d64c847b21dc3d325cea44702a",
+        "run.sh": "6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35",
+        "vte_policy.py": "c534e6e82f506201ca9fb261dc5712a8825d7536fa95d127b2c03c3a440721cb"
+      },
+      "child_records": 0,
+      "vte_policy": {
+        "failure": "FileNotFoundError",
+        "status": "failed_setup"
+      }
+    },
+    {
+      "workflow": "49431212804",
+      "ubuntu": "26.04",
+      "utc": "2026-12-15T00:43:22.387102+00:00",
+      "source_record_sha256": "848d28e219cd9981b5eb1b743df87a6c33a575e04f5bc8dd4f2092add9aebd9c",
+      "collector_digests": {
+        "assemble.py": "ec0bcab25a526a57625d12838b2c022116d6c5ca28374840628c443442c67af3",
+        "host_actions.py": "dfd6d996a0f1b55f59809c11957f7df9def162923ae2d8307185c2b9089259de",
+        "probe.py": "18ab723dd970cf9af79ca4093607c5332a254244a7dc0afd0e3c027ed8edd082",
+        "profile_state.py": "db23e69c7e7675bad7606faeeffc250b0cded9d64c847b21dc3d325cea44702a",
+        "run.sh": "6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35",
+        "vte_policy.py": "c534e6e82f506201ca9fb261dc5712a8825d7536fa95d127b2c03c3a440721cb"
+      },
+      "child_records": 0,
+      "vte_policy": {
+        "failure": "FileNotFoundError",
+        "status": "failed_setup"
+      }
+    },
+    {
+      "workflow": "49432671645",
+      "ubuntu": "24.04",
+      "utc": "2026-12-15T00:52:17.652758+00:00",
+      "source_record_sha256": "439f18362713293eaf41d5fdd17cb2207106a193d951af6897f16482b1dc5e5e",
+      "collector_digests": {
+        "assemble.py": "ec0bcab25a526a57625d12838b2c022116d6c5ca28374840628c443442c67af3",
+        "host_actions.py": "dfd6d996a0f1b55f59809c11957f7df9def162923ae2d8307185c2b9089259de",
+        "probe.py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "profile_state.py": "db23e69c7e7675bad7606faeeffc250b0cded9d64c847b21dc3d325cea44702a",
+        "run.sh": "6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35",
+        "vte_policy.py": "5ffe94fcc1a1c98a2fb875a5eb1b1dbe71e385910fb20514517b6a60546586d7"
+      },
+      "child_records": 8,
+      "vte_policy": {
+        "runs": [
+          {
+            "allow_hyperlink_readback": false,
+            "allow_hyperlink_requested": false,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-disabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "bfaea5873279147b5565cf9e2423fd5a06bd88a7584a51a322cb5093178983fa",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "link_target_at_cell": null,
+            "link_text_present": false,
+            "mode": {
+              "alternate_absent_after_restore": true,
+              "alternate_present": false,
+              "main_before_present": false,
+              "main_restored_present": false,
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          },
+          {
+            "allow_hyperlink_readback": false,
+            "allow_hyperlink_requested": true,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-enabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "554e733bddfa41d6cf9f0d421500227adadb02051c0ddcd0f5ec8b28b27a156c",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "link_target_at_cell": null,
+            "link_text_present": false,
+            "mode": {
+              "alternate_absent_after_restore": true,
+              "alternate_present": false,
+              "main_before_present": false,
+              "main_restored_present": false,
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          }
+        ],
+        "schema": "promptctl-vte-policy/1",
+        "single_changed_property": "allow_hyperlink",
+        "stimulus_target": "https://example.org/vte-policy",
+        "vte_library_version": "0.76.0"
+      }
+    },
+    {
+      "workflow": "49432671645",
+      "ubuntu": "26.04",
+      "utc": "2026-12-15T00:52:50.586248+00:00",
+      "source_record_sha256": "dea7568db5061cabfbf7b9b649442e45c31908f32679cab443fee1154e530a04",
+      "collector_digests": {
+        "assemble.py": "ec0bcab25a526a57625d12838b2c022116d6c5ca28374840628c443442c67af3",
+        "host_actions.py": "dfd6d996a0f1b55f59809c11957f7df9def162923ae2d8307185c2b9089259de",
+        "probe.py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "profile_state.py": "db23e69c7e7675bad7606faeeffc250b0cded9d64c847b21dc3d325cea44702a",
+        "run.sh": "6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35",
+        "vte_policy.py": "5ffe94fcc1a1c98a2fb875a5eb1b1dbe71e385910fb20514517b6a60546586d7"
+      },
+      "child_records": 10,
+      "vte_policy": {
+        "runs": [
+          {
+            "allow_hyperlink_readback": false,
+            "allow_hyperlink_requested": false,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-disabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "4f2fae438d32e57dc6cc2c1222cb602d0ba7a75cdcd0488f92aba9731b05329e",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "link_target_at_cell": null,
+            "link_text_present": false,
+            "mode": {
+              "alternate_absent_after_restore": true,
+              "alternate_present": false,
+              "main_before_present": false,
+              "main_restored_present": false,
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          },
+          {
+            "allow_hyperlink_readback": false,
+            "allow_hyperlink_requested": true,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-enabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "a56a6bee29726ec5ca986df6ba0fda82879d074bf0e07e56533f01a5047baa1c",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "link_target_at_cell": null,
+            "link_text_present": false,
+            "mode": {
+              "alternate_absent_after_restore": true,
+              "alternate_present": false,
+              "main_before_present": false,
+              "main_restored_present": false,
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          }
+        ],
+        "schema": "promptctl-vte-policy/1",
+        "single_changed_property": "allow_hyperlink",
+        "stimulus_target": "https://example.org/vte-policy",
+        "vte_library_version": "0.84.0"
+      }
+    },
+    {
+      "workflow": "49433475955",
+      "ubuntu": "24.04",
+      "utc": "2026-12-15T00:57:17.042319+00:00",
+      "source_record_sha256": "c67321137bb091d1d0da3afe22aaa1d0b32bdbffc68e554fa42593f92097f5f0",
+      "collector_digests": {
+        "assemble.py": "ec0bcab25a526a57625d12838b2c022116d6c5ca28374840628c443442c67af3",
+        "host_actions.py": "dfd6d996a0f1b55f59809c11957f7df9def162923ae2d8307185c2b9089259de",
+        "probe.py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "profile_state.py": "db23e69c7e7675bad7606faeeffc250b0cded9d64c847b21dc3d325cea44702a",
+        "run.sh": "6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35",
+        "vte_policy.py": "6da610a9b9cf43677bd55f1e1fc1f153f854c2b7df66eec4461a950d57ea5193"
+      },
+      "child_records": 8,
+      "vte_policy": {
+        "runs": [
+          {
+            "allow_hyperlink_readback": false,
+            "allow_hyperlink_requested": false,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-disabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "bfaea5873279147b5565cf9e2423fd5a06bd88a7584a51a322cb5093178983fa",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_text_present": true,
+            "mode": {
+              "alternate_absent_after_restore": true,
+              "alternate_present": false,
+              "main_before_present": false,
+              "main_restored_present": false,
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          },
+          {
+            "allow_hyperlink_readback": true,
+            "allow_hyperlink_requested": true,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-enabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "554e733bddfa41d6cf9f0d421500227adadb02051c0ddcd0f5ec8b28b27a156c",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_text_present": true,
+            "mode": {
+              "alternate_absent_after_restore": true,
+              "alternate_present": false,
+              "main_before_present": false,
+              "main_restored_present": false,
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          }
+        ],
+        "schema": "promptctl-vte-policy/1",
+        "single_changed_property": "allow_hyperlink",
+        "stimulus_target": "https://example.org/vte-policy",
+        "vte_library_version": "0.76.0"
+      }
+    },
+    {
+      "workflow": "49433475955",
+      "ubuntu": "26.04",
+      "utc": "2026-12-15T00:58:00.248844+00:00",
+      "source_record_sha256": "6b6f4bf96d6cd0e0b945c831f806e95a896512750bb5fb4ca9096279469190b6",
+      "collector_digests": {
+        "assemble.py": "ec0bcab25a526a57625d12838b2c022116d6c5ca28374840628c443442c67af3",
+        "host_actions.py": "dfd6d996a0f1b55f59809c11957f7df9def162923ae2d8307185c2b9089259de",
+        "probe.py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "profile_state.py": "db23e69c7e7675bad7606faeeffc250b0cded9d64c847b21dc3d325cea44702a",
+        "run.sh": "6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35",
+        "vte_policy.py": "6da610a9b9cf43677bd55f1e1fc1f153f854c2b7df66eec4461a950d57ea5193"
+      },
+      "child_records": 10,
+      "vte_policy": {
+        "runs": [
+          {
+            "allow_hyperlink_readback": false,
+            "allow_hyperlink_requested": false,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-disabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "4f2fae438d32e57dc6cc2c1222cb602d0ba7a75cdcd0488f92aba9731b05329e",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_text_present": true,
+            "mode": {
+              "alternate_absent_after_restore": true,
+              "alternate_present": false,
+              "main_before_present": false,
+              "main_restored_present": false,
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          },
+          {
+            "allow_hyperlink_readback": true,
+            "allow_hyperlink_requested": true,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-enabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "a56a6bee29726ec5ca986df6ba0fda82879d074bf0e07e56533f01a5047baa1c",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_text_present": true,
+            "mode": {
+              "alternate_absent_after_restore": true,
+              "alternate_present": false,
+              "main_before_present": false,
+              "main_restored_present": false,
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          }
+        ],
+        "schema": "promptctl-vte-policy/1",
+        "single_changed_property": "allow_hyperlink",
+        "stimulus_target": "https://example.org/vte-policy",
+        "vte_library_version": "0.84.0"
+      }
+    },
+    {
+      "workflow": "49434371765",
+      "ubuntu": "24.04",
+      "utc": "2026-12-15T01:03:17.120064+00:00",
+      "source_record_sha256": "a41bafbb17ce699f2d955fd987b62b3d4a690fce35b2a93b2aac4c889d7a9e85",
+      "collector_digests": {
+        "assemble.py": "ec0bcab25a526a57625d12838b2c022116d6c5ca28374840628c443442c67af3",
+        "host_actions.py": "dfd6d996a0f1b55f59809c11957f7df9def162923ae2d8307185c2b9089259de",
+        "probe.py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "profile_state.py": "db23e69c7e7675bad7606faeeffc250b0cded9d64c847b21dc3d325cea44702a",
+        "run.sh": "6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35",
+        "vte_policy.py": "a5740921dcbf22e5872be2db005ca5a4278542fa1d4664b3fadf736edbbf47b8"
+      },
+      "child_records": 8,
+      "vte_policy": {
+        "runs": [
+          {
+            "allow_hyperlink_readback": false,
+            "allow_hyperlink_requested": false,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-disabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "bfaea5873279147b5565cf9e2423fd5a06bd88a7584a51a322cb5093178983fa",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_targets_sampled": [],
+            "link_text_present": true,
+            "mode": {
+              "alternate": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-alternate.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "bfaea5873279147b5565cf9e2423fd5a06bd88a7584a51a322cb5093178983fa",
+                "width": 820
+              },
+              "alternate_absent_after_restore": false,
+              "alternate_present": true,
+              "main_before": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-main.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "bfaea5873279147b5565cf9e2423fd5a06bd88a7584a51a322cb5093178983fa",
+                "width": 820
+              },
+              "main_before_present": true,
+              "main_restored_present": true,
+              "restored": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-restored.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "bfaea5873279147b5565cf9e2423fd5a06bd88a7584a51a322cb5093178983fa",
+                "width": 820
+              },
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          },
+          {
+            "allow_hyperlink_readback": true,
+            "allow_hyperlink_requested": true,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-enabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "554e733bddfa41d6cf9f0d421500227adadb02051c0ddcd0f5ec8b28b27a156c",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_targets_sampled": [],
+            "link_text_present": true,
+            "mode": {
+              "alternate": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-alternate.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "554e733bddfa41d6cf9f0d421500227adadb02051c0ddcd0f5ec8b28b27a156c",
+                "width": 820
+              },
+              "alternate_absent_after_restore": false,
+              "alternate_present": true,
+              "main_before": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-main.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "554e733bddfa41d6cf9f0d421500227adadb02051c0ddcd0f5ec8b28b27a156c",
+                "width": 820
+              },
+              "main_before_present": true,
+              "main_restored_present": true,
+              "restored": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-restored.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "554e733bddfa41d6cf9f0d421500227adadb02051c0ddcd0f5ec8b28b27a156c",
+                "width": 820
+              },
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          }
+        ],
+        "schema": "promptctl-vte-policy/1",
+        "single_changed_property": "allow_hyperlink",
+        "stimulus_target": "https://example.org/vte-policy",
+        "vte_library_version": "0.76.0"
+      }
+    },
+    {
+      "workflow": "49434371765",
+      "ubuntu": "26.04",
+      "utc": "2026-12-15T01:03:57.021318+00:00",
+      "source_record_sha256": "273bfa895db383c1fc13ae6af9d15c83d404c79ccc6964dad24c556ebeea2b7b",
+      "collector_digests": {
+        "assemble.py": "ec0bcab25a526a57625d12838b2c022116d6c5ca28374840628c443442c67af3",
+        "host_actions.py": "dfd6d996a0f1b55f59809c11957f7df9def162923ae2d8307185c2b9089259de",
+        "probe.py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "profile_state.py": "db23e69c7e7675bad7606faeeffc250b0cded9d64c847b21dc3d325cea44702a",
+        "run.sh": "6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35",
+        "vte_policy.py": "a5740921dcbf22e5872be2db005ca5a4278542fa1d4664b3fadf736edbbf47b8"
+      },
+      "child_records": 10,
+      "vte_policy": {
+        "runs": [
+          {
+            "allow_hyperlink_readback": false,
+            "allow_hyperlink_requested": false,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-disabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "4f2fae438d32e57dc6cc2c1222cb602d0ba7a75cdcd0488f92aba9731b05329e",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_targets_sampled": [],
+            "link_text_present": true,
+            "mode": {
+              "alternate": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-alternate.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "4f2fae438d32e57dc6cc2c1222cb602d0ba7a75cdcd0488f92aba9731b05329e",
+                "width": 820
+              },
+              "alternate_absent_after_restore": false,
+              "alternate_present": true,
+              "main_before": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-main.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "4f2fae438d32e57dc6cc2c1222cb602d0ba7a75cdcd0488f92aba9731b05329e",
+                "width": 820
+              },
+              "main_before_present": true,
+              "main_restored_present": true,
+              "restored": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-restored.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "4f2fae438d32e57dc6cc2c1222cb602d0ba7a75cdcd0488f92aba9731b05329e",
+                "width": 820
+              },
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          },
+          {
+            "allow_hyperlink_readback": true,
+            "allow_hyperlink_requested": true,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-enabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "a56a6bee29726ec5ca986df6ba0fda82879d074bf0e07e56533f01a5047baa1c",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_targets_sampled": [],
+            "link_text_present": true,
+            "mode": {
+              "alternate": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-alternate.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "a56a6bee29726ec5ca986df6ba0fda82879d074bf0e07e56533f01a5047baa1c",
+                "width": 820
+              },
+              "alternate_absent_after_restore": false,
+              "alternate_present": true,
+              "main_before": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-main.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "a56a6bee29726ec5ca986df6ba0fda82879d074bf0e07e56533f01a5047baa1c",
+                "width": 820
+              },
+              "main_before_present": true,
+              "main_restored_present": true,
+              "restored": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-restored.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 760,
+                  "foreground_rgb_fabe46": 805
+                },
+                "sha256": "a56a6bee29726ec5ca986df6ba0fda82879d074bf0e07e56533f01a5047baa1c",
+                "width": 820
+              },
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          }
+        ],
+        "schema": "promptctl-vte-policy/1",
+        "single_changed_property": "allow_hyperlink",
+        "stimulus_target": "https://example.org/vte-policy",
+        "vte_library_version": "0.84.0"
+      }
+    },
+    {
+      "workflow": "49434970358",
+      "ubuntu": "24.04",
+      "utc": "2026-12-15T01:07:05.277277+00:00",
+      "source_record_sha256": "21a27f8ec1c0031d6236abf10db443a3e44df761bc66f1cf9f8719aa0c05d239",
+      "collector_digests": {
+        "assemble.py": "ec0bcab25a526a57625d12838b2c022116d6c5ca28374840628c443442c67af3",
+        "host_actions.py": "dfd6d996a0f1b55f59809c11957f7df9def162923ae2d8307185c2b9089259de",
+        "probe.py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "profile_state.py": "db23e69c7e7675bad7606faeeffc250b0cded9d64c847b21dc3d325cea44702a",
+        "run.sh": "6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35",
+        "vte_policy.py": "d3dde5bd7d0d258757fd22c494fb286e9d62c1125d9d8e97ffb169ccc50657fe"
+      },
+      "child_records": 8,
+      "vte_policy": {
+        "runs": [
+          {
+            "allow_hyperlink_readback": false,
+            "allow_hyperlink_requested": false,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-disabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "bfaea5873279147b5565cf9e2423fd5a06bd88a7584a51a322cb5093178983fa",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_targets_sampled": [],
+            "link_text_present": true,
+            "mode": {
+              "alternate": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-alternate.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 0,
+                  "foreground_rgb_fabe46": 865
+                },
+                "sha256": "549fba9982c778d0dae3927709b2cb9d06b32f36ed0982a6ba8a015bb74a5fe0",
+                "width": 820
+              },
+              "alternate_absent_after_restore": true,
+              "alternate_present": true,
+              "main_before": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-main.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 935,
+                  "foreground_rgb_fabe46": 0
+                },
+                "sha256": "1c486d173af304c4681b7322de21cfff1a7838ff09ae190684ee9e66fdb74475",
+                "width": 820
+              },
+              "main_before_present": true,
+              "main_restored_present": true,
+              "restored": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-restored.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 935,
+                  "foreground_rgb_fabe46": 0
+                },
+                "sha256": "1c486d173af304c4681b7322de21cfff1a7838ff09ae190684ee9e66fdb74475",
+                "width": 820
+              },
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          },
+          {
+            "allow_hyperlink_readback": true,
+            "allow_hyperlink_requested": true,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-enabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "554e733bddfa41d6cf9f0d421500227adadb02051c0ddcd0f5ec8b28b27a156c",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_targets_sampled": [],
+            "link_text_present": true,
+            "mode": {
+              "alternate": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-alternate.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 0,
+                  "foreground_rgb_fabe46": 865
+                },
+                "sha256": "549fba9982c778d0dae3927709b2cb9d06b32f36ed0982a6ba8a015bb74a5fe0",
+                "width": 820
+              },
+              "alternate_absent_after_restore": true,
+              "alternate_present": true,
+              "main_before": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-main.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 935,
+                  "foreground_rgb_fabe46": 0
+                },
+                "sha256": "1c486d173af304c4681b7322de21cfff1a7838ff09ae190684ee9e66fdb74475",
+                "width": 820
+              },
+              "main_before_present": true,
+              "main_restored_present": true,
+              "restored": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-restored.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 935,
+                  "foreground_rgb_fabe46": 0
+                },
+                "sha256": "1c486d173af304c4681b7322de21cfff1a7838ff09ae190684ee9e66fdb74475",
+                "width": 820
+              },
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          }
+        ],
+        "schema": "promptctl-vte-policy/1",
+        "single_changed_property": "allow_hyperlink",
+        "stimulus_target": "https://example.org/vte-policy",
+        "vte_library_version": "0.76.0"
+      }
+    },
+    {
+      "workflow": "49434970358",
+      "ubuntu": "26.04",
+      "utc": "2026-12-15T01:07:49.632778+00:00",
+      "source_record_sha256": "5885623f926c6312e5fd622024716f05dbff770daae9ac39c7385c29db828bdd",
+      "collector_digests": {
+        "assemble.py": "ec0bcab25a526a57625d12838b2c022116d6c5ca28374840628c443442c67af3",
+        "host_actions.py": "dfd6d996a0f1b55f59809c11957f7df9def162923ae2d8307185c2b9089259de",
+        "probe.py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "profile_state.py": "db23e69c7e7675bad7606faeeffc250b0cded9d64c847b21dc3d325cea44702a",
+        "run.sh": "6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35",
+        "vte_policy.py": "d3dde5bd7d0d258757fd22c494fb286e9d62c1125d9d8e97ffb169ccc50657fe"
+      },
+      "child_records": 10,
+      "vte_policy": {
+        "runs": [
+          {
+            "allow_hyperlink_readback": false,
+            "allow_hyperlink_requested": false,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-disabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "4f2fae438d32e57dc6cc2c1222cb602d0ba7a75cdcd0488f92aba9731b05329e",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_targets_sampled": [],
+            "link_text_present": true,
+            "mode": {
+              "alternate": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-alternate.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 0,
+                  "foreground_rgb_fabe46": 865
+                },
+                "sha256": "704abdfadf254ed20a6b67c7ec4d4208bd26c083801748cb504120da06f4f20a",
+                "width": 820
+              },
+              "alternate_absent_after_restore": true,
+              "alternate_present": true,
+              "main_before": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-main.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 935,
+                  "foreground_rgb_fabe46": 0
+                },
+                "sha256": "1b6ea0a7bc28eb32fedfa7e42eb1d2f8e2d80ccc22ddaea48cb28dbd82bbca3b",
+                "width": 820
+              },
+              "main_before_present": true,
+              "main_restored_present": true,
+              "restored": {
+                "height": 420,
+                "image": "vte-hyperlinks-disabled-restored.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 935,
+                  "foreground_rgb_fabe46": 0
+                },
+                "sha256": "1b6ea0a7bc28eb32fedfa7e42eb1d2f8e2d80ccc22ddaea48cb28dbd82bbca3b",
+                "width": 820
+              },
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          },
+          {
+            "allow_hyperlink_readback": true,
+            "allow_hyperlink_requested": true,
+            "appearance": {
+              "height": 420,
+              "image": "vte-hyperlinks-enabled.png",
+              "pixel_counts": {
+                "background_rgb_1b4d73": 760,
+                "foreground_rgb_fabe46": 805
+              },
+              "sha256": "a56a6bee29726ec5ca986df6ba0fda82879d074bf0e07e56533f01a5047baa1c",
+              "width": 820
+            },
+            "cleanup": {
+              "status": "completed",
+              "window_destroyed": true
+            },
+            "html_link_target_present": false,
+            "link_target_at_cell": null,
+            "link_targets_sampled": [],
+            "link_text_present": true,
+            "mode": {
+              "alternate": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-alternate.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 0,
+                  "foreground_rgb_fabe46": 865
+                },
+                "sha256": "704abdfadf254ed20a6b67c7ec4d4208bd26c083801748cb504120da06f4f20a",
+                "width": 820
+              },
+              "alternate_absent_after_restore": true,
+              "alternate_present": true,
+              "main_before": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-main.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 935,
+                  "foreground_rgb_fabe46": 0
+                },
+                "sha256": "1b6ea0a7bc28eb32fedfa7e42eb1d2f8e2d80ccc22ddaea48cb28dbd82bbca3b",
+                "width": 820
+              },
+              "main_before_present": true,
+              "main_restored_present": true,
+              "restored": {
+                "height": 420,
+                "image": "vte-hyperlinks-enabled-restored.png",
+                "pixel_counts": {
+                  "background_rgb_1b4d73": 935,
+                  "foreground_rgb_fabe46": 0
+                },
+                "sha256": "1b6ea0a7bc28eb32fedfa7e42eb1d2f8e2d80ccc22ddaea48cb28dbd82bbca3b",
+                "width": 820
+              },
+              "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c"
+            },
+            "surface_file_valid": true
+          }
+        ],
+        "schema": "promptctl-vte-policy/1",
+        "single_changed_property": "allow_hyperlink",
+        "stimulus_target": "https://example.org/vte-policy",
+        "vte_library_version": "0.84.0"
+      }
+    }
+  ]
+}
