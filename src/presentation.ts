@@ -22,14 +22,34 @@ function profile(input: Capture): Depth | 'none' | 'unknown' {
   return 'unknown'
 }
 
+// [LAW:domain-language] F58. Support here means the requested fidelity survives this path.
+const depths: readonly Depth[] = ['rgb', 'indexed', 'basic']
+function fidelity(input: Capture, depth: Depth) {
+  const {facts, delivery, blocks, active} = context(input, `colour.${depth}`)
+  if (active.some(item => (item.kind === 'preference' && item.value === 'never') ||
+    (item.kind === 'state' && item.value === 'disabled'))) blocks.push(reason('operation.disabled'))
+  const blocked = blocks.length > 0 || facts.support === 'unsupported' || facts.support === 'conflict'
+  return Object.freeze({depth, support: facts.support, delivery, blocked,
+    reasons: Object.freeze([...blocks, ...facts.reasons])})
+}
+
 export function colourDecision(input: Capture) {
   const {facts, blocks, delivery} = context(input, 'colour')
   const {requested, source, malformed, suppressed} = input.colour
   const inferred = profile(input)
+  const encodings = Object.freeze(depths.map(depth => fidelity(input, depth)))
+  // [LAW:single-enforcer] A hint can guide the first choice. Require positive evidence to substitute another encoding.
+  const confirmed = encodings.find(e => !e.blocked && e.support === 'supported')
+  const explicit = requested === 'basic' || requested === 'indexed' || requested === 'rgb'
+  const preferred = explicit ? requested : confirmed?.depth ??
+    (inferred === 'unknown' || inferred === 'none' ? 'basic' : inferred)
+  const choice = encodings.slice(depths.indexOf(preferred)).find(e =>
+    !e.blocked && (e.depth === preferred || e.support === 'supported'))
   const support: Support = facts.support !== 'unknown' ? facts.support
-    : inferred === 'none' ? 'unsupported' : inferred === 'unknown' ? 'unknown' : 'supported'
+    : inferred === 'none' ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
   const forced = requested !== 'never' && requested !== 'auto'
   if (support === 'conflict' || support === 'unsupported' || inferred === 'none') blocks.push(reason('colour.unavailable'))
+  if (!choice) blocks.push(reason('colour.no-encoding'))
   if (requested === 'never') blocks.push(reason('colour.disabled'))
   if (requested === 'auto') {
     if (!display(input) && input.role !== 'pager') blocks.push(reason('sink.redirected'))
@@ -42,12 +62,10 @@ export function colourDecision(input: Capture) {
     ...(input.colour.unrecognisedCli ? [reason('intent.malformed-clicolor')] : []),
     ...suppressed.map(s => reason('suppressed.' + s)),
     ...facts.reasons] as const)
-  const automatic = inferred === 'unknown' || inferred === 'none' ? 'basic' : inferred
-  const encoding: Depth = requested === 'basic' || requested === 'indexed' || requested === 'rgb' ? requested : automatic
-  const action = blocks.length
+  const action = blocks.length || !choice
     ? Object.freeze({kind: 'fallback', text: 'plain', cause: lead.rule} as const)
-    : Object.freeze({kind: 'use', encoding, forced} as const)
-  return {facts, delivery, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, reasons, action})}
+    : Object.freeze({kind: 'use', encoding: choice.depth, forced} as const)
+  return {facts, delivery, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, encodings, reasons, action})}
 }
 
 type Independent = 'motion' | 'input.raw' | 'glyph'

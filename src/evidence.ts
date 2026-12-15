@@ -1,22 +1,23 @@
+import {operations} from './operations.js'
 import {copyPath, type Path} from './routes.js'
 import {preferences, type ColourIntent, type Depth, type Resolver} from './preferences.js'
 import type {Build} from './versions.js'
 import {describeTerminfo, type Terminfo} from './terminfo.js'
 
-const operations = ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw',
-  'text', 'underline.single', 'underline.curly', 'cursor.query', 'prompt.mark', 'image'] as const
-export type Operation = typeof operations[number]
+export type Operation = ReturnType<typeof operations>[number]
 export type Scope = Readonly<{target: string; generation: number; recipient: string}>
 const sources = ['writer', 'launcher', 'widget', 'provider', 'host', 'measurement'] as const
 export type Source = typeof sources[number]
 export type Support = 'supported' | 'unsupported' | 'unknown' | 'conflict'
 
-// [LAW:types-are-the-program] An effect cannot participate in a pre-dispatch assessment.
+// [LAW:types-are-the-program] F61. Every claim about a string carries the sample it describes.
+type SampleOperation = Extract<Operation, `text.${string}`>
+type Subject = {operation: SampleOperation; sample: string} |
+  {operation: Exclude<Operation, SampleOperation>; sample?: never}
 export type Observation = Readonly<{
   scope: Scope
-  operation: Operation
   source: Source
-} & (
+} & Subject & (
   | {when: 'before'; kind: 'support'; value: boolean}
   | {when: 'before'; kind: 'permission'; value: 'allow' | 'deny'}
   | {when: 'before'; kind: 'state'; value: 'enabled' | 'disabled'}
@@ -59,9 +60,18 @@ export function copyScope({target, generation, recipient}: Scope): Scope {
   return Object.freeze({target, generation, recipient})
 }
 
-export function copyObservation({scope, source, operation, kind, when, value}: Observation): Observation {
-  const subject = {scope: copyScope(scope), operation, source}
-  if (!sources.includes(source) || !operations.includes(operation)) throw new TypeError('Observation needs an operation and source')
+function copySubject(item: Subject): Subject {
+  if (item.sample !== undefined && typeof item.sample === 'string' && item.operation.startsWith('text.')) {
+    return {operation: item.operation, sample: item.sample}
+  }
+  if (item.sample === undefined && !item.operation.startsWith('text.')) return {operation: item.operation}
+  throw new TypeError('Only text properties require an exact sample')
+}
+
+export function copyObservation(item: Observation, vocabulary = operations()): Observation {
+  const {scope, source, operation, kind, when, value} = item
+  if (!sources.includes(source) || !vocabulary.includes(operation)) throw new TypeError('Observation needs an operation and source')
+  const subject = {scope: copyScope(scope), source, ...copySubject(item)}
   switch (kind) {
     case 'support':
       if (when === 'before' && typeof value === 'boolean') return Object.freeze({...subject, kind, when, value})
@@ -92,13 +102,13 @@ function copyBuild(build: Build) {
 }
 
 // [LAW:domain-language] F32 shows why a layer hint defeats the ordinary direct-writer assumption.
-function pathOf(path: Target['path'], env: Environment) {
+function pathOf(path: Target['path'], env: Environment, vocabulary: readonly Operation[]) {
   if (path === undefined) {
     const layered = env.TMUX !== undefined || env.STY !== undefined || /^(tmux|screen)(-|$)/.test(env.TERM ?? '')
     return layered ? 'unknown' : 'direct'
   }
   if (path === 'direct' || path === 'unknown') return path
-  if ('hops' in path) return copyPath(path, operations)
+  if ('hops' in path) return copyPath(path, vocabulary)
   if (!Number.isSafeInteger(path.blockedAt) || path.blockedAt < 0) throw new TypeError('Invalid blocking hop')
   return Object.freeze({blockedAt: path.blockedAt})
 }
@@ -130,7 +140,8 @@ export function capture(target: Target) {
   const environment: Environment = Object.freeze(selected)
   const colour = preferences(environment, target.colour, target.resolveColour)
   const transforms: Formatter = {}
-  for (const op of operations) {
+  const vocabulary = operations()
+  for (const op of vocabulary) {
     const value = formatter[op]
     if (value === undefined) continue
     if (value !== 'escape' && value !== 'preserve' && value !== 'unknown') throw new TypeError('Invalid formatter')
@@ -139,11 +150,11 @@ export function capture(target: Target) {
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,
     output: Object.freeze({kind, isTTY}),
-    build: build && copyBuild(build), activation, links, path: pathOf(target.path, selected),
+    build: build && copyBuild(build), activation, links, path: pathOf(target.path, selected, vocabulary),
     role, overlap, formatter: Object.freeze(transforms),
     env: environment, colour, depth, motion, glyph,
     terminfo: target.terminfo && describeTerminfo(target.terminfo),
-    observations: Object.freeze((observations ?? []).map(copyObservation))
+    observations: Object.freeze((observations ?? []).map(item => copyObservation(item, vocabulary)))
   })
 }
 export type Capture = ReturnType<typeof capture>
@@ -165,12 +176,13 @@ export function supportOf(positive: boolean, negative: boolean): Support {
   return negative ? 'unsupported' : 'unknown'
 }
 
-// [LAW:single-enforcer] The index always refers to the unfiltered capture, including later events.
-export function assess(input: Capture, operation: Operation) {
+// [LAW:single-enforcer] Exact sample matching prevents reusing a copy result for another string.
+// All indexes refer to the unfiltered capture, including later events.
+export function assess(input: Capture, operation: Operation, sample?: string) {
   const before: number[] = [], after: number[] = [], discarded: number[] = [], claims: number[] = []
   let positive = false, negative = false
   input.observations.forEach((item, i) => {
-    if (!input.scope || item.operation !== operation || !sameScope(input.scope, item.scope)) {
+    if (!input.scope || item.operation !== operation || item.sample !== sample || !sameScope(input.scope, item.scope)) {
       discarded.push(i)
     } else if (item.when === 'after') {
       after.push(i)

@@ -1,0 +1,352 @@
+{
+  "evidence": "E56b",
+  "question": "Q09.1",
+  "method": "M09.1",
+  "utc": "2026-12-15T20:39:07.093Z",
+  "node": "v26.15.0",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "engine": "xterm-headless",
+  "engine_version": "6.0.0",
+  "unicode_version": "6",
+  "grid": [
+    80,
+    24
+  ],
+  "recorder_sha256": "9b5a3de5ca536144ddbfc9058275f5adf60f739c04f59ecaecc728dd1c098d11",
+  "lock_sha256": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1",
+  "control_initial": {
+    "sent_hex": "1b5b333b37481b5b366e",
+    "reply_hex": "1b5b333b3752",
+    "cursor": [
+      6,
+      2
+    ]
+  },
+  "decrqm_2027": {
+    "sent_hex": "1b5b3f323032372470",
+    "reply_hex": "1b5b3f323032373b302479",
+    "cursor": [
+      6,
+      2
+    ]
+  },
+  "samples": [
+    {
+      "name": "ascii",
+      "text": "x",
+      "utf8_hex": "78",
+      "row": 5,
+      "column": 1,
+      "sent_hex": "1b5b353b3148781b5b366e",
+      "reply_hex": "1b5b353b3252",
+      "cursor": [
+        1,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b353b3352",
+      "next_cursor": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "ascii",
+      "text": "x",
+      "utf8_hex": "78",
+      "row": 5,
+      "column": 80,
+      "sent_hex": "1b5b353b383048781b5b366e",
+      "reply_hex": "1b5b353b383152",
+      "cursor": [
+        80,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b363b3252",
+      "next_cursor": [
+        1,
+        5
+      ]
+    },
+    {
+      "name": "combining",
+      "text": "é",
+      "utf8_hex": "65cc81",
+      "row": 5,
+      "column": 1,
+      "sent_hex": "1b5b353b314865cc811b5b366e",
+      "reply_hex": "1b5b353b3252",
+      "cursor": [
+        1,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b353b3352",
+      "next_cursor": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "combining",
+      "text": "é",
+      "utf8_hex": "65cc81",
+      "row": 5,
+      "column": 80,
+      "sent_hex": "1b5b353b38304865cc811b5b366e",
+      "reply_hex": "1b5b353b383152",
+      "cursor": [
+        80,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b363b3252",
+      "next_cursor": [
+        1,
+        5
+      ]
+    },
+    {
+      "name": "middle_dot",
+      "text": "·",
+      "utf8_hex": "c2b7",
+      "row": 5,
+      "column": 1,
+      "sent_hex": "1b5b353b3148c2b71b5b366e",
+      "reply_hex": "1b5b353b3252",
+      "cursor": [
+        1,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b353b3352",
+      "next_cursor": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "middle_dot",
+      "text": "·",
+      "utf8_hex": "c2b7",
+      "row": 5,
+      "column": 80,
+      "sent_hex": "1b5b353b383048c2b71b5b366e",
+      "reply_hex": "1b5b353b383152",
+      "cursor": [
+        80,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b363b3252",
+      "next_cursor": [
+        1,
+        5
+      ]
+    },
+    {
+      "name": "wide",
+      "text": "中",
+      "utf8_hex": "e4b8ad",
+      "row": 5,
+      "column": 1,
+      "sent_hex": "1b5b353b3148e4b8ad1b5b366e",
+      "reply_hex": "1b5b353b3352",
+      "cursor": [
+        2,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b353b3452",
+      "next_cursor": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "wide",
+      "text": "中",
+      "utf8_hex": "e4b8ad",
+      "row": 5,
+      "column": 80,
+      "sent_hex": "1b5b353b383048e4b8ad1b5b366e",
+      "reply_hex": "1b5b363b3352",
+      "cursor": [
+        2,
+        5
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b363b3452",
+      "next_cursor": [
+        3,
+        5
+      ]
+    },
+    {
+      "name": "heart_text",
+      "text": "❤︎",
+      "utf8_hex": "e29da4efb88e",
+      "row": 5,
+      "column": 1,
+      "sent_hex": "1b5b353b3148e29da4efb88e1b5b366e",
+      "reply_hex": "1b5b353b3252",
+      "cursor": [
+        1,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b353b3352",
+      "next_cursor": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "heart_text",
+      "text": "❤︎",
+      "utf8_hex": "e29da4efb88e",
+      "row": 5,
+      "column": 80,
+      "sent_hex": "1b5b353b383048e29da4efb88e1b5b366e",
+      "reply_hex": "1b5b353b383152",
+      "cursor": [
+        80,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b363b3252",
+      "next_cursor": [
+        1,
+        5
+      ]
+    },
+    {
+      "name": "heart_emoji",
+      "text": "❤️",
+      "utf8_hex": "e29da4efb88f",
+      "row": 5,
+      "column": 1,
+      "sent_hex": "1b5b353b3148e29da4efb88f1b5b366e",
+      "reply_hex": "1b5b353b3252",
+      "cursor": [
+        1,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b353b3352",
+      "next_cursor": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "heart_emoji",
+      "text": "❤️",
+      "utf8_hex": "e29da4efb88f",
+      "row": 5,
+      "column": 80,
+      "sent_hex": "1b5b353b383048e29da4efb88f1b5b366e",
+      "reply_hex": "1b5b353b383152",
+      "cursor": [
+        80,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b363b3252",
+      "next_cursor": [
+        1,
+        5
+      ]
+    },
+    {
+      "name": "flag",
+      "text": "🇺🇸",
+      "utf8_hex": "f09f87baf09f87b8",
+      "row": 5,
+      "column": 1,
+      "sent_hex": "1b5b353b3148f09f87baf09f87b81b5b366e",
+      "reply_hex": "1b5b353b3352",
+      "cursor": [
+        2,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b353b3452",
+      "next_cursor": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "flag",
+      "text": "🇺🇸",
+      "utf8_hex": "f09f87baf09f87b8",
+      "row": 5,
+      "column": 80,
+      "sent_hex": "1b5b353b383048f09f87baf09f87b81b5b366e",
+      "reply_hex": "1b5b363b3252",
+      "cursor": [
+        1,
+        5
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b363b3352",
+      "next_cursor": [
+        2,
+        5
+      ]
+    },
+    {
+      "name": "zwj",
+      "text": "👩‍💻",
+      "utf8_hex": "f09f91a9e2808df09f92bb",
+      "row": 5,
+      "column": 1,
+      "sent_hex": "1b5b353b3148f09f91a9e2808df09f92bb1b5b366e",
+      "reply_hex": "1b5b353b3352",
+      "cursor": [
+        2,
+        4
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b353b3452",
+      "next_cursor": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "zwj",
+      "text": "👩‍💻",
+      "utf8_hex": "f09f91a9e2808df09f92bb",
+      "row": 5,
+      "column": 80,
+      "sent_hex": "1b5b353b383048f09f91a9e2808df09f92bb1b5b366e",
+      "reply_hex": "1b5b363b3252",
+      "cursor": [
+        1,
+        5
+      ],
+      "next_sent_hex": "591b5b366e",
+      "next_reply_hex": "1b5b363b3352",
+      "next_cursor": [
+        2,
+        5
+      ]
+    }
+  ],
+  "control_final": {
+    "sent_hex": "1b5b333b37481b5b366e",
+    "reply_hex": "1b5b333b3752",
+    "cursor": [
+      6,
+      2
+    ]
+  },
+  "cleanup": {
+    "terminal_disposed": true
+  }
+}

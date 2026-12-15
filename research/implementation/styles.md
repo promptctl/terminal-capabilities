@@ -1,0 +1,9 @@
+# C4.2 · What attribute can the renderer send safely?
+
+An editor asks about one SGR operation at a time. `check('underline.curly')` returns scoped support, reasons and an action. A curly, double, dotted or dashed underline can use `underline.single` only when the single form has its own positive claim and its own path reaches the display. Otherwise advice selects plain text or rerouting. Underline colour, its reset and underline reset remain separate operations.
+
+The C4.2 comparison keeps parser cells apart from the visible host. E04 and E39 show Screen 4.00.03 turning the curly request into single underline plus inverse, while tmux 3.8a depends on `usstyle`. E39 also records the clean reset after the transformed mark. The registered E54 replay checks bold, faint, italic, inverse, strike, overline, four line styles, coloured underline, colour reset and clean following cells in direct and translated xterm.js 6.0.0 grids. In that parser, 59 leaves the curly line active and reports a white line colour; 24 clears the line and the next cell returns to the yellow foreground and blue background. These cell values do not establish a visible hue.
+
+The independent WezTerm surface sample in E22 measured two red pixel rows for straight underline and five for curly, with zero in the plain controls and a uniform blank sample. F41/E36 retained identical default colour replies while a span's effective background changed. Keep those visual and reply observations attached to their host and time. Neither supplies operation support for another route.
+
+A renderer needs separate evidence for other operations through a known pane. A version alone cannot supply their missing paths. Exercise explicit layer declarations and selective reset with [the public caller](../../test/attributes.test.mjs). Replay the [cell comparison](attributes.md) independently.

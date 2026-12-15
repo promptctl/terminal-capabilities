@@ -178,3 +178,28 @@ const style = sampled.check('underline.curly')
 * For `{kind: 'cursor'}` report `cursor: 'ambiguous'` in host readiness while a key could look like the response. The owner keeps unclaimed input. Call `session.invalidate('output')` on competing writes. Keep the raw coordinates. An [80-column pane reported column 81](research/findings.md#f56) at pending wrap.
 
 Use `invalidate('resize')`, `invalidate('theme')` or `invalidate({mode: 2004})` as state changes. A session can suspend and resume. After `detach()`, `attach(nextTarget)` requires a new generation for a scoped target even if its dimensions are unchanged. `close()` releases this renderer’s interests. Keep the same coordinator across owners of a continuing input stream. Use a shared explicit scope for renderers observing the same client. For a physical ownership change retire all old interests through the coordinator. A new client cannot join an exchange still serving another scope. See the [handoff study](research/implementation/B5.md).
+
+## Choose an encoding, mark and text fallback
+
+`check('colour', target)` reports the inferred profile, requested colour and recommended encoding separately. Supply scoped `colour.rgb`, `colour.indexed` or `colour.basic` support for fidelity on this path. Inspect `encodings` for each delivery trace and reason. A confirmed lower level can replace an unavailable encoding. Check individual attributes like `bold`, `underline.dashed`, `underline.colour` and `underline.colour.reset` separately. A fancy underline can fall back to a supported single underline.
+
+```js
+import {capture, planPalette, planText, widthStrategy} from 'terminal-capabilities'
+
+const scope = {target: 'widget', recipient: 'panel', generation: 1}
+const input = capture({output: {kind: 'browser'}, scope, observations: [
+  {scope, operation: 'text.copy', sample: 'مرحبا', source: 'widget',
+    when: 'before', kind: 'support', value: true}
+]})
+planText(input, 'مرحبا').action       // preserve the message
+planText(input, '✓', {ascii: 'OK'}).action // use OK until decoding and glyph are known
+planPalette(input, 67).action       // skip without a grant and recovery
+const widths = widthStrategy({grid: {id: 'panel', columns: 80, rows: 24},
+  row: 5, provider: 'panel', version: '2', source: 'supplied', unicode: null,
+  observations: [{text: '中', column: 1, cells: 2}]})
+widths.lookup({grid: 'panel', row: 5, column: 1, text: '中'})?.cells // 2
+```
+
+Give each grid its own strategy. Measured cursor pairs are one-based [column, row]. An unknown sample returns null. `planText` keeps decoding, glyph coverage, shaping, bidirectional order, selection and copy independent for the exact sample. Its result contains your original text. Keep it local.
+
+For a preview, supply `palette.set` support and permission, plus an exact original `{scope, index, rgb}` as the third argument or known `palette.push` and `palette.pop` support. Keep the original RGB hex strings. For a stack action, save before changing. Apply the indicated restore or pop in your own `finally` on the same recipient. Reset can lose a custom value. These helpers perform no I/O.

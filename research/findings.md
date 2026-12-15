@@ -352,3 +352,19 @@ In [E51](evidence/E51.json), the [origin-mode comparison](implementation/C2.md#c
 ## F57
 
 In [E52](evidence/E52.json) a 200 ms budget admitted all ten responses delayed by 180 ms. All ten responses delayed by 220 ms reached the next reader after timeout. The [installed trial](implementation/latency.md) used an artificial host. The [real PTY, frame and application comparisons](implementation/C2.md) show why this deadline is a configurable wait limit. It cannot establish terminal support, guarantee paint or drain a stream. Keep a useful first write independent of probing.
+
+## F58
+
+[E54](evidence/E54.json) retained both RGB swatches in xterm.js 6.0.0. The [explicit cube conversion](implementation/attributes.md) collapsed them into index 67. Both parsers kept the following letters clean. Resetting the red underline colour left the curly line in place but the getter returned RGB white, unlike the untreated line. Test stored attributes, their resets and appearance separately.
+
+## F59
+
+In [E55](evidence/E55.json) a controlled interruption left a preview in entry 67. Popping the saved colours recovered the custom value directly in kitty 0.51.1 but left the preview through tmux 3.8a. We cannot locate the failed half of the pair. Reset returned the default on both routes. [Writing the known original](implementation/C4.md) recovered it on both. An application needs a demonstrated rollback for its actual route.
+
+## F60
+
+In [E56a](evidence/E56a.json) the flag starting at column 80 yielded column 5 of row 6 directly and 81 of row 5 in the pane. Even the next printable landed in different columns. Away from that edge, the emoji heart advanced two cells on both paths and one in [E56b](evidence/E56b.json). Retain [the provider, grid and starting position](implementation/width.md).
+
+## F61
+
+[E57](evidence/E57.json) preserved the exact wrapped logical string in both xterm.js selections and both isolated copy events. Two characters absent from the primary font produced identical nonempty patches. Inserting a non-joiner changed the Arabic raster. [These comparisons](implementation/C4.md) leave glyph identity, shaping correctness, visual order and the system clipboard unverified.

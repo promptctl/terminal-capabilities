@@ -1,0 +1,150 @@
+{
+  "question": "Q09.2",
+  "method": "M09.2",
+  "utc": "2026-12-15T20:39:54.227577+00:00",
+  "collector": "910ff6e8c2d06ff4877849e400ad1c72e685f71341b4e8a6e49f4ab0e7cea5e3",
+  "harness": "c44312be78a7a72df760249aebcc13eddcf20a4801f1601f425ac874569b69f2",
+  "font_sha256": "f2d400484a6aace67980730ec0a9ef24ce9e535a2604f118e6fdc2510021b85f",
+  "coverage": {
+    "x": "x",
+    "͸": null,
+    "͹": null,
+    "س": null
+  },
+  "fonttools": "4.69.1",
+  "tmux": "tmux 3.8a",
+  "rows": [
+    "CTRL:x͸͹x",
+    "سس",
+    "س‌س",
+    "CLEAR"
+  ],
+  "mixed": "[Aب12سZ]",
+  "stimulus": "1b5b324a1b5b484354524c3a78cdb8cdb9780d0ad8b3d8b30d0ad8b3e2808cd8b30d0a434c4541521b5b353b3737485b41d8a83132d8b35a5d1b5b383b31485d454e44",
+  "runs": {
+    "direct": {
+      "pane_term": "xterm-256color",
+      "frame_hex": "1b5b324a1b5b484354524c3a78cdb8cdb9780d0d0ad8b3d8b30d0d0ad8b3e2808cd8b30d0d0a434c4541521b5b353b3737485b41d8a83132d8b35a5d1b5b383b31485d454e44",
+      "frame_ms": 24.087,
+      "client_exit": 0,
+      "acknowledged": true,
+      "removed": true,
+      "errors": [],
+      "screen": {
+        "width": 144,
+        "height": 96,
+        "red": "eJztmm9IG2ccx38kBIsMi6gUaQlmSBlSpIVRKauIIKEgo9IiY1JxTDYmg7myF4UKZdRBywaj615UmG5FFFs72smkHaE62FbR0enIC7EVMy0uWtSJ7kr+HHffPc9dEp+YXHqy3c7CfV7kvs/lkvvk7nnu8iQ/IocXD1ex3QYi3Ssq1MVmGpFSjNEEe/z7yc+vaVsEpU+f9yYfXExyJC3vmIIZQI0AkzSLFIu0lEjX+DZ/YeB5bxNNvfZqWt4xQ0Cnm/beGaUin89XDZxmi2LmEyg81CUBVSZ9Ant0uI+Qd0qxim6hWQYc08IShtnjG8AXGT4VtbXlWjjsP8gXLr9/L0V/SDzLfYTs9Vdp8ajfZ8rnClBi7EMK7mb4zAO/a6EbMt/JIGSvoc9JoIWlJqDJlE8AK2Jzm08d0GrsQyHW0agROEOGPtTDbUvjGDSlQzN4ZOBzz7P/k1Uo7hw++2LoK4lpuzL0YdILNIc/XeZ8VjBu4KMxrbXSfa5NTl5OxAZgBWFXTp/SGMKQy8zpMPtpAx8logJj7kwfkW+Q2JWxD51in6vZpA79hCUDn2HytKn6aTf2eR2J1+fwKYlDOWDW52soeUY+RF9CLcvlwzoP9Ody+PDr7BOzPpXAeWMfdxSjGT4jm5vfJuIcls8Ab+b06YZSI+OGWaEpyH62aPsqmw+7PPEDZDS+eqC8QncQ9+bwYReg96nF7OWHXW2fsTEyLbH7VzafPXGMcB9V1uhN82Gj6yw7hk/5YDbyYZcEfoSHzY+womk2jiDrd3AvcFQLYXyvLXuhFtNa8v44xFeFoMvnx/CL9okUXDf0mcEG75/uVcyb9GEb17xb7TG9dXZy9Gdb2HU+SuKrHPcRsl0MjCZpSMsODg4ODg4ONiJ8Q87/zj4NzyHyFrHlCeFnhT7kGb/AYh510PmrVP3AC+27SssAjVZ0otIundaIi4bm6fpDinTw9tIlkisqUG+XT6iP6L5Ei2O02sOax1F1HD5SDtvlo9YRdSII9aEav9l7M4q5TYQn4m67fFBMVK0qP25Gzq2z+VV0UI7dlWPv2aVDfO59dsq23Weg/FF+4umHdltsMc5PUr7dFlu423/tL7VbwsHBwcHBwcEaXPez5/+bvEp9/tWBqrRsF48vUAeffzXi7bRsE61Rtz7/ysM5MdvlE+onCki0ME4bb4nZLh8+//qYz78mlVIx2+Wjzb/A5l/Ri4VCtktHn38ta9ElZNvQ5l9Dmdku+Pwrti8z2wWbfw2UZskODi8uu7P+kDySVJNcWZ0sRXygNaskaUILV/i65al3LLPZqj+kPCD1B/XJZImEXinTz1IBD7cTq6cN3u5fs1V/uN3noM+nlSJyVqHiI91nrfDAhQXgkjU6Yv3hNh+hpMMLBPQikttaPd5LqlUHSKw/NPb5DMsNkF0pH5rDqjU+Yv3hNp+WJs7LvBXCDZeCxpSPR6+TtACx/jBrf+5ijXwVfrZlQPNZ9RS0BYE6a3zE+sNtPiEN/tt4O2R+zp5RanyttVqjk1Z/aNh/fkOQqBx4VfOJyEC43CIfsf7Q0EfGejDIzlFvov/USghb5CPWHxr5NCT70kqyP9fwojlLEOsPjXzuYf0U4zKwPznep7BhjY9Yf2jkI+EWX7hVdlFO+BwD2q3xEeoPmY+i1xme5j56XKcjSPxf+BizSR+axbo1PkL9oSdVh99M9ckYpy4o+pafQ3XdSvjU65XalvBf1B86OOwC/gH4/EuM"
+      },
+      "rows": [
+        [
+          "CTRL:x͸͹x",
+          false
+        ],
+        [
+          "سس",
+          false
+        ],
+        [
+          "س‌س",
+          false
+        ],
+        [
+          "CLEAR",
+          false
+        ],
+        [
+          "                                                                            [Aب1",
+          false
+        ],
+        [
+          "2سZ]",
+          true
+        ],
+        [
+          "",
+          false
+        ],
+        [
+          "]END",
+          false
+        ]
+      ],
+      "control": {
+        "selection": "CTRL",
+        "copied": "CTRL",
+        "handled": true
+      },
+      "mixed": {
+        "selection": "[Aب12سZ]",
+        "copied": "[Aب12سZ]",
+        "handled": true
+      },
+      "closed": true
+    },
+    "tmux": {
+      "pane_term": "tmux-256color",
+      "frame_hex": "1b5b3f31303439681b5b32323b303b30741b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b4a4354524c3a78cdb8cdb9780d0ad8b3d8b30d0ad8b30dd8b3e2808cd8b30d0a434c4541521b5b353b3737485b41d8a83132d8b35a5d1b5b383b31485d454e44",
+      "frame_ms": 40.407,
+      "client_exit": 0,
+      "acknowledged": true,
+      "removed": true,
+      "errors": [],
+      "screen": {
+        "width": 144,
+        "height": 96,
+        "red": "eJztmm9IG2ccx38kBIsMi6gUaQlmSBlSpIVRKauIIKEgo9IiY1JxTDYmg7myF4UKZdRBywaj615UmG5FFFs72smkHaE62FbR0enIC7EVMy0uWtSJ7kr+HHffPc9dEp+YXHqy3c7CfV7kvs/lkvvk7nnu8iQ/IocXD1ex3QYi3Ssq1MVmGpFSjNEEe/z7yc+vaVsEpU+f9yYfXExyJC3vmIIZQI0AkzSLFIu0lEjX+DZ/YeB5bxNNvfZqWt4xQ0Cnm/beGaUin89XDZxmi2LmEyg81CUBVSZ9Ant0uI+Qd0qxim6hWQYc08IShtnjG8AXGT4VtbXlWjjsP8gXLr9/L0V/SDzLfYTs9Vdp8ajfZ8rnClBi7EMK7mb4zAO/a6EbMt/JIGSvoc9JoIWlJqDJlE8AK2Jzm08d0GrsQyHW0agROEOGPtTDbUvjGDSlQzN4ZOBzz7P/k1Uo7hw++2LoK4lpuzL0YdILNIc/XeZ8VjBu4KMxrbXSfa5NTl5OxAZgBWFXTp/SGMKQy8zpMPtpAx8logJj7kwfkW+Q2JWxD51in6vZpA79hCUDn2HytKn6aTf2eR2J1+fwKYlDOWDW52soeUY+RF9CLcvlwzoP9Ody+PDr7BOzPpXAeWMfdxSjGT4jm5vfJuIcls8Ab+b06YZSI+OGWaEpyH62aPsqmw+7PPEDZDS+eqC8QncQ9+bwYReg96nF7OWHXW2fsTEyLbH7VzafPXGMcB9V1uhN82Gj6yw7hk/5YDbyYZcEfoSHzY+womk2jiDrd3AvcFQLYXyvLXuhFtNa8v44xFeFoMvnx/CL9okUXDf0mcEG75/uVcyb9GEb17xb7TG9dXZy9Gdb2HU+SuKrHPcRsl0MjCZpSMsODg4ODg4ONiJ8Q87/zj4NzyHyFrHlCeFnhT7kGb/AYh510PmrVP3AC+27SssAjVZ0otIundaIi4bm6fpDinTw9tIlkisqUG+XT6iP6L5Ei2O02sOax1F1HD5SDtvlo9YRdSII9aEav9l7M4q5TYQn4m67fFBMVK0qP25Gzq2z+VV0UI7dlWPv2aVDfO59dsq23Weg/FF+4umHdltsMc5PUr7dFlu423/tL7VbwsHBwcHBwcEaXPez5/+bvEp9/tWBqrRsF48vUAeffzXi7bRsE61Rtz7/ysM5MdvlE+onCki0ME4bb4nZLh8+//qYz78mlVIx2+Wjzb/A5l/Ri4VCtktHn38ta9ElZNvQ5l9Dmdku+Pwrti8z2wWbfw2UZskODi8uu7P+kDySVJNcWZ0sRXygNaskaUILV/i65al3LLPZqj+kPCD1B/XJZImEXinTz1IBD7cTq6cN3u5fs1V/uN3noM+nlSJyVqHiI91nrfDAhQXgkjU6Yv3hNh+hpMMLBPQikttaPd5LqlUHSKw/NPb5DMsNkF0pH5rDqjU+Yv3hNp+WJs7LvBXCDZeCxpSPR6+TtACx/jBrf+5ijXwVfrZlQPNZ9RS0BYE6a3zE+sNtPiEN/tt4O2R+zp5RanyttVqjk1Z/aNh/fkOQqBx4VfOJyEC43CIfsf7Q0EfGejDIzlFvov/USghb5CPWHxr5NCT70kqyP9fwojlLEOsPjXzuYf0U4zKwPznep7BhjY9Yf2jkI+EWX7hVdlFO+BwD2q3xEeoPmY+i1xme5j56XKcjSPxf+BizSR+axbo1PkL9oSdVh99M9ckYpy4o+pafQ3XdSvjU65XalvBf1B86OOwC/gH4/EuM"
+      },
+      "rows": [
+        [
+          "CTRL:x͸͹x",
+          false
+        ],
+        [
+          "سس",
+          false
+        ],
+        [
+          "س‌س",
+          false
+        ],
+        [
+          "CLEAR",
+          false
+        ],
+        [
+          "                                                                            [Aب1",
+          false
+        ],
+        [
+          "2سZ]",
+          true
+        ],
+        [
+          "",
+          false
+        ],
+        [
+          "]END",
+          false
+        ]
+      ],
+      "control": {
+        "selection": "CTRL",
+        "copied": "CTRL",
+        "handled": true
+      },
+      "mixed": {
+        "selection": "[Aب12سZ]",
+        "copied": "[Aب12سZ]",
+        "handled": true
+      },
+      "closed": true
+    }
+  },
+  "node": "v26.15.0",
+  "browser_tool": "2d6fe25302ac561b4b401083570926de79ca801b9b65cdf1fcae01468bdc4d2a",
+  "lock": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1",
+  "engine": "6.0.0",
+  "chrome": "159.0.8154.59",
+  "disconnected": true
+}

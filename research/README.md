@@ -247,3 +247,5 @@ The [package boundary](implementation/A1.md), [scoped observations](implementati
 [Installed descriptions](implementation/C1.1.md) separate lookup from delivery in [F54](findings.md#f54). [Endpoint comparisons](implementation/C1.2.md) separate the handle, console mode, bridge and visible grid. Both include offline replay commands.
 
 [C2 live queries](implementation/C2.md) compares named reports with pixels, responder defaults with selected cells, flags with actual input, and grid reports with the next printable character. The timing comparison separates host deadlines, first useful output and calibrated paint.
+
+[C4 colour and text](implementation/C4.md) compares parser attributes and palette recovery with visible marks, grid positions and exact copied text.

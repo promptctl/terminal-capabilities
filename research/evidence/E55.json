@@ -1,0 +1,141 @@
+{
+  "question": "Q18.2",
+  "method": "M18.2",
+  "utc": "2026-12-15T20:37:06.233273+00:00",
+  "recorder_sha256": "601e660dacdbed93ad9e2860a121c0241de3f002554b742dd4ff11199470053f",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.15.3",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "direct": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1010573417
+        },
+        "steps": {
+          "initial": {
+            "sent": "1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a356635662f383738372f616661661b5c",
+            "end_ns": 309986583
+          },
+          "custom": {
+            "sent": "1b5d343b36373b233132333435361b5c1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+            "end_ns": 306009042
+          },
+          "changed": {
+            "sent": "1b5d33303030311b5c1b5d343b36373b236162636465661b5c1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a616261622f636463642f656665661b5c",
+            "end_ns": 308704041
+          },
+          "popped": {
+            "sent": "1b5d33303130311b5c1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+            "end_ns": 306288292
+          },
+          "reset": {
+            "sent": "1b5d3130343b36371b5c1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a356635662f383738372f616661661b5c",
+            "end_ns": 310087209
+          },
+          "restored": {
+            "sent": "1b5d343b36373b7267623a356635662f383738372f616661661b5c1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a356635662f383738372f616661661b5c",
+            "end_ns": 302006250
+          }
+        },
+        "interruption": "controlled preview interruption",
+        "end": {
+          "sent": "1b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 304520625
+        },
+        "restored": true
+      },
+      "removed": true
+    },
+    "tmux": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "tmux-256color",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1009682083
+        },
+        "steps": {
+          "initial": {
+            "sent": "1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a356635662f383738372f616661661b5c",
+            "end_ns": 301457125
+          },
+          "custom": {
+            "sent": "1b5d343b36373b233132333435361b5c1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+            "end_ns": 304030375
+          },
+          "changed": {
+            "sent": "1b5d33303030311b5c1b5d343b36373b236162636465661b5c1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a616261622f636463642f656665661b5c",
+            "end_ns": 302590250
+          },
+          "popped": {
+            "sent": "1b5d33303130311b5c1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a616261622f636463642f656665661b5c",
+            "end_ns": 309736916
+          },
+          "reset": {
+            "sent": "1b5d3130343b36371b5c1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a356635662f383738372f616661661b5c",
+            "end_ns": 304464375
+          },
+          "restored": {
+            "sent": "1b5d343b36373b7267623a356635662f383738372f616661661b5c1b5d343b36373b3f1b5c",
+            "reply": "1b5d343b36373b7267623a356635662f383738372f616661661b5c",
+            "end_ns": 305200708
+          }
+        },
+        "interruption": "controlled preview interruption",
+        "end": {
+          "sent": "1b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 308320875
+        },
+        "restored": true
+      },
+      "removed": true
+    }
+  },
+  "tmux": "tmux 3.8a"
+}
