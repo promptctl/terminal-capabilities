@@ -52,20 +52,23 @@ def collect(root, app, row):
     dev, profile, guest = root / "extensions/local.host-observation-0.0.1", root / "profile", root / "guest.json"
     dev.mkdir(parents=True)
     manifest = dict(name="host-observation", publisher="local", version="0.0.1", engines={"vscode": "^1.90.0"},
-                    activationEvents=["*"], main="./extension.cjs")
+                    activationEvents=["onStartupFinished"], main="./extension.cjs")
     (dev / "package.json").write_text(json.dumps(manifest))
     shutil.copy(EXTENSION, dev)
-    (dev / "fixture.json").write_text(json.dumps(dict(root=str(root), python=sys.executable, guest=str(GUEST))))
+    (dev / "fixture.json").write_text(json.dumps(dict(root=str(root))))
     (profile / "User").mkdir(parents=True)
     (profile / "User/settings.json").write_text(json.dumps({
         "terminal.integrated.shellIntegration.enabled": False, "terminal.integrated.gpuAcceleration": "off",
+        "terminal.integrated.profiles.osx": {"Study": {"path": sys.executable,
+                                                      "args": ["-I", str(GUEST), str(root)]}},
+        "terminal.integrated.defaultProfile.osx": "Study", "chat.disableAIFeatures": True,
         "terminal.integrated.enablePersistentSessions": False, "terminal.integrated.confirmOnExit": "never",
         "window.confirmBeforeClose": "never", "workbench.startupEditor": "none",
         "telemetry.telemetryLevel": "off", "update.mode": "none"}))
     env = dict(PATH="/opt/homebrew/bin:/usr/bin:/bin", HOME=str(root), TMPDIR=str(root),
                SHELL="/bin/zsh", ZDOTDIR=str(root), LANG="en_US.UTF-8")
     command = [app / "MacOS/Code", f"--user-data-dir={profile}", f"--extensions-dir={root}/extensions",
-               "--skip-welcome", "--skip-release-notes", "--new-window"]
+               "--skip-welcome", "--skip-release-notes", "--new-window", "--disable-updates"]
     proc = subprocess.Popen(command, env=env, cwd=root, stdin=subprocess.DEVNULL,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
