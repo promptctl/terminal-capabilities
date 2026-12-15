@@ -260,3 +260,27 @@ Compare [the two edges](implementation/C4.md#c43--m091) on the named recipient g
 ## Q09.2 · M09.2
 
 Use [matched browser selections](implementation/C4.md#c44--m092) and the text copied by the widget independently of raster evidence.
+
+## Q16.1 · M16.4
+
+[Separate controlling and output devices](implementation/geometry.md) while resizing only the widget and writer. Preserve the initial cleanup failure.
+
+## Q16.1 · M16.4b
+
+[Change disposal after the final read](implementation/geometry.md) and compare received replies with occupied cells and the unchanged controlling device.
+
+## Q14.1 · M14.3
+
+[Screen transitions](implementation/C3.md) check independent main, alternate, history and cursor observations with cancellation and omitted exit.
+
+## Q22.1 · M22.2
+
+[Bounded synchronized updates](implementation/C3.md) compare response timing and calibrated open and closed surfaces across direct and pane paths.
+
+## Q17.1 · M17.2
+
+[Key-event comparisons](implementation/key-events.md) separate targeted host encoding, received bytes and public application events.
+
+## Q17.1 · M17.4
+
+[Focus and paste](implementation/C3.md) vary initial state and availability of a mode report. Observe the next paste on suspension and exit.

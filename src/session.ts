@@ -1,6 +1,7 @@
 import type {Target} from './evidence.js'
 import {snapshot, type Snapshot} from './snapshot.js'
-import {statuses, copyCapability, replyKey, type Reply, type Query} from './replies.js'
+import {statuses, copyCapability, copyWindow, replyKey, type Reply, type Query} from './replies.js'
+import {copySizes, type GeometrySample} from './geometry.js'
 import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
 import {tracePath} from './routes.js'
 
@@ -15,12 +16,18 @@ export type SessionSnapshot = Snapshot & Readonly<{
   generation: number
   status: Status
   read(query: Query, at?: number): Reading | undefined
+  sizes(at?: number): ReturnType<typeof copySizes>
 }>
 
 // [LAW:parse-dont-validate] Copy caller-owned lists and keep only fields belonging to the observation.
 function copy(reply: Reply): Reply {
   const positive = (v: number) => Number.isSafeInteger(v) && v > 0
   switch (reply.kind) {
+    case 'window': {
+      const saved = copyWindow(reply)
+      if (saved) return saved
+      break
+    }
     case 'capability': {
       const saved = copyCapability(reply)
       if (saved) return saved
@@ -65,6 +72,7 @@ export function createSession(target: Target, owner?: InputOwner) {
   let subject = base.input.scope ?? Symbol()
   let status: Status = 'attached'
   const readings = new Map<string, Reading>()
+  const sizes = new Map<number, ReturnType<typeof copySizes>>()
   type Interest = {query: Query; at: number; retire?: () => void}
   const pending = new Set<Interest>()
 
@@ -78,7 +86,9 @@ export function createSession(target: Target, owner?: InputOwner) {
   // [LAW:no-ambient-temporal-coupling] An earlier render keeps the exact set it saw.
   function view(): SessionSnapshot {
     const retained = new Map(readings)
+    const grids = new Map(sizes)
     const result = {...base, generation, status,
+      sizes: (at = 0) => grids.get(at) ?? copySizes([]),
       read: (query: Query, at = 0) => retained.get(slot(query, at))}
     Object.defineProperty(result, 'input', {value: base.input, enumerable: false})
     return Object.freeze(result)
@@ -132,11 +142,24 @@ export function createSession(target: Target, owner?: InputOwner) {
   }
 
   // [LAW:single-enforcer] Readings and pending requests expire under the same change predicate.
-  function invalidate(change: Change) {
-    const affects = (q: Query) => change === 'resize' || change === 'output' ? q.kind === 'cursor'
-      : change === 'theme' ? q.kind === 'colour' : q.kind === 'mode' && q.mode === change.mode
-    for (const [key, reading] of readings) if (affects(reading.reply)) readings.delete(key)
+  function expire(change: Change, at?: number) {
+    const affects = (q: Query, hop: number) => (at === undefined || hop === at) &&
+      (change === 'resize' ? q.kind === 'window' || q.kind === 'cursor'
+        : change === 'output' ? q.kind === 'cursor'
+          : change === 'theme' ? q.kind === 'colour' : q.kind === 'mode' && q.mode === change.mode)
+    for (const [key, reading] of readings) if (affects(reading.reply, reading.at)) readings.delete(key)
     retireWhere(affects)
+  }
+
+  function invalidate(change: Change) {
+    if (change === 'resize') sizes.clear()
+    expire(change)
+  }
+
+  function resize(samples: readonly GeometrySample[], at = 0) {
+    checkHop(at)
+    sizes.set(at, copySizes(samples))
+    expire('resize', at)
   }
 
   // [LAW:domain-language] A renderer can release its claims. Only the input owner can clear late-reply risk.
@@ -144,6 +167,7 @@ export function createSession(target: Target, owner?: InputOwner) {
     if (status === 'closed') return
     status = next
     readings.clear()
+    sizes.clear()
     if (next !== 'suspended') base = snapshot({output: {}})
     retireWhere(() => true)
   }
@@ -155,13 +179,14 @@ export function createSession(target: Target, owner?: InputOwner) {
     const nextGeneration = fresh.input.scope?.generation ?? generation + 1
     if (!Number.isSafeInteger(nextGeneration) || nextGeneration <= generation) throw new RangeError('Attachment needs a fresh generation')
     readings.clear()
+    sizes.clear()
     generation = nextGeneration
     base = fresh
     subject = fresh.input.scope ?? Symbol()
     status = 'attached'
     retireWhere(() => true)
   }
-  return Object.freeze({snapshot: view, probe, invalidate, attach,
+  return Object.freeze({snapshot: view, probe, invalidate, resize, attach,
     declare(reply: Reply, at = 0) { remember(reply, 'declared', at) },
     inject(reply: Reply, at = 0) { remember(reply, 'injected', at) },
     suspend() { if (status === 'attached') leave('suspended') },
