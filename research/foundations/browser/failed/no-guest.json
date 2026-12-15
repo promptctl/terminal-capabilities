@@ -1,0 +1,16 @@
+{
+  "method": "M13.5e",
+  "question": "Q13.1",
+  "utc": "2026-12-15T00:42:48.338294+00:00",
+  "system": "27.3",
+  "arch": "arm64",
+  "recorder_sha256": "db872215457c381964a980be35bf1f69952dbae910c3606a1794234b5abb2012",
+  "guest_sha256": "aeea0893a4d42611f40ea5ba30a097d40037dc2e097440165e0e930359bdb1cd",
+  "extension_sha256": "bd554ec1fb7b62e74d86ef72c60a8fe4ebf97da3709c1ab8bde8b63c7ab27228",
+  "code": {
+    "version": "1.150.0",
+    "shutdown": -9,
+    "closed": false
+  },
+  "removed": true
+}
