@@ -9,6 +9,7 @@ import pty
 import select
 import shutil
 import subprocess as sp
+import sys
 import tempfile
 import termios
 import time
@@ -19,6 +20,17 @@ ROOT = Path(__file__).parents[1]
 def flags(fd):
     attrs = termios.tcgetattr(fd)
     return [time.monotonic_ns(), *attrs[:4]]
+
+
+# Hold the controlling session until the foreground child has exited and the next line is read.
+if sys.argv[1:2] == ['--owner']:
+    base = Path(sys.argv[2])
+    exit_code = sp.call(['node',str(base.parent/'key-events-app.mjs'),str(base),'report.json'])
+    (base/'exit.tmp').write_text(str(exit_code))
+    (base/'exit.tmp').rename(base/'exit')
+    while not (base/'done').exists():
+        time.sleep(.01)
+    sys.exit(0)
 
 
 def trial(root, source, route):
@@ -49,7 +61,7 @@ def trial(root, source, route):
         sample[name] = flags(slave)
 
     try:
-        child = sp.Popen(['node',str(root/'key-events-app.mjs'),str(path),'report.json'],
+        child = sp.Popen([sys.executable,'-I',str(Path(__file__).resolve()),'--owner',str(path)],
                          stdin=slave,stdout=slave,stderr=sp.PIPE,cwd=root,preexec_fn=session,
                          env=dict(HOME=str(root),PATH=os.environ['PATH'],TERM='xterm-kitty',LANG='en_US.UTF-8'))
         await_state('ready', lambda: b'KEY EVENTS E61' in b''.join(bytes.fromhex(d) for _,d in sample['output']))
@@ -61,13 +73,15 @@ def trial(root, source, route):
         await_state('resumed',lambda: (path/'resumed').exists())
         (path/'cancel').touch()
         send(bytes.fromhex(source['cancel_key']['forwarded_hex']))
-        await_state('exited', lambda: child.poll() is not None)
-        sample['exit'] = child.returncode
-        sample['stderr'] = child.stderr.read().hex()
+        await_state('exited', lambda: (path/'exit').exists())
+        sample['exit'] = int((path/'exit').read_text())
         sample['events'] = json.loads((path/'report.json').read_bytes())['events']
         send(b'NEXT\n')
         sample['next'] = os.read(slave,256).hex() if select.select([slave],[],[],.5)[0] else ''
-    except (TimeoutError, OSError) as error:
+        (path/'done').touch()
+        sample['owner'] = child.wait(timeout=2)
+        sample['stderr'] = child.stderr.read().hex()
+    except (TimeoutError, OSError, termios.error) as error:
         sample['failure'] = str(error)
     finally:
         if child is not None and child.poll() is None:
@@ -93,7 +107,7 @@ if __name__ == '__main__':
         shutil.copy2(ROOT/'display'/app.name,app)
         sp.run(['npm','ci','--ignore-scripts','--offline','--no-audit','--no-fund'],cwd=root,check=True,
                capture_output=True,timeout=60)
-        data = dict(question='Q17.1',method='M17.2b',utc=time.strftime('%FT%TZ',time.gmtime()),
+        data = dict(question='Q17.1',method='M17.2c',utc=time.strftime('%FT%TZ',time.gmtime()),
                     recorder=digest(Path(__file__)),source=digest(source),app=digest(app),
                     lock=digest(root/'package-lock.json'),system=platform.platform(),python=platform.python_version(),
                     node=sp.check_output(['node','-v']).decode().strip(), masks={name:getattr(termios,name)

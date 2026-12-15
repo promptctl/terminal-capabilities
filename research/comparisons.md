@@ -348,3 +348,7 @@ Compare [clipboard outcomes](implementation/C7.md) in a memory-only receiver wit
 ## Q17.1 · M17.2b
 
 Observe [Ink's actual slave PTY](implementation/key-events.md) through suspension, cancellation and the next input.
+
+## Q17.1 · M17.2c
+
+[Hold the parent session](implementation/key-events.md) through the Ink child exit to avoid descriptor revocation.

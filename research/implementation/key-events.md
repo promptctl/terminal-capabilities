@@ -35,3 +35,7 @@ Fresh final-instrument capture command was `python3 -B research/display/key-even
 ## M17.2b · E61h · Which PTY changed?
 
 Hold the slave of the actual Ink 8 application PTY while independently replaying E61d’s direct and pane input bytes. Install the locked fixture and use its same writer. Record the flags before launch, after a plain x callback, at the suspend and resume barriers and after process exit. Compare canonical input, echo and signals independently of macOS PENDIN. Record full flag words. Before any fixture cleanup write NEXT and a newline through the master. Require the exact next line, one controlled PTY, public x event, mode transitions, exit, bounded collection and private file cleanup. Expect raw input while active, restoration on exit and an intact next line. A different exit state or line with working controls is evidence against recovery. This replay tests the application on its own PTY. E61d supplies actual host bytes and screen observations.
+
+## M17.2c · E61i · Keep the shell alive
+
+The [first slave observer](ink_flags.py) in revision b4ff1f1 lost terminal access with errno 25 at the post-exit sample. E61h produced no JSON. Ink was the controlling session leader, so the observer could lose the terminal at the very instant it needed to observe it. Repeat with a minimal shell process holding the foreground process group through the successor read. Wait on the child's actual exit before sampling. Keep all other stimuli and checks. Require the shell to exit and the private files to be removed.
