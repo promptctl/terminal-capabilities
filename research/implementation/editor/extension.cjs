@@ -1,7 +1,7 @@
 // A local development extension in one empty profile. No navigation or external provider.
 const vscode = require('vscode')
 const fs = require('node:fs')
-const {root, python, child} = require('./settings.json')
+const {root, python, child, order} = require('./settings.json')
 
 exports.activate = async context => {
   const {window} = vscode
@@ -34,7 +34,7 @@ exports.activate = async context => {
       }
     })
   }
-  let provider = install('A')
+  let provider = install(order[0])
   // [LAW:effects-at-boundaries] Only the test terminal is eligible for control messages.
   const timer = setInterval(async () => {
     if (!fs.existsSync(root + '/command')) return
@@ -42,7 +42,11 @@ exports.activate = async context => {
     fs.unlinkSync(root + '/command')
     if (action === 'replace') {
       provider.dispose()
-      provider = install('B')
+      provider = install(order[1])
+    }
+    if (action === 'dispose') {
+      provider.dispose()
+      report.provider = null
     }
     if (action === 'resize') await vscode.commands.executeCommand('workbench.action.toggleSidebarVisibility')
     report.active = window.activeTerminal === term

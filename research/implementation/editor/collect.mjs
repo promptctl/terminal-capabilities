@@ -9,6 +9,8 @@ import {digest} from '../../foundations/chrome.mjs'
 const app = '/Applications/Visual Studio Code.app/Contents'
 const local = name => fileURLToPath(new URL(name, import.meta.url))
 const python = execFileSync('python3', ['-IBc', 'import sys;print(sys.executable)'], {encoding: 'utf8'}).trim()
+const order = process.argv[2]
+if (!['AB','BA'].includes(order)) throw new Error('Specify provider order AB or BA')
 const root = mkdtempSync('/tmp/tc-editor-')
 const profile = root + '/data'
 const extension = root + '/fixture'
@@ -18,7 +20,7 @@ const host = () => read('report')
 const child = () => read('sample')
 const product = JSON.parse(readFileSync(app + '/Resources/app/product.json'))
 const result = {
-  question: 'Q13.1', method: 'M13.7', utc: new Date().toISOString(), node: process.version,
+  question: 'Q13.1', method: 'M13.7b', order, utc: new Date().toISOString(), node: process.version,
   os: execFileSync('sw_vers', ['-buildVersion'], {encoding: 'utf8'}).trim(), arch: process.arch,
   build: product.commit, python: execFileSync(python, ['-V'], {encoding: 'utf8'}).trim(),
   digests: Object.fromEntries(['child.py', 'extension.cjs', 'collect.mjs'].map(key => [key, digest(local(key))])),
@@ -111,12 +113,16 @@ async function observe(page) {
   result.hover = [await hover(0), await hover(3), await hover(6)]
   async function click(label, column, revisit = true) {
     await command(label)
+    const start = performance.now()
+    const offered = host().offers.length
     if (revisit) {
       await target(3, 3)
       await delay(100)
       await target(column, 1)
     }
     await delay(350)
+    const box = await screen.boundingBox()
+    if (box.width !== result.first.css[0] || box.height !== result.first.css[1]) throw new Error('grid moved')
     const first = host().callbacks.length
     await page.keyboard.down('Meta')
     try {
@@ -127,7 +133,8 @@ async function observe(page) {
     }
     await delay(500)
     const state = host()
-    result.actions.push({label, column, revisit, provider: state.provider, first, end: state.callbacks.length})
+    result.actions.push({label, column, revisit, provider: state.provider, first, end: state.callbacks.length,
+      offered, offers: state.offers.length, elapsed_ms: Math.round(performance.now() - start)})
   }
   await click('left', 0)
   await click('right', 6)
@@ -137,6 +144,11 @@ async function observe(page) {
   await click('return', 3)
   await click('left-again', 0)
   await click('right-again', 6)
+  await target(1, 3)
+  await click('confirmed', 3)
+  await target(1, 3)
+  await command('dispose')
+  await click('plain', 3)
   await target(1, 3)
   await command('resize')
   await until('widget resized', async () => Math.abs((await screen.boundingBox()).width - result.first.css[0]) > 20, 5000)
@@ -158,7 +170,7 @@ async function collect() {
   write('fixture/package.json', JSON.stringify({name:'terminal-pair', publisher:'local', version:'0.0.1',
     engines:{vscode:'^1.100.0'}, activationEvents:['onStartupFinished'], main:'./extension.cjs'}))
   write('fixture/extension.cjs', readFileSync(local('extension.cjs')))
-  write('fixture/settings.json', JSON.stringify({root, python, child:local('child.py')}))
+  write('fixture/settings.json', JSON.stringify({root, python, child:local('child.py'), order}))
   const proc = spawn(app + '/MacOS/Code', [
     '--new-window', '--skip-welcome', '--skip-release-notes', '--disable-workspace-trust',
     '--user-data-dir=' + profile, '--extensions-dir=' + root + '/extensions',
@@ -197,7 +209,7 @@ async function collect() {
     }
     if (browser?.isConnected()) {
       const control = await browser.newBrowserCDPSession()
-      await control.send('Browser.close').catch(() => {})
+      await control.send('Browser.close').catch(error => { result.browserClose = error.name })
       await browser.close()
     }
     if (!await Promise.race([exit, delay(3000, null, {ref:false})])) proc.kill('SIGTERM')
