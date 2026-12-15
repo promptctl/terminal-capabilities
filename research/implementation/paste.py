@@ -34,6 +34,7 @@ def supervise(node, case, slave, barrier):
             foreground = os.tcgetpgrp(slave) == os.getpgid(picker.pid)
             print(picker.pid, flush=True, file=sys.stderr)
             try:
+                # [LAW:no-silent-failure] A missed fixture deadline aborts the trial. It gives no mode result.
                 _, metadata = picker.communicate(timeout=5)
             except subprocess.TimeoutExpired:
                 picker.kill()

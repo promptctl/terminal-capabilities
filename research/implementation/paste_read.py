@@ -47,7 +47,7 @@ def read(record):
         next_paste = row["next"]["data"]
         expected_paste = BRACKET.format("A\x01B") if initial else "A\x01B"
         results.append(dict(case=case, initial=initial, result=result.hex(), flags_same=row["unchanged"],
-                            selected=result == (b"bravo\n" if app["result"] == "accept" else b""),
+                            output_matches=result == (b"bravo\n" if app["result"] == "accept" else b""),
                             tail=bytes.fromhex(row["tail"]).hex(), next_paste=next_paste.encode().hex(),
                             mode_same=row["next"]["enabled"] is initial, paste_same=next_paste == expected_paste,
                             result_status=app["result"], restoration_error=app.get("restoreError")))

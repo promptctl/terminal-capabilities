@@ -16,6 +16,7 @@ class StyleReaderTest(unittest.TestCase):
     def test_link_and_style_evidence_are_separate(self):
         observed = read(self.record)
         self.assertEqual(observed["activations"], [[TARGET]] * 5)
+        self.assertEqual(observed["exact_hits"], 5)
         pixels = observed["changed_pixels_by_scanline"]
         self.assertEqual(set(pixels["SS"]), {22, 23})
         self.assertEqual(set(pixels["DD"]), {22, 23})
@@ -30,6 +31,7 @@ class StyleReaderTest(unittest.TestCase):
         effect["pixels"] = self.rows[2]["pixels"]
         observed = read(self.record)
         self.assertEqual(observed["activations"][0], ["https://example.org/changed"])
+        self.assertEqual(observed["exact_hits"], 4)
         self.assertEqual(observed["cells"][3][0], 1)
         self.assertEqual(observed["changed_pixels_by_scanline"]["SS"], {})
 

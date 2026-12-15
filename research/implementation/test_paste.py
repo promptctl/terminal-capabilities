@@ -11,7 +11,7 @@ class Picker(unittest.TestCase):
 
     def test_faults_are_independent(self):
         rows = read(self.record)
-        self.assertTrue(all(r["selected"] and r["flags_same"] for r in rows))
+        self.assertTrue(all(r["output_matches"] and r["flags_same"] for r in rows))
         self.assertEqual([r["case"] for r in rows if not r["paste_same"]], ["restore", "write-restore"])
         self.assertEqual(rows[-1]["result_status"], rows[-1]["restoration_error"])
 
@@ -21,7 +21,7 @@ class Picker(unittest.TestCase):
         row["result_pipe"] = b"alpha\n".hex()
         result = read(self.record)[0]
         self.assertFalse(result["paste_same"])
-        self.assertFalse(result["selected"])
+        self.assertFalse(result["output_matches"])
         self.assertTrue(result["mode_same"])
 
     def test_unpaired_control_fails(self):

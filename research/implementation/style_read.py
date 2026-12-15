@@ -76,6 +76,7 @@ def read(record):
         return counts
 
     return {"cells": effect["cells"], "activations": effect["clicks"][1:6],
+            "exact_hits": sum(hits == [TARGET] for hits in effect["clicks"][1:6]),
             "changed_pixels_by_scanline": {LABEL[a:b]: changes(a, b)
                                            for a, b in [(0, 1), (1, 3), (3, 5), (5, 7), (7, 8), (13, 17)]}}
 
