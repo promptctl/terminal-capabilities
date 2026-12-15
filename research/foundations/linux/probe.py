@@ -68,13 +68,18 @@ def termios_summary(fd):
         value = termios.tcgetattr(fd)
     except (OSError, termios.error):
         return None
+    def control(index):
+        # tcgetattr exposes these as single bytes in canonical mode and ints in raw mode.
+        item = value[6][index]
+        return item if isinstance(item, int) else ord(item)
+
     lflag = value[3]
     return {
         "icanon": bool(lflag & termios.ICANON),
         "echo": bool(lflag & termios.ECHO),
         "isig": bool(lflag & termios.ISIG),
-        "vmin": value[6][termios.VMIN],
-        "vtime": value[6][termios.VTIME],
+        "vmin": control(termios.VMIN),
+        "vtime": control(termios.VTIME),
     }
 
 
