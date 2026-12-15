@@ -11,7 +11,7 @@ import {digest} from '../chrome.mjs'
 const guest = fileURLToPath(new URL('guest.py', import.meta.url))
 const hosts = process.argv.slice(2)
 const child = [process.env.PYTHON, '-I', guest]
-const output = {question: 'Q13.1', method: 'M13.5c', utc: new Date().toISOString(),
+const output = {question: 'Q13.1', method: 'M13.5d', utc: new Date().toISOString(),
   recorder_sha256: digest(new URL(import.meta.url)), guest_sha256: digest(guest),
   system: process.platform, arch: process.arch, node: process.version, hosts: {}}
 
@@ -34,8 +34,17 @@ async function observe(page, root, result, resize) {
     await until(() => 'reply' in read(), 'guest did not observe input')
     async function sample() {
       const box = await screen.boundingBox()
-      const marker = await page.locator('.xterm-rows').evaluateAll(nodes =>
-        nodes.some(node => node.textContent.includes('HOST-CONTROL')))
+      const marker = await page.evaluate(async bytes => {
+        const img = await createImageBitmap(new Blob([new Uint8Array(bytes)], {type: 'image/png'}))
+        const canvas = new OffscreenCanvas(img.width, img.height).getContext('2d')
+        canvas.drawImage(img, 0, 0)
+        const {data} = canvas.getImageData(0, 0, img.width, img.height)
+        let count = 0
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i+1] - data[i] > 130 && data[i+1] - data[i+2] > 100) count++
+        }
+        return count
+      }, [...await screen.screenshot({timeout: 3000})])
       return {widget: [box.width, box.height], child: read().sizes.at(-1)[1], marker}
     }
     result.before = await sample()
@@ -101,8 +110,17 @@ async function code(root, env, result) {
     args: ['--user-data-dir=' + root + '/profile', '--extensions-dir=' + root + '/extensions',
       '--disable-extensions', '--skip-welcome', '--skip-release-notes', '--new-window'], timeout: 18000})
   try {
-    const page = await instance.firstWindow({timeout: 12000})
-    await page.waitForSelector('.monaco-workbench', {timeout: 12000})
+    let page
+    await until(async () => {
+      for (const win of instance.windows()) {
+        if (await win.locator('.monaco-workbench').count()) {
+          page = win
+          return true
+        }
+      }
+      return false
+    }, 'editor did not appear')
+    await page.bringToFront()
     await page.keyboard.press('Control+Backquote')
     await observe(page, root, result, () => instance.evaluate(({BrowserWindow}) => {
       const win = BrowserWindow.getAllWindows().find(w => w.isVisible())
@@ -110,8 +128,10 @@ async function code(root, env, result) {
       win.setSize(width > 980 ? 870 : 1120, height)
     }))
   } finally {
-    await instance.close()
-    result.shutdown = true
+    const proc = instance.process()
+    const stopped = once(proc, 'exit')
+    await instance.evaluate(({app}) => app.exit(0)).catch(() => {})
+    result.shutdown = await stopped
   }
 }
 

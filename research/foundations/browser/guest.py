@@ -32,7 +32,7 @@ result = dict(tty=[os.isatty(i) for i in range(3)], foreground=os.getpgrp() == o
 try:
     tty.setraw(0)
     frame = b"\x1b[2J\x1b[H[\x1b]8;;https://example.org/study\x1b\\there\x1b]8;;\x1b\\] HOST-CONTROL"
-    os.write(1, frame)
+    os.write(1, frame + b"\x1b[48;2;16;197;55m        \x1b[0m")
     start = time.monotonic_ns()
     while (time.monotonic_ns() - start) < 30_000_000_000:
         if (root / "end").exists():
