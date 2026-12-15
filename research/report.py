@@ -70,6 +70,16 @@ INDEX = {
     "F73": (["Q14.1"], ["E69", "E69b"], "Recover only the changed surface"),
     "F74": (["Q14.1"], ["E70"], "Distinguish text cursor recovery from pointer recovery"),
     "F75": (["Q15.1"], ["E71"], "Preserve shell ownership, status and disclosure boundaries"),
+    "F65": (["Q17.1"], ["E61d", "E61g", "E61j"], "Check host keys, public callbacks and the actual application slave"),
+    "F66": (["Q17.1"], ["E62d"], "Observe encoding, tracking and units independently after resize"),
+    "F68": (["Q20.1"], ["E64"], "Preserve machine output and diagnosis through a real logger"),
+    "F69": (["Q06.1", "Q14.1"], ["E65", "E65b", "E65c"], "Keep the first frame, input dispatcher and next line independent"),
+    "F70": (["Q08.1"], ["E66", "E66b", "E66c"], "Reassess a changed client at the same size"),
+    "F76": (["Q10.1"], ["E72"], "Require visible Sixel support past the relay"),
+    "F77": (["Q10.1"], ["E73d"], "Distinguish quiet image placement from rejection"),
+    "F78": (["Q10.1"], ["E74"], "Check inline string size and receiver assembly"),
+    "F79": (["Q11.1"], ["E75"], "Separate tmux policy, capability, wrapping and provider"),
+    "F80": (["Q11.1"], ["E76"], "Do not infer a read grant from a copy or empty response"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16"}

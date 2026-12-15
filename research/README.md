@@ -253,3 +253,5 @@ The [package boundary](implementation/A1.md), [scoped observations](implementati
 [C3 interactive callers](implementation/C3.md) pair resized grids, screen transitions and independent frame scheduling with keyboard, mouse, focus and paste handoffs.
 
 [C3 interaction](implementation/C3.md) separates the grid, screen, synchronized paint and input handoff. [C6 host effects](implementation/C6.md) checks recovery, notifications and shell navigation. [C8 adoption](implementation/C8.md) follows each installed caller to the next reader.
+
+[C5 previews](implementation/C5.md) compares Sixel, Kitty and inline transport with independent pixels. [C7 selections](implementation/C7.md) checks tmux policy and isolated clipboard grants without using desktop data.

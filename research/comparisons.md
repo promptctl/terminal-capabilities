@@ -352,3 +352,15 @@ Observe [Ink's actual slave PTY](implementation/key-events.md) through suspensio
 ## Q17.1 · M17.2c
 
 [Hold the parent session](implementation/key-events.md) through the Ink child exit to avoid descriptor revocation.
+
+## Q10.1 · M10.3b
+
+[Require startup calibration](implementation/kitty-scroll.md) before sampling a tile.
+
+## Q10.1 · M10.3c
+
+[Alternate a witness cell](implementation/kitty-scroll.md) to detect stale frames.
+
+## Q10.1 · M10.3d
+
+[Compare the private renderer and desktop captures](implementation/kitty-scroll.md) on the same controlled window.

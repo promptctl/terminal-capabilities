@@ -404,3 +404,43 @@ In [E63](evidence/E63.json) the browser widget emitted focus-out as soon as repo
 ## F75
 
 [E71](evidence/E71.json) recovered status 7 in both integrated widget protocols. Missing status stayed unknown. A duplicate added a navigation stop and a nested consumer removed the outer marks. Compare [Zsh placement and pane effects](implementation/lifecycle.md).
+
+## F65
+
+[E61d](evidence/E61d.json) delivered direct Ctrl+C press and release. Filtering the release removed its callback. [E61g](evidence/E61g.json) shows a legacy drop in tmux. [E61j](evidence/E61j.json) restored the Ink slave on both replays but sent cursor cleanup to stderr. [Scope and failed controls](implementation/key-events.md) exclude physical keyboard inferences.
+
+## F66
+
+In [E62d](evidence/E62d.json) tmux converted one SGR stream to legacy bytes. Direct 1016 reported pixels while the pane reported cells. [The reader](implementation/mouse.md) checked gestures, keyboard input, resize and cleanup on 13 paths.
+
+## F68
+
+[E64](evidence/E64.json) produced one complete JSON document in every trial. The shared writer retained the error inside the document. [All twelve commands](implementation/C8.md) had no stream access through the first answer.
+
+## F69
+
+[E65](evidence/E65.json) coalesced eligible inquiries and kept the paste intact. The late CPR in [E65b](evidence/E65b.json) reached the next reader. [E65c](evidence/E65c.json) changed the next paste after failed restoration. See [host responsibilities](implementation/C8.md).
+
+## F70
+
+[E66](evidence/E66.json) replaced one client without applying an old answer. [E66b](evidence/E66b.json) measured real shared and individual paths. [E66c](evidence/E66c.json) activated only the linked labels. [Return attribution](implementation/C8.md) remained ambiguous.
+
+## F76
+
+[E72](evidence/E72.json) returned the same DA1 feature on displayed and dropped images. [Disabling scrolling](implementation/C5.md) changed placement and which repaint restored the picture.
+
+## F77
+
+[E73d](evidence/E73d.json) scrolled the same tile and removed it with and without acknowledgement. [Two calibrated observers](implementation/kitty-scroll.md) agreed on the bounds, with different pixel counts.
+
+## F78
+
+[E74](evidence/E74.json) measured a 128-byte relay passing the parts while blocking the single request. [Reassembly](implementation/C5.md) was independently necessary for display on this widget. A separate transfer sink counted one file request.
+
+## F79
+
+[E75](evidence/E75.json) recorded a tmux copy where the application could not write. [Wrapping](implementation/C7.md) could reach a host even with ordinary application copying off. Denial kept the private provider unchanged.
+
+## F80
+
+[E76](evidence/E76.json) collided on empty OSC 52 replies and distinguished explicit errors in an isolated 5522 model. [Cancellation and directional policy](implementation/C7.md) were exercised without desktop clipboard access.
