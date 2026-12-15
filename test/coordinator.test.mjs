@@ -228,3 +228,17 @@ test('registration and write errors preserve the phase without exposing raw host
     h.clean()
   }
 })
+
+test('The default 200 ms boundary holds even before a delayed scheduler callback', async () => {
+  for (const elapsed of [199, 200, 201]) {
+    const h = fixture(true)
+    const pending = h.coordinator.probe(keyboard)
+    h.advance(elapsed, false)
+    h.send(flags)
+    const outcome = await pending
+    assert.equal(outcome.kind, elapsed < 200 ? 'reply' : 'timeout')
+    assert.equal(outcome.possibleLateReply, elapsed >= 200)
+    assert.deepEqual(h.received(), elapsed < 200 ? Buffer.alloc(0) : flags)
+    h.clean()
+  }
+})

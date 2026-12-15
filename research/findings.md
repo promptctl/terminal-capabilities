@@ -8,6 +8,8 @@ Run `python3 -I research/report.py` from the checkout for a comparison and the l
 
 ## F01
 
+The new [E53 pair](evidence/E53.json) on 15 December 2026 reproduced the detached contrast. See [the host comparison](implementation/theme.md).
+
 **A detached tmux 3.8a pane returned its configured background without an attached display.** This is a point observation for [Q01.1](questions.md#q011) under [M01.1](README.md#m011). Two local repetitions agree. Independent replication on another machine remains open.
 
 | Run | UTC start, 13 December 2026 | Default styles | Both styles set to `bg=#123456` |

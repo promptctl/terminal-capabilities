@@ -245,3 +245,5 @@ The [package boundary](implementation/A1.md), [scoped observations](implementati
 [Host-window resizes](implementation/B7.3.md) compare each writer, API report and marked surface on Windows and WSL in [F53](findings.md#f53). Replay with `python3 -IB research/implementation/windows_read.py research/evidence/E48b.json`.
 
 [Installed descriptions](implementation/C1.1.md) separate lookup from delivery in [F54](findings.md#f54). [Endpoint comparisons](implementation/C1.2.md) separate the handle, console mode, bridge and visible grid. Both include offline replay commands.
+
+[C2 live queries](implementation/C2.md) compares named reports with pixels, responder defaults with selected cells, flags with actual input, and grid reports with the next printable character. The timing comparison separates host deadlines, first useful output and calibrated paint.

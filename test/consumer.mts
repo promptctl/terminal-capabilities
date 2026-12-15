@@ -89,13 +89,26 @@ const negotiation = await coordinator.probe({kind: 'keyboard'})
 if (negotiation.kind !== 'reply' || negotiation.reply.kind !== 'keyboard' ||
     negotiation.reply.flags !== 0 || claimFrame) throw Error('Synchronous responder')
 
-import {createSession} from 'terminal-capabilities'
+import {createSession, interpretKeyboard, queryBytes} from 'terminal-capabilities'
 const session = createSession({...target, path: {hops: [{kind: 'unknown'}], end: 'display'}}, coordinator)
 const before = session.snapshot()
 const update = await session.probe({kind: 'keyboard'})
 if (!update.applied || before.read({kind: 'keyboard'}) ||
     update.snapshot.read({kind: 'keyboard'}, 1) || !update.snapshot.read({kind: 'keyboard'})) {
   throw Error('Installed session confused pane and display')
+}
+const mask = interpretKeyboard(negotiation)
+if (mask.kind !== 'flags' || negotiation.timing.sentAt !== 0) throw Error('Installed keyboard')
+const capability = {kind: 'capability', name: 'Smulx'} as const
+if (!queryBytes(capability).length) throw Error('Expected a named request')
+session.inject({...capability, status: 'refused'})
+session.inject({kind: 'colour', selector: 11, rgb: ['1','22','3333']}, 1)
+session.inject({kind: 'cursor', row: 5, column: 81})
+session.invalidate('output')
+const measured = session.snapshot()
+if (measured.read({kind: 'cursor'}) || !measured.read({kind: 'colour', selector: 11}, 1) ||
+    !measured.read(capability) || measured.check('underline.curly').action.kind !== 'fallback') {
+  throw Error('Scope of installed reading')
 }
 session.close()
 
