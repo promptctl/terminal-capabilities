@@ -1,5 +1,5 @@
 import {chromium} from 'playwright-core'
-import {spawn, execFileSync} from 'node:child_process'
+import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {randomUUID} from 'node:crypto'
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
@@ -9,7 +9,7 @@ import {setTimeout as delay} from 'node:timers/promises'
 import {digest} from '../chrome.mjs'
 
 const guest = fileURLToPath(new URL('guest.py', import.meta.url))
-const hosts = process.argv.slice(2)
+const hosts = ['jupyter']
 const child = [process.env.PYTHON, '-I', guest]
 const output = {question: 'Q13.1', method: 'M13.5d', utc: new Date().toISOString(),
   recorder_sha256: digest(new URL(import.meta.url)), guest_sha256: digest(guest),
@@ -33,11 +33,6 @@ async function observe(page, root, result, resize) {
     writeFileSync(root + '/query', '')
     await until(() => 'reply' in read(), 'guest did not observe input')
     async function sample() {
-      if (!await screen.isVisible() && result.widgets) {
-        result.reopened = true
-        await page.keyboard.press('Control+Backquote')
-        await screen.waitFor()
-      }
       const box = await screen.evaluate(el => el.getBoundingClientRect().toJSON())
       const marker = await page.evaluate(async bytes => {
         const img = await createImageBitmap(new Blob([new Uint8Array(bytes)], {type: 'image/png'}))
@@ -99,73 +94,14 @@ async function jupyter(root, env, result) {
   }
 }
 
-async function code(root, env, result) {
-  const app = '/Applications/Visual Studio Code.app/Contents/'
-  result.version = JSON.parse(readFileSync(app + 'Resources/app/package.json')).version
-  const user = root + '/profile/User'
-  mkdirSync(user, {recursive: true})
-  writeFileSync(user + '/settings.json', JSON.stringify({
-    'workbench.startupEditor': 'none', 'workbench.welcomePage.walkthroughs.openOnInstall': false,
-    'terminal.integrated.shellIntegration.enabled': false, 'terminal.integrated.gpuAcceleration': 'off',
-    'terminal.integrated.hideOnStartup': 'never', 'terminal.integrated.enablePersistentSessions': false,
-    'window.confirmBeforeClose': 'never', 'terminal.integrated.confirmOnExit': 'never',
-    'terminal.integrated.profiles.osx': {Study: {path: child[0], args: [...child.slice(1), root]}},
-    'terminal.integrated.defaultProfile.osx': 'Study',
-    'update.mode': 'none', 'telemetry.telemetryLevel': 'off'
-  }))
-  const proc = spawn(app + 'MacOS/Code', [
-    '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
-    '--user-data-dir=' + root + '/profile', '--extensions-dir=' + root + '/extensions',
-    '--disable-extensions', '--skip-welcome', '--skip-release-notes', '--new-window'
-  ], {env, cwd: root, stdio: 'ignore'})
-  const stopped = once(proc, 'exit')
-  let instance
-  try {
-    const path = root + '/profile/DevToolsActivePort'
-    await until(() => existsSync(path), 'missing private window endpoint')
-    const port = Number(readFileSync(path, 'utf8').split('\n')[0])
-    instance = await chromium.connectOverCDP('http://127.0.0.1:' + port, {timeout: 5000})
-    let page
-    await until(async () => {
-      for (const win of instance.contexts()[0].pages()) {
-        if (await win.locator('.monaco-workbench').count()) {
-          page = win
-          return true
-        }
-      }
-      return false
-    }, 'editor did not appear')
-    page.setDefaultTimeout(4000)
-    await page.bringToFront()
-    await page.locator('.monaco-workbench').first().waitFor()
-    await page.locator('.monaco-workbench .part.editor').first().waitFor({timeout: 5000})
-    await delay(2200)
-    await page.keyboard.press('Control+Backquote')
-    await until(() => existsSync(root + '/guest.json'), 'terminal did not start')
-    result.widgets = await page.locator('.xterm-screen').count()
-    await observe(page, root, result, () => page.setViewportSize({width: 910, height: 620}))
-    await page.close()
-  } finally {
-    if (instance) await instance.close()
-    const timer = setTimeout(() => proc.kill('SIGKILL'), 8000)
-    if (proc.exitCode === null && proc.signalCode === null) {
-      execFileSync('osascript', ['-l', 'JavaScript', '-e',
-        "ObjC.import('AppKit'); $.NSRunningApplication.runningApplicationWithProcessIdentifier(" +
-        proc.pid + ").terminate"], {stdio: 'ignore', timeout: 3000})
-    }
-    result.shutdown = await stopped
-    clearTimeout(timer)
-  }
-}
-
 for (const name of hosts) {
   const result = output.hosts[name] = {}
   const root = mkdtempSync('/tmp/terminal-host-')
   const env = {PATH: '/opt/homebrew/bin:/usr/bin:/bin', HOME: root, TMPDIR: root,
     SHELL: '/bin/zsh', ZDOTDIR: root, LANG: 'en_US.UTF-8'}
   try {
-    if (name === 'jupyter') result.version = process.env.LAB_VERSION
-    await ({jupyter, code})[name](root, env, result)
+    result.version = process.env.LAB_VERSION
+    await jupyter(root, env, result)
   } catch (error) {
     result.failure = error.name
     console.error(name, error.name, error.message.split('\n')[0].split('http')[0].slice(0, 120))
