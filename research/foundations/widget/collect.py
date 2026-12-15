@@ -498,7 +498,7 @@ def collect():
     except BaseException as error:
         record["failure"] = type(error).__name__
         record["failure_detail"] = str(error)
-        failed = HERE.parent / "failed"
+        failed = Path.cwd() / "failed"
         failed.mkdir(exist_ok=True)
         name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "-" + (record["cases"][-1]["id"] if record["cases"] else "setup") + ".json"
         (failed / name).write_text(json.dumps(record, indent=2) + "\n")
@@ -509,17 +509,4 @@ def collect():
 
 
 if __name__ == "__main__":
-    try:
-        result = collect()
-    except BaseException as error:
-        failure = {"question": "Q14.1", "method": "M14.1", "utc": datetime.now(timezone.utc).isoformat(),
-                   "recorder_sha256": sha256(HERE), "failure": type(error).__name__,
-                   "failure_detail": str(error), "synthetic_only": True}
-        failed = HERE.parent / "failed"
-        failed.mkdir(exist_ok=True)
-        (failed / (datetime.now(timezone.utc).strftime("P14a-%Y%m%dT%H%M%S.json"))).write_text(
-            json.dumps(failure, indent=2) + "\n")
-        print(json.dumps(failure, indent=2))
-        raise
-    (HERE.parent / "E30.json").write_text(json.dumps(result, indent=2) + "\n")
-    print(f"Recorded {len(result['cases'])} cases in {HERE.parent / 'E30.json'}")
+    print(json.dumps(collect(), indent=2))

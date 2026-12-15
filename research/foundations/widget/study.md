@@ -49,7 +49,7 @@ python3 -I research/foundations/widget/read.py research/foundations/widget/E30.j
 python3 -B -m unittest discover -s research/foundations/widget
 ```
 
-To collect a new run, use `python3 research/foundations/widget/collect.py`; collection uses only isolated synthetic rows and a temporary home. The reader checks the embedded recorder and engine digests, event ordering, query/report relationship, exact accepted values, paste framing, selection control, termios snapshots, screen/cursor state and process exits. It does not run a terminal or trust the collector's summary.
+To collect a new run, install the locked headless terminal with `npm ci --prefix research/display --ignore-scripts` and use `python3 -I research/foundations/widget/collect.py > fresh.json`; collection uses only isolated synthetic rows and a temporary home. The [original instrument](https://github.com/promptctl/terminal-capabilities/blob/b7c64ac/research/foundations/widget/collect.py) wrote directly to E30. The revised one prints to standard output and retains failed captures in the current directory. The reader checks the embedded recorder and engine digests, event ordering, query/report relationship, accepted byte encoding, paste framing, selection control, termios snapshots, screen/cursor state and process exits. It compares the raw termios snapshots and reports any well-formed accepted value. The pre-exit and pre-reset labels point to one sample. No second post-reset observation is available.
 
 ### Failed controls and setup attempts
 

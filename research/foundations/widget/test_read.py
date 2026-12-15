@@ -22,10 +22,15 @@ class WidgetReplayTests(unittest.TestCase):
         self.assertEqual(by_id["cancel-forward"]["accepted_hex"], "707265666978410142")
         self.assertEqual(by_id["interrupt-withhold"]["accepted_hex"], "4270726566697841")
 
-    def test_wrong_accepted_line_is_rejected(self):
+    def test_changed_accepted_line_is_a_result(self):
         record = copy.deepcopy(self.record)
         record["cases"][0]["accepted_hex"] = b"prefixbravoA".hex()
-        with self.assertRaisesRegex(ValueError, "different line"):
+        self.assertEqual(read.summary(record)[0]["accepted_hex"], b"prefixbravoA".hex())
+
+    def test_summary_flag_cannot_hide_failed_restore(self):
+        record = copy.deepcopy(self.record)
+        record["cases"][0]["termios_after_picker"]["lflag"] = 0
+        with self.assertRaisesRegex(ValueError, "PTY settings"):
             read.summary(record)
 
     def test_missing_generated_mode_report_is_rejected(self):

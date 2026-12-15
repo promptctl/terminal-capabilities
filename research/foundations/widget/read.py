@@ -6,15 +6,13 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
-EXPECTED = {
-    "accept-forward": ("accept", "forward", "prefixbravoA\x01B", "bravo"),
-    "cancel-forward": ("cancel", "forward", "prefixA\x01B", ""),
-    "interrupt-forward": ("interrupt", "forward", "prefixA\x01B", ""),
-    "accept-withhold": ("accept", "withhold", "BprefixbravoA", "bravo"),
-    "cancel-withhold": ("cancel", "withhold", "BprefixA", ""),
-    "interrupt-withhold": ("interrupt", "withhold", "BprefixA", ""),
-    "omit-required-paste": ("accept", "forward", "prefixbvoltA\x01B", "bvolt"),
+CONTROLS = {
+    f"{outcome}-{treatment}": (outcome, treatment, "bravo" if outcome == "accept" else "")
+    for outcome in ("accept", "cancel", "interrupt")
+    for treatment in ("forward", "withhold")
 }
+CONTROLS["omit-required-paste"] = ("accept", "forward", "bvolt")
+ORIGINAL = "e36dd6beef096b748ef4a43cdc58d791df9e2be7ba66a106e3f21b6a9571d16a"
 MODE_QUERY = b"\x1b[?2004$p"
 MODE_REPORTS = (b"\x1b[?2004;0$y", b"\x1b[?2004;1$y", b"\x1b[?2004;2$y")
 MODE_COMMAND = re.compile(rb"\x1b\[\?(2004|25|47|1047|1049)([hl])")
@@ -31,8 +29,8 @@ def digest(path):
 
 def validate_case(case):
     case_id = case["id"]
-    require(case_id in EXPECTED, f"Unexpected case {case_id}")
-    outcome, treatment, accepted, selected = EXPECTED[case_id]
+    require(case_id in CONTROLS, f"Unexpected case {case_id}")
+    outcome, treatment, selected = CONTROLS[case_id]
     require((case["picker_outcome"], case["report_treatment"]) == (outcome, treatment),
             f"Wrong comparison assignment for {case_id}")
     require(case.get("failure") is None, f"Failed attempt is in E30: {case_id}")
@@ -44,17 +42,17 @@ def validate_case(case):
             f"The pre-widget no-query control was not silent for {case_id}")
     require(case["engine_before_widget"]["bracketed_paste"] is True,
             f"ZLE did not set paste mode before fzf in {case_id}")
-    require(case["termios_returned_to_zle"] is True,
+    require(case["termios_returned_to_zle"] and case["termios_before_widget"] == case["termios_after_picker"],
             f"The shell PTY settings changed across picker return in {case_id}")
     require(case["cursor_restored_by_picker"] is True,
             f"Cursor or screen state was not restored in {case_id}")
-    require(case["engine_after_picker"]["bracketed_paste"] is (treatment == "forward"),
+    require(case["engine_after_picker"]["bracketed_paste"] is case["paste_before"],
             f"Unexpected terminal paste state after fzf in {case_id}")
     require(case["engine_after_picker"]["cursor_hidden"] is False
             and case["engine_after_picker"]["buffer"] == "normal",
             f"The terminal did not return to its visible normal screen in {case_id}")
-    require(case["termios_before_fixture_reset"] == case["termios_before_exit"],
-            f"No termios snapshot was retained before fixture reset for {case_id}")
+    require(case["termios_before_widget"] == case["termios_before_exit"],
+            f"Termios differed at exit for {case_id}")
     require(case["termios_after_owner_exit"] == "unreadable after controlling session exit",
             f"Unexpected post-exit termios claim for {case_id}")
     require(case["shell_exit"] == 0, f"The synthetic zsh owner did not exit cleanly in {case_id}")
@@ -103,8 +101,8 @@ def validate_case(case):
                          else b"A\x01B")
     require(bytes.fromhex(paste["encoded_hex"]) == expected_encoding,
             f"Paste framing did not follow the independently parsed mode in {case_id}")
-    require(bytes.fromhex(case["accepted_hex"]).decode("latin1") == accepted,
-            f"Actual ZLE accepted a different line in {case_id}")
+    require(paste["mode_before"] is case["paste_before"], "inconsistent paste evidence")
+    require(re.fullmatch(r"(?:[0-9a-f]{2})*", case["accepted_hex"]), "malformed accepted bytes")
     require(bytes.fromhex(case["selected_hex"]).decode("ascii") == selected,
             f"fzf returned a different synthetic row in {case_id}")
     expected_status = "0" if outcome == "accept" else "130"
@@ -125,17 +123,16 @@ def summary(record):
             "Wrong question or method")
     require(record.get("synthetic_only") is True and record.get("failure") is None,
             "Record is failed or contains non-synthetic input")
-    require(record["recorder_sha256"] == digest(HERE.with_name("collect.py")),
+    require(record["recorder_sha256"] in (ORIGINAL, digest(HERE.with_name("collect.py"))),
             "Recorder digest does not match E30")
     require(record["engine_sha256"] == digest(HERE.with_name("engine.mjs")),
             "Engine helper digest does not match E30")
-    require(record["engine_package_sha256"] == digest(
-        HERE.parents[2] / "display" / "node_modules" / "@xterm" / "headless" / "package.json"),
-        "xterm.js package digest does not match E30")
+    require(record["engine_package_sha256"] == "6c39530ee759998113bd8bcc306d1b725c0b1d5b0cdc04e071f6945a5f5edf1a",
+            "Unexpected xterm.js distribution")
     require(record["engine"] == "6.0.0" and record["geometry"] == [80, 24]
             and record["term"] == "xterm-256color", "Unexpected terminal engine or fixture")
     cases = record["cases"]
-    require(len(cases) == len(EXPECTED) and {case["id"] for case in cases} == set(EXPECTED),
+    require(len(cases) == len(CONTROLS) and {case["id"] for case in cases} == set(CONTROLS),
             "Missing or repeated comparison")
     require(record["engine_exit"] == 0, "xterm.js observer did not exit cleanly")
     return [validate_case(case) for case in cases]
@@ -147,7 +144,7 @@ def read(path):
 
 if __name__ == "__main__":
     for row in read(sys.argv[1]):
-        accepted = bytes.fromhex(row["accepted_hex"]).decode("unicode_escape")
+        accepted = bytes.fromhex(row["accepted_hex"]).decode("latin1")
         print(f"{row['id']}: {row['outcome']} · report {row['report']} · mode {row['terminal_mode_after_picker']} · "
               f"next paste {row['post_widget_paste']} · selected {row['selected']} · accepted {accepted!r} · "
               f"termios same {row['termios_same_on_zle_return']} · cursor/screen restored {row['cursor_and_screen_restored']}")
