@@ -304,3 +304,23 @@ Use [matched browser selections](implementation/C4.md#c44--m092) and the text co
 ## Q08.1 · M08.5
 
 [Observed labels and browser callbacks](implementation/activation.md) test activation independently at the cells emitted by each client.
+
+## Q12.1 · M12.2
+
+[Progress surface and competing handlers](implementation/C6.md) test the complete lifecycle and count alerts even on clear.
+
+## Q12.2 · M12.3
+
+[In-page attention controls](implementation/C6.md) compare presentation, identifiers, actions, lost responses and dismissal.
+
+## Q14.1 · M14.4
+
+[Title recovery](implementation/C6.md) pairs the shell and pane with the tab and window observations.
+
+## Q14.1 · M14.5
+
+[Cursor and pointer](implementation/C6.md) compare independent visible changes through focus, nesting and an interrupted update.
+
+## Q15.1 · M15.2
+
+[Shell navigation](implementation/C6.md) contrasts direct, duplicate and consumed boundaries with explicit and omitted statuses.

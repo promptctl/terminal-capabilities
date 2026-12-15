@@ -146,3 +146,11 @@ if (readGeometry(attached).supplied.widget?.cells?.columns !== 80 ||
     readGeometry(attached).reported.pixels || planMode(attached, 2026).action.kind !== 'pair' ||
     planScreen(attached.input, 'cursor.hide').action.kind !== 'fallback') throw Error('Mode or screen evidence')
 application.close()
+
+import {planAppearance, planAttention, planLifecycle, planProgress} from 'terminal-capabilities'
+if (planAppearance(input, 'cursor.shape').action.kind !== 'skip' ||
+    planProgress(input).action.kind !== 'in-band' ||
+    planAttention(input, {protocol: 99, recipients: 1}).action.kind !== 'skip' ||
+    planLifecycle(input, {protocol: 633, owner: 'ordinary', emitter: 'unknown'}).marks.action.kind !== 'skip') {
+  throw Error('Unsupported host effects')
+}

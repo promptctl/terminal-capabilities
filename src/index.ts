@@ -42,3 +42,8 @@ export type {WindowMeasure} from './replies.js'
 export {planMode, planScreen} from './interaction.js'
 export type {InteractionMode} from './interaction.js'
 export type {ScreenOperation} from './operations.js'
+
+export {planLifecycle} from './lifecycle.js'
+export type {LifecycleRequest} from './lifecycle.js'
+export {planProgress, planAttention, planAppearance} from './surfaces.js'
+export type {AttentionRequest, Surface, SavedAppearance} from './surfaces.js'

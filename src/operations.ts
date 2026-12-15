@@ -21,5 +21,9 @@ export function operations() {
     'frame.open', 'frame.close', 'frame.paint', 'paste.enable', 'paste.disable', 'paste.event',
     'focus.enable', 'focus.disable', 'focus.event',
     'colour.basic', 'colour.indexed', 'colour.rgb', 'text.decode', 'text.glyph', 'text.shaping',
-    'text.bidi', 'text.selection', 'text.copy'] as const
+    'text.bidi', 'text.selection', 'text.copy', 'shell.133', 'shell.633', 'shell.cwd',
+    'progress.update', 'progress.clear', 'notice.9', 'notice.99', 'notice.777', 'notice.bell',
+    'notice.action', 'notice.close', 'title.set', 'title.push', 'title.pop', 'title.reset',
+    'tab.colour', 'badge', 'session.status', 'cursor.shape', 'cursor.colour', 'cursor.reset',
+    'pointer.set', 'pointer.push', 'pointer.pop', 'pointer.reset'] as const
 }

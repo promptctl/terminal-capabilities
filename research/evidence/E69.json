@@ -1,0 +1,223 @@
+{
+  "question": "Q14.1",
+  "method": "M14.4",
+  "utc": "2026-12-15T21:26:15.190Z",
+  "recorder_sha256": "64a380d1eea5a03e993eaecd681375925e55645c1901bbfb05bc572975df0886",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.59",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "cases": [
+    {
+      "pop": true,
+      "rows": [
+        {
+          "name": "initial",
+          "bytes": "\u001b]2;custom\u0007\u001b]6;1;bg;red;brightness;40\u0007\u001b]1337;SetBadgeFormat=QQ==\u0007\u001b]1337;SetUserVar=status=cmVhZHk=\u0007",
+          "ms": 30.900000005960464,
+          "titleEvents": [
+            "custom"
+          ],
+          "tab": "custom",
+          "colour": "rgb(40, 0, 0)",
+          "badge": "A",
+          "status": "ready",
+          "text": "X",
+          "window": "custom"
+        },
+        {
+          "name": "push",
+          "bytes": "\u001b[22;2t",
+          "ms": 30,
+          "titleEvents": [],
+          "tab": "custom",
+          "colour": "rgb(40, 0, 0)",
+          "badge": "A",
+          "status": "ready",
+          "text": "XX",
+          "window": "custom"
+        },
+        {
+          "name": "preview",
+          "bytes": "\u001b]2;preview\u0007\u001b]6;1;bg;red;brightness;140\u0007\u001b]1337;SetBadgeFormat=Qg==\u0007\u001b]1337;SetUserVar=status=YnVzeQ==\u0007",
+          "ms": 32.69999998807907,
+          "titleEvents": [
+            "preview"
+          ],
+          "tab": "preview",
+          "colour": "rgb(140, 0, 0)",
+          "badge": "B",
+          "status": "busy",
+          "text": "XXX",
+          "window": "preview"
+        },
+        {
+          "name": "shell",
+          "bytes": "\u001b]2;shell\u0007",
+          "ms": 32,
+          "titleEvents": [
+            "shell"
+          ],
+          "tab": "shell",
+          "colour": "rgb(140, 0, 0)",
+          "badge": "B",
+          "status": "busy",
+          "text": "XXXX",
+          "window": "shell"
+        },
+        {
+          "name": "pop",
+          "bytes": "\u001b[23;2t",
+          "ms": 31.19999998807907,
+          "titleEvents": [
+            "custom"
+          ],
+          "tab": "custom",
+          "colour": "rgb(140, 0, 0)",
+          "badge": "B",
+          "status": "busy",
+          "text": "XXXXX",
+          "window": "custom"
+        },
+        {
+          "name": "reset",
+          "bytes": "\u001b]2;\u0007",
+          "ms": 32,
+          "titleEvents": [
+            ""
+          ],
+          "tab": "",
+          "colour": "rgb(140, 0, 0)",
+          "badge": "B",
+          "status": "busy",
+          "text": "XXXXXX",
+          "window": ""
+        },
+        {
+          "name": "restore",
+          "bytes": "\u001b]2;custom\u0007\u001b]6;1;bg;red;brightness;40\u0007\u001b]1337;SetBadgeFormat=QQ==\u0007\u001b]1337;SetUserVar=status=cmVhZHk=\u0007",
+          "ms": 32.30000001192093,
+          "titleEvents": [
+            "custom"
+          ],
+          "tab": "custom",
+          "colour": "rgb(40, 0, 0)",
+          "badge": "A",
+          "status": "ready",
+          "text": "XXXXXXX",
+          "window": "custom"
+        }
+      ],
+      "interrupted": true,
+      "disposed": true
+    },
+    {
+      "pop": false,
+      "rows": [
+        {
+          "name": "initial",
+          "bytes": "\u001b]2;custom\u0007\u001b]6;1;bg;red;brightness;40\u0007\u001b]1337;SetBadgeFormat=QQ==\u0007\u001b]1337;SetUserVar=status=cmVhZHk=\u0007",
+          "ms": 28.600000023841858,
+          "titleEvents": [
+            "custom"
+          ],
+          "tab": "custom",
+          "colour": "rgb(40, 0, 0)",
+          "badge": "A",
+          "status": "ready",
+          "text": "X",
+          "window": "custom"
+        },
+        {
+          "name": "push",
+          "bytes": "\u001b[22;2t",
+          "ms": 32.5,
+          "titleEvents": [],
+          "tab": "custom",
+          "colour": "rgb(40, 0, 0)",
+          "badge": "A",
+          "status": "ready",
+          "text": "XX",
+          "window": "custom"
+        },
+        {
+          "name": "preview",
+          "bytes": "\u001b]2;preview\u0007\u001b]6;1;bg;red;brightness;140\u0007\u001b]1337;SetBadgeFormat=Qg==\u0007\u001b]1337;SetUserVar=status=YnVzeQ==\u0007",
+          "ms": 29.19999998807907,
+          "titleEvents": [
+            "preview"
+          ],
+          "tab": "preview",
+          "colour": "rgb(140, 0, 0)",
+          "badge": "B",
+          "status": "busy",
+          "text": "XXX",
+          "window": "preview"
+        },
+        {
+          "name": "shell",
+          "bytes": "\u001b]2;shell\u0007",
+          "ms": 32.5,
+          "titleEvents": [
+            "shell"
+          ],
+          "tab": "shell",
+          "colour": "rgb(140, 0, 0)",
+          "badge": "B",
+          "status": "busy",
+          "text": "XXXX",
+          "window": "shell"
+        },
+        {
+          "name": "pop",
+          "bytes": "\u001b[23;2t",
+          "ms": 32.19999998807907,
+          "titleEvents": [],
+          "tab": "shell",
+          "colour": "rgb(140, 0, 0)",
+          "badge": "B",
+          "status": "busy",
+          "text": "XXXXX",
+          "window": "shell"
+        },
+        {
+          "name": "reset",
+          "bytes": "\u001b]2;\u0007",
+          "ms": 31.900000005960464,
+          "titleEvents": [
+            ""
+          ],
+          "tab": "",
+          "colour": "rgb(140, 0, 0)",
+          "badge": "B",
+          "status": "busy",
+          "text": "XXXXXX",
+          "window": ""
+        },
+        {
+          "name": "restore",
+          "bytes": "\u001b]2;custom\u0007\u001b]6;1;bg;red;brightness;40\u0007\u001b]1337;SetBadgeFormat=QQ==\u0007\u001b]1337;SetUserVar=status=cmVhZHk=\u0007",
+          "ms": 31.80000001192093,
+          "titleEvents": [
+            "custom"
+          ],
+          "tab": "custom",
+          "colour": "rgb(40, 0, 0)",
+          "badge": "A",
+          "status": "ready",
+          "text": "XXXXXXX",
+          "window": "custom"
+        }
+      ],
+      "interrupted": true,
+      "disposed": true
+    }
+  ],
+  "errors": [],
+  "disconnected": true
+}

@@ -1,0 +1,37 @@
+{
+  "question": "Q14.1",
+  "method": "M14.4",
+  "utc": "2026-12-15T21:26:16.008016+00:00",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "tmux": "tmux 3.8a",
+  "recorder_sha256": "1fc215c25117033d4f365181e320d6563310c91614ecea65eacc3ea9a2a044a5",
+  "rows": [
+    {
+      "label": "custom",
+      "body": "custom\nMARK0",
+      "ns": 35433667,
+      "surface": "custom|window|80"
+    },
+    {
+      "label": "preview",
+      "body": "custom\nMARK0\npreview\nMARK1",
+      "ns": 16341709,
+      "surface": "preview|window|80"
+    },
+    {
+      "label": "shell",
+      "body": "custom\nMARK0\npreview\nMARK1\nshell\nMARK2",
+      "ns": 16226125,
+      "surface": "shell|window|80"
+    },
+    {
+      "label": "custom",
+      "body": "custom\nMARK0\npreview\nMARK1\nshell\nMARK2\ncustom\nMARK3",
+      "ns": 16128042,
+      "surface": "custom|window|80"
+    }
+  ],
+  "gone": true,
+  "removed": true
+}
