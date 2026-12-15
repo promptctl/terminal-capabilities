@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import re
 import select
-import shutil
 import subprocess
 import sys
 import termios
@@ -76,9 +75,11 @@ async def measure(root, app, mode, row, master, slave, transfer):
             await route()
 
     def flags(event):
-        sample = surface.ask(QUERY, FLAGS, .15)
+        sample = surface.ask(QUERY, rb"(?:" + FLAGS + rb")?", .35)
         answer = bytes.fromhex(sample["reply"])
         log(event, answer)
+        if not answer:
+            raise RuntimeError("no flags control at " + event)
         return answer
 
     termios.tcsetwinsize(slave, (24, 80))
@@ -180,6 +181,9 @@ async def local(direction, data):
 
 
 async def study(root, path, row, app):
+    row["warmup"] = surface.ask(b"\x1b[3;7H\x1b[6n", rb"(?:\x1b\[3;7R)?", 1)
+    if not row["warmup"]["reply"]:
+        raise RuntimeError("no cursor control")
     row.update(node=subprocess.check_output(["node", "--version"], text=True).strip(),
                lock=surface.digest(app / "package-lock.json"), fixture=surface.digest(app / "app.mjs"),
                channel_sha256=surface.digest(channel.__file__), cases={})
@@ -206,4 +210,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "--next":
         next_owner()
     else:
-        surface.run("Q17.1", "M17.1", collect, ("direct", "ssh"), timeout=35)
+        surface.run("Q17.1", "M17.1b", collect, ("direct", "ssh"), timeout=35)

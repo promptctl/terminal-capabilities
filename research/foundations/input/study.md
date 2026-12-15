@@ -13,3 +13,7 @@ A response could be produced late by the device, delayed by the relay or read la
 ## M17.1b
 
 The [first startup](failed/entry.json) failed the initial flags grammar before application launch. An empty window and unrecognised input shared a failure label. Check a known cursor position with a full second before starting the trials. Give the flags controls 350 ms, distinguish silence from an unexpected response and start the application interval at launch. Reject a wrong or missing control independently of any application claim.
+
+## M17.1c
+
+[The next pilot](failed/no-display.json) received both controls but the first screenshot had no stripe. Its maximum green minus red was 13, well below the independently calibrated minimum. Require the reference stripe on a blank picker row before starting the program. Sample that startup control for at most four seconds. Retain missing-stripe times, reject wrong geometry and fail on an absent positive. This is a display readiness gate before the comparison. During the application run keep the original fixed observation procedure. The earliest sampled positive bounds the time of display from above.
