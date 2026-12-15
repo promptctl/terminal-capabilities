@@ -14,9 +14,18 @@ const mouse = ['mouse.press', 'mouse.move', 'mouse.drag', 'mouse.release', 'mous
   'mouse.mode.1003.enable', 'mouse.mode.1003.restore',
   'mouse.mode.1006.enable', 'mouse.mode.1006.restore',
   'mouse.mode.1016.enable', 'mouse.mode.1016.restore'] as const
+export const previews = ['image.sixel', 'image.kitty.inline', 'image.kitty.file', 'image.kitty.shared',
+  'image.iterm.single', 'image.iterm.multipart'] as const
+export const kittyFeatures = ['image.kitty.delete', 'image.kitty.animation', 'image.kitty.composition',
+  'image.kitty.placeholders'] as const
+const selections = ['clipboard.52.clipboard.write', 'clipboard.52.primary.write',
+  'clipboard.52.clipboard.read', 'clipboard.52.primary.read', 'clipboard.5522.clipboard.write',
+  'clipboard.5522.primary.write', 'clipboard.5522.clipboard.read', 'clipboard.5522.primary.read'] as const
 export function operations() {
   return ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw',
-    'text', 'cursor.query', 'prompt.mark', 'image', ...attributes, ...palette, ...screen, ...mouse,
+    'text', 'cursor.query', 'prompt.mark', 'image', ...attributes, ...previews, ...selections, ...kittyFeatures,
+    'image.kitty.place', 'image.iterm.cells', 'image.iterm.pixels', 'image.sixel.scroll',
+    ...palette, ...screen, ...mouse,
     'screen.main', 'cursor.restore', 'cursor.show', 'margins.reset', 'wrap.enable',
     'frame.open', 'frame.close', 'frame.paint', 'paste.enable', 'paste.disable', 'paste.event',
     'focus.enable', 'focus.disable', 'focus.event',
