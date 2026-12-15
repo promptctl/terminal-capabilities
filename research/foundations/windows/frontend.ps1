@@ -82,16 +82,26 @@ function Get-FrontendLaunch([hashtable]$App, [string]$Command, [string[]]$Argume
     $child = @($Command) + $Arguments
     switch ($App.name) {
         'windows-terminal' {
-            $launch.category = 'new-window-new-tab'
+            $directory = [System.IO.Path]::GetDirectoryName($App.file)
+            [System.IO.File]::WriteAllText((Join-Path $directory '.portable'), '')
+            $settings = Join-Path $directory 'settings'
+            [System.IO.Directory]::CreateDirectory($settings) | Out-Null
+            Write-JsonFile (Join-Path $settings 'settings.json') @{
+                initialCols = 80; initialRows = 24
+                profiles = @{ defaults = @{ startingDirectory = $directory } }
+            }
+            $launch.category = 'portable-new-window-new-tab'
             $launch.arguments = @('-w','new','new-tab') + $child
         }
         'wezterm' {
             $launch.category = 'private-gui-software-renderer'
-            $launch.arguments = @('--skip-config','--config','front_end="Software"','start','--always-new-process','--') + $child
+            $configPath = Join-Path $App.root 'wezterm.lua'
+            [System.IO.File]::WriteAllText($configPath, "return {front_end='Software',check_for_updates=false}")
+            $launch.arguments = @('--config-file',$configPath,'start','--always-new-process','--') + $child
         }
         'conemu' {
             $launch.category = 'basic-new-process'
-            $launch.arguments = @('-basic','-NoSingle','-NoUpdate','-run') + $child
+            $launch.arguments = @('-basic','-NoSingle','-NoUpdate','-Title',"C8_READY_conemu-$Target",'-run') + $child
         }
         'mintty' {
             if ($Target -ne 'wsl') { return @{ status = 'unavailable'; category = 'wsl-only-control' } }
@@ -112,11 +122,12 @@ function Get-FrontendLaunch([hashtable]$App, [string]$Command, [string[]]$Argume
                 'terminal.integrated.shellIntegration.enabled' = $false
                 'terminal.integrated.hideOnStartup' = 'never'
                 'workbench.startupEditor' = 'terminal'
+                'window.title' = 'C8_READY_vscode-native'
                 'update.mode' = 'none'
                 'telemetry.telemetryLevel' = 'off'
             }
             Write-JsonFile (Join-Path $user 'settings.json') $settings
-            $launch.arguments = @('--user-data-dir',$profilePath,'--disable-extensions','--skip-welcome','--new-window')
+            $launch.arguments = @('--user-data-dir',$profilePath,'--disable-extensions','--new-window')
         }
         default { throw 'Unknown frontend.' }
     }

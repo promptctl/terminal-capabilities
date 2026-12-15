@@ -32,9 +32,6 @@ function Get-RemoteEditorLaunch([hashtable]$App, [string[]]$Arguments) {
         }
         Write-JsonFile (Join-Path $user 'settings.json') $settings
         $profileArguments = @('--user-data-dir',$profilePath,'--extensions-dir',$extensions)
-        $envForCLI = Get-SafeLaunchEnvironment
-        $envForCLI.ELECTRON_RUN_AS_NODE = '1'
-        $cli = Join-Path $App.root 'resources\app\out\cli.js'
         # [LAW:verifiable-goals] Pin the Marketplace payload independently of editor install status.
         $extension.stage = 'marketplace'
         $extension.source = 'https://marketplace.visualstudio.com/_apis/public/gallery/publishers/ms-vscode-remote/vsextensions/remote-wsl/1.104.7/vspackage'
@@ -52,24 +49,23 @@ function Get-RemoteEditorLaunch([hashtable]$App, [string[]]$Arguments) {
         $extension.vsix_sha256 = Get-Sha256 $vsix
         if ($extension.vsix_sha256 -ne '859c5cce8355f262a72b4ce6b28602d2a7a7617d82f64703f3783aba4ae4bd3b') { return $launch }
         $extension.stage = 'install'
-        $install = New-ProcessResult $App.file (@($cli) + $profileArguments + @('--install-extension',$vsix)) 90000 $envForCLI
+        $extract = Join-Path $App.root 'marketplace-payload'
+        $extension.install_method = 'isolated-extensions-directory'
+        $install = New-ProcessResult '7z.exe' @('x','-y',"-o$extract",$vsix,'extension/*') 30000
         $extension.exit_code = $install.exit_code
         $extension.install = $install.status
-        if ($install.exit_code -ne 0) {
-            $extension.error_codes = @([regex]::Matches(($install.stdout + $install.stderr), '\b(?:ERR_[A-Z_]+|E[A-Z]{3,30})\b') | ForEach-Object { $_.Value })
-            return $launch
-        }
+        if ($install.exit_code -ne 0) { return $launch }
         $extension.stage = 'check-installed-extension'
-        $installed = @(Get-ChildItem -LiteralPath $extensions -Directory -Filter "$id-*")
-        if ($installed.Count -ne 1) { return $launch }
-        $manifest = Join-Path $installed[0].FullName 'package.json'
+        $directory = Join-Path $extensions "$id-1.104.7"
+        [System.IO.Directory]::Move((Join-Path $extract 'extension'), $directory)
+        $manifest = Join-Path $directory 'package.json'
         $metadata = Get-JsonFile $manifest
-        if (($metadata.publisher + '.' + $metadata.name) -ne $id) { return $launch }
+        if (($metadata.publisher + '.' + $metadata.name) -ne $id -or $metadata.version -ne '1.104.7') { return $launch }
         $extension.version = $metadata.version
         $extension.manifest_sha256 = Get-Sha256 $manifest
         $extension.stage = 'installed'
         $launch.file = $App.file
-        $launch.arguments = $profileArguments + @('--new-window','--skip-welcome','--folder-uri',"vscode-remote://$authority/tmp/")
+        $launch.arguments = $profileArguments + @('--new-window','--folder-uri',"vscode-remote://$authority/tmp/")
         $launch.category = 'remote-wsl-linux-terminal'
         $launch.status = 'ready'
     } catch {
