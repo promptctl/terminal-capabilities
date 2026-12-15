@@ -113,3 +113,13 @@ On fresh private foreground PTYs with separate input and output pipes, establish
 ### M03.1 amendment after the first pointer control
 
 The first pilot moved outside the widget between frames. Its cleared pixels and empty grid still gave the earlier click target. The plain control failed. Keep that trial separate. Vary pointer travel by visiting another row inside the widget before re-entering row one, so the browser can refresh the hit test. Keep the other stimuli unchanged. Interpret a successful contrast only for the observed pointer path.
+
+## Q06.1 · M06.3
+
+Run an installed CLI and interactive renderer against the same descriptors. Compare paired PTYs, stdout and stderr split in each direction, input from a pipe and a pipe feeding an actual terminal parser. Inspect the complete streams independently at the readers. Supply host declarations separately from intrinsic stream facts. Compare automatic output and explicit link intent on the pipe. No terminal request may reach a pipe or use an unpaired return path. Reject an incorrect descriptor or missing marker.
+
+With one host input loop on a fresh PTY, use a real emulator-generated cursor reply. Release the same reply promptly or only after the host closes its frame and transfers ownership. Send known keys around the exchange and a final NEXT line. Check query bytes and count, ordinary keys in order, duplicate consumers, actual successor bytes, elapsed time, snapshot and reason, possible late reply and cleanup. Capture terminal flags before and after the host. A missed ownership barrier, unverified control, truncated frame or failed fixture invalidates the contrast. Report any changed valid delivery. This observes synthetic schedules and actual reader behaviour, without inferring network latency.
+
+## Q08.1 · M08.3
+
+Compare the installed CLI and interactive snapshot on a direct PTY, Screen and a private tmux pane with one hyperlink-enabled client, then with two simultaneous clients of different features. Use an independent terminal parser on the actual received bytes, verify each client's membership, label, adjacent controls and link scope. Ask the APIs for per-client explanations and common delivery. Measure the fallback separately from a deliberately emitted reference link on the same path. Observe the output from each client independently of the detector. Hold the product-specific setup in the fixture. Record versions, timing, settings, redactions, teardown and any pilot failures. Reject missing clients, incomplete framing, an absent direct positive or failed cleanup. Preserve different valid effects and distinguish grid interpretation from activation.
