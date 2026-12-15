@@ -42,6 +42,7 @@ type Exchange = {
   cancel?: Cleanup
 }
 
+// [LAW:single-enforcer] Planning and the last synchronous check enforce the same host conditions.
 function obstacle(state: Readiness) {
   if (!state.paired) return 'unpaired'
   if (!state.owned) return 'not-owner'
@@ -130,6 +131,7 @@ export function createCoordinator(host: ProbeHost) {
       exchange.phase = 'started'
       return true
     }
+    let failure = 'claim.failed'
     try {
       if (!unclaim) {
         const release = host.claim(offer)
@@ -137,6 +139,7 @@ export function createCoordinator(host: ProbeHost) {
         else release()
       }
       if (!live(exchange)) return
+      failure = 'write.failed'
       const cancel = host.write(query, begin, status => {
         if (status === 'skipped' && exchange.phase === 'queued') {
           settle(exchange, {kind: 'skipped', reason: 'host-declined'})
@@ -147,7 +150,8 @@ export function createCoordinator(host: ProbeHost) {
       if (live(exchange)) exchange.cancel = cancel
       else cancel()
     } catch {
-      settle(exchange, {kind: 'failed', reason: 'host-error'})
+      // [LAW:no-silent-failure] Distinguish registration from delivery without leaking raw host errors.
+      settle(exchange, {kind: 'failed', reason: failure})
     }
   }
 

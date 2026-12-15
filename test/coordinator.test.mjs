@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import {queryBytes} from 'terminal-capabilities'
 import {fixture} from './probe-host.mjs'
 import {record} from './records.mjs'
 
@@ -177,4 +178,53 @@ test('failed host cleanup remains visible without abandoning a second subscriber
     assert.equal(result.cleanupFailed, true)
   }
   h.clean()
+})
+
+test('a synchronous backlog offered during registration preempts the write, preserving the frame', async () => {
+  const h = fixture(false)
+  const attach = h.host.claim
+  h.host.claim = offer => {
+    const release = attach(offer)
+    h.send(flags)
+    return release
+  }
+  assert.equal((await h.coordinator.probe(keyboard)).reason, 'preexisting-reply')
+  assert.deepEqual(h.received(), flags)
+  assert.equal(h.writes.length, 0)
+  h.clean()
+})
+
+test('a partial raw candidate is unresolved input until the host resolves the prefix', async () => {
+  const h = fixture(true, true)
+  const result = h.coordinator.probe(keyboard)
+  h.input.feed(flags.subarray(0, 3))
+  h.release()
+  assert.equal((await result).reason, 'buffered-input')
+  assert.equal(h.writes.length, 0)
+  assert.deepEqual(h.received(), flags.subarray(0, 3))
+  h.clean()
+})
+
+test('E06 • each query owns exactly one request without appending an extra DA1', () => {
+  const cases = record('evidence/E06.json').cases[0].child.probes
+  for (const [name, query] of [['xtversion', {kind: 'version'}], ['da1', {kind: 'attributes'}],
+    ['decrqm_2004', {kind: 'mode', mode: 2004}], ['keyboard_flags', keyboard],
+    ['background', {kind: 'colour', selector: 11}], ['cursor_position', cursor]]) {
+    assert.equal(Buffer.from(queryBytes(query)).toString('hex'),
+      cases.find(c => c.name === name).request_hex.replaceAll(' ', ''))
+  }
+  assert.equal(Buffer.from(queryBytes(image)).toString(), '\x1b_Gi=73,s=1,v=1,a=q,t=d,f=24;AAAA\x1b\\')
+  assert.throws(() => queryBytes({kind: 'mode', mode: 0}))
+})
+
+test('registration and write errors preserve the phase without exposing raw host text', async () => {
+  for (const [method, reason] of [['claim', 'claim.failed'], ['transmit', 'write.failed']]) {
+    const h = fixture(false)
+    h.host[method] = () => { throw Error('private session label') }
+    const result = await h.coordinator.probe(keyboard)
+    assert.equal(result.reason, reason)
+    assert.equal(result.possibleLateReply, method === 'transmit')
+    assert.ok(!JSON.stringify(result).includes('private session label'))
+    h.clean()
+  }
 })
