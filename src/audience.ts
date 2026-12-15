@@ -1,0 +1,110 @@
+import type {Capture, Operation, Support} from './evidence.js'
+import {tracePath, type Forwarder} from './routes.js'
+
+export type Client = Readonly<{
+  input: Capture
+  endpoint: Support
+  channel: 'paired' | 'unpaired' | 'unknown'
+}>
+export type Transmission = Readonly<{
+  operation: Operation
+  payload: Uint8Array
+  reply: 'required' | 'none'
+}>
+
+function gate(layer: Forwarder) {
+  if (layer.kind === 'screen') return layer.enabled === 'unknown' ? 'gate.unknown'
+    : layer.enabled ? 'open' : 'gate.off'
+  switch (layer.setting) {
+    case 'all': return 'open'
+    case 'off': return 'gate.off'
+    case 'unknown': return 'gate.unknown'
+    case 'on': return layer.visible === 'unknown' ? 'visibility.unknown' : layer.visible ? 'open' : 'hidden'
+  }
+}
+
+// [LAW:effects-at-boundaries] Count framing overhead without retaining payloads or producing terminal output.
+function measure(bytes: Uint8Array) {
+  let escapes = 0, terminated = false
+  for (let i = 0; i < bytes.length; ++i) {
+    if (bytes[i] === 27) {
+      escapes++
+      if (bytes[i + 1] === 92) terminated = true
+    }
+    if (bytes[i] === 156) terminated = true
+  }
+  return {length: bytes.length, escapes, terminated}
+}
+
+type Envelope = Readonly<{at: number; kind: Forwarder['kind']; size: number;
+  reason: ReturnType<typeof gate> | 'nested-terminator' | 'size-limit'}>
+
+function forwarding(input: Capture, shape: ReturnType<typeof measure>, operation: Operation) {
+  const {path} = input
+  const steps: Envelope[] = []
+  const result = (reason: string, at?: number) => Object.freeze({reason, at, steps: Object.freeze(steps)})
+  const formatter = input.formatter[operation]
+  if (formatter && formatter !== 'preserve') return result('formatter.' + formatter)
+  if (typeof path !== 'object' || !('hops' in path) || !path.hops.length) return result('no-wrapper')
+  if (path.end !== 'display') return result('endpoint.unknown')
+  let {length, escapes, terminated} = shape
+  // [LAW:domain-language] The nearest layer removes the last envelope applied by the writer.
+  for (let at = path.hops.length - 1; at >= 0; --at) {
+    const hop = path.hops[at]!
+    if (hop.kind !== 'layer' || !hop.forward) return result('wrapper.unknown', at)
+    const layer = hop.forward
+    let reason: Envelope['reason'] = gate(layer)
+    if (layer.kind === 'tmux') {
+      length += 9 + escapes
+      escapes = 2 * escapes + 2
+    } else {
+      if (terminated && reason === 'open') reason = 'nested-terminator'
+      length += 4
+      escapes += 2
+    }
+    if (length > layer.limit && reason === 'open') reason = 'size-limit'
+    if (!Number.isSafeInteger(length)) return result('size-limit', at)
+    steps.push(Object.freeze({at, kind: layer.kind, size: length, reason}))
+    terminated = true
+  }
+  steps.reverse()
+  const failed = steps.find(s => s.reason !== 'open')
+  return failed ? result(failed.reason, failed.at) : result('open')
+}
+
+// [LAW:domain-language] A broadcast needs one representation. Independent per-client successes may differ.
+export function planAudience(request: Transmission, clients: readonly Client[], complete: boolean) {
+  const {operation, payload, reply} = request
+  if (!(payload instanceof Uint8Array) || !payload.length || !['required', 'none'].includes(reply)) {
+    throw new TypeError('Expected nonempty bytes and reply requirement')
+  }
+  const shape = measure(payload)
+  const query = operation === 'cursor.query' || reply === 'required'
+  const routes = clients.map(({input, endpoint, channel}, index) => {
+    const native = tracePath(input, operation)
+    const opaque = forwarding(input, shape, operation)
+    const direct = native.outcome === 'delivered' && native.steps.every(s => s.kind === 'native')
+    const paired = channel === 'paired'
+    const reason = endpoint !== 'supported' ? 'endpoint.' + endpoint
+      : query && !paired ? 'return.unpaired'
+      : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable'
+    return Object.freeze({index, generation: input.scope?.generation, native, opaque, direct, paired, reason})
+  })
+  const audience = Object.freeze(routes)
+  const finish = (action: 'native' | 'wrapped' | 'text' | 'decline', reason: string) =>
+    Object.freeze({action, reason, audience})
+  if (complete !== true || !routes.length) return finish('decline', 'audience.unknown')
+  // [LAW:single-enforcer] E14 has multiple return paths with no sender ID at the pane.
+  if (query && routes.length > 1) return finish('decline', 'return.ambiguous')
+  const failed = routes.find(r => r.reason !== 'eligible')
+  if (!failed) {
+    if (routes.every(r => r.direct)) return finish('native', 'common.native')
+    const signature = routes[0]!.opaque.steps.map(s => s.kind).join('/')
+    if (routes.every(r => r.opaque.reason === 'open' && r.opaque.steps.map(s => s.kind).join('/') === signature)) {
+      return finish('wrapped', 'common.wrapped')
+    }
+  }
+  const plain = !query && routes.every(r => r.native.alternatives.some(a =>
+    a.operation === 'text' && a.outcome === 'delivered'))
+  return finish(plain ? 'text' : 'decline', failed?.reason ?? 'no-common-encoding')
+}

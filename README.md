@@ -94,3 +94,9 @@ const {delivery, advice} = view.explain('hyperlink')
 ```
 
 The style stops at hop 0 and single underline can reach the display. The link reaches the display boundary, where parser support still needs evidence. Declare hops from application to display. Use `{kind: 'unknown'}` for a gap or `end: 'unknown'` for an unidentified tail. Omitted operations on a layer stay unknown. `answered` identifies a known responder, `consumed` stops a mark locally and `wrapped` records a declared image route. Neither delivery nor a rewritten ID proves activation. The [E04 profiles](research/implementation/B1.md) apply only to their recorded builds and settings.
+
+## Plan a broadcast
+
+`planAudience({operation, payload, reply}, clients, complete)` evaluates delivery of a renderer’s bytes. Supply the captured input, endpoint support for this operation and return channel for each client. Set `complete` only for a known membership list. Inspect `audience` in input order for native delivery, wrapper sizes, channel pairing and reasons. A layer's operation-specific `overrides` take precedence over `handles`. Its optional `forward` describes an independent opaque path. The limit applies to the entire envelope in bytes. See [tested examples](test/audience.test.mjs).
+
+Evaluate user intent and permissions before sending. A route does not grant permission. For a display query use `reply: 'required'`. Multiple responders on a shared pane cannot identify themselves by returning the same bytes. A local answer is separate from delivery to the display. After reattachment supply a new membership and generation even if the dimensions are unchanged.

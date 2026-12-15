@@ -3,15 +3,33 @@ import type {Capture, Operation} from './evidence.js'
 const handling = ['native', 'blocked', 'unknown', 'consumed', 'answered', 'wrapped'] as const
 type Handling = typeof handling[number]
 type Declarations = Readonly<Partial<Record<Operation, Handling>>>
+export type Forwarder = Readonly<{limit: number} & (
+  | {kind: 'tmux'; setting: 'off' | 'on' | 'all' | 'unknown'; visible: boolean | 'unknown'}
+  | {kind: 'screen'; enabled: boolean | 'unknown'}
+)>
+
+function copyForwarder(value: Forwarder): Forwarder {
+  const {kind, limit} = value
+  if (!Number.isSafeInteger(limit) || limit < 0) throw new TypeError('Invalid envelope limit')
+  if (kind === 'tmux') {
+    const {setting, visible} = value
+    if (['off', 'on', 'all', 'unknown'].includes(setting) && [true, false, 'unknown'].includes(visible)) {
+      return Object.freeze({kind, limit, setting, visible})
+    }
+  } else if (kind === 'screen' && [true, false, 'unknown'].includes(value.enabled)) {
+    return Object.freeze({kind, limit, enabled: value.enabled})
+  }
+  throw new TypeError('Invalid forwarding declaration')
+}
 // [LAW:domain-language] A profile names the whole recorded setup. A version alone never selects it.
 export type Hop =
   | Readonly<{kind: 'unknown'}>
-  | Readonly<{kind: 'layer'; handles: Declarations}>
+  | Readonly<{kind: 'layer'; handles: Declarations; overrides?: Declarations; forward?: Forwarder}>
   | Readonly<{kind: 'tmux'; version: string; profile: 'E04'; hyperlinks: boolean; usstyle: boolean}>
   | Readonly<{kind: 'screen'; version: string; profile: 'E04'}>
 export type Path = Readonly<{hops: readonly Hop[]; end: 'display' | 'unknown'}>
 export type RouteStep = Readonly<{at: number; kind: Handling | 'transformed'
-  source: 'declaration' | 'F02' | 'F03' | 'endpoint' | 'unknown'
+  source: 'declaration' | 'override' | 'F02' | 'F03' | 'endpoint' | 'unknown'
   effect?: 'single-underline-and-inverse' | 'rewritten-id'}>
 
 export function copyPath(path: Path, operations: readonly Operation[]): Path {
@@ -20,15 +38,20 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
     switch (hop.kind) {
       case 'unknown': return Object.freeze({kind: 'unknown'})
       case 'layer': {
-        const handles: Partial<Record<Operation, Handling>> = {}
-        for (const op of operations) {
-          const value = hop.handles[op]
-          if (value === undefined) continue
-          if (!handling.includes(value) || (value === 'answered' && op !== 'cursor.query') ||
-              (value === 'wrapped' && op !== 'image')) throw new TypeError('Invalid handling for ' + op)
-          handles[op] = value
+        function copyRules(rules: Declarations) {
+          const handles: Partial<Record<Operation, Handling>> = {}
+          for (const op of operations) {
+            const value = rules[op]
+            if (value === undefined) continue
+            if (!handling.includes(value) || (value === 'answered' && op !== 'cursor.query') ||
+                (value === 'wrapped' && op !== 'image')) throw new TypeError('Invalid handling for ' + op)
+            handles[op] = value
+          }
+          return Object.freeze(handles)
         }
-        return Object.freeze({kind: 'layer', handles: Object.freeze(handles)})
+        return Object.freeze({kind: 'layer', handles: copyRules(hop.handles),
+          ...(hop.overrides && {overrides: copyRules(hop.overrides)}),
+          ...(hop.forward && {forward: copyForwarder(hop.forward)})})
       }
       case 'tmux':
       case 'screen': {
@@ -50,7 +73,11 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
 
 // [LAW:one-source-of-truth] These are the F02/F03 first-frame effects, independent of intent.
 function step(hop: Hop, at: number, operation: Operation): RouteStep {
-  if (hop.kind === 'layer') return {at, kind: hop.handles[operation] ?? 'unknown', source: 'declaration'}
+  if (hop.kind === 'layer') {
+    const override = hop.overrides?.[operation]
+    if (override) return {at, kind: override, source: 'override'}
+    return {at, kind: hop.handles[operation] ?? 'unknown', source: 'declaration'}
+  }
   if (hop.kind !== 'unknown' && hop.version !== 'unknown') {
     switch (operation) {
       case 'hyperlink': return hop.kind === 'tmux' && hop.hyperlinks
