@@ -65,6 +65,11 @@ INDEX = {
     "F23": (["Q23.1"], ["E18"], "Frameworks · observe the input hook, host flags and cleanup writers"),
     "F24": (["Q24.1"], ["E19"], "Input readiness · verify echo before requesting a reply"),
     "F25": (["Q25.1"], ["E20"], "Shell integration · observe what the returning editor actually accepts"),
+    "F71": (["Q12.1"], ["E67"], "Require a progress recipient for update and clear"),
+    "F72": (["Q12.2"], ["E68"], "Check presentation, activation return and dismissal separately"),
+    "F73": (["Q14.1"], ["E69", "E69b"], "Recover only the changed surface"),
+    "F74": (["Q14.1"], ["E70"], "Distinguish text cursor recovery from pointer recovery"),
+    "F75": (["Q15.1"], ["E71"], "Preserve shell ownership, status and disclosure boundaries"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16"}

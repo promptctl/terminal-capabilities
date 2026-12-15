@@ -384,3 +384,23 @@ In [E60](evidence/E60.json), both kitty and a tmux pane returned 2026 reset befo
 ## F67
 
 In [E63](evidence/E63.json) the browser widget emitted focus-out as soon as reporting was enabled. Withholding both initial reports and leaving the original settings in place preserved all successor pastes. Filtering the focus events left the measured paste untouched. A reply-shaped substring in plain paste lacks the framing that protects it in bracketed paste. [Interpret it only with the input owner's context](implementation/C3.md).
+
+## F71
+
+[E67](evidence/E67.json) showed one progress bar with zero alerts. The same ten commands added ten alerts with an intercepting OSC 9 handler, even with the progress add-on installed. [Check the actual handler](implementation/C6.md) before sending clear.
+
+## F72
+
+[E68](evidence/E68.json) kept one identified synthetic notice through an update. Activation could be lost while dismissal worked, or dismissal could fail after one delivered activation. A broadcast duplicated the presentation. [The in-page fixture](implementation/C6.md) cannot test native OS permission.
+
+## F73
+
+[E69](evidence/E69.json) restored a title stack while leaving tab colour, badge and status changed. In [E69b](evidence/E69b.json) the pane title changed independently of the window name. [Recovery](implementation/C6.md) needs evidence for each surface.
+
+## F74
+
+[E70](evidence/E70.json) changed cursor shape and colour independently of pointer style. Reset lost the custom colour. [Measured cell pixels and CSS state](implementation/C6.md) cannot establish native pointer painting.
+
+## F75
+
+[E71](evidence/E71.json) recovered status 7 in both integrated widget protocols. Missing status stayed unknown. A duplicate added a navigation stop and a nested consumer removed the outer marks. Compare [Zsh placement and pane effects](implementation/lifecycle.md).
