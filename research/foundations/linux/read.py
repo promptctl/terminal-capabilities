@@ -234,9 +234,10 @@ def main(argv=None):
     record = json.loads(args.evidence.read_bytes())
     summaries = check_record(record, args.evidence)
     for item in summaries:
-        status = "usable" if not item["problems"] else "control-failed"
         if item.get("not_attempted"):
             status = "not attempted"
+        else:
+            status = "usable" if not item.get("problems") else "control-failed"
         print(f"{item['case']}: {status}")
         for problem in item.get("problems", []):
             print(f"  {problem}")

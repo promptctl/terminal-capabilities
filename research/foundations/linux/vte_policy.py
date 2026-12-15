@@ -26,9 +26,7 @@ def pump_until_ready():
 
 
 def text_now(terminal):
-    result = terminal.get_text()
-    if isinstance(result, tuple):
-        result = result[0]
+    result = terminal.get_text_format(Vte.Format.TEXT)
     if isinstance(result, bytes):
         return result.decode("utf-8", "replace")
     return str(result)
@@ -83,6 +81,7 @@ def run_policy(allow, screenshot_path):
     event.motion.y = terminal.get_char_height() * 1.5
     target = terminal.hyperlink_check_event(event)
     link_text = text_now(terminal)
+    html_text = terminal.get_text_format(Vte.Format.HTML) or ""
     visual = screenshot(window, screenshot_path)
 
     terminal.feed(b"\x1b[H\x1b[2J\x1b[1;1HC8_MAIN\r\n")
@@ -91,15 +90,16 @@ def run_policy(allow, screenshot_path):
     alternate = text_now(terminal)
     terminal.feed(b"\x1b[?1049l")
     restored = text_now(terminal)
+    allow_readback = terminal.get_allow_hyperlink()
     window.destroy()
     pump_until_ready()
-    allow_readback = terminal.get_allow_hyperlink()
 
     return {
         "allow_hyperlink_requested": allow,
         "allow_hyperlink_readback": allow_readback,
         "link_target_at_cell": target,
         "link_text_present": "C8LINK" in link_text,
+        "html_link_target_present": TARGET in html_text,
         "mode": {
             "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c",
             "main_before_present": "C8_MAIN" in main_before,
