@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from read import compare
+from read import compare, embedded
 
 
 class Projection(unittest.TestCase):
@@ -53,3 +53,26 @@ class Projection(unittest.TestCase):
         self.data["E20"]["source_sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "source"):
             compare(self.record)
+
+
+class Embedded(unittest.TestCase):
+    def setUp(self):
+        root = Path(__file__).resolve().parents[1]
+        self.widget = json.loads((root / "browser/E26.json").read_bytes())
+        self.provider = json.loads((root / "clipboard/E32.json").read_bytes())
+
+    def test_identical_writer_observations(self):
+        rows = embedded(self.widget, self.provider)
+        self.assertEqual(rows["E32 write"]["possible"], ["updated", "unchanged"])
+        self.assertEqual([c[0]["accepted"] for c in rows["E26 link"]["possible"]], [True, False])
+
+    def test_converging_callbacks_remove_the_contrast(self):
+        for row in self.widget["cases"]:
+            if row["route"] == "direct" and row["active"] is False:
+                row["clicks"][1][1][0]["accepted"] = False
+        self.assertFalse(embedded(self.widget, self.provider)["E26 link"]["separates"])
+
+    def test_missing_provider_control(self):
+        self.provider["results"].pop()
+        with self.assertRaises(ValueError):
+            embedded(self.widget, self.provider)

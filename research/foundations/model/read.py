@@ -3,6 +3,11 @@ import json
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from browser.read import compare as browser_cases
+from clipboard.read import compare as clipboard_cases
+
 
 def require(test, reason):
     if not test:
@@ -171,5 +176,30 @@ def compare(record):
     return comparisons
 
 
+def embedded(browser, clipboard):
+    # Re-run the primary controls before projecting anything away.
+    browser_cases(browser)
+    clipboard_cases(clipboard)
+    handlers = {}
+    for row in browser["cases"]:
+        if row["route"] == "direct" and not row["active"]:
+            col, callbacks = row["clicks"][1]
+            fixed = browser["engine"], row["text"], row["widget"], row["active"], col
+            handlers[row["history"]] = fixed, row["history"], callbacks
+    policies = {}
+    for row in clipboard["results"]:
+        if row["operation"] == "write":
+            fixed = clipboard["engine"], clipboard["addon"], row["operation"], row["responses"]
+            policies[row["policy"]] = fixed, row["policy"], row["provider"]
+    return {
+        "E26 link": contrast(handlers["reuse"], handlers["move"], "widget",
+                             "pointer crossed a row after handler replacement"),
+        "E32 write": contrast(policies["both"], policies["read-only"], "provider", "write grant"),
+    }
+
+
 if __name__ == "__main__":
-    print(json.dumps(compare(json.loads(Path(sys.argv[1]).read_bytes())), indent=2))
+    pairs = compare(json.loads(Path(sys.argv[1]).read_bytes()))
+    if len(sys.argv) > 2:
+        pairs.update(embedded(*(json.loads(Path(p).read_bytes()) for p in sys.argv[2:])))
+    print(json.dumps(pairs, indent=2))
