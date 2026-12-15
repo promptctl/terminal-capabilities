@@ -23,14 +23,16 @@ function Write-JsonFile([string]$Path, [object]$Value) {
 }
 
 if ($ConsoleChild) {
-    $result = [NativeHost]::CaptureCurrentConsole($ConsoleOutput)
+    try { $result = [NativeHost]::CaptureCurrentConsole($ConsoleOutput) }
+    catch { $result = @{ case = 'windows-new-console'; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name; cleanup = @{ status = 'failed' } } }
     Write-JsonFile -Path $ConsoleOutput -Value $result
     if ($result.status -eq 'observed' -and $result.cleanup.status -eq 'completed') { exit 0 }
     exit 1
 }
 
 if ($WindowsConPtyChild) {
-    $result = [NativeHost]::CaptureWindowsConPtyChild($ReadyFile)
+    try { $result = [NativeHost]::CaptureWindowsConPtyChild($ReadyFile) }
+    catch { $result = @{ case = 'windows-child-conpty'; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name; cleanup = @{ status = 'failed' } } }
     Write-JsonFile -Path $ChildOutput -Value $result
     if ($result.status -eq 'observed' -and $result.cleanup.status -eq 'completed') { exit 0 }
     exit 1
@@ -412,13 +414,17 @@ $wslRecord = [ordered]@{
 $distroName = 'C8StudyUbuntu24'
 $distroLocation = Join-Path $resolvedOutput 'wsl-distro'
 $distroInstalled = $false
+$wslStage = 'wsl_executable_check'
 try {
     if (-not (Test-Path -LiteralPath $wslExe)) { throw 'wsl_executable_unavailable' }
+    $wslStage = 'wsl_version'
     $versionResult = New-ProcessResult $wslExe @('--version') 20000
     if ($versionResult.status -ne 'completed' -or $versionResult.exit_code -ne 0) { throw 'wsl_version_unavailable' }
     $wslRecord.wsl.version = (($versionResult.stdout -split "`r?`n" | Where-Object { $_ -match '^(WSL version|Kernel version|WSLg version):' }) -join '; ')
+    $wslStage = 'wsl_status'
     $statusResult = New-ProcessResult $wslExe @('--status') 20000
     $wslRecord.wsl.status_output = if ($statusResult.status -eq 'completed' -and $statusResult.exit_code -eq 0) { 'observed' } else { $statusResult.status }
+    $wslStage = 'existing_distribution_check'
     $listResult = New-ProcessResult $wslExe @('--list', '--quiet') 20000
     if ($listResult.status -ne 'completed' -or $listResult.exit_code -ne 0) { throw 'wsl_list_failed' }
     $existing = @($listResult.stdout -replace "`0", '' -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ })
@@ -427,16 +433,19 @@ try {
     $rootfsName = 'ubuntu-noble-wsl-amd64-24.04lts.rootfs.tar.gz'
     $rootfsBase = 'https://cloud-images.ubuntu.com/wsl/releases/noble/current/'
     $rootfsPath = Join-Path $resolvedOutput $rootfsName
+    $wslStage = 'rootfs_checksum_download'
     $checksumText = (Invoke-WebRequest -Uri ($rootfsBase + 'SHA256SUMS') -TimeoutSec 60).Content
     $checksumLine = ($checksumText -split "`r?`n" | Where-Object { $_ -match [regex]::Escape($rootfsName) } | Select-Object -First 1)
     $checksumPattern = '^([0-9a-fA-F]{64})\s+\*?' + [regex]::Escape($rootfsName) + '$'
     if ($checksumLine -notmatch $checksumPattern) { throw 'wsl_rootfs_checksum_entry_missing' }
     $expectedRootfsHash = $Matches[1].ToLowerInvariant()
+    $wslStage = 'rootfs_download'
     Invoke-WebRequest -Uri ($rootfsBase + $rootfsName) -OutFile $rootfsPath -TimeoutSec 300
     $actualRootfsHash = Get-Sha256 $rootfsPath
     if ($actualRootfsHash -ne $expectedRootfsHash) { throw 'wsl_rootfs_checksum_mismatch' }
     $wslRecord.wsl.install_source = $rootfsBase + $rootfsName
     $wslRecord.wsl.install_digest_sha256 = $actualRootfsHash
+    $wslStage = 'distribution_import'
     $installArgs = @('--import', $distroName, $distroLocation, $rootfsPath, '--version', '2')
     $install = New-ProcessResult $wslExe $installArgs 300000
     if ($install.status -ne 'completed' -or $install.exit_code -ne 0) { throw 'wsl_distribution_install_failed' }
@@ -444,6 +453,7 @@ try {
     Remove-Item -LiteralPath $rootfsPath -Force
     $wslRecord.wsl.distro = $distroName
     $wslRecord.wsl.generation = 'verify_pending'
+    $wslStage = 'generation_verification'
     $verboseList = New-ProcessResult $wslExe @('--list', '--verbose') 20000
     if ($verboseList.status -eq 'completed' -and $verboseList.exit_code -eq 0) {
         $line = ($verboseList.stdout -replace "`0", '' -split "`r?`n" | Where-Object { $_ -match [regex]::Escape($distroName) } | Select-Object -First 1)
@@ -452,6 +462,7 @@ try {
     }
     if ($wslRecord.wsl.generation -ne 2) { throw 'wsl_generation_not_two' }
     $releaseCode = "import platform; from pathlib import Path; d={}; [d.update({k.lower():v.strip().strip(chr(34)) for k,v in [line.partition('=') for line in Path('/etc/os-release').read_text().splitlines()] if v and k in ('ID','VERSION_ID','PRETTY_NAME')})]; print(d.get('id','')+'|'+d.get('version_id','')+'|'+platform.release()+'|'+platform.python_version())"
+    $wslStage = 'ubuntu_release_verification'
     $release = New-ProcessResult $wslExe @('--distribution', $distroName, '--user', 'root', '--exec', 'python3', '-c', $releaseCode) 30000
     if ($release.status -ne 'completed' -or $release.exit_code -ne 0) { throw 'wsl_release_probe_failed' }
     $releaseParts = $release.stdout.Trim().Split('|')
@@ -459,6 +470,7 @@ try {
         $wslRecord.wsl.ubuntu_release = @{ id = $releaseParts[0]; version_id = $releaseParts[1]; kernel = $releaseParts[2]; python = $releaseParts[3] }
     }
     if ($wslRecord.wsl.ubuntu_release.id -ne 'ubuntu' -or $wslRecord.wsl.ubuntu_release.version_id -ne '24.04') { throw 'wsl_distribution_release_mismatch' }
+    $wslStage = 'portable_probe_check'
     $wslRecord.wsl.status = 'observed'
 
     if (-not (Test-Path -LiteralPath $probePath)) { throw 'portable_probe_missing' }
@@ -469,6 +481,7 @@ try {
     $linuxReady = ConvertTo-WslPath $wslReadyWindows
     $wslArguments = @('--distribution', $distroName, '--user', 'root', '--exec', 'python3', '-I', $linuxProbe,
         '--output', $linuxOutput, '--case', 'wsl-conpty', '--input-wait-ms', '5000', '--ready-file', $linuxReady)
+    $wslStage = 'wsl_conpty_probe'
     $wslRecord.host_harness = @{ host = 'promptctl-conpty-synthetic-host/1'; result = [NativeHost]::RunConPty($wslExe, $wslArguments, $repoRoot, 30000); probe = Get-JsonFile $wslOutputWindows }
     $wslRecord.host_harness.status = $wslRecord.host_harness.result.status
     if ($wslRecord.host_harness.probe) {
@@ -477,6 +490,8 @@ try {
     }
 } catch {
     $wslRecord.wsl.failure_type = $_.Exception.GetType().Name
+    $wslRecord.wsl.failure_stage = $wslStage
+    if ($_.Exception.Message -match '^wsl_[a-z0-9_]+$') { $wslRecord.wsl.failure_code = $_.Exception.Message }
     $wslRecord.wsl.status = if ($wslRecord.wsl.status -eq 'not_attempted') { 'failed_setup' } else { 'invalid_control' }
 } finally {
     if ($distroInstalled) {

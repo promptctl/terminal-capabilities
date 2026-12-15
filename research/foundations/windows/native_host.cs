@@ -505,12 +505,13 @@ public static class NativeHost
 
     static IntPtr EnvironmentBlock()
     {
-        string[] names = { "SystemRoot", "WINDIR", "PATH", "TEMP", "TMP", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "PSModulePath" };
+        string[] names = { "APPDATA", "CommonProgramFiles", "CommonProgramFiles(x86)", "ComSpec", "HOMEDRIVE", "HOMEPATH", "LOCALAPPDATA", "NUMBER_OF_PROCESSORS", "OS", "PATH", "PATHEXT", "PROCESSOR_ARCHITECTURE", "PROCESSOR_IDENTIFIER", "PROCESSOR_LEVEL", "PROCESSOR_REVISION", "ProgramData", "ProgramFiles", "ProgramFiles(x86)", "PSHOME", "PSModulePath", "PUBLIC", "SystemDrive", "SystemRoot", "TEMP", "TMP", "USERDOMAIN", "USERPROFILE", "WINDIR" };
         var pairs = new List<string>();
         foreach (string name in names) {
             string value = Environment.GetEnvironmentVariable(name);
             if (value != null) pairs.Add(name + "=" + value);
         }
+        pairs.Sort(StringComparer.OrdinalIgnoreCase);
         return Marshal.StringToHGlobalUni(String.Join("\0", pairs) + "\0");
     }
 
