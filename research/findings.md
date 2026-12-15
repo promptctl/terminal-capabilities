@@ -225,3 +225,11 @@ In [M06.2](comparisons.md#q061--m062), the input owner retained both unresolved 
 ## F47
 
 On ten [foreground PTYs](evidence/E42.json) under [M14.2](comparisons.md#q141--m142), the kernel flags matched at picker entry and return. The next xterm.js paste kept its initial framing after acceptance, cancellation, SIGINT and a failed application write, at both starting modes. Two failed restoration writes left the next paste bracketed despite an initially reset mode. One still returned the selected record. The other reported a failed application write independently. Compare [the returning editor](foundations/widget/study.md) for what an actual shell accepted. [B6](implementation/B6.md) distinguishes these observations.
+
+## F48
+
+In [M06.3](comparisons.md#q061--m063), an installed CLI and an interactive renderer both selected a visible URL. Explicit link intent added five linked cells even on the pipe to a browser terminal. Only the paired PTY received the cursor request. [E43](evidence/E43.json) shows one input listener during the exchange, keys a then b, and zero listeners after transfer. The reply produced by the browser after row three reached the session promptly or, when held past 250 ms, reached the successor in front of NEXT. The key hook was identical. In the [first pilot](failed/E43-startup.json) settings matched at handoff but changed again on process exit. Launching normally and entering raw mode after runtime startup kept the configured settings through exit. Raw launch reproduced the change for all three terminal descriptor contrasts and spared the all-pipe control. [B7](implementation/B7.md) scopes this observation to Node 26 on Darwin.
+
+## F49
+
+[The installed writer](implementation/audience.mjs) ran on real PTYs with [four audiences](evidence/E44.json) under [M08.3](comparisons.md#q081--m083). An independent parser found all five label cells linked directly and with one hyperlink-enabled tmux client. Screen delivered text. With two tmux clients the common choice was a visible plain destination on both displays. A separate reference link survived for A alone. The per-client explanations retained that difference. This confirms the output choice given the measured membership and declared paths. The pane did not discover the clients. These are grid observations, without click evidence. See [B7](implementation/B7.md).

@@ -55,6 +55,13 @@ Run a short control suite on every target in [the platform study](03-paths-and-v
 
 **Foundational comparisons.** [The study index](../research/foundations/README.md) adds native applications, Linux kernel and GUI controls, Windows and WSL observations, browser and PTY products, Zellij, and visible effects. For example, [the native link test](../research/foundations/macos/study.md#f27) detected an adjacent activation after calibrating the exact click coordinates. [The installed version comparison](../research/foundations/builds/study.md) checked which cells stored the target separately. A new implementation can use both controls. The SSH paths were local. Remote latency distributions and applicability to other builds remain unmeasured.
 
+## What the installed application changed in the procedure
+
+* Inspect a successor’s raw line and echo separately. [Two late replies](../research/findings.md#f45) survived a renderer change even when both new requests were refused.
+* Verify a cleared patch and the callback at the old position. Repeat after pointer travel across a different row. [The first cleared grid](../research/findings.md#f46) still activated the old link.
+* Observe the next paste before handing control to an editor that can enable the mode. Compare that with the accepted line after the editor resumes. [The kernel settings](../research/findings.md#f47) matched even on a failed restore.
+* Sample state at process launch, application entry, owner change, runtime exit and fixture cleanup. [The PTY pilot](../research/findings.md#f48) observed settings changing again at exit. Check actual receiver effects on a pipe and capture each attached client’s bytes [separately](../research/findings.md#f49).
+
 ## Maintenance and performance
 
 * Begin each new fact with a first-party document, pinned source comparison or independently observed fixture. Record whether it establishes recognition, behaviour or visual outcome. Link counterexamples and keep older supported points when adding a regression.

@@ -42,7 +42,8 @@ try {
   assert.equal(node(root, 'consumer.mjs'), '')
   // [LAW:verifiable-goals] Multiple comparisons can share one installed archive and hash.
   const instruments = new Map([['--writers', ['writer.mjs', 'writers.py']], ['--pipes', ['pipe.mjs', 'pipe.py']],
-    ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']]])
+    ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
+    ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']]])
   for (let i = 2; i < process.argv.length; i += 2) {
     const instrument = instruments.get(process.argv[i])
     if (!instrument || !process.argv[i + 1]) throw new Error('Expected one of ' + [...instruments.keys()].join(', ') + ' and a new output path')
