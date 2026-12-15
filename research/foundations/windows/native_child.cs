@@ -135,9 +135,11 @@ public static class NativeChild
         bool consoleInputOpened=consoleInput!=IntPtr.Zero&&consoleInput!=INVALID_HANDLE_VALUE;
         bool consoleOutputOpened=consoleOutput!=IntPtr.Zero&&consoleOutput!=INVALID_HANDLE_VALUE;
         result["handles"]=new Dictionary<string,object>{{"stdin",Handle(input)},{"stdout",Handle(output)},{"stderr",Handle(error)}};
-        result["console_device_handles"]=new Dictionary<string,object>{{"CONIN$",new Dictionary<string,object>{{"opened",consoleInputOpened},{"get_console_mode",consoleInputOpened&&(bool)Handle(consoleInput)["get_console_mode"]},{"mode",consoleInputOpened?Handle(consoleInput):null}}},{"CONOUT$",new Dictionary<string,object>{{"opened",consoleOutputOpened},{"get_console_mode",consoleOutputOpened&&(bool)Handle(consoleOutput)["get_console_mode"]},{"mode",consoleOutputOpened?Handle(consoleOutput):null}}};
-        IntPtr modeInput=consoleInputOpened?consoleInput:input, modeOutput=consoleOutputOpened?consoleOutput:output;
-        IntPtr queryInput=consoleInputOpened?consoleInput:input;
+        result["console_device_handles"]=new Dictionary<string,object>{{"CONIN$",new Dictionary<string,object>{{"opened",consoleInputOpened},{"get_console_mode",consoleInputOpened&&(bool)Handle(consoleInput)["get_console_mode"]},{"mode",consoleInputOpened?Handle(consoleInput):null}}},{"CONOUT$",new Dictionary<string,object>{{"opened",consoleOutputOpened},{"get_console_mode",consoleOutputOpened&&(bool)Handle(consoleOutput)["get_console_mode"]},{"mode",consoleOutputOpened?Handle(consoleOutput):null}}}};
+        bool consoleInputApi=consoleInputOpened&&(bool)Handle(consoleInput)["get_console_mode"];
+        bool consoleOutputApi=consoleOutputOpened&&(bool)Handle(consoleOutput)["get_console_mode"];
+        IntPtr modeInput=consoleInputApi?consoleInput:input, modeOutput=consoleOutputApi?consoleOutput:output;
+        IntPtr queryInput=consoleInputApi?consoleInput:input;
         result["window"]=Window();
         uint inputBefore=0, outputBefore=0, errorBefore=0;
         bool inputOk=GetConsoleMode(modeInput,out inputBefore), outputOk=GetConsoleMode(modeOutput,out outputBefore), errorOk=GetConsoleMode(error,out errorBefore);
@@ -203,7 +205,7 @@ public static class NativeChild
         bool exact=apiModesAvailable?restoreInput&&restoreOutput&&GetConsoleMode(modeInput,out inputAfter)&&inputAfter==inputBefore&&GetConsoleMode(modeOutput,out outputAfter)&&outputAfter==outputBefore:true;
         result["mode_restoration"]=new Dictionary<string,object>{{"status",apiModesAvailable?(exact?"completed":"failed"):"not_applicable"},{"input_before",apiModesAvailable?(object)inputBefore:null},{"output_before",apiModesAvailable?(object)outputBefore:null},{"input_after",exact&&apiModesAvailable?(object)inputAfter:null},{"output_after",exact&&apiModesAvailable?(object)outputAfter:null},{"exactly_restored",apiModesAvailable? (object)exact:null}};
         result["dimensions_after"]=Cells(modeOutput);
-        bool inputControl=conpty?((Dictionary<string,object>)result["input"]).ContainsKey("status")&&((Dictionary<string,object>)result["input"])["status"].ToString()=="observed":((Dictionary<string,object>)result["input_events"])["status"].ToString()=="observed";
+        bool inputControl=conpty?((Dictionary<string,object>)result["input"]).ContainsKey("status")&&((Dictionary<string,object>)result["input"])["status"].ToString()=="observed"&&((Dictionary<string,object>)result["input"])["response_hex"].ToString()=="78":((Dictionary<string,object>)result["input_events"])["status"].ToString()=="observed"&&((Dictionary<string,object>)result["input_events"])["response_hex"].ToString()=="78";
         result["status"]=(exact&&setInput&&setOutput&&inputControl)?"observed":"invalid_control";
         result["cleanup"]=new Dictionary<string,object>{{"status",exact?"completed":"failed"},{"process_exit_closes_child_handles",true}};
         WriteJson(outputPath,result);

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 
-NATIVE_CASE = "ubuntu24-gnome-terminal-direct"
+NATIVE_CASE = "gnome-terminal-direct"
 
 
 def load(path):
@@ -21,6 +21,23 @@ def validate(record):
         raise ValueError("not an E25 Q13.1 record")
     if record.get("schema") != "promptctl-wsl-evidence/1":
         raise ValueError("unsupported E25 schema")
+    wsl = record.get("wsl", {})
+    if status(wsl) == "observed":
+        release = wsl.get("ubuntu_release", {})
+        if wsl.get("generation") != 2 or release.get("id") != "ubuntu" or release.get("version_id") != "24.04":
+            raise ValueError("WSL observed without verified Ubuntu 24.04 generation 2")
+        if not wsl.get("install_source", "").startswith("https://releases.ubuntu.com/24.04.5/"):
+            raise ValueError("WSL observed without the verified official image source")
+        digest = wsl.get("install_digest_sha256", "")
+        if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+            raise ValueError("WSL observed without a valid image digest")
+    cleanup = record.get("cleanup", {})
+    if cleanup.get("status") == "completed" and cleanup.get("isolated_distro_unregistered") is not True:
+        raise ValueError("WSL cleanup completed without confirming unregister")
+    host = record.get("host_harness", {})
+    probe = host.get("probe")
+    if status(host) == "observed" and (not isinstance(probe, dict) or probe.get("schema") != "promptctl-linux-probe/1"):
+        raise ValueError("WSL host observed without the POSIX child record")
 
 
 def find_native_probe(pair):
@@ -75,7 +92,9 @@ def render(record, pair=None):
         native = find_native_probe(pair)
         paired_digest = native.get("collector_sha256")
         wsl_digest = (probe or {}).get("collector_sha256")
-        digest_match = bool(paired_digest and paired_digest == wsl_digest)
+        expected_probe_digest = pair.get("collector_digests", {}).get("probe.py")
+        digest_match = bool(paired_digest and wsl_digest and paired_digest == wsl_digest
+                            and expected_probe_digest == paired_digest)
         record.setdefault("comparison", {})["paired_native_reference"] = NATIVE_CASE
         record["comparison"]["same_probe_bytes"] = digest_match
         record["comparison"]["pair_status"] = "observed" if digest_match else "invalid_control"
@@ -90,7 +109,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence", type=Path)
     parser.add_argument("--pair", type=Path,
-                        default=Path(__file__).resolve().parents[1] / "linux" / "E23.json")
+                        default=Path(__file__).resolve().parents[1] / "linux" / "evidence" / "ubuntu-24.04" / "E23.json")
     args = parser.parse_args(argv)
     try:
         record = load(args.evidence)

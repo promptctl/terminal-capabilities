@@ -13,7 +13,7 @@ class WindowsReaderTests(unittest.TestCase):
             "source_versions": {"windows": {"build": "26100"}, "runner_image": {"image_os": "windows-2025", "image_version": "test"}, "powershell": "7"},
             "runner_handles": {name: {"get_console_mode": False} for name in ("stdin", "stdout", "stderr")},
             "direct_console": {"status": "failed_setup", "launch": {"status": "failed_setup"}, "child": None},
-            "redirected_pipes": {"status": "observed", "stdout_hex": "43385f5354444f5554", "stderr_hex": "43385f535444455252", "child": {"console_redirected": {"stdin": True, "stdout": True, "stderr": True}}},
+            "redirected_pipes": {"status": "observed", "stdout_hex": "43385f5354444f5554", "stderr_hex": "43385f535444455252", "exit_code": 0, "child": {"console_redirected": {"stdin": True, "stdout": True, "stderr": True}, "synthetic_input_hex": "78", "exit_status": "observed"}},
             "conpty": {"status": "failed_setup", "host": {"status": "invalid_control", "resize": {"status": "not_attempted"}, "input": {"status": "not_attempted"}, "cleanup": {"status": "completed"}}},
             "frontends": {"windows_terminal": {"status": "not_attempted"}},
             "cleanup": {"status": "completed"},

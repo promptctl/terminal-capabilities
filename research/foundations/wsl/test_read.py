@@ -27,7 +27,7 @@ class WslReaderTests(unittest.TestCase):
         }
 
     def pair(self, digest="a" * 64):
-        return {"evidence": "E23", "schema": "promptctl-linux-evidence/1",
+        return {"evidence": "E23", "schema": "promptctl-linux-evidence/1", "collector_digests": {"probe.py": digest},
                 "runs": [{"case": read.NATIVE_CASE, "probe": probe(read.NATIVE_CASE, digest)}]}
 
     def test_renders_failed_setup_and_side_by_side_pair(self):

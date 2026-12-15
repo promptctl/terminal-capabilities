@@ -274,9 +274,9 @@ function Invoke-FrontendProbe([string]$CaseName, [string]$AppName, [string]$Exe,
         $deadline = [DateTime]::UtcNow.AddSeconds(25)
         while ([DateTime]::UtcNow -lt $deadline) {
             if (Test-Path -LiteralPath $ReadyPath) { $result.ready_marker.status = 'observed'; break }
-            if ($process.HasExited) { $result.launch.exit_code = $process.ExitCode; break }
             Start-Sleep -Milliseconds 100
         }
+        if ($process.HasExited) { $result.launch.exit_code = $process.ExitCode }
         if ($result.ready_marker.status -eq 'observed') {
             $windowDeadline = [DateTime]::UtcNow.AddSeconds(8)
             do {
@@ -297,7 +297,6 @@ function Invoke-FrontendProbe([string]$CaseName, [string]$AppName, [string]$Exe,
             }
             $fileDeadline = [DateTime]::UtcNow.AddSeconds(8)
             while ([DateTime]::UtcNow -lt $fileDeadline -and -not (Test-Path -LiteralPath $ProbeOutput)) {
-                if ($process.HasExited -and -not (Test-Path -LiteralPath $ReadyPath)) { break }
                 Start-Sleep -Milliseconds 100
             }
             $result.probe = Get-JsonFile $ProbeOutput
@@ -317,8 +316,9 @@ function Invoke-FrontendProbe([string]$CaseName, [string]$AppName, [string]$Exe,
         if (Test-Path -LiteralPath $ReadyPath) { Remove-Item -LiteralPath $ReadyPath -Force }
         $process.Dispose()
     }
-    $probeInputStatus = if ($Endpoint -eq 'wsl') { $result.probe.ordinary_input.status } elseif ($result.probe) { $result.probe.input.status } else { $null }
-    if ($result.probe -and $probeInputStatus -eq 'observed' -and
+    $probeInput = if ($result.probe -and $Endpoint -eq 'wsl') { $result.probe.ordinary_input } elseif ($result.probe) { $result.probe.input } else { $null }
+    $probeInputStatus = if ($probeInput) { $probeInput.status } else { $null }
+    if ($probeInput -and $probeInputStatus -eq 'observed' -and $probeInput.response_hex -eq '78' -and
         $result.probe.cleanup.status -eq 'completed' -and $result.synthetic_input.status -eq 'observed') {
         $result.status = 'observed'
     } elseif ($result.probe) { $result.status = 'invalid_control' }
@@ -326,27 +326,45 @@ function Invoke-FrontendProbe([string]$CaseName, [string]$AppName, [string]$Exe,
     return $result
 }
 
-function Get-GitHubReleaseAsset([string]$Repository, [string]$AssetPattern, [string]$DestinationDirectory) {
-    [System.IO.Directory]::CreateDirectory($DestinationDirectory) | Out-Null
-    $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repository/releases/latest" -Headers @{ 'User-Agent' = 'promptctl-terminal-capabilities-research' } -TimeoutSec 45
-    $asset = @($release.assets | Where-Object { $_.name -match $AssetPattern } | Select-Object -First 1)
-    if ($asset.Count -ne 1) { throw 'official_release_asset_not_found' }
-    $uri = [Uri]$asset[0].browser_download_url
-    if ($uri.Host -ne 'github.com' -or $uri.AbsolutePath -notlike "/$Repository/releases/download/*") { throw 'official_release_asset_origin_mismatch' }
-    $destination = Join-Path $DestinationDirectory $asset[0].name
-    Invoke-WebRequest -Uri $uri.AbsoluteUri -OutFile $destination -TimeoutSec 300
-    return @{
-        path = $destination
-        version = $release.tag_name
-        asset = $asset[0].name
-        sha256 = Get-Sha256 $destination
-        source = $uri.AbsoluteUri
-    }
-}
-
 function Invoke-WslFrontendCase([string]$CaseName, [string]$AppName, [string]$Exe, [string[]]$Arguments,
     [string]$ProbeOutput, [string]$ReadyPath, [string]$Version, [string]$Endpoint) {
     return Invoke-FrontendProbe $CaseName $AppName $Exe $Arguments $ProbeOutput $ReadyPath $Version $Endpoint
+}
+
+. (Join-Path $PSScriptRoot 'frontend.ps1')
+
+function ConvertTo-FrontendPackageRecord([hashtable]$App) {
+    return @{
+        status = $App.status
+        version = $App.version
+        version_kind = if ($App.status -eq 'available' -and $App.name -eq 'mintty') { 'observed_executable' } elseif ($App.status -eq 'available') { 'verified_release' } else { 'target_version' }
+        package_sha256 = $App.package_sha256
+        source = $App.source
+        failure = $App.failure
+        digest_scope = if ($App.name -eq 'mintty') { 'executable' } else { 'downloaded_package' }
+    }
+}
+
+function Invoke-C8FrontendCase([hashtable]$App, [string]$CaseName, [string]$Target, [string]$Command,
+    [string[]]$CommandArguments, [string]$ProbeOutput, [string]$ReadyPath) {
+    $packageRecord = ConvertTo-FrontendPackageRecord $App
+    if ($App.status -ne 'available') {
+        return @{ case = $CaseName; app = $App.name; status = 'failed_setup'; package = $packageRecord; failure = $App.failure }
+    }
+    $launch = Get-FrontendLaunch -App $App -Command $Command -Arguments $CommandArguments -Target $Target
+    if ($launch.status -ne 'ready') {
+        return @{ case = $CaseName; app = $App.name; status = 'not_attempted'; package = $packageRecord; launch_category = $launch.category }
+    }
+    $launchArguments = @($launch.arguments)
+    if ($App.name -eq 'vscode' -and $Target -eq 'native') {
+        $workspace = Join-Path $stagingDirectory ($CaseName + '-workspace')
+        [System.IO.Directory]::CreateDirectory($workspace) | Out-Null
+        $launchArguments += $workspace
+    }
+    $result = Invoke-FrontendProbe $CaseName $App.name $launch.file $launchArguments $ProbeOutput $ReadyPath $App.version $Target
+    $result.package = $packageRecord
+    $result.launch_category = $launch.category
+    return $result
 }
 
 $scriptHash = Get-Sha256 $PSCommandPath
@@ -357,7 +375,16 @@ $compilerVersion = if (Test-Path -LiteralPath $cscPath) { [System.Diagnostics.Fi
 $compileResult = if ($compilerVersion) {
     New-ProcessResult $cscPath @('/nologo', '/target:exe', "/out:$nativeChildExe", '/reference:System.Web.Extensions.dll', $nativeChildSource) 30000
 } else { @{ status = 'failed_setup'; exit_code = $null } }
+$compilerDiagnostics = @()
+foreach ($line in ((@($compileResult.stdout, $compileResult.stderr) -join "`n") -split "`r?`n")) {
+    if ($line -match 'native_child\.cs\((\d+),(\d+)\):\s+(error|warning)\s+(CS\d+)') {
+        $compilerDiagnostics += @{ source = 'native_child.cs'; line = [int]$Matches[1]; severity = $Matches[3].ToLowerInvariant(); code = $Matches[4] }
+    }
+}
 $nativeChildReady = $compileResult.status -eq 'completed' -and $compileResult.exit_code -eq 0 -and (Test-Path -LiteralPath $nativeChildExe)
+$frontendApps = @(Get-FrontendPackages -Root (Join-Path $stagingDirectory 'frontends'))
+$frontendAppMap = @{}
+foreach ($app in $frontendApps) { $frontendAppMap[$app.name] = $app }
 $windowsRecord = [ordered]@{
     evidence = 'E24'
     question = 'Q13.1'
@@ -371,7 +398,8 @@ $windowsRecord = [ordered]@{
         architecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
     }
     collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; native_child_cs = $nativeChildHash; linux_probe_py = $probeHash }
-    native_child_compiler = @{ status = if ($nativeChildReady) { 'observed' } else { 'failed_setup' }; version = $compilerVersion; exit_code = $compileResult.exit_code }
+    native_child_compiler = @{ status = if ($nativeChildReady) { 'observed' } else { 'failed_setup' }; version = $compilerVersion; exit_code = $compileResult.exit_code; diagnostics = $compilerDiagnostics }
+    frontend_packages = @{}
     environment_markers_present = Get-HostMarkerPresence
     path_categories = Get-PathCategories
     runner_handles = [NativeHost]::ObserveProcessHandles()
@@ -404,6 +432,28 @@ try {
     $windowsRecord.conpty.host = [NativeHost]::RunConPty($nativeChildExe, $windowsArgs, $repoRoot, 30000)
     $windowsRecord.conpty.child = Get-JsonFile $nativeConPtyOutput
     if ($windowsRecord.conpty.host.status -eq 'observed' -and $windowsRecord.conpty.child -and $windowsRecord.conpty.child.status -eq 'observed' -and $windowsRecord.conpty.child.cleanup.status -eq 'completed') { $windowsRecord.conpty.status = 'observed' }
+
+    foreach ($name in @('windows-terminal', 'vscode', 'wezterm', 'conemu', 'mintty')) {
+        $windowsRecord.frontend_packages[$name] = ConvertTo-FrontendPackageRecord $frontendAppMap[$name]
+    }
+    $windowsRecord.frontends.console_host = @{
+        status = if ($windowsRecord.direct_console.child -and $windowsRecord.direct_console.child.window.available) { 'observed' } else { 'not_observed' }
+        window = if ($windowsRecord.direct_console.child) { $windowsRecord.direct_console.child.window } else { $null }
+        source = 'native child console window mapping'
+    }
+    $nativeFrontendSpecs = @(
+        @{ package = 'windows-terminal'; key = 'windows_terminal' },
+        @{ package = 'vscode'; key = 'vscode' },
+        @{ package = 'wezterm'; key = 'wezterm' },
+        @{ package = 'conemu'; key = 'conemu' }
+    )
+    foreach ($spec in $nativeFrontendSpecs) {
+        $case = $spec.package + '-native'
+        $output = Join-Path $stagingDirectory ($case + '.json')
+        $ready = Join-Path $stagingDirectory ($case + '.ready')
+        $childArguments = @('--case', $case, '--output', $output, '--ready-file', $ready)
+        $windowsRecord.frontends[$spec.key] = Invoke-C8FrontendCase $frontendAppMap[$spec.package] $case 'native' $nativeChildExe $childArguments $output $ready
+    }
 } catch {
     $windowsRecord.collector_failure = $_.Exception.GetType().Name
 }
@@ -421,7 +471,7 @@ $wslRecord = [ordered]@{
     source_versions = @{ windows = $windowsRecord.source_versions.windows; runner_image = $windowsRecord.source_versions.runner_image }
     collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; native_child_cs = $nativeChildHash; linux_probe_py = $probeHash }
     wsl = @{ status = 'not_attempted'; version = 'not_observed'; distro = 'not_observed'; generation = 'not_observed'; ubuntu_release = 'not_observed'; install_source = 'not_observed'; install_digest_sha256 = $null }
-    comparison = @{ same_probe_bytes = $false; same_cli = $false; same_cli_options = $false; native_ubuntu_case = 'gnome-terminal-direct'; paired_native_reference = 'not_available' }
+    comparison = @{ same_source_bytes_vs_checkout = $false; same_cli = $false; same_cli_options = $false; native_ubuntu_case = 'gnome-terminal-direct'; paired_native_reference = 'not_available' }
     host_harness = @{ status = 'not_attempted' }
     frontend_attempts = @{
         windows_terminal = @{ status = 'not_attempted' }
@@ -430,6 +480,7 @@ $wslRecord = [ordered]@{
         mintty = @{ status = 'not_attempted' }
         conemu = @{ status = 'not_attempted' }
     }
+    frontend_packages = @{}
     cleanup = @{ status = 'not_started'; isolated_distro_unregistered = $false; collector_owned_processes_closed = $false }
 }
 
@@ -557,7 +608,7 @@ try {
     $wslProcessCheckLinux = ConvertTo-WslPath $wslProcessCheckPath
     $probePythonExecutable = if ($wslRecord.wsl.python_resolution.command_name_status -eq 'observed') { 'python3' } else { '/usr/bin/python3' }
     $wslRecord.comparison.python_command = if ($probePythonExecutable -eq 'python3') { 'path_resolution' } else { 'absolute_usr_bin_fallback' }
-    $streamCheckArgs = @('--distribution', $distroName, '--user', 'root', '--exec', $probePythonExecutable, '-I', $linuxProbe,
+    $streamCheckArgs = @('--distribution', $distroName, '--user', 'root', '--exec', '/usr/bin/env', 'C8_CASE=wsl-process-stream-check', $probePythonExecutable, '-I', $linuxProbe,
         '--output', $wslProcessCheckLinux, '--case', 'wsl-process-stream-check', '--input-wait-ms', '0')
     $streamCheck = New-ProcessResult $wslExe $streamCheckArgs 30000
     $wslRecord.process_stream_control = @{
@@ -565,7 +616,7 @@ try {
         exit_code = $streamCheck.exit_code
         probe = Get-JsonFile $wslProcessCheckPath
     }
-    $wslArguments = @('--distribution', $distroName, '--user', 'root', '--exec', $probePythonExecutable, '-I', $linuxProbe,
+    $wslArguments = @('--distribution', $distroName, '--user', 'root', '--exec', '/usr/bin/env', 'C8_CASE=wsl-conpty', $probePythonExecutable, '-I', $linuxProbe,
         '--output', $linuxOutput, '--case', 'wsl-conpty', '--input-wait-ms', '12000', '--ready-file', $linuxReady)
     $wslStage = 'wsl_conpty_probe'
     $wslRecord.host_harness = @{ host = 'promptctl-conpty-synthetic-host/1'; result = [NativeHost]::RunConPty($wslExe, $wslArguments, $repoRoot, 30000); probe = Get-JsonFile $wslOutputWindows }
@@ -574,6 +625,28 @@ try {
         $wslRecord.comparison.same_source_bytes_vs_checkout = $wslRecord.host_harness.probe.collector_sha256 -eq $probeHash
         $wslRecord.comparison.same_cli_options = $wslRecord.host_harness.probe.schema -eq 'promptctl-linux-probe/1'
         $wslRecord.comparison.same_cli = $wslRecord.comparison.same_cli_options -and $wslRecord.comparison.python_command -eq 'path_resolution'
+    }
+
+    foreach ($name in @('windows-terminal', 'vscode', 'wezterm', 'conemu', 'mintty')) {
+        $wslRecord.frontend_packages[$name] = ConvertTo-FrontendPackageRecord $frontendAppMap[$name]
+    }
+    $wslFrontendSpecs = @(
+        @{ package = 'windows-terminal'; key = 'windows_terminal' },
+        @{ package = 'vscode'; key = 'vscode_wsl' },
+        @{ package = 'wezterm'; key = 'wezterm' },
+        @{ package = 'conemu'; key = 'conemu' },
+        @{ package = 'mintty'; key = 'mintty' }
+    )
+    foreach ($spec in $wslFrontendSpecs) {
+        $case = $spec.package + '-wsl'
+        $output = Join-Path $stagingDirectory ($case + '.json')
+        $ready = Join-Path $stagingDirectory ($case + '.ready')
+        $linuxOutputPath = ConvertTo-WslPath $output
+        $linuxReadyPath = ConvertTo-WslPath $ready
+        $childArguments = @('--distribution', $distroName, '--user', 'root', '--exec', '/usr/bin/env', "C8_CASE=$case",
+            $probePythonExecutable, '-I', $linuxProbe, '--output', $linuxOutputPath, '--case', $case,
+            '--input-wait-ms', '12000', '--ready-file', $linuxReadyPath)
+        $wslRecord.frontend_attempts[$spec.key] = Invoke-C8FrontendCase $frontendAppMap[$spec.package] $case 'wsl' $wslExe $childArguments $output $ready
     }
 } catch {
     $wslRecord.wsl.failure_type = $_.Exception.GetType().Name
