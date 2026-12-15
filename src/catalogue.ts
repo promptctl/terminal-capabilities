@@ -1,8 +1,18 @@
-import {published, type Rule, type Feature, type Conditions} from './facts.js'
+import {published, type Citation, type Rule, type Feature, type Conditions} from './facts.js'
 import {parseVersion, type Build} from './versions.js'
-import {supportOf, type Support} from './evidence.js'
+import {copyScope, sameScope, supportOf, type Scope, type Support} from './evidence.js'
 
-export type Subject = Build & Conditions
+export type Subject = Build & Conditions & {readonly scope?: Scope}
+export type Measurement = Readonly<{
+  subject: Subject & {scope: Scope}
+  feature: Feature
+  support: Support
+  source: string
+}>
+export type Extension = Readonly<{
+  findings: readonly Citation[]
+  rules: readonly (Omit<Rule, 'citation'> & {readonly finding: string})[]
+}>
 const conditions = ['binary', 'profile', 'platform', 'setting', 'request', 'featureActive'] as const
 
 function compatible(a: Conditions, b: Conditions): boolean {
@@ -30,7 +40,31 @@ function compile(rule: Rule) {
     citation: Object.freeze({finding, question, method, evidence}), conditions: Object.freeze(filters)})
 }
 
-export function catalogue(additions: readonly Rule[] = [], withdrawn: readonly string[] = []) {
+// [LAW:single-enforcer] Caller rules resolve only through their own explicit finding register.
+function extensions({rules, findings}: Extension): Rule[] {
+  const byId = new Map(findings.map(c => [c.finding, c]))
+  if (byId.size !== findings.length) throw new TypeError('Duplicate finding')
+  return rules.map(({finding, ...rule}) => {
+    const citation = byId.get(finding)
+    if (!citation) throw new TypeError('Missing source for ' + rule.id)
+    return {...rule, citation}
+  })
+}
+
+function measured(subject: Subject, feature: Feature, observation: Measurement) {
+  const other = observation.subject
+  if (!subject.scope || !other?.scope || !sameScope(subject.scope, other.scope) ||
+    observation.feature !== feature || subject.product !== other.product ||
+    (subject.variant ?? 'upstream') !== (other.variant ?? 'upstream') ||
+    subject.version !== other.version || !conditions.every(k => subject[k] === other[k]) ||
+    !observation.source?.trim() || !['supported', 'unsupported', 'conflict', 'unknown'].includes(observation.support)) {
+    throw new TypeError('Expected a scoped observation of the same feature and build')
+  }
+  return Object.freeze({scope: copyScope(other.scope), support: observation.support, source: observation.source})
+}
+
+export function catalogue(extension?: Extension, withdrawn: readonly string[] = []) {
+  const additions = extension ? extensions(extension) : []
   const rules: ReturnType<typeof compile>[] = []
   for (const rule of [...published(), ...additions].map(compile)) {
     for (const earlier of rules) {
@@ -46,14 +80,16 @@ export function catalogue(additions: readonly Rule[] = [], withdrawn: readonly s
     rulesFor(finding: string) {
       return Object.freeze(rules.filter(r => r.citation.finding === finding))
     },
-    lookup(subject: Subject, feature: Feature, direct: Support = 'unknown') {
+    lookup(subject: Subject, feature: Feature, observation?: Measurement) {
+      const measurement = observation && measured(subject, feature, observation)
+      const direct = measurement?.support ?? 'unknown'
       const version = parseVersion(subject.product, subject.version)
       const matches = active.filter(rule => rule.product === subject.product && rule.version === version.exact &&
         (subject.variant ?? 'upstream') === 'upstream' && rule.feature === feature &&
         conditions.every(key => rule.conditions[key] === undefined || rule.conditions[key] === subject[key]))
       const inferred = supportOf(matches.some(r => r.supported), matches.some(r => !r.supported))
       // [LAW:one-source-of-truth] A measurement governs its own claim. Keep the losing inference visible.
-      return Object.freeze({feature, version, inferred, direct,
+      return Object.freeze({feature, version, inferred, direct, measurement,
         support: direct === 'unknown' ? inferred : direct,
         disagreement: direct !== 'unknown' && inferred !== 'unknown' && direct !== inferred,
         matches: Object.freeze(matches)})

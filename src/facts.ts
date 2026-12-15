@@ -1,5 +1,6 @@
 import type {Product} from './versions.js'
 
+// [LAW:types-are-the-program] Each rule describes one property with its own provenance.
 export type Citation = Readonly<{finding: string; question: string; method: string; evidence: string}>
 export type Feature = 'osc8.parser' | 'osc8.cells' | 'osc8.activation' | 'passthrough.option'
   | 'hyperlinks.registered' | 'description.hls' | 'hls.compiled' | 'passthrough.delivery' | 'native.delivery'
@@ -21,7 +22,7 @@ export type Rule = Readonly<{
   conditions?: Conditions
 }>
 
-// [LAW:one-source-of-truth] F07 links both immutable sources for each pair. F33 is build-specific.
+// [LAW:verifiable-goals] test/catalogue.test.mjs checks these points against E09 and the installed records.
 export function published(): Rule[] {
   const rules: Rule[] = []
   function source(evidence: string, method: string): Citation {

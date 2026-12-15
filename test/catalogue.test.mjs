@@ -73,45 +73,55 @@ test('E28b and E28e • inspect every sampled cell, including all unlinked neigh
 })
 
 const citation = {question: 'host/q', method: 'host/m', evidence: 'host/run', finding: 'host/f'}
-const rule = {id: 'host/vte', feature: 'osc8.parser', product: 'vte', version: '5000', supported: true, citation}
+const rule = {id: 'host/vte', feature: 'osc8.parser', product: 'vte', version: '5000', supported: true, finding: citation.finding}
+const scope = {target: 'stderr', generation: 1, recipient: 'surface'}
+const extend = (...rules) => catalogue({rules, findings: [citation]})
 
 test('exact product identities retain raw tokens and omit unmeasured points', () => {
   const samples = record('evidence/E05.json').rows.map(r => r.env.VTE_VERSION).filter(Boolean)
   assert.deepEqual(samples, ['5000', '0.50.0'])
   for (const raw of samples) {
     assert.deepEqual(parseVersion('vte', raw), {product: 'vte', raw, exact: '0.50.0'})
-    assert.equal(catalogue([rule]).lookup({product: 'vte', version: raw}, rule.feature).support, 'supported')
+    assert.equal(extend(rule).lookup({product: 'vte', version: raw}, rule.feature).support, 'supported')
   }
   for (const row of record('foundations/model/E21.json').slices.E17) {
     const token = row.build.split(' ')[1]
     assert.equal(parseVersion('wezterm', token).exact, token)
     assert.equal(parseVersion('wezterm', token.slice(0, 8)).exact, undefined)
   }
-  const point = {product: 'alacritty', version: '0.11.0'}
+  const point = {scope, product: 'alacritty', version: '0.11.0'}
   for (const change of [{variant: 'fork'}, {variant: 'backport'}, {variant: 'unknown'},
     {version: '0.10.2'}, {version: '0.11.1'}, {version: '0.11.0-custom'}, {version: undefined}]) {
     assert.equal(facts.lookup({...point, ...change}, rule.feature).support, 'unknown')
   }
-  const contrary = facts.lookup(point, rule.feature, 'unsupported')
+  const direct = {subject: point, source: 'host/replay', feature: rule.feature, support: 'unsupported'}
+  assert.throws(() => facts.lookup(point, rule.feature, {...direct, support: 'suported'}), /scoped/)
+  assert.equal(facts.lookup(point, rule.feature, {...direct, support: "unknown"}).support, "supported")
+  const contrary = facts.lookup(point, rule.feature, direct)
+  for (const change of [{version: '0.10.1'}, {scope: {...scope, generation: 0}}, {variant: 'fork'}]) {
+    assert.throws(() => facts.lookup({...point, ...change}, rule.feature, direct), /scoped/)
+  }
+  assert.throws(() => facts.lookup(point, 'osc8.cells', direct), /scoped/)
   assert.equal(contrary.support, 'unsupported')
   assert.equal(contrary.inferred, 'supported')
   assert.equal(contrary.disagreement, true)
 })
 
 test('reject ambiguous extensions and trace withdrawal without rewriting the measurement', () => {
-  assert.throws(() => catalogue([{...rule, citation: {}}]), /sourced/)
-  assert.throws(() => catalogue([rule, rule]), /Duplicate/)
-  assert.throws(() => catalogue([rule, {...rule, version: '0.50.0', id: 'other', supported: false,
-    conditions: {profile: 'host'}}]), /overlap/)
+  assert.throws(() => extend({...rule, finding: 'unregistered'}), /Missing source/)
+  assert.throws(() => catalogue({rules: [rule], findings: [{...citation, evidence: ''}]}), /sourced/)
+  assert.throws(() => extend(rule, rule), /Duplicate/)
+  assert.throws(() => extend(rule, {...rule, version: '0.50.0', id: 'other', supported: false,
+    conditions: {profile: 'host'}}), /overlap/)
   const measured = facts.rulesFor('F33')
-  const withdrawn = catalogue([], ['F33'])
+  const withdrawn = catalogue(undefined, ['F33'])
   assert.ok(measured.length > 0)
   assert.deepEqual(withdrawn.rulesFor('F33'), measured)
   for (const entry of measured) {
-    const subject = {...entry, ...entry.conditions}
+    const subject = {...entry, ...entry.conditions, scope}
     assert.equal(facts.lookup(subject, entry.feature).support, verdict(entry.supported))
     assert.equal(withdrawn.lookup(subject, entry.feature).support, 'unknown')
-    assert.equal(withdrawn.lookup(subject, entry.feature, 'supported').support, 'supported')
+    assert.equal(withdrawn.lookup(subject, entry.feature, {subject, feature: entry.feature, source: 'host', support: 'supported'}).support, 'supported')
     assert.equal(builds(entry.citation.evidence).method, entry.citation.method)
   }
 })

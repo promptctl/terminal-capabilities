@@ -3,5 +3,5 @@ export type {Capture, Environment, Observation, Operation, Reason, Reasons, Scop
 export {parseVersion} from './versions.js'
 export type {Build, Product} from './versions.js'
 export {catalogue} from './catalogue.js'
-export type {Subject} from './catalogue.js'
+export type {Subject, Measurement, Extension} from './catalogue.js'
 export type {Rule, Feature, Citation, Conditions} from './facts.js'

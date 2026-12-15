@@ -36,7 +36,7 @@ export type Target = Readonly<{
 } & ({scope: Scope; observations?: readonly Observation[]} | {scope?: never; observations?: never})>
 
 // [LAW:parse-dont-validate] Turn untrusted JavaScript inputs into owned, immutable facts.
-function copyScope({target, generation, recipient}: Scope): Scope {
+export function copyScope({target, generation, recipient}: Scope): Scope {
   if (typeof target !== 'string' || !target || typeof recipient !== 'string' || !recipient || !Number.isSafeInteger(generation) || generation < 0) {
     throw new TypeError('A scope needs a target, recipient and non-negative generation')
   }

@@ -1,3 +1,4 @@
+// [LAW:types-are-the-program] Forks and backports are distinct from upstream points.
 export type Product = 'alacritty' | 'tmux' | 'vte' | 'wezterm' | 'xterm.js'
 export type Build = Readonly<{
   product: Product
@@ -12,6 +13,7 @@ function exact(product: Product, token: string): string | undefined {
     case 'tmux': return /^(0|[1-9]\d*)\.(0|[1-9]\d*)[a-z]?$/.test(token) ? token : undefined
     case 'wezterm': return /^\d{8}-\d{6}-[0-9a-f]{8}$/.test(token) ? token : undefined
     case 'vte': {
+      // [LAW:one-source-of-truth] E05 supplies both spellings. Preserve raw input outside this identity key.
       if (/^[1-9]\d{2,5}$/.test(token)) {
         const n = Number(token)
         return [Math.floor(n / 10000), Math.floor(n / 100) % 100, n % 100].join('.')
