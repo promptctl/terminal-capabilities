@@ -8,7 +8,7 @@ export const screen = ['cursor.absolute', 'cursor.relative', 'cursor.hide', 'cur
   'erase.line', 'erase.display', 'margins.set', 'scroll.up', 'scroll.down', 'wrap.disable', 'screen.alternate'] as const
 export type ScreenOperation = typeof screen[number]
 const mouse = ['mouse.press', 'mouse.move', 'mouse.drag', 'mouse.release', 'mouse.wheel', 'mouse.modifier',
-  'mouse.reserved', 'mouse.encoding.sgr', 'mouse.coordinates.cell', 'mouse.coordinates.pixel'] as const
+  'mouse.reserved', 'mouse.encoding.legacy', 'mouse.encoding.sgr', 'mouse.coordinates.cell', 'mouse.coordinates.pixel'] as const
 export function operations() {
   return ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw',
     'text', 'cursor.query', 'prompt.mark', 'image', ...attributes, ...palette, ...screen, ...mouse,

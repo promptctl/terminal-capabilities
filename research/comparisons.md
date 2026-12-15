@@ -284,3 +284,7 @@ Use [matched browser selections](implementation/C4.md#c44--m092) and the text co
 ## Q17.1 · M17.4
 
 [Focus and paste](implementation/C3.md) vary initial state and availability of a mode report. Observe the next paste on suspension and exit.
+
+## Q17.1 · M17.3
+
+[Mouse events](implementation/mouse.md) compare tracking, encoding and units separately on direct and pane paths before and after resize.
