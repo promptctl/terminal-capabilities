@@ -23,3 +23,43 @@ The first Zellij command selected an existing session that did not exist. The ne
 ## M16.1d
 
 The [setup-free run](failed/default-shell.json) displayed the default shell instead of the requested layout command. Point the disposable profile's default shell at the same probe and require its readiness signal. Allow the built-in status rows. Record the actual pane height, label coordinates and any transformations. Keep the two grid sizes and stimuli fixed. Validate closure from a private socket observation before and after the probe.
+
+## F32
+
+The writer received `ESC[3;7R` in **all 18 frames**. The outer xterm.js 6.0.0 parser emitted that answer only on the direct and two SSH routes. Those returned bytes were relayed. On the other routes the response was produced before the outer grid. A nested trace cannot locate the exact inner process from that absence alone. In the Zellij run the outer cursor actually lay one row lower.
+
+| Application to endpoint | Writer cells at entry → resize | Existing grid, before and after resize | Browser callback on label |
+| --- | --- | --- | --- |
+| Direct | 80 × 24 → 92 × 28 | Five linked cells | Exact URI |
+| Local SSH with PTY | 80 × 24 → 92 × 28 | Five linked cells | Exact URI |
+| Local SSH with pipes | No terminal dimensions or TERM | Five linked cells | Exact URI |
+| tmux 3.8a, hyperlinks enabled | 80 × 24 → 92 × 28 | Five linked cells even through split and join | Exact URI |
+| Screen 4.00.03 | 80 × 24 → 92 × 28 | Text only, moved down four rows | None |
+| Screen inside tmux | 80 × 24 → 92 × 28 | Text only, moved down four rows | None |
+| tmux inside Screen | 80 × 24 → 92 × 28 | Text only, returned to row 1 | None |
+| Zellij 0.46.1 with status rows | 80 × 22 → 92 × 26 | Five linked cells, moved down one row | Exact URI |
+
+Case names in the records list the outer program first. On both sides of the split the outer client and grid stayed at 80 × 24. Only the writer, controlling PTY and tmux pane changed to 40 × 24. The client pixel fields were zero. The pane PTY reported 640 × 768 then 1,280 × 768 on rejoin. Those numbers do not establish physical pixels at a headless grid. The writer and controlling PTY agreed where present. The SSH server PTY was resized separately and also reached 92 × 28.
+
+Screen by itself lost the target before the first client grid. Adding it to the successful tmux route in either order retained the text without URI bytes. No URL was opened. Each of the 54 [browser clicks](clicks.json) targeted the replayed cells in a fresh widget per path, with pointer movement across rows between stages as in F31. All neighbouring brackets were inactive. This measures the configured browser handler on the captured display bytes. It cannot establish the gestures a person needs in an interactive multiplexer.
+
+[The container comparison](container.json) ran on a [hosted Ubuntu machine](https://github.com/promptctl/terminal-capabilities/actions/runs/49434739493). Two read-only Ubuntu containers shared the same image and private terminal name. With the entry absent, `infocmp` failed and both `tput` invocations exited 3. With it mounted, the requests produced 256 and the exact cursor movement. Both still wrote the same framed link. This check ends at the PTY bytes.
+
+The SSH link was a private socket pair with ephemeral keys. No account, network latency or remote mount was involved. The writer and allocated server PTY were separately controlled. [F36](../input/study.md#f36) measured the deliberately delayed release across this channel on a native host. Only the successor saw the held bytes. A4 and B1 should identify the earliest **observed** loss and distinguish the resolver, grid, return channel and handler. C3.1 should record who supplied each size and when. TTY status, TERM and local terminfo describe only the process-side evidence.
+
+### Reproduction
+
+[E27a](E27a.json) contains the direct and SSH cases. Exclude its four pane timeouts and failed session selection. [E27b](E27b.json) drained the PTY before waiting for client exit. It supplies the four working tmux and Screen cases. Only a setup summary remains for its failed Zellij launch. [E27c](E27c.json) supplies the Zellij case with checked socket creation and cleanup. Each successful case ran independently. The reader matches the replay's input digests and requires exactly one successful observation for each path.
+
+```sh
+cd research/foundations/transport
+python3 -I read.py container.json clicks.json E27a.json E27b.json E27c.json
+python3 -B -m unittest discover
+npm ci --prefix ../../display --ignore-scripts
+npm ci --prefix .. --ignore-scripts
+uv run --no-project --with asyncssh==2.24.2 --with cryptography==51.0.1 python -I collect.py /path/to/zellij > fresh.json
+node activate.mjs fresh.json > receiver.json
+python3 -I read.py container.json receiver.json fresh.json
+```
+
+Use macOS with tmux, Screen, Chrome, Node 26.15.0 and the [Zellij arm64 no-web archive](https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-no-web-aarch64-apple-darwin.tar.gz) with SHA-256 `c7180855182bfed0b25757bc4e63d9957f2988ae41685dc3ba0ffa6289d7128d`. The [first](https://github.com/promptctl/terminal-capabilities/blob/8bbcb2e/research/foundations/transport/collect.py) and [second](https://github.com/promptctl/terminal-capabilities/blob/959224a/research/foundations/transport/collect.py) instruments retain the previous launcher and cleanup behaviour. Screen printed its version and exited 1. To recapture the container arm use the [host workflow](../../../.github/workflows/observe.yml) with the container choice, or pull the image by digest from the record and pass that reference to [container.py](container.py) on a disposable Ubuntu runner with Docker and ncurses.

@@ -1,0 +1,514 @@
+{
+  "question": "Q16.1",
+  "method": "M16.1b",
+  "utc": "2026-12-15T01:14:18.069Z",
+  "recorder_sha256": "0761c7c0c3f7d36c4fbaf8d3e1d1a9f5dea76a6bee4014bc052e8aa66b52cca1",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.59",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "sources": [
+    "7b5fc7d86078b7e896300589fa1504c19862e34b52af90493a93265d4407b83b",
+    "d332b091ed8e731a637aa07162e51ba028f5820866ec67a566f61582cac6b465",
+    "9e4e74aa4df7c11e42e6d2f0a1d5cf4232af347813a6ddc39ad600898a9e0431"
+  ],
+  "receivers": {
+    "direct": [
+      {
+        "stage": "initial",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.8,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      },
+      {
+        "stage": "resize",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.804347826086956,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      }
+    ],
+    "ssh-pty": [
+      {
+        "stage": "initial",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.8,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      },
+      {
+        "stage": "resize",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.804347826086956,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      }
+    ],
+    "ssh-pipe": [
+      {
+        "stage": "initial",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.8,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      },
+      {
+        "stage": "resize",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.804347826086956,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      }
+    ],
+    "tmux": [
+      {
+        "stage": "initial",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.8,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      },
+      {
+        "stage": "split",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.8,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      },
+      {
+        "stage": "joined",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.8,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      },
+      {
+        "stage": "resize",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.804347826086956,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      }
+    ],
+    "screen": [
+      {
+        "stage": "initial",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.8,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            []
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      },
+      {
+        "stage": "resize",
+        "sample": {
+          "row": 4,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.804347826086956,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            []
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      }
+    ],
+    "tmux-screen": [
+      {
+        "stage": "initial",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.8,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            []
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      },
+      {
+        "stage": "resize",
+        "sample": {
+          "row": 4,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.804347826086956,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            []
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      }
+    ],
+    "screen-tmux": [
+      {
+        "stage": "initial",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.8,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            []
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      },
+      {
+        "stage": "resize",
+        "sample": {
+          "row": 0,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.804347826086956,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            []
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      }
+    ],
+    "zellij": [
+      {
+        "stage": "initial",
+        "sample": {
+          "row": 1,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.8,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      },
+      {
+        "stage": "resize",
+        "sample": {
+          "row": 2,
+          "col": 0,
+          "x": 8,
+          "y": 8,
+          "w": 7.804347826086956,
+          "h": 15
+        },
+        "clicks": [
+          [
+            0,
+            []
+          ],
+          [
+            3,
+            [
+              "https://example.org/study"
+            ]
+          ],
+          [
+            6,
+            []
+          ]
+        ]
+      }
+    ]
+  },
+  "errors": [],
+  "disconnected": true
+}
