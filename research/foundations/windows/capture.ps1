@@ -240,7 +240,7 @@ function Get-WindowScreenshot([string]$Title, [string]$CaseName) {
 }
 
 function Invoke-FrontendProbe([string]$CaseName, [string]$AppName, [string]$Exe, [string[]]$Arguments,
-    [string]$ProbeOutput, [string]$ReadyPath, [string]$Version, [string]$Endpoint) {
+    [string]$ProbeOutput, [string]$ReadyPath, [string]$Version, [string]$Endpoint, [int]$ReadinessSeconds = 25) {
     $title = 'C8_READY_' + $CaseName
     $result = [ordered]@{
         case = $CaseName
@@ -271,7 +271,7 @@ function Invoke-FrontendProbe([string]$CaseName, [string]$AppName, [string]$Exe,
         if (-not $process.Start()) { $result.launch.status = 'failed_setup'; return $result }
         $started = $true
         $result.launch = @{ status = 'observed'; exit_code = $null }
-        $deadline = [DateTime]::UtcNow.AddSeconds(25)
+        $deadline = [DateTime]::UtcNow.AddSeconds($ReadinessSeconds)
         while ([DateTime]::UtcNow -lt $deadline) {
             if (Test-Path -LiteralPath $ReadyPath) { $result.ready_marker.status = 'observed'; break }
             Start-Sleep -Milliseconds 100
@@ -332,6 +332,7 @@ function Invoke-WslFrontendCase([string]$CaseName, [string]$AppName, [string]$Ex
 }
 
 . (Join-Path $PSScriptRoot 'frontend.ps1')
+. (Join-Path $PSScriptRoot '..\wsl\remote.ps1')
 
 function ConvertTo-FrontendPackageRecord([hashtable]$App) {
     return @{
@@ -351,7 +352,12 @@ function Invoke-C8FrontendCase([hashtable]$App, [string]$CaseName, [string]$Targ
     if ($App.status -ne 'available') {
         return @{ case = $CaseName; app = $App.name; status = 'failed_setup'; package = $packageRecord; failure = $App.failure }
     }
-    $launch = Get-FrontendLaunch -App $App -Command $Command -Arguments $CommandArguments -Target $Target
+    $launch = if ($Target -eq 'wsl' -and $App.name -eq 'vscode') {
+        Get-RemoteEditorLaunch -App $App -Arguments $CommandArguments
+    } else {
+        Get-FrontendLaunch -App $App -Command $Command -Arguments $CommandArguments -Target $Target
+    }
+    if ($launch.ContainsKey('extension')) { $packageRecord.extension = $launch.extension }
     if ($launch.status -ne 'ready') {
         return @{ case = $CaseName; app = $App.name; status = 'not_attempted'; package = $packageRecord; launch_category = $launch.category }
     }
@@ -361,7 +367,8 @@ function Invoke-C8FrontendCase([hashtable]$App, [string]$CaseName, [string]$Targ
         [System.IO.Directory]::CreateDirectory($workspace) | Out-Null
         $launchArguments += $workspace
     }
-    $result = Invoke-FrontendProbe $CaseName $App.name $launch.file $launchArguments $ProbeOutput $ReadyPath $App.version $Target
+    $readinessSeconds = if ($Target -eq 'wsl' -and $App.name -eq 'vscode') { 70 } else { 25 }
+    $result = Invoke-FrontendProbe $CaseName $App.name $launch.file $launchArguments $ProbeOutput $ReadyPath $App.version $Target $readinessSeconds
     $result.package = $packageRecord
     $result.launch_category = $launch.category
     return $result
@@ -371,6 +378,8 @@ $scriptHash = Get-Sha256 $PSCommandPath
 $nativeHash = Get-Sha256 $nativeSource
 $nativeChildHash = Get-Sha256 $nativeChildSource
 $probeHash = Get-Sha256 $probePath
+$frontendHash = Get-Sha256 (Join-Path $PSScriptRoot 'frontend.ps1')
+$remoteHash = Get-Sha256 (Join-Path $PSScriptRoot '..\wsl\remote.ps1')
 $compilerVersion = if (Test-Path -LiteralPath $cscPath) { [System.Diagnostics.FileVersionInfo]::GetVersionInfo($cscPath).FileVersion } else { $null }
 $compileResult = if ($compilerVersion) {
     New-ProcessResult $cscPath @('/nologo', '/target:exe', "/out:$nativeChildExe", '/reference:System.Web.Extensions.dll', $nativeChildSource) 30000
@@ -397,7 +406,7 @@ $windowsRecord = [ordered]@{
         powershell = $PSVersionTable.PSVersion.ToString()
         architecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
     }
-    collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; native_child_cs = $nativeChildHash; linux_probe_py = $probeHash }
+    collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; native_child_cs = $nativeChildHash; linux_probe_py = $probeHash; frontend_ps1 = $frontendHash; remote_ps1 = $remoteHash }
     native_child_compiler = @{ status = if ($nativeChildReady) { 'observed' } else { 'failed_setup' }; version = $compilerVersion; exit_code = $compileResult.exit_code; diagnostics = $compilerDiagnostics }
     frontend_packages = @{}
     environment_markers_present = Get-HostMarkerPresence
@@ -469,7 +478,7 @@ $wslRecord = [ordered]@{
     schema = 'promptctl-wsl-evidence/1'
     utc = [DateTime]::UtcNow.ToString('o')
     source_versions = @{ windows = $windowsRecord.source_versions.windows; runner_image = $windowsRecord.source_versions.runner_image }
-    collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; native_child_cs = $nativeChildHash; linux_probe_py = $probeHash }
+    collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; native_child_cs = $nativeChildHash; linux_probe_py = $probeHash; frontend_ps1 = $frontendHash; remote_ps1 = $remoteHash }
     wsl = @{ status = 'not_attempted'; version = 'not_observed'; distro = 'not_observed'; generation = 'not_observed'; ubuntu_release = 'not_observed'; install_source = 'not_observed'; install_digest_sha256 = $null }
     comparison = @{ same_source_bytes_vs_checkout = $false; same_cli = $false; same_cli_options = $false; native_ubuntu_case = 'gnome-terminal-direct'; paired_native_reference = 'not_available' }
     host_harness = @{ status = 'not_attempted' }
