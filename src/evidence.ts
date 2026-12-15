@@ -1,7 +1,9 @@
+import {copyPath, type Path} from './routes.js'
 import {preferences, type ColourIntent, type Depth, type Resolver} from './preferences.js'
 import type {Build} from './versions.js'
 
-const operations = ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw'] as const
+const operations = ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw',
+  'text', 'underline.single', 'underline.curly', 'cursor.query', 'prompt.mark', 'image'] as const
 export type Operation = typeof operations[number]
 export type Scope = Readonly<{target: string; generation: number; recipient: string}>
 const sources = ['writer', 'launcher', 'widget', 'provider', 'host', 'measurement'] as const
@@ -37,7 +39,7 @@ export type Target = Readonly<{
   overlap?: typeof overlaps[number]
   formatter?: Readonly<Formatter>
   build?: Build
-  path?: 'direct' | 'unknown' | Readonly<{blockedAt: number}>
+  path?: 'direct' | 'unknown' | Path | Readonly<{blockedAt: number}>
   activation?: 'exact' | 'unknown' | 'unsafe'
   links?: 'always' | 'never' | 'auto'
   colour?: ColourIntent
@@ -94,6 +96,7 @@ function pathOf(path: Target['path'], env: Environment) {
     return layered ? 'unknown' : 'direct'
   }
   if (path === 'direct' || path === 'unknown') return path
+  if ('hops' in path) return copyPath(path, operations)
   if (!Number.isSafeInteger(path.blockedAt) || path.blockedAt < 0) throw new TypeError('Invalid blocking hop')
   return Object.freeze({blockedAt: path.blockedAt})
 }

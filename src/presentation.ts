@@ -51,7 +51,7 @@ type Independent = 'motion' | 'input.raw' | 'glyph'
 
 // [LAW:single-enforcer] Each permission, preference and support claim belongs to just one operation.
 export function independent<K extends Independent>(input: Capture, operation: K) {
-  const {facts, active, blocks} = context(input, operation)
+  const {facts, active, blocks, delivery} = context(input, operation)
   const allow = active.some(item => item.kind === 'permission' && item.value === 'allow')
   const off = active.some(item => item.kind === 'preference' && item.value === 'never')
   // [LAW:domain-language] Locale suggests a usable encoding. Only a scoped observation speaks for glyph coverage.
@@ -65,7 +65,7 @@ export function independent<K extends Independent>(input: Capture, operation: K)
     if (input.glyph === 'auto' && !utf8 && support === 'unknown') blocks.push(reason('glyph.unknown'))
   } else {
     if (!display(input) || input.role === 'pager') blocks.push(reason('sink.noninteractive'))
-    if (input.path === 'unknown') blocks.push(reason('path.unknown'))
+    if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
     if (operation === 'input.raw') {
       if (!allow || support !== 'supported') blocks.push(reason('input.grant-required'))
     } else {

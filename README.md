@@ -76,3 +76,21 @@ const trace = revised.explain('hyperlink')
 `trace.advice` is the same object as `revised.check('hyperlink')`. Compare `trace.original`, `trace.corrections`, `trace.parser` and `trace.evidence` to see what changed. Observations use their original zero-based positions. A correction can replace a current observation for the same operation, claim and recipient. It cannot change a past effect or grant a denied permission. Start a new generation for a changed client.
 
 **Share the explanation only.** The local `input` and `capture()` contain private values. Reports use local aliases for arbitrary names, normalized versions and positions in the caller's rule list for custom identifiers. Published rules retain their finding references. A reason such as `links.forced` describes intent. Only `after` indexes observed outcomes. See [A6](research/implementation/A6.md) for the privacy and correction checks.
+
+## Follow an operation through a pane
+
+```js
+import {snapshot, tracePath} from 'terminal-capabilities'
+
+const view = snapshot({
+  output: {kind: 'tty'},
+  path: {hops: [{kind: 'layer', handles: {
+    hyperlink: 'native', 'underline.curly': 'blocked', 'underline.single': 'native',
+    text: 'native', 'cursor.query': 'answered'
+  }}], end: 'display'}
+})
+const style = tracePath(view.input, 'underline.curly')
+const {delivery, advice} = view.explain('hyperlink')
+```
+
+The style stops at hop 0 and single underline can reach the display. The link reaches the display boundary, where parser support still needs evidence. Declare hops from application to display. Use `{kind: 'unknown'}` for a gap or `end: 'unknown'` for an unidentified tail. Omitted operations on a layer stay unknown. `answered` identifies a known responder, `consumed` stops a mark locally and `wrapped` records a declared image route. Neither delivery nor a rewritten ID proves activation. The [E04 profiles](research/implementation/B1.md) apply only to their recorded builds and settings.

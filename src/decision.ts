@@ -1,3 +1,4 @@
+import {tracePath} from './routes.js'
 import {assess, reason, type Capture, type Operation, type Reason} from './evidence.js'
 
 // [LAW:one-source-of-truth] A declared writer kind is more specific than its TTY hint.
@@ -15,11 +16,14 @@ export function context(input: Capture, operation: Operation) {
   if (input.overlap === 'machine') blocks.push(reason('sink.shared-machine'))
   if (input.role === 'machine') blocks.push(reason('sink.machine'))
   if (transform !== 'preserve') blocks.push(reason('formatter.' + transform))
-  if (typeof input.path === 'object') blocks.push(reason('path.blocked'))
+  const delivery = tracePath(input, operation)
+  if (delivery.at !== 'formatter' && delivery.outcome !== 'delivered' && delivery.outcome !== 'unknown') {
+    blocks.push(reason('path.' + delivery.outcome))
+  }
   for (const [position, item] of active.entries()) {
     if (item.kind === 'permission' && item.value === 'deny') {
       blocks.push(reason('permission.denied', [facts.before[position]!]))
     }
   }
-  return {facts, active, blocks}
+  return {facts, active, blocks, delivery}
 }
