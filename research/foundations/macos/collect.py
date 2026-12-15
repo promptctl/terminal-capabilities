@@ -80,32 +80,23 @@ def activation(root, pid, row):
         row["underline"].append([sum(v > 80 for v in patch.crop((0, i, patch.width, i+1)).get_flattened_data())
                                  for i in range(patch.height)])
     import AppKit
-    import ctypes
-    import objc
-    cg = ctypes.CDLL('/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics')
-
-    class Point(ctypes.Structure):
-        _fields_ = [("x", ctypes.c_double), ("y", ctypes.c_double)]
-
-    # The event goes only to our private Mac window. The system cursor stays with the user.
-    location = cg.CGEventSetWindowLocation
-    location.argtypes = [ctypes.c_void_p, Point]
-    location.restype = None
     scale = image.width / bounds["Width"]
     for label, col, line in [("neighbour", 0, 1), ("label", 3, 1), ("escaped", 3, 2), ("fallback", 8, 3)]:
-        pos = ((x + w*(col + .5))/scale, (image.height - y - h*(line + .5))/scale)
+        pos = (bounds["X"] + (x + w*(col + .5))/scale, bounds["Y"] + (y + h*(line + .5))/scale)
+        # Only click at a known fixture cell in our foreground window.
+        previous = q.CGEventGetLocation(q.CGEventCreate(None))
         for event in (q.kCGEventMouseMoved, q.kCGEventLeftMouseDown, q.kCGEventLeftMouseUp):
-            mouse = AppKit.NSEvent.mouseEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_clickCount_pressure_(
-                event, pos, 0, time.monotonic(), number, None, 1, 1, 1.0)
-            click = mouse.CGEvent()
-            q.CGEventSetLocation(click, (bounds["X"] + pos[0], bounds["Y"] + bounds["Height"] - pos[1]))
-            for field in (q.kCGMouseEventWindowUnderMousePointer,
-                          q.kCGMouseEventWindowUnderMousePointerThatCanHandleThisEvent, 51):
-                q.CGEventSetIntegerValueField(click, field, number)
-            location(objc.pyobjc_id(click), Point(*pos))
-            q.CGEventPostToPid(pid, click)
-            time.sleep(.06)
-        time.sleep(.12)
+            cocoa = (pos[0], AppKit.NSScreen.screens()[0].frame().size.height - pos[1])
+            if (AppKit.NSWorkspace.sharedWorkspace().frontmostApplication().processIdentifier() != pid
+                    or AppKit.NSWindow.windowNumberAtPoint_belowWindowWithWindowNumber_(cocoa, 0) != number):
+                raise RuntimeError("lost private window")
+            click = q.CGEventCreateMouseEvent(None, event, pos, q.kCGMouseButtonLeft)
+            q.CGEventSetIntegerValueField(click, q.kCGMouseEventClickState, 1)
+            q.CGEventPost(q.kCGSessionEventTap, click)
+            time.sleep(.08)
+        if tuple(q.CGEventGetLocation(q.CGEventCreate(None))) == pos:
+            q.CGWarpMouseCursorPosition(previous)
+        time.sleep(.15)
         log = root / "hits"
         hits = log.read_text().splitlines() if log.exists() else []
         if any(uri not in ("click", child.URL.decode()) for uri in hits):
@@ -136,11 +127,14 @@ def launch(app, name, root, result):
         shell = root / "zsh"
         shell.write_text("#!/bin/sh\nexec " + shlex.join(command) + "\n")
         shell.chmod(0o700)
+        (root / ".zshrc").write_text("exec " + shlex.join(command) + "\n")
+        (root / ".bashrc").write_text("exec " + shlex.join(command) + "\n")
         (config / "settings.toml").write_text('[session]\nstartup_shell_override = "' + str(shell) + '"\n')
         env = dict(HOME=str(root), CFFIXED_USER_HOME=str(root), XDG_CONFIG_HOME=str(root / ".config"),
                    SHELL=str(shell), ZDOTDIR=str(root), PATH="/opt/homebrew/bin:/usr/bin:/bin")
         proc = subprocess.Popen([exe], cwd=root, env=env, stdin=subprocess.DEVNULL,
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        result["private_startup"] = True
     elif name == "ghostty":
         subprocess.run(["open", "-na", app, "--args", "--config-default-files=false",
                         "--window-save-state=never", "--shell-integration=none", "--window-width=80",
@@ -173,7 +167,7 @@ def launch(app, name, root, result):
                 result["host_exit"] = proc.wait(timeout=3)
             except subprocess.TimeoutExpired:
                 proc.terminate()
-                proc.wait(timeout=3)
+                result["host_exit"] = proc.wait(timeout=3)
                 result["terminated"] = True
         for route in ("direct", "tmux"):
             file = root / (route + ".json")
