@@ -87,3 +87,7 @@ Repeat [M08.1](#q081--m081) with stronger controls. The earlier recorder treated
 ## Q04.1 · M04.2
 
 Follow the [installed writer protocol](implementation/A4.md#registered-comparison). Collect the four combinations with a new process each, private descriptors, no stdin and a dedicated report file. Record the archive, collector and child digests. Use the same condition for the one-shot call and held snapshot. Inspect the entire stream at EOF, including framing around the non-URL label and a separate visible destination. A different answer under valid controls is a result. An absent stream, incomplete trial matrix, mismatched descriptor or failed child invalidates the comparison.
+
+## Q04.1 · M04.3
+
+Compare an installed colour renderer with the same child stdout pipe in automatic, explicit force, pager and machine cases. Set TERM to xterm-256color, supply no input terminal, and use the same JSON document for every case. Change only the declared role and FORCE_COLOR. Check a real FIFO descriptor in the child, the complete output bytes at the next process, and exact payload recovery after stripping the chosen style. Pass the pager sample through `less -R` with output redirected to the observer, which measures transport only. An invalid descriptor or incomplete read invalidates the comparison. A styled machine document or invalid JSON fails the caller. Record the reasons independently on stderr.
