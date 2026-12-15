@@ -14,4 +14,47 @@ A release number may predict the parser but miss a build setting, a missing desc
 
 For the tmux boundary, build official 3.2a and 3.3 release tarballs from verified upstream release assets into separate private prefixes. On each build, start a fresh private server with the same controlled `TERM=xterm-256color` and terminfo path. Attach a client through a disposable PTY and capture bytes emitted by the actual tmux client. Send the same synthetic OSC 8 hyperlink frame followed by plain control text from a pane. Record pane input, effective `allow-passthrough` setting, `show -s`/`show-options` results where supported, and exact client output. The positive neighbouring control is the plain text frame, which must arrive intact; a delivered hyperlink is judged from the exact OSC bytes in the client PTY, not from option registration or source parsing.
 
-On the first build that supports `allow-passthrough`, repeat with the option off and on while keeping the executable, description, frame and client path fixed. Keep the older binary's unsupported-option response as an option-availability observation, not a feature-negative. Repeat the delivered-frame check with the already installed 3.8a binary. Inspect the paired 3.3a/3.4 `hyperlinks` source change and Alacritty 0.10.1/0.11.0 change in E09/F07; no installed Alacritty GUI is presumed, so these remain source-only unless an actual host is available. Retain only synthetic frame bytes, controlled option/description values, binary identities and timing. Reject output that lacks intact neighbouring control text, any changed descriptions/settings/build, or incomplete cleanup.
+Use the same common configuration on every build; on builds supporting `allow-passthrough`, vary only that option off/on while keeping executable, description, frame and client path fixed. The pre-option build cannot be assigned either value, so record its observed default path as a separate condition rather than calling it the off control. Keep the older binary's unsupported-option response as an option-availability observation, not a feature-negative. Repeat the delivered-frame check with the already installed 3.8a binary. Inspect the paired 3.3a/3.4 `hyperlinks` source change and Alacritty 0.10.1/0.11.0 change in E09/F07; no installed Alacritty GUI is presumed, so these remain source-only unless an actual host is available. Retain only synthetic frame bytes, controlled option/description values, binary identities and timing. Reject output that lacks intact neighbouring control text, any changed descriptions/settings/build, or incomplete cleanup.
+
+## F33 · Installed-build observations
+
+`E28.json` contains five valid captures. The recorder built official tmux 3.2a and 3.3 source release tarballs in isolated prefixes, and also exercised the installed tmux 3.8a binary. Tarball URLs and SHA-256 digests, binary digests, configure choices, compiler/libevent versions, the outer terminal description, selected terminfo facts, settings, raw client output, capture window, process exit, PTY state and private-server cleanup are recorded. The system tmux build options are not exposed by its installed binary and remain unknown.
+
+The common status/title/default-terminal configuration, workload, explicit `TERMINFO=/usr/share/terminfo`, and 80×24 client geometry were held fixed. The 3.2a release predates the option, so its default is an unavoidable unmatched setting and is reported separately from the 3.3/3.8a off/on interventions. The raw bytes resolve the central comparison. tmux 3.2a rejects `allow-passthrough` as an invalid option, yet its attached-client PTY received the exact synthetic OSC 8 open/close frame. tmux 3.3 has the option, reports its configured value, and delivers the same frame when set to `on` but not `off`. The installed 3.8a binary shows the same off/on contrast as 3.3. The adjacent `SAFE_CONTROL` text outside the passthrough frame arrived in every case. Therefore, in this tested path, a missing option does not mean passthrough is absent; a present option's setting gates delivery on the two later builds. Option registration, release label and delivered bytes are separate evidence.
+
+The fixed outer description was `xterm-256color` in each run. Its installed terminfo record hash and selected extension observations are retained separately: `Ms` was present; `Hls`, `Smulx`, `Sync`, `Tc`, and `RGB` were absent. `Hls` absence did not prevent the raw OSC 8 passthrough in the `on` cases; this experiment exercises tmux's DCS passthrough route, not tmux's native hyperlink feature negotiation. The 3.3a/3.4 `tty-features.c` change and its Hls build condition therefore remain source-only. The Alacritty v0.10.1/v0.11.0 OSC parser change in E09/F07 also remains source-only: no installed Alacritty app/display operation was measured. These source changes establish code differences at the pinned revisions, not effect on an actual display or click.
+
+The attached tmux client exited 0 and the private server exited in every case. After client exit the disposable PTY had `PENDIN` set (termios field 3 changed) in all cases. The recorder records this adverse state, flushes only the disposable PTY's synthetic pending input, restores its original termios and verifies restoration before disposing the fixture. It does not claim the application left the PTY byte-for-byte unchanged. No user terminal or ordinary input was involved.
+
+### Reproduction and replay
+
+From the repository root, offline replay and its counterexample tests are:
+
+```sh
+python3 -I research/foundations/builds/read.py research/foundations/builds/E28.json
+python3 -B -m unittest discover -s research/foundations/builds
+```
+
+The reader uses Python's standard library only. It verifies the collector digest, exact case matrix, expected option availability, setting and raw OSC bytes, neighboring control text, terminfo identity, exit, cleanup and the recorded PTY delta. The tests mutate delivered outcomes, raw bytes, neighboring control, case completeness, the old-build option observation and recorder digest; each mutation is rejected.
+
+To reproduce the builds from the repository root on a POSIX host with a C compiler, make, `pkg-config`, libevent, ncurses, `infocmp` and system tmux 3.8a installed:
+
+```sh
+mkdir -p .lit/builds/src .lit/builds/prefixes .lit/builds/runs
+curl -fL https://github.com/tmux/tmux/releases/download/3.2a/tmux-3.2a.tar.gz -o .lit/builds/src/tmux-3.2a.tar.gz
+curl -fL https://github.com/tmux/tmux/releases/download/3.3/tmux-3.3.tar.gz -o .lit/builds/src/tmux-3.3.tar.gz
+shasum -a 256 .lit/builds/src/tmux-3.2a.tar.gz .lit/builds/src/tmux-3.3.tar.gz
+tar -xzf .lit/builds/src/tmux-3.2a.tar.gz -C .lit/builds/src
+tar -xzf .lit/builds/src/tmux-3.3.tar.gz -C .lit/builds/src
+(cd .lit/builds/src/tmux-3.2a && ./configure --prefix=../../prefixes/tmux-3.2a && make -j2 && make install)
+(cd .lit/builds/src/tmux-3.3 && ./configure --prefix=../../prefixes/tmux-3.3 --disable-utf8proc && make -j2 && make install)
+python3 -I research/foundations/builds/collect.py > research/foundations/builds/E28.json
+python3 -I research/foundations/builds/read.py research/foundations/builds/E28.json
+python3 -B -m unittest discover -s research/foundations/builds
+```
+
+The source archives are the official GitHub release assets; their observed SHA-256 values are retained in E28. The 3.2a build omitted optional utf8proc after an explicit enable failed because its header was unavailable. The 3.3 configure required `--disable-utf8proc`; those setup failures and the discarded first cleanup harness are summarized separately under `.lit/builds/failed/`, excluded from E28. No third-party or system package was installed.
+
+### Scoped implications
+
+For A3, these observations support only the tested `allow-passthrough` version/settings facts for tmux 3.2a, 3.3 and 3.8a under one fixed client description. They do not justify a version range, native hyperlink support, a backport/fork label, or a rule for other descriptions and hosts. Keep the old version's observed implicit forwarding distinct from the later option gate. For C1.1, the actual `xterm-256color` description and its observed extension facts can be carried as separate host-supplied evidence; they do not alone determine whether the client emitted this OSC 8 frame. A direct observed frame remains necessary to support the delivery claim. The existing E09 Alacritty and tmux source findings remain useful for locating candidate boundaries, but source inspection alone does not verify a delivered effect.
