@@ -13,3 +13,9 @@ An editor may open its controlling terminal for input and draw on a different de
 **Controls.** Check foreground ownership, distinct devices, exact stimuli, both directions of the relay, a unique marker with a blank neighbour and a stable controlling grid. Restore slave settings, close descriptors and dispose the widget and browser. An invalid control or failed cleanup excludes the comparison. On copies change a valid report without moving the marker, then break the marker or return path while preserving the reported size. Preserve any failed attempts separately. Register E58 for the first run.
 
 **Other recipients.** Replay E26 and E27a–c for widget propagation, pipe, pane and client differences. Check [F53](B7.3.md) E48b for native and WSL host changes, both editor grids and the independent spacing estimate. Remove or clip a marker while retaining a verified CSI 18 t report. A failed visual control withdraws only the estimate. Keep outer pixels, CSS pixels, PTY declarations and reported dimensions attached to their respective observers.
+
+## M16.4b · Disposal after the last verified read
+
+The [E58 pilot](../evidence/E58.json) at `ef6f053` closed both PTYs and Chrome but failed the exact settings check after `TCSANOW`. Exclude it. On Darwin, entering canonical mode can leave PENDIN set, as in [F21](../findings.md#f21). The pilot lacked the masks needed to identify that cause.
+
+Register E58b with the same stimulus, predictions and controls. After the final return read use the existing [F31 backend](../foundations/browser/backend.py)'s `TCSAFLUSH` disposal on the private slave. Preserve the local flag words and still require exact equality across all settings. No application shares this disposable input. CPR controls reply delivery. Keep its actual column separately, including a possible pending-wrap position beyond the marker, and derive the occupied cell from the buffer.

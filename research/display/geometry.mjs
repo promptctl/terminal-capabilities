@@ -49,7 +49,7 @@ async function relay(page) {
     }
     child.stdin.end()
     record.cleanup = await exchange()
-    ;[record.exit] = await exit
+    record.exit = (await exit)[0]
   } finally {
     if (child.exitCode === null) child.stdin.end()
     await exit

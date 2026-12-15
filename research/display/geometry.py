@@ -60,8 +60,9 @@ try:
             emit(writer=size(writer), master=size(master), controlling=size(current), control=size(control),
                  request=body.hex(), delivered=transfer(writer, master, body))
 finally:
-    termios.tcsetattr(writer, termios.TCSANOW, initial)
-    restored = termios.tcgetattr(writer) == initial
+    # The final reply has been read. Only the private PTY remains.
+    termios.tcsetattr(writer, termios.TCSAFLUSH, initial)
+    final = termios.tcgetattr(writer)
     for fd in (current, writer, master, control, controller):
         os.close(fd)
-    emit(restored=restored, closed=True)
+    emit(restored=final == initial, closed=True, before=initial[3], after=final[3])

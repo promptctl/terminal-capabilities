@@ -1,0 +1,1103 @@
+{
+  "question": "Q22.1",
+  "method": "M22.2",
+  "utc": "2026-12-15T20:55:15.154851+00:00",
+  "recorder_sha256": "2e377c18fe39ef2224e3dab2dfc74d186b1fde687c5ba301e060ea2681a12bb3",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.13.15",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "direct": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "pixels_sha256": "05cb499fdcd4c5e2987a3221638d8484c32834f13579ae3b93f194b348162925",
+        "initial": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1008447625
+        },
+        "frames": [
+          {
+            "writes": [
+              [
+                "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d0d0a1b5b324b1b5b3f323032362470",
+                25000
+              ],
+              [
+                "1b5b3f32303236684652414d451b5b3f323032362470",
+                891191625
+              ],
+              [
+                "1b5b3f323032366c",
+                1046903458
+              ]
+            ],
+            "images": {
+              "baseline": {
+                "start": 209887958,
+                "end": 891169291,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              },
+              "open": {
+                "start": 931898875,
+                "end": 999516958,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              },
+              "closed": {
+                "start": 1275057291,
+                "end": 1338084541,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 2340,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              }
+            },
+            "interrupted": false,
+            "pre": "1b5b3f323032363b322479",
+            "before": "1b5b3f323032363b312479",
+            "after": "",
+            "cursor": {
+              "sent": "1b5b366e",
+              "reply": "1b5b323b3652",
+              "end_ns": 258625875
+            }
+          },
+          {
+            "writes": [
+              [
+                "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d0d0a1b5b324b1b5b3f323032362470",
+                34375
+              ],
+              [
+                "1b5b3f32303236684652414d451b5b3f323032362470",
+                267191792
+              ],
+              [
+                "1b5b3f323032366c",
+                419730375
+              ]
+            ],
+            "images": {
+              "baseline": {
+                "start": 200324417,
+                "end": 267167000,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              },
+              "open": {
+                "start": 312329375,
+                "end": 376158417,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              },
+              "closed": {
+                "start": 649789334,
+                "end": 714361792,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 2340,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              }
+            },
+            "interrupted": true,
+            "pre": "1b5b3f323032363b322479",
+            "before": "1b5b3f323032363b312479",
+            "after": "",
+            "cursor": {
+              "sent": "1b5b366e",
+              "reply": "1b5b323b3652",
+              "end_ns": 260067333
+            }
+          }
+        ],
+        "restored": true
+      },
+      "removed": true
+    },
+    "tmux": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "tmux-256color",
+        "foreground": true,
+        "pixels_sha256": "05cb499fdcd4c5e2987a3221638d8484c32834f13579ae3b93f194b348162925",
+        "initial": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1009726125
+        },
+        "frames": [
+          {
+            "writes": [
+              [
+                "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d0d0a1b5b324b1b5b3f323032362470",
+                19250
+              ],
+              [
+                "1b5b3f32303236684652414d451b5b3f323032362470",
+                347070833
+              ],
+              [
+                "1b5b3f323032366c",
+                535964458
+              ]
+            ],
+            "images": {
+              "baseline": {
+                "start": 208788583,
+                "end": 347048250,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              },
+              "open": {
+                "start": 394731958,
+                "end": 489507125,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              },
+              "closed": {
+                "start": 759633167,
+                "end": 840587792,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 2340,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              }
+            },
+            "interrupted": false,
+            "pre": "1b5b3f323032363b322479",
+            "before": "1b5b3f323032363b312479",
+            "after": "",
+            "cursor": {
+              "sent": "1b5b366e",
+              "reply": "1b5b323b3652",
+              "end_ns": 257676084
+            }
+          },
+          {
+            "writes": [
+              [
+                "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d0d0a1b5b324b1b5b3f323032362470",
+                22375
+              ],
+              [
+                "1b5b3f32303236684652414d451b5b3f323032362470",
+                288042042
+              ],
+              [
+                "1b5b3f323032366c",
+                444150500
+              ]
+            ],
+            "images": {
+              "baseline": {
+                "start": 207058333,
+                "end": 288018875,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              },
+              "open": {
+                "start": 332072458,
+                "end": 398379000,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              },
+              "closed": {
+                "start": 670822708,
+                "end": 731691875,
+                "pixels": {
+                  "dimensions": [
+                    1522,
+                    906
+                  ],
+                  "stripe": [
+                    1,
+                    65,
+                    19,
+                    35
+                  ],
+                  "patches": [
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 2340,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    },
+                    {
+                      "dominant": [
+                        21,
+                        34,
+                        50
+                      ],
+                      "count": 3325,
+                      "red": 0
+                    }
+                  ],
+                  "reference": [
+                    110,
+                    236,
+                    78
+                  ]
+                }
+              }
+            },
+            "interrupted": true,
+            "pre": "1b5b3f323032363b322479",
+            "before": "1b5b3f323032363b312479",
+            "after": "",
+            "cursor": {
+              "sent": "1b5b366e",
+              "reply": "1b5b323b3652",
+              "end_ns": 251016291
+            }
+          }
+        ],
+        "restored": true
+      },
+      "removed": true
+    }
+  },
+  "tmux": "tmux 3.8a"
+}
