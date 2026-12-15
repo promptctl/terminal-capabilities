@@ -19,3 +19,7 @@ Send the same workload over M10.1’s SSH transport, with and without PTY alloca
 ## M16.1c
 
 The first Zellij command selected an existing session that did not exist. The new-session form reached the desktop integration wizard instead of the child. Disable the setup screen with the built-in configuration setting in the disposable profile, keep the layout and grid criteria and run that one arm separately. Name the fixture `tc-probe` within the private socket directory. Retain no setup UI traffic. Verify that the client and private session close.
+
+## M16.1d
+
+The [setup-free run](failed/default-shell.json) displayed the default shell instead of the requested layout command. Point the disposable profile's default shell at the same probe and require its readiness signal. Allow the built-in status rows. Record the actual pane height, label coordinates and any transformations. Keep the two grid sizes and stimuli fixed. Validate closure from a private socket observation before and after the probe.
