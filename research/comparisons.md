@@ -127,3 +127,21 @@ Compare the installed CLI and interactive snapshot on a direct PTY, Screen and a
 ### M06.3 amendment after a failed exit control
 
 The first six runs started the child under raw settings. Configured flags matched immediately after returning to canonical input and differed after child exit on every path with a terminal descriptor. Hold the application and browser fixed. Vary only whether the host sets raw before spawning the runtime or at a barrier after it has initialized its descriptors. Compare flags at launch, during application input, after canonical restoration, after child exit and after a final fixture reset. Keep the raw-launch contrast separate from the adoption check. Include the all-pipe negative control. The post-exit observation can constrain host sequencing without identifying a specific runtime subsystem.
+
+## Q13.1 · M13.6
+
+Compare [the original Warp launch](foundations/macos/study.md) with a dedicated disposable Mac desktop. Keep the M13.1 synthetic child and direct and private tmux paths. Record guest and signed app identities. Associate a launch marker, foreground process group and actual PTY before attributing any response. Observe the fixed cursor control, synthetic patch, timing, terminal replies and restoration. Use the four E22 pairs as historical controls. Record the child and host versions independently. A failed launch, missing foreground child, missed surface control or blocked desktop leaves the corresponding effect unmeasured. Close the private processes and remove the guest.
+
+Compare [the Xvfb pilot](foundations/linux/pilot-log.md) with isolated Ubuntu desktops running a window manager and a verified compositor. Keep the named M13.2 direct and pane paths, the two RGB patches and the input key. Verify the child’s readiness, unique host window, marker, cursor control, resize, actual input and exit. Compare a composited crop at the known window with the client capture where available. Keep only marked private surfaces. Check whether title decoration, initial pixel geometry, focus or rendering explains missed controls. Retain versions and changed settings. A changed reply, colour or ordinary key is a result when its own positive control holds. A missing child, ambiguous window, unverified surface, missing foreground control or failed cleanup cannot establish missing capability.
+
+### M13.6 amendment after E46a/b
+
+The first direct cursor query missed its positive on kitty on Ubuntu 24.04 and Ptyxis on 26.04. Keep those outcomes. For direct GNOME Terminal, kitty and available Ptyxis repeat the startup protocol in new disposable desktops. In each child ask the same CPR again after the host opens the window, sends x and resizes it. Move to row 3, column 7 and demand an exact response in a separate 250 ms window. Compare early and later receipt within the same process. Require a foreground PTY, actual x, changed grid and restoration. This distinguishes a working late path from a persistent missing control. It cannot isolate elapsed time from the change in size, focus and prior traffic.
+
+### M13.6 Mac screen contrast
+
+If the default Warp block does not establish the fixed cursor control, use a fresh child of the same build with the same workload on the alternate screen. Request 1049 set on entry and reset in cleanup. Record both requests, actual cursor replies and restoration separately. Compare the two surfaces only after establishing foreground ownership. A successful alternate-screen reply cannot establish support in an ordinary block.
+
+### M13.6 amendment after E46c/d
+
+The two GNOME markers have the same counts yet differ by one column and twenty rows of pixels between the window and desktop samples. This shift could exclude the entire first row of text from the desktop crop in kitty and Alacritty. Keep the launch and child procedure. Measure the absolute client origin with xwininfo on the same window. Record its displacement from xdotool, compare both crops and the client raster, and check position as well as pixel counts. A control with no displacement should retain the same counts. Limit any conclusion to the marked area at that geometry.

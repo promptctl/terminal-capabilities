@@ -1,0 +1,305 @@
+{
+  "question": "Q13.1",
+  "method": "M13.6",
+  "system": "15.7.7",
+  "build": "24G720",
+  "arch": "arm64",
+  "python": "3.14.8",
+  "zsh": "zsh 5.9 (arm64-apple-darwin24.0)",
+  "tmux": "tmux 3.8a",
+  "warp": {
+    "Identifier": "dev.warp.Warp-Stable",
+    "TeamIdentifier": "2BBY89MBSN",
+    "CDHash": "22eb784d8845d38033b15b4a16d2578330dfb249",
+    "version": "0.2026.12.09.08.19.01",
+    "sha256": "db9dd4b5349d8befcde377de0141c800b1b786b5fb0d18a59e5b05d083276941"
+  },
+  "stimulus": "1b5b306d1b5b481b5b324a1b5b34383b323b303b3234353b34306d202020202020202020201b5b306d0d0a5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d0d0a5b5e5b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564795e5b5c74686572655e5b5d383b3b5e5b5c5d0d0a74686572652068747470733a2f2f6578616d706c652e6f72672f73747564790d0a1b5b343b35383a323a3a3235353a303a306d20202020201b5b306d20202020201b5b343a333b35383a323a3a3235353a303a306d20202020201b5b306d2020202020454e44",
+  "recorder_sha256": "b4a480cd649bd66de47ce133e52ac0531fe94ca612cc5b9c7dd73e3ea94a1322",
+  "child_sha256": "eaccd12ac3ac86d9596f4f0c92c6f6eb633ccf994463aaf5952c36edc6eaabde",
+  "trial": {
+    "utc": "2026-12-15T10:46:52.074604+00:00",
+    "screen": "block",
+    "launch": {
+      "warp_ancestor": true,
+      "foreground": true,
+      "paired_pty": true
+    },
+    "direct_surface": {
+      "before": [
+        2048,
+        1368
+      ],
+      "after": [
+        2048,
+        1368
+      ],
+      "before_bounds": null,
+      "after_bounds": [
+        479,
+        1130,
+        623,
+        1159
+      ],
+      "before_green": 0,
+      "after_green": 4176
+    },
+    "tmux_surface": {
+      "before": [
+        2048,
+        1368
+      ],
+      "after": [
+        2048,
+        1368
+      ],
+      "before_bounds": null,
+      "after_bounds": [
+        450,
+        80,
+        594,
+        94
+      ],
+      "before_green": 0,
+      "after_green": 2016
+    },
+    "requests": [],
+    "direct": {
+      "term": "xterm-256color",
+      "size": [
+        106,
+        44
+      ],
+      "foreground": true,
+      "queries": {
+        "position": {
+          "request": "1b5b333b37481b5b366e",
+          "reads": [
+            [
+              136458,
+              "1b5b333b3752"
+            ]
+          ],
+          "end_ns": 226791417
+        },
+        "ascii": {
+          "request": "1b5b48411b5b366e",
+          "reads": [
+            [
+              164875,
+              "1b5b313b3252"
+            ]
+          ],
+          "end_ns": 216959375
+        },
+        "wide": {
+          "request": "1b5b48e7958c1b5b366e",
+          "reads": [
+            [
+              211625,
+              "1b5b313b3352"
+            ]
+          ],
+          "end_ns": 235400833
+        },
+        "emoji": {
+          "request": "1b5b48f09f99821b5b366e",
+          "reads": [
+            [
+              180375,
+              "1b5b313b3352"
+            ]
+          ],
+          "end_ns": 182709500
+        },
+        "initial": {
+          "request": "1b5b3f323030342470",
+          "reads": [],
+          "end_ns": 238512000
+        },
+        "sync": {
+          "request": "1b5b3f323032362470",
+          "reads": [
+            [
+              134708,
+              "1b5b3f323032363b322479"
+            ]
+          ],
+          "end_ns": 236107208
+        },
+        "clear_row": {
+          "request": "1b5b383b31481b5b366e",
+          "reads": [
+            [
+              75792,
+              "1b5b383b3152"
+            ]
+          ],
+          "end_ns": 175375167
+        },
+        "after": {
+          "request": "1b5b3f323030342470",
+          "reads": [],
+          "end_ns": 240104958
+        }
+      },
+      "client_exit": 0,
+      "mouse": [
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006l",
+        "\u001b[?1006l",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006l",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006h",
+        "\u001b[?1000h",
+        "\u001b[?1002h",
+        "\u001b[?1006l",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006l",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006h",
+        "\u001b[?1000h",
+        "\u001b[?1002h",
+        "\u001b[?1006l",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006l",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006l",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006l",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006l",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006l",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006h",
+        "\u001b[?1000h",
+        "\u001b[?1002h",
+        "\u001b[?1000l",
+        "\u001b[?1002l",
+        "\u001b[?1003l",
+        "\u001b[?1006l"
+      ],
+      "client_frame": "5b1b5d383b69643d746d7578313b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d0d0a5b5e5b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564795e5b5c74686572655e5b5d383b3b5e5b5c5d0d0a74686572652068747470733a2f2f6578616d706c652e6f72672f73747564790d0a1b5b35383a323a3235353a303a306d1b5b346d20202020201b28421b5b6d20202020201b5b35383a323a3235353a303a306d1b5b343a336d20202020201b28421b5b6d2020202020454e44",
+      "transition_lflag_delta": 0,
+      "restored": true
+    },
+    "tmux": {
+      "term": "tmux-256color",
+      "size": [
+        106,
+        44
+      ],
+      "foreground": true,
+      "queries": {
+        "position": {
+          "request": "1b5b333b37481b5b366e",
+          "reads": [
+            [
+              237166,
+              "1b5b333b3752"
+            ]
+          ],
+          "end_ns": 239104416
+        },
+        "ascii": {
+          "request": "1b5b48411b5b366e",
+          "reads": [
+            [
+              230334,
+              "1b5b313b3252"
+            ]
+          ],
+          "end_ns": 234252584
+        },
+        "wide": {
+          "request": "1b5b48e7958c1b5b366e",
+          "reads": [
+            [
+              1207416,
+              "1b5b313b3352"
+            ]
+          ],
+          "end_ns": 208502750
+        },
+        "emoji": {
+          "request": "1b5b48f09f99821b5b366e",
+          "reads": [
+            [
+              721750,
+              "1b5b313b3352"
+            ]
+          ],
+          "end_ns": 163790000
+        },
+        "initial": {
+          "request": "1b5b3f323030342470",
+          "reads": [
+            [
+              162375,
+              "1b5b3f323030343b322479"
+            ]
+          ],
+          "end_ns": 229128916
+        },
+        "sync": {
+          "request": "1b5b3f323032362470",
+          "reads": [
+            [
+              284542,
+              "1b5b3f323032363b322479"
+            ]
+          ],
+          "end_ns": 231301375
+        },
+        "clear_row": {
+          "request": "1b5b383b31481b5b366e",
+          "reads": [
+            [
+              138833,
+              "1b5b383b3152"
+            ]
+          ],
+          "end_ns": 178366833
+        },
+        "after": {
+          "request": "1b5b3f323030342470",
+          "reads": [
+            [
+              167833,
+              "1b5b3f323030343b322479"
+            ]
+          ],
+          "end_ns": 228218083
+        }
+      },
+      "transition_lflag_delta": 536870912,
+      "restored": true
+    },
+    "warp_frontmost": true,
+    "no_server": true
+  }
+}

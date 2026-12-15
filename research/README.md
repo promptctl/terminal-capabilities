@@ -164,3 +164,5 @@ The [package boundary](implementation/A1.md), [scoped observations](implementati
 [Development effects](implementation/B6.md) compares browser pixels, link callbacks and a foreground picker's next paste. The retained observations [E41](evidence/E41.json) and [E42](evidence/E42.json) have standard-library readers.
 
 [Installed application pilot](implementation/B7.md) connects split writer decisions and the successor's input to [E43](evidence/E43.json). A second comparison follows a common frame to multiple clients in [E44](evidence/E44.json).
+
+[Desktop launch, input and paint](implementation/B7.1.md) compares Warp with its four controls in [E45](evidence/E45.json) and tests window discovery, crop coordinates and cursor timing on two composited Ubuntu desktops in [E46](implementation/B7.1.md#linux-desktop).
