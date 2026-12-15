@@ -39,8 +39,10 @@ def paint(root, probe):
     view = surface.control(root, "get-text", "--extent", "screen").splitlines()
     position = next(((i, line.index("Pick x")) for i, line in enumerate(view) if "Pick x" in line), None)
     r, col = position or (3, 0)
-    crop = im.crop((x+w*col, y+h*r, x+w*(col+6), y+h*(r+1)))
-    light = sum(n for n, rgb in crop.getcolors(6*w*h) if min(rgb) > 145)
+    light = []
+    for i in range(col, col + (6 if position else 18)):
+        cell = im.crop((x+w*i, y+h*r, x+w*(i+1), y+h*(r+1)))
+        light.append(sum(n for n, rgb in cell.getcolors(w*h) if min(rgb) > 145))
     return dict(start=start - probe, end=end - probe, position=position, light=light,
                 dimensions=im.size, stripe=[x, y, w, h], reference=im.getpixel((x+w, y+h//2)))
 
@@ -85,13 +87,15 @@ async def measure(root, app, mode, row, master, slave, transfer):
     termios.tcsetwinsize(slave, (24, 80))
     original = termios.tcgetattr(slave)
     row["entry_echo"] = bool(original[3] & termios.ECHO)
-    surface.emit(b"\x1b[2J" + surface.CALIBRATION + b"\x1b[4;1H")
+    surface.emit(b"\x1b[?25l\x1b[2J" + surface.CALIBRATION + b"\x1b[4;1H")
     entry = flags("entry")
     row["startup"] = []
     deadline = time.monotonic() + 4
     while True:
         try:
             row["blank"] = paint(root, start)
+            if row["blank"]["position"] or any(row["blank"]["light"]):
+                raise RuntimeError("contaminated baseline")
             break
         except ValueError as error:
             if not str(error).startswith("no reference stripe") or time.monotonic() > deadline:
@@ -128,7 +132,7 @@ async def measure(root, app, mode, row, master, slave, transfer):
         while time.monotonic() < deadline:
             sample = paint(root, start)
             row["samples"].append(sample)
-            if sample["light"] and sample["position"]:
+            if sample["position"] and list(map(bool, sample["light"])) == [1, 1, 1, 1, 0, 1]:
                 break
             await drain(.02)
         else:
@@ -190,28 +194,26 @@ async def local(direction, data):
     return data
 
 
-async def study(root, path, row, app, modes):
+async def study(root, path, row, app, mode):
     row["warmup"] = surface.ask(b"\x1b[3;7H\x1b[6n", rb"(?:\x1b\[3;7R)?", 1)
     if not row["warmup"]["reply"]:
         raise RuntimeError("no cursor control")
     row.update(node=subprocess.check_output(["node", "--version"], text=True).strip(),
                lock=surface.digest(app / "package-lock.json"), fixture=surface.digest(app / "app.mjs"),
-               channel_sha256=surface.digest(channel.__file__), cases={})
-    for mode in modes:
-        sample = row["cases"][mode] = {}
-        master, slave = os.openpty()
-        try:
-            if path == "ssh":
-                async with channel.route(sample.setdefault("channel", {}), True, row["term"], row["size"]) as t:
-                    await measure(root, app, mode, sample, master, slave, t)
-            else:
-                await measure(root, app, mode, sample, master, slave, local)
-        finally:
-            os.close(master)
-            os.close(slave)
+               channel_sha256=surface.digest(channel.__file__), mode=mode)
+    master, slave = os.openpty()
+    try:
+        if path == "ssh":
+            async with channel.route(row.setdefault("channel", {}), True, row["term"], row["size"]) as t:
+                await measure(root, app, mode, row, master, slave, t)
+        else:
+            await measure(root, app, mode, row, master, slave, local)
+    finally:
+        os.close(master)
+        os.close(slave)
 
 
-def collect(root, path, row, app, *options):
+def collect(root, path, row, app):
     def timed_out(signum, frame):
         row["waiting"] = []
         while frame:
@@ -222,8 +224,8 @@ def collect(root, path, row, app, *options):
     signal.signal(signal.SIGALRM, timed_out)
     signal.alarm(26)
     with surface.owner(row):
-        modes = ("stale",) if "--stale" in options else ("normal", "early", "late")
-        asyncio.run(study(root, path, row, Path(app), modes))
+        route, mode = path.split("-")
+        asyncio.run(study(root, route, row, Path(app), mode))
     signal.alarm(0)
 
 
@@ -232,5 +234,6 @@ if __name__ == "__main__":
         next_owner()
     else:
         import channel
-        surface.run("Q17.1", "M17.1d" if "--stale" in sys.argv else "M17.1c",
-                    collect, ("direct", "ssh"), timeout=35)
+        paths = [f"{path}-{mode}" for path in ("direct", "ssh")
+                 for mode in ("normal", "early", "late", "stale")]
+        surface.run("Q17.1", "M17.1e", collect, paths, timeout=35)
