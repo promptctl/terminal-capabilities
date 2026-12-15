@@ -115,3 +115,19 @@ Create one `createCoordinator(host)` per physical input loop. Two callers can aw
 * `inspect` reports paired streams, ownership, echo, paste, open synchronized frames, buffered input and ordering. Only report ordered history with independent evidence. An empty local buffer alone cannot establish that a remote answer is no longer in flight.
 * The host queues `write(query, begin, report)` if needed. Call `begin()` once immediately before sending the query. A false result cancels the send. Keep that check and the write synchronous with respect to ownership changes. Report sent, partial or failed. A host veto before begin may report skipped. Return an idempotent cancellation function. Use `queryBytes(query)` for one unwrapped request. The host owns any outer framing, input modes and restoration.
 * A timeout or failed write after begin may leave a late reply. Inspect `possibleLateReply` and `coordinator.unresolved()`. A match with uncertain origin also leaves the shape unresolved. Use `retire()` for a change of owner and `suspend()` and `resume()` for suspension. Only certify `boundary()` after establishing ordering with no active requests. `close()` is final.
+
+## Refine an interactive snapshot
+
+```js
+import {createSession} from 'terminal-capabilities'
+
+const session = createSession(target, coordinator)
+const first = session.snapshot()
+render(first.check('hyperlink'), first.read({kind: 'mode', mode: 2004}))
+const {snapshot: next, outcome} = await session.probe({kind: 'mode', mode: 2004})
+render(next.check('hyperlink'), next.read({kind: 'mode', mode: 2004}))
+```
+
+The initial view is synchronous. A probe addresses the adjacent responder at hop 0. `read(query, at)` returns a scoped reading or undefined. A local reply has no authority over the outer display. Use `declare(reply, at)` for host declarations or `inject(reply, at)` for already parsed observations. Both work without a coordinator. Only inject a result after attributing it to the current attachment. Uncertain replies stay in the outcome without updating the view.
+
+Use `invalidate('resize')`, `invalidate('theme')` or `invalidate({mode: 2004})` as state changes. A session can suspend and resume. After `detach()`, `attach(nextTarget)` requires a new generation for a scoped target even if its dimensions are unchanged. `close()` releases this renderer’s interests. Keep the same coordinator across owners of a continuing input stream. Use a shared explicit scope for renderers observing the same client. For a physical ownership change retire all old interests through the coordinator. A new client cannot join an exchange still serving another scope. See the [handoff study](research/implementation/B5.md).

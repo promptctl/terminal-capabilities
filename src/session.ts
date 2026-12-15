@@ -1,0 +1,152 @@
+import type {Target} from './evidence.js'
+import {snapshot, type Snapshot} from './snapshot.js'
+import {statuses, replyKey, type Reply, type Query} from './replies.js'
+import type {createCoordinator, ProbeOptions, ProbeResult} from './coordinator.js'
+
+type InputOwner = ReturnType<typeof createCoordinator>
+type Source = 'declared' | 'injected' | 'probe'
+// [LAW:types-are-the-program] Each reading identifies one subject and a source within that attachment.
+type Reading = Readonly<{at: number; generation: number; source: Source; reply: Reply}>
+type Status = 'attached' | 'suspended' | 'detached' | 'closed'
+type Change = 'resize' | 'theme' | Readonly<{mode: number}>
+export type SessionSnapshot = Snapshot & Readonly<{
+  generation: number
+  status: Status
+  read(query: Query, at?: number): Reading | undefined
+}>
+
+// [LAW:parse-dont-validate] Copy caller-owned lists and keep only fields belonging to the observation.
+function copy(reply: Reply): Reply {
+  replyKey(reply)
+  const positive = (v: number) => Number.isSafeInteger(v) && v > 0
+  switch (reply.kind) {
+    case 'version':
+      if (typeof reply.identity !== 'string' || !reply.identity) break
+      return Object.freeze({kind: reply.kind, identity: reply.identity})
+    case 'attributes':
+      if (!Array.isArray(reply.codes) || !reply.codes.length || ![...reply.codes].every(n => positive(n) || n === 0)) break
+      return Object.freeze({kind: reply.kind, codes: Object.freeze([...reply.codes])})
+    case 'mode':
+      if (!statuses.includes(reply.status)) break
+      return Object.freeze({kind: reply.kind, mode: reply.mode, status: reply.status})
+    case 'keyboard':
+      if (!(positive(reply.flags) || reply.flags === 0)) break
+      return Object.freeze({kind: reply.kind, flags: reply.flags})
+    case 'cursor':
+      if (!positive(reply.row) || !positive(reply.column)) break
+      return Object.freeze({kind: reply.kind, row: reply.row, column: reply.column})
+    case 'colour':
+      if (!Array.isArray(reply.rgb) || reply.rgb.length !== 3 ||
+        ![...reply.rgb].every(c => typeof c === 'string' && /^[0-9a-f]{1,4}$/i.test(c))) break
+      return Object.freeze({kind: reply.kind, selector: reply.selector,
+        rgb: Object.freeze([reply.rgb[0], reply.rgb[1], reply.rgb[2]] as const)})
+    case 'image':
+      if (typeof reply.code !== 'string' || !(reply.result === 'ok' && reply.code === 'OK' ||
+        reply.result === 'error' && /^E[A-Z0-9_]+$/.test(reply.code))) break
+      return Object.freeze({kind: reply.kind, id: reply.id, result: reply.result, code: reply.code})
+  }
+  throw new TypeError('Invalid terminal observation')
+}
+
+function slot(query: Query, at: number) {
+  return at + ':' + replyKey(query)
+}
+
+export function createSession(target: Target, owner?: InputOwner) {
+  let base = snapshot(target)
+  let generation = base.input.scope?.generation ?? 0
+  // [LAW:domain-language] Sharing an input stream does not identify a common recipient.
+  let subject = base.input.scope ?? Symbol()
+  let status: Status = 'attached'
+  const readings = new Map<string, Reading>()
+  type Interest = {query: Query; retire?: () => void}
+  const pending = new Set<Interest>()
+
+  function retireWhere(affected: (query: Query) => boolean) {
+    for (const entry of [...pending]) if (affected(entry.query)) {
+      pending.delete(entry)
+      entry.retire?.()
+    }
+  }
+
+  // [LAW:no-ambient-temporal-coupling] An earlier render keeps the exact set it saw.
+  function view(): SessionSnapshot {
+    const retained = new Map(readings)
+    const result = {...base, generation, status,
+      read: (query: Query, at = 0) => retained.get(slot(query, at))}
+    Object.defineProperty(result, 'input', {value: base.input, enumerable: false})
+    return Object.freeze(result)
+  }
+
+  function remember(reply: Reply, source: Source, at: number) {
+    const path = base.input.path
+    const maximum = typeof path === 'object' && 'hops' in path ? path.hops.length : 0
+    if (status !== 'attached' || !Number.isSafeInteger(at) || at < 0 || at > maximum) {
+      throw new RangeError('Observation needs an attached subject')
+    }
+    const saved = copy(reply)
+    const key = slot(saved, at)
+    // [LAW:no-ambient-temporal-coupling] Commit before invoking cleanup that can change the attachment.
+    readings.set(key, Object.freeze({at, generation, source, reply: saved}))
+    if (source !== 'probe' && at === 0) retireWhere(query => slot(query, 0) === key)
+  }
+
+  async function probe(query: Query, options?: ProbeOptions) {
+    if (status !== 'attached' || !owner) {
+      const outcome: ProbeResult = Object.freeze({kind: 'skipped', key: replyKey(query),
+        reason: status === 'attached' ? 'no-owner' : status, possibleLateReply: false})
+      return Object.freeze({outcome, applied: false, snapshot: view()})
+    }
+    // [LAW:no-ambient-temporal-coupling] Retirement can happen after acceptance but before this continuation.
+    const entry: Interest = {query: Object.freeze({...query})}
+    pending.add(entry)
+    try {
+      const outcome = await owner.subscribe(entry.query, options, subject, retire => {
+        entry.retire = retire
+        return pending.has(entry)
+      })
+      const applied = pending.has(entry) && outcome.kind === 'reply' && outcome.origin === 'ordered'
+      if (applied) remember(outcome.reply, 'probe', 0)
+      return Object.freeze({outcome, applied, snapshot: view()})
+    } finally {
+      pending.delete(entry)
+    }
+  }
+
+  // [LAW:single-enforcer] Readings and pending requests expire under the same change predicate.
+  function invalidate(change: Change) {
+    const affects = (q: Query) => change === 'resize' ? q.kind === 'cursor'
+      : change === 'theme' ? q.kind === 'colour' : q.kind === 'mode' && q.mode === change.mode
+    for (const [key, reading] of readings) if (affects(reading.reply)) readings.delete(key)
+    retireWhere(affects)
+  }
+
+  // [LAW:domain-language] A renderer can release its claims. Only the input owner can clear late-reply risk.
+  function leave(next: Exclude<Status, 'attached'>) {
+    if (status === 'closed') return
+    status = next
+    readings.clear()
+    if (next !== 'suspended') base = snapshot({output: {}})
+    retireWhere(() => true)
+  }
+
+  // [LAW:no-ambient-temporal-coupling] Same-size replacement still needs a fresh generation.
+  function attach(next: Target) {
+    if (status === 'closed') throw new Error('Session is closed')
+    const fresh = snapshot(next)
+    const nextGeneration = fresh.input.scope?.generation ?? generation + 1
+    if (!Number.isSafeInteger(nextGeneration) || nextGeneration <= generation) throw new RangeError('Attachment needs a fresh generation')
+    readings.clear()
+    generation = nextGeneration
+    base = fresh
+    subject = fresh.input.scope ?? Symbol()
+    status = 'attached'
+    retireWhere(() => true)
+  }
+  return Object.freeze({snapshot: view, probe, invalidate, attach,
+    declare(reply: Reply, at = 0) { remember(reply, 'declared', at) },
+    inject(reply: Reply, at = 0) { remember(reply, 'injected', at) },
+    suspend() { if (status === 'attached') leave('suspended') },
+    resume() { if (status === 'suspended') status = 'attached' },
+    detach() { leave('detached') }, close() { leave('closed') }})
+}

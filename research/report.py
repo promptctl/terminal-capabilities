@@ -29,6 +29,7 @@ INDEX = {
     "F43": (["Q04.1"], ["E38", "E38b"], "Colour policy · a force request changes encoding without proving capability"),
     "F05": (["Q05.1"], ["E06", "E07"], "Input owners · distinguish reset, unrecognised and silent"),
     "F06": (["Q06.1"], ["E11", "E12"], "Input owners · check attribution before reusing a reply shape"),
+    "F45": (["Q06.1"], ["E40"], "Handoff · a skipped request can still leave bytes in the successor’s line"),
     "F07": (["Q07.1"], ["E09"], "Version catalogue · verify the installed build separately"),
     "F08": (["Q08.1"], ["E13", "E14"], "Shared panes · evaluate each display and the common input separately"),
     "F09": (["Q09.1"], ["E07"], "Text layout · check wrapping and glyphs on the target"),

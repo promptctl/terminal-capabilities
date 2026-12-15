@@ -1,3 +1,4 @@
+import {sameScope, type Scope} from './evidence.js'
 import type {Offer} from './framer.js'
 import {parseReply, replyKey, type Query, type Reply} from './replies.js'
 
@@ -34,9 +35,18 @@ type Decision =
 export type ProbeResult = Readonly<Decision & {key: string; possibleLateReply: boolean; cleanupFailed?: true}>
 
 type Subscriber = {deadline: number; finish: (result: ProbeResult) => void; cleanup: Cleanup[]}
+// [LAW:domain-language] An unscoped attachment has its own identity. A bare probe has neither.
+type Subject = Scope | symbol | undefined
+
+function sameSubject(a: Subject, b: Subject) {
+  return typeof a === 'object' && typeof b === 'object' ? sameScope(a, b) : a === b
+}
+
 type Exchange = {
   key: string
   phase: 'queued' | 'started'
+  subject: Subject
+  joinable: boolean
   ordered: boolean
   subscribers: Set<Subscriber>
   cancel?: Cleanup
@@ -69,6 +79,8 @@ export function createCoordinator(host: ProbeHost) {
     if (!live(exchange) || (single && !exchange.subscribers.has(single))) return
     const leaving = single ? [single] : [...exchange.subscribers]
     for (const user of leaving) exchange.subscribers.delete(user)
+    // [LAW:no-ambient-temporal-coupling] A remaining subscriber may still need the pre-invalidation reply.
+    if (decision.kind === 'retired') exchange.joinable = false
     const last = !exchange.subscribers.size
     const possibleLateReply = exchange.phase === 'started' && (decision.kind !== 'reply' || !exchange.ordered)
     if (last) {
@@ -155,7 +167,7 @@ export function createCoordinator(host: ProbeHost) {
     }
   }
 
-  function probe(request: Query, options: ProbeOptions = {}): Promise<ProbeResult> {
+  function subscribe(request: Query, options: ProbeOptions = {}, subject?: Subject, register?: (retire: Cleanup) => boolean): Promise<ProbeResult> {
     const query = Object.freeze({...request})
     const key = replyKey(query)
     const {timeoutMs = 200, signal} = options
@@ -170,17 +182,25 @@ export function createCoordinator(host: ProbeHost) {
     if (unresolved.has(key)) return immediate({kind: 'skipped', reason: 'unresolved-reply'})
     const deadline = host.now() + timeoutMs
     const existing = active.get(key)
+    if (existing && (!existing.joinable || !sameSubject(existing.subject, subject))) {
+      return immediate({kind: 'skipped', reason: 'prior-subject'})
+    }
     if (!existing) {
       const reason = obstacle(host.inspect())
       if (reason) return immediate({kind: 'skipped', reason})
     }
-    const exchange: Exchange = existing ?? {key, ordered: false, phase: 'queued', subscribers: new Set()}
+    const exchange: Exchange = existing ?? {key, subject, joinable: true, ordered: false, phase: 'queued', subscribers: new Set()}
     active.set(key, exchange)
     return new Promise<ProbeResult>(finish => {
       const user: Subscriber = {deadline, finish, cleanup: []}
       exchange.subscribers.add(user)
       const abort = () => settle(exchange, {kind: 'cancelled'}, user)
       try {
+        // [LAW:no-ambient-temporal-coupling] Host inspection may already have changed the subject.
+        if (register && !register(() => settle(exchange, {kind: 'retired'}, user))) {
+          settle(exchange, {kind: 'retired'}, user)
+          return
+        }
         if (signal) {
           signal.addEventListener('abort', abort)
           user.cleanup.push(() => signal.removeEventListener('abort', abort))
@@ -205,7 +225,10 @@ export function createCoordinator(host: ProbeHost) {
     if (active.size) throw new Error('Retire active exchanges before certifying ordering')
     unresolved.clear()
   }
-  return Object.freeze({probe, retire, boundary, unresolved: () => Object.freeze([...unresolved]),
+  function probe(request: Query, options?: ProbeOptions) {
+    return subscribe(request, options)
+  }
+  return Object.freeze({probe, subscribe, retire, boundary, unresolved: () => Object.freeze([...unresolved]),
     suspend: () => retire('suspended'), close: () => retire('closed'),
     resume() { if (state === 'suspended') state = 'open' }})
 }

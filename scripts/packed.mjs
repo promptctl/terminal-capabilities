@@ -41,10 +41,11 @@ try {
     '--strict', '--exactOptionalPropertyTypes', 'consumer.mts')
   assert.equal(node(root, 'consumer.mjs'), '')
   // [LAW:verifiable-goals] Multiple comparisons can share one installed archive and hash.
-  const instruments = new Map([['--writers', ['writer.mjs', 'writers.py']], ['--pipes', ['pipe.mjs', 'pipe.py']]])
+  const instruments = new Map([['--writers', ['writer.mjs', 'writers.py']], ['--pipes', ['pipe.mjs', 'pipe.py']],
+    ['--handoff', ['handoff.mjs', 'handoff.py']]])
   for (let i = 2; i < process.argv.length; i += 2) {
     const instrument = instruments.get(process.argv[i])
-    if (!instrument || !process.argv[i + 1]) throw new Error('Expected --writers or --pipes and a new output path')
+    if (!instrument || !process.argv[i + 1]) throw new Error('Expected one of ' + [...instruments.keys()].join(', ') + ' and a new output path')
     const [child, recorder] = instrument
     writeFileSync(join(root, child), readFileSync(join('research/implementation', child)))
     execFileSync('python3', ['-IB', resolve('research/implementation', recorder), process.execPath,
