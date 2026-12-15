@@ -105,3 +105,10 @@ test('E32 • only the provider can attest to the grant or the effect of a silen
     assert.deepEqual(host.reasons, writer.reasons)
   }
 })
+
+test('invalid JavaScript hints cannot silently turn a machine sink into a human one', () => {
+  for (const input of [{role: 'other'}, {overlap: 'machnie'}, {output: {kind: 'widget'}},
+    {output: {isTTY: 'false'}}, {formatter: {hyperlink: 'maybe'}}]) {
+    assert.throws(() => capture({...widget, ...input}), TypeError)
+  }
+})

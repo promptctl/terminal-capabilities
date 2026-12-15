@@ -5,7 +5,7 @@ const sources = ['writer', 'launcher', 'widget', 'provider', 'host', 'measuremen
 export type Source = typeof sources[number]
 export type Support = 'supported' | 'unsupported' | 'unknown' | 'conflict'
 
-// [LAW:types-are-the-program] Only a witness of dispatch can describe its effect.
+// [LAW:types-are-the-program] An effect cannot participate in a pre-dispatch assessment.
 export type Observation = Readonly<{
   scope: Scope
   operation: Operation
@@ -24,14 +24,18 @@ const keys = [
 ] as const
 export type Environment = Readonly<Partial<Record<typeof keys[number], string>>>
 type Formatter = Partial<Record<Operation, 'preserve' | 'escape' | 'unknown'>>
+const endpoints = ['file', 'pipe', 'tty', 'browser'] as const
+const roles = ['human', 'machine', 'pager'] as const
+const overlaps = ['unknown', 'separate', 'machine'] as const
 export type Target = Readonly<{
-  output: {readonly isTTY?: boolean | undefined; readonly kind?: 'file' | 'pipe' | 'tty' | 'browser'}
+  output: {readonly isTTY?: boolean | undefined; readonly kind?: typeof endpoints[number]}
   env?: Readonly<Record<string, string | undefined>>
-  role?: 'human' | 'machine' | 'pager'
-  overlap?: 'unknown' | 'separate' | 'machine'
+  role?: typeof roles[number]
+  overlap?: typeof overlaps[number]
   formatter?: Readonly<Formatter>
 } & ({scope: Scope; observations?: readonly Observation[]} | {scope?: never; observations?: never})>
 
+// [LAW:parse-dont-validate] Turn untrusted JavaScript inputs into owned, immutable facts.
 function copyScope({target, generation, recipient}: Scope): Scope {
   if (typeof target !== 'string' || !target || typeof recipient !== 'string' || !recipient || !Number.isSafeInteger(generation) || generation < 0) {
     throw new TypeError('A scope needs a target, recipient and non-negative generation')
@@ -64,6 +68,10 @@ function copyObservation({scope, source, operation, kind, when, value}: Observat
 // [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
 export function capture(target: Target) {
   const {output, env, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
+  const {kind, isTTY} = output
+  if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
+  if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
+  if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
   if (observations && !scope) throw new TypeError('Observations require an explicit target scope')
   const selected: Partial<Record<typeof keys[number], string>> = {}
   for (const key of keys) {
@@ -82,7 +90,7 @@ export function capture(target: Target) {
   }
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,
-    output: Object.freeze({kind: output.kind, isTTY: output.isTTY}),
+    output: Object.freeze({kind, isTTY}),
     role, overlap, formatter: Object.freeze(transforms),
     env: Object.freeze(selected) as Environment,
     observations: Object.freeze((observations ?? []).map(copyObservation))
