@@ -1,0 +1,395 @@
+{
+  "question": "Q10.1",
+  "method": "M10.3c",
+  "utc": "2026-12-15T21:49:36.472912+00:00",
+  "recorder_sha256": "dd15a9ea7d198e7f1d17560bccfd5ad45b9cc476bc3b74a2e870a8f477f78712",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.13.15",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "direct": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1002826458
+        },
+        "blank": {
+          "sent": "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d",
+          "missing_ns": [],
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "box": null,
+          "pixels": 0,
+          "lines": [],
+          "marker": [
+            21,
+            34,
+            50
+          ],
+          "observed_ns": 271658708
+        },
+        "normal": {
+          "query": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b373b31485b74696c655d1b5b333b35481b5f47693d37322c733d312c763d312c613d712c743d642c663d32343b414141411b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5f47693d37323b4f4b1b5c1b5b333b3552",
+            "end_ns": 453518291,
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "box": null,
+            "pixels": 0,
+            "lines": [
+              [
+                7,
+                "[tile]"
+              ]
+            ],
+            "marker": [
+              21,
+              34,
+              50
+            ],
+            "observed_ns": 510905584
+          },
+          "placed": {
+            "sent": "1b5f47613d542c663d32342c733d382c763d382c693d37332c633d342c723d322c743d643b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c1b5b383b31481b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5f47693d37333b4f4b1b5c1b5b383b3152",
+            "end_ns": 454451792,
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "box": null,
+            "pixels": 0,
+            "lines": [
+              [
+                7,
+                "[tile]"
+              ]
+            ],
+            "marker": [
+              21,
+              34,
+              50
+            ],
+            "observed_ns": 518686083
+          },
+          "scrolled": {
+            "sent": "1b5b531b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b383b31481b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5b383b3152",
+            "end_ns": 454433291,
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "box": null,
+            "pixels": 0,
+            "lines": [
+              [
+                6,
+                "[tile]"
+              ]
+            ],
+            "marker": [
+              21,
+              34,
+              50
+            ],
+            "observed_ns": 525727750
+          },
+          "deleted": {
+            "sent": "1b5f47613d642c643d492c693d37331b5c41465445521b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b383b3652",
+            "end_ns": 454627458,
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "box": null,
+            "pixels": 0,
+            "lines": [
+              [
+                6,
+                "[tile]"
+              ],
+              [
+                8,
+                "AFTER"
+              ]
+            ],
+            "marker": [
+              21,
+              33,
+              49
+            ],
+            "observed_ns": 522116542
+          }
+        },
+        "quiet": {
+          "query": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b373b31485b74696c655d1b5b333b35481b5f47693d37322c733d312c763d312c613d712c743d642c663d32342c713d323b414141411b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5b333b3552",
+            "end_ns": 450593417,
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "box": null,
+            "pixels": 0,
+            "lines": [
+              [
+                7,
+                "[tile]"
+              ]
+            ],
+            "marker": [
+              21,
+              33,
+              49
+            ],
+            "observed_ns": 530127042
+          },
+          "placed": {
+            "sent": "1b5f47613d542c663d32342c733d382c763d382c693d37332c633d342c723d322c743d642c713d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c1b5b383b31481b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b383b3152",
+            "end_ns": 454261000,
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "box": null,
+            "pixels": 0,
+            "lines": [
+              [
+                7,
+                "[tile]"
+              ]
+            ],
+            "marker": [
+              21,
+              33,
+              49
+            ],
+            "observed_ns": 517275333
+          },
+          "scrolled": {
+            "sent": "1b5b531b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b383b31481b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5b383b3152",
+            "end_ns": 450153709,
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "box": null,
+            "pixels": 0,
+            "lines": [
+              [
+                6,
+                "[tile]"
+              ]
+            ],
+            "marker": [
+              21,
+              33,
+              49
+            ],
+            "observed_ns": 511490417
+          },
+          "deleted": {
+            "sent": "1b5f47613d642c643d492c693d37331b5c41465445521b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b383b3652",
+            "end_ns": 452153833,
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "box": null,
+            "pixels": 0,
+            "lines": [
+              [
+                6,
+                "[tile]"
+              ],
+              [
+                8,
+                "AFTER"
+              ]
+            ],
+            "marker": [
+              21,
+              33,
+              49
+            ],
+            "observed_ns": 517933166
+          }
+        },
+        "restored": true
+      },
+      "removed": true
+    }
+  },
+  "tmux": "tmux 3.8a"
+}
