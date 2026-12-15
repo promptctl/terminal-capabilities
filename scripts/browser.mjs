@@ -26,7 +26,7 @@ async function load(guarded) {
       }
     }
     const {check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
-      createSession, interpretKeyboard, planText, widthStrategy, planPalette} = await import('/index.js')
+      createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode} = await import('/index.js')
     const panel = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}, handlers: {hyperlink: 'v2'}})
     if (panel.widget.columns !== 80 || panel.backend.columns !== 64 ||
@@ -77,6 +77,12 @@ async function load(guarded) {
     live.inject({kind: 'cursor', row: 5, column: 81})
     live.invalidate('output')
     if (live.snapshot().read({kind: 'cursor'}) || !live.snapshot().read(ad.reply)) throw Error('Grid expiry')
+    live.resize([{source: 'writer', cells: {columns: 40, rows: 12}}])
+    live.inject({kind: 'mode', mode: 2004, status: 'set'})
+    const installed = live.snapshot()
+    if (readGeometry(installed).supplied.writer.cells.columns !== 40 ||
+        planScreen(installed.input, 'screen.alternate').action.kind !== 'fallback' ||
+        planMode(installed, 2004).action.cause !== 'mode.set') throw Error('Grid or inherited state')
     live.close()
     const scope = {target: 'widget', recipient: 'display', generation: 0}
     const result = check('hyperlink', {output: {kind: 'browser'}, scope, observations: [

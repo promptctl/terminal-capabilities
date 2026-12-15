@@ -203,3 +203,25 @@ widths.lookup({grid: 'panel', row: 5, column: 1, text: '中'})?.cells // 2
 Give each grid its own strategy. Measured cursor pairs are one-based [column, row]. An unknown sample returns null. `planText` keeps decoding, glyph coverage, shaping, bidirectional order, selection and copy independent for the exact sample. Its result contains your original text. Keep it local.
 
 For a preview, supply `palette.set` support and permission, plus an exact original `{scope, index, rgb}` as the third argument or known `palette.push` and `palette.pop` support. Keep the original RGB hex strings. For a stack action, save before changing. Apply the indicated restore or pop in your own `finally` on the same recipient. Reset can lose a custom value. These helpers perform no I/O.
+
+## Resize a grid and plan a reversible change
+
+```js
+import {createSession, readGeometry, planScreen, planMode} from 'terminal-capabilities'
+
+const session = createSession({output: {kind: 'browser'}})
+session.resize([{source: 'widget', cells: {columns: 80, rows: 21}},
+                {source: 'writer', cells: {columns: 64, rows: 16}}])
+session.inject({kind: 'mode', mode: 2026, status: 'reset'})
+const view = session.snapshot()
+readGeometry(view).supplied.writer.cells.columns // 64
+planScreen(view.input, 'screen.alternate').action // fallback without a known exit
+planMode(view, 2026).action // pair frame.open with frame.close
+session.close()
+```
+
+Pass a hop index as the second argument to both `resize` and `readGeometry` for another grid. Resize replaces that hop's size observations and retires its position and window requests. Use `session.probe({kind: 'window', measure: 'cells'})` with your input owner. The other measures are `pixels` and `cellPixels`. Zero pixel extents stay unavailable. Read reports independently of supplied sizes, clipped estimates and cursor positions.
+
+`planScreen` checks each operation on its route. For a paired change, supply support for both operations and initial `state` on the requested operation. For example, `screen.alternate` disabled means the main screen is active. It also needs `screen.main` support. Only describe a save slot as free or margins as default if you can verify that. Use ordinary output when the pair is missing.
+
+`planMode` handles reporting focus (1004), bracketing paste (2004) and synchronized frames (2026). Read `status` for the reported setting and `observed` for separate evidence about the actual event or paint. An open or permanent mode stays untouched. When the plan says `pair`, the caller applies the operation and releases a change it made on the same recipient in `finally`. Invalidate the mode after a change, recheck on resume and keep cleanup independent of pending inquiries. Enabling focus reporting can itself generate input. Keep unframed paste away from a reply matcher when the source is ambiguous.

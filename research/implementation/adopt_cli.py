@@ -43,6 +43,8 @@ def run(node, manifest, route):
         if data['stderr']:
             line = json.dumps(dict(hex=err[2]["utf8"].encode().hex(), inspectGrid=True))
             data['terminal'] = json.loads(subprocess.check_output([node, GRID], input=(line+'\n').encode(), timeout=5))
+            data['text'] = json.loads(subprocess.check_output([node, ROOT / 'display/adopt-grid.mjs'], timeout=5,
+                         input=json.dumps([[{"hex": err[2]["utf8"].encode().hex()}]]).encode()))[0][0]['rows']
         return data
 
 
@@ -53,7 +55,7 @@ if __name__ == '__main__':
     record = dict(question="Q20.1", method="M20.2", utc=datetime.now(timezone.utc).isoformat(),
                   package=package, sha256=sha, node=version, python=platform.python_version(), system=platform.platform(),
                   recorder=digest(HERE), logger=digest("adopt-cli.mjs"), grid=digest(GRID), source=digest(field),
-                  helper=digest(ROOT/'npm_field.py'), engine=json.loads((ROOT/'display/node_modules/@xterm/headless/package.json').read_bytes())['version'])
+                  helper=digest(ROOT/'npm_field.py'), observer=digest(ROOT/'display/adopt-grid.mjs'), engine=json.loads((ROOT/'display/node_modules/@xterm/headless/package.json').read_bytes())['version'])
     record["trials"] = [run(node, cases['pipes/'+name]['request']['manifest'], route)
                         for name in ['clean', 'missing'] for route in ['split', 'reverse', 'pipes', 'ci', 'pager', 'merged']]
     with open(dest, 'x') as stream:
