@@ -39,3 +39,5 @@ Hold the slave of the actual Ink 8 application PTY while independently replaying
 ## M17.2c · E61i · Keep the shell alive
 
 The [first slave observer](ink_flags.py) in revision b4ff1f1 lost terminal access with errno 25 at the post-exit sample. E61h produced no JSON. Ink was the controlling session leader, so the observer could lose the terminal at the very instant it needed to observe it. Repeat with a minimal shell process holding the foreground process group through the successor read. Wait on the child's actual exit before sampling. Keep all other stimuli and checks. Require the shell to exit and the private files to be removed.
+
+The first parent in 9332084 did not exit within two seconds after the successor read. E61i produced no JSON. For E61j retain the owner barrier and drain the PTY output through owner exit, including successor echo. Close the observer's duplicate slave before releasing the shell. Save failed stages in the result.

@@ -78,17 +78,29 @@ def trial(root, source, route):
         sample['events'] = json.loads((path/'report.json').read_bytes())['events']
         send(b'NEXT\n')
         sample['next'] = os.read(slave,256).hex() if select.select([slave],[],[],.5)[0] else ''
+        os.close(slave)
+        slave = None
         (path/'done').touch()
+        deadline = time.monotonic()+3
+        while child.poll() is None:
+            if time.monotonic() > deadline:
+                raise TimeoutError('owner did not exit')
+            if select.select([master],[],[],.03)[0]:
+                data = os.read(master,32768)
+                if not data:
+                    break
+                sample['output'].append([time.monotonic_ns(),data.hex()])
         sample['owner'] = child.wait(timeout=2)
         sample['stderr'] = child.stderr.read().hex()
-    except (TimeoutError, OSError, termios.error) as error:
+    except (TimeoutError, sp.TimeoutExpired, OSError, termios.error) as error:
         sample['failure'] = str(error)
     finally:
         if child is not None and child.poll() is None:
             child.kill()
-            child.wait(timeout=2)
+            child.wait(timeout=5)
         os.close(master)
-        os.close(slave)
+        if slave is not None:
+            os.close(slave)
         sample['closed'] = True
     return sample
 
