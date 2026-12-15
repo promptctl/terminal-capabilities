@@ -35,11 +35,30 @@ function Get-RemoteEditorLaunch([hashtable]$App, [string[]]$Arguments) {
         $envForCLI = Get-SafeLaunchEnvironment
         $envForCLI.ELECTRON_RUN_AS_NODE = '1'
         $cli = Join-Path $App.root 'resources\app\out\cli.js'
+        # [LAW:verifiable-goals] Pin the Marketplace payload independently of editor install status.
+        $extension.stage = 'marketplace'
+        $extension.source = 'https://marketplace.visualstudio.com/_apis/public/gallery/publishers/ms-vscode-remote/vsextensions/remote-wsl/1.104.7/vspackage'
+        $vsix = Join-Path $App.root 'remote-wsl.vsix'
+        $download = New-ProcessResult 'curl.exe' @('--fail','--silent','--location','--proto','=https','--max-time','45','--output',$vsix,$extension.source) 50000
+        if ($download.exit_code -ne 0) { return $launch }
+        if ((Get-Sha256 $vsix) -eq '2ce46f606a385fd0012b882f0f9cc6b90c14a0de58d6e88faa7a52e25a9f253b') {
+            $wrapped = [System.IO.File]::OpenRead($vsix)
+            $gzip = [System.IO.Compression.GZipStream]::new($wrapped,[System.IO.Compression.CompressionMode]::Decompress)
+            $vsix = Join-Path $App.root 'remote-wsl-unpacked.vsix'
+            $plain = [System.IO.File]::Create($vsix)
+            try { $gzip.CopyTo($plain) } finally { $plain.Dispose(); $gzip.Dispose(); $wrapped.Dispose() }
+        }
+        $extension.stage = 'checksum'
+        $extension.vsix_sha256 = Get-Sha256 $vsix
+        if ($extension.vsix_sha256 -ne '859c5cce8355f262a72b4ce6b28602d2a7a7617d82f64703f3783aba4ae4bd3b') { return $launch }
         $extension.stage = 'install'
-        $install = New-ProcessResult $App.file (@($cli) + $profileArguments + @('--install-extension',$id)) 90000 $envForCLI
+        $install = New-ProcessResult $App.file (@($cli) + $profileArguments + @('--install-extension',$vsix)) 90000 $envForCLI
         $extension.exit_code = $install.exit_code
         $extension.install = $install.status
-        if ($install.exit_code -ne 0) { return $launch }
+        if ($install.exit_code -ne 0) {
+            $extension.error_codes = @([regex]::Matches(($install.stdout + $install.stderr), '\b(?:ERR_[A-Z_]+|E[A-Z]{3,30})\b') | ForEach-Object { $_.Value })
+            return $launch
+        }
         $extension.stage = 'check-installed-extension'
         $installed = @(Get-ChildItem -LiteralPath $extensions -Directory -Filter "$id-*")
         if ($installed.Count -ne 1) { return $launch }
