@@ -141,3 +141,7 @@ The first direct cursor query missed its positive on kitty on Ubuntu 24.04 and P
 ### M13.6 Mac screen contrast
 
 If the default Warp block does not establish the fixed cursor control, use a fresh child of the same build with the same workload on the alternate screen. Request 1049 set on entry and reset in cleanup. Record both requests, actual cursor replies and restoration separately. Compare the two surfaces only after establishing foreground ownership. A successful alternate-screen reply cannot establish support in an ordinary block.
+
+### M13.6 amendment after E46c/d
+
+The two GNOME markers have the same counts yet differ by one column and twenty rows of pixels between the window and desktop samples. This shift could exclude the entire first row of text from the desktop crop in kitty and Alacritty. Keep the launch and child procedure. Measure the absolute client origin with xwininfo on the same window. Record its displacement from xdotool, compare both crops and the client raster, and check position as well as pixel counts. A control with no displacement should retain the same counts. Limit any conclusion to the marked area at that geometry.
