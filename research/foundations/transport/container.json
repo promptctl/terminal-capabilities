@@ -1,0 +1,32 @@
+{
+  "question": "Q16.1",
+  "method": "M16.1",
+  "image": "ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
+  "image_id": "sha256:c847a562cd51fccc7a4a756c7afe6fba01e5249a7c8d611e7501137f4bcbb7bd",
+  "docker": "28.0.4",
+  "recorder_sha256": "62fb1820ef9dd1f43475aa6f53b4d8ac3061a131a7926a327217d6fb181bc7f2",
+  "utc": "2026-12-15T01:03:22.893951+00:00",
+  "tic": "ncurses 6.4.20240113",
+  "source": "study-xterm|synthetic xterm,\n\tam,\n\tbce,\n\tccc,\n\tkm,\n\tmc5i,\n\tmir,\n\tmsgr,\n\tnpc,\n\txenl,\n\tcolors#0x100,\n\tcols#80,\n\tit#8,\n\tlines#24,\n\tpairs#0x10000,\n\tacsc=``aaffggiijjkkllmmnnooppqqrrssttuuvvwwxxyyzz{{||}}~~,\n\tbel=^G,\n\tblink=\\E[5m,\n\tbold=\\E[1m,\n\tcbt=\\E[Z,\n\tcivis=\\E[?25l,\n\tclear=\\E[H\\E[2J,\n\tcnorm=\\E[?12l\\E[?25h,\n\tcr=\\r,\n\tcsr=\\E[%i%p1%d;%p2%dr,\n\tcub=\\E[%p1%dD,\n\tcub1=^H,\n\tcud=\\E[%p1%dB,\n\tcud1=\\n,\n\tcuf=\\E[%p1%dC,\n\tcuf1=\\E[C,\n\tcup=\\E[%i%p1%d;%p2%dH,\n\tcuu=\\E[%p1%dA,\n\tcuu1=\\E[A,\n\tcvvis=\\E[?12;25h,\n\tdch=\\E[%p1%dP,\n\tdch1=\\E[P,\n\tdim=\\E[2m,\n\tdl=\\E[%p1%dM,\n\tdl1=\\E[M,\n\tech=\\E[%p1%dX,\n\ted=\\E[J,\n\tel=\\E[K,\n\tel1=\\E[1K,\n\tflash=\\E[?5h$<100/>\\E[?5l,\n\thome=\\E[H,\n\thpa=\\E[%i%p1%dG,\n\tht=^I,\n\thts=\\EH,\n\tich=\\E[%p1%d@,\n\til=\\E[%p1%dL,\n\til1=\\E[L,\n\tind=\\n,\n\tindn=\\E[%p1%dS,\n\tinitc=\\E]4;%p1%d;rgb:%p2%{255}%*%{1000}%/%2.2X/%p3%{255}%*%{1000}%/%2.2X/%p4%{255}%*%{1000}%/%2.2X\\E\\\\,\n\tinvis=\\E[8m,\n\tis2=\\E[!p\\E[?3;4l\\E[4l\\E>,\n\tkDC=\\E[3;2~,\n\tkEND=\\E[1;2F,\n\tkHOM=\\E[1;2H,\n\tkIC=\\E[2;2~,\n\tkLFT=\\E[1;2D,\n\tkNXT=\\E[6;2~,\n\tkPRV=\\E[5;2~,\n\tkRIT=\\E[1;2C,\n\tka1=\\EOw,\n\tka3=\\EOy,\n\tkb2=\\EOu,\n\tkbeg=\\EOE,\n\tkbs=^?,\n\tkc1=\\EOq,\n\tkc3=\\EOs,\n\tkcbt=\\E[Z,\n\tkcub1=\\EOD,\n\tkcud1=\\EOB,\n\tkcuf1=\\EOC,\n\tkcuu1=\\EOA,\n\tkdch1=\\E[3~,\n\tkend=\\EOF,\n\tkent=\\EOM,\n\tkf1=\\EOP,\n\tkf10=\\E[21~,\n\tkf11=\\E[23~,\n\tkf12=\\E[24~,\n\tkf13=\\E[1;2P,\n\tkf14=\\E[1;2Q,\n\tkf15=\\E[1;2R,\n\tkf16=\\E[1;2S,\n\tkf17=\\E[15;2~,\n\tkf18=\\E[17;2~,\n\tkf19=\\E[18;2~,\n\tkf2=\\EOQ,\n\tkf20=\\E[19;2~,\n\tkf21=\\E[20;2~,\n\tkf22=\\E[21;2~,\n\tkf23=\\E[23;2~,\n\tkf24=\\E[24;2~,\n\tkf25=\\E[1;5P,\n\tkf26=\\E[1;5Q,\n\tkf27=\\E[1;5R,\n\tkf28=\\E[1;5S,\n\tkf29=\\E[15;5~,\n\tkf3=\\EOR,\n\tkf30=\\E[17;5~,\n\tkf31=\\E[18;5~,\n\tkf32=\\E[19;5~,\n\tkf33=\\E[20;5~,\n\tkf34=\\E[21;5~,\n\tkf35=\\E[23;5~,\n\tkf36=\\E[24;5~,\n\tkf37=\\E[1;6P,\n\tkf38=\\E[1;6Q,\n\tkf39=\\E[1;6R,\n\tkf4=\\EOS,\n\tkf40=\\E[1;6S,\n\tkf41=\\E[15;6~,\n\tkf42=\\E[17;6~,\n\tkf43=\\E[18;6~,\n\tkf44=\\E[19;6~,\n\tkf45=\\E[20;6~,\n\tkf46=\\E[21;6~,\n\tkf47=\\E[23;6~,\n\tkf48=\\E[24;6~,\n\tkf49=\\E[1;3P,\n\tkf5=\\E[15~,\n\tkf50=\\E[1;3Q,\n\tkf51=\\E[1;3R,\n\tkf52=\\E[1;3S,\n\tkf53=\\E[15;3~,\n\tkf54=\\E[17;3~,\n\tkf55=\\E[18;3~,\n\tkf56=\\E[19;3~,\n\tkf57=\\E[20;3~,\n\tkf58=\\E[21;3~,\n\tkf59=\\E[23;3~,\n\tkf6=\\E[17~,\n\tkf60=\\E[24;3~,\n\tkf61=\\E[1;4P,\n\tkf62=\\E[1;4Q,\n\tkf63=\\E[1;4R,\n\tkf7=\\E[18~,\n\tkf8=\\E[19~,\n\tkf9=\\E[20~,\n\tkhome=\\EOH,\n\tkich1=\\E[2~,\n\tkind=\\E[1;2B,\n\tkmous=\\E[<,\n\tknp=\\E[6~,\n\tkpp=\\E[5~,\n\tkri=\\E[1;2A,\n\tmc0=\\E[i,\n\tmc4=\\E[4i,\n\tmc5=\\E[5i,\n\tmeml=\\El,\n\tmemu=\\Em,\n\tmgc=\\E[?69l,\n\tnel=\\EE,\n\toc=\\E]104\\007,\n\top=\\E[39;49m,\n\trc=\\E8,\n\trep=%p1%c\\E[%p2%{1}%-%db,\n\trev=\\E[7m,\n\tri=\\EM,\n\trin=\\E[%p1%dT,\n\tritm=\\E[23m,\n\trmacs=\\E(B,\n\trmam=\\E[?7l,\n\trmcup=\\E[?1049l\\E[23;0;0t,\n\trmir=\\E[4l,\n\trmkx=\\E[?1l\\E>,\n\trmm=\\E[?1034l,\n\trmso=\\E[27m,\n\trmul=\\E[24m,\n\trs1=\\Ec\\E]104\\007,\n\trs2=\\E[!p\\E[?3;4l\\E[4l\\E>,\n\tsc=\\E7,\n\tsetab=\\E[%?%p1%{8}%<%t4%p1%d%e%p1%{16}%<%t10%p1%{8}%-%d%e48;5;%p1%d%;m,\n\tsetaf=\\E[%?%p1%{8}%<%t3%p1%d%e%p1%{16}%<%t9%p1%{8}%-%d%e38;5;%p1%d%;m,\n\tsgr=%?%p9%t\\E(0%e\\E(B%;\\E[0%?%p6%t;1%;%?%p5%t;2%;%?%p2%t;4%;%?%p1%p3%|%t;7%;%?%p4%t;5%;%?%p7%t;8%;m,\n\tsgr0=\\E(B\\E[m,\n\tsitm=\\E[3m,\n\tsmacs=\\E(0,\n\tsmam=\\E[?7h,\n\tsmcup=\\E[?1049h\\E[22;0;0t,\n\tsmglp=\\E[?69h\\E[%i%p1%ds,\n\tsmglr=\\E[?69h\\E[%i%p1%d;%p2%ds,\n\tsmgrp=\\E[?69h\\E[%i;%p1%ds,\n\tsmir=\\E[4h,\n\tsmkx=\\E[?1h\\E=,\n\tsmm=\\E[?1034h,\n\tsmso=\\E[7m,\n\tsmul=\\E[4m,\n\ttbc=\\E[3g,\n\tu6=\\E[%i%d;%dR,\n\tu7=\\E[6n,\n\tu8=\\E[?%[;0123456789]c,\n\tu9=\\E[c,\n\tvpa=\\E[%i%p1%dd,\n",
+  "script": "\nprintf 'term=%s tty=' \"$TERM\"\nif test -t 1; then echo yes; else echo no; fi\ninfocmp \"$TERM\" >/dev/null 2>&1; printf 'description=%s\\n' \"$?\"\nprintf 'colours='; tput colors 2>/dev/null; printf 'exit=%s\\n' \"$?\"\nprintf 'cursor='; tput cup 2 6 2>/dev/null; printf 'exit=%s\\n' \"$?\"\nprintf '[\\033]8;;https://example.org/study\\033\\\\there\\033]8;;\\033\\\\]END\\n'\n",
+  "measurements": [
+    {
+      "installed": false,
+      "exit": 0,
+      "output": "7465726d3d73747564792d787465726d207474793d7965730d0a6465736372697074696f6e3d310d0a636f6c6f7572733d657869743d330d0a637572736f723d657869743d330d0a5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e440d0a",
+      "stderr_bytes": 0,
+      "elapsed_ns": 582356840,
+      "removed": true
+    },
+    {
+      "installed": true,
+      "exit": 0,
+      "output": "7465726d3d73747564792d787465726d207474793d7965730d0a6465736372697074696f6e3d300d0a636f6c6f7572733d3235360d0a657869743d300d0a637572736f723d1b5b333b3748657869743d300d0a5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e440d0a",
+      "stderr_bytes": 0,
+      "elapsed_ns": 82972823,
+      "removed": true
+    }
+  ],
+  "entry_sha256": "0c01fced54170508cd9054e8bbf319bc6aa1dd01294db4de855d6cf1b370478a",
+  "removed": true
+}
