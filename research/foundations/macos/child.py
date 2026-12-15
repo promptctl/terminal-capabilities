@@ -97,11 +97,13 @@ def pane(root, binary, row):
                     readable = select.select([master, 0], [], [], .08)[0]
                     if master in readable:
                         chunk = os.read(master, 32768)
+                        if not chunk:
+                            break
                         data.extend(chunk)
                         output(chunk)
                     if 0 in readable:
                         os.write(master, os.read(0, 4096))
-                    if child.poll() is not None and master not in readable:
+                    if child.poll() is not None:
                         break
                 row["client_exit"] = child.wait(.5)
             finally:
@@ -131,7 +133,10 @@ def child(route, root, tmux):
         row["failure"] = type(exc).__name__
         raise
     finally:
+        # The two private fixtures have no subsequent input owner. Record the transition before cleanup.
         termios.tcsetattr(0, termios.TCSANOW, original)
+        row["transition_lflag_delta"] = termios.tcgetattr(0)[3] ^ original[3]
+        termios.tcsetattr(0, termios.TCSAFLUSH, original)
         row["restored"] = termios.tcgetattr(0) == original
         scratch = root / (route + ".tmp")
         scratch.write_text(json.dumps(row))

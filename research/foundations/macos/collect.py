@@ -31,7 +31,12 @@ return {
   quit_when_all_windows_are_closed=true, initial_cols=80, initial_rows=24,
   font_size=18, hyperlink_rules={}, window_padding={left=0,top=0,right=0,bottom=0},
   mouse_bindings={{event={Up={streak=1,button="Left"}}, mods="NONE",
-                   action=wezterm.action.OpenLinkAtMouseCursor}},
+                   action=wezterm.action_callback(function(window, pane)
+                     local f = assert(io.open(wezterm.config_dir .. "/hits", "a"))
+                     f:write("click\n")
+                     f:close()
+                     window:perform_action(wezterm.action.OpenLinkAtMouseCursor, pane)
+                   end)}},
 }
 """
 
@@ -54,13 +59,13 @@ def screen(pid):
     image = Image.frombytes("RGBA", (q.CGImageGetWidth(raw), q.CGImageGetHeight(raw)),
                             bytes(q.CGDataProviderCopyData(q.CGImageGetDataProvider(raw))),
                             "raw", "BGRA", q.CGImageGetBytesPerRow(raw))
-    return image, bounds
+    return image, bounds, win['kCGWindowNumber']
 
 
 def activation(root, pid, row):
     import Quartz as q
     from PIL import ImageChops
-    image, bounds = screen(pid)
+    image, bounds, number = screen(pid)
     r, g, b, _ = image.split()
     mask = ImageChops.subtract(g, r).point(lambda p: 255 if p > 160 else 0)
     x, y, right, bottom = mask.getbbox()
@@ -80,12 +85,14 @@ def activation(root, pid, row):
         for event in (q.kCGEventMouseMoved, q.kCGEventLeftMouseDown, q.kCGEventLeftMouseUp):
             click = q.CGEventCreateMouseEvent(None, event, pos, q.kCGMouseButtonLeft)
             q.CGEventSetIntegerValueField(click, q.kCGMouseEventClickState, 1)
+            for field in (q.kCGMouseEventWindowUnderMousePointer, q.kCGMouseEventWindowUnderMousePointerThatCanHandleThisEvent):
+                q.CGEventSetIntegerValueField(click, field, number)
             q.CGEventPostToPid(pid, click)
             time.sleep(.06)
         time.sleep(.12)
         log = root / "hits"
         hits = log.read_text().splitlines() if log.exists() else []
-        if any(uri != child.URL.decode() for uri in hits):
+        if any(uri not in ("click", child.URL.decode()) for uri in hits):
             raise RuntimeError("unexpected target")
         row["clicks"].append([label, hits])
         log.write_text("")
@@ -99,6 +106,7 @@ def launch(app, name, root, result):
     command = [sys.executable, "-I", str(child.HERE), "direct", str(root), shutil.which("tmux")]
     proc = None
     if name == "wezterm":
+        result["build"] = subprocess.check_output([exe.with_name("wezterm"), "--version"], text=True).strip()
         config = root / "wezterm.lua"
         config.write_text(PROFILE)
         env = dict(PATH="/opt/homebrew/bin:/usr/bin:/bin", HOME=str(root), XDG_RUNTIME_DIR=str(root),
