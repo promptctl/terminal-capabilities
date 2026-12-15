@@ -1,0 +1,273 @@
+{
+  "question": "Q13.1",
+  "method": "M13.7b",
+  "order": "AB",
+  "utc": "2026-12-15T10:59:28.494Z",
+  "node": "v26.15.0",
+  "os": "26C60",
+  "arch": "arm64",
+  "build": "c1c08d4bc39acf595a956a93846b9cd257d466af",
+  "python": "Python 3.15.3",
+  "digests": {
+    "child.py": "d99c419e4a6a127de74512d6fde2b39e2ca2aad7b2711b582e15dc3770ba0170",
+    "extension.cjs": "6c75136ed51427e554b9aeb643a7b54ac1c962e30912bb0d9b9f67ad876ba567",
+    "collect.mjs": "3abd02f73f99257b8adb8f82001b4add21310b74f0bdd3f28adeb9f656328aac"
+  },
+  "actions": [
+    {
+      "label": "left",
+      "column": 0,
+      "revisit": true,
+      "provider": "A",
+      "first": 0,
+      "end": 0,
+      "offered": 0,
+      "offers": 1,
+      "elapsed_ms": 985
+    },
+    {
+      "label": "right",
+      "column": 6,
+      "revisit": true,
+      "provider": "A",
+      "first": 0,
+      "end": 0,
+      "offered": 1,
+      "offers": 2,
+      "elapsed_ms": 989
+    },
+    {
+      "label": "positive",
+      "column": 3,
+      "revisit": true,
+      "provider": "A",
+      "first": 0,
+      "end": 1,
+      "offered": 2,
+      "offers": 3,
+      "elapsed_ms": 983
+    },
+    {
+      "label": "stationary",
+      "column": 3,
+      "revisit": false,
+      "provider": "B",
+      "first": 1,
+      "end": 2,
+      "offered": 3,
+      "offers": 3,
+      "elapsed_ms": 864
+    },
+    {
+      "label": "return",
+      "column": 3,
+      "revisit": true,
+      "provider": "B",
+      "first": 2,
+      "end": 2,
+      "offered": 3,
+      "offers": 3,
+      "elapsed_ms": 980
+    },
+    {
+      "label": "left-again",
+      "column": 0,
+      "revisit": true,
+      "provider": "B",
+      "first": 2,
+      "end": 2,
+      "offered": 3,
+      "offers": 4,
+      "elapsed_ms": 980
+    },
+    {
+      "label": "right-again",
+      "column": 6,
+      "revisit": true,
+      "provider": "B",
+      "first": 2,
+      "end": 2,
+      "offered": 4,
+      "offers": 5,
+      "elapsed_ms": 979
+    },
+    {
+      "label": "confirmed",
+      "column": 3,
+      "revisit": true,
+      "provider": "B",
+      "first": 2,
+      "end": 3,
+      "offered": 5,
+      "offers": 6,
+      "elapsed_ms": 982
+    },
+    {
+      "label": "plain",
+      "column": 3,
+      "revisit": true,
+      "provider": null,
+      "first": 3,
+      "end": 3,
+      "offered": 6,
+      "offers": 6,
+      "elapsed_ms": 995
+    }
+  ],
+  "stage": "completed",
+  "chromium": "150.0.7871.250",
+  "policy": {
+    "protocol": "vscode-file:",
+    "secureContext": true,
+    "node": false,
+    "clipboardPolicy": null
+  },
+  "empty": {
+    "css": [
+      809,
+      196
+    ],
+    "raster": {
+      "width": 1618,
+      "height": 392,
+      "count": 0,
+      "bounds": null
+    }
+  },
+  "first": {
+    "css": [
+      809,
+      196
+    ],
+    "raster": {
+      "width": 1618,
+      "height": 392,
+      "count": 3248,
+      "bounds": [
+        289,
+        0,
+        405,
+        28
+      ]
+    }
+  },
+  "hover": [
+    {
+      "pointer": false,
+      "target": false
+    },
+    {
+      "pointer": true,
+      "target": false
+    },
+    {
+      "pointer": false,
+      "target": false
+    }
+  ],
+  "second": {
+    "css": [
+      513,
+      196
+    ],
+    "raster": {
+      "width": 1026,
+      "height": 392,
+      "count": 3248,
+      "bounds": [
+        289,
+        0,
+        405,
+        28
+      ]
+    }
+  },
+  "child": {
+    "tty": [
+      true,
+      true,
+      true
+    ],
+    "term": "xterm-256color",
+    "foreground": true,
+    "paired": true,
+    "row": "1b5b485b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d20484f53542d434f4e54524f4c1b5b34383b323b31363b3139373b35356d20202020202020201b5b306d1b5b323b31485b74686572655d2050524f5649444552",
+    "query": "1b5b333b37481b5b366e",
+    "sizes": [
+      {
+        "grid": [
+          112,
+          14
+        ],
+        "final": [
+          112,
+          14
+        ],
+        "reply": "1b5b333b3752",
+        "elapsed_ns": 505251042,
+        "sent": 10,
+        "foreground": true
+      },
+      {
+        "grid": [
+          71,
+          14
+        ],
+        "final": [
+          71,
+          14
+        ],
+        "reply": "1b5b333b3752",
+        "elapsed_ns": 503215375,
+        "sent": 10,
+        "foreground": true
+      }
+    ],
+    "write": 113,
+    "restored": true
+  },
+  "paired": true,
+  "editor": {
+    "version": "1.150.0",
+    "desktop": true,
+    "remote": false,
+    "callbacks": [
+      {
+        "name": "A",
+        "start": 1,
+        "length": 5
+      },
+      {
+        "name": "A",
+        "start": 1,
+        "length": 5
+      },
+      {
+        "name": "B",
+        "start": 1,
+        "length": 5
+      }
+    ],
+    "offers": [
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "B"
+    ],
+    "closed": true,
+    "provider": null,
+    "active": true,
+    "count": 1,
+    "ack": "check-second",
+    "exit": 0
+  },
+  "browserClose": "Error",
+  "exit": [
+    0,
+    null
+  ],
+  "removed": true,
+  "elapsed_ms": 20676
+}

@@ -55,6 +55,18 @@ class ReportTest(unittest.TestCase):
         ]:
             self.assertEqual(item['recorder_sha256'], sha256)
 
+    def test_editor_instruments(self):
+        current = ROOT / 'implementation/editor'
+        for key in ('E47b', 'E47c'):
+            for name, observed in record(key)['digests'].items():
+                self.assertEqual(observed, digest(current / name))
+        # The collector before the provider-order change is linked in B7.2 (ae4ad10).
+        self.assertEqual(record('E47a')['digests'], {
+            'child.py': digest(current / 'child.py'),
+            'extension.cjs': '164c8ea20efa8c81ab036a1ccd042e728001ad0a4431def32c5ade9ff4698baa',
+            'collect.mjs': '50879f6353c817b12b6826c8e5f81f5ff4db3bf19bc64bb9ac65b9657067dd1c',
+        })
+
     def test_earlier_desktops(self):
         # Verified against the three collector commits linked in B7.1.
         for suffixes, expected in [
@@ -75,7 +87,7 @@ class ReportTest(unittest.TestCase):
         wsl = next(line for line in lines if '→ F30' in line)
         self.assertIn('linux/evidence/ubuntu-24.04/E23/M13.2 (Q13.1)', wsl)
         host_findings = [line.split('→ Q13.1 → ')[1].split()[0] for line in lines if '→ Q13.1 → ' in line]
-        self.assertCountEqual(host_findings, ['F27', 'F28', 'F29', 'F30', 'F31', 'F50', 'F51'])
+        self.assertCountEqual(host_findings, ['F27', 'F28', 'F29', 'F30', 'F31', 'F50', 'F51', 'F52'])
         self.assertIn('E11/M06.1, E12/M06.1 → Q06.1 → F06', '\n'.join(lines))
         self.assertIn('Control E04/M02.1 · E13/M08.1, E14/M08.2 → Q08.1 → F08', '\n'.join(lines))
         self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', '\n'.join(lines))

@@ -40,6 +40,8 @@ INDEX = {
     "F50": (["Q13.1"], ["E45"], "Warp · distinguish direct replies from pane state and observed paint"),
     "F51": (["Q13.1"], ["E46a", "E46b", "E46c", "E46d", "E46e", "E46f", "E46g"],
             "Composited desktop · verify client coordinates and later replies separately"),
+    "F52": (["Q13.1"], ["E47a", "E47b", "E47c"],
+            "Editor · pair the live guest with the widget and check the actual callback after replacement"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
@@ -101,7 +103,7 @@ def report(root):
     data = {file.stem: json.loads(file.read_text()) for file in files.glob("E*.json")}
     questions = set(re.findall(r"^(?:## |\| )(Q\d+\.\d+)", (root / "questions.md").read_text(), re.M))
     procedures = (root / "README.md").read_text() + "\n" + (root / "comparisons.md").read_text()
-    methods = set(re.findall(r"^## .*?(M\d+\.\d+)$", procedures, re.M))
+    methods = set(re.findall(r"^## .*?(M\d+\.\d+[a-z]?)$", procedures, re.M))
     findings = set(re.findall(r"^## (F\d+)$", (root / "findings.md").read_text(), re.M))
     yield "Evidence → question → finding → candidate use"
     for study in STUDIES:
