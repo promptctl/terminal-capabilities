@@ -80,9 +80,11 @@ INDEX = {
     "F78": (["Q10.1"], ["E74"], "Check inline string size and receiver assembly"),
     "F79": (["Q11.1"], ["E75"], "Separate tmux policy, capability, wrapping and provider"),
     "F80": (["Q11.1"], ["E76"], "Do not infer a read grant from a copy or empty response"),
+    "F81": (["Q27.1"], ["E80"], "Renderer · separate inferred choices from supplied support"),
+    "F82": (["Q28.1"], ["E81"], "Check the fallback on the same recipient"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
-CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16"}
+CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}
 
 
 def digest(path):

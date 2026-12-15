@@ -1,6 +1,7 @@
 """Cross-check the published corpus and rehearse a correction without editing the records."""
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -111,7 +112,11 @@ class ReportTest(unittest.TestCase):
     def test_index_and_source_boundaries(self):
         lines = list(report(ROOT))
         output = '\n'.join(lines)
-        self.assertFalse(any(line.startswith('No retained') for line in lines))
+        # [LAW:verifiable-goals] Open questions belong in the register. A published finding needs a trace.
+        findings = re.findall(r'^## (F\d+)$', (ROOT / 'findings.md').read_text(), re.M)
+        self.assertCountEqual(findings, re.findall(r'→ (F\d+) →', output))
+        self.assertIn('Control E78/M06.5 · E80/M27.1 → Q27.1 → F81', output)
+        self.assertIn('Control E78/M06.5 · E81/M28.1 → Q28.1 → F82', output)
         self.assertIn('E35a/M10.1, E35b/M10.1 → Q10.1 → F40', output)
         model = next(line for line in lines if 'E21/M26.1 → Q26.1 → F26' in line)
         self.assertIn('browser/E26/M13.5b (Q13.1)', model)
