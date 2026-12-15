@@ -1,0 +1,676 @@
+{
+  "question": "Q12.2",
+  "method": "M12.3",
+  "utc": "2026-12-15T21:13:01.221Z",
+  "recorder_sha256": "4608f18aae78e5ad99e4bd12b53d44bd6d2b8c36f7eeef57b27c7eefb17b4eff",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.59",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "trials": [
+    {
+      "route": "complete",
+      "log": [
+        {
+          "stage": "ordinary",
+          "bytes": "",
+          "ms": 20.200000017881393,
+          "states": [
+            {
+              "marker": "X",
+              "generated": [],
+              "delivered": [],
+              "notices": [],
+              "bells": "0"
+            }
+          ]
+        },
+        {
+          "stage": "attention",
+          "bytes": "\u0007",
+          "ms": 2.9000000059604645,
+          "states": [
+            {
+              "marker": "XX",
+              "generated": [],
+              "delivered": [],
+              "notices": [],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "basic",
+          "bytes": "\u001b]9;ONE\u0007",
+          "ms": 28.69999998807907,
+          "states": [
+            {
+              "marker": "XXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "other",
+          "bytes": "\u001b]777;notify;TEST;TWO\u0007",
+          "ms": 27,
+          "states": [
+            {
+              "marker": "XXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "open",
+          "bytes": "\u001b]99;i=sample:a=report;THREE\u001b\\",
+          "ms": 28.5,
+          "states": [
+            {
+              "marker": "XXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "THREE"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "update",
+          "bytes": "\u001b]99;i=sample:a=report;FOUR\u001b\\",
+          "ms": 29.200000017881393,
+          "states": [
+            {
+              "marker": "XXXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "activate",
+          "bytes": "",
+          "ms": 92.59999999403954,
+          "states": [
+            {
+              "marker": "XXXXXXX",
+              "generated": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "delivered": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "close",
+          "bytes": "\u001b]99;i=sample:p=close;\u001b\\",
+          "ms": 12.400000005960464,
+          "states": [
+            {
+              "marker": "XXXXXXXX",
+              "generated": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "delivered": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "notices": [
+                "ONE",
+                "TWO"
+              ],
+              "bells": "1"
+            }
+          ]
+        }
+      ],
+      "cleanup": true
+    },
+    {
+      "route": "no-return",
+      "log": [
+        {
+          "stage": "ordinary",
+          "bytes": "",
+          "ms": 22.900000005960464,
+          "states": [
+            {
+              "marker": "X",
+              "generated": [],
+              "delivered": [],
+              "notices": [],
+              "bells": "0"
+            }
+          ]
+        },
+        {
+          "stage": "attention",
+          "bytes": "\u0007",
+          "ms": 28,
+          "states": [
+            {
+              "marker": "XX",
+              "generated": [],
+              "delivered": [],
+              "notices": [],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "basic",
+          "bytes": "\u001b]9;ONE\u0007",
+          "ms": 28.80000001192093,
+          "states": [
+            {
+              "marker": "XXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "other",
+          "bytes": "\u001b]777;notify;TEST;TWO\u0007",
+          "ms": 29.400000005960464,
+          "states": [
+            {
+              "marker": "XXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "open",
+          "bytes": "\u001b]99;i=sample:a=report;THREE\u001b\\",
+          "ms": 29.30000001192093,
+          "states": [
+            {
+              "marker": "XXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "THREE"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "update",
+          "bytes": "\u001b]99;i=sample:a=report;FOUR\u001b\\",
+          "ms": 29.30000001192093,
+          "states": [
+            {
+              "marker": "XXXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "activate",
+          "bytes": "",
+          "ms": 45.30000001192093,
+          "states": [
+            {
+              "marker": "XXXXXXX",
+              "generated": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "close",
+          "bytes": "\u001b]99;i=sample:p=close;\u001b\\",
+          "ms": 27.799999982118607,
+          "states": [
+            {
+              "marker": "XXXXXXXX",
+              "generated": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO"
+              ],
+              "bells": "1"
+            }
+          ]
+        }
+      ],
+      "cleanup": true
+    },
+    {
+      "route": "no-close",
+      "log": [
+        {
+          "stage": "ordinary",
+          "bytes": "",
+          "ms": 23.400000005960464,
+          "states": [
+            {
+              "marker": "X",
+              "generated": [],
+              "delivered": [],
+              "notices": [],
+              "bells": "0"
+            }
+          ]
+        },
+        {
+          "stage": "attention",
+          "bytes": "\u0007",
+          "ms": 29.19999998807907,
+          "states": [
+            {
+              "marker": "XX",
+              "generated": [],
+              "delivered": [],
+              "notices": [],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "basic",
+          "bytes": "\u001b]9;ONE\u0007",
+          "ms": 28.599999994039536,
+          "states": [
+            {
+              "marker": "XXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "other",
+          "bytes": "\u001b]777;notify;TEST;TWO\u0007",
+          "ms": 30,
+          "states": [
+            {
+              "marker": "XXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "open",
+          "bytes": "\u001b]99;i=sample:a=report;THREE\u001b\\",
+          "ms": 30.200000017881393,
+          "states": [
+            {
+              "marker": "XXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "THREE"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "update",
+          "bytes": "\u001b]99;i=sample:a=report;FOUR\u001b\\",
+          "ms": 29.5,
+          "states": [
+            {
+              "marker": "XXXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "activate",
+          "bytes": "",
+          "ms": 46.80000001192093,
+          "states": [
+            {
+              "marker": "XXXXXXX",
+              "generated": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "delivered": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "close",
+          "bytes": "\u001b]99;i=sample:p=close;\u001b\\",
+          "ms": 29.69999998807907,
+          "states": [
+            {
+              "marker": "XXXXXXXX",
+              "generated": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "delivered": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            }
+          ]
+        }
+      ],
+      "cleanup": true
+    },
+    {
+      "route": "broadcast",
+      "log": [
+        {
+          "stage": "ordinary",
+          "bytes": "",
+          "ms": 21.80000001192093,
+          "states": [
+            {
+              "marker": "X",
+              "generated": [],
+              "delivered": [],
+              "notices": [],
+              "bells": "0"
+            },
+            {
+              "marker": "X",
+              "generated": [],
+              "delivered": [],
+              "notices": [],
+              "bells": "0"
+            }
+          ]
+        },
+        {
+          "stage": "attention",
+          "bytes": "\u0007",
+          "ms": 27,
+          "states": [
+            {
+              "marker": "XX",
+              "generated": [],
+              "delivered": [],
+              "notices": [],
+              "bells": "1"
+            },
+            {
+              "marker": "XX",
+              "generated": [],
+              "delivered": [],
+              "notices": [],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "basic",
+          "bytes": "\u001b]9;ONE\u0007",
+          "ms": 26.900000005960464,
+          "states": [
+            {
+              "marker": "XXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE"
+              ],
+              "bells": "1"
+            },
+            {
+              "marker": "XXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "other",
+          "bytes": "\u001b]777;notify;TEST;TWO\u0007",
+          "ms": 26.19999998807907,
+          "states": [
+            {
+              "marker": "XXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO"
+              ],
+              "bells": "1"
+            },
+            {
+              "marker": "XXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "open",
+          "bytes": "\u001b]99;i=sample:a=report;THREE\u001b\\",
+          "ms": 27.600000023841858,
+          "states": [
+            {
+              "marker": "XXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "THREE"
+              ],
+              "bells": "1"
+            },
+            {
+              "marker": "XXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "THREE"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "update",
+          "bytes": "\u001b]99;i=sample:a=report;FOUR\u001b\\",
+          "ms": 27.799999982118607,
+          "states": [
+            {
+              "marker": "XXXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            },
+            {
+              "marker": "XXXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "activate",
+          "bytes": "",
+          "ms": 46.599999994039536,
+          "states": [
+            {
+              "marker": "XXXXXXX",
+              "generated": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "delivered": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            },
+            {
+              "marker": "XXXXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO",
+                "FOUR"
+              ],
+              "bells": "1"
+            }
+          ]
+        },
+        {
+          "stage": "close",
+          "bytes": "\u001b]99;i=sample:p=close;\u001b\\",
+          "ms": 27,
+          "states": [
+            {
+              "marker": "XXXXXXXX",
+              "generated": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "delivered": [
+                "\u001b]99;i=sample;\u001b\\"
+              ],
+              "notices": [
+                "ONE",
+                "TWO"
+              ],
+              "bells": "1"
+            },
+            {
+              "marker": "XXXXXXXX",
+              "generated": [],
+              "delivered": [],
+              "notices": [
+                "ONE",
+                "TWO"
+              ],
+              "bells": "1"
+            }
+          ]
+        }
+      ],
+      "cleanup": true
+    }
+  ],
+  "errors": [],
+  "disconnected": true
+}

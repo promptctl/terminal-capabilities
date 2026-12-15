@@ -260,3 +260,111 @@ Compare [the two edges](implementation/C4.md#c43--m091) on the named recipient g
 ## Q09.2 · M09.2
 
 Use [matched browser selections](implementation/C4.md#c44--m092) and the text copied by the widget independently of raster evidence.
+
+## Q10.1 · M10.2
+
+Compare [Sixel delivery and independent raster controls](implementation/C5.md) through scroll and resize.
+
+## Q10.1 · M10.3
+
+Compare [Kitty placement and acknowledgement](implementation/C5.md) during scrolling and deletion with F40.
+
+## Q10.1 · M10.4
+
+Measure [inline display, multipart and a private transfer sink](implementation/C5.md).
+
+## Q11.1 · M11.2
+
+Check [tmux copy policy](implementation/C7.md) on a private client.
+
+## Q11.1 · M11.3
+
+Compare [clipboard outcomes](implementation/C7.md) in a memory-only receiver with independent directional grants.
+
+## Q16.1 · M16.4
+
+[Separate controlling and output devices](implementation/geometry.md) while resizing only the widget and writer. Preserve the initial cleanup failure.
+
+## Q16.1 · M16.4b
+
+[Change disposal after the final read](implementation/geometry.md) and compare received replies with occupied cells and the unchanged controlling device.
+
+## Q14.1 · M14.3
+
+[Screen transitions](implementation/C3.md) check independent main, alternate, history and cursor observations with cancellation and omitted exit.
+
+## Q22.1 · M22.2
+
+[Bounded synchronized updates](implementation/C3.md) compare response timing and calibrated open and closed surfaces across direct and pane paths.
+
+## Q17.1 · M17.2
+
+[Key-event comparisons](implementation/key-events.md) separate targeted host encoding, received bytes and public application events.
+
+## Q17.1 · M17.4
+
+[Focus and paste](implementation/C3.md) vary initial state and availability of a mode report. Observe the next paste on suspension and exit.
+
+## Q17.1 · M17.3
+
+[Mouse events](implementation/mouse.md) compare tracking, encoding and units separately on direct and pane paths before and after resize.
+
+## Q20.1 · M20.2
+
+[Installed dependency command](implementation/C8.md) checks whole machine output, shared sinks and the human logger in fresh processes.
+
+## Q06.1 · M06.5
+
+[Renderer adoption](implementation/C8.md) compares two components sharing an input owner with real PTY handoff and failure controls.
+
+## Q08.1 · M08.4
+
+[Server adoption](implementation/C8.md) changes one client at equal dimensions and challenges the replacement with the old reply.
+
+## Q08.1 · M08.5
+
+[Observed labels and browser callbacks](implementation/activation.md) test activation independently at the cells emitted by each client.
+
+## Q12.1 · M12.2
+
+[Progress surface and competing handlers](implementation/C6.md) test the complete lifecycle and count alerts even on clear.
+
+## Q12.2 · M12.3
+
+[In-page attention controls](implementation/C6.md) compare presentation, identifiers, actions, lost responses and dismissal.
+
+## Q14.1 · M14.4
+
+[Title recovery](implementation/C6.md) pairs the shell and pane with the tab and window observations.
+
+## Q14.1 · M14.5
+
+[Cursor and pointer](implementation/C6.md) compare independent visible changes through focus, nesting and an interrupted update.
+
+## Q15.1 · M15.2
+
+[Shell navigation](implementation/C6.md) contrasts direct, duplicate and consumed boundaries with explicit and omitted statuses.
+
+## Q17.1 · M17.2b
+
+Observe [Ink's actual slave PTY](implementation/key-events.md) through suspension, cancellation and the next input.
+
+## Q17.1 · M17.2c
+
+[Hold the parent session](implementation/key-events.md) through the Ink child exit to avoid descriptor revocation.
+
+## Q10.1 · M10.3b
+
+[Require startup calibration](implementation/kitty-scroll.md) before sampling a tile.
+
+## Q10.1 · M10.3c
+
+[Alternate a witness cell](implementation/kitty-scroll.md) to detect stale frames.
+
+## Q10.1 · M10.3d
+
+[Compare the private renderer and desktop captures](implementation/kitty-scroll.md) on the same controlled window.
+
+## Q17.1 · M17.3b
+
+[Interrupt tracking acquisition](implementation/mouse.md) and inspect the next click and keyboard byte.

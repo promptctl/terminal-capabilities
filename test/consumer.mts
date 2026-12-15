@@ -134,3 +134,34 @@ const panel = capture({output: {kind: 'browser'}, scope: widget, observations: [
 if (cells.lookup({grid: 'panel', text: '中', row: 1, column: 1})?.cells !== 2 ||
     !planText(panel, '中').copy.usable || planPalette(panel, 67).action.kind !== 'skip' ||
     diagnostic.check('bold').support !== 'unknown') throw Error('Presentation evidence')
+
+import {planScreen, planMode, readGeometry, type GeometrySample} from 'terminal-capabilities'
+const application = createSession({output: {kind: 'browser'}, scope: widget})
+const local: GeometrySample = {source: 'widget', cells: {columns: 80, rows: 24}}
+application.resize([local])
+application.inject({kind: 'window', measure: 'pixels', width: 768, height: 0})
+application.declare({kind: 'mode', mode: 2026, status: 'reset'})
+const attached = application.snapshot()
+if (readGeometry(attached).supplied.widget?.cells?.columns !== 80 ||
+    readGeometry(attached).reported.pixels || planMode(attached, 2026).action.kind !== 'pair' ||
+    planScreen(attached.input, 'cursor.hide').action.kind !== 'fallback') throw Error('Mode or screen evidence')
+application.close()
+
+import {planAppearance, planAttention, planLifecycle, planProgress} from 'terminal-capabilities'
+if (planAppearance(input, 'cursor.shape').action.kind !== 'skip' ||
+    planProgress(input).action.kind !== 'in-band' ||
+    planAttention(input, {protocol: 99, recipients: 1}).action.kind !== 'skip' ||
+    planLifecycle(input, {protocol: 633, owner: 'ordinary', emitter: 'unknown'}).marks.action.kind !== 'skip') {
+  throw Error('Unsupported host effects')
+}
+
+import {planPreview, planClipboard, tmuxClipboard, clipboardOutcome, keyEventStrategy, planMouse} from 'terminal-capabilities'
+const keyPlan = keyEventStrategy({scope: {provider: 'widget', version: '1', route: 'direct',
+  screen: 'main', attachmentGeneration: '1'}, preference: ['csi-u'], fallback: 'legacy', observations: []})
+if (keyPlan.choose('escape', 'press').outcome !== 'unmeasured' ||
+    planMouse(attached, {mode: 1000, encoding: 'sgr', coordinates: 'cell'}).action.kind !== 'preserve' ||
+    planPreview(input, [{operation: 'image.sixel', largestFrame: 94, limit: 128}]).action.kind !== 'text' ||
+    planClipboard(input, {protocol: 52, selection: 'primary', direction: 'read', channel: 'unknown'}).action.kind !== 'skip' ||
+    tmuxClipboard('external', true) !== 'blocked' || clipboardOutcome('empty-frame') !== 'ambiguous') {
+  throw Error('Unexpected host action')
+}

@@ -1,0 +1,728 @@
+{
+  "question": "Q12.1",
+  "method": "M12.2",
+  "utc": "2026-12-15T21:12:57.953Z",
+  "recorder_sha256": "377885ffd4be1bd5e07086f52eec9b069d4f4d90bdcf43a8d028b9cf46f4499c",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.59",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "addon": {
+    "name": "@xterm/addon-progress",
+    "version": "0.2.0"
+  },
+  "paths": {
+    "bar": {
+      "rows": [
+        {
+          "stage": "start",
+          "raw": "",
+          "delivered": "X",
+          "ms": 24.400000005960464,
+          "marker": "X",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "running",
+          "raw": "\u001b]9;4;1;30\u0007",
+          "delivered": "\u001b]9;4;1;30\u0007X",
+          "ms": 2,
+          "marker": "XX",
+          "caption": "running",
+          "value": 30,
+          "alerts": []
+        },
+        {
+          "stage": "repeat",
+          "raw": "\u001b]9;4;1;30\u0007",
+          "delivered": "\u001b]9;4;1;30\u0007X",
+          "ms": 15.700000017881393,
+          "marker": "XXX",
+          "caption": "running",
+          "value": 30,
+          "alerts": []
+        },
+        {
+          "stage": "pause",
+          "raw": "\u001b]9;4;4;30\u0007",
+          "delivered": "\u001b]9;4;4;30\u0007X",
+          "ms": 14.900000005960464,
+          "marker": "XXXX",
+          "caption": "paused",
+          "value": 30,
+          "alerts": []
+        },
+        {
+          "stage": "error",
+          "raw": "\u001b]9;4;2;30\u0007",
+          "delivered": "\u001b]9;4;2;30\u0007X",
+          "ms": 15.800000011920929,
+          "marker": "XXXXX",
+          "caption": "error",
+          "value": 30,
+          "alerts": []
+        },
+        {
+          "stage": "unknown",
+          "raw": "\u001b]9;4;3;0\u0007",
+          "delivered": "\u001b]9;4;3;0\u0007X",
+          "ms": 19.80000001192093,
+          "marker": "XXXXXX",
+          "caption": "unknown",
+          "value": "indeterminate",
+          "alerts": []
+        },
+        {
+          "stage": "complete",
+          "raw": "\u001b]9;4;1;100\u0007",
+          "delivered": "\u001b]9;4;1;100\u0007X",
+          "ms": 22.099999994039536,
+          "marker": "XXXXXXX",
+          "caption": "running",
+          "value": 100,
+          "alerts": []
+        },
+        {
+          "stage": "clear",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 19.900000005960464,
+          "marker": "XXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "restart",
+          "raw": "\u001b]9;4;1;12\u0007",
+          "delivered": "\u001b]9;4;1;12\u0007X",
+          "ms": 25.5,
+          "marker": "XXXXXXXXX",
+          "caption": "running",
+          "value": 12,
+          "alerts": []
+        },
+        {
+          "stage": "cancel",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 21.899999976158142,
+          "marker": "XXXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "clear-again",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 24.900000005960464,
+          "marker": "XXXXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        }
+      ],
+      "disposed": true
+    },
+    "alert": {
+      "rows": [
+        {
+          "stage": "start",
+          "raw": "",
+          "delivered": "X",
+          "ms": 20.599999994039536,
+          "marker": "X",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "running",
+          "raw": "\u001b]9;4;1;30\u0007",
+          "delivered": "\u001b]9;4;1;30\u0007X",
+          "ms": 24.899999976158142,
+          "marker": "XX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30"
+          ]
+        },
+        {
+          "stage": "repeat",
+          "raw": "\u001b]9;4;1;30\u0007",
+          "delivered": "\u001b]9;4;1;30\u0007X",
+          "ms": 28.400000005960464,
+          "marker": "XXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30"
+          ]
+        },
+        {
+          "stage": "pause",
+          "raw": "\u001b]9;4;4;30\u0007",
+          "delivered": "\u001b]9;4;4;30\u0007X",
+          "ms": 28.600000023841858,
+          "marker": "XXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30"
+          ]
+        },
+        {
+          "stage": "error",
+          "raw": "\u001b]9;4;2;30\u0007",
+          "delivered": "\u001b]9;4;2;30\u0007X",
+          "ms": 28.5,
+          "marker": "XXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30"
+          ]
+        },
+        {
+          "stage": "unknown",
+          "raw": "\u001b]9;4;3;0\u0007",
+          "delivered": "\u001b]9;4;3;0\u0007X",
+          "ms": 27.900000005960464,
+          "marker": "XXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0"
+          ]
+        },
+        {
+          "stage": "complete",
+          "raw": "\u001b]9;4;1;100\u0007",
+          "delivered": "\u001b]9;4;1;100\u0007X",
+          "ms": 28.900000005960464,
+          "marker": "XXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0",
+            "4;1;100"
+          ]
+        },
+        {
+          "stage": "clear",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 29.19999998807907,
+          "marker": "XXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0",
+            "4;1;100",
+            "4;0;0"
+          ]
+        },
+        {
+          "stage": "restart",
+          "raw": "\u001b]9;4;1;12\u0007",
+          "delivered": "\u001b]9;4;1;12\u0007X",
+          "ms": 28.80000001192093,
+          "marker": "XXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0",
+            "4;1;100",
+            "4;0;0",
+            "4;1;12"
+          ]
+        },
+        {
+          "stage": "cancel",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 28,
+          "marker": "XXXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0",
+            "4;1;100",
+            "4;0;0",
+            "4;1;12",
+            "4;0;0"
+          ]
+        },
+        {
+          "stage": "clear-again",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 28.900000005960464,
+          "marker": "XXXXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0",
+            "4;1;100",
+            "4;0;0",
+            "4;1;12",
+            "4;0;0",
+            "4;0;0"
+          ]
+        }
+      ],
+      "disposed": true
+    },
+    "both": {
+      "rows": [
+        {
+          "stage": "start",
+          "raw": "",
+          "delivered": "X",
+          "ms": 23.599999994039536,
+          "marker": "X",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "running",
+          "raw": "\u001b]9;4;1;30\u0007",
+          "delivered": "\u001b]9;4;1;30\u0007X",
+          "ms": 28.600000023841858,
+          "marker": "XX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30"
+          ]
+        },
+        {
+          "stage": "repeat",
+          "raw": "\u001b]9;4;1;30\u0007",
+          "delivered": "\u001b]9;4;1;30\u0007X",
+          "ms": 27.19999998807907,
+          "marker": "XXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30"
+          ]
+        },
+        {
+          "stage": "pause",
+          "raw": "\u001b]9;4;4;30\u0007",
+          "delivered": "\u001b]9;4;4;30\u0007X",
+          "ms": 28.30000001192093,
+          "marker": "XXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30"
+          ]
+        },
+        {
+          "stage": "error",
+          "raw": "\u001b]9;4;2;30\u0007",
+          "delivered": "\u001b]9;4;2;30\u0007X",
+          "ms": 28.399999976158142,
+          "marker": "XXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30"
+          ]
+        },
+        {
+          "stage": "unknown",
+          "raw": "\u001b]9;4;3;0\u0007",
+          "delivered": "\u001b]9;4;3;0\u0007X",
+          "ms": 29,
+          "marker": "XXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0"
+          ]
+        },
+        {
+          "stage": "complete",
+          "raw": "\u001b]9;4;1;100\u0007",
+          "delivered": "\u001b]9;4;1;100\u0007X",
+          "ms": 29.400000005960464,
+          "marker": "XXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0",
+            "4;1;100"
+          ]
+        },
+        {
+          "stage": "clear",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 29.30000001192093,
+          "marker": "XXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0",
+            "4;1;100",
+            "4;0;0"
+          ]
+        },
+        {
+          "stage": "restart",
+          "raw": "\u001b]9;4;1;12\u0007",
+          "delivered": "\u001b]9;4;1;12\u0007X",
+          "ms": 29.19999998807907,
+          "marker": "XXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0",
+            "4;1;100",
+            "4;0;0",
+            "4;1;12"
+          ]
+        },
+        {
+          "stage": "cancel",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 28.599999994039536,
+          "marker": "XXXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0",
+            "4;1;100",
+            "4;0;0",
+            "4;1;12",
+            "4;0;0"
+          ]
+        },
+        {
+          "stage": "clear-again",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 29,
+          "marker": "XXXXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;4;30",
+            "4;2;30",
+            "4;3;0",
+            "4;1;100",
+            "4;0;0",
+            "4;1;12",
+            "4;0;0",
+            "4;0;0"
+          ]
+        }
+      ],
+      "disposed": true
+    },
+    "none": {
+      "rows": [
+        {
+          "stage": "start",
+          "raw": "",
+          "delivered": "X",
+          "ms": 24,
+          "marker": "X",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "running",
+          "raw": "\u001b]9;4;1;30\u0007",
+          "delivered": "\u001b]9;4;1;30\u0007X",
+          "ms": 28.200000017881393,
+          "marker": "XX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "repeat",
+          "raw": "\u001b]9;4;1;30\u0007",
+          "delivered": "\u001b]9;4;1;30\u0007X",
+          "ms": 29.400000005960464,
+          "marker": "XXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "pause",
+          "raw": "\u001b]9;4;4;30\u0007",
+          "delivered": "\u001b]9;4;4;30\u0007X",
+          "ms": 29.19999998807907,
+          "marker": "XXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "error",
+          "raw": "\u001b]9;4;2;30\u0007",
+          "delivered": "\u001b]9;4;2;30\u0007X",
+          "ms": 29,
+          "marker": "XXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "unknown",
+          "raw": "\u001b]9;4;3;0\u0007",
+          "delivered": "\u001b]9;4;3;0\u0007X",
+          "ms": 28.399999976158142,
+          "marker": "XXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "complete",
+          "raw": "\u001b]9;4;1;100\u0007",
+          "delivered": "\u001b]9;4;1;100\u0007X",
+          "ms": 29.5,
+          "marker": "XXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "clear",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 29.30000001192093,
+          "marker": "XXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "restart",
+          "raw": "\u001b]9;4;1;12\u0007",
+          "delivered": "\u001b]9;4;1;12\u0007X",
+          "ms": 29.30000001192093,
+          "marker": "XXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "cancel",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 27.899999976158142,
+          "marker": "XXXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "clear-again",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "\u001b]9;4;0;0\u0007X",
+          "ms": 28.400000005960464,
+          "marker": "XXXXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        }
+      ],
+      "disposed": true
+    },
+    "filtered": {
+      "rows": [
+        {
+          "stage": "start",
+          "raw": "",
+          "delivered": "X",
+          "ms": 19.5,
+          "marker": "X",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "running",
+          "raw": "\u001b]9;4;1;30\u0007",
+          "delivered": "X",
+          "ms": 28.69999998807907,
+          "marker": "XX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "repeat",
+          "raw": "\u001b]9;4;1;30\u0007",
+          "delivered": "X",
+          "ms": 28.19999998807907,
+          "marker": "XXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "pause",
+          "raw": "\u001b]9;4;4;30\u0007",
+          "delivered": "X",
+          "ms": 28.600000023841858,
+          "marker": "XXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "error",
+          "raw": "\u001b]9;4;2;30\u0007",
+          "delivered": "X",
+          "ms": 27.400000005960464,
+          "marker": "XXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "unknown",
+          "raw": "\u001b]9;4;3;0\u0007",
+          "delivered": "X",
+          "ms": 29,
+          "marker": "XXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "complete",
+          "raw": "\u001b]9;4;1;100\u0007",
+          "delivered": "X",
+          "ms": 28.400000005960464,
+          "marker": "XXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "clear",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "X",
+          "ms": 25.5,
+          "marker": "XXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "restart",
+          "raw": "\u001b]9;4;1;12\u0007",
+          "delivered": "X",
+          "ms": 26.900000005960464,
+          "marker": "XXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "cancel",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "X",
+          "ms": 27.5,
+          "marker": "XXXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        },
+        {
+          "stage": "clear-again",
+          "raw": "\u001b]9;4;0;0\u0007",
+          "delivered": "X",
+          "ms": 26.69999998807907,
+          "marker": "XXXXXXXXXXX",
+          "caption": "",
+          "value": null,
+          "alerts": []
+        }
+      ],
+      "disposed": true
+    }
+  },
+  "errors": [],
+  "disconnected": true
+}

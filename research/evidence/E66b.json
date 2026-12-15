@@ -1,0 +1,844 @@
+{
+  "question": "Q08.1",
+  "method": "M08.3",
+  "utc": "2026-12-15T22:00:18.619923+00:00",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "node": "v26.15.0",
+  "package": "0.15.0",
+  "sha256": "59203f63509ea97cbb909edb5e5317ca1998bcf78e20821b410bca99c405b2cc",
+  "recorder_sha256": "d16d39f6159c62b359835693bc3a75610ddb35fbe39dc43a0f64b7b17e44e05b",
+  "client_sha256": "36c26a7f9ffeb4b727006d4744aacf57e612f83798a579aa2af317641f6a7916",
+  "consumer_sha256": "d421e015ecde5b6d5095c022db39ed14e57b03c2ab1b3b26a261a323a95cd264",
+  "grid_sha256": "81f7e0c6b96efbd49d563d8ee72da9de78eaffaf5bf111a39792db326c74165f",
+  "engine": "6.0.0",
+  "term": "xterm-256color",
+  "tmux": "tmux 3.8a",
+  "config": "set -g status off\nset -g set-titles off\n",
+  "screen": "Screen version 4.00.03 (FAU) 23-Oct-06",
+  "pendin": 536870912,
+  "trials": [
+    {
+      "kind": "direct",
+      "members": {
+        "A": {
+          "grid": [
+            80,
+            24
+          ],
+          "features": []
+        }
+      },
+      "writer": {
+        "grid": [
+          80,
+          24
+        ],
+        "term": "xterm-256color"
+      },
+      "report": {
+        "clients": [
+          {
+            "recipient": "A",
+            "path": {
+              "hops": [],
+              "end": "display"
+            },
+            "cli": {
+              "action": {
+                "kind": "use",
+                "encoding": "osc8",
+                "route": [
+                  {
+                    "kind": "native",
+                    "at": 0
+                  }
+                ],
+                "text": "include-url"
+              },
+              "support": "supported",
+              "reasons": [
+                "links.available",
+                "support.present",
+                "activation.unknown"
+              ],
+              "delivery": "delivered"
+            },
+            "session": {
+              "action": {
+                "kind": "use",
+                "encoding": "osc8",
+                "route": [
+                  {
+                    "kind": "native",
+                    "at": 0
+                  }
+                ],
+                "text": "include-url"
+              },
+              "support": "supported",
+              "reasons": [
+                "links.available",
+                "support.present",
+                "activation.unknown"
+              ],
+              "delivery": "delivered"
+            },
+            "check": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          }
+        ],
+        "common": {
+          "action": "native",
+          "reason": "common.native"
+        },
+        "frame": "1b5b481b5b324a434c495b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e442068747470733a2f2f6578616d706c652e6f72672f73747564791b5b323b31484150505b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e442068747470733a2f2f6578616d706c652e6f72672f73747564791b5b333b31485245465b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e441b5b343b314846494e495348",
+        "readers": 0,
+        "elapsed_ms": 30.465333
+      },
+      "observed": {
+        "A": {
+          "hex": "1b5b481b5b324a434c495b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e442068747470733a2f2f6578616d706c652e6f72672f73747564791b5b323b31484150505b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e442068747470733a2f2f6578616d706c652e6f72672f73747564791b5b333b31485245465b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e441b5b343b314846494e495348",
+          "elapsed_ns": 35833,
+          "parser": {
+            "replies": [],
+            "grid": {
+              "labels": [
+                {
+                  "row": 0,
+                  "col": 3,
+                  "links": [
+                    null,
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    null
+                  ]
+                },
+                {
+                  "row": 1,
+                  "col": 3,
+                  "links": [
+                    null,
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    null
+                  ]
+                },
+                {
+                  "row": 2,
+                  "col": 3,
+                  "links": [
+                    null,
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    null
+                  ]
+                }
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "cursor": [
+                6,
+                3
+              ]
+            }
+          }
+        }
+      },
+      "writer_unchanged": true,
+      "teardown": {
+        "A": {
+          "exit": 0,
+          "changed": [],
+          "lflag_delta": 0,
+          "restored": true
+        }
+      },
+      "elapsed_ns": 153848000
+    },
+    {
+      "kind": "screen",
+      "members": {
+        "A": {
+          "grid": [
+            80,
+            24
+          ],
+          "features": []
+        }
+      },
+      "writer": {
+        "grid": [
+          80,
+          24
+        ],
+        "term": "screen.xterm-256color"
+      },
+      "report": {
+        "clients": [
+          {
+            "recipient": "A",
+            "path": {
+              "hops": [
+                {
+                  "kind": "screen",
+                  "profile": "E04",
+                  "version": "4.00.03"
+                }
+              ],
+              "end": "display"
+            },
+            "cli": {
+              "action": {
+                "kind": "fallback",
+                "cause": "path.blocked",
+                "text": "plain-url"
+              },
+              "support": "supported",
+              "reasons": [
+                "path.blocked",
+                "support.present",
+                "activation.unknown"
+              ],
+              "delivery": "blocked"
+            },
+            "session": {
+              "action": {
+                "kind": "fallback",
+                "cause": "path.blocked",
+                "text": "plain-url"
+              },
+              "support": "supported",
+              "reasons": [
+                "path.blocked",
+                "support.present",
+                "activation.unknown"
+              ],
+              "delivery": "blocked"
+            },
+            "check": {
+              "kind": "fallback",
+              "cause": "path.blocked",
+              "text": "plain-url"
+            }
+          }
+        ],
+        "common": {
+          "action": "text",
+          "reason": "unreachable"
+        },
+        "frame": "1b5b481b5b324a434c495b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f73747564791b5b323b31484150505b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f73747564791b5b333b31485245465b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e441b5b343b314846494e495348",
+        "readers": 0,
+        "elapsed_ms": 28.309541
+      },
+      "observed": {
+        "A": {
+          "hex": "1b5b3f31303439681b5b21701b5b3f333b346c1b5b346c1b3e1b5b346c1b5b3f31681b3d1b5b306d1b28421b5b313b3234721b5b481b5b324a1b5b481b5b324a1b5b481b5b324a434c495b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f73747564790d0a4150505b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f73747564790d0a5245465b74686572655d454e440d0a46494e495348",
+          "elapsed_ns": 23375,
+          "parser": {
+            "replies": [],
+            "grid": {
+              "labels": [
+                {
+                  "row": 0,
+                  "col": 3,
+                  "links": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "row": 1,
+                  "col": 3,
+                  "links": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "row": 2,
+                  "col": 3,
+                  "links": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "cursor": [
+                6,
+                3
+              ]
+            }
+          }
+        }
+      },
+      "writer_unchanged": true,
+      "teardown": {
+        "A": {
+          "exit": 0,
+          "changed": [
+            3
+          ],
+          "lflag_delta": 536870912,
+          "restored": true
+        }
+      },
+      "elapsed_ns": 280750041
+    },
+    {
+      "kind": "tmux",
+      "members": {
+        "A": {
+          "grid": [
+            80,
+            24
+          ],
+          "features": [
+            "bpaste",
+            "ccolour",
+            "clipboard",
+            "hyperlinks",
+            "cstyle",
+            "focus",
+            "title"
+          ]
+        }
+      },
+      "writer": {
+        "grid": [
+          80,
+          24
+        ],
+        "term": "tmux-256color"
+      },
+      "report": {
+        "clients": [
+          {
+            "recipient": "A",
+            "path": {
+              "hops": [
+                {
+                  "kind": "tmux",
+                  "profile": "E04",
+                  "version": "3.8a",
+                  "hyperlinks": true,
+                  "usstyle": false
+                }
+              ],
+              "end": "display"
+            },
+            "cli": {
+              "action": {
+                "kind": "use",
+                "encoding": "osc8",
+                "route": [
+                  {
+                    "kind": "native",
+                    "at": 0
+                  },
+                  {
+                    "kind": "native",
+                    "at": 1
+                  }
+                ],
+                "text": "include-url"
+              },
+              "support": "supported",
+              "reasons": [
+                "links.available",
+                "support.present",
+                "activation.unknown"
+              ],
+              "delivery": "delivered"
+            },
+            "session": {
+              "action": {
+                "kind": "use",
+                "encoding": "osc8",
+                "route": [
+                  {
+                    "kind": "native",
+                    "at": 0
+                  },
+                  {
+                    "kind": "native",
+                    "at": 1
+                  }
+                ],
+                "text": "include-url"
+              },
+              "support": "supported",
+              "reasons": [
+                "links.available",
+                "support.present",
+                "activation.unknown"
+              ],
+              "delivery": "delivered"
+            },
+            "check": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                },
+                {
+                  "kind": "native",
+                  "at": 1
+                }
+              ],
+              "text": "include-url"
+            }
+          }
+        ],
+        "common": {
+          "action": "native",
+          "reason": "common.native"
+        },
+        "frame": "1b5b481b5b324a434c495b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e442068747470733a2f2f6578616d706c652e6f72672f73747564791b5b323b31484150505b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e442068747470733a2f2f6578616d706c652e6f72672f73747564791b5b333b31485245465b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e441b5b343b314846494e495348",
+        "readers": 0,
+        "elapsed_ms": 41.0575
+      },
+      "observed": {
+        "A": {
+          "hex": "1b5b3f31303439681b5b32323b303b30741b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b3f32356c1b5b313b31481b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b4a434c495b1b5d383b69643d746d7578313b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e442068747470733a2f2f6578616d706c652e6f72672f73747564790d0a4150505b1b5d383b69643d746d7578323b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e442068747470733a2f2f6578616d706c652e6f72672f73747564790d0a5245465b1b5d383b69643d746d7578333b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e440d0a46494e495348",
+          "elapsed_ns": 54709,
+          "parser": {
+            "replies": [
+              "1b5b3f313b3263",
+              "1b5b3e303b3237363b3063",
+              "1b5b3f323032363b322479"
+            ],
+            "grid": {
+              "labels": [
+                {
+                  "row": 0,
+                  "col": 3,
+                  "links": [
+                    null,
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    null
+                  ]
+                },
+                {
+                  "row": 1,
+                  "col": 3,
+                  "links": [
+                    null,
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    null
+                  ]
+                },
+                {
+                  "row": 2,
+                  "col": 3,
+                  "links": [
+                    null,
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    null
+                  ]
+                }
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "cursor": [
+                6,
+                3
+              ]
+            }
+          }
+        }
+      },
+      "writer_unchanged": true,
+      "teardown": {
+        "A": {
+          "exit": 0,
+          "changed": [
+            3
+          ],
+          "lflag_delta": 536870912,
+          "restored": true
+        }
+      },
+      "elapsed_ns": 185814458
+    },
+    {
+      "kind": "tmux",
+      "members": {
+        "A": {
+          "grid": [
+            80,
+            24
+          ],
+          "features": [
+            "bpaste",
+            "ccolour",
+            "clipboard",
+            "hyperlinks",
+            "cstyle",
+            "focus",
+            "title"
+          ]
+        },
+        "B": {
+          "grid": [
+            80,
+            24
+          ],
+          "features": [
+            "bpaste",
+            "ccolour",
+            "clipboard",
+            "cstyle",
+            "focus",
+            "title"
+          ]
+        }
+      },
+      "writer": {
+        "grid": [
+          80,
+          24
+        ],
+        "term": "tmux-256color"
+      },
+      "report": {
+        "clients": [
+          {
+            "recipient": "A",
+            "path": {
+              "hops": [
+                {
+                  "kind": "tmux",
+                  "profile": "E04",
+                  "version": "3.8a",
+                  "hyperlinks": true,
+                  "usstyle": false
+                }
+              ],
+              "end": "display"
+            },
+            "cli": {
+              "action": {
+                "kind": "use",
+                "encoding": "osc8",
+                "route": [
+                  {
+                    "kind": "native",
+                    "at": 0
+                  },
+                  {
+                    "kind": "native",
+                    "at": 1
+                  }
+                ],
+                "text": "include-url"
+              },
+              "support": "supported",
+              "reasons": [
+                "links.available",
+                "support.present",
+                "activation.unknown"
+              ],
+              "delivery": "delivered"
+            },
+            "session": {
+              "action": {
+                "kind": "use",
+                "encoding": "osc8",
+                "route": [
+                  {
+                    "kind": "native",
+                    "at": 0
+                  },
+                  {
+                    "kind": "native",
+                    "at": 1
+                  }
+                ],
+                "text": "include-url"
+              },
+              "support": "supported",
+              "reasons": [
+                "links.available",
+                "support.present",
+                "activation.unknown"
+              ],
+              "delivery": "delivered"
+            },
+            "check": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                },
+                {
+                  "kind": "native",
+                  "at": 1
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          {
+            "recipient": "B",
+            "path": {
+              "hops": [
+                {
+                  "kind": "tmux",
+                  "profile": "E04",
+                  "version": "3.8a",
+                  "hyperlinks": false,
+                  "usstyle": false
+                }
+              ],
+              "end": "display"
+            },
+            "cli": {
+              "action": {
+                "kind": "fallback",
+                "cause": "path.blocked",
+                "text": "plain-url"
+              },
+              "support": "supported",
+              "reasons": [
+                "path.blocked",
+                "support.present",
+                "activation.unknown"
+              ],
+              "delivery": "blocked"
+            },
+            "session": {
+              "action": {
+                "kind": "fallback",
+                "cause": "path.blocked",
+                "text": "plain-url"
+              },
+              "support": "supported",
+              "reasons": [
+                "path.blocked",
+                "support.present",
+                "activation.unknown"
+              ],
+              "delivery": "blocked"
+            },
+            "check": {
+              "kind": "fallback",
+              "cause": "path.blocked",
+              "text": "plain-url"
+            }
+          }
+        ],
+        "common": {
+          "action": "text",
+          "reason": "unreachable"
+        },
+        "frame": "1b5b481b5b324a434c495b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f73747564791b5b323b31484150505b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f73747564791b5b333b31485245465b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e441b5b343b314846494e495348",
+        "readers": 0,
+        "elapsed_ms": 40.498083
+      },
+      "observed": {
+        "A": {
+          "hex": "1b5b3f31303439681b5b32323b303b30741b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b3f32356c1b5b313b31481b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b4a434c495b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f73747564790d0a4150505b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f73747564790d0a5245465b1b5d383b69643d746d7578313b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e440d0a46494e495348",
+          "elapsed_ns": 31000,
+          "parser": {
+            "replies": [
+              "1b5b3f313b3263",
+              "1b5b3e303b3237363b3063",
+              "1b5b3f323032363b322479"
+            ],
+            "grid": {
+              "labels": [
+                {
+                  "row": 0,
+                  "col": 3,
+                  "links": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "row": 1,
+                  "col": 3,
+                  "links": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "row": 2,
+                  "col": 3,
+                  "links": [
+                    null,
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    "https://example.org/study",
+                    null
+                  ]
+                }
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "cursor": [
+                6,
+                3
+              ]
+            }
+          }
+        },
+        "B": {
+          "hex": "1b5b3f31303439681b5b32323b303b30741b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b3f32356c1b5b313b31481b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b4a434c495b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f73747564790d0a4150505b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f73747564790d0a5245465b74686572655d454e440d0a46494e495348",
+          "elapsed_ns": 5084,
+          "parser": {
+            "replies": [
+              "1b5b3f313b3263",
+              "1b5b3e303b3237363b3063",
+              "1b5b3f323032363b322479"
+            ],
+            "grid": {
+              "labels": [
+                {
+                  "row": 0,
+                  "col": 3,
+                  "links": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "row": 1,
+                  "col": 3,
+                  "links": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "row": 2,
+                  "col": 3,
+                  "links": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                }
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "cursor": [
+                6,
+                3
+              ]
+            }
+          }
+        }
+      },
+      "writer_unchanged": true,
+      "teardown": {
+        "A": {
+          "exit": 0,
+          "changed": [
+            3
+          ],
+          "lflag_delta": 536870912,
+          "restored": true
+        },
+        "B": {
+          "exit": 0,
+          "changed": [
+            3
+          ],
+          "lflag_delta": 536870912,
+          "restored": true
+        }
+      },
+      "elapsed_ns": 253685917
+    }
+  ]
+}

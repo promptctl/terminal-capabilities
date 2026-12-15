@@ -4,9 +4,35 @@ export const attributes = ['bold', 'faint', 'italic', 'inverse', 'strike', 'over
   'underline.colour', 'underline.colour.reset', 'underline.reset'] as const
 export type Attribute = typeof attributes[number]
 export const palette = ['palette.query', 'palette.set', 'palette.reset', 'palette.push', 'palette.pop'] as const
+export const screen = ['cursor.absolute', 'cursor.relative', 'cursor.hide', 'cursor.save',
+  'erase.line', 'erase.display', 'margins.set', 'scroll.up', 'scroll.down', 'wrap.disable', 'screen.alternate'] as const
+export type ScreenOperation = typeof screen[number]
+const mouse = ['mouse.press', 'mouse.move', 'mouse.drag', 'mouse.release', 'mouse.wheel', 'mouse.modifier',
+  'mouse.reserved', 'mouse.encoding.legacy', 'mouse.encoding.sgr', 'mouse.coordinates.cell', 'mouse.coordinates.pixel',
+  'mouse.mode.1000.enable', 'mouse.mode.1000.restore',
+  'mouse.mode.1002.enable', 'mouse.mode.1002.restore',
+  'mouse.mode.1003.enable', 'mouse.mode.1003.restore',
+  'mouse.mode.1006.enable', 'mouse.mode.1006.restore',
+  'mouse.mode.1016.enable', 'mouse.mode.1016.restore'] as const
+export const previews = ['image.sixel', 'image.kitty.inline', 'image.kitty.file', 'image.kitty.shared',
+  'image.iterm.single', 'image.iterm.multipart'] as const
+export const kittyFeatures = ['image.kitty.delete', 'image.kitty.animation', 'image.kitty.composition',
+  'image.kitty.placeholders'] as const
+const selections = ['clipboard.52.clipboard.write', 'clipboard.52.primary.write',
+  'clipboard.52.clipboard.read', 'clipboard.52.primary.read', 'clipboard.5522.clipboard.write',
+  'clipboard.5522.primary.write', 'clipboard.5522.clipboard.read', 'clipboard.5522.primary.read'] as const
 export function operations() {
   return ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw',
-    'text', 'cursor.query', 'prompt.mark', 'image', ...attributes, ...palette,
+    'text', 'cursor.query', 'prompt.mark', 'image', ...attributes, ...previews, ...selections, ...kittyFeatures,
+    'image.kitty.place', 'image.iterm.cells', 'image.iterm.pixels', 'image.sixel.scroll',
+    ...palette, ...screen, ...mouse,
+    'screen.main', 'cursor.restore', 'cursor.show', 'margins.reset', 'wrap.enable',
+    'frame.open', 'frame.close', 'frame.paint', 'paste.enable', 'paste.disable', 'paste.event',
+    'focus.enable', 'focus.disable', 'focus.event',
     'colour.basic', 'colour.indexed', 'colour.rgb', 'text.decode', 'text.glyph', 'text.shaping',
-    'text.bidi', 'text.selection', 'text.copy'] as const
+    'text.bidi', 'text.selection', 'text.copy', 'shell.133', 'shell.633', 'shell.cwd',
+    'progress.update', 'progress.clear', 'notice.9', 'notice.99', 'notice.777', 'notice.bell',
+    'notice.action', 'notice.close', 'title.set', 'title.push', 'title.pop', 'title.reset',
+    'tab.colour', 'badge', 'session.status', 'cursor.shape', 'cursor.colour', 'cursor.reset',
+    'pointer.set', 'pointer.push', 'pointer.pop', 'pointer.reset'] as const
 }

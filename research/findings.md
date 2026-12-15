@@ -368,3 +368,79 @@ In [E56a](evidence/E56a.json) the flag starting at column 80 yielded column 5 of
 ## F61
 
 [E57](evidence/E57.json) preserved the exact wrapped logical string in both xterm.js selections and both isolated copy events. Two characters absent from the primary font produced identical nonempty patches. Inserting a non-joiner changed the Arabic raster. [These comparisons](implementation/C4.md) leave glyph identity, shaping correctness, visual order and the system clipboard unverified.
+
+## F62
+
+In [E58b](evidence/E58b.json) the resized widget reported 80 × 21 before the writer moved from 64 × 16. The controlling PTY remained 37 × 11. The last occupied column was 80, the cursor reported 81, and multiplying 10 reported pixels per cell by 80 overstated the reported width of 768. [Keep the observers separate](implementation/geometry.md).
+
+## F63
+
+[E59](evidence/E59.json) returned to the main marker, original history, visible cursor and original position after normal and interrupted drawing. Omitting the exit left ALT on the active buffer even after showing the cursor. The [cell and native comparisons](implementation/C3.md) support checking both operations and the starting state before changing screens.
+
+## F64
+
+In [E60](evidence/E60.json), both kitty and a tmux pane returned 2026 reset before a frame and set during it. In each open screenshot the five-cell region was still uniform. In each subsequent closed screenshot 985 pixels differed from the dominant background. Compare [F22](#f22), where waiting inside a different host's update delayed progress. [Close independently](implementation/C3.md), and distinguish the observed reply from display timing.
+
+## F67
+
+In [E63](evidence/E63.json) the browser widget emitted focus-out as soon as reporting was enabled. Withholding both initial reports and leaving the original settings in place preserved all successor pastes. Filtering the focus events left the measured paste untouched. A reply-shaped substring in plain paste lacks the framing that protects it in bracketed paste. [Interpret it only with the input owner's context](implementation/C3.md).
+
+## F71
+
+[E67](evidence/E67.json) showed one progress bar with zero alerts. The same ten commands added ten alerts with an intercepting OSC 9 handler, even with the progress add-on installed. [Check the actual handler](implementation/C6.md) before sending clear.
+
+## F72
+
+[E68](evidence/E68.json) kept one identified synthetic notice through an update. Activation could be lost while dismissal worked, or dismissal could fail after one delivered activation. A broadcast duplicated the presentation. [The in-page fixture](implementation/C6.md) cannot test native OS permission.
+
+## F73
+
+[E69](evidence/E69.json) restored a title stack while leaving tab colour, badge and status changed. In [E69b](evidence/E69b.json) the pane title changed independently of the window name. [Recovery](implementation/C6.md) needs evidence for each surface.
+
+## F74
+
+[E70](evidence/E70.json) changed cursor shape and colour independently of pointer style. Reset lost the custom colour. [Measured cell pixels and CSS state](implementation/C6.md) cannot establish native pointer painting.
+
+## F75
+
+[E71](evidence/E71.json) recovered status 7 in both integrated widget protocols. Missing status stayed unknown. A duplicate added a navigation stop and a nested consumer removed the outer marks. Compare [Zsh placement and pane effects](implementation/lifecycle.md).
+
+## F65
+
+[E61d](evidence/E61d.json) delivered direct Ctrl+C press and release. Filtering the release removed its callback. [E61g](evidence/E61g.json) shows a legacy drop in tmux. [E61j](evidence/E61j.json) restored the Ink slave on both replays but sent cursor cleanup to stderr. [Scope and failed controls](implementation/key-events.md) exclude physical keyboard inferences.
+
+## F66
+
+In [E62d](evidence/E62d.json) tmux converted one SGR stream to legacy bytes. Direct 1016 reported pixels while the pane reported cells. [The reader](implementation/mouse.md) checked gestures, keyboard input, resize and cleanup on 13 paths. [E62f](evidence/E62f.json) retained the next click only on the inherited and omitted-cleanup paths.
+
+## F68
+
+[E64](evidence/E64.json) produced one complete JSON document in every trial. The shared writer retained the error inside the document. [All twelve commands](implementation/C8.md) had no stream access through the first answer. [E77](evidence/E77.json) reproduced the outcomes on the release build.
+
+## F69
+
+[E65](evidence/E65.json) coalesced eligible inquiries and kept the paste intact. The late CPR in [E65b](evidence/E65b.json) reached the next reader. [E65c](evidence/E65c.json) changed the next paste after failed restoration. [E78](evidence/E78.json), [the PTY](evidence/E78b.json) and [the picker](evidence/E78c.json) reproduced the outcomes. See [host responsibilities](implementation/C8.md).
+
+## F70
+
+[E66](evidence/E66.json) replaced one client without applying an old answer. [E66b](evidence/E66b.json) measured real shared and individual paths. [E66c](evidence/E66c.json) activated only the linked labels. [Return attribution](implementation/C8.md) remained ambiguous on the [release server](evidence/E79.json) with the [same-size clients](evidence/E79b.json) and [activation checks](evidence/E79c.json).
+
+## F76
+
+[E72](evidence/E72.json) returned the same DA1 feature on displayed and dropped images. [Disabling scrolling](implementation/C5.md) changed placement and which repaint restored the picture.
+
+## F77
+
+[E73d](evidence/E73d.json) scrolled the same tile and removed it with and without acknowledgement. [Two calibrated observers](implementation/kitty-scroll.md) agreed on the bounds, with different pixel counts.
+
+## F78
+
+[E74](evidence/E74.json) measured a 128-byte relay passing the parts while blocking the single request. [Reassembly](implementation/C5.md) was independently necessary for display on this widget. A separate transfer sink counted one file request.
+
+## F79
+
+[E75](evidence/E75.json) recorded a tmux copy where the application could not write. [Wrapping](implementation/C7.md) could reach a host even with ordinary application copying off. Denial kept the private provider unchanged.
+
+## F80
+
+[E76](evidence/E76.json) collided on empty OSC 52 replies and distinguished explicit errors in an isolated 5522 model. [Cancellation and directional policy](implementation/C7.md) were exercised without desktop clipboard access.

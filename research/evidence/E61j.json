@@ -1,0 +1,482 @@
+{
+  "question": "Q17.1",
+  "method": "M17.2c",
+  "utc": "2026-12-15T22:04:21Z",
+  "recorder": "1564d6eaef5eaf74ff8605a91407053e0c64aa0f8f6bdca267e71f19ab567c09",
+  "source": "46fa21acd0ad6da48f9c8233e9fa4b5a14a0fcfb367f1b2a8351a51ab45bdc1f",
+  "app": "0f6f2c9fc2053bd4d466dec279e72a9ea8304aa22d27f96f56a9047c1ccf00c6",
+  "lock": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "node": "v26.15.0",
+  "masks": {
+    "ICANON": 256,
+    "ECHO": 8,
+    "ISIG": 128
+  },
+  "trials": [
+    {
+      "route": "direct",
+      "before": [
+        144115021511333,
+        11010,
+        3,
+        19200,
+        1483
+      ],
+      "sent": [
+        [
+          144115250586666,
+          "78"
+        ],
+        [
+          144115270922958,
+          "1b5b3132323b35751b5b3132323b353a3375"
+        ],
+        [
+          144115322886958,
+          "1b5b3237751b5b32373b313a3375"
+        ],
+        [
+          144115371091833,
+          "4e4558540a"
+        ]
+      ],
+      "output": [
+        [
+          144115244080625,
+          "1b5b3f31303439681b5b3f32356c"
+        ],
+        [
+          144115250489000,
+          "1b5b3f3230323668"
+        ],
+        [
+          144115250536250,
+          "1b5b3f32356c"
+        ],
+        [
+          144115250563291,
+          "4b4559204556454e5453204536310d0a1b5b3f323032366c"
+        ],
+        [
+          144115250690333,
+          "78"
+        ],
+        [
+          144115271434458,
+          "1b5b3c75"
+        ],
+        [
+          144115271537208,
+          "1b5b324b1b5b31411b5b324b1b5b47"
+        ],
+        [
+          144115271556000,
+          "1b5b3f323568"
+        ],
+        [
+          144115271582166,
+          "1b5b3f313034396c"
+        ],
+        [
+          144115299599166,
+          "1b5b3f3130343968"
+        ],
+        [
+          144115299806125,
+          "1b5b3f32303236681b5b3f32356c"
+        ],
+        [
+          144115299821000,
+          "4b4559204556454e5453204536310d0a1b5b3f323032366c"
+        ],
+        [
+          144115300319125,
+          "1b5b3e3375"
+        ],
+        [
+          144115323529916,
+          "1b5b3c75"
+        ],
+        [
+          144115324357875,
+          "1b5b3f323568"
+        ],
+        [
+          144115324486166,
+          "1b5b3f3235681b5b3f313034396c1b5b3f323568"
+        ],
+        [
+          144115371234583,
+          "4e4558540d0a"
+        ]
+      ],
+      "ready": [
+        144115250582625,
+        11010,
+        3,
+        19200,
+        1483
+      ],
+      "active": [
+        144115270911833,
+        10240,
+        3,
+        19200,
+        67
+      ],
+      "suspended": [
+        144115295887833,
+        11010,
+        3,
+        19200,
+        1483
+      ],
+      "resumed": [
+        144115322757666,
+        10240,
+        3,
+        19200,
+        67
+      ],
+      "exited": [
+        144115370755083,
+        11010,
+        3,
+        19200,
+        1483
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "input": "x",
+          "key": {
+            "upArrow": false,
+            "downArrow": false,
+            "leftArrow": false,
+            "rightArrow": false,
+            "pageDown": false,
+            "pageUp": false,
+            "home": false,
+            "end": false,
+            "return": false,
+            "escape": false,
+            "ctrl": false,
+            "shift": false,
+            "tab": false,
+            "backspace": false,
+            "delete": false,
+            "meta": false,
+            "super": false,
+            "hyper": false,
+            "capsLock": false,
+            "numLock": false
+          }
+        },
+        {
+          "input": "z",
+          "key": {
+            "upArrow": false,
+            "downArrow": false,
+            "leftArrow": false,
+            "rightArrow": false,
+            "pageDown": false,
+            "pageUp": false,
+            "home": false,
+            "end": false,
+            "return": false,
+            "escape": false,
+            "ctrl": true,
+            "shift": false,
+            "tab": false,
+            "backspace": false,
+            "delete": false,
+            "meta": false,
+            "super": false,
+            "hyper": false,
+            "capsLock": false,
+            "numLock": false,
+            "eventType": "press"
+          }
+        },
+        {
+          "input": "z",
+          "key": {
+            "upArrow": false,
+            "downArrow": false,
+            "leftArrow": false,
+            "rightArrow": false,
+            "pageDown": false,
+            "pageUp": false,
+            "home": false,
+            "end": false,
+            "return": false,
+            "escape": false,
+            "ctrl": true,
+            "shift": false,
+            "tab": false,
+            "backspace": false,
+            "delete": false,
+            "meta": false,
+            "super": false,
+            "hyper": false,
+            "capsLock": false,
+            "numLock": false,
+            "eventType": "release"
+          }
+        },
+        {
+          "input": "",
+          "key": {
+            "upArrow": false,
+            "downArrow": false,
+            "leftArrow": false,
+            "rightArrow": false,
+            "pageDown": false,
+            "pageUp": false,
+            "home": false,
+            "end": false,
+            "return": false,
+            "escape": true,
+            "ctrl": false,
+            "shift": false,
+            "tab": false,
+            "backspace": false,
+            "delete": false,
+            "meta": false,
+            "super": false,
+            "hyper": false,
+            "capsLock": false,
+            "numLock": false,
+            "eventType": "press"
+          }
+        }
+      ],
+      "next": "4e4558540a",
+      "owner": 0,
+      "stderr": "1b5b3f323568",
+      "closed": true
+    },
+    {
+      "route": "tmux",
+      "before": [
+        144115378820375,
+        11010,
+        3,
+        19200,
+        1483
+      ],
+      "sent": [
+        [
+          144115604573541,
+          "78"
+        ],
+        [
+          144115626438666,
+          "1a"
+        ],
+        [
+          144115674929625,
+          "1b"
+        ],
+        [
+          144115741495333,
+          "4e4558540a"
+        ]
+      ],
+      "output": [
+        [
+          144115597040541,
+          "1b5b3f31303439681b5b3f32356c"
+        ],
+        [
+          144115604469250,
+          "1b5b3f3230323668"
+        ],
+        [
+          144115604520500,
+          "1b5b3f32356c"
+        ],
+        [
+          144115604550875,
+          "4b4559204556454e5453204536310d0a1b5b3f323032366c"
+        ],
+        [
+          144115604678375,
+          "78"
+        ],
+        [
+          144115626805458,
+          "1b5b3c75"
+        ],
+        [
+          144115626947458,
+          "1b5b324b1b5b31411b5b324b1b5b47"
+        ],
+        [
+          144115626971041,
+          "1b5b3f323568"
+        ],
+        [
+          144115626994375,
+          "1b5b3f313034396c"
+        ],
+        [
+          144115650620791,
+          "1b5b3f3130343968"
+        ],
+        [
+          144115650835375,
+          "1b5b3f32303236681b5b3f32356c"
+        ],
+        [
+          144115650862791,
+          "4b4559204556454e5453204536310d0a1b5b3f323032366c"
+        ],
+        [
+          144115651079833,
+          "1b5b3e3375"
+        ],
+        [
+          144115695837500,
+          "1b5b3c75"
+        ],
+        [
+          144115696687166,
+          "1b5b3f323568"
+        ],
+        [
+          144115696825541,
+          "1b5b3f3235681b5b3f313034396c"
+        ],
+        [
+          144115696839083,
+          "1b5b3f323568"
+        ],
+        [
+          144115741630500,
+          "4e4558540d0a"
+        ]
+      ],
+      "ready": [
+        144115604569333,
+        11010,
+        3,
+        19200,
+        1483
+      ],
+      "active": [
+        144115626430250,
+        10240,
+        3,
+        19200,
+        67
+      ],
+      "suspended": [
+        144115650072666,
+        11010,
+        3,
+        19200,
+        1483
+      ],
+      "resumed": [
+        144115674804625,
+        10240,
+        3,
+        19200,
+        67
+      ],
+      "exited": [
+        144115741088333,
+        11010,
+        3,
+        19200,
+        1483
+      ],
+      "exit": 0,
+      "events": [
+        {
+          "input": "x",
+          "key": {
+            "upArrow": false,
+            "downArrow": false,
+            "leftArrow": false,
+            "rightArrow": false,
+            "pageDown": false,
+            "pageUp": false,
+            "home": false,
+            "end": false,
+            "return": false,
+            "escape": false,
+            "ctrl": false,
+            "shift": false,
+            "tab": false,
+            "backspace": false,
+            "delete": false,
+            "meta": false,
+            "super": false,
+            "hyper": false,
+            "capsLock": false,
+            "numLock": false
+          }
+        },
+        {
+          "input": "z",
+          "key": {
+            "upArrow": false,
+            "downArrow": false,
+            "leftArrow": false,
+            "rightArrow": false,
+            "pageDown": false,
+            "pageUp": false,
+            "home": false,
+            "end": false,
+            "return": false,
+            "escape": false,
+            "ctrl": true,
+            "shift": false,
+            "tab": false,
+            "backspace": false,
+            "delete": false,
+            "meta": false,
+            "super": false,
+            "hyper": false,
+            "capsLock": false,
+            "numLock": false
+          }
+        },
+        {
+          "input": "",
+          "key": {
+            "upArrow": false,
+            "downArrow": false,
+            "leftArrow": false,
+            "rightArrow": false,
+            "pageDown": false,
+            "pageUp": false,
+            "home": false,
+            "end": false,
+            "return": false,
+            "escape": true,
+            "ctrl": false,
+            "shift": false,
+            "tab": false,
+            "backspace": false,
+            "delete": false,
+            "meta": false,
+            "super": false,
+            "hyper": false,
+            "capsLock": false,
+            "numLock": false
+          }
+        }
+      ],
+      "next": "4e4558540a",
+      "owner": 0,
+      "stderr": "1b5b3f323568",
+      "closed": true
+    }
+  ],
+  "removed": true
+}

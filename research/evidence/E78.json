@@ -1,0 +1,785 @@
+{
+  "question": "Q06.1",
+  "method": "M06.5",
+  "utc": "2026-12-15T22:09:28.139011+00:00",
+  "package": "0.15.0",
+  "sha256": "6682c10d63f838a4c5d2493c1e43385ad4df14b89887c4df0ba70f21b9bbd94c",
+  "node": "v26.15.0",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "recorder": "711b9352e4dd6918f98549a55a3b6583dd8cc16c69caea9d681ad0b914febdd6",
+  "caller": "1db287bdaaeb43b6f1624db2a57f921bbbb14c129033f31d53dcafdad26c602d",
+  "result": [
+    {
+      "trial": "disabled",
+      "initial": {
+        "mode": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "revised": {
+        "mode": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "resumed": {
+        "mode": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "failed": false,
+      "output": [
+        {
+          "stage": "first",
+          "hex": "1b5b485245414459"
+        },
+        {
+          "stage": "close",
+          "hex": "1b5b323b3148494e505554"
+        }
+      ],
+      "events": [
+        {
+          "text": "x"
+        },
+        {
+          "paste": "a\u001b[?2004;1$yb"
+        },
+        {
+          "text": "y"
+        }
+      ],
+      "results": [
+        {
+          "kind": "skipped",
+          "reason": "open-frame",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        },
+        {
+          "kind": "skipped",
+          "reason": "unpaired",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        },
+        {
+          "kind": "skipped",
+          "reason": "unpaired",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        },
+        {
+          "kind": "skipped",
+          "reason": "unpaired",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        }
+      ],
+      "count": 0,
+      "timers": 0,
+      "active": false,
+      "pending": 0,
+      "bytes": "781b5b3230307e611b5b3f323030343b312479621b5b3230317e79",
+      "timeline": [
+        [
+          "frame",
+          0,
+          "READY"
+        ],
+        [
+          "close",
+          0
+        ],
+        [
+          "receive",
+          0,
+          "781b5b3230307e611b5b3f323030343b312479621b5b3230317e"
+        ],
+        [
+          "receive",
+          8,
+          "79"
+        ]
+      ]
+    },
+    {
+      "trial": "prompt",
+      "initial": {
+        "mode": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "revised": {
+        "mode": {
+          "kind": "pair",
+          "operation": "paste.enable",
+          "finally": "paste.disable"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "resumed": {
+        "mode": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "failed": false,
+      "output": [
+        {
+          "stage": "first",
+          "hex": "1b5b485245414459"
+        },
+        {
+          "stage": "close",
+          "hex": "1b5b323b3148494e505554"
+        },
+        {
+          "stage": "enter",
+          "hex": "1b5b3f3230303468"
+        },
+        {
+          "stage": "redraw",
+          "hex": "1b5b323b31485041535445"
+        },
+        {
+          "stage": "release",
+          "hex": "1b5b3f323030346c"
+        }
+      ],
+      "events": [
+        {
+          "text": "x"
+        },
+        {
+          "paste": "a\u001b[?2004;1$yb"
+        },
+        {
+          "text": "y"
+        }
+      ],
+      "results": [
+        {
+          "kind": "skipped",
+          "reason": "open-frame",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        },
+        {
+          "kind": "cancelled",
+          "key": "mode/2004",
+          "possibleLateReply": true
+        },
+        {
+          "kind": "reply",
+          "reply": {
+            "kind": "mode",
+            "mode": 2004,
+            "status": "reset"
+          },
+          "timing": {
+            "sentAt": 0,
+            "receivedAt": 8
+          },
+          "origin": "ordered",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        },
+        {
+          "kind": "reply",
+          "reply": {
+            "kind": "mode",
+            "mode": 2004,
+            "status": "reset"
+          },
+          "timing": {
+            "sentAt": 0,
+            "receivedAt": 8
+          },
+          "origin": "ordered",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        }
+      ],
+      "count": 1,
+      "timers": 0,
+      "active": false,
+      "pending": 0,
+      "bytes": "781b5b3230307e611b5b3f323030343b312479621b5b3230317e79",
+      "timeline": [
+        [
+          "frame",
+          0,
+          "READY"
+        ],
+        [
+          "close",
+          0
+        ],
+        [
+          "send",
+          0,
+          "1b5b3f323030342470"
+        ],
+        [
+          "receive",
+          0,
+          "781b5b3230307e611b5b3f323030343b312479621b5b3230317e"
+        ],
+        [
+          "receive",
+          8,
+          "1b5b3f323030343b322479"
+        ],
+        [
+          "receive",
+          8,
+          "79"
+        ],
+        [
+          "enter",
+          "paste.enable"
+        ],
+        [
+          "redraw",
+          "PASTE"
+        ],
+        [
+          "release",
+          "paste.disable"
+        ]
+      ]
+    },
+    {
+      "trial": "late",
+      "initial": {
+        "mode": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "revised": {
+        "mode": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "resumed": {
+        "mode": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "failed": false,
+      "output": [
+        {
+          "stage": "first",
+          "hex": "1b5b485245414459"
+        },
+        {
+          "stage": "close",
+          "hex": "1b5b323b3148494e505554"
+        }
+      ],
+      "events": [
+        {
+          "text": "x"
+        },
+        {
+          "paste": "a\u001b[?2004;1$yb"
+        },
+        {
+          "unhandled": "\u001b[?2004;2$y"
+        },
+        {
+          "text": "y"
+        }
+      ],
+      "results": [
+        {
+          "kind": "skipped",
+          "reason": "open-frame",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        },
+        {
+          "kind": "cancelled",
+          "key": "mode/2004",
+          "possibleLateReply": true
+        },
+        {
+          "kind": "timeout",
+          "key": "mode/2004",
+          "possibleLateReply": true
+        },
+        {
+          "kind": "timeout",
+          "key": "mode/2004",
+          "possibleLateReply": true
+        }
+      ],
+      "count": 1,
+      "timers": 0,
+      "active": false,
+      "pending": 0,
+      "bytes": "781b5b3230307e611b5b3f323030343b312479621b5b3230317e1b5b3f323030343b32247979",
+      "timeline": [
+        [
+          "frame",
+          0,
+          "READY"
+        ],
+        [
+          "close",
+          0
+        ],
+        [
+          "send",
+          0,
+          "1b5b3f323030342470"
+        ],
+        [
+          "receive",
+          0,
+          "781b5b3230307e611b5b3f323030343b312479621b5b3230317e"
+        ],
+        [
+          "receive",
+          205,
+          "1b5b3f323030343b322479"
+        ],
+        [
+          "receive",
+          205,
+          "79"
+        ]
+      ]
+    },
+    {
+      "trial": "error",
+      "initial": {
+        "mode": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "revised": {
+        "mode": {
+          "kind": "pair",
+          "operation": "paste.enable",
+          "finally": "paste.disable"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "resumed": {
+        "mode": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "depth": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "style": {
+          "kind": "fallback",
+          "text": "underline.single",
+          "cause": "support.missing"
+        },
+        "lineColour": {
+          "kind": "use",
+          "encoding": "underline.colour"
+        },
+        "identity": "0.11.0"
+      },
+      "failed": true,
+      "output": [
+        {
+          "stage": "first",
+          "hex": "1b5b485245414459"
+        },
+        {
+          "stage": "close",
+          "hex": "1b5b323b3148494e505554"
+        },
+        {
+          "stage": "enter",
+          "hex": "1b5b3f3230303468"
+        },
+        {
+          "stage": "release",
+          "hex": "1b5b3f323030346c"
+        }
+      ],
+      "events": [
+        {
+          "text": "x"
+        },
+        {
+          "paste": "a\u001b[?2004;1$yb"
+        },
+        {
+          "text": "y"
+        }
+      ],
+      "results": [
+        {
+          "kind": "skipped",
+          "reason": "open-frame",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        },
+        {
+          "kind": "cancelled",
+          "key": "mode/2004",
+          "possibleLateReply": true
+        },
+        {
+          "kind": "reply",
+          "reply": {
+            "kind": "mode",
+            "mode": 2004,
+            "status": "reset"
+          },
+          "timing": {
+            "sentAt": 0,
+            "receivedAt": 8
+          },
+          "origin": "ordered",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        },
+        {
+          "kind": "reply",
+          "reply": {
+            "kind": "mode",
+            "mode": 2004,
+            "status": "reset"
+          },
+          "timing": {
+            "sentAt": 0,
+            "receivedAt": 8
+          },
+          "origin": "ordered",
+          "key": "mode/2004",
+          "possibleLateReply": false
+        }
+      ],
+      "count": 1,
+      "timers": 0,
+      "active": false,
+      "pending": 0,
+      "bytes": "781b5b3230307e611b5b3f323030343b312479621b5b3230317e79",
+      "timeline": [
+        [
+          "frame",
+          0,
+          "READY"
+        ],
+        [
+          "close",
+          0
+        ],
+        [
+          "send",
+          0,
+          "1b5b3f323030342470"
+        ],
+        [
+          "receive",
+          0,
+          "781b5b3230307e611b5b3f323030343b312479621b5b3230317e"
+        ],
+        [
+          "receive",
+          8,
+          "1b5b3f323030343b322479"
+        ],
+        [
+          "receive",
+          8,
+          "79"
+        ],
+        [
+          "enter",
+          "paste.enable"
+        ],
+        [
+          "release",
+          "paste.disable"
+        ]
+      ]
+    }
+  ],
+  "diagnostics": "",
+  "exit": 0,
+  "observer": "4f34b70820c7af4e566950a200a2fefb741b6d16dadf1278e54fbf9efcd79fcd",
+  "engine": "6.0.0",
+  "screens": [
+    [
+      {
+        "paste": false,
+        "rows": [
+          "READY",
+          ""
+        ]
+      },
+      {
+        "paste": false,
+        "rows": [
+          "READY",
+          "INPUT"
+        ]
+      }
+    ],
+    [
+      {
+        "paste": false,
+        "rows": [
+          "READY",
+          ""
+        ]
+      },
+      {
+        "paste": false,
+        "rows": [
+          "READY",
+          "INPUT"
+        ]
+      },
+      {
+        "paste": true,
+        "rows": [
+          "READY",
+          "INPUT"
+        ]
+      },
+      {
+        "paste": true,
+        "rows": [
+          "READY",
+          "PASTE"
+        ]
+      },
+      {
+        "paste": false,
+        "rows": [
+          "READY",
+          "PASTE"
+        ]
+      }
+    ],
+    [
+      {
+        "paste": false,
+        "rows": [
+          "READY",
+          ""
+        ]
+      },
+      {
+        "paste": false,
+        "rows": [
+          "READY",
+          "INPUT"
+        ]
+      }
+    ],
+    [
+      {
+        "paste": false,
+        "rows": [
+          "READY",
+          ""
+        ]
+      },
+      {
+        "paste": false,
+        "rows": [
+          "READY",
+          "INPUT"
+        ]
+      },
+      {
+        "paste": true,
+        "rows": [
+          "READY",
+          "INPUT"
+        ]
+      },
+      {
+        "paste": false,
+        "rows": [
+          "READY",
+          "INPUT"
+        ]
+      }
+    ]
+  ]
+}

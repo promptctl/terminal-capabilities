@@ -1,0 +1,1536 @@
+{
+  "question": "Q11.1",
+  "method": "M11.3",
+  "utc": "2026-12-15T21:51:33Z",
+  "recorder": "2d79489a0bc1381a393a9781cd5534d020bdfa70a5545b253cca7598878a58ca",
+  "python": "3.15.3",
+  "limit": 16,
+  "trials": [
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "allow",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 10417
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "deny-read",
+      "permissions": {
+        "read": false,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 5334
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "deny-write",
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 2834
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "unavailable",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1708
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "filter",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1083
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "withhold",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1625
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "over",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 17,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1291
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "allow",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "seed"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 3584
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "deny-read",
+      "permissions": {
+        "read": false,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "empty"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 2833
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "deny-write",
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "seed"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 2125
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "unavailable",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "empty"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1750
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "filter",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 833
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "withhold",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1166
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "empty",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "empty"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1583
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "cancel",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [],
+      "late": 1,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1417
+    },
+    {
+      "protocol": 52,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "unpaired",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "missing",
+      "attempted": false,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1042
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "write",
+      "condition": "allow",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1625
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "write",
+      "condition": "deny-read",
+      "permissions": {
+        "read": false,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1166
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "write",
+      "condition": "deny-write",
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1167
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "write",
+      "condition": "unavailable",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1291
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "write",
+      "condition": "filter",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 792
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "write",
+      "condition": "withhold",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1209
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "write",
+      "condition": "over",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 17,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1125
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "write",
+      "condition": "zellij-primary",
+      "permissions": {
+        "read": false,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1125
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "read",
+      "condition": "allow",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "seed"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1708
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "read",
+      "condition": "deny-read",
+      "permissions": {
+        "read": false,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "empty"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1417
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "read",
+      "condition": "deny-write",
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "seed"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1584
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "read",
+      "condition": "unavailable",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "empty"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1458
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "read",
+      "condition": "filter",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 708
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "read",
+      "condition": "withhold",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1083
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "read",
+      "condition": "empty",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "empty"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1459
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "read",
+      "condition": "cancel",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [],
+      "late": 1,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1208
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "read",
+      "condition": "unpaired",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "missing",
+      "attempted": false,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 833
+    },
+    {
+      "protocol": 52,
+      "target": "primary",
+      "operation": "read",
+      "condition": "zellij-primary",
+      "permissions": {
+        "read": false,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "empty"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1500
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "allow",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "DONE"
+      ],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 5875
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "deny-read",
+      "permissions": {
+        "read": false,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "DONE"
+      ],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 3333
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "deny-write",
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "EPERM"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1667
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "unavailable",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "ENOSYS"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1459
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "filter",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 875
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "withhold",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1917
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "write",
+      "condition": "over",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 17,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "EFBIG"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1667
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "allow",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 3,
+      "statuses": [
+        "OK",
+        "seed",
+        "DONE"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 3667
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "deny-read",
+      "permissions": {
+        "read": false,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "EPERM"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1375
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "deny-write",
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 3,
+      "statuses": [
+        "OK",
+        "seed",
+        "DONE"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 2833
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "unavailable",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "ENOSYS"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1459
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "filter",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 750
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "withhold",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 3,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1750
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "empty",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 3,
+      "statuses": [
+        "OK",
+        "empty",
+        "DONE"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 2583
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "cancel",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 3,
+      "statuses": [],
+      "late": 3,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1708
+    },
+    {
+      "protocol": 5522,
+      "target": "clipboard",
+      "operation": "read",
+      "condition": "unpaired",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "missing",
+      "attempted": false,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 834
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "write",
+      "condition": "allow",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "DONE"
+      ],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 2000
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "write",
+      "condition": "deny-read",
+      "permissions": {
+        "read": false,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "DONE"
+      ],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1542
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "write",
+      "condition": "deny-write",
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "EPERM"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1208
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "write",
+      "condition": "unavailable",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "ENOSYS"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1250
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "write",
+      "condition": "filter",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 750
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "write",
+      "condition": "withhold",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 16,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [],
+      "late": 0,
+      "changed": true,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1417
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "write",
+      "condition": "over",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": 17,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "EFBIG"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1667
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "read",
+      "condition": "allow",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 3,
+      "statuses": [
+        "OK",
+        "seed",
+        "DONE"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 2291
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "read",
+      "condition": "deny-read",
+      "permissions": {
+        "read": false,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "EPERM"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1208
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "read",
+      "condition": "deny-write",
+      "permissions": {
+        "read": true,
+        "write": false
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 3,
+      "statuses": [
+        "OK",
+        "seed",
+        "DONE"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 3417
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "read",
+      "condition": "unavailable",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 1,
+      "statuses": [
+        "ENOSYS"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1333
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "read",
+      "condition": "filter",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 792
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "read",
+      "condition": "withhold",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 3,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1792
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "read",
+      "condition": "empty",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 3,
+      "statuses": [
+        "OK",
+        "empty",
+        "DONE"
+      ],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 2416
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "read",
+      "condition": "cancel",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "paired",
+      "attempted": true,
+      "generated": 3,
+      "statuses": [],
+      "late": 3,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 1584
+    },
+    {
+      "protocol": 5522,
+      "target": "primary",
+      "operation": "read",
+      "condition": "unpaired",
+      "permissions": {
+        "read": true,
+        "write": true
+      },
+      "payload": null,
+      "route": "missing",
+      "attempted": false,
+      "generated": 0,
+      "statuses": [],
+      "late": 0,
+      "changed": false,
+      "other_unchanged": true,
+      "forwarded": true,
+      "listeners": 0,
+      "cleared": true,
+      "ns": 750
+    }
+  ]
+}

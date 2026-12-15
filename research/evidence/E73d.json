@@ -1,0 +1,687 @@
+{
+  "question": "Q10.1",
+  "method": "M10.3d",
+  "utc": "2026-12-15T21:51:40.289402+00:00",
+  "recorder_sha256": "0f03c7bb5a885d3fe4b281f21067e69b6bf12670cfedf9cfcf0e5b835d2da537",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.13.15",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "direct": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1004360958
+        },
+        "blank": {
+          "sent": "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d",
+          "missing_ns": [],
+          "kitty": {
+            "dimensions": [
+              1522,
+              842
+            ],
+            "elapsed_ns": 131750250,
+            "stripe": [
+              1,
+              1,
+              19,
+              35
+            ],
+            "reference": [
+              0,
+              240,
+              32
+            ],
+            "box": null,
+            "pixels": 0,
+            "marker": [
+              17,
+              34,
+              51
+            ]
+          },
+          "quartz": {
+            "dimensions": [
+              1522,
+              906
+            ],
+            "elapsed_ns": 349668875,
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "box": null,
+            "pixels": 0,
+            "marker": [
+              21,
+              34,
+              50
+            ]
+          },
+          "size": [
+            80,
+            24
+          ],
+          "lines": [],
+          "observed_ns": 371368750
+        },
+        "normal": {
+          "query": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b373b31485b74696c655d1b5b333b35481b5f47693d37322c733d312c763d312c613d712c743d642c663d32343b414141411b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5f47693d37323b4f4b1b5c1b5b333b3552",
+            "end_ns": 455462500,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 580019750,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 622397750,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [
+              [
+                7,
+                "[tile]"
+              ]
+            ],
+            "observed_ns": 643477125
+          },
+          "placed": {
+            "sent": "1b5f47613d542c663d32342c733d382c763d382c693d37332c633d342c723d322c743d643b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c1b5b383b31481b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5f47693d37333b4f4b1b5c1b5b383b3152",
+            "end_ns": 455051167,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 566975834,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": [
+                77,
+                71,
+                153,
+                141
+              ],
+              "pixels": 5296,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 601029125,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": [
+                77,
+                135,
+                153,
+                205
+              ],
+              "pixels": 5280,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [
+              [
+                7,
+                "[tile]"
+              ]
+            ],
+            "observed_ns": 621805750
+          },
+          "scrolled": {
+            "sent": "1b5b531b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b383b31481b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5b383b3152",
+            "end_ns": 453304334,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 565133375,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": [
+                77,
+                36,
+                153,
+                106
+              ],
+              "pixels": 5296,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 603863542,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": [
+                77,
+                100,
+                153,
+                170
+              ],
+              "pixels": 5280,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [
+              [
+                6,
+                "[tile]"
+              ]
+            ],
+            "observed_ns": 625725917
+          },
+          "deleted": {
+            "sent": "1b5f47613d642c643d492c693d37331b5c41465445521b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b383b3652",
+            "end_ns": 453297042,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 563903916,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 603804416,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [
+              [
+                6,
+                "[tile]"
+              ],
+              [
+                8,
+                "AFTER"
+              ]
+            ],
+            "observed_ns": 624267166
+          }
+        },
+        "quiet": {
+          "query": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b373b31485b74696c655d1b5b333b35481b5f47693d37322c733d312c763d312c613d712c743d642c663d32342c713d323b414141411b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5b333b3552",
+            "end_ns": 455075500,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 565463792,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 604508083,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [
+              [
+                7,
+                "[tile]"
+              ]
+            ],
+            "observed_ns": 626478000
+          },
+          "placed": {
+            "sent": "1b5f47613d542c663d32342c733d382c763d382c693d37332c633d342c723d322c743d642c713d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c1b5b383b31481b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b383b3152",
+            "end_ns": 453086541,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 563412417,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": [
+                77,
+                71,
+                153,
+                141
+              ],
+              "pixels": 5296,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 601397334,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": [
+                77,
+                135,
+                153,
+                205
+              ],
+              "pixels": 5280,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [
+              [
+                7,
+                "[tile]"
+              ]
+            ],
+            "observed_ns": 620977042
+          },
+          "scrolled": {
+            "sent": "1b5b531b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b383b31481b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5b383b3152",
+            "end_ns": 453793542,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 564649375,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": [
+                77,
+                36,
+                153,
+                106
+              ],
+              "pixels": 5296,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 604031875,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": [
+                77,
+                100,
+                153,
+                170
+              ],
+              "pixels": 5280,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [
+              [
+                6,
+                "[tile]"
+              ]
+            ],
+            "observed_ns": 626374875
+          },
+          "deleted": {
+            "sent": "1b5f47613d642c643d492c693d37331b5c41465445521b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b383b3652",
+            "end_ns": 454046792,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 564681125,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 607697875,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [
+              [
+                6,
+                "[tile]"
+              ],
+              [
+                8,
+                "AFTER"
+              ]
+            ],
+            "observed_ns": 627844334
+          }
+        },
+        "restored": true
+      },
+      "removed": true
+    }
+  },
+  "tmux": "tmux 3.8a"
+}

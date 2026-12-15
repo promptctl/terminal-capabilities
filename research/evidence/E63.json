@@ -1,0 +1,2334 @@
+{
+  "question": "Q17.1",
+  "method": "M17.4",
+  "utc": "2026-12-15T20:57:20.768Z",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.59",
+  "system": "27.3.0",
+  "engine": "6.0.0",
+  "recorder": "07259026d588a21ab3da7a275f0b41f866e10a8eb05e7c68e79ecf62043bac37",
+  "lock": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1",
+  "runs": [
+    {
+      "variant": {
+        "focus": true,
+        "paste": true,
+        "withhold": true,
+        "cancel": true
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004h\u001b[?2004h",
+            "data": "\u001b[O",
+            "ms": 19.69999998807907,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 20.099999994039536,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 20.19999998807907,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 21.69999998807907,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "",
+            "data": "",
+            "ms": 21.69999998807907,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 21.799999982118607,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 21.799999982118607,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 21.799999982118607,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 22.299999982118607,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "cancel",
+            "sent": "",
+            "data": "",
+            "ms": 22.5,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 22.5,
+            "modes": [
+              true,
+              true
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": true,
+        "paste": true,
+        "withhold": true,
+        "cancel": false
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004h\u001b[?2004h",
+            "data": "\u001b[O",
+            "ms": 20.799999982118607,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 21.19999998807907,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 21.19999998807907,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 22.599999994039536,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "",
+            "data": "",
+            "ms": 22.599999994039536,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 22.599999994039536,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 22.69999998807907,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 22.799999982118607,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 23.19999998807907,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "exit",
+            "sent": "",
+            "data": "",
+            "ms": 23.19999998807907,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 23.19999998807907,
+            "modes": [
+              true,
+              true
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": true,
+        "paste": true,
+        "withhold": false,
+        "cancel": true
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004h\u001b[?2004h",
+            "data": "\u001b[O",
+            "ms": 18.69999998807907,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 19.299999982118607,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?1004;1$y"
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 19.400000005960464,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?2004;1$y"
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 20.799999982118607,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "",
+            "data": "",
+            "ms": 20.900000005960464,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 20.900000005960464,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 20.900000005960464,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?1004;1$y"
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 21.099999994039536,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?2004;1$y"
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 21.599999994039536,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "cancel",
+            "sent": "",
+            "data": "",
+            "ms": 21.799999982118607,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 21.799999982118607,
+            "modes": [
+              true,
+              true
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": true,
+        "paste": true,
+        "withhold": false,
+        "cancel": false
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004h\u001b[?2004h",
+            "data": "\u001b[O",
+            "ms": 19.5,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 19.899999976158142,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?1004;1$y"
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 19.899999976158142,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?2004;1$y"
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 21,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "",
+            "data": "",
+            "ms": 21.099999994039536,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 21.099999994039536,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 21.19999998807907,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?1004;1$y"
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 21.299999982118607,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?2004;1$y"
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 21.69999998807907,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "exit",
+            "sent": "",
+            "data": "",
+            "ms": 21.69999998807907,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 21.69999998807907,
+            "modes": [
+              true,
+              true
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": true,
+        "paste": false,
+        "withhold": true,
+        "cancel": true
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004h\u001b[?2004l",
+            "data": "\u001b[O",
+            "ms": 18.5,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 19,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 19,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "a\u001b[?2004;1$yb",
+            "ms": 20.5,
+            "modes": [
+              true,
+              false
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[Oa\u001b[?2004;1$yb",
+            "suppressed": "a\u001b[?2004;1$yb"
+          },
+          {
+            "phase": "suspend",
+            "sent": "",
+            "data": "",
+            "ms": 20.5,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 20.5,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 20.599999994039536,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 20.69999998807907,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "a\u001b[?2004;1$yb",
+            "ms": 21.30000001192093,
+            "modes": [
+              true,
+              false
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[Oa\u001b[?2004;1$yb",
+            "suppressed": "a\u001b[?2004;1$yb"
+          },
+          {
+            "phase": "cancel",
+            "sent": "",
+            "data": "",
+            "ms": 21.5,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 21.5,
+            "modes": [
+              true,
+              false
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": true,
+        "paste": false,
+        "withhold": true,
+        "cancel": false
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004h\u001b[?2004l",
+            "data": "\u001b[O",
+            "ms": 18.400000005960464,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 18.80000001192093,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 18.80000001192093,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "a\u001b[?2004;1$yb",
+            "ms": 20.200000017881393,
+            "modes": [
+              true,
+              false
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[Oa\u001b[?2004;1$yb",
+            "suppressed": "a\u001b[?2004;1$yb"
+          },
+          {
+            "phase": "suspend",
+            "sent": "",
+            "data": "",
+            "ms": 20.200000017881393,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 20.200000017881393,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 20.30000001192093,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 20.5,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "a\u001b[?2004;1$yb",
+            "ms": 21.200000017881393,
+            "modes": [
+              true,
+              false
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[Oa\u001b[?2004;1$yb",
+            "suppressed": "a\u001b[?2004;1$yb"
+          },
+          {
+            "phase": "exit",
+            "sent": "",
+            "data": "",
+            "ms": 21.200000017881393,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 21.200000017881393,
+            "modes": [
+              true,
+              false
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": true,
+        "paste": false,
+        "withhold": false,
+        "cancel": true
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004h\u001b[?2004l",
+            "data": "\u001b[O",
+            "ms": 18.80000001192093,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 19.099999994039536,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?1004;1$y"
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 19.099999994039536,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?2004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?2004h",
+            "data": "",
+            "ms": 19.099999994039536,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 20.5,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "\u001b[?2004l",
+            "data": "",
+            "ms": 20.5,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 20.599999994039536,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 20.599999994039536,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?1004;1$y"
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 21,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?2004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?2004h",
+            "data": "",
+            "ms": 21.099999994039536,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 21.400000005960464,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "cancel",
+            "sent": "\u001b[?2004l",
+            "data": "",
+            "ms": 21.700000017881393,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 21.700000017881393,
+            "modes": [
+              true,
+              false
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": true,
+        "paste": false,
+        "withhold": false,
+        "cancel": false
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004h\u001b[?2004l",
+            "data": "\u001b[O",
+            "ms": 18.599999994039536,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 19,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?1004;1$y"
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 19,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?2004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?2004h",
+            "data": "",
+            "ms": 19,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 20.19999998807907,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "\u001b[?2004l",
+            "data": "",
+            "ms": 20.19999998807907,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 20.299999982118607,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;1$y",
+            "ms": 20.399999976158142,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?1004;1$y"
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 20.5,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?2004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?2004h",
+            "data": "",
+            "ms": 20.5,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 20.899999976158142,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "exit",
+            "sent": "\u001b[?2004l",
+            "data": "",
+            "ms": 21,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 21,
+            "modes": [
+              true,
+              false
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": false,
+        "paste": true,
+        "withhold": true,
+        "cancel": true
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004l\u001b[?2004h",
+            "data": "",
+            "ms": 20.19999998807907,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 20.69999998807907,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 20.69999998807907,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 22.19999998807907,
+            "modes": [
+              false,
+              true
+            ],
+            "focusBytes": "",
+            "forwarded": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "",
+            "data": "",
+            "ms": 22.19999998807907,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 22.299999982118607,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 22.299999982118607,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 22.5,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 22.900000005960464,
+            "modes": [
+              false,
+              true
+            ],
+            "focusBytes": "",
+            "forwarded": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "cancel",
+            "sent": "",
+            "data": "",
+            "ms": 23.099999994039536,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 23.099999994039536,
+            "modes": [
+              false,
+              true
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": false,
+        "paste": true,
+        "withhold": true,
+        "cancel": false
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004l\u001b[?2004h",
+            "data": "",
+            "ms": 19.599999994039536,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 20,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 20.099999994039536,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 21.900000005960464,
+            "modes": [
+              false,
+              true
+            ],
+            "focusBytes": "",
+            "forwarded": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "",
+            "data": "",
+            "ms": 21.900000005960464,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 22,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 22,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 22.099999994039536,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 22.69999998807907,
+            "modes": [
+              false,
+              true
+            ],
+            "focusBytes": "",
+            "forwarded": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "exit",
+            "sent": "",
+            "data": "",
+            "ms": 22.69999998807907,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 22.69999998807907,
+            "modes": [
+              false,
+              true
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": false,
+        "paste": true,
+        "withhold": false,
+        "cancel": true
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004l\u001b[?2004h",
+            "data": "",
+            "ms": 19.19999998807907,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 19.5,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": "\u001b[?1004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?1004h",
+            "data": "\u001b[O",
+            "ms": 19.599999994039536,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 19.799999982118607,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?2004;1$y"
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 21.099999994039536,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "\u001b[?1004l",
+            "data": "",
+            "ms": 21.19999998807907,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 21.19999998807907,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 21.19999998807907,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": "\u001b[?1004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?1004h",
+            "data": "\u001b[O",
+            "ms": 21.400000005960464,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 21.400000005960464,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?2004;1$y"
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 21.799999982118607,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "cancel",
+            "sent": "\u001b[?1004l",
+            "data": "",
+            "ms": 22.099999994039536,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 22.099999994039536,
+            "modes": [
+              false,
+              true
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": false,
+        "paste": true,
+        "withhold": false,
+        "cancel": false
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004l\u001b[?2004h",
+            "data": "",
+            "ms": 20,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 20.5,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": "\u001b[?1004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?1004h",
+            "data": "\u001b[O",
+            "ms": 20.5,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 20.5,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?2004;1$y"
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 21.799999982118607,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "\u001b[?1004l",
+            "data": "",
+            "ms": 21.899999976158142,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 21.899999976158142,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 22,
+            "modes": [
+              false,
+              true
+            ],
+            "answer": "\u001b[?1004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?1004h",
+            "data": "\u001b[O",
+            "ms": 22.099999994039536,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;1$y",
+            "ms": 22.099999994039536,
+            "modes": [
+              true,
+              true
+            ],
+            "answer": "\u001b[?2004;1$y"
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 22.5,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "exit",
+            "sent": "\u001b[?1004l",
+            "data": "",
+            "ms": 22.5,
+            "modes": [
+              false,
+              true
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "\u001b[200~next\u001b[201~",
+            "ms": 22.5,
+            "modes": [
+              false,
+              true
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": false,
+        "paste": false,
+        "withhold": true,
+        "cancel": true
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004l\u001b[?2004l",
+            "data": "",
+            "ms": 19,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 19.400000005960464,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 19.5,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "a\u001b[?2004;1$yb",
+            "ms": 21,
+            "modes": [
+              false,
+              false
+            ],
+            "focusBytes": "",
+            "forwarded": "a\u001b[?2004;1$yb",
+            "suppressed": "a\u001b[?2004;1$yb"
+          },
+          {
+            "phase": "suspend",
+            "sent": "",
+            "data": "",
+            "ms": 21,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 21,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 21.099999994039536,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 21.30000001192093,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "a\u001b[?2004;1$yb",
+            "ms": 21.69999998807907,
+            "modes": [
+              false,
+              false
+            ],
+            "focusBytes": "",
+            "forwarded": "a\u001b[?2004;1$yb",
+            "suppressed": "a\u001b[?2004;1$yb"
+          },
+          {
+            "phase": "cancel",
+            "sent": "",
+            "data": "",
+            "ms": 21.900000005960464,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 21.900000005960464,
+            "modes": [
+              false,
+              false
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": false,
+        "paste": false,
+        "withhold": true,
+        "cancel": false
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004l\u001b[?2004l",
+            "data": "",
+            "ms": 18.799999982118607,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 19.299999982118607,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 19.399999976158142,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "a\u001b[?2004;1$yb",
+            "ms": 20.69999998807907,
+            "modes": [
+              false,
+              false
+            ],
+            "focusBytes": "",
+            "forwarded": "a\u001b[?2004;1$yb",
+            "suppressed": "a\u001b[?2004;1$yb"
+          },
+          {
+            "phase": "suspend",
+            "sent": "",
+            "data": "",
+            "ms": 20.69999998807907,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 20.799999982118607,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 20.899999976158142,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 20.899999976158142,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": ""
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "a\u001b[?2004;1$yb",
+            "ms": 21.299999982118607,
+            "modes": [
+              false,
+              false
+            ],
+            "focusBytes": "",
+            "forwarded": "a\u001b[?2004;1$yb",
+            "suppressed": "a\u001b[?2004;1$yb"
+          },
+          {
+            "phase": "exit",
+            "sent": "",
+            "data": "",
+            "ms": 21.299999982118607,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 21.399999976158142,
+            "modes": [
+              false,
+              false
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": false,
+        "paste": false,
+        "withhold": false,
+        "cancel": true
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004l\u001b[?2004l",
+            "data": "",
+            "ms": 17.599999994039536,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 18,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": "\u001b[?1004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?1004h",
+            "data": "\u001b[O",
+            "ms": 18.19999998807907,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 18.19999998807907,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?2004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?2004h",
+            "data": "",
+            "ms": 18.19999998807907,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 19.400000005960464,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "\u001b[?2004l\u001b[?1004l",
+            "data": "",
+            "ms": 19.5,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 19.5,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 19.5,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": "\u001b[?1004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?1004h",
+            "data": "\u001b[O",
+            "ms": 19.599999994039536,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 24.900000005960464,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?2004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?2004h",
+            "data": "",
+            "ms": 30,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 30.69999998807907,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "cancel",
+            "sent": "\u001b[?2004l\u001b[?1004l",
+            "data": "",
+            "ms": 31.099999994039536,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 31.099999994039536,
+            "modes": [
+              false,
+              false
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    },
+    {
+      "variant": {
+        "focus": false,
+        "paste": false,
+        "withhold": false,
+        "cancel": false
+      },
+      "result": {
+        "log": [
+          {
+            "phase": "parent",
+            "sent": "\u001b[?1004l\u001b[?2004l",
+            "data": "",
+            "ms": 19,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 19.200000017881393,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": "\u001b[?1004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?1004h",
+            "data": "\u001b[O",
+            "ms": 19.5,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 19.5,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?2004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?2004h",
+            "data": "",
+            "ms": 19.5,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 20.700000017881393,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "suspend",
+            "sent": "\u001b[?2004l\u001b[?1004l",
+            "data": "",
+            "ms": 20.700000017881393,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 20.700000017881393,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?1004$p",
+            "data": "\u001b[?1004;2$y",
+            "ms": 20.80000001192093,
+            "modes": [
+              false,
+              false
+            ],
+            "answer": "\u001b[?1004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?1004h",
+            "data": "\u001b[O",
+            "ms": 20.900000005960464,
+            "modes": [
+              true,
+              false
+            ]
+          },
+          {
+            "phase": "query",
+            "sent": "\u001b[?2004$p",
+            "data": "\u001b[?2004;2$y",
+            "ms": 26.400000005960464,
+            "modes": [
+              true,
+              false
+            ],
+            "answer": "\u001b[?2004;2$y"
+          },
+          {
+            "phase": "acquire",
+            "sent": "\u001b[?2004h",
+            "data": "",
+            "ms": 31.200000017881393,
+            "modes": [
+              true,
+              true
+            ]
+          },
+          {
+            "phase": "events",
+            "sent": "",
+            "data": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "ms": 31.80000001192093,
+            "modes": [
+              true,
+              true
+            ],
+            "focusBytes": "\u001b[I\u001b[O",
+            "forwarded": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+            "suppressed": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~"
+          },
+          {
+            "phase": "exit",
+            "sent": "\u001b[?2004l\u001b[?1004l",
+            "data": "",
+            "ms": 31.900000005960464,
+            "modes": [
+              false,
+              false
+            ]
+          },
+          {
+            "phase": "next",
+            "sent": "",
+            "data": "next",
+            "ms": 31.900000005960464,
+            "modes": [
+              false,
+              false
+            ]
+          }
+        ],
+        "disposed": true
+      },
+      "errors": [],
+      "closed": true
+    }
+  ],
+  "disconnected": true
+}

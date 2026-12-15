@@ -3,8 +3,14 @@ type Advertisement = Named & Readonly<
   | {status: 'present' | 'refused'}
   | {status: 'value'; valueHex: string}
 >
+const windows = {pixels: 14, cellPixels: 16, cells: 18} as const
+export type WindowMeasure = keyof typeof windows
+type WindowQuery = Readonly<{kind: 'window'; measure: WindowMeasure}>
+type WindowReport = WindowQuery & Readonly<{width: number; height: number}>
+function windowMeasure(value: WindowMeasure) { return typeof value === 'string' && Object.hasOwn(windows, value) }
 export type Query =
   | Named
+  | WindowQuery
   | Readonly<{kind: 'version' | 'attributes' | 'keyboard' | 'cursor'}>
   | Readonly<{kind: 'mode'; mode: number}>
   | Readonly<{kind: 'colour'; selector: 10 | 11}>
@@ -13,6 +19,7 @@ export type Query =
 export const statuses = ['unrecognised', 'set', 'reset', 'permanent-set', 'permanent-reset'] as const
 export type Reply =
   | Advertisement
+  | WindowReport
   | Readonly<{kind: 'version'; identity: string}>
   | Readonly<{kind: 'attributes'; codes: readonly number[]}>
   | Readonly<{kind: 'keyboard'; flags: number}>
@@ -23,6 +30,15 @@ export type Reply =
 
 // [LAW:one-source-of-truth] Both input adapters use the same per-candidate budget registered in B3.
 export const frameLimit = 512
+
+// [LAW:single-enforcer] Retain zero pixel reports as received. They supply no usable extent.
+export function copyWindow({measure, width, height}: WindowReport): WindowReport | undefined {
+  if (windowMeasure(measure) && [width, height].every(n =>
+    Number.isSafeInteger(n) && (measure === 'cells' ? n > 0 : n >= 0))) {
+    return Object.freeze({kind: 'window', measure, width, height})
+  }
+  return
+}
 
 // [LAW:single-enforcer] Budget the echoed name in the reply, including DCS, status, +r and ST.
 function named(name: string) {
@@ -47,6 +63,9 @@ export function copyCapability({name, status, valueHex}: {
 // [LAW:single-enforcer] The selector that identifies interest also defines which claims can collide.
 export function replyKey(query: Query): string {
   switch (query.kind) {
+    case 'window':
+      if (windowMeasure(query.measure)) return 'window/' + query.measure
+      break
     case 'capability':
       if (named(query.name)) return 'capability/' + query.name
       break
@@ -70,6 +89,11 @@ export function replyKey(query: Query): string {
 export function parseReply(frame: Uint8Array): Reply | undefined {
   if (frame.length > frameLimit || frame[0] !== 27) return
   const text = String.fromCharCode(...frame)
+  const report = /^\x1b\[(\d);(\d{1,5});(\d{1,5})t$/.exec(text)
+  if (report) {
+    const measure = (Object.keys(windows) as WindowMeasure[]).find(key => windows[key] === 10 + Number(report[1]))
+    return measure && copyWindow({kind: 'window', measure, height: +report[2]!, width: +report[3]!})
+  }
   const capability = /^\x1bP([01])\+r((?:[\da-fA-F]{2})+)(?:=(.*))?\x1b\\$/.exec(text)
   if (capability) {
     const echo = capability[2]!, valueHex = capability[3]
@@ -116,6 +140,7 @@ export function queryBytes(query: Query): Uint8Array {
   replyKey(query)
   function encode() {
     switch (query.kind) {
+      case 'window': return '\x1b[' + windows[query.measure] + 't'
       case 'capability': return '\x1bP+q' + Array.from(query.name, c => c.charCodeAt(0).toString(16)).join('') + '\x1b\\'
       case 'attributes': return '\x1b[c'
       case 'version': return '\x1b[>0q'
