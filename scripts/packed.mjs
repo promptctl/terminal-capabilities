@@ -36,11 +36,10 @@ try {
   const expected = [...modules.keys()].flatMap(name => [name, name.replace(/\.js$/, '.d.ts')])
   assert.deepEqual(readdirSync(join(lib, 'dist')).sort(), expected.sort())
 
-  const consumer = "import * as library from 'terminal-capabilities'\nvoid library\n"
-  writeFileSync(join(root, 'consumer.mts'), consumer)
+  writeFileSync(join(root, 'consumer.mts'), readFileSync('test/consumer.mts'))
   node(root, resolve('node_modules/typescript/bin/tsc'), '--module', 'NodeNext', '--lib', 'ES2022',
-    '--strict', '--noEmit', 'consumer.mts')
-  assert.equal(node(root, '--input-type=module', '--eval', consumer), '')
+    '--strict', '--exactOptionalPropertyTypes', 'consumer.mts')
+  assert.equal(node(root, 'consumer.mjs'), '')
   const chrome = await browserCheck(modules)
   console.log(JSON.stringify({version: pkg.version, node: process.version, chrome, sha256, modules: [...modules.keys()]}))
 } finally {
