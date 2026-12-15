@@ -154,3 +154,14 @@ if (planAppearance(input, 'cursor.shape').action.kind !== 'skip' ||
     planLifecycle(input, {protocol: 633, owner: 'ordinary', emitter: 'unknown'}).marks.action.kind !== 'skip') {
   throw Error('Unsupported host effects')
 }
+
+import {planPreview, planClipboard, tmuxClipboard, clipboardOutcome, keyEventStrategy, planMouse} from 'terminal-capabilities'
+const keyPlan = keyEventStrategy({scope: {provider: 'widget', version: '1', route: 'direct',
+  screen: 'main', attachmentGeneration: '1'}, preference: ['csi-u'], fallback: 'legacy', observations: []})
+if (keyPlan.choose('escape', 'press').outcome !== 'unmeasured' ||
+    planMouse(attached, {mode: 1000, encoding: 'sgr', coordinates: 'cell'}).action.kind !== 'preserve' ||
+    planPreview(input, [{operation: 'image.sixel', largestFrame: 94, limit: 128}]).action.kind !== 'text' ||
+    planClipboard(input, {protocol: 52, selection: 'primary', direction: 'read', channel: 'unknown'}).action.kind !== 'skip' ||
+    tmuxClipboard('external', true) !== 'blocked' || clipboardOutcome('empty-frame') !== 'ambiguous') {
+  throw Error('Unexpected host action')
+}

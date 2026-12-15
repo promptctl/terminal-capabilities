@@ -92,3 +92,8 @@ test('injected controls cannot establish support, and measurements are isolated 
     preference: ['kitty-events'], fallback: 'legacy'})
   assert.equal(pane.choose('ctrl+c', 'press').outcome, 'unmeasured')
 })
+
+test('JSON strings cannot establish wire delivery', () => {
+  assert.throws(() => keyEventStrategy({scope, observations:[observation({wireReceived:'false', dispatched:'false'})],
+    preference:['kitty-events'], fallback:'legacy'}), TypeError)
+})

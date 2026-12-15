@@ -246,3 +246,38 @@ planLifecycle(input, {protocol: 633, owner: 'ordinary', emitter: 'sole'}).marks.
 Supply `progress-only` only when the host confirms the current recipient handles progress without alerts. A collision calls for ordinary text where safe. For temporary appearance changes supply `{scope, operation}` as the third argument only when holding the original value for that recipient. The caller restores it in cleanup, or pairs push and pop for a supported stack. Keep title, decorations, text cursor and pointer separate. Reset can discard a custom setting.
 
 BEL, OSC 9, 99 and 777 need their own support and permission, including any required OS approval. Bind the plan to one recipient. For action reports and programmatic dismissal use 99 with an application-owned identifier. Declare `notice.action` and a paired return path for activation, `notice.close` for dismissal. Only a shell or its integration can own command marks. Supply an exit status only when observed. Directory disclosure requires a separate `shell.cwd` grant. The planners generate no events. See [the host comparisons](research/implementation/C6.md).
+
+## Keep a keyboard fallback
+
+Use `keyEventStrategy({scope, observations, preference, fallback: 'legacy'})` with a provider, version, route, screen and attachment generation. Ask `choose('ctrl+c', 'release')` separately from press and repeat. Only a matching event observed on the wire and at the application callback qualifies. Synthetic host input keeps its label. Injected bytes can test the application parser.
+
+`planMouse(session.snapshot(), {mode: 1002, encoding: 'sgr', coordinates: 'cell'})` reports tracking, event coverage, coordinate units and keyboard access independently. Check the actual recipient after a pane conversion, resize or client change. Keep the keyboard action for a reserved or uncertain gesture. Never disable a mode inherited from the parent.
+
+## Choose a preview and keep private data local
+
+```js
+import {capture, planPreview, planClipboard, tmuxClipboard, clipboardOutcome} from 'terminal-capabilities'
+
+const scope = {target: 'build', recipient: 'preview', generation: 1}
+const operation = 'image.iterm.multipart'
+const fact = {scope, operation, when: 'before', source: 'host'}
+const input = capture({scope, output: {kind: 'tty'}, observations: [
+  {...fact, kind: 'permission', value: 'allow'},
+  {...fact, kind: 'support', value: true},
+  {...fact, operation: 'image.iterm.cells', kind: 'support', value: true}
+]})
+const preview = planPreview(input, [
+  {operation: 'image.iterm.single', sizing: 'cells', largestFrame: 266, limit: 128},
+  {operation, sizing: 'cells', largestFrame: 81, limit: 128}
+])
+preview.action // {kind: 'preview', operation: 'image.iterm.multipart', index: 1}
+
+tmuxClipboard('external', true) // 'blocked' for an application's OSC 52 write
+planClipboard(input, {protocol: 52, direction: 'write', selection: 'clipboard',
+  bytes: 16, limit: 32}).action.kind // 'skip' without a clipboard grant
+clipboardOutcome('empty-frame') // 'ambiguous'
+```
+
+List preview candidates in caller preference order. Count the largest complete encoded string at the limiting hop. Declare support for the actual effect on that path. A Sixel advertisement alone is insufficient. Request `scrolling: true` when needed. Kitty requires placement, and a file or shared-memory candidate requires both an explicit grant and a resolvable reference at the receiver. Add required operations such as `requires: ['image.kitty.delete']`. Inline previews cannot request a download. The caller handles rendering, fallback and cleanup. See [display observations](research/implementation/C5.md).
+
+For clipboard requests scope support and permission to the exact operation, for example `clipboard.52.primary.write` or `clipboard.5522.clipboard.read`. Supply an effective payload limit in bytes after accounting for framing and relay constraints. Use `tmuxClipboard` as a layer's handling declaration for application OSC 52 writes. Its optional third argument takes the measured outer envelope size and forwarding policy for an explicitly wrapped route. A paired return channel is required for reads. Pass only a matched result class to `clipboardOutcome`. Only an independent observation can verify the provider changed. No planner reads a selection or takes its content. See [private controls](research/implementation/C7.md).

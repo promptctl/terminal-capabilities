@@ -27,7 +27,8 @@ async function load(guarded) {
     }
     const {check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
-      planProgress, planAttention, planAppearance, planLifecycle} = await import('/index.js')
+      planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
+      keyEventStrategy, planMouse} = await import('/index.js')
     const panel = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}, handlers: {hyperlink: 'v2'}})
     if (panel.widget.columns !== 80 || panel.backend.columns !== 64 ||
@@ -40,6 +41,13 @@ async function load(guarded) {
         planAttention(described.input, {protocol: 9, recipients: 1}).action.kind !== 'skip' ||
         planLifecycle(described.input, {protocol: 133, owner: 'ordinary', emitter: 'sole'}).cwd.action.kind !== 'skip') {
       throw Error('Unsupported widget effects')
+    }
+    const unknownKeys = keyEventStrategy({scope: {provider: 'browser', version: '1', route: 'direct',
+      screen: 'main', attachmentGeneration: '1'}, observations: [], preference: ['csi-u'], fallback: 'legacy'})
+    if (unknownKeys.choose('ctrl+c', 'press').kind !== 'fallback' ||
+        planPreview(described.input, [{operation:'image.sixel', largestFrame:94, limit:128}]).action.kind !== 'text' ||
+        planClipboard(described.input, {selection:'primary', protocol:52, direction:'read', channel:'paired'}).action.kind !== 'skip') {
+      throw Error('Unsupported transfer or input')
     }
     const widths = widthStrategy({grid: {id: 'widget', columns: 80, rows: 21}, row: 1,
       provider: 'cell', version: '1', unicode: null, source: 'supplied', observations: []})
@@ -89,6 +97,7 @@ async function load(guarded) {
     const installed = live.snapshot()
     if (readGeometry(installed).supplied.writer.cells.columns !== 40 ||
         planScreen(installed.input, 'screen.alternate').action.kind !== 'fallback' ||
+        planMouse(installed, {mode:1000,encoding:'sgr',coordinates:'cell'}).action.kind !== 'preserve' ||
         planMode(installed, 2004).action.cause !== 'mode.set') throw Error('Grid or inherited state')
     live.close()
     const scope = {target: 'widget', recipient: 'display', generation: 0}

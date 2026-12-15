@@ -51,3 +51,10 @@ export {planPreview} from './preview.js'
 export type {Preview} from './preview.js'
 export {planClipboard, tmuxClipboard, clipboardOutcome} from './clipboard.js'
 export type {ClipboardRequest, SelectionResponse} from './clipboard.js'
+
+export {keyEventStrategy} from './key-events.js'
+export type {KeyEventEncoding, KeyEventPhase, KeyEventSource, KeyEventScope, KeyEventObservation,
+  KeyEventSelection, KeyEventStrategyOptions} from './key-events.js'
+
+export {planMouse} from './mouse.js'
+export type {MouseMode, MouseEncoding, MouseCoordinates, MouseRequest} from './mouse.js'
