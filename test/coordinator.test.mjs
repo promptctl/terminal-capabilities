@@ -242,3 +242,32 @@ test('The default 200 ms boundary holds even before a delayed scheduler callback
     h.clean()
   }
 })
+
+test('The same DA1 and timeout require independent order and responder evidence', async () => {
+  const {interpretKeyboard} = await import('terminal-capabilities')
+  const h = fixture(true)
+  const pending = h.coordinator.probe(keyboard)
+  const marker = h.coordinator.probe({kind: 'attributes'})
+  h.send(Buffer.from('\x1b[?1;2c'))
+  h.advance(200)
+  const proof = {result: await marker, responder: 'same', keyboardWrite: 'complete', pathOrder: 'keyboard-before-da1'}
+  const outcome = await pending
+  assert.equal(interpretKeyboard(outcome, proof).kind, 'absent-before-fence')
+  for (const change of [{pathOrder: 'unknown'}, {pathOrder: 'reordered'}, {responder: 'unknown'}, {keyboardWrite: 'unknown'}]) {
+    assert.equal(interpretKeyboard(outcome, {...proof, ...change}).kind, 'unknown')
+  }
+  h.clean()
+
+  const owner = fixture(true)
+  const flags = owner.coordinator.probe(keyboard)
+  const barrier = owner.coordinator.probe({kind: 'attributes'})
+  const paste = Buffer.from('x\x1b[200~\x1b[?0u\x1b[201~y')
+  owner.send(Buffer.from('\x1b[?1;2c'))
+  owner.send(paste)
+  owner.advance(150)
+  owner.send(Buffer.from('\x1b[?3u'))
+  assert.deepEqual(interpretKeyboard(await flags, {...proof, pathOrder: 'reordered', result: await barrier}),
+    {kind: 'flags', flags: 3, origin: 'ordered', timing: {sentAt: 0, receivedAt: 150}})
+  assert.deepEqual(owner.received(), paste)
+  owner.clean()
+})
