@@ -76,6 +76,8 @@ jobs:
         if: always()
         with:
           name: windows
-          path: ${{ runner.temp }}/observations/E2[45].json
+          path: |
+            ${{ runner.temp }}/observations/E2[45].json
+            ${{ runner.temp }}/observations/*.png
           if-no-files-found: error
           retention-days: 5
