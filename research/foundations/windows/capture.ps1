@@ -14,6 +14,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $nativeSource = Join-Path $PSScriptRoot 'native_host.cs'
+$nativeChildSource = Join-Path $PSScriptRoot 'native_child.cs'
 Add-Type -Path $nativeSource
 
 function Write-JsonFile([string]$Path, [object]$Value) {
@@ -24,7 +25,7 @@ function Write-JsonFile([string]$Path, [object]$Value) {
 
 if ($ConsoleChild) {
     try { $result = [NativeHost]::CaptureCurrentConsole($ConsoleOutput) }
-    catch { $result = @{ case = 'windows-new-console'; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name; cleanup = @{ status = 'failed' } } }
+    catch { $result = @{ case = 'windows-new-console'; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name; inner_failure_type = if ($_.Exception.InnerException) { $_.Exception.InnerException.GetType().Name } else { $null }; cleanup = @{ status = 'failed' } } }
     Write-JsonFile -Path $ConsoleOutput -Value $result
     if ($result.status -eq 'observed' -and $result.cleanup.status -eq 'completed') { exit 0 }
     exit 1
@@ -32,7 +33,7 @@ if ($ConsoleChild) {
 
 if ($WindowsConPtyChild) {
     try { $result = [NativeHost]::CaptureWindowsConPtyChild($ReadyFile) }
-    catch { $result = @{ case = 'windows-child-conpty'; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name; cleanup = @{ status = 'failed' } } }
+    catch { $result = @{ case = 'windows-child-conpty'; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name; inner_failure_type = if ($_.Exception.InnerException) { $_.Exception.InnerException.GetType().Name } else { $null }; cleanup = @{ status = 'failed' } } }
     Write-JsonFile -Path $ChildOutput -Value $result
     if ($result.status -eq 'observed' -and $result.cleanup.status -eq 'completed') { exit 0 }
     exit 1
@@ -71,6 +72,8 @@ $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $wslExe = Join-Path $env:WINDIR 'System32\wsl.exe'
 $pwshExe = Join-Path $PSHOME 'pwsh.exe'
 $probePath = Join-Path $repoRoot 'research\foundations\linux\probe.py'
+$cscPath = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$nativeChildExe = Join-Path $stagingDirectory 'windows-native-child.exe'
 
 function Get-Sha256([string]$Path) {
     if (-not [System.IO.File]::Exists($Path)) { return $null }
@@ -338,7 +341,13 @@ function Invoke-WslFrontendCase([string]$CaseName, [string]$AppName, [string]$Ex
 
 $scriptHash = Get-Sha256 $PSCommandPath
 $nativeHash = Get-Sha256 $nativeSource
+$nativeChildHash = Get-Sha256 $nativeChildSource
 $probeHash = Get-Sha256 $probePath
+$compilerVersion = if (Test-Path -LiteralPath $cscPath) { [System.Diagnostics.FileVersionInfo]::GetVersionInfo($cscPath).FileVersion } else { $null }
+$compileResult = if ($compilerVersion) {
+    New-ProcessResult $cscPath @('/nologo', '/target:exe', "/out:$nativeChildExe", '/reference:System.Web.Extensions.dll', $nativeChildSource) 30000
+} else { @{ status = 'failed_setup'; exit_code = $null } }
+$nativeChildReady = $compileResult.status -eq 'completed' -and $compileResult.exit_code -eq 0 -and (Test-Path -LiteralPath $nativeChildExe)
 $windowsRecord = [ordered]@{
     evidence = 'E24'
     question = 'Q13.1'
@@ -351,7 +360,8 @@ $windowsRecord = [ordered]@{
         powershell = $PSVersionTable.PSVersion.ToString()
         architecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
     }
-    collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; linux_probe_py = $probeHash }
+    collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; native_child_cs = $nativeChildHash; linux_probe_py = $probeHash }
+    native_child_compiler = @{ status = if ($nativeChildReady) { 'observed' } else { 'failed_setup' }; version = $compilerVersion; exit_code = $compileResult.exit_code }
     environment_markers_present = Get-HostMarkerPresence
     runner_handles = [NativeHost]::ObserveProcessHandles()
     direct_console = @{ status = 'not_attempted' }
@@ -369,19 +379,20 @@ $windowsRecord = [ordered]@{
 
 try {
     $directOutput = Join-Path $stagingDirectory 'direct-console-child.json'
-    $windowsRecord.direct_console.launch = [NativeHost]::RunNewConsoleChild($pwshExe, $PSCommandPath, $directOutput)
+    if (-not $nativeChildReady) { throw 'native_child_compile_failed' }
+    $windowsRecord.direct_console.launch = [NativeHost]::RunNewConsoleChild($nativeChildExe, @('--case', 'windows-new-console', '--output', $directOutput), $repoRoot, 20000)
     $windowsRecord.direct_console.child = Get-JsonFile $directOutput
-    $windowsRecord.direct_console.status = if ($windowsRecord.direct_console.launch.status -eq 'observed' -and $windowsRecord.direct_console.child) { 'observed' } else { 'failed_setup' }
+    $windowsRecord.direct_console.status = if ($windowsRecord.direct_console.launch.status -eq 'observed' -and $windowsRecord.direct_console.child -and $windowsRecord.direct_console.child.status -eq 'observed' -and $windowsRecord.direct_console.child.cleanup.status -eq 'completed') { 'observed' } else { 'failed_setup' }
 
     $windowsRecord.redirected_pipes = Run-PipeControl
 
     $nativeConPtyOutput = Join-Path $stagingDirectory 'windows-conpty-child.json'
-    $windowsArgs = @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath,
-        '-WindowsConPtyChild', '-ChildOutput', $nativeConPtyOutput)
+    $windowsArgs = @('--case', 'windows-child-conpty', '--output', $nativeConPtyOutput)
     $windowsRecord.conpty = @{ host_harness = 'promptctl-conpty-synthetic-host/1'; child = $null; host = $null; status = 'failed_setup' }
-    $windowsRecord.conpty.host = [NativeHost]::RunConPty($pwshExe, $windowsArgs, $repoRoot, 30000)
+    if (-not $nativeChildReady) { throw 'native_child_compile_failed' }
+    $windowsRecord.conpty.host = [NativeHost]::RunConPty($nativeChildExe, $windowsArgs, $repoRoot, 30000)
     $windowsRecord.conpty.child = Get-JsonFile $nativeConPtyOutput
-    if ($windowsRecord.conpty.host.status -eq 'observed' -and $windowsRecord.conpty.child) { $windowsRecord.conpty.status = 'observed' }
+    if ($windowsRecord.conpty.host.status -eq 'observed' -and $windowsRecord.conpty.child -and $windowsRecord.conpty.child.status -eq 'observed' -and $windowsRecord.conpty.child.cleanup.status -eq 'completed') { $windowsRecord.conpty.status = 'observed' }
 } catch {
     $windowsRecord.collector_failure = $_.Exception.GetType().Name
 }
@@ -397,7 +408,7 @@ $wslRecord = [ordered]@{
     schema = 'promptctl-wsl-evidence/1'
     utc = [DateTime]::UtcNow.ToString('o')
     source_versions = @{ windows = $windowsRecord.source_versions.windows; runner_image = $windowsRecord.source_versions.runner_image }
-    collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; linux_probe_py = $probeHash }
+    collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; native_child_cs = $nativeChildHash; linux_probe_py = $probeHash }
     wsl = @{ status = 'not_attempted'; version = 'not_observed'; distro = 'not_observed'; generation = 'not_observed'; ubuntu_release = 'not_observed'; install_source = 'not_observed'; install_digest_sha256 = $null }
     comparison = @{ same_probe_bytes = $false; same_cli = $false; native_ubuntu_case = 'ubuntu24-gnome-terminal-direct'; paired_native_reference = 'not_available' }
     host_harness = @{ status = 'not_attempted' }
@@ -413,14 +424,15 @@ $wslRecord = [ordered]@{
 
 $distroName = 'C8StudyUbuntu24'
 $distroLocation = Join-Path $resolvedOutput 'wsl-distro'
-$distroInstalled = $false
+$distroMayExist = $false
 $wslStage = 'wsl_executable_check'
 try {
     if (-not (Test-Path -LiteralPath $wslExe)) { throw 'wsl_executable_unavailable' }
     $wslStage = 'wsl_version'
     $versionResult = New-ProcessResult $wslExe @('--version') 20000
     if ($versionResult.status -ne 'completed' -or $versionResult.exit_code -ne 0) { throw 'wsl_version_unavailable' }
-    $wslRecord.wsl.version = (($versionResult.stdout -split "`r?`n" | Where-Object { $_ -match '^(WSL version|Kernel version|WSLg version):' }) -join '; ')
+    $versionText = $versionResult.stdout + "`n" + $versionResult.stderr
+    $wslRecord.wsl.version = (($versionText -split "`r?`n" | Where-Object { $_ -match '^\s*(WSL|Kernel|WSLg|MSRDC) version:' } | ForEach-Object { $_.Trim() }) -join '; ')
     $wslStage = 'wsl_status'
     $statusResult = New-ProcessResult $wslExe @('--status') 20000
     $wslRecord.wsl.status_output = if ($statusResult.status -eq 'completed' -and $statusResult.exit_code -eq 0) { 'observed' } else { $statusResult.status }
@@ -429,27 +441,46 @@ try {
     if ($listResult.status -ne 'completed' -or $listResult.exit_code -ne 0) { throw 'wsl_list_failed' }
     $existing = @($listResult.stdout -replace "`0", '' -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ })
     if ($existing -contains $distroName) { throw 'isolated_distro_name_conflict' }
+    $distroMayExist = $true
     [System.IO.Directory]::CreateDirectory($distroLocation) | Out-Null
-    $rootfsName = 'ubuntu-noble-wsl-amd64-24.04lts.rootfs.tar.gz'
-    $rootfsBase = 'https://cloud-images.ubuntu.com/wsl/releases/noble/current/'
+    $rootfsName = 'ubuntu-24.04.5-wsl-amd64.wsl'
+    $rootfsBase = 'https://releases.ubuntu.com/24.04.5/'
     $rootfsPath = Join-Path $resolvedOutput $rootfsName
+    $wslRecord.wsl.install_source = $rootfsBase + $rootfsName
+    $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+    if (-not $curl) { throw 'wsl_curl_unavailable' }
     $wslStage = 'rootfs_checksum_download'
-    $checksumText = (Invoke-WebRequest -Uri ($rootfsBase + 'SHA256SUMS') -TimeoutSec 60).Content
+    $checksumDownload = New-ProcessResult $curl.Source @('-fLsS', '--retry', '2', '--connect-timeout', '20', '--max-time', '90', ($rootfsBase + 'SHA256SUMS')) 120000
+    if ($checksumDownload.status -ne 'completed' -or $checksumDownload.exit_code -ne 0) {
+        $wslRecord.wsl.failure_code = 'checksum_http_or_transport_failure'
+        $wslRecord.wsl.download_exit_code = $checksumDownload.exit_code
+        throw 'wsl_checksum_download_failed'
+    }
+    $checksumText = $checksumDownload.stdout
     $checksumLine = ($checksumText -split "`r?`n" | Where-Object { $_ -match [regex]::Escape($rootfsName) } | Select-Object -First 1)
     $checksumPattern = '^([0-9a-fA-F]{64})\s+\*?' + [regex]::Escape($rootfsName) + '$'
     if ($checksumLine -notmatch $checksumPattern) { throw 'wsl_rootfs_checksum_entry_missing' }
     $expectedRootfsHash = $Matches[1].ToLowerInvariant()
     $wslStage = 'rootfs_download'
-    Invoke-WebRequest -Uri ($rootfsBase + $rootfsName) -OutFile $rootfsPath -TimeoutSec 300
+    $rootfsDownload = New-ProcessResult $curl.Source @('-fLsS', '--retry', '2', '--connect-timeout', '20', '--max-time', '300', '-o', $rootfsPath, ($rootfsBase + $rootfsName)) 360000
+    if ($rootfsDownload.status -ne 'completed' -or $rootfsDownload.exit_code -ne 0) {
+        $wslRecord.wsl.failure_code = 'rootfs_http_or_transport_failure'
+        $wslRecord.wsl.download_exit_code = $rootfsDownload.exit_code
+        throw 'wsl_rootfs_download_failed'
+    }
     $actualRootfsHash = Get-Sha256 $rootfsPath
     if ($actualRootfsHash -ne $expectedRootfsHash) { throw 'wsl_rootfs_checksum_mismatch' }
     $wslRecord.wsl.install_source = $rootfsBase + $rootfsName
     $wslRecord.wsl.install_digest_sha256 = $actualRootfsHash
     $wslStage = 'distribution_import'
-    $installArgs = @('--import', $distroName, $distroLocation, $rootfsPath, '--version', '2')
+    $installArgs = @('--install', '--from-file', $rootfsPath, '--name', $distroName, '--location', $distroLocation, '--no-launch', '--version', '2')
     $install = New-ProcessResult $wslExe $installArgs 300000
-    if ($install.status -ne 'completed' -or $install.exit_code -ne 0) { throw 'wsl_distribution_install_failed' }
-    $distroInstalled = $true
+    if ($install.status -ne 'completed' -or $install.exit_code -ne 0) {
+        $wslRecord.wsl.failure_code = 'wsl_install_from_file_failed'
+        $wslRecord.wsl.install_exit_code = $install.exit_code
+        throw 'wsl_distribution_install_failed'
+    }
+    $distroMayExist = $true
     Remove-Item -LiteralPath $rootfsPath -Force
     $wslRecord.wsl.distro = $distroName
     $wslRecord.wsl.generation = 'verify_pending'
@@ -494,14 +525,25 @@ try {
     if ($_.Exception.Message -match '^wsl_[a-z0-9_]+$') { $wslRecord.wsl.failure_code = $_.Exception.Message }
     $wslRecord.wsl.status = if ($wslRecord.wsl.status -eq 'not_attempted') { 'failed_setup' } else { 'invalid_control' }
 } finally {
-    if ($distroInstalled) {
-        $unregister = New-ProcessResult $wslExe @('--unregister', $distroName) 60000
-        $wslRecord.cleanup.isolated_distro_unregistered = $unregister.status -eq 'completed' -and $unregister.exit_code -eq 0
+    if ($distroMayExist) {
+        $cleanupList = New-ProcessResult $wslExe @('--list', '--quiet') 20000
+        $cleanupNames = @($cleanupList.stdout -replace "`0", '' -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+        if ($cleanupList.status -eq 'completed' -and $cleanupList.exit_code -eq 0 -and $cleanupNames -contains $distroName) {
+            $unregister = New-ProcessResult $wslExe @('--unregister', $distroName) 60000
+            $wslRecord.cleanup.isolated_distro_unregistered = $unregister.status -eq 'completed' -and $unregister.exit_code -eq 0
+            if ($wslRecord.cleanup.isolated_distro_unregistered -and (Test-Path -LiteralPath $distroLocation)) {
+                Remove-Item -LiteralPath $distroLocation -Recurse -Force
+            }
+        } elseif ($cleanupList.status -eq 'completed' -and $cleanupList.exit_code -eq 0) {
+            $wslRecord.cleanup.isolated_distro_unregistered = $true
+        }
         $wslRecord.cleanup.status = if ($wslRecord.cleanup.isolated_distro_unregistered) { 'completed' } else { 'failed' }
     } else {
         $wslRecord.cleanup.status = if ($wslRecord.wsl.status -eq 'observed') { 'completed' } else { 'not_applicable' }
     }
-    $unverifiedArchive = Join-Path $resolvedOutput 'ubuntu-noble-wsl-amd64-24.04lts.rootfs.tar.gz'
+    $harnessCleanupStatus = if ($wslRecord.host_harness.Contains('result') -and $wslRecord.host_harness.result) { $wslRecord.host_harness.result.cleanup.status } else { 'not_applicable' }
+    $wslRecord.cleanup.collector_owned_processes_closed = $harnessCleanupStatus -in @('completed', 'not_applicable')
+    $unverifiedArchive = Join-Path $resolvedOutput 'ubuntu-24.04.5-wsl-amd64.wsl'
     if (Test-Path -LiteralPath $unverifiedArchive) { Remove-Item -LiteralPath $unverifiedArchive -Force }
 }
 

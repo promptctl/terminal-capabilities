@@ -569,27 +569,38 @@ public static class NativeHost
         return new Dictionary<string, object> { ["status"] = closed ? "observed" : "failed_setup", ["window_found"] = true };
     }
 
-    public static Dictionary<string, object> RunNewConsoleChild(string application, string script, string outputFile)
+    public static Dictionary<string, object> RunNewConsoleChild(string application, string[] arguments, string cwd, int timeoutMs)
     {
-        var result = new Dictionary<string, object> { ["status"] = "failed_setup", ["exit_code"] = null };
-        string args = "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File " + Quote(script) + " -ConsoleChild -ConsoleOutput " + Quote(outputFile);
-        var command = new StringBuilder(Quote(application) + " " + args);
+        var result = new Dictionary<string, object> { ["status"] = "failed_setup", ["exit_code"] = null, ["cleanup"] = "not_started" };
+        var quotedArguments = new List<string>();
+        foreach (string argument in arguments) quotedArguments.Add(Quote(argument));
+        var command = new StringBuilder(Quote(application) + " " + String.Join(" ", quotedArguments));
         var startup = new STARTUPINFO { cb = Marshal.SizeOf(typeof(STARTUPINFO)) };
         PROCESS_INFORMATION process = new PROCESS_INFORMATION();
         IntPtr env = EnvironmentBlock();
         try {
             bool created = CreateProcessSimpleW(application, command, IntPtr.Zero, IntPtr.Zero, false,
-                CREATE_NEW_CONSOLE | CREATE_UNICODE_ENVIRONMENT, env, Path.GetDirectoryName(script), ref startup, out process);
+                CREATE_NEW_CONSOLE | CREATE_UNICODE_ENVIRONMENT, env, cwd, ref startup, out process);
             if (!created) { result["error_code"] = Marshal.GetLastWin32Error(); return result; }
-            uint waited = WaitForSingleObject(process.hProcess, 20000);
-            if (waited == WAIT_TIMEOUT) { result["status"] = "timeout"; return result; }
+            uint waited = WaitForSingleObject(process.hProcess, (uint)timeoutMs);
+            if (waited == WAIT_TIMEOUT) {
+                bool terminated = TerminateProcess(process.hProcess, 124);
+                WaitForSingleObject(process.hProcess, 5000);
+                result["status"] = "timeout";
+                result["cleanup"] = terminated ? "completed" : "failed";
+                return result;
+            }
             uint code;
             bool gotCode = GetExitCodeProcess(process.hProcess, out code);
             result["status"] = gotCode && code == 0 ? "observed" : "failed_setup";
             result["exit_code"] = gotCode ? (object)code : null;
-            CloseHandle(process.hThread); CloseHandle(process.hProcess);
+            result["cleanup"] = "completed";
             return result;
-        } finally { Marshal.FreeHGlobal(env); }
+        } finally {
+            if (process.hThread != IntPtr.Zero) CloseHandle(process.hThread);
+            if (process.hProcess != IntPtr.Zero) CloseHandle(process.hProcess);
+            Marshal.FreeHGlobal(env);
+        }
     }
 
     static IntPtr AttributeList(IntPtr pseudoConsole)
