@@ -65,6 +65,24 @@ def measure(root, route, row):
     for name, request in CHECKS.items():
         row["queries"][name] = query(request)
     output(PATCH)
+    if route == "direct" and (root / "wezterm.lua").is_file():
+        output(b"\x1b[?1006h\x1b[?1000h")
+        (root / "calibrate.ready").touch()
+        raw = bytearray()
+        until = time.monotonic() + 9
+        try:
+            while time.monotonic() < until:
+                if select.select([0], [], [], .08)[0]:
+                    raw.extend(os.read(0, 512))
+                    if len(raw) > 1024:
+                        raise RuntimeError("input limit")
+                elif (root / "calibrate.observed").exists():
+                    break
+        finally:
+            output(b"\x1b[?1000l\x1b[?1006l")
+        if not re.fullmatch(rb"(?:\x1b\[<\d+;\d+;\d+[Mm])*", raw):
+            raise RuntimeError("unexpected input")
+        row["calibration"] = raw.hex()
     (root / (route + ".ready")).touch()
     wait(root / (route + ".observed"), 12)
     output(CSI + b"0m" + CSI + b"7;1H" + b"AFTER")
@@ -114,6 +132,7 @@ def pane(root, binary, row):
     finally:
         os.close(slave)
         os.close(master)
+    row["mouse"] = [m.decode() for m in re.findall(rb"\x1b\[\?10(?:00|02|03|06)[hl]", data)]
     start, end = data.find(b"[\x1b]8;"), data.rfind(b"END")
     if start < 0:
         start = data.find(b"[there]")

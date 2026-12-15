@@ -36,6 +36,13 @@ return {
                      f:write("click\n")
                      f:close()
                      window:perform_action(wezterm.action.OpenLinkAtMouseCursor, pane)
+                   end)},
+                  {event={Up={streak=1,button="Left"}}, mods="SHIFT",
+                   action=wezterm.action_callback(function(window, pane)
+                     local f = assert(io.open(wezterm.config_dir .. "/hits", "a"))
+                     f:write("click\n")
+                     f:close()
+                     window:perform_action(wezterm.action.OpenLinkAtMouseCursor, pane)
                    end)}},
 }
 """
@@ -62,7 +69,7 @@ def screen(pid):
     return image, bounds, win['kCGWindowNumber']
 
 
-def activation(root, pid, row):
+def activation(root, pid, row, route):
     import Quartz as q
     from PIL import ImageChops
     image, bounds, number = screen(pid)
@@ -85,7 +92,8 @@ def activation(root, pid, row):
     row['activated'] = bool(app.activateWithOptions_(AppKit.NSApplicationActivateIgnoringOtherApps))
     time.sleep(.25)
     scale = image.width / bounds["Width"]
-    for label, col, line in [("neighbour", 0, 1), ("label", 3, 1), ("escaped", 3, 2), ("fallback", 8, 3)]:
+    for label, col, line in [("neighbour", 0, 1), ("label", 3, 1), ("right", 6, 1),
+                             ("escaped", 3, 2), ("fallback", 8, 3)]:
         pos = (bounds["X"] + (x + w*(col + .5))/scale, bounds["Y"] + (y + h*(line + .5))/scale)
         # Only click at a known fixture cell in our foreground window.
         previous = q.CGEventGetLocation(q.CGEventCreate(None))
@@ -97,11 +105,13 @@ def activation(root, pid, row):
                 raise RuntimeError(f"lost private window: {front=} {hit=} {error=}")
             click = q.CGEventCreateMouseEvent(None, event, pos, q.kCGMouseButtonLeft)
             q.CGEventSetIntegerValueField(click, q.kCGMouseEventClickState, 1)
+            if route == "tmux":
+                q.CGEventSetFlags(click, q.kCGEventFlagMaskShift)
             q.CGEventPost(q.kCGSessionEventTap, click)
             time.sleep(.08)
         if tuple(q.CGEventGetLocation(q.CGEventCreate(None))) == pos:
             q.CGWarpMouseCursorPosition(previous)
-        time.sleep(.15)
+        time.sleep(.45)
         log = root / "hits"
         hits = log.read_text().splitlines() if log.exists() else []
         if any(uri not in ("click", child.URL.decode()) for uri in hits):
@@ -154,13 +164,14 @@ def launch(app, name, root, result):
     else:
         raise ValueError(name)
     try:
-        for route in ("direct", "tmux"):
+        paths = ("calibrate", "direct", "tmux") if name == "wezterm" else ("direct", "tmux")
+        for route in paths:
             child.wait(root / (route + ".ready"), 10)
             time.sleep(.45)
             if name == "wezterm":
                 surface = result.setdefault("surface", {})[route] = {}
                 try:
-                    activation(root, proc.pid, surface)
+                    activation(root, proc.pid, surface, route)
                 except Exception as exc:
                     surface["failure"] = type(exc).__name__
                     print("screen", repr(exc), file=sys.stderr)
@@ -181,7 +192,7 @@ def launch(app, name, root, result):
 
 
 def main():
-    record = dict(question="Q13.1", method="M13.1", utc=datetime.now(timezone.utc).isoformat(),
+    record = dict(question="Q13.1", method="M13.1b", utc=datetime.now(timezone.utc).isoformat(),
                   recorder_sha256=digest(HERE), child_sha256=digest(child.HERE),
                   system=platform.mac_ver()[0], python=platform.python_version(),
                   build=subprocess.check_output(["sw_vers", "-buildVersion"], text=True).strip(),
