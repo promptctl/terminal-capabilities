@@ -4,7 +4,7 @@ export type Query =
   | Readonly<{kind: 'colour'; selector: 10 | 11}>
   | Readonly<{kind: 'image'; id: number}>
 
-const statuses = ['unrecognised', 'set', 'reset', 'permanent-set', 'permanent-reset'] as const
+export const statuses = ['unrecognised', 'set', 'reset', 'permanent-set', 'permanent-reset'] as const
 export type Reply =
   | Readonly<{kind: 'version'; identity: string}>
   | Readonly<{kind: 'attributes'; codes: readonly number[]}>

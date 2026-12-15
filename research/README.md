@@ -158,3 +158,5 @@ The [package boundary](implementation/A1.md), [scoped observations](implementati
 [Explanation and correction](implementation/A6.md) uses the original observations and private synthetic markers to test which facts are visible in the package's diagnostic output.
 
 [Native paths](implementation/B1.md) compares the same six frames in two terminal engines and checks local consumption separately from display delivery.
+
+[Client planning](implementation/B2.md), [framing](implementation/B3.md) and [input ownership](implementation/B4.md) replay client and keyboard evidence. [Session handoff](implementation/B5.md) adds a combined late-reply comparison. Run `python3 -IB research/implementation/handoff_read.py research/evidence/E40.json` to inspect the next line and echoed bytes independently.

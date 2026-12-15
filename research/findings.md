@@ -213,3 +213,7 @@ The following are method failures. No values from them entered the measured reco
 ## F44
 
 The [second parser replay](evidence/E39.json) reproduced [F02](#f02) and [F03](#f03) on all six E04 rows. With kitty 0.51.1 defaults, only the direct and two hyperlink-enabled paths linked exactly the five label cells. Only the direct and two usstyle-enabled paths kept the curly underline. Screen 4.00.03 produced a single underline and inverse. Ordinary text and the reset survived everywhere. This is a second interpretation of the same captured bytes. E08 alone measured activation in its browser. The uninitialized parser had no direct URI and failed the positive control. See [B1](implementation/B1.md) for reproduction.
+
+## F45
+
+In [M06.2](comparisons.md#q061--m062), the input owner retained both unresolved reply shapes after a renderer timed out and closed. [E40](evidence/E40.json) shows that declining both requests still left the keyboard and device replies ahead of NEXT in the new renderer’s line. Disabling echo hid the master output and preserved the contaminated input. The control without replies delivered only NEXT and LF. A host needs evidence of input ordering even when the display looks clean. This measures scripted post-handoff delivery on Darwin PTYs. It cannot predict when a specific terminal will send either reply. See [B5](implementation/B5.md) for the invalid pilot and reproduction.

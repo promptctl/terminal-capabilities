@@ -37,6 +37,8 @@ type Subscriber = {deadline: number; finish: (result: ProbeResult) => void; clea
 type Exchange = {
   key: string
   phase: 'queued' | 'started'
+  subject: string
+  joinable: boolean
   ordered: boolean
   subscribers: Set<Subscriber>
   cancel?: Cleanup
@@ -69,6 +71,8 @@ export function createCoordinator(host: ProbeHost) {
     if (!live(exchange) || (single && !exchange.subscribers.has(single))) return
     const leaving = single ? [single] : [...exchange.subscribers]
     for (const user of leaving) exchange.subscribers.delete(user)
+    // [LAW:no-ambient-temporal-coupling] A remaining subscriber may still need the pre-invalidation reply.
+    if (decision.kind === 'retired') exchange.joinable = false
     const last = !exchange.subscribers.size
     const possibleLateReply = exchange.phase === 'started' && (decision.kind !== 'reply' || !exchange.ordered)
     if (last) {
@@ -155,7 +159,7 @@ export function createCoordinator(host: ProbeHost) {
     }
   }
 
-  function probe(request: Query, options: ProbeOptions = {}): Promise<ProbeResult> {
+  function probe(request: Query, options: ProbeOptions = {}, interest?: {subject: string; retire?: Cleanup}): Promise<ProbeResult> {
     const query = Object.freeze({...request})
     const key = replyKey(query)
     const {timeoutMs = 200, signal} = options
@@ -170,17 +174,22 @@ export function createCoordinator(host: ProbeHost) {
     if (unresolved.has(key)) return immediate({kind: 'skipped', reason: 'unresolved-reply'})
     const deadline = host.now() + timeoutMs
     const existing = active.get(key)
+    const subject = interest?.subject ?? ''
+    if (existing && (!existing.joinable || existing.subject !== subject)) {
+      return immediate({kind: 'skipped', reason: 'prior-subject'})
+    }
     if (!existing) {
       const reason = obstacle(host.inspect())
       if (reason) return immediate({kind: 'skipped', reason})
     }
-    const exchange: Exchange = existing ?? {key, ordered: false, phase: 'queued', subscribers: new Set()}
+    const exchange: Exchange = existing ?? {key, subject, joinable: true, ordered: false, phase: 'queued', subscribers: new Set()}
     active.set(key, exchange)
     return new Promise<ProbeResult>(finish => {
       const user: Subscriber = {deadline, finish, cleanup: []}
       exchange.subscribers.add(user)
       const abort = () => settle(exchange, {kind: 'cancelled'}, user)
       try {
+        if (interest) interest.retire = () => settle(exchange, {kind: 'retired'}, user)
         if (signal) {
           signal.addEventListener('abort', abort)
           user.cleanup.push(() => signal.removeEventListener('abort', abort))

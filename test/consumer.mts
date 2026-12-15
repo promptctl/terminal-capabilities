@@ -76,3 +76,13 @@ const coordinator = createCoordinator({
 const negotiation = await coordinator.probe({kind: 'keyboard'})
 if (negotiation.kind !== 'reply' || negotiation.reply.kind !== 'keyboard' ||
     negotiation.reply.flags !== 0 || claimFrame) throw Error('Synchronous responder')
+
+import {createSession} from 'terminal-capabilities'
+const session = createSession({...target, path: {hops: [{kind: 'unknown'}], end: 'display'}}, coordinator)
+const before = session.snapshot()
+const update = await session.probe({kind: 'keyboard'})
+if (!update.applied || before.read({kind: 'keyboard'}) ||
+    update.snapshot.read({kind: 'keyboard'}, 1) || !update.snapshot.read({kind: 'keyboard'})) {
+  throw Error('Installed session confused pane and display')
+}
+session.close()
