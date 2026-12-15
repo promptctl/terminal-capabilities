@@ -6,7 +6,7 @@ on:
         description: One collector to run
         type: choice
         required: true
-        options: [linux, composited, console, windows, container]
+        options: [linux, composited, settled, console, windows, container]
 permissions:
   contents: read
 jobs:
@@ -49,7 +49,7 @@ jobs:
           if-no-files-found: error
           retention-days: 5
   desktop:
-    if: inputs.study == 'linux' || inputs.study == 'composited'
+    if: inputs.study == 'linux' || inputs.study == 'composited' || inputs.study == 'settled'
     strategy:
       fail-fast: false
       matrix:
@@ -68,11 +68,15 @@ jobs:
           sudo apt-get install -y --no-install-recommends xvfb xauth xdotool x11-utils imagemagick dbus-x11 dbus-daemon tmux \
             python3-pil python3-gi gir1.2-vte-2.91 fonts-dejavu-core xfonts-base "${apps[@]}"
       - name: Exercise a composited desktop
-        if: inputs.study == 'composited'
+        if: inputs.study == 'composited' || inputs.study == 'settled'
+        env:
+          STUDY: ${{ inputs.study }}
         run: |
           sudo apt-get install -y --no-install-recommends openbox xcompmgr python3-xlib
+          options=()
+          if [[ "$STUDY" == settled ]]; then options+=(--settled); fi
           xvfb-run -a -s '-screen 0 1600x1000x24 -nolisten tcp' dbus-run-session -- \
-            /usr/bin/python3 -IB research/implementation/desktop.py "$RUNNER_TEMP/observations"
+            /usr/bin/python3 -IB research/implementation/desktop.py "$RUNNER_TEMP/observations" "${options[@]}"
       - name: Exercise direct and pane paths
         if: inputs.study == 'linux'
         run: bash research/foundations/linux/run.sh "$RUNNER_TEMP/observations"

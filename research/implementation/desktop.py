@@ -10,6 +10,8 @@ import shlex
 import shutil
 import subprocess
 import sys
+import termios
+import tty
 import tempfile
 import time
 
@@ -85,7 +87,23 @@ def inspect(server, wid, title, row):
         row["sent"] = "78"
 
 
-def trial(server, app, layer, pixels=False):
+def settled_child(case, result, ready):
+    from probe import collect, query
+    # [LAW:verifiable-goals] The same foreground writer observes both intervals, after the original read closes.
+    os.environ["C8_CASE"] = case
+    record = collect(result, case, 5500, ready)
+    before = termios.tcgetattr(0)
+    try:
+        tty.setraw(0, termios.TCSANOW)
+        record["settled"] = dict(foreground=os.getpgrp() == os.tcgetpgrp(0),
+                                 cpr=query(0, "settled", b"\x1b[3;7H\x1b[6n"))
+    finally:
+        termios.tcsetattr(0, termios.TCSANOW, before)
+        record["settled"]["restored"] = termios.tcgetattr(0) == before
+    result.write_text(json.dumps(record))
+
+
+def trial(server, app, layer, pixels=False, settled=False):
     case = app + "-" + layer + ("-pixels" if pixels else "")
     start = time.monotonic_ns()
     row = dict(case=case, app=app, layer=layer)
@@ -95,6 +113,8 @@ def trial(server, app, layer, pixels=False):
         env = dict(os.environ, HOME=folder, XDG_CONFIG_HOME=str(home / "config"), XDG_CACHE_HOME=str(home / "cache"))
         child = [sys.executable, "-I", str(PROBE), "--case", case, "--ready-file", str(ready),
                  "--output", str(result), "--input-wait-ms", "5500"]
+        if settled:
+            child = [sys.executable, "-IB", str(HERE), "--child", case, str(result), str(ready)]
         mux = ["tmux", "-S", str(home / "mux"), "-f", "/dev/null"]
         if layer == "tmux":
             child = [*mux, "new-session", "-s", "desktop", *child]
@@ -134,7 +154,7 @@ def trial(server, app, layer, pixels=False):
     return row
 
 
-def main(directory):
+def main(directory, settled):
     directory.mkdir()
     record = dict(question="Q13.1", method="M13.6", utc=datetime.now(timezone.utc).isoformat(),
                   runner=os.environ["ImageOS"], run=os.environ["GITHUB_RUN_ID"],
@@ -154,7 +174,12 @@ def main(directory):
         applications = [a for a in APPS if shutil.which(a)]
         record["packages"] = {a: command("dpkg-query", "-W", "-f=" + "$" + "{Version}", a)
                               for a in applications + ["tmux", "xvfb", "openbox", "xcompmgr"]}
+        record["settled"] = settled
         for app in applications:
+            if settled:
+                if app in ("gnome-terminal", "kitty", "ptyxis"):
+                    record["trials"].append(trial(server, app, "direct", settled=True))
+                continue
             for layer in ("direct", "tmux"):
                 record["trials"].append(trial(server, app, layer))
             if app == "kitty":
@@ -165,4 +190,7 @@ def main(directory):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    if sys.argv[1] == "--child":
+        settled_child(sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4]))
+    else:
+        main(Path(sys.argv[1]), "--settled" in sys.argv[2:])
