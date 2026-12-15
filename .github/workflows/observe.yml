@@ -1,0 +1,62 @@
+name: Terminal host observations
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        description: One collector to run
+        type: choice
+        required: true
+        options: [linux, windows]
+  push:
+    branches: [codex/foundational-research]
+permissions:
+  contents: read
+jobs:
+  desktop:
+    if: inputs.study == 'linux' || contains(github.event.head_commit.message, '[measure linux]')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install native terminals on the disposable runner
+        run: |
+          sudo apt-get update -qq
+          apps=(gnome-terminal konsole kitty alacritty)
+          if [[ "${{ matrix.os }}" == ubuntu-26.04 ]]; then apps+=(ptyxis); fi
+          sudo apt-get install -y --no-install-recommends xvfb xauth xdotool x11-utils imagemagick dbus-x11 dbus-daemon tmux \
+            python3-pil python3-gi gir1.2-vte-2.91 fonts-dejavu-core xfonts-base "${apps[@]}"
+      - name: Exercise direct and pane paths
+        run: bash research/foundations/linux/run.sh "$RUNNER_TEMP/observations"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: desktop-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/observations/E23.json
+            ${{ runner.temp }}/observations/surfaces/*.png
+          if-no-files-found: error
+          retention-days: 5
+  windows:
+    if: inputs.study == 'windows' || contains(github.event.head_commit.message, '[measure windows]')
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Launch private Windows and WSL children
+        shell: pwsh
+        run: ./research/foundations/windows/capture.ps1 -OutputDirectory "$env:RUNNER_TEMP/observations"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: windows
+          path: ${{ runner.temp }}/observations/E2[45].json
+          if-no-files-found: error
+          retention-days: 5
