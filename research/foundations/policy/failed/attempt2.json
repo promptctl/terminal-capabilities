@@ -1,11 +1,17 @@
 {
   "synthetic_only": true,
   "excluded_from_E29": true,
-  "method": "M19.4",
+  "method": "M19.5",
   "failures": [
     "The first PTY harness wrote synthetic Enter to the slave output side, so fzf never received a selection key and timed out.",
     "The fzf option --color=always is not accepted by fzf 0.75.0; the application uses color specifications rather than ripgrep's WHEN syntax."
   ],
   "usable_outcomes": [],
-  "note": "The failed fzf captures and the preceding CLI outputs were excluded from product findings. No user configuration or input was used."
+  "note": "The failed fzf captures and the preceding CLI outputs were excluded from product findings. No user configuration or input was used.",
+  "method_metadata_correction": {
+    "reported_method": "M19.4",
+    "actual_registered_method": "M19.5",
+    "reason": "The initial collector emitted its stale M19.3 label; the committed method revision preceding this failed capture is authoritative.",
+    "original_artifact_sha256": "392807a85fccfba2fe292e5537013a90b5ecff33fa97c9baf8350ab9e1238f81"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "question": "Q19.1",
-  "method": "M19.3",
+  "method": "M19.6",
   "utc": "2026-12-15T01:15:01.741371+00:00",
   "recorder_sha256": "773e9d0a41ac4bb6eb4eb086e36b69d5a53fb42cbebd36d32211afad3b18bb0b",
   "provenance": {
@@ -673,5 +673,11 @@
       "termios_restored": true,
       "elapsed_ns": 779980750
     }
-  ]
+  ],
+  "method_metadata_correction": {
+    "reported_method": "M19.3",
+    "actual_registered_method": "M19.6",
+    "reason": "The initial collector emitted its stale M19.3 label; the committed method revision preceding this failed capture is authoritative.",
+    "original_artifact_sha256": "dccd2bd4721860e0eb25b06ddf19e4bb4cad7d344d6098cbf36aaeb560d01845"
+  }
 }
