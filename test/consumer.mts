@@ -45,3 +45,15 @@ import {planAudience} from 'terminal-capabilities'
 const broadcast = planAudience({operation: 'cursor.query', payload: new Uint8Array([27, 91, 54, 110]),
   reply: 'required'}, [{input: layered.input, endpoint: 'supported', channel: 'unpaired'}], true)
 if (broadcast.reason !== 'return.unpaired') throw Error('An output path cannot establish an input route')
+
+import {createFramer, matchReply} from 'terminal-capabilities'
+const unclaimed: number[] = []
+let matched = false
+const raw = createFramer(bytes => {
+  const report = matchReply({kind: 'mode', mode: 2004}, bytes)
+  matched = report.kind === 'matched' && report.reply.kind === 'mode' && report.reply.status === 'reset'
+  return matched
+}, bytes => unclaimed.push(...bytes))
+raw.feed(Uint8Array.of(65, 27, 91, 63, 50, 48))
+raw.feed(Uint8Array.of(48, 52, 59, 50, 36, 121))
+if (!matched || unclaimed.join() !== '65') throw Error('Installed byte owner')

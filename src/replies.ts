@@ -1,0 +1,73 @@
+export type Query =
+  | Readonly<{kind: 'version' | 'attributes' | 'keyboard' | 'cursor'}>
+  | Readonly<{kind: 'mode'; mode: number}>
+  | Readonly<{kind: 'colour'; selector: 10 | 11}>
+  | Readonly<{kind: 'image'; id: number}>
+
+const statuses = ['unrecognised', 'set', 'reset', 'permanent-set', 'permanent-reset'] as const
+export type Reply =
+  | Readonly<{kind: 'version'; identity: string}>
+  | Readonly<{kind: 'attributes'; codes: readonly number[]}>
+  | Readonly<{kind: 'keyboard'; flags: number}>
+  | Readonly<{kind: 'cursor'; row: number; column: number}>
+  | Readonly<{kind: 'mode'; mode: number; status: typeof statuses[number]}>
+  | Readonly<{kind: 'colour'; selector: 10 | 11; rgb: readonly [string, string, string]}>
+  | Readonly<{kind: 'image'; id: number; result: 'ok' | 'error'; code: string}>
+
+export const frameLimit = 512
+
+// [LAW:single-enforcer] The selector that identifies interest also defines which claims can collide.
+export function replyKey(query: Query): string {
+  switch (query.kind) {
+    case 'version':
+    case 'attributes':
+    case 'keyboard':
+    case 'cursor': return query.kind
+    case 'mode':
+      if (Number.isInteger(query.mode) && query.mode >= 1 && query.mode <= 65535) return 'mode/' + query.mode
+      break
+    case 'colour':
+      if (query.selector === 10 || query.selector === 11) return 'colour/' + query.selector
+      break
+    case 'image':
+      if (Number.isInteger(query.id) && query.id >= 1 && query.id <= 0xffffffff) return 'image/' + query.id
+  }
+  throw new TypeError('Invalid query selector')
+}
+
+// [LAW:parse-dont-validate] Match entire seven-bit frames. Never decode the surrounding user input.
+export function parseReply(frame: Uint8Array): Reply | undefined {
+  if (frame.length > frameLimit || frame[0] !== 27) return
+  const text = String.fromCharCode(...frame)
+  const version = /^\x1bP>\|([ -~]{1,256})\x1b\\$/.exec(text)
+  if (version) return Object.freeze({kind: 'version', identity: version[1]!})
+  const attrs = /^\x1b\[\?(\d{1,5}(?:;\d{1,5}){0,63})c$/.exec(text)
+  if (attrs) return Object.freeze({kind: 'attributes', codes: Object.freeze(attrs[1]!.split(';').map(Number))})
+  const mode = /^\x1b\[\?(\d{1,5});([0-4])\$y$/.exec(text)
+  if (mode && +mode[1]! > 0 && +mode[1]! <= 65535) {
+    return Object.freeze({kind: 'mode', mode: +mode[1]!, status: statuses[+mode[2]!]!})
+  }
+  const cursor = /^\x1b\[(\d{1,5});(\d{1,5})R$/.exec(text)
+  if (cursor && +cursor[1]! && +cursor[2]!) {
+    return Object.freeze({kind: 'cursor', row: +cursor[1]!, column: +cursor[2]!})
+  }
+  const keyboard = /^\x1b\[\?(\d{1,5})u$/.exec(text)
+  if (keyboard) return Object.freeze({kind: 'keyboard', flags: +keyboard[1]!})
+  const colour = /^\x1b\](10|11);rgb:([\da-f]{1,4})\/([\da-f]{1,4})\/([\da-f]{1,4})(?:\x07|\x1b\\)$/i.exec(text)
+  if (colour) return Object.freeze({kind: 'colour', selector: colour[1] === '10' ? 10 : 11,
+    rgb: Object.freeze([colour[2]!, colour[3]!, colour[4]!] as const)})
+  const image = /^\x1b_Gi=(\d{1,10});(OK|E[A-Z0-9_]+:[ -~]+)\x1b\\$/.exec(text)
+  if (image && +image[1]! > 0 && +image[1]! <= 0xffffffff) {
+    const code = image[2]!.split(':')[0]!
+    return Object.freeze({kind: 'image', id: +image[1]!, result: code === 'OK' ? 'ok' : 'error', code})
+  }
+  return
+}
+
+export function matchReply(query: Query, frame: Uint8Array) {
+  const key = replyKey(query)
+  const reply = parseReply(frame)
+  if (!reply) return Object.freeze({kind: 'unclaimed', reason: 'no-complete-reply'} as const)
+  if (replyKey(reply) !== key) return Object.freeze({kind: 'unclaimed', reason: 'different-query'} as const)
+  return Object.freeze({kind: 'matched', key, reply} as const)
+}
