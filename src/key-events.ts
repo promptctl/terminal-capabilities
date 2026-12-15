@@ -1,5 +1,7 @@
-export type KeyEventEncoding = 'legacy' | 'modifyOtherKeys' | 'csi-u' | 'kitty-events'
-export type KeyEventPhase = 'press' | 'repeat' | 'release'
+const encodings = ['legacy', 'modifyOtherKeys', 'csi-u', 'kitty-events'] as const
+const phases = ['press', 'repeat', 'release'] as const
+export type KeyEventEncoding = typeof encodings[number]
+export type KeyEventPhase = typeof phases[number]
 export type KeyEventSource = 'physical' | 'synthetic' | 'injected'
 
 export type KeyEventScope = Readonly<{
@@ -40,19 +42,27 @@ function sameScope(a: KeyEventScope, b: KeyEventScope) {
     a.screen === b.screen && a.attachmentGeneration === b.attachmentGeneration
 }
 
-// [LAW:immutable-input] Copy the caller's scoped measurements into this replaceable strategy.
+// [LAW:parse-dont-validate] Two absent identities cannot establish the same keyboard.
+function copyScope({provider, version, route, screen, attachmentGeneration}: KeyEventScope): KeyEventScope {
+  if (![provider, version, screen, attachmentGeneration].every(value => typeof value === 'string' && value.length) ||
+      (route !== 'direct' && route !== 'pane')) throw new TypeError('Invalid keyboard scope')
+  return Object.freeze({provider, version, route, screen, attachmentGeneration})
+}
+
 export function keyEventStrategy(options: KeyEventStrategyOptions) {
-  const scope = Object.freeze({...options.scope})
+  const scope = copyScope(options.scope)
   const fallback = options.fallback
-  const observations = options.observations.map(row => {
-    if (typeof row.wireReceived !== 'boolean' || typeof row.dispatched !== 'boolean' ||
-        !['physical', 'synthetic', 'injected'].includes(row.source)) throw new TypeError('Invalid key measurement')
-    return Object.freeze({
-    scope: Object.freeze({...row.scope}), encoding: row.encoding, key: row.key, phase: row.phase,
-    source: row.source, wireReceived: row.wireReceived, dispatched: row.dispatched
-    })
-  })
   const preference = [...new Set(options.preference)]
+  if (fallback !== 'legacy' || !preference.every(encoding => encodings.includes(encoding))) {
+    throw new TypeError('Invalid keyboard encoding')
+  }
+  const observations = options.observations.map(row => {
+    const {encoding, key, phase, source, wireReceived, dispatched} = row
+    if (typeof wireReceived !== 'boolean' || typeof dispatched !== 'boolean' ||
+        !encodings.includes(encoding) || !phases.includes(phase) || typeof key !== 'string' || !key ||
+        !['physical', 'synthetic', 'injected'].includes(source)) throw new TypeError('Invalid key measurement')
+    return Object.freeze({scope: copyScope(row.scope), encoding, key, phase, source, wireReceived, dispatched})
+  })
 
   function choose(key: string, phase: KeyEventPhase): KeyEventSelection {
     const matching = observations.filter(row => sameScope(row.scope, scope) && row.key === key && row.phase === phase)

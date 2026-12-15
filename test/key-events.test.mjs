@@ -97,3 +97,11 @@ test('JSON strings cannot establish wire delivery', () => {
   assert.throws(() => keyEventStrategy({scope, observations:[observation({wireReceived:'false', dispatched:'false'})],
     preference:['kitty-events'], fallback:'legacy'}), TypeError)
 })
+
+test('Two missing keyboard identities or unsupported encodings cannot create a delivery claim', () => {
+  const valid = {scope, preference:['kitty-events'], fallback:'legacy', observations:[observation()]}
+  assert.throws(() => keyEventStrategy({...valid, scope:{}, observations:[observation({scope:{}})]}), TypeError)
+  assert.throws(() => keyEventStrategy({...valid, observations:[observation({scope:{}})]}), TypeError)
+  assert.throws(() => keyEventStrategy({...valid, preference:['other'], observations:[observation({encoding:'other'})]}), TypeError)
+  assert.throws(() => keyEventStrategy({...valid, fallback:undefined}), TypeError)
+})
