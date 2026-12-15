@@ -86,3 +86,15 @@ if (!update.applied || before.read({kind: 'keyboard'}) ||
   throw Error('Installed session confused pane and display')
 }
 session.close()
+
+// [LAW:effects-at-boundaries] An installed renderer can choose BEL, text and even plain output.
+function externalRenderer(styled: boolean) {
+  return styled && link.action.kind === 'use'
+    ? '\x1b]8;;https://example.org\x07label\x1b]8;;\x07!'
+    : 'label https://example.org!'
+}
+if (externalRenderer(true) !== '\x1b]8;;https://example.org\x07label\x1b]8;;\x07!' ||
+    externalRenderer(false) !== 'label https://example.org!' ||
+    JSON.stringify(snapshot(target).check('hyperlink')) !== JSON.stringify(link)) {
+  throw Error('Renderer lost control of the effect')
+}

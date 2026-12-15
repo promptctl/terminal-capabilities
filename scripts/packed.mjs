@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
-import {join, resolve} from 'node:path'
+import {basename, join, resolve} from 'node:path'
 import {browserCheck} from './browser.mjs'
 import {dependencies} from './graph.mjs'
 
@@ -42,12 +42,12 @@ try {
   assert.equal(node(root, 'consumer.mjs'), '')
   // [LAW:verifiable-goals] Multiple comparisons can share one installed archive and hash.
   const instruments = new Map([['--writers', ['writer.mjs', 'writers.py']], ['--pipes', ['pipe.mjs', 'pipe.py']],
-    ['--handoff', ['handoff.mjs', 'handoff.py']]])
+    ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']]])
   for (let i = 2; i < process.argv.length; i += 2) {
     const instrument = instruments.get(process.argv[i])
     if (!instrument || !process.argv[i + 1]) throw new Error('Expected one of ' + [...instruments.keys()].join(', ') + ' and a new output path')
     const [child, recorder] = instrument
-    writeFileSync(join(root, child), readFileSync(join('research/implementation', child)))
+    writeFileSync(join(root, basename(child)), readFileSync(join('research/implementation', child)))
     execFileSync('python3', ['-IB', resolve('research/implementation', recorder), process.execPath,
       process.version, sha256, pkg.version, resolve(process.argv[i + 1])], {cwd: root, stdio: 'inherit'})
   }
