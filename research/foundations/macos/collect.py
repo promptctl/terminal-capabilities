@@ -80,6 +80,7 @@ def activation(root, pid, row):
         row["underline"].append([sum(v > 80 for v in patch.crop((0, i, patch.width, i+1)).get_flattened_data())
                                  for i in range(patch.height)])
     import AppKit
+    import ApplicationServices as ax
     app = AppKit.NSRunningApplication.runningApplicationWithProcessIdentifier_(pid)
     row['activated'] = bool(app.activateWithOptions_(AppKit.NSApplicationActivateIgnoringOtherApps))
     time.sleep(.25)
@@ -89,11 +90,11 @@ def activation(root, pid, row):
         # Only click at a known fixture cell in our foreground window.
         previous = q.CGEventGetLocation(q.CGEventCreate(None))
         for event in (q.kCGEventMouseMoved, q.kCGEventLeftMouseDown, q.kCGEventLeftMouseUp):
-            cocoa = (pos[0], AppKit.NSScreen.screens()[0].frame().size.height - pos[1])
-            front = AppKit.NSWorkspace.sharedWorkspace().frontmostApplication().processIdentifier() == pid
-            hit = AppKit.NSWindow.windowNumberAtPoint_belowWindowWithWindowNumber_(cocoa, 0) == number
+            front = app.isActive()
+            error, element = ax.AXUIElementCopyElementAtPosition(ax.AXUIElementCreateSystemWide(), *pos, None)
+            hit = not error and ax.AXUIElementGetPid(element, None) == (0, pid)
             if not (front and hit):
-                raise RuntimeError(f"lost private window: {front=} {hit=}")
+                raise RuntimeError(f"lost private window: {front=} {hit=} {error=}")
             click = q.CGEventCreateMouseEvent(None, event, pos, q.kCGMouseButtonLeft)
             q.CGEventSetIntegerValueField(click, q.kCGMouseEventClickState, 1)
             q.CGEventPost(q.kCGSessionEventTap, click)
