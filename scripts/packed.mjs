@@ -40,9 +40,13 @@ try {
   node(root, resolve('node_modules/typescript/bin/tsc'), '--module', 'NodeNext', '--lib', 'ES2022',
     '--strict', '--exactOptionalPropertyTypes', 'consumer.mts')
   assert.equal(node(root, 'consumer.mjs'), '')
-  if (process.argv[2] === '--writers') {
-    writeFileSync(join(root, 'writer.mjs'), readFileSync('research/implementation/writer.mjs'))
-    execFileSync('python3', ['-IB', resolve('research/implementation/writers.py'), process.execPath,
+  if (process.argv[2]) {
+    const instrument = new Map([['--writers', 'writer'], ['--pipes', 'pipe']]).get(process.argv[2])
+    if (!instrument || !process.argv[3]) throw new Error('Expected --writers or --pipes and a new output path')
+    const child = instrument + '.mjs'
+    const recorder = instrument === 'writer' ? 'writers.py' : 'pipe.py'
+    writeFileSync(join(root, child), readFileSync(join('research/implementation', child)))
+    execFileSync('python3', ['-IB', resolve('research/implementation', recorder), process.execPath,
       process.version, sha256, pkg.version, resolve(process.argv[3])], {cwd: root, stdio: 'inherit'})
   }
   const chrome = await browserCheck(modules)

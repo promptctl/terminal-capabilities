@@ -38,3 +38,22 @@ const sameLink = held.check('hyperlink')
 The caller renders the text. A `use` action proposes OSC 8. Keep the visible URL for `include-url`. Use a label alone only after declaring `activation: 'exact'` for the current target and generation. On fallback print the plain URL or move the diagnostic elsewhere for `reroute`. Declare `role: 'machine'`, `overlap: 'machine'`, `formatter: {hyperlink: 'escape'}`, `path: 'unknown'` or `path: {blockedAt: 0}` when applicable. The direct default assumes an ordinary untransformed writer with no known intervening layer. Multiplexer hints make the path uncertain.
 
 For a browser, supply a scoped support observation from the widget. Automatic links currently use explicit support and exact Alacritty parser evidence. Unknown versions stay unknown. A caller can pass its catalogue to `snapshot(target, rules)` or `check('hyperlink', target, rules)`. Explicit `links: 'always'` can request encoding despite uncertainty. It cannot remove a known denial or unsafe hit area. See [the installed writer comparison](research/implementation/A4.md).
+
+## Resolve presentation preferences
+
+```ts
+const view = snapshot({
+  output: process.stderr,
+  env: process.env,
+  colour: {source: 'flag', value: 'auto'},
+  glyph: 'ascii'
+})
+const {inferred, requested, source, action} = view.check('colour')
+const progress = view.check('motion')
+const symbols = view.check('glyph')
+const input = view.check('input.raw')
+```
+
+Supply your winning `call`, `flag`, `config` or `host` colour choice, or pass a pure `resolveColour(env)` returning a choice or `undefined` to defer. Explicit `auto` skips environment preferences. The [default order](design-docs/06-policy.md#a-deterministic-starting-policy) treats nonempty NO_COLOR as an opt-out, checks FORCE_COLOR, CLICOLOR_FORCE and CLICOLOR, then detects. Choices are `auto`, `never`, `minimum`, `basic`, `indexed` and `rgb`. A declared `depth` describes capability. A `pager` role declares an ANSI consumer. Ordinary pipes and CI default to plain output. A forced human pipe may carry colour. Machine output remains plain.
+
+Use `motion: 'never'` for static output. Automatic motion needs positive evidence. Raw input requires both scoped support and a grant. No modes are changed. Glyph selection uses its own preference, observations and UTF-8 locale hint. Colour depth says nothing about font coverage or legibility. See [the caller comparison](research/implementation/A5.md).

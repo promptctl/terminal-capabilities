@@ -1,3 +1,4 @@
+import {preferences, type ColourIntent, type Depth, type Resolver} from './preferences.js'
 import type {Build} from './versions.js'
 
 const operations = ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw'] as const
@@ -39,6 +40,11 @@ export type Target = Readonly<{
   path?: 'direct' | 'unknown' | Readonly<{blockedAt: number}>
   activation?: 'exact' | 'unknown' | 'unsafe'
   links?: 'always' | 'never' | 'auto'
+  colour?: ColourIntent
+  resolveColour?: Resolver
+  depth?: Depth | 'none' | 'unknown'
+  motion?: 'always' | 'never' | 'auto'
+  glyph?: 'unicode' | 'ascii' | 'auto'
 } & ({scope: Scope; observations?: readonly Observation[]} | {scope?: never; observations?: never})>
 
 // [LAW:parse-dont-validate] Turn untrusted JavaScript inputs into owned, immutable facts.
@@ -96,6 +102,11 @@ function pathOf(path: Target['path'], env: Environment) {
 export function capture(target: Target) {
   const {output, env, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
   const {kind, isTTY} = output
+  const {depth, motion = 'auto', glyph = 'auto'} = target
+  if (depth !== undefined && !['none', 'unknown', 'basic', 'indexed', 'rgb'].includes(depth)) throw new TypeError('Invalid depth')
+  if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
+    throw new TypeError('Invalid presentation intent')
+  }
   const {links, activation = 'unknown', build} = target
   if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
   if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
@@ -111,6 +122,8 @@ export function capture(target: Target) {
       selected[key] = value
     }
   }
+  const environment: Environment = Object.freeze(selected)
+  const colour = preferences(environment, target.colour, target.resolveColour)
   const transforms: Formatter = {}
   for (const op of operations) {
     const value = formatter[op]
@@ -123,7 +136,7 @@ export function capture(target: Target) {
     output: Object.freeze({kind, isTTY}),
     build: build && copyBuild(build), activation, links, path: pathOf(target.path, selected),
     role, overlap, formatter: Object.freeze(transforms),
-    env: Object.freeze(selected) as Environment,
+    env: environment, colour, depth, motion, glyph,
     observations: Object.freeze((observations ?? []).map(copyObservation))
   })
 }

@@ -152,3 +152,5 @@ The [registered comparisons](comparisons.md) extend this procedure. The [validat
 ## Check the library against the studies
 
 The [package boundary](implementation/A1.md), [scoped observations](implementation/A2.md), [version claims](implementation/A3.md) and [writer comparison](implementation/A4.md) record the implementation questions, controls, scripts and results. Replay the installed writers without npm using `python3 -IB research/implementation/read.py research/evidence/E37b.json`. A fresh POSIX measurement needs Node, Chrome, Python 3.10+ and the root development dependencies. Run `npm run test:packed -- --writers /path/to/new.json` with a fresh filename.
+
+[Colour policy](implementation/A5.md) adds the real-pipe and pager comparison. Inspect [E38](evidence/E38.json) or run `npm run test:packed -- --pipes /path/to/new.json` with a POSIX host and less. The original caller measurements are accessible independently of the renderer.

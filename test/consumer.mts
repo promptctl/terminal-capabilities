@@ -17,3 +17,10 @@ const target = {output: {isTTY: true}, env: {TERM_PROGRAM: 'Alacritty', TERM_PRO
 const link = check('hyperlink', target)
 if (link.action.kind !== 'use' || link.action.encoding !== 'osc8' ||
     snapshot(target).check('hyperlink').action.text !== 'include-url') throw Error('Installed link advice')
+
+const diagnostic = snapshot({output: {kind: 'pipe'}, env: {FORCE_COLOR: '3'}})
+const colour = diagnostic.check('colour')
+if (colour.action.kind !== 'use' || colour.action.encoding !== 'rgb' || colour.inferred !== 'unknown') {
+  throw Error('Forced output should preserve uncertainty')
+}
+if (diagnostic.check('motion').action.kind !== 'fallback') throw Error('Independent motion')
