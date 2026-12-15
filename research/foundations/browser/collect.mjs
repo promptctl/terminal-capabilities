@@ -45,7 +45,7 @@ async function geometry(page) {
   }
 }
 
-await capture(import.meta.url, 'Q13.1', 'M13.5', null, async page => {
+await capture(import.meta.url, 'Q13.1', 'M13.5b', null, async page => {
   const frame = '[\x1b]8;;https://example.org/study\x1b\\there\x1b]8;;\x1b\\]'
   const environment = await page.evaluate(async () => {
     const permission = {}
@@ -57,38 +57,49 @@ await capture(import.meta.url, 'Q13.1', 'M13.5', null, async page => {
       }
     }
     window.targets = []
-    window.term = new Terminal({cols: 80, rows: 21, fontSize: 16})
-    term.open(document.body)
+    window.fresh = () => {
+      window.term?.dispose()
+      window.term = new Terminal({cols: 80, rows: 21, fontSize: 16})
+      term.open(document.body)
+    }
     return {process: typeof globalThis.process, require: typeof globalThis.require, permission,
       secure: isSecureContext}
   })
   const cases = []
-  for (const active of [true, false]) {
-    for (const [route, text] of [['direct', frame], ['formatter', frame.replaceAll('\x1b', '^[')],
-                                 ['plain', '[there] https://example.org/study']]) {
-      const widget = await page.evaluate(async ({active, text}) => {
-        term.options.linkHandler = {
-          activate: (_, uri) => targets.push({uri, accepted: active}),
+  for (const history of ['reuse', 'move', 'fresh']) {
+    await page.evaluate(() => fresh())
+    for (const active of [true, false]) {
+      for (const [route, text] of [['direct', frame], ['formatter', frame.replaceAll('\x1b', '^[')],
+                                   ['plain', '[there] https://example.org/study']]) {
+        if (history === 'fresh') await page.evaluate(() => fresh())
+        const widget = await page.evaluate(async ({active, text}) => {
+          term.options.linkHandler = {
+            activate: (_, uri) => targets.push({uri, accepted: active}),
+          }
+          await write(term, '\x1b[0m\x1b[H\x1b[2J' + text)
+          await painted()
+          const rect = document.querySelector('.xterm-screen').getBoundingClientRect()
+          return {x: rect.x, y: rect.y, w: rect.width / term.cols, h: rect.height / term.rows,
+            text: term.buffer.active.getLine(0).translateToString(true)}
+        }, {active, text})
+        const clicks = []
+        for (const column of [0, widget.text.indexOf('there') + 2, widget.text.lastIndexOf(']'),
+                              widget.text.indexOf('https') + 3].slice(0, route === 'plain' ? 4 : 3)) {
+          const x = widget.x + (column + .5) * widget.w
+          const y = widget.y + .5 * widget.h
+          await page.mouse.move(x, y)
+          await page.evaluate(() => painted())
+          await page.mouse.click(x, y)
+          clicks.push([column, await page.evaluate(() => targets.splice(0))])
         }
-        await write(term, '\x1b[0m\x1b[H\x1b[2J' + text)
-        await painted()
-        const rect = document.querySelector('.xterm-screen').getBoundingClientRect()
-        return {x: rect.x, y: rect.y, w: rect.width / term.cols, h: rect.height / term.rows,
-          text: term.buffer.active.getLine(0).translateToString(true)}
-      }, {active, text})
-      const clicks = []
-      for (const column of [0, widget.text.indexOf('there') + 2, widget.text.lastIndexOf(']'),
-                            widget.text.indexOf('https') + 3].slice(0, route === 'plain' ? 4 : 3)) {
-        const x = widget.x + (column + .5) * widget.w
-        const y = widget.y + .5 * widget.h
-        await page.mouse.move(x, y)
+        cases.push({history, active, route, text, widget, clicks})
+        if (history === 'move') {
+          await page.mouse.move(widget.x + 10, widget.y + 2.5 * widget.h)
+          await page.evaluate(() => painted())
+        }
+        await page.mouse.move(0, 0)
         await page.evaluate(() => painted())
-        await page.mouse.click(x, y)
-        clicks.push([column, await page.evaluate(() => targets.splice(0))])
       }
-      cases.push({active, route, text, widget, clicks})
-      await page.mouse.move(0, 0)
-      await page.evaluate(() => painted())
     }
   }
   const relay = await geometry(page)
