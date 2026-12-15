@@ -64,6 +64,13 @@ function Invoke-PairMember($App, [string]$Target) {
         } else {
             $launch = Get-FrontendLaunch -App $App -Command $command -Arguments $arguments -Target $Target
         }
+        if ($App.name -eq 'wezterm') {
+            # [LAW:verifiable-goals] Pin the requested renderer in the dedicated config.
+            $config = Join-Path $App.root 'wezterm.lua'
+            [IO.File]::WriteAllText($config, "return {front_end='WebGpu',webgpu_force_fallback_adapter=true,check_for_updates=false}")
+            $launch.category = 'private-gui-webgpu-fallback'
+            $row.config = Get-Sha256 $config
+        }
         $row.category = $launch.category
         if ($launch.status -ne 'ready') { $row.failure = $launch.status; return }
         $row.stage = 'host'
@@ -108,7 +115,7 @@ New-Item -ItemType Directory -Path $OutputDirectory | Out-Null
 $out = Join-Path $OutputDirectory 'E48.json'
 $build = [Environment]::OSVersion.Version.ToString()
 $record = @{
-    question='Q13.1'; method='M13.8'; utc=[DateTime]::UtcNow.ToString('o')
+    question='Q13.1'; method='M13.8b'; utc=[DateTime]::UtcNow.ToString('o')
     run=$env:GITHUB_RUN_ID; commit=$env:GITHUB_SHA; os=$build; image=$env:ImageVersion
     pwsh=$PSVersionTable.PSVersion.ToString(); digests=@{}; packages=@{}; cases=@()
     wsl=@{stage='unattempted'}; cleanup=@{}
@@ -165,7 +172,15 @@ try {
         $record.cleanup.unregistered = $LASTEXITCODE -eq 0 -and @(Get-Distributions) -notcontains $distro
     }
     Write-JsonFile $out $record
-    Remove-Item -LiteralPath $scratch -Recurse -Force
+    # [LAW:no-ambient-temporal-coupling] VS Code's background log writer can outlive its window.
+    $deadline = [DateTime]::UtcNow.AddSeconds(30)
+    while (Test-Path -LiteralPath $scratch) {
+        try { Remove-Item -LiteralPath $scratch -Recurse -Force }
+        catch {
+            if ([DateTime]::UtcNow -ge $deadline) { throw }
+            Start-Sleep -Milliseconds 500
+        }
+    }
     $record.cleanup.removed = !(Test-Path -LiteralPath $scratch)
     Write-JsonFile $out $record
 }

@@ -44,7 +44,18 @@ exports.activate = async context => {
       const child = fs.readFileSync(root + '/child.pid', 'ascii')
       if (child) {
         report.processMatched = Number(child) === pid
-        return save(report.processMatched ? 'paired' : 'wrong-child')
+        if (!report.processMatched) return save('wrong-child')
+        save('paired')
+        const focus = setInterval(() => {
+          if (!report.closed && !fs.existsSync(root + '/second')) return
+          clearInterval(focus)
+          if (!report.closed) {
+            terminal.show(false)
+            report.refocus = true
+            save('refocused')
+          }
+        }, 75)
+        return
       }
     }
     await new Promise(resolve => setTimeout(resolve, 50))

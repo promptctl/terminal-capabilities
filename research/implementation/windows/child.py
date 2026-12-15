@@ -221,6 +221,9 @@ def sample(folder, endpoint, phase):
         response = receive(endpoint, started + 250_000_000, folder)
         row["probes"][name] = dict(request=request.hex(), sent=sent, response=response,
                                     elapsed_ns=time.monotonic_ns() - started)
+    # Keep the cursor outside the top-left marker during both samples.
+    if os.write(1, b"\x1b[H") != 3:
+        raise OSError("incomplete cursor reset")
     row["final"] = endpoint.grid()
     return row
 
@@ -238,7 +241,7 @@ def main(folder, case):
     try:
         title = "C8_READY_" + case
         endpoint = Endpoint()
-        result.update(before=endpoint.modes(), foreground=endpoint.foreground())
+        result.update(before=endpoint.modes(), foreground=endpoint.foreground(), initial_mapping=mapping())
         if result["foreground"] is False or not all(result["tty"]):
             raise OSError("not a foreground console")
         try:

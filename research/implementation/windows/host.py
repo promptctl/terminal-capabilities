@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import time
 
 from PIL import ImageChops, ImageGrab
@@ -217,17 +218,19 @@ def observe(config, folder, result):
     baseline, pids = visible(), set(psutil.pids())
     console = config["app"] == "console"
     window = None
-    proc = subprocess.Popen([config["exe"], *config["args"]],
+    info = subprocess.STARTUPINFO()
+    info.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+    info.wShowWindow = 1  # SW_SHOWNORMAL
+    errors = tempfile.TemporaryFile()
+    proc = subprocess.Popen([config["exe"], *config["args"]], startupinfo=info,
                             creationflags=subprocess.CREATE_NEW_CONSOLE if console else 0,
                             **({} if console else dict(stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                                                       stderr=subprocess.DEVNULL)))
+                                                       stderr=errors)))
     try:
         result["stage"] = "ready"
         until(145 if config["app"] == "vscode" else 35, (folder / "ready").exists)
         result["ready"] = True
-        result["stage"] = "window"
-        result["window"] = {}
-        window = until(7, lambda: identify(config, baseline, pids, proc, result["window"]))
+        result["stage"] = "process"
         if config["target"] == "native":
             guest = psutil.Process(int((folder / "child.pid").read_text()))
             result["child_launched"] = guest.pid == proc.pid or proc.pid in [p.pid for p in guest.parents()]
@@ -235,6 +238,9 @@ def observe(config, folder, result):
             result["console_children"] = [
                 dict(name=p.name(), version=file_version(p.exe())) for p in guest.children()
                 if p.name().lower() in ("conhost.exe", "openconsole.exe")]
+        result["stage"] = "window"
+        result["window"] = {}
+        window = until(7, lambda: identify(config, baseline, pids, proc, result["window"]))
         result["stage"] = "blank"
         x, y, right, bottom = rectangle(window[0])
         place(window, [min(right - x, maximum[0]), min(bottom - y, maximum[1])])
@@ -254,7 +260,7 @@ def observe(config, folder, result):
         if config["app"] == "vscode":
             result["stage"] = "editor"
             editor = folder / "editor.json"
-            until(5, lambda: editor.exists() and json.loads(editor.read_bytes())["stage"] == "paired")
+            until(5, lambda: editor.exists() and json.loads(editor.read_bytes())["stage"] == "refocused")
         result["stage"] = "input"
         send_key(window)
         result["sent"] = "78"
@@ -264,6 +270,11 @@ def observe(config, folder, result):
         if not result["done"]:
             (folder / "abort").touch()
         cleanup(proc, window, result)
+        errors.seek(0)
+        diagnostics = errors.read(65536).lower()
+        result["diagnostics"] = [term for term in ("opengl", "adapter", "webgpu", "error", "panic", "failed")
+                                 if term.encode() in diagnostics]
+        errors.close()
 
 
 def main(launch, folder):
