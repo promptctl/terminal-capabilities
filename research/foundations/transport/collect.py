@@ -112,11 +112,11 @@ def command(root, path, phases, zellij):
             executable.write_text("#!/bin/sh\nexec " + shlex.join(cmd) + "\n")
             executable.chmod(0o700)
             config = root / "study.kdl"
-            config.write_text("pane_frames false\nshow_startup_tips false\nshow_release_notes false\n"
+            config.write_text("pane_frames false\nshow_setup_screen false\nshow_startup_tips false\nshow_release_notes false\n"
                               "session_serialization false\ndefault_shell \"/bin/sh\"\n")
             layout = 'layout { pane command="' + str(executable) + '" close_on_exit=true; }'
             (root / "layout.kdl").write_text(layout + "\n")
-            cmd = [str(zellij), "--config", str(config), "-s", root.name, "-n", str(root / "layout.kdl")]
+            cmd = [str(zellij), "--config", str(config), "-s", "tc-probe", "-n", str(root / "layout.kdl")]
     return cmd
 
 
@@ -255,7 +255,7 @@ async def observe(root, path, zellij, record, stack):
     finally:
         if proc and proc.poll() is None:
             if path == "zellij":
-                subprocess.run([zellij, "kill-session", root.name], capture_output=True, env=env, timeout=3)
+                subprocess.run([zellij, "kill-session", "tc-probe"], capture_output=True, env=env, timeout=3)
             if "tmux" in path:
                 subprocess.run(["tmux", "-S", root / "mux", "kill-session", "-t", "marks"],
                                env=env, timeout=3, capture_output=True)
@@ -276,7 +276,7 @@ async def main(zellij, cases):
     screen = subprocess.run(["screen", "--version"], capture_output=True, text=True, timeout=3)
     if not screen.stdout.startswith("Screen version ") or screen.returncode not in (0, 1):
         raise RuntimeError("missing Screen build")
-    run = dict(question="Q16.1", method="M16.1b", recorder_sha256=sha(HERE),
+    run = dict(question="Q16.1", method="M16.1c", recorder_sha256=sha(HERE),
                channel_sha256=sha(channel.__file__), grid_sha256=sha(GRID),
                utc=datetime.now(timezone.utc).isoformat(), system=platform.mac_ver()[0],
                python=platform.python_version(), node=version("node", "--version"),
