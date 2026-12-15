@@ -103,6 +103,9 @@ def trial(root, path, row, slave, master):
                 raise RuntimeError("excess child output")
             surface.emit(chunk)
 
+    def mux(*args):
+        return subprocess.check_output([*tmux, *args], text=True, env=env, timeout=2).strip()
+
     def send(command):
         raw = command.encode() + b"\r"
         if os.write(master, raw) != len(raw):
@@ -137,14 +140,27 @@ def trial(root, path, row, slave, master):
                          shell=marks((root / "emitted").read_bytes() if pane else stream),
                          host=marks(stream), screen=inspect(root, "screen"), consumer=listing(root))
             row["stages"].append(stage)
+            if pane:
+                stage["pane_status"] = mux("display-message", "-p", "-t", "probe", "#{pane_command_status}")
             if command:
                 stage["selected"] = inspect(root, "last_cmd_output")
         row["navigation"] = []
-        for _ in range(3):
-            surface.control(root, "action", "scroll_to_prompt", "-1")
-            time.sleep(.12)
-            row["navigation"].append(dict(screen=inspect(root, "screen"),
-                                          selected=inspect(root, "last_visited_cmd_output")))
+        if pane:
+            mux("copy-mode", "-t", "probe")
+            for _ in range(3):
+                mux("send-keys", "-t", "probe", "-X", "previous-prompt")
+                pump(.08)
+                selected = mux("display-message", "-p", "-t", "probe", "#{copy_cursor_line}")
+                row["navigation"].append(dict(line=selected,
+                    offset=mux("display-message", "-p", "-t", "probe", "#{scroll_position}")))
+            mux("send-keys", "-t", "probe", "-X", "cancel")
+            pump(.08)
+        else:
+            for _ in range(3):
+                surface.control(root, "action", "scroll_to_prompt", "-1")
+                time.sleep(.12)
+                row["navigation"].append(dict(screen=inspect(root, "screen"),
+                                              selected=inspect(root, "last_visited_cmd_output")))
         send("exit 0")
         limit = time.monotonic() + 3
         while proc.poll() is None and time.monotonic() < limit:
@@ -163,7 +179,7 @@ def trial(root, path, row, slave, master):
             proc.wait(timeout=2)
 
 
-def collect(root, path, row):
+def collect(root, path, row, *options):
     with surface.owner(row):
         master, slave = os.openpty()
         try:
@@ -175,4 +191,7 @@ def collect(root, path, row):
 
 
 if __name__ == "__main__":
-    surface.run("Q15.1", "M15.1b", collect, tuple(m + "-pane" for m in MODES))
+    if "--direct" in sys.argv:
+        surface.run("Q15.1", "M15.1", collect, MODES)
+    else:
+        surface.run("Q15.1", "M15.1c", collect, tuple(m + "-pane" for m in MODES))
