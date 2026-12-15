@@ -48,6 +48,7 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
   return Object.freeze({hops: Object.freeze(Array.from(path.hops, copy)), end: path.end})
 }
 
+// [LAW:one-source-of-truth] These are the F02/F03 first-frame effects, independent of intent.
 function step(hop: Hop, at: number, operation: Operation): RouteStep {
   if (hop.kind === 'layer') return {at, kind: hop.handles[operation] ?? 'unknown', source: 'declaration'}
   if (hop.kind !== 'unknown' && hop.version !== 'unknown') {
@@ -76,7 +77,10 @@ function walk(input: Capture, operation: Operation): Delivery {
   const formatter = input.formatter[operation]
   if (formatter === 'escape') return finish('blocked', 'formatter')
   if (formatter === 'unknown') return finish('unknown', 'formatter')
-  if (typeof path === 'object' && 'blockedAt' in path) return finish('blocked', path.blockedAt)
+  // Legacy blockedAt identifies a failed control sequence. It supplies no evidence about ordinary text.
+  if (typeof path === 'object' && 'blockedAt' in path) {
+    return finish(operation === 'text' ? 'unknown' : 'blocked', path.blockedAt)
+  }
   const hops = typeof path === 'object' ? path.hops : []
   const end = typeof path === 'object' ? path.end : path === 'direct' ? 'display' : 'unknown'
   let gap: number | undefined
@@ -93,7 +97,11 @@ function walk(input: Capture, operation: Operation): Delivery {
       case 'transformed': return gap === undefined ? finish(next.kind, at) : finish('unknown', gap)
     }
   }
-  if (gap !== undefined || end === 'unknown') return finish('unknown', gap ?? hops.length)
+  if (end === 'unknown') {
+    steps.push(Object.freeze({at: hops.length, kind: 'unknown', source: 'unknown'}))
+    return finish('unknown', gap ?? hops.length)
+  }
+  if (gap !== undefined) return finish('unknown', gap)
   steps.push(Object.freeze({at: hops.length, kind: 'native', source: 'endpoint'}))
   return finish('delivered', hops.length)
 }

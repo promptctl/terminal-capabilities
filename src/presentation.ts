@@ -20,7 +20,7 @@ function profile(input: Capture): Depth | 'none' | 'unknown' {
 }
 
 export function colourDecision(input: Capture) {
-  const {facts, blocks} = context(input, 'colour')
+  const {facts, blocks, delivery} = context(input, 'colour')
   const {requested, source, malformed, suppressed} = input.colour
   const inferred = profile(input)
   const support: Support = facts.support !== 'unknown' ? facts.support
@@ -44,7 +44,7 @@ export function colourDecision(input: Capture) {
   const action = blocks.length
     ? Object.freeze({kind: 'fallback', text: 'plain', cause: lead.rule} as const)
     : Object.freeze({kind: 'use', encoding, forced} as const)
-  return {facts, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, reasons, action})}
+  return {facts, delivery, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, reasons, action})}
 }
 
 type Independent = 'motion' | 'input.raw' | 'glyph'
@@ -85,5 +85,5 @@ export function independent<K extends Independent>(input: Capture, operation: K)
     : operation === 'glyph'
       ? Object.freeze({kind: 'use', encoding: 'unicode', fallback: 'ascii'} as const)
       : Object.freeze({kind: 'use', encoding: operation} as const)
-  return {facts, advice: Object.freeze({operation, support, reasons, action})}
+  return {facts, delivery, advice: Object.freeze({operation, support, reasons, action})}
 }

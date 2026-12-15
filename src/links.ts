@@ -59,7 +59,9 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   const base = {operation: 'hyperlink', preference, reasons} as const
   function decide(): LinkAdvice {
     if (blocks.length || support === 'unsupported' || support === 'conflict') {
-      const reroute = input.role === 'machine' || input.overlap === 'machine'
+      const plain = delivery.alternatives.find(candidate => candidate.operation === 'text')
+      const textLost = plain?.outcome === 'blocked' || plain?.outcome === 'consumed'
+      const reroute = input.role === 'machine' || input.overlap === 'machine' || textLost
       return {...base, support, action: Object.freeze({kind: 'fallback', cause: lead.rule,
         text: reroute ? 'reroute' : 'plain-url'} as const)}
     }

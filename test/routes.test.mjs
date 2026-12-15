@@ -20,6 +20,7 @@ test('E04/E08 • feature declarations predict separate cell effects and callbac
     const view = snapshot({...target, path})
     const {delivery, advice} = view.explain(link)
     assert.equal(advice, view.check(link))
+    assert.equal(delivery, view.explain(link).delivery)
     const preserved = delivery.outcome === 'delivered'
     assert.equal(advice.action.kind === 'use', preserved)
     const kitty = record('evidence/E39.json').frames[index]
@@ -95,4 +96,11 @@ test('F32/F39/F40 • one pane can answer, consume and forward separate operatio
     assert.ok(Object.isFrozen(trace.steps[0]))
   }
   assert.equal(tracePath(input, 'image').steps[0].kind, 'wrapped')
+})
+
+test('a missing tail is visible on force and a known text barrier requires rerouting', () => {
+  const forced = snapshot({...target, links: 'always', path: {end: 'unknown', hops: [tmux]}})
+  assert.deepEqual(forced.check(link).action.route, [{at: 0, kind: 'native'}, {at: 1, kind: 'unknown'}])
+  const path = display({kind: 'layer', handles: {hyperlink: 'blocked', text: 'blocked'}})
+  assert.equal(snapshot({...target, path}).check(link).action.text, 'reroute')
 })

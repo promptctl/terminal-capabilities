@@ -1,4 +1,3 @@
-import {tracePath} from './routes.js'
 import {copyObservation, sameScope, type assess, type Capture, type Observation, type Scope} from './evidence.js'
 import type {linkDecision} from './links.js'
 
@@ -92,7 +91,7 @@ export function details(input: Capture, facts: ReturnType<typeof assess>, parser
   }) : undefined
   return Object.freeze({
     scope, output: input.output, role: input.role, overlap: input.overlap,
-    path: input.path, delivery: tracePath(input, op), formatter: input.formatter[op] ?? 'preserve',
+    path: input.path, formatter: input.formatter[op] ?? 'preserve',
     evidence, before: facts.before, after: facts.after, discarded: facts.discarded,
     observedSupport: facts.support, parser: describeParser(parser, input, facts),
     conventions, corrections: Object.freeze(corrections)

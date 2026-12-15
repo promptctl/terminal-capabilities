@@ -23,6 +23,7 @@ function adviceOf(results: Decisions): Advice {
 }
 
 export type Explanation<K extends keyof Advice> = ReturnType<typeof details> & Readonly<{
+  delivery: Decisions[K]['delivery']
   advice: Advice[K]
   original: Advice[K]
 }>
@@ -46,7 +47,7 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
     const advice = check(operation)
     const parser = operation === 'hyperlink' ? current.hyperlink.parser : undefined
     return Object.freeze({...details(input, current[operation].facts, parser, history),
-      advice, original: original[operation]})
+      delivery: current[operation].delivery, advice, original: original[operation]})
   }
   function correct(index: number, replacement: Replacement) {
     const change = amend(input, index, replacement)

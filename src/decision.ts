@@ -16,6 +16,7 @@ export function context(input: Capture, operation: Operation) {
   if (input.overlap === 'machine') blocks.push(reason('sink.shared-machine'))
   if (input.role === 'machine') blocks.push(reason('sink.machine'))
   if (transform !== 'preserve') blocks.push(reason('formatter.' + transform))
+  // [LAW:single-enforcer] Only uncertainty can be crossed by an operation's explicit force policy.
   const delivery = tracePath(input, operation)
   if (delivery.at !== 'formatter' && delivery.outcome !== 'delivered' && delivery.outcome !== 'unknown') {
     blocks.push(reason('path.' + delivery.outcome))
