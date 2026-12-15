@@ -243,3 +243,5 @@ The [package boundary](implementation/A1.md), [scoped observations](implementati
 [The editor comparison](implementation/B7.2.md) follows the same foreground guest through resize and distinguishes registration from actual callback delivery in [F52](findings.md#f52). Replay with `python3 -IB research/implementation/editor_read.py research/evidence/E47*.json`.
 
 [Host-window resizes](implementation/B7.3.md) compare each writer, API report and marked surface on Windows and WSL in [F53](findings.md#f53). Replay with `python3 -IB research/implementation/windows_read.py research/evidence/E48b.json`.
+
+[Installed descriptions](implementation/C1.1.md) separate lookup from delivery in [F54](findings.md#f54). [Endpoint comparisons](implementation/C1.2.md) separate the handle, console mode, bridge and visible grid. Both include offline replay commands.

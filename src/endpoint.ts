@@ -1,0 +1,114 @@
+import type {Target} from './evidence.js'
+
+// [LAW:types-are-the-program] Error 6 is a failed lookup on both pipes and ConPTY (F29).
+export type ConsoleMode = Readonly<
+  | {status: 'read'; flags: number}
+  | {status: 'failed'; error: number}
+  | {status: 'invalid' | 'unavailable'}
+>
+type Grid = Readonly<{columns: number; rows: number}>
+type Handlers = Readonly<Partial<Record<string, string>>>
+const transports = ['file', 'pipe', 'pty', 'conpty', 'wsl'] as const
+type Platform =
+  | {platform: 'windows'; mode?: ConsoleMode | undefined}
+  | {platform: 'posix'; isTTY?: boolean | undefined}
+  | {platform: 'browser'; handlers?: Handlers | undefined; widget?: Grid | undefined; backend?: Grid | undefined}
+
+export type Endpoint = Readonly<{
+  handle: string
+  transport?: typeof transports[number] | undefined
+  process?: string | undefined
+  display?: string | undefined
+} & Platform & (
+  | {direction: 'input'}
+  | {direction: 'output'; destination?: 'replay' | undefined}
+)>
+
+// [LAW:parse-dont-validate] Keep an unattempted lookup distinct from an unavailable API.
+function copyMode(mode: ConsoleMode | undefined): ConsoleMode | undefined {
+  if (mode === undefined) return undefined
+  const {status} = mode
+  switch (status) {
+    case 'invalid':
+    case 'unavailable': return Object.freeze({status})
+    case 'read': return Object.freeze({status, flags: dword(mode.flags)})
+    case 'failed': return Object.freeze({status, error: dword(mode.error)})
+    default: throw new TypeError('Invalid console mode result')
+  }
+}
+
+function dword(value: number) {
+  if (!Number.isInteger(value) || value < 0 || value > 0xffffffff) throw new TypeError('Expected an unsigned DWORD')
+  return value
+}
+
+function copyGrid(grid: Grid | undefined) {
+  if (grid === undefined) return undefined
+  const {columns, rows} = grid
+  if (![columns, rows].every(n => Number.isSafeInteger(n) && n >= 0)) throw new TypeError('Invalid cell dimensions')
+  return Object.freeze({columns, rows})
+}
+
+function name(value: unknown) {
+  if (typeof value !== 'string' || !value) throw new TypeError('Expected an endpoint or provider name')
+  return value
+}
+
+function copyPlatform(source: Endpoint): Platform {
+  const {platform} = source
+  switch (platform) {
+    case 'windows': return {platform, mode: copyMode(source.mode)}
+    case 'posix': {
+      const {isTTY} = source
+      if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid descriptor TTY result')
+      return {platform, isTTY}
+    }
+    case 'browser': {
+      const {handlers, widget, backend} = source
+      if (handlers !== undefined && (typeof handlers !== 'object' || Array.isArray(handlers))) {
+        throw new TypeError('Expected named widget handlers')
+      }
+      const copy = handlers === undefined ? undefined : Object.freeze(Object.fromEntries(
+        Object.entries(handlers).map(([operation, provider]) => [name(operation), name(provider)])))
+      return {platform, handlers: copy, widget: copyGrid(widget), backend: copyGrid(backend)}
+    }
+    default: throw new TypeError('Unknown endpoint platform')
+  }
+}
+
+// [LAW:one-source-of-truth] A bridge can carry several streams. Only classify this writer.
+function writer(host: Platform, transport: Endpoint['transport']): Target['output'] {
+  const isTTY = host.platform === 'posix' ? host.isTTY : undefined
+  if (transport === 'pipe' || transport === 'file') return Object.freeze({kind: transport, isTTY})
+  if (host.platform === 'browser') return Object.freeze({kind: 'browser'})
+  if (host.platform === 'windows' && host.mode?.status === 'read') return Object.freeze({kind: 'tty'})
+  return Object.freeze({isTTY})
+}
+
+type Inspection = Endpoint & Readonly<{vt: boolean | undefined}> & (
+  | {readonly direction: 'input'}
+  | Readonly<{direction: 'output'; output: Target['output']; processedOutput: boolean | undefined}>
+)
+
+// [LAW:effects-at-boundaries] The host owns OS calls, handlers, input grants and restoration.
+export function inspectEndpoint<P extends Endpoint['platform'], D extends Endpoint['direction']>(
+  source: Endpoint & {platform: P; direction: D}
+): Extract<Inspection, {platform: P; direction: D}>
+export function inspectEndpoint(source: Endpoint): Inspection {
+  const {direction, handle, transport, process, display} = source
+  if (transport !== undefined && !transports.includes(transport)) throw new TypeError('Unknown transport')
+  const host = copyPlatform(source)
+  const flags = host.platform === 'windows' && host.mode?.status === 'read' ? host.mode.flags : undefined
+  // ENABLE_ECHO_INPUT shares its bit with ENABLE_VIRTUAL_TERMINAL_PROCESSING.
+  const vt = flags === undefined ? undefined : (flags & (direction === 'input' ? 0x0200 : 0x0004)) !== 0
+  const facts = {...host, handle: name(handle), transport, vt,
+    process: process === undefined ? undefined : name(process),
+    display: display === undefined ? undefined : name(display)}
+  if (direction === 'input') return Object.freeze({...facts, direction})
+  const {destination} = source
+  if (direction !== 'output' || (destination !== undefined && destination !== 'replay')) {
+    throw new TypeError('Invalid output endpoint')
+  }
+  const processedOutput = flags === undefined ? undefined : (flags & 0x0001) !== 0
+  return Object.freeze({...facts, direction, destination, processedOutput, output: writer(host, transport)})
+}

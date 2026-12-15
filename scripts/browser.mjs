@@ -25,7 +25,14 @@ async function load(guarded) {
         }
       }
     }
-    const {check, snapshot, createFramer, matchReply, createCoordinator} = await import('/index.js')
+    const {check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint} = await import('/index.js')
+    const panel = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
+      widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}, handlers: {hyperlink: 'v2'}})
+    if (panel.widget.columns !== 80 || panel.backend.columns !== 64 ||
+        panel.handlers.hyperlink !== 'v2' || panel.vt !== undefined) throw Error('Widget evidence')
+    const described = snapshot({output: panel.output, terminfo: {
+      term: 'widget', origin: 'adapter', status: 'found', values: {colors: 256}}})
+    if (described.check('colour').inferred !== 'indexed') throw Error('Browser description')
     let accepted = 0
     const unclaimed = []
     const input = createFramer(frame => {

@@ -1,0 +1,97 @@
+{
+  "captured_ns": 1797364732880725000,
+  "cleanup": {
+    "private_databases_and_source": "TemporaryDirectory removed on exit",
+    "ptys": "both PTY descriptors closed"
+  },
+  "evidence": "E49a",
+  "excluded": {
+    "reason": "Lookup ran before either PTY was opened. It cannot link the selected database to the process that wrote the frame; superseded by E49b under M16.2.",
+    "status": "excluded"
+  },
+  "host": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.15.3"
+  },
+  "input": {
+    "description": "pctlc11x|promptctl C1.1 synthetic description,\n\tam,\n\tAX,\n",
+    "description_sha256": "b2528efb524424407c33d28cadcc0c02cf870a74be31e8e8b4d30063eb601f96",
+    "frame_hex": "1b5d383b3b68747470733a2f2f6578616d706c652e696e76616c69642f63312e31076c6162656c1b5d383b3b07",
+    "frame_sha256": "106f69946a6ca4f4350935b31508fb3c3a733612fcfabddbcabde254071b53b0",
+    "name": "pctlc11x"
+  },
+  "lookups": [
+    {
+      "case": "absent",
+      "result": {
+        "argv": [
+          "infocmp",
+          "-A",
+          "<private database>",
+          "-1",
+          "-x",
+          "pctlc11x"
+        ],
+        "status": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "term": "pctlc11x"
+    },
+    {
+      "case": "present",
+      "result": {
+        "argv": [
+          "infocmp",
+          "-A",
+          "<private database>",
+          "-1",
+          "-x",
+          "pctlc11x"
+        ],
+        "status": 0,
+        "stderr": "",
+        "stdout": "#\tReconstructed via infocmp from file: <private-directory>/present/70/pctlc11x\npctlc11x|promptctl C1.1 synthetic description,\n\tam,\n\tAX,\n"
+      },
+      "term": "pctlc11x"
+    }
+  ],
+  "method": "C1.1",
+  "pty_frames": [
+    {
+      "read_hex": "1b5d383b3b68747470733a2f2f6578616d706c652e696e76616c69642f63312e31076c6162656c1b5d383b3b07",
+      "write_count": 45,
+      "written_hex": "1b5d383b3b68747470733a2f2f6578616d706c652e696e76616c69642f63312e31076c6162656c1b5d383b3b07"
+    },
+    {
+      "read_hex": "1b5d383b3b68747470733a2f2f6578616d706c652e696e76616c69642f63312e31076c6162656c1b5d383b3b07",
+      "write_count": 45,
+      "written_hex": "1b5d383b3b68747470733a2f2f6578616d706c652e696e76616c69642f63312e31076c6162656c1b5d383b3b07"
+    }
+  ],
+  "question": [
+    "Q07.1",
+    "Q16.1"
+  ],
+  "started_ns": 1797364732867056000,
+  "tools": {
+    "infocmp": {
+      "argv": [
+        "infocmp",
+        "-V"
+      ],
+      "status": 0,
+      "stderr": "",
+      "stdout": "ncurses 6.0.20150808\n"
+    },
+    "tic": {
+      "argv": [
+        "tic",
+        "-V"
+      ],
+      "status": 0,
+      "stderr": "",
+      "stdout": "ncurses 6.0.20150808\n"
+    }
+  }
+}

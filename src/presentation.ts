@@ -1,6 +1,7 @@
 import {context, display} from './decision.js'
 import {reason, type Capture, type Reasons, type Support} from './evidence.js'
 import type {Depth} from './preferences.js'
+import {terminfoDepth} from './terminfo.js'
 
 // [LAW:single-enforcer] Colour and motion share the explicit false-like exceptions in the E05 comparison.
 function continuousIntegration(input: Capture) {
@@ -14,6 +15,8 @@ function profile(input: Capture): Depth | 'none' | 'unknown' {
   const {TERM, COLORTERM} = input.env
   if (TERM === 'dumb' || (!display(input) && input.role !== 'pager')) return 'unknown'
   if (COLORTERM === 'truecolor' || COLORTERM === '24bit' || TERM?.endsWith('-direct')) return 'rgb'
+  const supplied = input.terminfo && terminfoDepth(input.terminfo, TERM)
+  if (supplied) return supplied
   if (TERM?.endsWith('-256color')) return 'indexed'
   if (input.role === 'pager' || /^(ansi|xterm|screen|tmux|linux|vt100)(-|$)/.test(TERM ?? '')) return 'basic'
   return 'unknown'

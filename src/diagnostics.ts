@@ -94,6 +94,7 @@ export function details(input: Capture, facts: ReturnType<typeof assess>, parser
     path: input.path, formatter: input.formatter[op] ?? 'preserve',
     evidence, before: facts.before, after: facts.after, discarded: facts.discarded,
     observedSupport: facts.support, parser: describeParser(parser, input, facts),
+    terminfo: input.terminfo?.summary(input.env.TERM),
     conventions, corrections: Object.freeze(corrections)
   })
 }

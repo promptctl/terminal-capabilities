@@ -1,6 +1,7 @@
 import {copyPath, type Path} from './routes.js'
 import {preferences, type ColourIntent, type Depth, type Resolver} from './preferences.js'
 import type {Build} from './versions.js'
+import {describeTerminfo, type Terminfo} from './terminfo.js'
 
 const operations = ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw',
   'text', 'underline.single', 'underline.curly', 'cursor.query', 'prompt.mark', 'image'] as const
@@ -39,6 +40,7 @@ export type Target = Readonly<{
   overlap?: typeof overlaps[number]
   formatter?: Readonly<Formatter>
   build?: Build
+  terminfo?: Terminfo
   path?: 'direct' | 'unknown' | Path | Readonly<{blockedAt: number}>
   activation?: 'exact' | 'unknown' | 'unsafe'
   links?: 'always' | 'never' | 'auto'
@@ -140,6 +142,7 @@ export function capture(target: Target) {
     build: build && copyBuild(build), activation, links, path: pathOf(target.path, selected),
     role, overlap, formatter: Object.freeze(transforms),
     env: environment, colour, depth, motion, glyph,
+    terminfo: target.terminfo && describeTerminfo(target.terminfo),
     observations: Object.freeze((observations ?? []).map(copyObservation))
   })
 }

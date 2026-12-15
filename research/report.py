@@ -15,9 +15,11 @@ if __name__ == "__main__":
 if __package__:
     from . import read_clients, read_delivery, read_editor, read_fzf, read_ink, read_native, read_npm, read_sync
     from .foundations.catalogue import STUDIES
+    from .implementation.description_read import read as description
 else:
     import read_clients, read_delivery, read_editor, read_fzf, read_ink, read_native, read_npm, read_sync
     from foundations.catalogue import STUDIES
+    from implementation.description_read import read as description
 
 # Each use is a candidate inference with a named reader. Recheck it if the finding changes.
 INDEX = {
@@ -44,6 +46,7 @@ INDEX = {
     "F52": (["Q13.1"], ["E47a", "E47b", "E47c"],
             "Editor · pair the live guest with the widget and check the actual callback after replacement"),
     "F53": (["Q13.1"], ["E48b"], "Windows and WSL · check the foreground writer against the visible grid"),
+    "F54": (["Q07.1"], ["E49c"], "Separate a local lookup from delivery to the PTY"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
     "F20": (["Q20.1"], ["E15"], "CLI output · check the formatter and the final sink"),
     "F21": (["Q21.1"], ["E16"], "Shell widgets · test the next paste after accept and cancel"),
@@ -141,6 +144,8 @@ def report(root):
     yield from trace(INDEX, data, questions, methods, findings, {}, CONTROLS,
                      (study.question for study in STUDIES))
     yield "Replay each foundations reader with python3 -I research/foundations/catalogue.py --details"
+    entry = description(data["E49c"])
+    yield f"Installed description · {entry['colors']} colours · {entry['frames']} intact PTY frames"
     yield "\nMeasured backgrounds, OSC 11 reply bytes"
     for key in ("E01", "E02", "E03"):
         run = data[key]

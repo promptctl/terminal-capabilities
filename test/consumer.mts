@@ -1,4 +1,11 @@
-import {assess, capture} from 'terminal-capabilities'
+import {assess, capture, inspectEndpoint} from 'terminal-capabilities'
+
+const stdout = inspectEndpoint({platform: 'windows', direction: 'output', handle: 'stdout',
+  transport: 'conpty', mode: {status: 'read', flags: 7}})
+const unavailable = inspectEndpoint({platform: 'windows', direction: 'input', handle: 'stdin',
+  mode: {status: 'unavailable'}})
+if (!stdout.vt || stdout.output.kind !== 'tty' || unavailable.vt !== undefined ||
+    'output' in unavailable) throw Error('Per-handle evidence lost')
 
 const input = capture({output: {kind: 'browser'}, scope: {target: 'widget', generation: 1, recipient: 'view'}})
 const claim = assess(input, 'hyperlink')
@@ -13,6 +20,11 @@ if (parser.inferred !== 'supported' || parser.matches[0]?.citation.finding !== '
 }
 
 import {check, snapshot} from 'terminal-capabilities'
+const provided = snapshot({output: {isTTY: true}, terminfo: {origin: 'ssh', term: 'study',
+  status: 'found', values: {colors: 8, Sync: {status: 'unavailable'}}, corrections: {colors: 256}}})
+if (provided.check('colour').inferred !== 'indexed' ||
+    provided.input.terminfo?.lookup('Sync').result.status !== 'unavailable' ||
+    !provided.explain('colour').terminfo?.colors.corrected) throw Error('Lost description evidence')
 const target = {output: {isTTY: true}, env: {TERM_PROGRAM: 'Alacritty', TERM_PROGRAM_VERSION: '0.11.0'}}
 const link = check('hyperlink', target)
 if (link.action.kind !== 'use' || link.action.encoding !== 'osc8' ||
