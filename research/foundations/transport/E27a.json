@@ -1,0 +1,1138 @@
+{
+  "question": "Q16.1",
+  "method": "M16.1b",
+  "recorder_sha256": "8666649c8ced7ed7990bdf391a594eb7e13d2102ff7e3ca58b958b7af34f43b3",
+  "channel_sha256": "abd74e9a23982ac04aefa776ba421c11fcce16832ffa289afefac604d43afc81",
+  "grid_sha256": "81f7e0c6b96efbd49d563d8ee72da9de78eaffaf5bf111a39792db326c74165f",
+  "utc": "2026-12-15T01:11:04.417562+00:00",
+  "system": "27.3",
+  "python": "3.13.15",
+  "node": "v26.15.0",
+  "engine": "6.0.0",
+  "tmux": "tmux 3.8a",
+  "screen": "Screen version 4.00.03 (FAU) 23-Oct-06",
+  "screen_version_exit": 1,
+  "zellij": "zellij 0.46.1",
+  "zellij_sha256": "75db45eacedeb7cb09bd37654f04345fb8817e399e6197b08998e69e4a7e7c0e",
+  "cases": {
+    "direct": {
+      "frames": [
+        {
+          "stage": "initial",
+          "events": [
+            {
+              "at": 68918897776000,
+              "data": "1b5b324a1b5b485b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e441b5b333b37481b5b366e",
+              "replies": [
+                "1b5b333b3752"
+              ],
+              "end": 68918904206583
+            }
+          ],
+          "client": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  null
+                ]
+              }
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "stage": "resize",
+          "events": [
+            {
+              "at": 68919681210500,
+              "data": "1b5b333b37481b5b366e",
+              "replies": [
+                "1b5b333b3752"
+              ],
+              "end": 68919683401916
+            }
+          ],
+          "client": [
+            92,
+            28,
+            0,
+            0
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  null
+                ]
+              }
+            ],
+            "size": [
+              92,
+              28
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        }
+      ],
+      "exit": 0,
+      "writer": {
+        "term": "xterm-256color",
+        "colour": null,
+        "tunnel": {
+          "TMUX": false,
+          "STY": false,
+          "ZELLIJ": false
+        },
+        "stages": [
+          {
+            "ctty": [
+              80,
+              24,
+              0,
+              0
+            ],
+            "writer": [
+              80,
+              24,
+              0,
+              0
+            ],
+            "stdin": [
+              80,
+              24,
+              0,
+              0
+            ],
+            "request": "1b5b324a1b5b485b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e441b5b333b37481b5b366e",
+            "sent": 68918897713791,
+            "received": [
+              [
+                68918904232833,
+                "1b5b333b3752"
+              ]
+            ],
+            "end": 68919249482125
+          },
+          {
+            "ctty": [
+              92,
+              28,
+              0,
+              0
+            ],
+            "writer": [
+              92,
+              28,
+              0,
+              0
+            ],
+            "stdin": [
+              92,
+              28,
+              0,
+              0
+            ],
+            "request": "1b5b333b37481b5b366e",
+            "sent": 68919681126541,
+            "received": [
+              [
+                68919683483750,
+                "1b5b333b3752"
+              ]
+            ],
+            "end": 68920041048750
+          }
+        ],
+        "restored": true
+      },
+      "parser_exit": 0,
+      "removed": true
+    },
+    "ssh-pty": {
+      "frames": [
+        {
+          "stage": "initial",
+          "events": [
+            {
+              "at": 68920581782125,
+              "data": "1b5b324a1b5b485b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e441b5b333b37481b5b366e",
+              "replies": [
+                "1b5b333b3752"
+              ],
+              "end": 68920588447375
+            }
+          ],
+          "client": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  null
+                ]
+              }
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "stage": "resize",
+          "events": [
+            {
+              "at": 68921371726791,
+              "data": "1b5b333b37481b5b366e",
+              "replies": [
+                "1b5b333b3752"
+              ],
+              "end": 68921373549250
+            }
+          ],
+          "server": [
+            92,
+            28
+          ],
+          "client": [
+            92,
+            28,
+            0,
+            0
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  null
+                ]
+              }
+            ],
+            "size": [
+              92,
+              28
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        }
+      ],
+      "channel": {
+        "pty": true,
+        "term": "xterm-256color",
+        "size": [
+          80,
+          24,
+          0,
+          0
+        ],
+        "cipher": "chacha20-poly1305@openssh.com",
+        "socket": "AF_UNIX",
+        "asyncssh": "2.24.2",
+        "cryptography": "51.0.1",
+        "slave": [
+          80,
+          24
+        ],
+        "restored": true,
+        "closed": true
+      },
+      "exit": 0,
+      "writer": {
+        "term": "xterm-256color",
+        "colour": null,
+        "tunnel": {
+          "TMUX": false,
+          "STY": false,
+          "ZELLIJ": false
+        },
+        "stages": [
+          {
+            "ctty": [
+              80,
+              24,
+              0,
+              0
+            ],
+            "writer": [
+              80,
+              24,
+              0,
+              0
+            ],
+            "stdin": [
+              80,
+              24,
+              0,
+              0
+            ],
+            "request": "1b5b324a1b5b485b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e441b5b333b37481b5b366e",
+            "sent": 68920580640791,
+            "received": [
+              [
+                68920588581208,
+                "1b5b333b3752"
+              ]
+            ],
+            "end": 68920936017250
+          },
+          {
+            "ctty": [
+              92,
+              28,
+              0,
+              0
+            ],
+            "writer": [
+              92,
+              28,
+              0,
+              0
+            ],
+            "stdin": [
+              92,
+              28,
+              0,
+              0
+            ],
+            "request": "1b5b333b37481b5b366e",
+            "sent": 68921371448500,
+            "received": [
+              [
+                68921373568333,
+                "1b5b333b3752"
+              ]
+            ],
+            "end": 68921728732583
+          }
+        ],
+        "restored": true
+      },
+      "parser_exit": 0,
+      "removed": true
+    },
+    "ssh-pipe": {
+      "frames": [
+        {
+          "stage": "initial",
+          "events": [
+            {
+              "at": 68922254542125,
+              "data": "1b5b324a1b5b485b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e441b5b333b37481b5b366e",
+              "replies": [
+                "1b5b333b3752"
+              ],
+              "end": 68922257902000
+            }
+          ],
+          "client": null,
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  null
+                ]
+              }
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "stage": "resize",
+          "events": [
+            {
+              "at": 68923043519875,
+              "data": "1b5b333b37481b5b366e",
+              "replies": [
+                "1b5b333b3752"
+              ],
+              "end": 68923045675083
+            }
+          ],
+          "client": null,
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  null
+                ]
+              }
+            ],
+            "size": [
+              92,
+              28
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        }
+      ],
+      "channel": {
+        "pty": false,
+        "term": null,
+        "size": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cipher": "chacha20-poly1305@openssh.com",
+        "socket": "AF_UNIX",
+        "asyncssh": "2.24.2",
+        "cryptography": "51.0.1",
+        "closed": true
+      },
+      "exit": 0,
+      "stderr_bytes": 0,
+      "writer": {
+        "term": null,
+        "colour": null,
+        "tunnel": {
+          "TMUX": false,
+          "STY": false,
+          "ZELLIJ": false
+        },
+        "stages": [
+          {
+            "ctty": null,
+            "writer": null,
+            "stdin": null,
+            "request": "1b5b324a1b5b485b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e441b5b333b37481b5b366e",
+            "sent": 68922254026000,
+            "received": [
+              [
+                68922257922750,
+                "1b5b333b3752"
+              ]
+            ],
+            "end": 68922612390250
+          },
+          {
+            "ctty": null,
+            "writer": null,
+            "stdin": null,
+            "request": "1b5b333b37481b5b366e",
+            "sent": 68923042852500,
+            "received": [
+              [
+                68923045702375,
+                "1b5b333b3752"
+              ]
+            ],
+            "end": 68923397840750
+          }
+        ]
+      },
+      "parser_exit": 0,
+      "removed": true
+    },
+    "tmux": {
+      "frames": [
+        {
+          "stage": "initial",
+          "events": [
+            {
+              "at": 68923534141500,
+              "data": "1b5b3f31303439681b5b32323b303b30741b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+              "replies": [
+                "1b5b3f313b3263",
+                "1b5b3e303b3237363b3063",
+                "1b5b3f323032363b322479"
+              ],
+              "end": 68923574031708
+            },
+            {
+              "at": 68923574085416,
+              "data": "1b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+              "replies": [],
+              "end": 68923575599500
+            },
+            {
+              "at": 68923575644291,
+              "data": "1b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+              "replies": [],
+              "end": 68923577228041
+            },
+            {
+              "at": 68923577240041,
+              "data": "1b5b3f32303236681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3f323032366c",
+              "replies": [],
+              "end": 68923578703458
+            },
+            {
+              "at": 68923941182541,
+              "data": "1b5b3f32303236681b5b4a5b1b5d383b69643d746d7578313b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e441b5b333b37481b5b3f323032366c",
+              "replies": [],
+              "end": 68923943315000
+            }
+          ],
+          "client": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "pane": [
+            80,
+            24
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  null
+                ]
+              }
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "stage": "split",
+          "events": [
+            {
+              "at": 68924374864666,
+              "data": "1b5b3f32303236681b5b3f32356c1b5b3f31326c1b5b3f3235681b5b3f323032366c1b5b3f32303236681b5b3f32356c1b5b485b1b5d383b69643d746d7578313b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e441b5b3330581b5b3331431b5b4b081b5b33326de294821b28421b5b6d1b5b323b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b333b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b343b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b353b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b363b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b373b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b383b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b393b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b31303b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b31313b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b31323b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b31333b3430481b5b314b1b5b32431b5b4b081b5b33326de294821b28421b5b6d1b5b31343b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b31353b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b31363b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b31373b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b31383b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b31393b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b32303b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b32313b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b32323b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b32333b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b32343b3430481b5b314b1b5b32431b5b4b081b5b33376de294821b28421b5b6d1b5b3f31326c1b5b3f3235681b5b333b31481b5b3f323032366c",
+              "replies": [],
+              "end": 68924377016000
+            },
+            {
+              "at": 68924736941083,
+              "data": "1b5b3643",
+              "replies": [],
+              "end": 68924738565000
+            }
+          ],
+          "client": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "pane": [
+            40,
+            24
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  null
+                ]
+              }
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "stage": "joined",
+          "events": [
+            {
+              "at": 68925182655375,
+              "data": "1b5b3f32303236681b5b3f32356c1b5b485b1b5d383b69643d746d7578313b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e441b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b33641b5b3f323032366c",
+              "replies": [],
+              "end": 68925184489958
+            },
+            {
+              "at": 68925554860833,
+              "data": "1b5b3643",
+              "replies": [],
+              "end": 68925556540750
+            }
+          ],
+          "client": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "pane": [
+            80,
+            24
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  null
+                ]
+              }
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "stage": "resize",
+          "events": [
+            {
+              "at": 68925973029125,
+              "data": "1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3238721b5b333b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+              "replies": [],
+              "end": 68925974953916
+            },
+            {
+              "at": 68925974970791,
+              "data": "1b5b3f32303236681b5b3f32356c1b5b485b1b5d383b69643d746d7578313b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d454e441b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b33641b5b3f323032366c",
+              "replies": [],
+              "end": 68925976923375
+            },
+            {
+              "at": 68926339572291,
+              "data": "1b5b3643",
+              "replies": [],
+              "end": 68926341243500
+            }
+          ],
+          "client": [
+            92,
+            28,
+            0,
+            0
+          ],
+          "pane": [
+            92,
+            28
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  "https://example.org/study",
+                  null
+                ]
+              }
+            ],
+            "size": [
+              92,
+              28
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        }
+      ],
+      "failure": "TimeoutExpired",
+      "removed": true
+    },
+    "screen": {
+      "frames": [
+        {
+          "stage": "initial",
+          "events": [
+            {
+              "at": 68934424845000,
+              "data": "1b5b3f31303439681b5b21701b5b3f333b346c1b5b346c1b3e1b5b346c1b5b3f31681b3d1b5b306d1b28421b5b313b323472",
+              "replies": [],
+              "end": 68934452151750
+            },
+            {
+              "at": 68934452212375,
+              "data": "1b5b481b5b324a1b5b481b5b324a",
+              "replies": [],
+              "end": 68934453885041
+            },
+            {
+              "at": 68934899883833,
+              "data": "1b5b481b5b324a5b74686572655d454e441b5b333b3748",
+              "replies": [],
+              "end": 68934902188916
+            }
+          ],
+          "client": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              }
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "stage": "resize",
+          "events": [
+            {
+              "at": 68935337211875,
+              "data": "1b5b313b3238721b5b481b5b324a1b5b34425b74686572655d454e441b5b373b3748",
+              "replies": [],
+              "end": 68935339073166
+            },
+            {
+              "at": 68935690606791,
+              "data": "1b5b3441",
+              "replies": [],
+              "end": 68935693411291
+            }
+          ],
+          "client": [
+            92,
+            28,
+            0,
+            0
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 4,
+                "col": 0,
+                "links": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              }
+            ],
+            "size": [
+              92,
+              28
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        }
+      ],
+      "failure": "TimeoutExpired",
+      "removed": true
+    },
+    "tmux-screen": {
+      "frames": [
+        {
+          "stage": "initial",
+          "events": [
+            {
+              "at": 68943182407000,
+              "data": "1b5b3f31303439681b5b32323b303b30741b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+              "replies": [
+                "1b5b3f313b3263",
+                "1b5b3e303b3237363b3063",
+                "1b5b3f323032363b322479"
+              ],
+              "end": 68943229423291
+            },
+            {
+              "at": 68943229480750,
+              "data": "1b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+              "replies": [],
+              "end": 68943231151375
+            },
+            {
+              "at": 68943231199041,
+              "data": "1b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+              "replies": [],
+              "end": 68943232785125
+            },
+            {
+              "at": 68943232818875,
+              "data": "1b5b3f32303236681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3f323032366c",
+              "replies": [],
+              "end": 68943234332708
+            },
+            {
+              "at": 68943739464166,
+              "data": "1b5b3f32303236680d0a1b5b4a1b5b481b5b4b5b74686572655d454e441b5b333b37481b5b3f323032366c1b5b3f32303236681b5b3f32356c1b5b3f31326c1b5b3f3235681b5b3f323032366c",
+              "replies": [],
+              "end": 68943742550291
+            }
+          ],
+          "client": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              }
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "stage": "resize",
+          "events": [
+            {
+              "at": 68944184842166,
+              "data": "1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3238721b5b333b37481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+              "replies": [],
+              "end": 68944186547833
+            },
+            {
+              "at": 68944186560750,
+              "data": "1b5b3f32303236681b5b3f32356c1b5b485b74686572655d454e441b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b333b37481b5b3f323032366c1b5b3f32303236681b5b323b31481b5b4a1b5b481b5b4b1b5b34425b74686572655d454e441b5b373b37481b5b3f323032366c",
+              "replies": [],
+              "end": 68944188607166
+            },
+            {
+              "at": 68944540639000,
+              "data": "1b5b3364",
+              "replies": [],
+              "end": 68944543287916
+            }
+          ],
+          "client": [
+            92,
+            28,
+            0,
+            0
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 4,
+                "col": 0,
+                "links": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              }
+            ],
+            "size": [
+              92,
+              28
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        }
+      ],
+      "failure": "TimeoutExpired",
+      "removed": true
+    },
+    "screen-tmux": {
+      "frames": [
+        {
+          "stage": "initial",
+          "events": [
+            {
+              "at": 68952645190666,
+              "data": "1b5b3f31303439681b5b21701b5b3f333b346c1b5b346c1b3e1b5b346c1b5b3f31681b3d1b5b306d1b28421b5b313b323472",
+              "replies": [],
+              "end": 68952669418208
+            },
+            {
+              "at": 68952669485583,
+              "data": "1b5b481b5b324a1b5b481b5b324a",
+              "replies": [],
+              "end": 68952671361791
+            },
+            {
+              "at": 68952728602625,
+              "data": "1b5b481b5b324a1b5b3f31303030681b5b3f313030306c1b5b3f3130303268",
+              "replies": [],
+              "end": 68952730086500
+            },
+            {
+              "at": 68952730143583,
+              "data": "1b5b3f32356c1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3f313030326c1b5b3f31303030681b5b3f313030306c1b5b3f31303032681b5b3f32356c1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b1b5b3f31326c1b5b3f3235681b5b48",
+              "replies": [],
+              "end": 68952731967125
+            },
+            {
+              "at": 68953149376875,
+              "data": "1b5b481b5b324a5b74686572655d454e441b5b333b3748",
+              "replies": [],
+              "end": 68953151550541
+            }
+          ],
+          "client": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              }
+            ],
+            "size": [
+              80,
+              24
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        },
+        {
+          "stage": "resize",
+          "events": [
+            {
+              "at": 68953586347041,
+              "data": "1b5b313b3238721b5b3f313030326c1b5b481b5b324a1b5b34425b74686572655d454e441b5b3f31303032681b5b373b3748",
+              "replies": [],
+              "end": 68953588067208
+            },
+            {
+              "at": 68953588079875,
+              "data": "1b5b3f313030326c1b5b480a0a1b5b3f31303030681b5b3f313030306c1b5b3f31303032681b5b3f32356c1b5b485b74686572655d454e441b5b4b0d0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b0a1b5b4b1b5b3f31326c1b5b3f3235681b5b323541",
+              "replies": [],
+              "end": 68953589666625
+            },
+            {
+              "at": 68953948395500,
+              "data": "1b5b3643",
+              "replies": [],
+              "end": 68953950069208
+            }
+          ],
+          "client": [
+            92,
+            28,
+            0,
+            0
+          ],
+          "grid": {
+            "labels": [
+              {
+                "row": 0,
+                "col": 0,
+                "links": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              }
+            ],
+            "size": [
+              92,
+              28
+            ],
+            "cursor": [
+              6,
+              2
+            ]
+          }
+        }
+      ],
+      "failure": "TimeoutExpired",
+      "removed": true
+    },
+    "zellij": {
+      "frames": [
+        {
+          "stage": "initial",
+          "events": [
+            {
+              "at": 68961469756916,
+              "data": "5468657265206973206e6f206163746976652073657373696f6e210d0a",
+              "replies": [],
+              "end": 68961472151583
+            }
+          ]
+        }
+      ],
+      "parser_exit": 0,
+      "failure": "TimeoutError",
+      "gate": "ready",
+      "removed": true
+    }
+  }
+}
