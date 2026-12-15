@@ -37,6 +37,7 @@ if [[ $INTEGRATION == 1 ]]; then
     kitty-integration
     unfunction kitty-integration
 fi
+print -r ready > "$HOME/started"
 while [[ ! -e $HOME/start ]]; do sleep 0.02; done
 """
 MARK = re.compile(rb"\x1b\]133;([^\x07\x1b]*)(?:\x07|\x1b\\)")
@@ -82,6 +83,9 @@ def trial(root, path, row, slave, master):
     cmd = ["/bin/zsh", "-d", "-i"]
     tmux = ["tmux", "-S", root / "nested"]
     if pane:
+        description = module.parents[2] / "terminfo"
+        env["TERMINFO"] = str(description)
+        row["description"] = surface.digest(description / "78" / "xterm-kitty")
         (root / "conf").write_text("set -g status off\nset -g set-titles off\n")
         cmd = [*tmux, "-f", root / "conf", "new-session", "-s", "probe", *cmd]
     stream = bytearray()
@@ -108,8 +112,10 @@ def trial(root, path, row, slave, master):
                             preexec_fn=foreground)
     try:
         if pane:
-            while not (root / "status").exists() and not (root / "nested").exists():
+            while not (root / "started").exists():
                 if proc.poll() is not None or time.monotonic() - start > 4:
+                    pump(.05)
+                    row["description_error"] = b"terminal" in stream
                     raise RuntimeError("no pane")
                 time.sleep(.03)
             pump(.15)
@@ -147,7 +153,8 @@ def trial(root, path, row, slave, master):
         if pane:
             check = subprocess.run([*tmux, "has-session", "-t", "probe"], env=env, timeout=2,
                                    capture_output=True)
-            row["session_absent"] = check.returncode == 1 and b"no server" in check.stderr
+            row["session_absent"] = check.returncode == 1 and (
+                b"no server" in check.stderr or b"No such file" in check.stderr)
     finally:
         if proc.poll() is None:
             if pane:
@@ -168,4 +175,4 @@ def collect(root, path, row):
 
 
 if __name__ == "__main__":
-    surface.run("Q15.1", "M15.1", collect, MODES + tuple(m + "-pane" for m in MODES))
+    surface.run("Q15.1", "M15.1b", collect, tuple(m + "-pane" for m in MODES))
