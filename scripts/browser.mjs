@@ -26,7 +26,7 @@ async function load(guarded) {
       }
     }
     const {check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
-      createSession, interpretKeyboard} = await import('/index.js')
+      createSession, interpretKeyboard, planText, widthStrategy, planPalette} = await import('/index.js')
     const panel = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}, handlers: {hyperlink: 'v2'}})
     if (panel.widget.columns !== 80 || panel.backend.columns !== 64 ||
@@ -34,6 +34,12 @@ async function load(guarded) {
     const described = snapshot({output: panel.output, terminfo: {
       term: 'widget', origin: 'adapter', status: 'found', values: {colors: 256}}})
     if (described.check('colour').inferred !== 'indexed') throw Error('Browser description')
+    const widths = widthStrategy({grid: {id: 'widget', columns: 80, rows: 21}, row: 1,
+      provider: 'cell', version: '1', unicode: null, source: 'supplied', observations: []})
+    if (widths.lookup({grid: 'widget', row: 1, column: 1, text: '中'}) !== null ||
+        described.check('underline.dotted').action.text !== 'plain' ||
+        planText(described.input, '✓', {ascii: 'OK'}).action.text !== 'OK' ||
+        planPalette(described.input, 67).action.kind !== 'skip') throw Error('Unknown widget properties')
     let accepted = 0
     const unclaimed = []
     const input = createFramer(frame => {

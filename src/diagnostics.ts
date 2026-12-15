@@ -12,7 +12,7 @@ export function amend(input: Capture, index: number, replacement: Replacement) {
   }
   const next = copyObservation(replacement)
   if (previous.when !== 'before' || next.when !== 'before' || !sameScope(next.scope, previous.scope) ||
-      next.kind !== previous.kind || next.operation !== previous.operation) {
+      next.kind !== previous.kind || next.operation !== previous.operation || next.sample !== previous.sample) {
     throw new TypeError('Correction must preserve the scoped before-action claim')
   }
   if (previous.kind === 'permission' && previous.value === 'deny') {
@@ -51,7 +51,7 @@ function discarded(scope: Scope | undefined, item: Observation, op: string) {
   if (scope?.target !== item.scope.target) return 'other-target'
   if (scope.generation !== item.scope.generation) return 'other-generation'
   if (scope.recipient !== item.scope.recipient) return 'other-recipient'
-  if (item.operation !== op) return 'other-operation'
+  if (item.operation !== op && !(op === 'colour' && item.operation.startsWith('colour.'))) return 'other-operation'
   return item.when === 'after' ? 'post-action' : 'applicable'
 }
 
@@ -81,7 +81,7 @@ export function details(input: Capture, facts: ReturnType<typeof assess>, parser
     kind: item.kind, when: item.when, value: item.value, disposition: discarded(input.scope, item, op)
   })
   const evidence = Object.freeze(input.observations.map(observation))
-  const corrections = history.filter(c => c.previous.operation === op).map(c => Object.freeze({
+  const corrections = history.filter(c => discarded(input.scope, c.previous, op) === 'applicable').map(c => Object.freeze({
     previous: observation(c.previous, c.index), replacement: observation(c.replacement, c.index)
   }))
   const {env} = input

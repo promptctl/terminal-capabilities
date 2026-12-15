@@ -11,11 +11,13 @@ export type Source = typeof sources[number]
 export type Support = 'supported' | 'unsupported' | 'unknown' | 'conflict'
 
 // [LAW:types-are-the-program] An effect cannot participate in a pre-dispatch assessment.
+type SampleOperation = Extract<Operation, `text.${string}`>
+type Subject = {operation: SampleOperation; sample: string} |
+  {operation: Exclude<Operation, SampleOperation>; sample?: never}
 export type Observation = Readonly<{
   scope: Scope
-  operation: Operation
   source: Source
-} & (
+} & Subject & (
   | {when: 'before'; kind: 'support'; value: boolean}
   | {when: 'before'; kind: 'permission'; value: 'allow' | 'deny'}
   | {when: 'before'; kind: 'state'; value: 'enabled' | 'disabled'}
@@ -58,9 +60,18 @@ export function copyScope({target, generation, recipient}: Scope): Scope {
   return Object.freeze({target, generation, recipient})
 }
 
-export function copyObservation({scope, source, operation, kind, when, value}: Observation): Observation {
-  const subject = {scope: copyScope(scope), operation, source}
+function copySubject(item: Subject): Subject {
+  if (item.sample !== undefined && typeof item.sample === 'string' && item.operation.startsWith('text.')) {
+    return {operation: item.operation, sample: item.sample}
+  }
+  if (item.sample === undefined && !item.operation.startsWith('text.')) return {operation: item.operation}
+  throw new TypeError('Only text properties require an exact sample')
+}
+
+export function copyObservation(item: Observation): Observation {
+  const {scope, source, operation, kind, when, value} = item
   if (!sources.includes(source) || !operations.includes(operation)) throw new TypeError('Observation needs an operation and source')
+  const subject = {scope: copyScope(scope), source, ...copySubject(item)}
   switch (kind) {
     case 'support':
       if (when === 'before' && typeof value === 'boolean') return Object.freeze({...subject, kind, when, value})
@@ -165,11 +176,11 @@ export function supportOf(positive: boolean, negative: boolean): Support {
 }
 
 // [LAW:single-enforcer] The index always refers to the unfiltered capture, including later events.
-export function assess(input: Capture, operation: Operation) {
+export function assess(input: Capture, operation: Operation, sample?: string) {
   const before: number[] = [], after: number[] = [], discarded: number[] = [], claims: number[] = []
   let positive = false, negative = false
   input.observations.forEach((item, i) => {
-    if (!input.scope || item.operation !== operation || !sameScope(input.scope, item.scope)) {
+    if (!input.scope || item.operation !== operation || item.sample !== sample || !sameScope(input.scope, item.scope)) {
       discarded.push(i)
     } else if (item.when === 'after') {
       after.push(i)

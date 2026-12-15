@@ -123,3 +123,14 @@ if (externalRenderer(true) !== '\x1b]8;;https://example.org\x07label\x1b]8;;\x07
     JSON.stringify(snapshot(target).check('hyperlink')) !== JSON.stringify(link)) {
   throw Error('Renderer lost control of the effect')
 }
+
+import {planText, widthStrategy, planPalette} from 'terminal-capabilities'
+const widget = {target: 'panel', generation: 4, recipient: 'display'}
+const cells = widthStrategy({grid: {id: 'panel', columns: 80, rows: 24}, row: 1,
+  provider: 'panel', version: '2', source: 'supplied', unicode: null, observations: [{text: '中', column: 1, cells: 2}]})
+const panel = capture({output: {kind: 'browser'}, scope: widget, observations: [
+  {operation: 'text.copy', sample: '中', source: 'widget', when: 'before', kind: 'support', value: true, scope: widget}
+]})
+if (cells.lookup({grid: 'panel', text: '中', row: 1, column: 1})?.cells !== 2 ||
+    !planText(panel, '中').copy.usable || planPalette(panel, 67).action.kind !== 'skip' ||
+    diagnostic.check('bold').support !== 'unknown') throw Error('Presentation evidence')

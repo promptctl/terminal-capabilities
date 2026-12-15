@@ -7,8 +7,8 @@ export function display(input: Capture) {
   return kind === 'browser' || kind === 'tty' || (!kind && isTTY === true)
 }
 
-export function context(input: Capture, operation: Operation) {
-  const facts = assess(input, operation)
+export function context(input: Capture, operation: Operation, sample?: string) {
+  const facts = assess(input, operation, sample)
   const active = facts.before.map(i => input.observations[i]!)
   const transform = input.formatter[operation] ?? 'preserve'
   // [LAW:single-enforcer] A shared machine recipient constrains plain text too, before styling.
