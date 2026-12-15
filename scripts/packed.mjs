@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join, resolve} from 'node:path'
+import {browserCheck} from './browser.mjs'
+import {dependencies} from './graph.mjs'
+
+const root = mkdtempSync(join(tmpdir(), 'terminal-consumer-'))
+const node = (cwd, ...args) => execFileSync(process.execPath, args, {cwd, encoding: 'utf8'})
+const npm = (cwd, ...args) => node(cwd, process.env.npm_execpath, ...args)
+
+try {
+  npm(process.cwd(), 'pack', '--silent', '--pack-destination', root)
+  const archive = join(root, ...readdirSync(root))
+  const sha256 = createHash('sha256').update(readFileSync(archive)).digest('hex')
+  writeFileSync(join(root, 'package.json'), '{"private":true,"type":"module"}')
+  npm(root, 'install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', archive)
+  const lib = join(root, 'node_modules', 'terminal-capabilities')
+  const pkg = JSON.parse(readFileSync(join(lib, 'package.json'), 'utf8'))
+  assert.deepEqual(pkg.exports, {'.': './dist/index.js'})
+  for (const field of ['dependencies', 'peerDependencies', 'optionalDependencies']) {
+    assert.deepEqual(Object.keys(pkg[field] ?? {}), [])
+  }
+  // [LAW:single-enforcer] Traverse from the installed public entry. Extra artifacts fail even if unused.
+  const modules = new Map()
+  function visit(file) {
+    if (modules.has(file)) return
+    const source = readFileSync(join(lib, 'dist', file), 'utf8')
+    modules.set(file, source)
+    for (const dependency of dependencies(source)) visit(dependency)
+  }
+  visit('index.js')
+  assert.deepEqual(readdirSync(lib).sort(), ['README.md', 'dist', 'package.json'])
+  const expected = [...modules.keys()].flatMap(name => [name, name.replace(/\.js$/, '.d.ts')])
+  assert.deepEqual(readdirSync(join(lib, 'dist')).sort(), expected.sort())
+
+  const consumer = "import * as library from 'terminal-capabilities'\nvoid library\n"
+  writeFileSync(join(root, 'consumer.mts'), consumer)
+  node(root, resolve('node_modules/typescript/bin/tsc'), '--module', 'NodeNext', '--lib', 'ES2022',
+    '--strict', '--noEmit', 'consumer.mts')
+  assert.equal(node(root, '--input-type=module', '--eval', consumer), '')
+  const chrome = await browserCheck(modules)
+  console.log(JSON.stringify({version: pkg.version, node: process.version, chrome, sha256, modules: [...modules.keys()]}))
+} finally {
+  rmSync(root, {recursive: true, force: true})
+}
