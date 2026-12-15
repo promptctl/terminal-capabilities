@@ -67,6 +67,8 @@ test('F32 • stale SSH profile, correction and independent rejection all remain
   assert.equal(report.terminfo.colors.original.value, 8)
   assert.equal(report.terminfo.colors.result.value, 256)
   assert.equal(report.terminfo.colors.corrected, true)
+  assert.equal(view.input.terminfo.summary('other').matches, false)
+  assert.equal(view.input.terminfo.summary(writer.term).matches, true)
   assert.equal(report.advice.support, 'unsupported')
   assert.equal(report.advice.action.kind, 'fallback')
   assert.doesNotMatch(JSON.stringify(report), /private-db|secret-sequence/)

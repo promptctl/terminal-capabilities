@@ -42,7 +42,7 @@ export function describeTerminfo(source: Terminfo) {
   const original = source.status === 'found' ? entries(source.values) : new Map<string, Result>()
   const changes = source.status === 'found' ? entries(source.corrections ?? {}) : new Map<string, Result>()
   const missing: Result = Object.freeze({status: status === 'found' ? 'unqueried' : status})
-  // [LAW:single-enforcer] A type mismatch preserves the provider result for diagnosis.
+  // [LAW:single-enforcer] Only lookup resolves corrections. Preserve the provider value even on a type mismatch.
   function lookup(name: string, expected?: Expected) {
     const first = original.get(name) ?? missing
     const current = changes.get(name) ?? first
@@ -50,13 +50,14 @@ export function describeTerminfo(source: Terminfo) {
     return Object.freeze({original: first, corrected: changes.has(name), result})
   }
   // [LAW:effects-at-boundaries] The shareable explanation excludes database paths and control strings.
+  function describe(name: string, expected: 'number' | 'boolean') {
+    const {original, corrected, result} = lookup(name, expected)
+    return Object.freeze({original: typed(original, expected), corrected, result})
+  }
+  const colors = describe('colors', 'number')
+  const RGB = describe('RGB', 'boolean')
   function summary(selected?: string) {
-    function describe(name: string, expected: 'number' | 'boolean') {
-      const {original, corrected, result} = lookup(name, expected)
-      return Object.freeze({original: typed(original, expected), corrected, result})
-    }
-    return Object.freeze({status, matches: selected === undefined || term === selected,
-      colors: describe('colors', 'number'), RGB: describe('RGB', 'boolean')})
+    return Object.freeze({status, matches: selected === undefined || term === selected, colors, RGB})
   }
   return Object.freeze({term, origin, status, lookup, summary})
 }
