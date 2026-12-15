@@ -364,3 +364,7 @@ Observe [Ink's actual slave PTY](implementation/key-events.md) through suspensio
 ## Q10.1 · M10.3d
 
 [Compare the private renderer and desktop captures](implementation/kitty-scroll.md) on the same controlled window.
+
+## Q17.1 · M17.3b
+
+[Interrupt tracking acquisition](implementation/mouse.md) and inspect the next click and keyboard byte.
