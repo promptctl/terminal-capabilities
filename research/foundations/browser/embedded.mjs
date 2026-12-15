@@ -1,5 +1,5 @@
 import {chromium} from 'playwright-core'
-import {spawn} from 'node:child_process'
+import {spawn, execFileSync} from 'node:child_process'
 import {once} from 'node:events'
 import {randomUUID} from 'node:crypto'
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
@@ -33,7 +33,7 @@ async function observe(page, root, result, resize) {
     writeFileSync(root + '/query', '')
     await until(() => 'reply' in read(), 'guest did not observe input')
     async function sample() {
-      const box = await screen.boundingBox()
+      const box = await screen.evaluate(el => el.getBoundingClientRect().toJSON())
       const marker = await page.evaluate(async bytes => {
         const img = await createImageBitmap(new Blob([new Uint8Array(bytes)], {type: 'image/png'}))
         const canvas = new OffscreenCanvas(img.width, img.height).getContext('2d')
@@ -44,7 +44,7 @@ async function observe(page, root, result, resize) {
           if (data[i+1] - data[i] > 130 && data[i+1] - data[i+2] > 100) count++
         }
         return count
-      }, [...await screen.screenshot({timeout: 3000})])
+      }, [...await page.screenshot({clip: box, timeout: 5000})])
       return {widget: [box.width, box.height], child: read().sizes.at(-1)[1], marker}
     }
     result.before = await sample()
@@ -134,16 +134,15 @@ async function code(root, env, result) {
     await page.keyboard.press('Control+Backquote')
     await until(() => existsSync(root + '/guest.json'), 'terminal did not start')
     result.widgets = await page.locator('.xterm-screen').count()
-    const session = await page.context().newCDPSession(page)
-    await observe(page, root, result, async () => {
-      const {windowId, bounds} = await session.send('Browser.getWindowForTarget')
-      await session.send('Browser.setWindowBounds', {windowId, bounds: {width: bounds.width > 980 ? 870 : 1120}})
-    })
-    await page.close()
+    await observe(page, root, result, () => page.setViewportSize({width: 910, height: 620}))
   } finally {
     if (instance) await instance.close()
-    proc.kill('SIGTERM')
-    const timer = setTimeout(() => proc.kill('SIGKILL'), 4000)
+    const timer = setTimeout(() => proc.kill('SIGKILL'), 8000)
+    if (proc.exitCode === null && proc.signalCode === null) {
+      execFileSync('osascript', ['-l', 'JavaScript', '-e',
+        "ObjC.import('AppKit'); $.NSRunningApplication.runningApplicationWithProcessIdentifier(" +
+        proc.pid + ").terminate"], {stdio: 'ignore', timeout: 3000})
+    }
     result.shutdown = await stopped
     clearTimeout(timer)
   }
