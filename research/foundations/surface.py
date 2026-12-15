@@ -150,7 +150,8 @@ def run(question, method, observe, routes=("direct", "tmux"), timeout=20):
             observe(root, sys.argv[3], row, *sys.argv[4:])
         except BaseException as error:
             row["failure"] = type(error).__name__
-            print(type(error).__name__, str(error)[:120], file=sys.stderr)
+            if isinstance(error, (RuntimeError, ValueError)):
+                row["control"] = str(error)[:120]
         finally:
             (root / "sample").write_text(json.dumps(row))
         return
