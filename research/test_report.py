@@ -1,7 +1,10 @@
 """Cross-check the published corpus and rehearse a correction without editing the records."""
 import json
+from pathlib import Path
+import tempfile
 import unittest
 
+from foundations.catalogue import Study
 from report import ROOT, activation, digest, report, trace
 
 
@@ -10,6 +13,26 @@ def record(key):
 
 
 class ReportTest(unittest.TestCase):
+    def test_reused_evidence_requires_its_own_registration(self):
+        study = Study("model", "Q26.1", "F26", ("read.py E21.json ../host/E26.json",))
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            model, host = root / "model", root / "host"
+            model.mkdir()
+            host.mkdir()
+            (model / "read.py").touch()
+            (model / "study.md").write_text("# Model\n## Q26.1\n## M26.1\n## F26\n")
+            (model / "E21.json").write_text('{"question":"Q26.1","method":"M26.1"}')
+            (host / "study.md").write_text("# Host\n## Q13.1\n## M13.5b\n")
+            with self.assertRaises(FileNotFoundError):
+                study.trace(root)
+            sample = host / "E26.json"
+            sample.write_text('{"question":"Q13.1","method":"M26.1"}')
+            with self.assertRaisesRegex(ValueError, "Unregistered"):
+                study.trace(root)
+            sample.write_text('{"question":"Q13.1","method":"M13.5b"}')
+            self.assertIn("host/E26/M13.5b (Q13.1)", study.trace(root))
+
     def test_published_instruments(self):
         tools = {'E01': 'capture.py', 'E02': 'capture.py', 'E03': 'replicate.py',
                  'E04': 'display/capture.py', 'E06': 'responders.py', 'E07': 'display/probe.mjs',
@@ -33,10 +56,14 @@ class ReportTest(unittest.TestCase):
 
     def test_index_and_source_boundaries(self):
         lines = list(report(ROOT))
-        remaining = next(line for line in lines if line.startswith('No retained'))
-        self.assertIn('Q10.1', remaining)
-        self.assertNotIn('Q06.1', remaining)
-        self.assertNotIn('Q08.1', remaining)
+        self.assertFalse(any(line.startswith('No retained') for line in lines))
+        self.assertIn('E35a/M10.1, E35b/M10.1 → Q10.1 → F40', '\n'.join(lines))
+        model = next(line for line in lines if 'E21/M26.1 → Q26.1 → F26' in line)
+        self.assertIn('browser/E26/M13.5b (Q13.1)', model)
+        self.assertIn('clipboard/E32/M11.1 (Q11.1)', model)
+        wsl = next(line for line in lines if '→ F30' in line)
+        self.assertIn('linux/evidence/ubuntu-24.04/E23/M13.2 (Q13.1)', wsl)
+        self.assertEqual(sum('→ Q13.1 →' in line for line in lines), 5)
         self.assertIn('E11/M06.1, E12/M06.1 → Q06.1 → F06', '\n'.join(lines))
         self.assertIn('Control E04/M02.1 · E13/M08.1, E14/M08.2 → Q08.1 → F08', '\n'.join(lines))
         self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', '\n'.join(lines))
@@ -67,6 +94,8 @@ class ReportTest(unittest.TestCase):
             return list(trace(index, records, {'Q01.1'}, {'M01.1'}, set(index), changes, {}))
 
         records = {'E01': record('E01')}
+        self.assertEqual(list(trace({}, {}, {'Q01.1'}, set(), set(), {}, {})),
+                         ['No retained comparison yet · Q01.1'])
         self.assertIn('Superseded by scoped. Recheck theme defaults',
                       exercise(records, {'broad': 'scoped'})[0])
         with self.assertRaises(KeyError):

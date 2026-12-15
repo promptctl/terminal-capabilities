@@ -1,5 +1,7 @@
 # Registered terminal comparisons
 
+The [foundations study index](foundations/README.md) links the registered methods for E21–E36. Each study keeps the initial comparison, amendments, implementation, failed controls and current interpretation together. Registration establishes what a run was meant to measure. A subsequent correction needs its own evidence.
+
 The [original notes](../design-docs/02-experiments.md) suggested these contrasts. They are exploratory observations. These procedures are for new runs. Keep the old tables available even where fresh controls change their interpretation.
 
 ## Q01.2 · M01.2

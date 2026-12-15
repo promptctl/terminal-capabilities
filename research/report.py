@@ -13,8 +13,10 @@ if __name__ == "__main__":
 
 if __package__:
     from . import read_clients, read_delivery, read_sync
+    from .foundations.catalogue import STUDIES
 else:
     import read_clients, read_delivery, read_sync
+    from foundations.catalogue import STUDIES
 
 # Each use is a candidate inference with a named reader. Recheck it if the finding changes.
 INDEX = {
@@ -37,8 +39,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def trace(index, records, questions, methods, findings, superseded, controls):
-    answered = set()
+def trace(index, records, questions, methods, findings, superseded, controls, studies=()):
+    answered = set(studies)
     for finding, (ids, evidence, use) in index.items():
         if finding not in findings:
             raise ValueError(f"Missing finding {finding}")
@@ -68,7 +70,8 @@ def trace(index, records, questions, methods, findings, superseded, controls):
                 raise ValueError(f"Missing control method for {key}")
             sources = f"Control {key}/{method} · {sources}"
         yield f"{sources} → {' + '.join(ids)} → {finding} → {use}"
-    yield "No retained comparison yet · " + ", ".join(sorted(questions - answered))
+    if missing := questions - answered:
+        yield "No retained comparison yet · " + ", ".join(sorted(missing))
 
 
 def activation(row):
@@ -90,7 +93,13 @@ def report(root):
     methods = set(re.findall(r"^## .*?(M\d+\.\d+)$", procedures, re.M))
     findings = set(re.findall(r"^## (F\d+)$", (root / "findings.md").read_text(), re.M))
     yield "Evidence → question → finding → candidate use"
-    yield from trace(INDEX, data, questions, methods, findings, {}, CONTROLS)
+    for study in STUDIES:
+        if study.question not in questions:
+            raise ValueError(f"Missing question {study.question}")
+        yield study.trace(root / "foundations")
+    yield from trace(INDEX, data, questions, methods, findings, {}, CONTROLS,
+                     (study.question for study in STUDIES))
+    yield "Replay each foundations reader with python3 -I research/foundations/catalogue.py --details"
     yield "\nMeasured backgrounds, OSC 11 reply bytes"
     for key in ("E01", "E02", "E03"):
         run = data[key]

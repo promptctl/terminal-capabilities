@@ -1,5 +1,7 @@
 # Evidence and findings
 
+[F26–F41](foundations/README.md) compare the evidence model with installed programs, host policies, terminal sessions and visible outcomes. Their individual records have their own timestamps and controls. The [preceding field study](https://github.com/promptctl/terminal-capabilities/tree/0620b05dee5efc16f881b160009d8c42885ffd58/research) supplies the retained inputs for the first comparison.
+
 A record preserves what the instrument observed. A finding is a reviewable inference from one or more records. Anyone can cite the records and offer another interpretation. Follow the [process](README.md) to reproduce the comparison or add a counterexample.
 
 Run `python3 -I research/report.py` from the checkout for a comparison and the list of questions without retained records. The [registered methods](comparisons.md) follow the [exploratory notes](../design-docs/02-experiments.md). The local runs below used the same macOS 27.2.1 arm64 machine on 13 December 2026. Their scope ends at the recorded builds, configurations and observation boundaries.

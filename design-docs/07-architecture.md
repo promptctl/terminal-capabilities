@@ -1,5 +1,7 @@
 # Preliminary architecture
 
+The [foundational comparisons](11-foundations.md) test this architecture against actual outcomes. Carry the observer, operation, recipient and period of validity with each fact. Keep evidence available before a write distinct from the subsequent observations that can explain its outcome. A browser provider can be the relevant participant even when the process has no terminal.
+
 ## What survives a new API
 
 The project owns a [question register](../research/questions.md), [methods and instruments](../research/README.md), retained records and [findings](../research/findings.md). The boundaries between them allow a new instrument to repeat an old study and a new reader to challenge an old conclusion. We can replace the consumer without changing any of these inputs.

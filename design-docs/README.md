@@ -2,7 +2,9 @@
 
 **The project delivers questions, a repeatable process, tools that implement it and the evidence it produces.** A terminal maintainer can use those results to find a regression. A library author can turn the same findings into a recommendation. The process remains useful if the entire proposed API is replaced.
 
-Start with the [findings](../research/findings.md) or run `python3 -I research/report.py` to compare the retained records offline. The [research guide](../research/README.md) explains how to repeat a measurement, test a contrary explanation or correct a finding.
+Read the [findings](../research/findings.md) or run `python3 -I research/report.py` to compare the retained records offline. The [research guide](../research/README.md) explains how to repeat a measurement, test a contrary explanation or correct a finding.
+
+Start with [what the sixteen foundational studies changed](11-foundations.md) for the design implications, or open the [study index](../research/foundations/README.md) for methods, measurements, limits and offline replay.
 
 ## Follow one investigation
 
@@ -38,7 +40,9 @@ Run `python3 -I research/replay.py research/evidence/E01.json` from the checkout
 | [7. Architecture](07-architecture.md) | How a CLI and an interactive renderer can use the same evaluator |
 | [8. Validation](08-validation.md) | Which results are measured, which come from sources and which need a real host |
 | [9. Implementation backlog](09-backlog.md) | How to extend the studies and build consumers of their findings |
+| [10. Field comparisons](https://github.com/promptctl/terminal-capabilities/blob/0620b05dee5efc16f881b160009d8c42885ffd58/design-docs/10-field-study.md) | Where application outcomes contradicted the earlier predictions |
+| [11. Foundations](11-foundations.md) | What the sixteen comparisons change about the design and implementation checks |
 
 **What survives a handoff?** In [the reader study](../research/findings.md#f06), a delayed reply to a cancelled request looked identical to a fresh reply in the next reader’s byte stream. In [the shared pane](../research/findings.md#f08), two tmux clients received different styles at the same time. The pane read one client’s queued input after it detached. The surviving client answered the earlier query after a same-size replacement joined. A host needs to track both who can see the output and which earlier requests could still answer.
 
-**Scope.** The records cover macOS PTYs, two multiplexers, specific detector versions, headless xterm.js and browser xterm.js in headless Chrome. The tagged source comparisons identify changes to particular files. Windows, WSL, native Linux, remote paths, native GUI hosts and real browser integrations still need paired observations. The API, preference order and time budgets remain provisional.
+**Scope.** The [foundations index](../research/foundations/README.md) separates successful controls from failed launches and unobserved effects. It covers installed macOS applications, Ubuntu desktop packages on Xvfb, a Linux kernel console, Windows and WSL, browser widgets, JupyterLab, local SSH and nested multiplexers. Each claim applies to the recorded build and path. The API, preference order and time budgets remain provisional.
