@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terminal Capabilities Research"
+  short_description: "Design, run and replay terminal investigations"
+  default_prompt: "Use $terminal-capabilities-research to investigate a terminal behaviour, starting from the question register and following the effect to its recipient."

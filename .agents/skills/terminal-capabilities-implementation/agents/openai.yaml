@@ -1,0 +1,4 @@
+interface:
+  display_name: "Terminal Capabilities Implementation"
+  short_description: "Turn terminal evidence into tested library behaviour"
+  default_prompt: "Use $terminal-capabilities-implementation to implement the requested Lit ticket and verify the installed package against independent evidence."
