@@ -79,14 +79,15 @@ def activation(root, pid, row):
         patch = red.crop((x + col*w, y + 4*h, x + (col+5)*w, y + 5*h))
         row["underline"].append([sum(v > 80 for v in patch.crop((0, i, patch.width, i+1)).get_flattened_data())
                                  for i in range(patch.height)])
+    import AppKit
     scale = image.width / bounds["Width"]
     for label, col, line in [("neighbour", 0, 1), ("label", 3, 1), ("escaped", 3, 2), ("fallback", 8, 3)]:
-        pos = (bounds["X"] + (x + w*(col + .5))/scale, bounds["Y"] + (y + h*(line + .5))/scale)
+        pos = ((x + w*(col + .5))/scale, (image.height - y - h*(line + .5))/scale)
         for event in (q.kCGEventMouseMoved, q.kCGEventLeftMouseDown, q.kCGEventLeftMouseUp):
-            click = q.CGEventCreateMouseEvent(None, event, pos, q.kCGMouseButtonLeft)
-            q.CGEventSetIntegerValueField(click, q.kCGMouseEventClickState, 1)
-            for field in (q.kCGMouseEventWindowUnderMousePointer, q.kCGMouseEventWindowUnderMousePointerThatCanHandleThisEvent):
-                q.CGEventSetIntegerValueField(click, field, number)
+            mouse = AppKit.NSEvent.mouseEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_clickCount_pressure_(
+                event, pos, 0, time.monotonic(), number, None, 1, 1, 1.0)
+            click = mouse.CGEvent()
+            q.CGEventSetLocation(click, (bounds["X"] + pos[0], bounds["Y"] + bounds["Height"] - pos[1]))
             q.CGEventPostToPid(pid, click)
             time.sleep(.06)
         time.sleep(.12)
