@@ -17,3 +17,7 @@ The [first comparison](same-row.json) still invoked the original callback over a
 ## M13.5c
 
 Check the process boundary in actual VS Code and JupyterLab sessions with a dedicated terminal profile and the same synthetic foreground child. Start each app on a clean home, serve JupyterLab on loopback only, avoid user extensions and retain no credentials. Open a real integrated terminal. Check that a fixed label and cursor query pass from the child, that a widget appears and whether its cursor reply reaches that child. Change the window or viewport dimensions, then compare the child grid and widget pixels. Close the synthetic session and verify termios. Missing setup, no terminal or failed cleanup invalidate those comparisons. Unknown product-side handler policy stays unknown. Do not navigate to an external site.
+
+## M13.5d
+
+The first installed product run observed a JupyterLab PTY response but no DOM text marker, which is inconclusive with a canvas renderer. VS Code’s first reported window lacked a workbench. Find the actual editor among the isolated process’s windows and wait for a rendered workbench. In each product put a known eight-cell green stripe after the label. Count green-dominant pixels in a screenshot of the private terminal widget, retaining no screenshot or unrelated text. Require a visible stripe before and after the resize. A matching cursor reply and a positive stripe together establish bidirectional activity on that terminal. Neither validates link activation.
