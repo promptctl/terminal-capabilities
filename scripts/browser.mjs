@@ -25,7 +25,7 @@ async function load(guarded) {
         }
       }
     }
-    const {check, snapshot, createFramer, matchReply} = await import('/index.js')
+    const {check, snapshot, createFramer, matchReply, createCoordinator} = await import('/index.js')
     let accepted = 0
     const unclaimed = []
     const input = createFramer(frame => {
@@ -36,6 +36,23 @@ async function load(guarded) {
     input.feed(Uint8Array.of(65, 27, 91, 63))
     input.feed(Uint8Array.of(48, 117, 66))
     if (accepted !== 1 || unclaimed.join() !== '65,66') throw Error('Browser reply routing')
+    let offerFrame, timers = 0
+    const coordinator = createCoordinator({
+      now: () => 1,
+      schedule() { timers++; return () => timers-- },
+      inspect: () => ({paired: true, owned: true, paste: false, frameOpen: false, echo: false,
+        buffered: 'empty', history: 'ordered'}),
+      claim(accept) { offerFrame = accept; return () => { offerFrame = undefined } },
+      write(_query, begin, report) {
+        if (begin()) {
+          offerFrame(Uint8Array.of(27, 91, 63, 48, 117))
+          report('sent')
+        }
+        return () => {}
+      }
+    })
+    const reply = await coordinator.probe({kind: 'keyboard'})
+    if (reply.kind !== 'reply' || reply.reply.flags !== 0 || timers || offerFrame) throw Error('Inline reply')
     const scope = {target: 'widget', recipient: 'display', generation: 0}
     const result = check('hyperlink', {output: {kind: 'browser'}, scope, observations: [
       {scope, operation: 'hyperlink', when: 'before', source: 'widget', kind: 'support', value: true}

@@ -1,0 +1,207 @@
+import type {Offer} from './framer.js'
+import {parseReply, replyKey, type Query, type Reply} from './replies.js'
+
+type Cleanup = () => void
+export type Readiness = Readonly<{
+  paired: boolean
+  owned: boolean
+  echo: boolean
+  paste: boolean
+  frameOpen: boolean
+  buffered: 'empty' | 'pending' | 'unknown'
+  history: 'ordered' | 'uncertain'
+}>
+export type ProbeHost = Readonly<{
+  now(): number
+  schedule(deadline: number, expire: Cleanup): Cleanup
+  inspect(): Readiness
+  claim(offer: Offer): Cleanup
+  write(query: Query, begin: () => boolean, report: (status: 'sent' | 'partial' | 'failed' | 'skipped') => void): Cleanup
+}>
+export type ProbeOptions = Readonly<{
+  timeoutMs?: number
+  signal?: {
+    readonly aborted: boolean
+    addEventListener(type: 'abort', listener: Cleanup): void
+    removeEventListener(type: 'abort', listener: Cleanup): void
+  }
+}>
+type Stop = 'timeout' | 'cancelled' | 'suspended' | 'closed' | 'retired'
+type Decision =
+  | {kind: 'reply'; reply: Reply; origin: 'ordered' | 'uncertain'}
+  | {kind: 'skipped' | 'failed'; reason: string}
+  | {kind: Stop}
+export type ProbeResult = Readonly<Decision & {key: string; possibleLateReply: boolean; cleanupFailed?: true}>
+
+type Subscriber = {deadline: number; finish: (result: ProbeResult) => void; cleanup: Cleanup[]}
+type Exchange = {
+  key: string
+  phase: 'queued' | 'started'
+  ordered: boolean
+  subscribers: Set<Subscriber>
+  cancel?: Cleanup
+}
+
+function obstacle(state: Readiness) {
+  if (!state.paired) return 'unpaired'
+  if (!state.owned) return 'not-owner'
+  if (state.echo !== false) return 'echo'
+  if (state.paste !== false) return 'paste'
+  if (state.frameOpen !== false) return 'open-frame'
+  if (state.buffered !== 'empty') return 'buffered-input'
+  return undefined
+}
+
+// [LAW:no-ambient-temporal-coupling] A coordinator follows the physical input, across renderer lifetimes.
+export function createCoordinator(host: ProbeHost) {
+  const active = new Map<string, Exchange>()
+  const unresolved = new Set<string>()
+  let state: 'open' | 'suspended' | 'closed' = 'open'
+  let unclaim: Cleanup | undefined
+
+  function live(exchange: Exchange) {
+    return active.get(exchange.key) === exchange
+  }
+
+  // [LAW:single-enforcer] Remove ownership before invoking host cleanup, which can reenter synchronously.
+  function settle(exchange: Exchange, decision: Decision, single?: Subscriber) {
+    if (!live(exchange) || (single && !exchange.subscribers.has(single))) return
+    const leaving = single ? [single] : [...exchange.subscribers]
+    for (const user of leaving) exchange.subscribers.delete(user)
+    const last = !exchange.subscribers.size
+    const possibleLateReply = exchange.phase === 'started' && (decision.kind !== 'reply' || !exchange.ordered)
+    if (last) {
+      active.delete(exchange.key)
+      if (possibleLateReply) unresolved.add(exchange.key)
+    }
+    // [LAW:no-silent-failure] A broken host disposer must not strand any other subscriber.
+    const cleanup: Cleanup[] = []
+    if (!active.size && unclaim) {
+      cleanup.push(unclaim)
+      unclaim = undefined
+    }
+    if (last && exchange.cancel) cleanup.push(exchange.cancel)
+    for (const user of leaving) cleanup.push(...user.cleanup)
+    let failed = false
+    for (const dispose of cleanup) {
+      try { dispose() } catch { failed = true }
+    }
+    const result = Object.freeze({...decision, key: exchange.key, possibleLateReply,
+      ...(failed && {cleanupFailed: true as const})})
+    for (const user of leaving) user.finish(result)
+  }
+
+  function expire(exchange: Exchange) {
+    const now = host.now()
+    for (const user of [...exchange.subscribers]) {
+      if (user.deadline <= now) settle(exchange, {kind: 'timeout'}, user)
+    }
+  }
+
+  function offer(frame: Uint8Array): boolean {
+    const reply = parseReply(frame)
+    if (!reply) return false
+    const exchange = active.get(replyKey(reply))
+    if (!exchange) return false
+    expire(exchange)
+    if (!live(exchange)) return false
+    if (exchange.phase === 'queued') {
+      settle(exchange, {kind: 'skipped', reason: 'preexisting-reply'})
+      return false
+    }
+    const current = host.inspect()
+    if (!current.owned || !current.paired || current.paste) return false
+    exchange.ordered &&= current.history === 'ordered'
+    settle(exchange, {kind: 'reply', reply, origin: exchange.ordered ? 'ordered' : 'uncertain'})
+    return true
+  }
+
+  function launch(exchange: Exchange, query: Query) {
+    // [LAW:effects-at-boundaries] The host calls begin immediately before committing bytes, after queueing.
+    function begin() {
+      if (!live(exchange) || exchange.phase !== 'queued') return false
+      expire(exchange)
+      if (!live(exchange)) return false
+      const current = host.inspect()
+      const reason = obstacle(current)
+      if (reason) settle(exchange, {kind: 'skipped', reason})
+      if (!live(exchange)) return false
+      exchange.ordered = current.history === 'ordered'
+      exchange.phase = 'started'
+      return true
+    }
+    try {
+      if (!unclaim) {
+        const release = host.claim(offer)
+        if (active.size) unclaim = release
+        else release()
+      }
+      if (!live(exchange)) return
+      const cancel = host.write(query, begin, status => {
+        if (status === 'skipped' && exchange.phase === 'queued') {
+          settle(exchange, {kind: 'skipped', reason: 'host-declined'})
+        } else if (status !== 'sent' || exchange.phase !== 'started') {
+          settle(exchange, {kind: 'failed', reason: 'write.' + status})
+        }
+      })
+      if (live(exchange)) exchange.cancel = cancel
+      else cancel()
+    } catch {
+      settle(exchange, {kind: 'failed', reason: 'host-error'})
+    }
+  }
+
+  function probe(request: Query, options: ProbeOptions = {}): Promise<ProbeResult> {
+    const query = Object.freeze({...request})
+    const key = replyKey(query)
+    const {timeoutMs = 200, signal} = options
+    if (!Number.isFinite(timeoutMs) || timeoutMs < 0) throw new RangeError('Invalid probe budget')
+    const immediate = (decision: Decision) =>
+      Promise.resolve(Object.freeze({...decision, key, possibleLateReply: unresolved.has(key)}))
+    if (state !== 'open') return immediate({kind: state})
+    if (signal?.aborted) return immediate({kind: 'cancelled'})
+    if (!timeoutMs) return immediate({kind: 'timeout'})
+    const prior = active.get(key)
+    if (prior) expire(prior)
+    if (unresolved.has(key)) return immediate({kind: 'skipped', reason: 'unresolved-reply'})
+    const deadline = host.now() + timeoutMs
+    const existing = active.get(key)
+    if (!existing) {
+      const reason = obstacle(host.inspect())
+      if (reason) return immediate({kind: 'skipped', reason})
+    }
+    const exchange: Exchange = existing ?? {key, ordered: false, phase: 'queued', subscribers: new Set()}
+    active.set(key, exchange)
+    return new Promise<ProbeResult>(finish => {
+      const user: Subscriber = {deadline, finish, cleanup: []}
+      exchange.subscribers.add(user)
+      const abort = () => settle(exchange, {kind: 'cancelled'}, user)
+      try {
+        if (signal) {
+          signal.addEventListener('abort', abort)
+          user.cleanup.push(() => signal.removeEventListener('abort', abort))
+        }
+        const stop = host.schedule(deadline, () => settle(exchange, {kind: 'timeout'}, user))
+        if (exchange.subscribers.has(user)) user.cleanup.push(stop)
+        else stop()
+      } catch {
+        settle(exchange, {kind: 'failed', reason: 'scheduling'}, user)
+      }
+      if (!existing && live(exchange)) launch(exchange, query)
+    })
+  }
+
+  function retire(kind: 'suspended' | 'closed' | 'retired' = 'retired') {
+    if (state === 'closed') return
+    if (kind !== 'retired') state = kind
+    for (const exchange of [...active.values()]) settle(exchange, {kind})
+  }
+
+  function boundary() {
+    if (active.size) throw new Error('Retire active exchanges before certifying ordering')
+    unresolved.clear()
+  }
+  return Object.freeze({probe, retire, boundary, unresolved: () => Object.freeze([...unresolved]),
+    suspend: () => retire('suspended'), close: () => retire('closed'),
+    resume() { if (state === 'suspended') state = 'open' }})
+}

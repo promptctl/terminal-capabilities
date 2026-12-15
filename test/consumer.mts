@@ -57,3 +57,22 @@ const raw = createFramer(bytes => {
 raw.feed(Uint8Array.of(65, 27, 91, 63, 50, 48))
 raw.feed(Uint8Array.of(48, 52, 59, 50, 36, 121))
 if (!matched || unclaimed.join() !== '65') throw Error('Installed byte owner')
+
+import {createCoordinator, type Offer} from 'terminal-capabilities'
+let claimFrame: Offer | undefined
+const coordinator = createCoordinator({
+  now: () => 0, schedule: () => () => {},
+  inspect: () => ({paired: true, owned: true, paste: false, frameOpen: false, echo: false,
+    buffered: 'empty', history: 'ordered'}),
+  claim(accept) { claimFrame = accept; return () => { claimFrame = undefined } },
+  write(_query, begin, report) {
+    if (begin()) {
+      claimFrame?.(Uint8Array.of(27, 91, 63, 48, 117))
+      report('sent')
+    }
+    return () => {}
+  }
+})
+const negotiation = await coordinator.probe({kind: 'keyboard'})
+if (negotiation.kind !== 'reply' || negotiation.reply.kind !== 'keyboard' ||
+    negotiation.reply.flags !== 0 || claimFrame) throw Error('Synchronous responder')
