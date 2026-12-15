@@ -31,3 +31,30 @@ Keep setup failures separately. A missing executable, wrong PTY ownership, unver
 ## Collection and replay contract
 
 The first valid retained run will be `E30.json`. It will identify `Q14.1`, `M14.1`, UTC capture time, recorder digest, OS and tool versions, PTY settings and geometry, ordered synthetic events, exact accepted value, observed engine mode, termios snapshots, exit status and restoration. `read.py` will use only Python's standard library, validate record shape and control relationships, and derive findings from recorded events without launching a terminal or importing a collector. Failed attempts will be retained separately from valid comparisons. `F35` will state the measured cases, contradictory outcomes, limits and implications for A2, B6 and C3.6.
+
+## F35 · Observed result
+
+`E30.json` contains seven valid synthetic-only cases on the registered host. In all seven, fzf queried bracketed-paste status once and the engine generated the matching `CSI ? 2004;1 $ y` response. The six comparison cases forwarded that response or withheld that exact response after observing it. The natural baseline was the preceding zsh prompt interval, which emitted no query and therefore had no report to withhold.
+
+With the report forwarded, the engine remained in bracketed-paste mode after accept, Escape cancel, and SIGINT interruption. The resumed ZLE accepted the same post-widget paste as `prefix<selected>A Ctrl-A B` for accept and `prefixA Ctrl-A B` for cancel and interruption; the control character remained in the accepted value. With the observed report withheld, the engine was in plain mode and the same next paste was delivered as ordinary keys. ZLE accepted `Bprefix<selected>A` for accept and `BprefixA` for cancel and interruption. Thus both explanations occurred under the named response intervention; this does not establish that ordinary fzf naturally omits or loses a reply. The omitted-required-substring positive control selected `bvolt`, while the paste-containing cases selected `bravo`, validating that the selection stimulus depended on the paste payload.
+
+The engine independently reported cursor visible and the normal screen buffer restored in every case. The PTY termios snapshots taken immediately before fixture reset matched the pre-picker snapshots in every case. On this Darwin PTY, reading termios after the controlling shell has exited fails with `ENOTTY`; therefore this study makes no post-exit cleanup claim. fzf returned normally on accept and with status 130 on cancel and interruption; the shell resumed and exited cleanly in every retained case. These observations are limited to the recorded macOS 27.3.0 arm64, zsh 5.9, fzf 0.75.0, xterm.js headless 6.0.0, 80×24 PTY path and this widget.
+
+### Reproduction
+
+From the repository root, run:
+
+```sh
+python3 -I research/foundations/widget/read.py research/foundations/widget/E30.json
+python3 -B -m unittest discover -s research/foundations/widget
+```
+
+To collect a new run, use `python3 research/foundations/widget/collect.py`; collection uses only isolated synthetic rows and a temporary home. The reader checks the embedded recorder and engine digests, event ordering, query/report relationship, exact accepted values, paste framing, selection control, termios snapshots, screen/cursor state and process exits. It does not run a terminal or trust the collector's summary.
+
+### Failed controls and setup attempts
+
+The `failed/` records are excluded from E30 and all findings. Early attempts exposed harness issues: prompt initialization could leave zsh waiting for its controlled exit; the interruption/cleanup path initially tried to inspect termios after the controlling PTY had ceased to be a tty; and an initial child wait reaped a process twice. These were corrected before E30. The retained failed-attempt summaries identify the error and recorder digest; accompanying raw traces are synthetic-only and are not evidence of a valid comparison. The explicit omitted-paste case in E30 is the successful negative control, distinct from those failed harness attempts.
+
+### Scoped implications
+
+For A2, the fixture demonstrates why a terminal-mode fact needs an observed owner and response path; a command log or an assumed mode bit cannot predict what a resumed editor accepts. For B6, this is one real shell/widget and one bracketed-paste interaction, with a verified accepted-value consequence and screen/cursor observation. It does not test links, underlines, focus reporting, explicit mode restoration, another shell, or an alternate host. For C3.6, it contributes the controlling-terminal, occupied-stream and next-paste evidence on this host, including a deliberate withheld-report contrast. It does not complete the broader C3.6 requirements for focus mode 1004, a shell with its own bracketed-paste enable, or other entry states; no cross-host acceptance is claimed.
