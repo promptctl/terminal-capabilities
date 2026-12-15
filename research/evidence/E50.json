@@ -1,0 +1,259 @@
+{
+  "question": "Q05.2",
+  "method": "M05.2",
+  "utc": "2026-12-15T20:17:25.989584+00:00",
+  "recorder_sha256": "e3f52ddbaea423e48a2e3150797235e20a9cb9b0a95722c9b64f621393bb7bf2",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.13.15",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "direct": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "pixels_sha256": "05cb499fdcd4c5e2987a3221638d8484c32834f13579ae3b93f194b348162925",
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1001948625
+        },
+        "named": [
+          {
+            "sent": "1b502b71353434651b5c",
+            "reply": "1b50312b72353434653d373837343635373236643264366236393734373437391b5c",
+            "end_ns": 351136292
+          },
+          {
+            "sent": "1b502b71353336643735366337381b5c",
+            "reply": "1b50312b72353336643735366337383d356334353562333433613235373033313235363436641b5c",
+            "end_ns": 354054375
+          },
+          {
+            "sent": "1b502b71346536663533373536333638343333321b5c",
+            "reply": "1b50302b72346536663533373536333638343333321b5c",
+            "end_ns": 353493250
+          }
+        ],
+        "frame": "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d0d0a20202020201b5b343a333b35383a323a3a3235353a303a306d20202020201b5b306d20202020204146544552",
+        "control": {
+          "sent": "1b5b366e",
+          "reply": "1b5b323b323152",
+          "end_ns": 358319083
+        },
+        "screen": {
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "patches": [
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 3325,
+              "red": 0
+            },
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 3055,
+              "red": 210
+            },
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 3325,
+              "red": 0
+            },
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 2464,
+              "red": 0
+            },
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 3325,
+              "red": 0
+            },
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 3325,
+              "red": 0
+            }
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ]
+        },
+        "restored": true
+      },
+      "removed": true
+    },
+    "tmux": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "tmux-256color",
+        "foreground": true,
+        "pixels_sha256": "05cb499fdcd4c5e2987a3221638d8484c32834f13579ae3b93f194b348162925",
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1009131166
+        },
+        "named": [
+          {
+            "sent": "1b502b71353434651b5c",
+            "reply": "",
+            "end_ns": 357212750
+          },
+          {
+            "sent": "1b502b71353336643735366337381b5c",
+            "reply": "",
+            "end_ns": 351208125
+          },
+          {
+            "sent": "1b502b71346536663533373536333638343333321b5c",
+            "reply": "",
+            "end_ns": 360060417
+          }
+        ],
+        "frame": "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d0d0a20202020201b5b343a333b35383a323a3a3235353a303a306d20202020201b5b306d20202020204146544552",
+        "control": {
+          "sent": "1b5b366e",
+          "reply": "1b5b323b323152",
+          "end_ns": 353730834
+        },
+        "screen": {
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "patches": [
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 3325,
+              "red": 0
+            },
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 3055,
+              "red": 210
+            },
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 3325,
+              "red": 0
+            },
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 2464,
+              "red": 0
+            },
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 3325,
+              "red": 0
+            },
+            {
+              "dominant": [
+                21,
+                34,
+                50
+              ],
+              "count": 3325,
+              "red": 0
+            }
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ]
+        },
+        "restored": true
+      },
+      "removed": true
+    }
+  },
+  "tmux": "tmux 3.8a"
+}

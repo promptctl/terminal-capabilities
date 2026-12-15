@@ -47,6 +47,7 @@ INDEX = {
             "Editor · pair the live guest with the widget and check the actual callback after replacement"),
     "F53": (["Q13.1"], ["E48b"], "Windows and WSL · check the foreground writer against the visible grid"),
     "F54": (["Q07.1"], ["E49c"], "Separate a local lookup from delivery to the PTY"),
+    "F55": (["Q05.2"], ["E50"], "Named advertisements · measure the visible mark separately"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
     "F20": (["Q20.1"], ["E15"], "CLI output · check the formatter and the final sink"),
     "F21": (["Q21.1"], ["E16"], "Shell widgets · test the next paste after accept and cancel"),
