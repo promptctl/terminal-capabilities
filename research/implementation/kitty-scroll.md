@@ -17,6 +17,12 @@ Reject unmatched input, a failed ordinary placement control, residual colour bef
 
 ## E73 excluded · M10.3b for E73b
 
-[The pilot](../evidence/E73.json) at [2120e05](https://github.com/promptctl/terminal-capabilities/commit/2120e05) returned the warmup cursor reply. The first screenshot had no green stripe. Green minus red reached only 13, like the [F36 display pilot](../foundations/input/study.md). The failed screenshot prevented retention of that step's query bytes. The child restored the PTY and the host exited with status 0. The failed run lacks the directory removal check. Exclude the whole arm.
+[The pilot](../evidence/E73.json) at [2120e05](https://github.com/promptctl/terminal-capabilities/commit/2120e0594cbb5db73717d18ca9aaa5ebd16b6869) returned the warmup cursor reply. The first screenshot had no green stripe. Green minus red reached only 13, like the [F36 display pilot](../foundations/input/study.md). The failed screenshot prevented retention of that step's query bytes. The child restored the PTY and the host exited with status 0. The failed run lacks the directory removal check. Exclude the whole arm.
 
 Use F36's four-second readiness check before the first query. Send the stripe once, retain missing times and wait 40 ms between startup samples until it appears on an otherwise blank surface. Fail on wrong dimensions, contamination or expiry. Retain each request and reply before measuring the display. The comparison itself keeps the same bytes, 450 ms windows, single screenshots and colour thresholds.
+
+## E73b excluded · M10.3c for E73c
+
+[The second trial](../evidence/E73b.json) used [b910a70](https://github.com/promptctl/terminal-capabilities/commit/b910a70aaeae7e7dc4d3bbb00ca408e3324414a2) and overlapped a separate private Kitty trial. The last quiet screenshot retained 5,280 magenta pixels after deletion, even though the grid contained `AFTER`. That could reflect actual persistence or a screenshot of the preceding frame. An unchanged reference stripe cannot distinguish them. Preserve this contrary observation and exclude the run from the isolated comparison. Both PTY restoration and temporary-directory removal passed.
+
+Run one private Kitty at a time. After each operation paint a witness cell in column 1 of row 15, saving and restoring the cursor. Alternate red at query and scroll with blue at placement and deletion. Check that the expected channel at the cell centre exceeds both others by more than 100 before interpreting any image result. A stale frame is a failed control. Retain any surviving tile with the current marker as evidence of persistence at the sampled time. Keep all other M10.3b controls and timing.
