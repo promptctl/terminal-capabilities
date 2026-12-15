@@ -80,7 +80,7 @@ STUDIES = (
     Study("browser", "Q13.1", "F31", ("read.py E26.json products.json",)),
     Study("transport", "Q16.1", "F32", ("read.py container.json clicks.json E27a.json E27b.json E27c.json",)),
     Study("builds", "Q07.1", "F33", ("read.py E28.json", "read.py E28b.json",
-                                    "read_native.py E28c.json")),
+                                    "read_native.py E28c.json", "read.py E28d.json", "read.py E28e.json")),
     Study("policy", "Q19.1", "F34", ("read.py E29.json",)),
     Study("widget", "Q14.1", "F35", ("read.py E30.json",)),
     Study("input", "Q17.1", "F36", ("read.py E31c.json",)),

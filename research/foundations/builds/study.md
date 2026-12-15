@@ -140,3 +140,9 @@ done
 python3 -IB research/foundations/builds/native.py > .lit/builds/runs/native-fresh.json
 python3 -IB research/foundations/builds/read_native.py .lit/builds/runs/native-fresh.json
 ```
+
+### F33 replication during A3
+
+The [A3 comparison](../../implementation/A3.md) repeated M07.2 and M07.3 on fresh private fixtures. [E28d](E28d.json) retained both old archive hashes, all three binary hashes and all five delivery outcomes. The clients left PENDIN set and the fixture restored each PTY. [E28e](E28e.json) matched the original images, signed builds, child stimulus, TERM and grid dimensions. The earlier build stored no target. The later build stored the expected target on columns 2–6 alone. These replications add no version interval or activation evidence. The M07.3 collector prints its original E28b identifier. Only that metadata field was relabelled E28e when filing this run.
+
+Run `python3 -IB research/foundations/catalogue.py builds --details` to read the original and new observations together.

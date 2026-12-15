@@ -5,3 +5,9 @@ const claim = assess(input, 'hyperlink')
 if (claim.support !== 'unknown' || claim.reasons[0].rule !== 'support.missing') {
   throw new Error('An undeclared widget has no support evidence')
 }
+
+import {catalogue} from 'terminal-capabilities'
+const parser = catalogue().lookup({product: 'alacritty', version: '0.11.0'}, 'osc8.parser')
+if (parser.inferred !== 'supported' || parser.matches[0]?.citation.finding !== 'F07') {
+  throw new Error('Expected a sourced parser claim')
+}

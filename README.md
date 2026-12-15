@@ -17,3 +17,9 @@ Use Node 20 or newer and npm. Run `npm ci` and `npm test`. With Google Chrome in
 The 0.x API may change without compatibility guarantees. For each squash commit, review `releaseChange` in package.json and update the lockfile with the version. Use `behaviour` for a minor bump (including fixes that change an answer) or `maintenance` for a patch. A release commit must carry the next version relative to its parent.
 
 Run `npm run release:check` from the clean release checkout. The publish hook checks that the matching `v<version>` tag on origin points to that commit and runs both suites. Neither test command publishes or tags the project. The 0.x workflow refuses stable releases. Version 1.0 requires explicit project owner authorisation.
+
+## Inspect version evidence
+
+`catalogue().lookup({product: 'tmux', version: '3.2a'}, 'passthrough.option')` inspects the option table. Ask about delivery separately. The default variant is the named upstream release. Declare a fork, backport or unknown variant explicitly. Only exact points match. Installed results require the binary digest and the named experimental profile, including its settings. See [A3](research/implementation/A3.md) for the profiles and trace.
+
+Register caller findings separately from rules with `catalogue({findings, rules})`. Each rule references a registered finding. The caller vouches for the cited evidence. Inspect `rulesFor('F33')` before excluding a finding with `catalogue(undefined, ['F33'])`. A direct assessment supplied as the third lookup argument includes the same subject, scope, feature, source and observed support. A definite or conflicting direct answer takes precedence. An unknown observation leaves the inference available. Both remain visible.
