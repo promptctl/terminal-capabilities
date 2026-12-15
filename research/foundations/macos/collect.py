@@ -80,6 +80,9 @@ def activation(root, pid, row):
         row["underline"].append([sum(v > 80 for v in patch.crop((0, i, patch.width, i+1)).get_flattened_data())
                                  for i in range(patch.height)])
     import AppKit
+    app = AppKit.NSRunningApplication.runningApplicationWithProcessIdentifier_(pid)
+    row['activated'] = bool(app.activateWithOptions_(AppKit.NSApplicationActivateIgnoringOtherApps))
+    time.sleep(.25)
     scale = image.width / bounds["Width"]
     for label, col, line in [("neighbour", 0, 1), ("label", 3, 1), ("escaped", 3, 2), ("fallback", 8, 3)]:
         pos = (bounds["X"] + (x + w*(col + .5))/scale, bounds["Y"] + (y + h*(line + .5))/scale)
@@ -87,9 +90,10 @@ def activation(root, pid, row):
         previous = q.CGEventGetLocation(q.CGEventCreate(None))
         for event in (q.kCGEventMouseMoved, q.kCGEventLeftMouseDown, q.kCGEventLeftMouseUp):
             cocoa = (pos[0], AppKit.NSScreen.screens()[0].frame().size.height - pos[1])
-            if (AppKit.NSWorkspace.sharedWorkspace().frontmostApplication().processIdentifier() != pid
-                    or AppKit.NSWindow.windowNumberAtPoint_belowWindowWithWindowNumber_(cocoa, 0) != number):
-                raise RuntimeError("lost private window")
+            front = AppKit.NSWorkspace.sharedWorkspace().frontmostApplication().processIdentifier() == pid
+            hit = AppKit.NSWindow.windowNumberAtPoint_belowWindowWithWindowNumber_(cocoa, 0) == number
+            if not (front and hit):
+                raise RuntimeError(f"lost private window: {front=} {hit=}")
             click = q.CGEventCreateMouseEvent(None, event, pos, q.kCGMouseButtonLeft)
             q.CGEventSetIntegerValueField(click, q.kCGMouseEventClickState, 1)
             q.CGEventPost(q.kCGSessionEventTap, click)
