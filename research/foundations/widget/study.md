@@ -1,10 +1,10 @@
 # R11.4 · Shell-widget handoff and state ownership
 
-## Registered question
+## Q14.1
 
 **Q14.1** (existing revision): Which state survives interruption and which owner can safely restore it?
 
-## Registered method
+## M14.1
 
 **M14.1** asks whether a real zsh ZLE widget that invokes fzf leaves bracketed-paste framing usable when ZLE resumes, and what the resumed editor actually accepts after normal selection, cancellation, or interruption. The observation is one disposable foreground PTY per case. The shell, widget, fzf build, xterm.js engine, geometry, initial line discipline and synthetic input stay fixed; only the picker outcome and the explicitly named report intervention vary.
 
@@ -49,7 +49,7 @@ python3 -I research/foundations/widget/read.py research/foundations/widget/E30.j
 python3 -B -m unittest discover -s research/foundations/widget
 ```
 
-To collect a new run, install the locked headless terminal with `npm ci --prefix research/display --ignore-scripts` and use `python3 -I research/foundations/widget/collect.py > fresh.json`; collection uses only isolated synthetic rows and a temporary home. The [original instrument](https://github.com/promptctl/terminal-capabilities/blob/b7c64ac/research/foundations/widget/collect.py) wrote directly to E30. The revised one prints to standard output and retains failed captures in the current directory. The reader checks the embedded recorder and engine digests, event ordering, query/report relationship, accepted byte encoding, paste framing, selection control, termios snapshots, screen/cursor state and process exits. It compares the raw termios snapshots and reports any well-formed accepted value. The pre-exit and pre-reset labels point to one sample. No second post-reset observation is available.
+To collect a new run, install the locked headless terminal with `npm ci --prefix research/display --ignore-scripts` and use `python3 -I research/foundations/widget/collect.py > fresh.json`; collection uses only isolated synthetic rows and a temporary home. The [original instrument](https://github.com/promptctl/terminal-capabilities/blob/b7c64ac6d096acfe61313dc854e2ede668842c45/research/foundations/widget/collect.py) wrote directly to E30. The revised one prints to standard output and retains failed captures in the current directory. The reader checks the embedded recorder and engine digests, event ordering, query/report relationship, accepted byte encoding, paste framing, selection control, termios snapshots, screen/cursor state and process exits. It compares the raw termios snapshots and reports any well-formed accepted value. The pre-exit and pre-reset labels point to one sample. No second post-reset observation is available.
 
 ### Failed controls and setup attempts
 
