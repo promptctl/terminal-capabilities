@@ -1,0 +1,655 @@
+{
+  "question": "Q13.1",
+  "method": "M13.1",
+  "utc": "2026-12-15T00:25:23.083097+00:00",
+  "recorder_sha256": "9d9731677d3f8d0d1fe9ea601efc7fdba7e2852c3b321d8c60a55a0ce07d8f32",
+  "child_sha256": "51e668c3a66ec1325dc396c119f0524614bd09be06d00c279d3987f69bb075b3",
+  "system": "27.3",
+  "python": "3.13.15",
+  "build": "26C60",
+  "arch": "arm64",
+  "tmux": "tmux 3.8a",
+  "profile": "\nlocal wezterm = require \"wezterm\"\nwezterm.on(\"open-uri\", function(window, pane, uri)\n  local f = assert(io.open(wezterm.config_dir .. \"/hits\", \"a\"))\n  f:write(uri, \"\\n\")\n  f:close()\n  return false\nend)\nreturn {\n  enable_tab_bar=false, check_for_updates=false, exit_behavior=\"Close\",\n  quit_when_all_windows_are_closed=true, initial_cols=80, initial_rows=24,\n  font_size=18, hyperlink_rules={}, window_padding={left=0,top=0,right=0,bottom=0},\n  mouse_bindings={{event={Up={streak=1,button=\"Left\"}}, mods=\"NONE\",\n                   action=wezterm.action_callback(function(window, pane)\n                     local f = assert(io.open(wezterm.config_dir .. \"/hits\", \"a\"))\n                     f:write(\"click\\n\")\n                     f:close()\n                     window:perform_action(wezterm.action.OpenLinkAtMouseCursor, pane)\n                   end)}},\n}\n",
+  "stimulus": "1b5b306d1b5b481b5b324a1b5b34383b323b303b3234353b34306d202020202020202020201b5b306d0d0a5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d0d0a5b5e5b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564795e5b5c74686572655e5b5d383b3b5e5b5c5d0d0a74686572652068747470733a2f2f6578616d706c652e6f72672f73747564790d0a1b5b343b35383a323a3a3235353a303a306d20202020201b5b306d20202020201b5b343a333b35383a323a3a3235353a303a306d20202020201b5b306d2020202020454e44",
+  "hosts": {
+    "wezterm": {
+      "build": "wezterm 20240203-110809-5046fc22",
+      "binary_sha256": "994efe1b96a5d02df9405ef95f22f1836d34f9474a99b7c768b152e47e0dca7b",
+      "surface": {
+        "direct": {
+          "cell": [
+            22.0,
+            48
+          ],
+          "dimensions": [
+            1760,
+            1208
+          ],
+          "clicks": [
+            [
+              "neighbour",
+              []
+            ],
+            [
+              "label",
+              []
+            ],
+            [
+              "escaped",
+              []
+            ],
+            [
+              "fallback",
+              []
+            ]
+          ],
+          "underline": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              110,
+              110,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              40,
+              70,
+              80,
+              50,
+              20,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "tmux": {
+          "cell": [
+            22.0,
+            48
+          ],
+          "dimensions": [
+            1760,
+            1208
+          ],
+          "clicks": [
+            [
+              "neighbour",
+              []
+            ],
+            [
+              "label",
+              []
+            ],
+            [
+              "escaped",
+              []
+            ],
+            [
+              "fallback",
+              []
+            ]
+          ],
+          "underline": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              110,
+              110,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              40,
+              70,
+              80,
+              50,
+              20,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "host_exit": 0,
+      "direct": {
+        "term": "xterm-256color",
+        "size": [
+          80,
+          24
+        ],
+        "foreground": true,
+        "queries": {
+          "position": {
+            "request": "1b5b333b37481b5b366e",
+            "reads": [
+              [
+                3849791,
+                "1b5b333b3752"
+              ]
+            ],
+            "end_ns": 165035041
+          },
+          "ascii": {
+            "request": "1b5b48411b5b366e",
+            "reads": [
+              [
+                3834666,
+                "1b5b313b3252"
+              ]
+            ],
+            "end_ns": 162014625
+          },
+          "wide": {
+            "request": "1b5b48e7958c1b5b366e",
+            "reads": [
+              [
+                3850625,
+                "1b5b313b3352"
+              ]
+            ],
+            "end_ns": 165035542
+          },
+          "emoji": {
+            "request": "1b5b48f09f99821b5b366e",
+            "reads": [
+              [
+                3287500,
+                "1b5b313b3352"
+              ]
+            ],
+            "end_ns": 163925667
+          },
+          "initial": {
+            "request": "1b5b3f323030342470",
+            "reads": [
+              [
+                3202416,
+                "1b5b3f323030343b322479"
+              ]
+            ],
+            "end_ns": 163083791
+          },
+          "sync": {
+            "request": "1b5b3f323032362470",
+            "reads": [
+              [
+                3713708,
+                "1b5b3f323032363b322479"
+              ]
+            ],
+            "end_ns": 161981666
+          },
+          "after": {
+            "request": "1b5b3f323030342470",
+            "reads": [
+              [
+                3653958,
+                "1b5b3f323030343b322479"
+              ]
+            ],
+            "end_ns": 162342833
+          }
+        },
+        "client_exit": 0,
+        "client_frame": "5b1b5d383b69643d746d7578313b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c74686572651b5d383b3b1b5c5d0d0a5b5e5b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564795e5b5c74686572655e5b5d383b3b5e5b5c5d0d0a74686572652068747470733a2f2f6578616d706c652e6f72672f73747564790d0a1b5b35383a323a3235353a303a306d1b5b346d20202020201b28421b5b6d20202020201b5b35383a323a3235353a303a306d1b5b343a336d20202020201b28421b5b6d2020202020454e44",
+        "transition_lflag_delta": 536870912,
+        "restored": true
+      },
+      "tmux": {
+        "term": "tmux-256color",
+        "size": [
+          80,
+          24
+        ],
+        "foreground": true,
+        "queries": {
+          "position": {
+            "request": "1b5b333b37481b5b366e",
+            "reads": [
+              [
+                132083,
+                "1b5b333b3752"
+              ]
+            ],
+            "end_ns": 165128000
+          },
+          "ascii": {
+            "request": "1b5b48411b5b366e",
+            "reads": [
+              [
+                530583,
+                "1b5b313b3252"
+              ]
+            ],
+            "end_ns": 162417208
+          },
+          "wide": {
+            "request": "1b5b48e7958c1b5b366e",
+            "reads": [
+              [
+                125708,
+                "1b5b313b3352"
+              ]
+            ],
+            "end_ns": 164168458
+          },
+          "emoji": {
+            "request": "1b5b48f09f99821b5b366e",
+            "reads": [
+              [
+                298375,
+                "1b5b313b3352"
+              ]
+            ],
+            "end_ns": 165067084
+          },
+          "initial": {
+            "request": "1b5b3f323030342470",
+            "reads": [
+              [
+                143708,
+                "1b5b3f323030343b322479"
+              ]
+            ],
+            "end_ns": 160268000
+          },
+          "sync": {
+            "request": "1b5b3f323032362470",
+            "reads": [
+              [
+                356250,
+                "1b5b3f323032363b322479"
+              ]
+            ],
+            "end_ns": 163573750
+          },
+          "after": {
+            "request": "1b5b3f323030342470",
+            "reads": [
+              [
+                175500,
+                "1b5b3f323030343b322479"
+              ]
+            ],
+            "end_ns": 165039416
+          }
+        },
+        "transition_lflag_delta": 536870912,
+        "restored": true
+      }
+    },
+    "warp": {
+      "build": "0.2026.12.09.08.19.01",
+      "binary_sha256": "db9dd4b5349d8befcde377de0141c800b1b786b5fb0d18a59e5b05d083276941",
+      "terminated": true,
+      "failure": "TimeoutError"
+    }
+  }
+}

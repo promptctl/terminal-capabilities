@@ -15,6 +15,8 @@ For each finding distinguish supported, unsupported, unknown and conflicting evi
 
 ## What the conventions mean in practice
 
+[The installed caller comparison](../research/foundations/policy/study.md) illustrates why a preference needs its original value and source. fzf 0.75.0 used colour with an empty `NO_COLOR` and kept only non-colour styles with `0`. In [the earlier npm study](../research/findings.md#f20), `0` left colour on the diagnostic PTY. A compatibility policy must identify the caller and destination it models.
+
 | Source | Behaviour worth preserving or accounting for |
 | --- | --- |
 | [NO_COLOR](https://no-color.org/) | A nonempty value opts out of default colour, including the string `0`. Explicit user choices can override it. Its scope is colour. |

@@ -1,0 +1,1327 @@
+{
+  "evidence": "E25",
+  "question": "Q13.1",
+  "method": "M13.4",
+  "schema": "promptctl-wsl-evidence/1",
+  "utc": "2026-12-15T01:56:47.2970496Z",
+  "source_versions": {
+    "runner_image": {
+      "image_version": "20261207.335.1",
+      "image_os": "win25-vs2026"
+    },
+    "windows": {
+      "version": "10.0.26100",
+      "caption": "Microsoft Windows Server 2025 Datacenter",
+      "build": "26100"
+    }
+  },
+  "collector_digests": {
+    "remote_ps1": "8d9e9ffc685a8e0c7bc0caf7b78583ca06b6467eb56ed68e65fe8b3985b222ad",
+    "linux_probe_py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+    "native_host_cs": "199e00eb3e5eaac2265966155a42398b779c8bb5a57aa95958b682937dc3ac3c",
+    "native_child_cs": "c7b5ad7e6110ff6e52e8d4d744873e97a40fffec4e0775cc9d16d278f3834751",
+    "capture_ps1": "6ea49f939938636d49a8ede7e6b60f6218fe4326cca96233109f73368821f4dd",
+    "frontend_ps1": "a915f59a98e194c88adfde2ddde82d06ee7b914ee7b5198f96a6a2623ba457dd"
+  },
+  "wsl": {
+    "release_stdout_sha256": "40155dbd0938bf5ab317f35b89f7a878cbb407c78a015a1ae96420d76323a1fd",
+    "python_resolution": {
+      "python3_resolves_in_path": true,
+      "command_name_status": "observed",
+      "wsl_path_status": "observed",
+      "absolute_path_version": "Python 3.12.3",
+      "command_name_version": "Python 3.12.3",
+      "wsl_path_contains_usr_bin": true,
+      "absolute_path_status": "observed"
+    },
+    "probe_file_check_status": "observed",
+    "distro": "C8StudyUbuntu24",
+    "version_source": "wsl --version output",
+    "status_output": "observed",
+    "version_output_sha256": "add1b864eed383635cc7ac1842f5d215ed6582851c455b2ef86b067f04e8a4d2",
+    "release_exit_code": 0,
+    "probe_collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+    "version": "WSL version: 3.0.5.0; Kernel version: 6.18.58.1-1; WSLg version: 1.0.79; MSRDC version: 1.2.7391",
+    "ubuntu_release": {
+      "id": "ubuntu",
+      "kernel": "6.18.58.1-microsoft-standard-WSL2",
+      "python": "Python 3.12.3",
+      "version_id": "24.04"
+    },
+    "version_command_status": "observed",
+    "status": "observed",
+    "install_digest_sha256": "bb415d824822c4b878125729af451a5d18fb13d1cf5cbed9a7393ad64ac6039e",
+    "probe_cli_check_status": "observed",
+    "generation": 2,
+    "install_source": "https://releases.ubuntu.com/24.04.5/ubuntu-24.04.5-wsl-amd64.wsl"
+  },
+  "comparison": {
+    "native_ubuntu_case": "gnome-terminal-direct",
+    "same_cli": true,
+    "same_source_bytes_vs_checkout": true,
+    "python_command": "path_resolution",
+    "same_cli_options": true,
+    "paired_native_reference": "not_available"
+  },
+  "host_harness": {
+    "result": {
+      "status": "observed",
+      "initial_cells": {
+        "columns": 80,
+        "rows": 24
+      },
+      "requested_cells": {
+        "columns": 100,
+        "rows": 32
+      },
+      "resize": {
+        "status": "observed",
+        "hresult": 0,
+        "elapsed_ticks": 17092216,
+        "source": "ResizePseudoConsole",
+        "observed_after_input_wait": true
+      },
+      "input": {
+        "status": "observed",
+        "stimulus_hex": "78",
+        "elapsed_ticks": 17092614,
+        "ready_marker_seen": true
+      },
+      "output_hex": "1b5b3f39303031681b5b3f31303034681b5b324a1b5b3f32356c1b5b324a1b5b6d1b5b34383b323b32373b37373b3131356d1b5b48202020201b5b6d1b5b34383b323b3235303b3139303b37306d1b5b3143202020201b5b6d1b5b33383b323b3235303b3139303b37306d1b5b314343385f4647201b5b6d1b5d383b69643d303030302d313b68747470733a2f2f6578616d706c652e6f72672f63381b5c43385f4c494e4b1b5d383b3b1b5c0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a0d0a1b5b323b31481b5d303b43385f52454144595f77736c2d636f6e707479071b5b3f32356843385f494e5055545f52454144590d0a1b5b3f32356c1b5b383b33323b313030741b5b34383b323b32373b37373b3131356d1b5b48202020201b5b6d201b5b34383b323b3235303b3139303b37306d202020201b5b6d201b5b33383b323b3235303b3139303b37306d43385f4647201b5b6d1b5d383b69643d303030302d313b68747470733a2f2f6578616d706c652e6f72672f63381b5c43385f4c494e4b1b5d383b3b1b5c1b5b4b0d0a43385f494e5055545f52454144591b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b333b31481b5b3f323568",
+      "child_exit_code": 0,
+      "host_responses": [],
+      "unknown_private_request": {
+        "status": "not_attempted",
+        "reply_sent": false
+      },
+      "cleanup": {
+        "status": "completed",
+        "owned_child_terminated": false
+      },
+      "stdio_bridge": "cmd_console_device_redirection",
+      "output_redactions": {
+        "osc8_numeric_ids": 2,
+        "length_preserved": true
+      },
+      "output_bytes": 604
+    },
+    "host": "promptctl-conpty-synthetic-host/1",
+    "probe": {
+      "case": "wsl-conpty",
+      "child_exit": {
+        "status": "completed"
+      },
+      "cleanup": {
+        "status": "completed",
+        "termios_restored": true
+      },
+      "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+      "controlling_tty": "controlling-tty",
+      "controlling_tty_cells_after": {
+        "columns": 100,
+        "rows": 32
+      },
+      "controlling_tty_cells_before": {
+        "columns": 80,
+        "rows": 24
+      },
+      "elapsed_ns": 13527714947,
+      "evidence": "E23",
+      "fds": {
+        "0": {
+          "cells": {
+            "columns": 80,
+            "rows": 24
+          },
+          "isatty": true,
+          "tty_category": "pts"
+        },
+        "1": {
+          "cells": null,
+          "isatty": false,
+          "tty_category": "unavailable"
+        },
+        "2": {
+          "cells": null,
+          "isatty": false,
+          "tty_category": "unavailable"
+        }
+      },
+      "fds_after": {
+        "0": {
+          "cells": {
+            "columns": 100,
+            "rows": 32
+          },
+          "isatty": true,
+          "tty_category": "pts"
+        },
+        "1": {
+          "cells": null,
+          "isatty": false,
+          "tty_category": "unavailable"
+        },
+        "2": {
+          "cells": null,
+          "isatty": false,
+          "tty_category": "unavailable"
+        }
+      },
+      "host_markers_present": {
+        "COLORTERM": false,
+        "STY": false,
+        "TERM_PROGRAM": false,
+        "TMUX": false,
+        "VTE_VERSION": false,
+        "WSL_DISTRO_NAME": true,
+        "WT_SESSION": false
+      },
+      "method": "M13.2",
+      "ordinary_input": {
+        "elapsed_ns": 12016662529,
+        "reason": null,
+        "response_hex": "78",
+        "status": "observed",
+        "stimulus_hex": "78"
+      },
+      "queries": {
+        "background_color": {
+          "elapsed_ns": 250407074,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5d31313b3f1b5c"
+        },
+        "cursor_position": {
+          "elapsed_ns": 250429471,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5b366e"
+        },
+        "device_attributes": {
+          "elapsed_ns": 250401437,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5b63"
+        },
+        "foreground_color": {
+          "elapsed_ns": 250725968,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5d31303b3f1b5c"
+        },
+        "terminal_version": {
+          "elapsed_ns": 250394236,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5b3e71"
+        },
+        "unknown_private": {
+          "elapsed_ns": 250394443,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+        }
+      },
+      "question": "Q13.1",
+      "resize_observation": {
+        "after": {
+          "columns": 100,
+          "rows": 32
+        },
+        "before": {
+          "columns": 80,
+          "rows": 24
+        },
+        "elapsed_ns": 13527714947,
+        "source": "TIOCGWINSZ on controlling tty",
+        "status": "observed"
+      },
+      "schema": "promptctl-linux-probe/1",
+      "source_versions": {
+        "distro": {
+          "id": "ubuntu",
+          "pretty_name": "Ubuntu 24.04.5 LTS",
+          "version_id": "24.04"
+        },
+        "kernel": "6.18.58.1-microsoft-standard-WSL2",
+        "machine": "x86_64",
+        "platform": "linux",
+        "python": "3.12.3"
+      },
+      "term": "xterm-256color",
+      "termios_after": {
+        "echo": true,
+        "icanon": true,
+        "isig": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "termios_before": {
+        "echo": true,
+        "icanon": true,
+        "isig": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "termios_restored": true,
+      "utc": "2026-12-15T01:57:23.8564+00:00"
+    },
+    "status": "observed"
+  },
+  "frontend_attempts": {
+    "conemu": {
+      "case": "conemu-wsl",
+      "app": "conemu",
+      "version": "23.07.24",
+      "launch": {
+        "exit_code": null,
+        "status": "observed"
+      },
+      "endpoint": "wsl",
+      "ready_marker": {
+        "status": "observed"
+      },
+      "window": {
+        "available": true,
+        "visible": true,
+        "geometry_status": "observed",
+        "screen_left": 83,
+        "screen_top": 90,
+        "pixel_width": 664,
+        "pixel_height": 514,
+        "serving_process": "ConEmu64.exe",
+        "serving_process_version": "230724",
+        "title_match": true,
+        "focus": {
+          "status": "observed",
+          "title_match": true,
+          "foreground_verified": true
+        }
+      },
+      "screenshot": {
+        "sampled_blue_pixels": 0,
+        "status": "observed",
+        "crop_origin": "window_content_upper_left",
+        "file": "conemu-wsl.png",
+        "window": {
+          "available": true,
+          "visible": true,
+          "geometry_status": "observed",
+          "screen_left": 83,
+          "screen_top": 90,
+          "pixel_width": 664,
+          "pixel_height": 514,
+          "serving_process": "ConEmu64.exe",
+          "serving_process_version": "230724",
+          "title_match": true
+        },
+        "pixel_width": 500,
+        "sha256": "8bb066bf968b7d4c6ad47e7ebac5d3412feeca075c20c2632d91f678efe3d8d6",
+        "sampled_gold_pixels": 0,
+        "pixel_height": 180
+      },
+      "synthetic_input": {
+        "status": "observed",
+        "title_match": true,
+        "foreground_verified": true,
+        "stimulus_hex": "78",
+        "sent_key_events": 2
+      },
+      "probe": {
+        "case": "conemu-wsl",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 80,
+          "rows": 25
+        },
+        "controlling_tty_cells_before": {
+          "columns": 80,
+          "rows": 25
+        },
+        "elapsed_ns": 13526921749,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 80,
+              "rows": 25
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 80,
+              "rows": 25
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 80,
+              "rows": 25
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 80,
+              "rows": 25
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 80,
+              "rows": 25
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 80,
+              "rows": 25
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": false,
+          "STY": false,
+          "TERM_PROGRAM": false,
+          "TMUX": false,
+          "VTE_VERSION": false,
+          "WSL_DISTRO_NAME": true,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 12017314439,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250431640,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250454466,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250398657,
+            "response_hex": "1b5b3f313b3263",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250399061,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250410558,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250438094,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 80,
+            "rows": 25
+          },
+          "before": {
+            "columns": 80,
+            "rows": 25
+          },
+          "elapsed_ns": 13526921749,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "unchanged"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "xterm-256color",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T01:59:32.032714+00:00"
+      },
+      "cleanup": {
+        "process_exited": true,
+        "status": "completed"
+      },
+      "host_cleanup_window": {
+        "status": "observed",
+        "window_found": true
+      },
+      "status": "observed",
+      "package": {
+        "status": "available",
+        "digest_scope": "downloaded_package",
+        "failure": null,
+        "version_kind": "verified_release",
+        "package_sha256": "2a9b98ebecaede62665ef427b05b3a5ccdac7bd3202414fc0f4c10825b4f4ea2",
+        "source": "https://github.com/ConEmu/ConEmu/releases/download/v23.07.24/ConEmuPack.230724.7z",
+        "version": "23.07.24"
+      },
+      "launch_category": "basic-new-process"
+    },
+    "mintty": {
+      "case": "mintty-wsl",
+      "app": "mintty",
+      "version": "3.8.3.0",
+      "launch": {
+        "exit_code": 0,
+        "status": "observed"
+      },
+      "endpoint": "wsl",
+      "ready_marker": {
+        "status": "observed"
+      },
+      "window": {
+        "available": true,
+        "visible": true,
+        "geometry_status": "observed",
+        "screen_left": 52,
+        "screen_top": 52,
+        "pixel_width": 735,
+        "pixel_height": 419,
+        "serving_process": "mintty.exe",
+        "serving_process_version": "3.8.3.0",
+        "title_match": true,
+        "focus": {
+          "status": "observed",
+          "title_match": true,
+          "foreground_verified": true
+        }
+      },
+      "screenshot": {
+        "sampled_blue_pixels": 16,
+        "status": "observed",
+        "crop_origin": "window_content_upper_left",
+        "file": "mintty-wsl.png",
+        "window": {
+          "available": true,
+          "visible": true,
+          "geometry_status": "observed",
+          "screen_left": 52,
+          "screen_top": 52,
+          "pixel_width": 735,
+          "pixel_height": 419,
+          "serving_process": "mintty.exe",
+          "serving_process_version": "3.8.3.0",
+          "title_match": true
+        },
+        "pixel_width": 500,
+        "sha256": "b14aa92cbd0b5fdfa444b3ef1eb3f97fcd720d2f57e1b7e708f585188523ee82",
+        "sampled_gold_pixels": 20,
+        "pixel_height": 180
+      },
+      "synthetic_input": {
+        "status": "observed",
+        "title_match": true,
+        "foreground_verified": true,
+        "stimulus_hex": "78",
+        "sent_key_events": 2
+      },
+      "probe": {
+        "case": "mintty-wsl",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 100,
+          "rows": 27
+        },
+        "controlling_tty_cells_before": {
+          "columns": 100,
+          "rows": 27
+        },
+        "elapsed_ns": 13526275437,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 100,
+              "rows": 27
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 100,
+              "rows": 27
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 100,
+              "rows": 27
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 100,
+              "rows": 27
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 100,
+              "rows": 27
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 100,
+              "rows": 27
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": false,
+          "STY": false,
+          "TERM_PROGRAM": false,
+          "TMUX": false,
+          "VTE_VERSION": false,
+          "WSL_DISTRO_NAME": true,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 12017154099,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250381153,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250414860,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250370652,
+            "response_hex": "1b5b3f36313b363b373b32313b32323b32333b32343b32383b33323b343263",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250398253,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250364152,
+            "response_hex": "1b503e7c6d696e74747920332e382e331b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250441029,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 100,
+            "rows": 27
+          },
+          "before": {
+            "columns": 100,
+            "rows": 27
+          },
+          "elapsed_ns": 13526275437,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "unchanged"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "xterm-256color",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T01:59:46.6401+00:00"
+      },
+      "cleanup": {
+        "process_exited": true,
+        "status": "completed"
+      },
+      "host_cleanup_window": {
+        "status": "observed",
+        "window_found": true
+      },
+      "status": "observed",
+      "package": {
+        "status": "available",
+        "digest_scope": "executable",
+        "failure": null,
+        "version_kind": "observed_executable",
+        "package_sha256": "c42538dcb59ddc4b46001d50480fb2c5962e957c3022aadc70a8ca0266221ff7",
+        "source": "Git for Windows runner executable",
+        "version": "3.8.3.0"
+      },
+      "launch_category": "git-for-windows-msys-wsl-exec"
+    },
+    "vscode_wsl": {
+      "case": "vscode-wsl",
+      "app": "vscode",
+      "version": "1.150.0",
+      "launch": {
+        "exit_code": null,
+        "status": "observed"
+      },
+      "endpoint": "wsl",
+      "ready_marker": {
+        "status": "timeout"
+      },
+      "window": {
+        "status": "not_observed"
+      },
+      "screenshot": {
+        "status": "not_observed"
+      },
+      "synthetic_input": {
+        "stimulus_hex": "78",
+        "status": "not_attempted"
+      },
+      "probe": null,
+      "cleanup": {
+        "process_exited": true,
+        "status": "completed"
+      },
+      "host_cleanup_window": {
+        "status": "observed",
+        "window_found": true
+      },
+      "status": "not_observed",
+      "package": {
+        "status": "available",
+        "source": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/VSCode-win32-x64-1.150.0.zip",
+        "package_sha256": "8c9d11299e55e46248c344542a9aa0b4943297ff06665fed4c3033b1c6e30f01",
+        "failure": null,
+        "version_kind": "verified_release",
+        "extension": {
+          "install": "completed",
+          "id": "ms-vscode-remote.remote-wsl",
+          "stage": "installed",
+          "version": "1.104.7",
+          "manifest_sha256": "4dc4f7d2dd20284e2a5b060dd31f0015e83da2f7e9488c0b5a188a69da0cc501",
+          "exit_code": 0,
+          "install_method": "isolated-extensions-directory",
+          "vsix_sha256": "859c5cce8355f262a72b4ce6b28602d2a7a7617d82f64703f3783aba4ae4bd3b",
+          "source": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/ms-vscode-remote/vsextensions/remote-wsl/1.104.7/vspackage"
+        },
+        "version": "1.150.0",
+        "digest_scope": "downloaded_package"
+      },
+      "launch_category": "remote-wsl-linux-terminal"
+    },
+    "wezterm": {
+      "case": "wezterm-wsl",
+      "app": "wezterm",
+      "version": "20240203-110809-5046fc22",
+      "launch": {
+        "exit_code": 0,
+        "status": "observed"
+      },
+      "endpoint": "wsl",
+      "ready_marker": {
+        "status": "timeout"
+      },
+      "window": {
+        "status": "not_observed"
+      },
+      "screenshot": {
+        "status": "not_observed"
+      },
+      "synthetic_input": {
+        "stimulus_hex": "78",
+        "status": "not_attempted"
+      },
+      "probe": null,
+      "cleanup": {
+        "process_exited": true,
+        "status": "completed"
+      },
+      "host_cleanup_window": {
+        "status": "not_observed",
+        "window_found": false
+      },
+      "status": "not_observed",
+      "package": {
+        "status": "available",
+        "digest_scope": "downloaded_package",
+        "failure": null,
+        "version_kind": "verified_release",
+        "package_sha256": "57e5d03b585303d81e8b8e96d1230362852eb39aca92b3b29c7a42cfb82f9ac4",
+        "source": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-windows-20240203-110809-5046fc22.zip",
+        "version": "20240203-110809-5046fc22"
+      },
+      "launch_category": "private-gui-software-renderer"
+    },
+    "windows_terminal": {
+      "case": "windows-terminal-wsl",
+      "app": "windows-terminal",
+      "version": "1.25.3131.0",
+      "launch": {
+        "exit_code": null,
+        "status": "observed"
+      },
+      "endpoint": "wsl",
+      "ready_marker": {
+        "status": "observed"
+      },
+      "window": {
+        "available": true,
+        "visible": true,
+        "geometry_status": "observed",
+        "screen_left": 18,
+        "screen_top": 26,
+        "pixel_width": 769,
+        "pixel_height": 521,
+        "serving_process": "WindowsTerminal.exe",
+        "serving_process_version": "1.25.2611.09001",
+        "title_match": true,
+        "focus": {
+          "status": "observed",
+          "title_match": true,
+          "foreground_verified": true
+        }
+      },
+      "screenshot": {
+        "sampled_blue_pixels": 72,
+        "status": "observed",
+        "crop_origin": "window_content_upper_left",
+        "file": "windows-terminal-wsl.png",
+        "window": {
+          "available": true,
+          "visible": true,
+          "geometry_status": "observed",
+          "screen_left": 18,
+          "screen_top": 26,
+          "pixel_width": 769,
+          "pixel_height": 521,
+          "serving_process": "WindowsTerminal.exe",
+          "serving_process_version": "1.25.2611.09001",
+          "title_match": true
+        },
+        "pixel_width": 500,
+        "sha256": "42a8e61ef443a80aabfeb7f787863ed0746b26db4aefee80c1a97c8904e43b68",
+        "sampled_gold_pixels": 82,
+        "pixel_height": 180
+      },
+      "synthetic_input": {
+        "status": "observed",
+        "title_match": true,
+        "foreground_verified": true,
+        "stimulus_hex": "78",
+        "sent_key_events": 2
+      },
+      "probe": {
+        "case": "windows-terminal-wsl",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 80,
+          "rows": 24
+        },
+        "controlling_tty_cells_before": {
+          "columns": 80,
+          "rows": 24
+        },
+        "elapsed_ns": 13525081386,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": false,
+          "STY": false,
+          "TERM_PROGRAM": false,
+          "TMUX": false,
+          "VTE_VERSION": false,
+          "WSL_DISTRO_NAME": true,
+          "WT_SESSION": true
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 12013555027,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250385879,
+            "response_hex": "1b5d31313b7267623a306330632f306330632f306330631b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250387052,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 251426351,
+            "response_hex": "1b5b3f36313b343b363b373b31343b32313b32323b32333b32343b32383b33323b34323b353263",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250371762,
+            "response_hex": "1b5d31303b7267623a636363632f636363632f636363631b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250424961,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250376022,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 80,
+            "rows": 24
+          },
+          "before": {
+            "columns": 80,
+            "rows": 24
+          },
+          "elapsed_ns": 13525081386,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "unchanged"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "6.18.58.1-microsoft-standard-WSL2",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "xterm-256color",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T01:57:37.876805+00:00"
+      },
+      "cleanup": {
+        "process_exited": true,
+        "status": "completed"
+      },
+      "host_cleanup_window": {
+        "status": "not_observed",
+        "window_found": false
+      },
+      "status": "observed",
+      "package": {
+        "status": "available",
+        "digest_scope": "downloaded_package",
+        "failure": null,
+        "version_kind": "verified_release",
+        "package_sha256": "273d6f1502eca1b5bd95c43f5d4d7ec72cc503df340102f8659717e5bead3437",
+        "source": "https://github.com/microsoft/terminal/releases/download/v1.25.3131.0/Microsoft.WindowsTerminal_1.25.3131.0_x64.zip",
+        "version": "1.25.3131.0"
+      },
+      "launch_category": "portable-new-window-new-tab"
+    }
+  },
+  "frontend_packages": {
+    "conemu": {
+      "status": "available",
+      "digest_scope": "downloaded_package",
+      "failure": null,
+      "version_kind": "verified_release",
+      "package_sha256": "2a9b98ebecaede62665ef427b05b3a5ccdac7bd3202414fc0f4c10825b4f4ea2",
+      "source": "https://github.com/ConEmu/ConEmu/releases/download/v23.07.24/ConEmuPack.230724.7z",
+      "version": "23.07.24"
+    },
+    "windows-terminal": {
+      "status": "available",
+      "digest_scope": "downloaded_package",
+      "failure": null,
+      "version_kind": "verified_release",
+      "package_sha256": "273d6f1502eca1b5bd95c43f5d4d7ec72cc503df340102f8659717e5bead3437",
+      "source": "https://github.com/microsoft/terminal/releases/download/v1.25.3131.0/Microsoft.WindowsTerminal_1.25.3131.0_x64.zip",
+      "version": "1.25.3131.0"
+    },
+    "mintty": {
+      "status": "available",
+      "digest_scope": "executable",
+      "failure": null,
+      "version_kind": "observed_executable",
+      "package_sha256": "c42538dcb59ddc4b46001d50480fb2c5962e957c3022aadc70a8ca0266221ff7",
+      "source": "Git for Windows runner executable",
+      "version": "3.8.3.0"
+    },
+    "vscode": {
+      "status": "available",
+      "digest_scope": "downloaded_package",
+      "failure": null,
+      "version_kind": "verified_release",
+      "package_sha256": "8c9d11299e55e46248c344542a9aa0b4943297ff06665fed4c3033b1c6e30f01",
+      "source": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/VSCode-win32-x64-1.150.0.zip",
+      "version": "1.150.0"
+    },
+    "wezterm": {
+      "status": "available",
+      "digest_scope": "downloaded_package",
+      "failure": null,
+      "version_kind": "verified_release",
+      "package_sha256": "57e5d03b585303d81e8b8e96d1230362852eb39aca92b3b29c7a42cfb82f9ac4",
+      "source": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-windows-20240203-110809-5046fc22.zip",
+      "version": "20240203-110809-5046fc22"
+    }
+  },
+  "cleanup": {
+    "collector_owned_processes_closed": true,
+    "isolated_distro_unregistered": true,
+    "status": "completed"
+  },
+  "process_stream_control": {
+    "exit_code": 0,
+    "probe": {
+      "case": "wsl-process-stream-check",
+      "child_exit": {
+        "status": "completed"
+      },
+      "cleanup": {
+        "status": "completed",
+        "termios_restored": true
+      },
+      "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+      "controlling_tty": "controlling-tty",
+      "controlling_tty_cells_after": {
+        "columns": 120,
+        "rows": 30
+      },
+      "controlling_tty_cells_before": {
+        "columns": 120,
+        "rows": 30
+      },
+      "elapsed_ns": 1511116380,
+      "evidence": "E23",
+      "fds": {
+        "0": {
+          "cells": null,
+          "isatty": false,
+          "tty_category": "unavailable"
+        },
+        "1": {
+          "cells": null,
+          "isatty": false,
+          "tty_category": "unavailable"
+        },
+        "2": {
+          "cells": null,
+          "isatty": false,
+          "tty_category": "unavailable"
+        }
+      },
+      "fds_after": {
+        "0": {
+          "cells": null,
+          "isatty": false,
+          "tty_category": "unavailable"
+        },
+        "1": {
+          "cells": null,
+          "isatty": false,
+          "tty_category": "unavailable"
+        },
+        "2": {
+          "cells": null,
+          "isatty": false,
+          "tty_category": "unavailable"
+        }
+      },
+      "host_markers_present": {
+        "COLORTERM": false,
+        "STY": false,
+        "TERM_PROGRAM": false,
+        "TMUX": false,
+        "VTE_VERSION": false,
+        "WSL_DISTRO_NAME": true,
+        "WT_SESSION": false
+      },
+      "method": "M13.2",
+      "ordinary_input": {
+        "reason": "input_wait_not_requested",
+        "status": "not_attempted"
+      },
+      "queries": {
+        "background_color": {
+          "elapsed_ns": 250436062,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5d31313b3f1b5c"
+        },
+        "cursor_position": {
+          "elapsed_ns": 250468382,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5b366e"
+        },
+        "device_attributes": {
+          "elapsed_ns": 250428878,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5b63"
+        },
+        "foreground_color": {
+          "elapsed_ns": 250421521,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5d31303b3f1b5c"
+        },
+        "terminal_version": {
+          "elapsed_ns": 250407775,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5b3e71"
+        },
+        "unknown_private": {
+          "elapsed_ns": 250411460,
+          "response_hex": "",
+          "status": "silent",
+          "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+        }
+      },
+      "question": "Q13.1",
+      "resize_observation": {
+        "after": {
+          "columns": 120,
+          "rows": 30
+        },
+        "before": {
+          "columns": 120,
+          "rows": 30
+        },
+        "elapsed_ns": 1511116380,
+        "source": "TIOCGWINSZ on controlling tty",
+        "status": "unchanged"
+      },
+      "schema": "promptctl-linux-probe/1",
+      "source_versions": {
+        "distro": {
+          "id": "ubuntu",
+          "pretty_name": "Ubuntu 24.04.5 LTS",
+          "version_id": "24.04"
+        },
+        "kernel": "6.18.58.1-microsoft-standard-WSL2",
+        "machine": "x86_64",
+        "platform": "linux",
+        "python": "3.12.3"
+      },
+      "term": "xterm-256color",
+      "termios_after": {
+        "echo": true,
+        "icanon": true,
+        "isig": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "termios_before": {
+        "echo": true,
+        "icanon": true,
+        "isig": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "termios_restored": true,
+      "utc": "2026-12-15T01:57:22.142094+00:00"
+    },
+    "status": "observed"
+  }
+}

@@ -1,11 +1,36 @@
 {
   "name": "terminal-capabilities",
-  "version": "0.0.0",
+  "version": "0.11.6",
   "description": "Which terminal a program is running in, what sits between it and the program, and what it can be sent — with the evidence for each answer.",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/promptctl/terminal-capabilities"
+  },
+  "releaseChange": "maintenance",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json",
+    "test": "npm run build && node --test --test-concurrency=1 test/*.test.mjs",
+    "test:packed": "node scripts/packed.mjs",
+    "prepack": "npm run build",
+    "release:check": "node scripts/check-release.mjs",
+    "prepublishOnly": "npm run release:check && npm test && npm run test:packed"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "playwright-core": "1.66.0",
+    "typescript": "5.9.3"
   }
 }

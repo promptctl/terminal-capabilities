@@ -1,0 +1,2477 @@
+{
+  "question": "Q17.1",
+  "method": "M17.1e",
+  "utc": "2026-12-15T01:07:21.013295+00:00",
+  "recorder_sha256": "1964726bdc83cc448a484950981487ee91efc5d4c612ed19f0cafa25d2b67dcf",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.13.15",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "direct-normal": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1003179041
+        },
+        "node": "v26.15.0",
+        "lock": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+        "fixture": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "channel_sha256": "abd74e9a23982ac04aefa776ba421c11fcce16832ffa289afefac604d43afc81",
+        "mode": "normal",
+        "events": [
+          [
+            353768833,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            756431833,
+            "spawn",
+            ""
+          ],
+          [
+            952001042,
+            "writer",
+            "1b5b3f75"
+          ],
+          [
+            952017792,
+            "display",
+            "1b5b3f75"
+          ],
+          [
+            952263625,
+            "answer",
+            "1b5b3f3075"
+          ],
+          [
+            952283208,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            952290292,
+            "writer",
+            "5e5b5b3f3075"
+          ],
+          [
+            952292958,
+            "display",
+            "5e5b5b3f3075"
+          ],
+          [
+            958695083,
+            "writer",
+            "1b5b3f3230323668"
+          ],
+          [
+            958702917,
+            "display",
+            "1b5b3f3230323668"
+          ],
+          [
+            958745042,
+            "writer",
+            "1b5b3f32356c"
+          ],
+          [
+            958750958,
+            "display",
+            "1b5b3f32356c"
+          ],
+          [
+            958780625,
+            "writer",
+            "5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            958783833,
+            "display",
+            "5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            1018062875,
+            "writer",
+            "1b5b3e3175"
+          ],
+          [
+            1018078208,
+            "display",
+            "1b5b3e3175"
+          ],
+          [
+            1657516042,
+            "active",
+            "1b5b3f3175"
+          ],
+          [
+            1657524250,
+            "request-ctrl+a",
+            ""
+          ],
+          [
+            1824551792,
+            "host-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1824843500,
+            "send-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1918791958,
+            "request-x",
+            ""
+          ],
+          [
+            2086023125,
+            "host-x",
+            "78"
+          ],
+          [
+            2086061083,
+            "send-x",
+            "78"
+          ],
+          [
+            2089959667,
+            "writer",
+            "1b5b3f3235681b5b3c75"
+          ],
+          [
+            2089981250,
+            "display",
+            "1b5b3f3235681b5b3c75"
+          ],
+          [
+            2090752292,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            2090769792,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            2223370708,
+            "exit",
+            ""
+          ],
+          [
+            2574195417,
+            "after",
+            "1b5b3f3075"
+          ],
+          [
+            2627137542,
+            "ready",
+            ""
+          ],
+          [
+            2627154000,
+            "ordinary",
+            "4e4558540a"
+          ],
+          [
+            2633779583,
+            "read",
+            "4e4558540a"
+          ],
+          [
+            2633805708,
+            "writer",
+            "4e4558540d0a"
+          ],
+          [
+            2633818875,
+            "display",
+            "4e4558540d0a"
+          ]
+        ],
+        "entry_echo": true,
+        "startup": [],
+        "blank": {
+          "start": 353774917,
+          "end": 734734042,
+          "position": null,
+          "light": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ]
+        },
+        "reply_echo": true,
+        "samples": [
+          {
+            "start": 958798208,
+            "end": 999463208,
+            "position": [
+              3,
+              6
+            ],
+            "light": [
+              143,
+              97,
+              93,
+              138,
+              0,
+              104
+            ],
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ]
+          }
+        ],
+        "exit": 0,
+        "stderr": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "a",
+              "ctrl": true,
+              "meta": false
+            },
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "returned_echo": true,
+        "next": {
+          "echo": true,
+          "canonical": true
+        },
+        "next_visible": true,
+        "echo_visible": false,
+        "reset": true,
+        "restored": true
+      },
+      "removed": true
+    },
+    "direct-early": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1001411666
+        },
+        "node": "v26.15.0",
+        "lock": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+        "fixture": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "channel_sha256": "abd74e9a23982ac04aefa776ba421c11fcce16832ffa289afefac604d43afc81",
+        "mode": "early",
+        "events": [
+          [
+            355032417,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            451429459,
+            "preload",
+            "1b5b3f3075"
+          ],
+          [
+            451455667,
+            "writer",
+            "5e5b5b3f3075"
+          ],
+          [
+            451463334,
+            "display",
+            "5e5b5b3f3075"
+          ],
+          [
+            483644584,
+            "spawn",
+            ""
+          ],
+          [
+            682630459,
+            "writer",
+            "1b5b3f75"
+          ],
+          [
+            682649292,
+            "display",
+            "1b5b3f75"
+          ],
+          [
+            682898500,
+            "answer",
+            "1b5b3f3075"
+          ],
+          [
+            682923792,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            682936875,
+            "writer",
+            "5e5b5b3f3075"
+          ],
+          [
+            682941167,
+            "display",
+            "5e5b5b3f3075"
+          ],
+          [
+            689461542,
+            "writer",
+            "1b5b3f3230323668"
+          ],
+          [
+            689472625,
+            "display",
+            "1b5b3f3230323668"
+          ],
+          [
+            689496375,
+            "writer",
+            "1b5b3f32356c"
+          ],
+          [
+            689498667,
+            "display",
+            "1b5b3f32356c"
+          ],
+          [
+            689525625,
+            "writer",
+            "5069636b20780d0a"
+          ],
+          [
+            689528209,
+            "display",
+            "5069636b20780d0a"
+          ],
+          [
+            689534792,
+            "writer",
+            "1b5b3f323032366c"
+          ],
+          [
+            689536417,
+            "display",
+            "1b5b3f323032366c"
+          ],
+          [
+            740598084,
+            "writer",
+            "1b5b3e3175"
+          ],
+          [
+            740613167,
+            "display",
+            "1b5b3e3175"
+          ],
+          [
+            1376085125,
+            "active",
+            "1b5b3f3175"
+          ],
+          [
+            1376097792,
+            "request-ctrl+a",
+            ""
+          ],
+          [
+            1543110750,
+            "host-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1543132250,
+            "send-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1633324542,
+            "request-x",
+            ""
+          ],
+          [
+            1795189500,
+            "host-x",
+            "78"
+          ],
+          [
+            1795207542,
+            "send-x",
+            "78"
+          ],
+          [
+            1796616792,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1796625959,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1796782709,
+            "writer",
+            "1b5b3c75"
+          ],
+          [
+            1796786625,
+            "display",
+            "1b5b3c75"
+          ],
+          [
+            1796819792,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1796828542,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1935851417,
+            "exit",
+            ""
+          ],
+          [
+            2289463042,
+            "after",
+            "1b5b3f3075"
+          ],
+          [
+            2336800209,
+            "ready",
+            ""
+          ],
+          [
+            2336818084,
+            "ordinary",
+            "4e4558540a"
+          ],
+          [
+            2343366959,
+            "read",
+            "4e4558540a"
+          ],
+          [
+            2343392042,
+            "writer",
+            "4e4558540d0a"
+          ],
+          [
+            2343404500,
+            "display",
+            "4e4558540d0a"
+          ]
+        ],
+        "entry_echo": true,
+        "startup": [],
+        "blank": {
+          "start": 355035959,
+          "end": 428902000,
+          "position": null,
+          "light": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ]
+        },
+        "reply_echo": true,
+        "samples": [
+          {
+            "start": 689554750,
+            "end": 722690167,
+            "position": [
+              3,
+              12
+            ],
+            "light": [
+              143,
+              97,
+              93,
+              138,
+              0,
+              104
+            ],
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ]
+          }
+        ],
+        "exit": 0,
+        "stderr": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "a",
+              "ctrl": true,
+              "meta": false
+            },
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "returned_echo": true,
+        "next": {
+          "echo": true,
+          "canonical": true
+        },
+        "next_visible": true,
+        "echo_visible": false,
+        "reset": true,
+        "restored": true
+      },
+      "removed": true
+    },
+    "direct-late": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1001448916
+        },
+        "node": "v26.15.0",
+        "lock": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+        "fixture": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "channel_sha256": "abd74e9a23982ac04aefa776ba421c11fcce16832ffa289afefac604d43afc81",
+        "mode": "late",
+        "events": [
+          [
+            352992500,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            443673292,
+            "spawn",
+            ""
+          ],
+          [
+            634565250,
+            "writer",
+            "1b5b3f75"
+          ],
+          [
+            634582375,
+            "display",
+            "1b5b3f75"
+          ],
+          [
+            634828042,
+            "answer",
+            "1b5b3f3075"
+          ],
+          [
+            641893584,
+            "writer",
+            "1b5b3f3230323668"
+          ],
+          [
+            641900625,
+            "display",
+            "1b5b3f3230323668"
+          ],
+          [
+            641964167,
+            "writer",
+            "1b5b3f32356c"
+          ],
+          [
+            641970250,
+            "display",
+            "1b5b3f32356c"
+          ],
+          [
+            641982750,
+            "writer",
+            "5069636b20780d0a"
+          ],
+          [
+            641984834,
+            "display",
+            "5069636b20780d0a"
+          ],
+          [
+            641991625,
+            "writer",
+            "1b5b3f323032366c"
+          ],
+          [
+            641993584,
+            "display",
+            "1b5b3f323032366c"
+          ],
+          [
+            1326093209,
+            "active",
+            "1b5b3f3075"
+          ],
+          [
+            1326102834,
+            "request-ctrl+a",
+            ""
+          ],
+          [
+            1487076834,
+            "host-ctrl+a",
+            "01"
+          ],
+          [
+            1487123875,
+            "send-ctrl+a",
+            "01"
+          ],
+          [
+            1582170250,
+            "request-x",
+            ""
+          ],
+          [
+            1747529417,
+            "host-x",
+            "78"
+          ],
+          [
+            1747550084,
+            "send-x",
+            "78"
+          ],
+          [
+            1748860917,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1748868542,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1748999292,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1749002084,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1881729375,
+            "exit",
+            ""
+          ],
+          [
+            2237626709,
+            "after",
+            "1b5b3f3075"
+          ],
+          [
+            2282336375,
+            "ready",
+            ""
+          ],
+          [
+            2282361625,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            2282364875,
+            "ordinary",
+            "4e4558540a"
+          ],
+          [
+            2289758625,
+            "read",
+            "1b5b3f30754e4558540a"
+          ],
+          [
+            2289790750,
+            "writer",
+            "5e5b5b3f30754e4558540d0a"
+          ],
+          [
+            2289801917,
+            "display",
+            "5e5b5b3f30754e4558540d0a"
+          ]
+        ],
+        "entry_echo": true,
+        "startup": [],
+        "blank": {
+          "start": 352999709,
+          "end": 421706875,
+          "position": null,
+          "light": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ]
+        },
+        "reply_echo": true,
+        "samples": [
+          {
+            "start": 642008959,
+            "end": 674928667,
+            "position": [
+              3,
+              0
+            ],
+            "light": [
+              143,
+              97,
+              93,
+              138,
+              0,
+              104
+            ],
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ]
+          }
+        ],
+        "exit": 0,
+        "stderr": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "a",
+              "ctrl": true,
+              "meta": false
+            },
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "returned_echo": true,
+        "next": {
+          "echo": true,
+          "canonical": true
+        },
+        "next_visible": true,
+        "echo_visible": true,
+        "reset": true,
+        "restored": true
+      },
+      "removed": true
+    },
+    "direct-stale": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1004661958
+        },
+        "node": "v26.15.0",
+        "lock": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+        "fixture": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "channel_sha256": "abd74e9a23982ac04aefa776ba421c11fcce16832ffa289afefac604d43afc81",
+        "mode": "stale",
+        "events": [
+          [
+            353377292,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            449973875,
+            "preload",
+            "1b5b3f3075"
+          ],
+          [
+            450000208,
+            "writer",
+            "5e5b5b3f3075"
+          ],
+          [
+            450007208,
+            "display",
+            "5e5b5b3f3075"
+          ],
+          [
+            485038208,
+            "spawn",
+            ""
+          ],
+          [
+            663766125,
+            "writer",
+            "1b5b3f75"
+          ],
+          [
+            663779292,
+            "display",
+            "1b5b3f75"
+          ],
+          [
+            663985083,
+            "answer",
+            "1b5b3f3075"
+          ],
+          [
+            671083708,
+            "writer",
+            "1b5b3f3230323668"
+          ],
+          [
+            671092042,
+            "display",
+            "1b5b3f3230323668"
+          ],
+          [
+            671147333,
+            "writer",
+            "1b5b3f32356c"
+          ],
+          [
+            671152792,
+            "display",
+            "1b5b3f32356c"
+          ],
+          [
+            671190292,
+            "writer",
+            "5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            671195750,
+            "display",
+            "5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            723115458,
+            "writer",
+            "1b5b3e3175"
+          ],
+          [
+            723126083,
+            "display",
+            "1b5b3e3175"
+          ],
+          [
+            1359122750,
+            "active",
+            "1b5b3f3175"
+          ],
+          [
+            1359131250,
+            "request-ctrl+a",
+            ""
+          ],
+          [
+            1526677333,
+            "host-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1526730000,
+            "send-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1621071250,
+            "request-x",
+            ""
+          ],
+          [
+            1784975167,
+            "host-x",
+            "78"
+          ],
+          [
+            1785016292,
+            "send-x",
+            "78"
+          ],
+          [
+            1789733542,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1789752125,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1790317458,
+            "writer",
+            "1b5b3c75"
+          ],
+          [
+            1790328667,
+            "display",
+            "1b5b3c75"
+          ],
+          [
+            1790337667,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1790341458,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1921356167,
+            "exit",
+            ""
+          ],
+          [
+            2276212875,
+            "after",
+            "1b5b3f3075"
+          ],
+          [
+            2334647583,
+            "ready",
+            ""
+          ],
+          [
+            2334679917,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            2334688125,
+            "ordinary",
+            "4e4558540a"
+          ],
+          [
+            2341434750,
+            "read",
+            "1b5b3f30754e4558540a"
+          ],
+          [
+            2341463458,
+            "writer",
+            "5e5b5b3f30754e4558540d0a"
+          ],
+          [
+            2341477667,
+            "display",
+            "5e5b5b3f30754e4558540d0a"
+          ]
+        ],
+        "entry_echo": true,
+        "startup": [],
+        "blank": {
+          "start": 353389917,
+          "end": 427630917,
+          "position": null,
+          "light": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ]
+        },
+        "reply_echo": true,
+        "samples": [
+          {
+            "start": 671212625,
+            "end": 705697125,
+            "position": [
+              3,
+              6
+            ],
+            "light": [
+              143,
+              97,
+              93,
+              138,
+              0,
+              104
+            ],
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ]
+          }
+        ],
+        "exit": 0,
+        "stderr": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "a",
+              "ctrl": true,
+              "meta": false
+            },
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "returned_echo": true,
+        "next": {
+          "echo": true,
+          "canonical": true
+        },
+        "next_visible": true,
+        "echo_visible": true,
+        "reset": true,
+        "restored": true
+      },
+      "removed": true
+    },
+    "ssh-normal": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1000945958
+        },
+        "node": "v26.15.0",
+        "lock": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+        "fixture": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "channel_sha256": "abd74e9a23982ac04aefa776ba421c11fcce16832ffa289afefac604d43afc81",
+        "mode": "normal",
+        "channel": {
+          "pty": true,
+          "term": "xterm-kitty",
+          "size": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "cipher": "chacha20-poly1305@openssh.com",
+          "socket": "AF_UNIX",
+          "asyncssh": "2.24.2",
+          "cryptography": "51.0.1",
+          "slave": [
+            80,
+            24
+          ],
+          "restored": true,
+          "closed": true
+        },
+        "events": [
+          [
+            355309875,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            461045292,
+            "spawn",
+            ""
+          ],
+          [
+            644235375,
+            "writer",
+            "1b5b3f75"
+          ],
+          [
+            644797458,
+            "display",
+            "1b5b3f75"
+          ],
+          [
+            644954125,
+            "answer",
+            "1b5b3f3075"
+          ],
+          [
+            645154583,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            645160458,
+            "writer",
+            "5e5b5b3f3075"
+          ],
+          [
+            645279208,
+            "display",
+            "5e5b5b3f3075"
+          ],
+          [
+            650833667,
+            "writer",
+            "1b5b3f3230323668"
+          ],
+          [
+            650972333,
+            "display",
+            "1b5b3f3230323668"
+          ],
+          [
+            650981417,
+            "writer",
+            "1b5b3f32356c5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            651075625,
+            "display",
+            "1b5b3f32356c5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            700835750,
+            "writer",
+            "1b5b3e3175"
+          ],
+          [
+            701299750,
+            "display",
+            "1b5b3e3175"
+          ],
+          [
+            1333282208,
+            "active",
+            "1b5b3f3175"
+          ],
+          [
+            1333292167,
+            "request-ctrl+a",
+            ""
+          ],
+          [
+            1501555417,
+            "host-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1503041417,
+            "send-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1598052667,
+            "request-x",
+            ""
+          ],
+          [
+            1765665500,
+            "host-x",
+            "78"
+          ],
+          [
+            1766490125,
+            "send-x",
+            "78"
+          ],
+          [
+            1768953292,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1769338833,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1769351292,
+            "writer",
+            "1b5b3c751b5b3f323568"
+          ],
+          [
+            1769801167,
+            "display",
+            "1b5b3c751b5b3f323568"
+          ],
+          [
+            1905724833,
+            "exit",
+            ""
+          ],
+          [
+            2259021750,
+            "after",
+            "1b5b3f3075"
+          ],
+          [
+            2306456375,
+            "ready",
+            ""
+          ],
+          [
+            2307081292,
+            "ordinary",
+            "4e4558540a"
+          ],
+          [
+            2313750250,
+            "read",
+            "4e4558540a"
+          ],
+          [
+            2313772583,
+            "writer",
+            "4e4558540d0a"
+          ],
+          [
+            2314035417,
+            "display",
+            "4e4558540d0a"
+          ]
+        ],
+        "entry_echo": true,
+        "startup": [],
+        "blank": {
+          "start": 355315750,
+          "end": 438706417,
+          "position": null,
+          "light": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ]
+        },
+        "reply_echo": true,
+        "samples": [
+          {
+            "start": 651084750,
+            "end": 684254958,
+            "position": [
+              3,
+              6
+            ],
+            "light": [
+              143,
+              97,
+              93,
+              138,
+              0,
+              104
+            ],
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ]
+          }
+        ],
+        "exit": 0,
+        "stderr": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "a",
+              "ctrl": true,
+              "meta": false
+            },
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "returned_echo": true,
+        "next": {
+          "echo": true,
+          "canonical": true
+        },
+        "next_visible": true,
+        "echo_visible": false,
+        "reset": true,
+        "restored": true
+      },
+      "removed": true
+    },
+    "ssh-early": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1000402417
+        },
+        "node": "v26.15.0",
+        "lock": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+        "fixture": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "channel_sha256": "abd74e9a23982ac04aefa776ba421c11fcce16832ffa289afefac604d43afc81",
+        "mode": "early",
+        "channel": {
+          "pty": true,
+          "term": "xterm-kitty",
+          "size": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "cipher": "chacha20-poly1305@openssh.com",
+          "socket": "AF_UNIX",
+          "asyncssh": "2.24.2",
+          "cryptography": "51.0.1",
+          "slave": [
+            80,
+            24
+          ],
+          "restored": true,
+          "closed": true
+        },
+        "events": [
+          [
+            355152500,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            443639334,
+            "preload",
+            "1b5b3f3075"
+          ],
+          [
+            443648459,
+            "writer",
+            "5e5b5b3f3075"
+          ],
+          [
+            443797542,
+            "display",
+            "5e5b5b3f3075"
+          ],
+          [
+            474582375,
+            "spawn",
+            ""
+          ],
+          [
+            661834625,
+            "writer",
+            "1b5b3f75"
+          ],
+          [
+            662390292,
+            "display",
+            "1b5b3f75"
+          ],
+          [
+            662564750,
+            "answer",
+            "1b5b3f3075"
+          ],
+          [
+            662753584,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            662759542,
+            "writer",
+            "5e5b5b3f3075"
+          ],
+          [
+            662861000,
+            "display",
+            "5e5b5b3f3075"
+          ],
+          [
+            668401250,
+            "writer",
+            "1b5b3f3230323668"
+          ],
+          [
+            668630417,
+            "display",
+            "1b5b3f3230323668"
+          ],
+          [
+            668642167,
+            "writer",
+            "1b5b3f32356c5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            668751667,
+            "display",
+            "1b5b3f32356c5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            721497334,
+            "writer",
+            "1b5b3e3175"
+          ],
+          [
+            721958542,
+            "display",
+            "1b5b3e3175"
+          ],
+          [
+            1356144750,
+            "active",
+            "1b5b3f3175"
+          ],
+          [
+            1356154250,
+            "request-ctrl+a",
+            ""
+          ],
+          [
+            1521948042,
+            "host-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1522465250,
+            "send-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1617422375,
+            "request-x",
+            ""
+          ],
+          [
+            1783982250,
+            "host-x",
+            "78"
+          ],
+          [
+            1785129375,
+            "send-x",
+            "78"
+          ],
+          [
+            1787895959,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1788317625,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1788329084,
+            "writer",
+            "1b5b3c751b5b3f323568"
+          ],
+          [
+            1788836959,
+            "display",
+            "1b5b3c751b5b3f323568"
+          ],
+          [
+            1920705209,
+            "exit",
+            ""
+          ],
+          [
+            2271029167,
+            "after",
+            "1b5b3f3075"
+          ],
+          [
+            2318647209,
+            "ready",
+            ""
+          ],
+          [
+            2319180834,
+            "ordinary",
+            "4e4558540a"
+          ],
+          [
+            2325655917,
+            "read",
+            "4e4558540a"
+          ],
+          [
+            2325667042,
+            "writer",
+            "4e4558540d0a"
+          ],
+          [
+            2325841959,
+            "display",
+            "4e4558540d0a"
+          ]
+        ],
+        "entry_echo": true,
+        "startup": [],
+        "blank": {
+          "start": 355155209,
+          "end": 421574250,
+          "position": null,
+          "light": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ]
+        },
+        "reply_echo": true,
+        "samples": [
+          {
+            "start": 668762917,
+            "end": 704033625,
+            "position": [
+              3,
+              12
+            ],
+            "light": [
+              143,
+              97,
+              93,
+              138,
+              0,
+              104
+            ],
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ]
+          }
+        ],
+        "exit": 0,
+        "stderr": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "a",
+              "ctrl": true,
+              "meta": false
+            },
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "returned_echo": true,
+        "next": {
+          "echo": true,
+          "canonical": true
+        },
+        "next_visible": true,
+        "echo_visible": false,
+        "reset": true,
+        "restored": true
+      },
+      "removed": true
+    },
+    "ssh-late": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1001080792
+        },
+        "node": "v26.15.0",
+        "lock": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+        "fixture": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "channel_sha256": "abd74e9a23982ac04aefa776ba421c11fcce16832ffa289afefac604d43afc81",
+        "mode": "late",
+        "channel": {
+          "pty": true,
+          "term": "xterm-kitty",
+          "size": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "cipher": "chacha20-poly1305@openssh.com",
+          "socket": "AF_UNIX",
+          "asyncssh": "2.24.2",
+          "cryptography": "51.0.1",
+          "slave": [
+            80,
+            24
+          ],
+          "restored": true,
+          "closed": true
+        },
+        "events": [
+          [
+            355619292,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            453288417,
+            "spawn",
+            ""
+          ],
+          [
+            645773583,
+            "writer",
+            "1b5b3f75"
+          ],
+          [
+            646584500,
+            "display",
+            "1b5b3f75"
+          ],
+          [
+            646767917,
+            "answer",
+            "1b5b3f3075"
+          ],
+          [
+            652653375,
+            "writer",
+            "1b5b3f3230323668"
+          ],
+          [
+            652934917,
+            "display",
+            "1b5b3f3230323668"
+          ],
+          [
+            652948917,
+            "writer",
+            "1b5b3f32356c5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            653073542,
+            "display",
+            "1b5b3f32356c5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            1345005333,
+            "active",
+            "1b5b3f3075"
+          ],
+          [
+            1345016417,
+            "request-ctrl+a",
+            ""
+          ],
+          [
+            1513578042,
+            "host-ctrl+a",
+            "01"
+          ],
+          [
+            1515178125,
+            "send-ctrl+a",
+            "01"
+          ],
+          [
+            1610201083,
+            "request-x",
+            ""
+          ],
+          [
+            1775256083,
+            "host-x",
+            "78"
+          ],
+          [
+            1775774375,
+            "send-x",
+            "78"
+          ],
+          [
+            1777170458,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1777429250,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1777449125,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1777818625,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1912125083,
+            "exit",
+            ""
+          ],
+          [
+            2264637333,
+            "after",
+            "1b5b3f3075"
+          ],
+          [
+            2319987042,
+            "ready",
+            ""
+          ],
+          [
+            2320526917,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            2320642792,
+            "ordinary",
+            "4e4558540a"
+          ],
+          [
+            2327869292,
+            "read",
+            "1b5b3f30754e4558540a"
+          ],
+          [
+            2327889333,
+            "writer",
+            "5e5b5b3f30754e4558540d0a"
+          ],
+          [
+            2328133500,
+            "display",
+            "5e5b5b3f30754e4558540d0a"
+          ]
+        ],
+        "entry_echo": true,
+        "startup": [],
+        "blank": {
+          "start": 355631792,
+          "end": 432301042,
+          "position": null,
+          "light": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ]
+        },
+        "reply_echo": true,
+        "samples": [
+          {
+            "start": 653086042,
+            "end": 687492667,
+            "position": [
+              3,
+              0
+            ],
+            "light": [
+              143,
+              97,
+              93,
+              138,
+              0,
+              104
+            ],
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ]
+          }
+        ],
+        "exit": 0,
+        "stderr": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "a",
+              "ctrl": true,
+              "meta": false
+            },
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "returned_echo": true,
+        "next": {
+          "echo": true,
+          "canonical": true
+        },
+        "next_visible": true,
+        "echo_visible": true,
+        "reset": true,
+        "restored": true
+      },
+      "removed": true
+    },
+    "ssh-stale": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 1003501667
+        },
+        "node": "v26.15.0",
+        "lock": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+        "fixture": "f2d163012fe764c8544a97bced8638db1d0c80bf46da5710c79632fe942ec6c9",
+        "channel_sha256": "abd74e9a23982ac04aefa776ba421c11fcce16832ffa289afefac604d43afc81",
+        "mode": "stale",
+        "channel": {
+          "pty": true,
+          "term": "xterm-kitty",
+          "size": [
+            80,
+            24,
+            0,
+            0
+          ],
+          "cipher": "chacha20-poly1305@openssh.com",
+          "socket": "AF_UNIX",
+          "asyncssh": "2.24.2",
+          "cryptography": "51.0.1",
+          "slave": [
+            80,
+            24
+          ],
+          "restored": true,
+          "closed": true
+        },
+        "events": [
+          [
+            355410875,
+            "entry",
+            "1b5b3f3075"
+          ],
+          [
+            466737542,
+            "preload",
+            "1b5b3f3075"
+          ],
+          [
+            466746292,
+            "writer",
+            "5e5b5b3f3075"
+          ],
+          [
+            466904500,
+            "display",
+            "5e5b5b3f3075"
+          ],
+          [
+            500776083,
+            "spawn",
+            ""
+          ],
+          [
+            694033000,
+            "writer",
+            "1b5b3f75"
+          ],
+          [
+            694603917,
+            "display",
+            "1b5b3f75"
+          ],
+          [
+            694821583,
+            "answer",
+            "1b5b3f3075"
+          ],
+          [
+            700780042,
+            "writer",
+            "1b5b3f3230323668"
+          ],
+          [
+            701055125,
+            "display",
+            "1b5b3f3230323668"
+          ],
+          [
+            701068083,
+            "writer",
+            "1b5b3f32356c5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            701180542,
+            "display",
+            "1b5b3f32356c5069636b20780d0a1b5b3f323032366c"
+          ],
+          [
+            752419250,
+            "writer",
+            "1b5b3e3175"
+          ],
+          [
+            752831208,
+            "display",
+            "1b5b3e3175"
+          ],
+          [
+            1385379417,
+            "active",
+            "1b5b3f3175"
+          ],
+          [
+            1385386792,
+            "request-ctrl+a",
+            ""
+          ],
+          [
+            1552317083,
+            "host-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1553628458,
+            "send-ctrl+a",
+            "1b5b39373b3575"
+          ],
+          [
+            1648738875,
+            "request-x",
+            ""
+          ],
+          [
+            1813921875,
+            "host-x",
+            "78"
+          ],
+          [
+            1815853083,
+            "send-x",
+            "78"
+          ],
+          [
+            1819282667,
+            "writer",
+            "1b5b3f323568"
+          ],
+          [
+            1819619792,
+            "display",
+            "1b5b3f323568"
+          ],
+          [
+            1819629917,
+            "writer",
+            "1b5b3c751b5b3f323568"
+          ],
+          [
+            1819862750,
+            "display",
+            "1b5b3c751b5b3f323568"
+          ],
+          [
+            1953200708,
+            "exit",
+            ""
+          ],
+          [
+            2305623292,
+            "after",
+            "1b5b3f3075"
+          ],
+          [
+            2345541167,
+            "ready",
+            ""
+          ],
+          [
+            2346115458,
+            "release",
+            "1b5b3f3075"
+          ],
+          [
+            2346274083,
+            "ordinary",
+            "4e4558540a"
+          ],
+          [
+            2352541333,
+            "read",
+            "1b5b3f30754e4558540a"
+          ],
+          [
+            2352556208,
+            "writer",
+            "5e5b5b3f30754e4558540d0a"
+          ],
+          [
+            2352764417,
+            "display",
+            "5e5b5b3f30754e4558540d0a"
+          ]
+        ],
+        "entry_echo": true,
+        "startup": [],
+        "blank": {
+          "start": 355417958,
+          "end": 443406292,
+          "position": null,
+          "light": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1522,
+            906
+          ],
+          "stripe": [
+            1,
+            65,
+            19,
+            35
+          ],
+          "reference": [
+            110,
+            236,
+            78
+          ]
+        },
+        "reply_echo": true,
+        "samples": [
+          {
+            "start": 701192458,
+            "end": 734710583,
+            "position": [
+              3,
+              6
+            ],
+            "light": [
+              143,
+              97,
+              93,
+              138,
+              0,
+              104
+            ],
+            "dimensions": [
+              1522,
+              906
+            ],
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ]
+          }
+        ],
+        "exit": 0,
+        "stderr": "1b5b3f323568",
+        "app": {
+          "mode": "auto",
+          "keys": [
+            {
+              "input": "a",
+              "ctrl": true,
+              "meta": false
+            },
+            {
+              "input": "x",
+              "ctrl": false,
+              "meta": false
+            }
+          ]
+        },
+        "returned_echo": true,
+        "next": {
+          "echo": true,
+          "canonical": true
+        },
+        "next_visible": true,
+        "echo_visible": true,
+        "reset": true,
+        "restored": true
+      },
+      "removed": true
+    }
+  },
+  "tmux": "tmux 3.8a"
+}

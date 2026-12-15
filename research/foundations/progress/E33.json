@@ -1,0 +1,253 @@
+{
+  "question": "Q12.1",
+  "method": "M12.1",
+  "utc": "2026-12-15T00:18:10.359Z",
+  "recorder_sha256": "deb2c489128f4a41d7047b10156faebc063bf32cbb6c36f24241872d1de17f94",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.59",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "addon": {
+    "name": "@xterm/addon-progress",
+    "version": "0.2.0"
+  },
+  "results": [
+    {
+      "policy": "progress",
+      "steps": [
+        {
+          "payload": "4;1;30",
+          "events": [
+            [
+              1,
+              30
+            ]
+          ],
+          "elapsed_ms": 24.600000001490116,
+          "marker": "X",
+          "replies": [],
+          "progress": 30,
+          "caption": "running",
+          "alerts": []
+        },
+        {
+          "payload": "4;1;30",
+          "events": [
+            [
+              1,
+              30
+            ]
+          ],
+          "elapsed_ms": 17.100000001490116,
+          "marker": "XX",
+          "replies": [],
+          "progress": 30,
+          "caption": "running",
+          "alerts": []
+        },
+        {
+          "payload": "4;2;30",
+          "events": [
+            [
+              2,
+              30
+            ]
+          ],
+          "elapsed_ms": 29.80000000447035,
+          "marker": "XXX",
+          "replies": [],
+          "progress": 30,
+          "caption": "error",
+          "alerts": []
+        },
+        {
+          "payload": "4;0;0",
+          "events": [
+            [
+              0,
+              0
+            ]
+          ],
+          "elapsed_ms": 27.600000001490116,
+          "marker": "XXXX",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": []
+        }
+      ],
+      "dismissed": 0,
+      "disposed": true
+    },
+    {
+      "policy": "notification",
+      "steps": [
+        {
+          "payload": "4;1;30",
+          "events": [
+            "4;1;30"
+          ],
+          "elapsed_ms": 56.80000000447035,
+          "marker": "X",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": [
+            "4;1;30"
+          ]
+        },
+        {
+          "payload": "4;1;30",
+          "events": [
+            "4;1;30"
+          ],
+          "elapsed_ms": 30.900000005960464,
+          "marker": "XX",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": [
+            "4;1;30",
+            "4;1;30"
+          ]
+        },
+        {
+          "payload": "4;2;30",
+          "events": [
+            "4;2;30"
+          ],
+          "elapsed_ms": 30.5,
+          "marker": "XXX",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;2;30"
+          ]
+        },
+        {
+          "payload": "4;0;0",
+          "events": [
+            "4;0;0"
+          ],
+          "elapsed_ms": 31.899999998509884,
+          "marker": "XXXX",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": [
+            "4;1;30",
+            "4;1;30",
+            "4;2;30",
+            "4;0;0"
+          ]
+        }
+      ],
+      "dismissed": 0,
+      "disposed": true
+    },
+    {
+      "policy": "none",
+      "steps": [
+        {
+          "payload": "4;1;30",
+          "events": [],
+          "elapsed_ms": 45.600000001490116,
+          "marker": "X",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": []
+        },
+        {
+          "payload": "4;1;30",
+          "events": [],
+          "elapsed_ms": 30.69999999552965,
+          "marker": "XX",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": []
+        },
+        {
+          "payload": "4;2;30",
+          "events": [],
+          "elapsed_ms": 29.700000002980232,
+          "marker": "XXX",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": []
+        },
+        {
+          "payload": "4;0;0",
+          "events": [],
+          "elapsed_ms": 31,
+          "marker": "XXXX",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": []
+        }
+      ],
+      "dismissed": 0,
+      "disposed": true
+    },
+    {
+      "policy": "filtered",
+      "steps": [
+        {
+          "payload": "4;1;30",
+          "events": [],
+          "elapsed_ms": 43.29999999701977,
+          "marker": "X",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": []
+        },
+        {
+          "payload": "4;1;30",
+          "events": [],
+          "elapsed_ms": 30.299999997019768,
+          "marker": "XX",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": []
+        },
+        {
+          "payload": "4;2;30",
+          "events": [],
+          "elapsed_ms": 29.600000001490116,
+          "marker": "XXX",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": []
+        },
+        {
+          "payload": "4;0;0",
+          "events": [],
+          "elapsed_ms": 30,
+          "marker": "XXXX",
+          "replies": [],
+          "progress": null,
+          "caption": "",
+          "alerts": []
+        }
+      ],
+      "dismissed": 0,
+      "disposed": true
+    }
+  ],
+  "errors": [],
+  "disconnected": true
+}

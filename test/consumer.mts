@@ -1,0 +1,100 @@
+import {assess, capture} from 'terminal-capabilities'
+
+const input = capture({output: {kind: 'browser'}, scope: {target: 'widget', generation: 1, recipient: 'view'}})
+const claim = assess(input, 'hyperlink')
+if (claim.support !== 'unknown' || claim.reasons[0].rule !== 'support.missing') {
+  throw new Error('An undeclared widget has no support evidence')
+}
+
+import {catalogue} from 'terminal-capabilities'
+const parser = catalogue().lookup({product: 'alacritty', version: '0.11.0'}, 'osc8.parser')
+if (parser.inferred !== 'supported' || parser.matches[0]?.citation.finding !== 'F07') {
+  throw new Error('Expected a sourced parser claim')
+}
+
+import {check, snapshot} from 'terminal-capabilities'
+const target = {output: {isTTY: true}, env: {TERM_PROGRAM: 'Alacritty', TERM_PROGRAM_VERSION: '0.11.0'}}
+const link = check('hyperlink', target)
+if (link.action.kind !== 'use' || link.action.encoding !== 'osc8' ||
+    snapshot(target).check('hyperlink').action.text !== 'include-url') throw Error('Installed link advice')
+
+const diagnostic = snapshot({output: {kind: 'pipe'}, env: {FORCE_COLOR: '3'}})
+const colour = diagnostic.check('colour')
+if (colour.action.kind !== 'use' || colour.action.encoding !== 'rgb' || colour.inferred !== 'unknown') {
+  throw Error('Forced output should preserve uncertainty')
+}
+if (diagnostic.check('motion').action.kind !== 'fallback') throw Error('Independent motion')
+
+const scope = {target: 'stderr', recipient: 'view', generation: 1}
+const observation = {scope, source: 'host', operation: 'hyperlink', when: 'before',
+  kind: 'support', value: false} as const
+const initial = snapshot({output: {isTTY: true}, scope, observations: [observation]})
+const corrected = initial.correct(0, {...observation, value: true})
+const report = corrected.explain('hyperlink')
+if (report.original.action.kind !== 'fallback' || report.advice !== corrected.check('hyperlink') ||
+    report.advice.action.kind !== 'use') throw Error('Corrected report')
+
+import {tracePath} from 'terminal-capabilities'
+const layered = snapshot({...target, path: {hops: [{kind: 'layer', handles: {
+  hyperlink: 'native', 'underline.curly': 'blocked'}}], end: 'display'}})
+if (layered.check('hyperlink').action.kind !== 'use' ||
+    layered.explain('hyperlink').delivery.steps.length !== 2 ||
+    tracePath(layered.input, 'underline.curly').at !== 0) throw Error('Ordered delivery')
+
+import {planAudience} from 'terminal-capabilities'
+const broadcast = planAudience({operation: 'cursor.query', payload: new Uint8Array([27, 91, 54, 110]),
+  reply: 'required'}, [{input: layered.input, endpoint: 'supported', channel: 'unpaired'}], true)
+if (broadcast.reason !== 'return.unpaired') throw Error('An output path cannot establish an input route')
+
+import {createFramer, matchReply} from 'terminal-capabilities'
+const unclaimed: number[] = []
+let matched = false
+const raw = createFramer(bytes => {
+  const report = matchReply({kind: 'mode', mode: 2004}, bytes)
+  matched = report.kind === 'matched' && report.reply.kind === 'mode' && report.reply.status === 'reset'
+  return matched
+}, bytes => unclaimed.push(...bytes))
+raw.feed(Uint8Array.of(65, 27, 91, 63, 50, 48))
+raw.feed(Uint8Array.of(48, 52, 59, 50, 36, 121))
+if (!matched || unclaimed.join() !== '65') throw Error('Installed byte owner')
+
+import {createCoordinator, type Offer} from 'terminal-capabilities'
+let claimFrame: Offer | undefined
+const coordinator = createCoordinator({
+  now: () => 0, schedule: () => () => {},
+  inspect: () => ({paired: true, owned: true, paste: false, frameOpen: false, echo: false,
+    buffered: 'empty', history: 'ordered'}),
+  claim(accept) { claimFrame = accept; return () => { claimFrame = undefined } },
+  write(_query, begin, report) {
+    if (begin()) {
+      claimFrame?.(Uint8Array.of(27, 91, 63, 48, 117))
+      report('sent')
+    }
+    return () => {}
+  }
+})
+const negotiation = await coordinator.probe({kind: 'keyboard'})
+if (negotiation.kind !== 'reply' || negotiation.reply.kind !== 'keyboard' ||
+    negotiation.reply.flags !== 0 || claimFrame) throw Error('Synchronous responder')
+
+import {createSession} from 'terminal-capabilities'
+const session = createSession({...target, path: {hops: [{kind: 'unknown'}], end: 'display'}}, coordinator)
+const before = session.snapshot()
+const update = await session.probe({kind: 'keyboard'})
+if (!update.applied || before.read({kind: 'keyboard'}) ||
+    update.snapshot.read({kind: 'keyboard'}, 1) || !update.snapshot.read({kind: 'keyboard'})) {
+  throw Error('Installed session confused pane and display')
+}
+session.close()
+
+// [LAW:effects-at-boundaries] An installed renderer can choose BEL, text and even plain output.
+function externalRenderer(styled: boolean) {
+  return styled && link.action.kind === 'use'
+    ? '\x1b]8;;https://example.org\x07label\x1b]8;;\x07!'
+    : 'label https://example.org!'
+}
+if (externalRenderer(true) !== '\x1b]8;;https://example.org\x07label\x1b]8;;\x07!' ||
+    externalRenderer(false) !== 'label https://example.org!' ||
+    JSON.stringify(snapshot(target).check('hyperlink')) !== JSON.stringify(link)) {
+  throw Error('Renderer lost control of the effect')
+}

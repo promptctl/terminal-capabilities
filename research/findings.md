@@ -1,5 +1,7 @@
 # Evidence and findings
 
+[F26–F41](foundations/README.md) compare the evidence model with installed programs, host policies, terminal sessions and visible outcomes. Their individual records have their own timestamps and controls. The [preceding field study](../design-docs/10-field-study.md) supplies the retained inputs for the first comparison.
+
 A record preserves what the instrument observed. A finding is a reviewable inference from one or more records. Anyone can cite the records and offer another interpretation. Follow the [process](README.md) to reproduce the comparison or add a counterexample.
 
 Run `python3 -I research/report.py` from the checkout for a comparison and the list of questions without retained records. The [registered methods](comparisons.md) follow the [exploratory notes](../design-docs/02-experiments.md). The first studies used macOS 27.2.1 arm64. E15–E19 used Darwin 27.3.0 arm64 on 14 December 2026 UTC. Their scope ends at the recorded builds, configurations and observation boundaries.
@@ -284,3 +286,51 @@ The following are method failures. No values from them entered the measured reco
 | Q23.1 [pilot P23a](failed/P23a.json) | The first recorder treated any stderr as failure and lost those bytes, even with a successful exit. | Exclude the run. Register M23.2 and observe stderr through exit. E18 established what the new run wrote. |
 
 **Correction exercise, synthetic only.** The [background tests](test_replay.py) change copies in memory. Attaching a client invalidates the control, so withdraw any detached claim based on that copy. An answering control is a valid contrary observation. It defeats the claim that only the configured case answers. A fixed reply for both colours preserves the first contrast while defeating the tracking interpretation. Keep F01 and its inputs available. In a real disagreement publish the narrower successor, link both records and mark the old claim disputed or superseded. Recheck theme defaults, cached samples and any catalogue rule that assumed the original attribution. The [report tests](test_report.py) rehearse that change without changing a library API.
+
+## F42
+
+[E37b](evidence/E37b.json) compares four fresh writer processes using one 0.4.0 archive under Node 26.15.0. In [M04.2](comparisons.md#q041--m042) the same Alacritty 0.11.0 parser hint led to four PTY outputs with the exact framed label and four pipe outputs without escapes. All eight retained the visible URL. The stderr-only PTY retained framing when stdout was piped. The reverse also held. No additional bytes arrived. The fixture supplied the identity. It measures the library and renderer, independently of whether an actual terminal sets those variables or activates the link. The [0.6.0 replication](evidence/E37c.json) retained all eight outcomes. See [the decision and cost comparison](implementation/A4.md).
+
+## F43
+
+[The installed renderer](implementation/pipe.mjs) sent the same document through a real pipe in four fresh processes. [E38](evidence/E38.json) retained complete bytes and decisions under [M04.3](comparisons.md#q041--m043). Automatic human and forced machine output were plain. Explicit human force selected RGB. The declared pager selected indexed colour and less 668 with redirected output preserved all of those bytes. This check says nothing about interactive display or colour accuracy. The [0.6.0 replication](evidence/E38b.json) used the same installed archive as E37c and preserved all four payloads. See [A5](implementation/A5.md) for the caller contrasts.
+
+## F44
+
+The [second parser replay](evidence/E39.json) reproduced [F02](#f02) and [F03](#f03) on all six E04 rows. With kitty 0.51.1 defaults, only the direct and two hyperlink-enabled paths linked exactly the five label cells. Only the direct and two usstyle-enabled paths kept the curly underline. Screen 4.00.03 produced a single underline and inverse. Ordinary text and the reset survived everywhere. This is a second interpretation of the same captured bytes. E08 alone measured activation in its browser. The uninitialized parser had no direct URI and failed the positive control. See [B1](implementation/B1.md) for reproduction.
+
+## F45
+
+In [M06.2](comparisons.md#q061--m062), the input owner retained both unresolved reply shapes after a renderer timed out and closed. [E40](evidence/E40.json) shows that declining both requests still left the keyboard and device replies ahead of NEXT in the new renderer’s line. Disabling echo hid the master output and preserved the contaminated input. The control without replies delivered only NEXT and LF. A host needs evidence of input ordering even when the display looks clean. This measures scripted post-handoff delivery on Darwin PTYs. It cannot predict when a specific terminal will send either reply. See [B5](implementation/B5.md) for the invalid pilot and reproduction.
+
+## F46
+
+[E41](evidence/E41.json) records the [M03.1](comparisons.md#q021-and-q031--m031) application frame, grid, cropped pixels and browser callbacks. The grid distinguished single, double and curly underlines. Single and double each changed just two contiguous scanlines in the sampled interiors at this font and grid. Curly changed three. All five label cells activated the intended target after crossing another row. The [first pilot](failed/E41-pointer.json) retained the previous target across a clear and replacement despite blank pixels and cells. It failed the negative click control, consistent with [M13.5b](foundations/browser/study.md). Neither cell metadata nor a freshly painted label establishes the current activation target.
+
+## F47
+
+On ten [foreground PTYs](evidence/E42.json) under [M14.2](comparisons.md#q141--m142), the kernel flags matched at picker entry and return. The next xterm.js paste kept its initial framing after acceptance, cancellation, SIGINT and a failed application write, at both starting modes. Two failed restoration writes left the next paste bracketed despite an initially reset mode. One still returned the selected record. The other reported a failed application write independently. Compare [the returning editor](foundations/widget/study.md) for what an actual shell accepted. [B6](implementation/B6.md) distinguishes these observations.
+
+## F48
+
+In [M06.3](comparisons.md#q061--m063), an installed CLI and an interactive renderer both selected a visible URL. Explicit link intent added five linked cells even on the pipe to a browser terminal. Only the paired PTY received the cursor request. [E43](evidence/E43.json) shows one input listener during the exchange, keys a then b, and zero listeners after transfer. The reply produced by the browser after row three reached the session promptly or, when held past 250 ms, reached the successor in front of NEXT. The key hook was identical. In the [first pilot](failed/E43-startup.json) settings matched at handoff but changed again on process exit. Launching normally and entering raw mode after runtime startup kept the configured settings through exit. Raw launch reproduced the change for all three terminal descriptor contrasts and spared the all-pipe control. [B7](implementation/B7.md) scopes this observation to Node 26 on Darwin.
+
+## F49
+
+[The installed writer](implementation/audience.mjs) ran on real PTYs with [four audiences](evidence/E44.json) under [M08.3](comparisons.md#q081--m083). An independent parser found all five label cells linked directly and with one hyperlink-enabled tmux client. Screen delivered text. With two tmux clients the common choice was a visible plain destination on both displays. A separate reference link survived for A alone. The per-client explanations retained that difference. This confirms the output choice given the measured membership and declared paths. The pane did not discover the clients. These are grid observations, without click evidence. See [B7](implementation/B7.md).
+
+## F50
+
+The same signed Warp binary as the [failed E22 launch](foundations/macos/failed/not-frontmost.json) produced an identified foreground child on a [dedicated guest](implementation/warp/README.md). [E45](evidence/E45.json) reproduced the cursor responses of the four earlier hosts directly and through tmux, showed a 144 × 29 pixel marker on each path and restored terminal state. Mode 2004 drew no direct answer in either read. The private pane reported reset both times. Both paths reported 2026 reset. The client frame carried the target. This leaves activation unmeasured. The guest OS and launch changed together.
+
+## F51
+
+[The composited comparison](implementation/B7.1.md) paired all 20 initial launches with a real child. Title matching would miss Konsole and the Alacritty pane. Requesting cell units brought back the kitty patches in the client. The [absolute crop](evidence/E46e.json) recovered both first-row colours where an offset desktop sample had missed them. In [E46d](evidence/E46d.json) the same direct kitty and Ptyxis children with silent startup controls returned 3,7 after a key and resize. Use the specific operation and observation interval. None of these results verifies a link handler.
+
+## F52
+
+[VS Code 1.150.0 on macOS](implementation/B7.2.md) paired the same foreground process and a visible marker through a sidebar resize in three private profiles. The OSC 8 label had a pointer indication between two plain neighbours. Its handler was unobserved. On a separate plain label the extension logged its original callback after replacing the provider without moving the pointer in [E47a](evidence/E47a.json). Reversing the order in [E47b](evidence/E47b.json) and restoring it in [E47c](evidence/E47c.json) gave the old provider each time. The first return produced no callback. Both new providers received a later centre click after visiting both brackets. The absent local callback after disposal does not describe browser navigation or the hosted services.
+
+## F53
+
+In [E48b](evidence/E48b.json) the [Windows and WSL pairs](implementation/B7.3.md) followed real host-window changes. At both sizes on Windows Terminal, ConEmu, WezTerm and VS Code the writer, foreground child and returned cell counts agreed. Pixel estimates rounded to those grids. The same editor window size yielded 114 columns locally and 81 remotely. Its device attributes also differed. The separate new console mapped a zero-size OpenConsole window while a direct conhost child existed. No qualifying visible window was found for that case. A process association alone cannot supply display geometry. The [first run](failed/E48a.json) failed final scratch cleanup and remains excluded.

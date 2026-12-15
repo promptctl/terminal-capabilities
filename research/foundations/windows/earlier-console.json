@@ -1,0 +1,208 @@
+{
+  "utc": "2026-12-15T01:44:32.2983934Z",
+  "method": "M13.3",
+  "question": "Q13.1",
+  "source_versions": {
+    "windows": {
+      "caption": "Microsoft Windows Server 2025 Datacenter",
+      "build": "26100",
+      "version": "10.0.26100"
+    },
+    "architecture": "X64",
+    "powershell": "7.6.10",
+    "runner_image": {
+      "image_os": "win25-vs2026",
+      "image_version": "20261207.335.1"
+    }
+  },
+  "collector_digests": {
+    "remote_ps1": "f772b41dcf8603b9371d3cde5d699374354b6d0ad924d8cc8a60aad30be317c7",
+    "linux_probe_py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+    "capture_ps1": "04fd84484cb6691983ffaac64638e04ce339edb83a21fffa234aae93899f30e8",
+    "frontend_ps1": "eea49e51bbe396bb94f7ebf85b5532b1b376a8e8cf72ce3bba390f903fbe7bec",
+    "native_child_cs": "3cdb6a8cfaaf0bee1ef04cb33281397234ec57659f4ce7562926ce74992dee31",
+    "native_host_cs": "bec8394e779fd1b87b89226c73d129a9eb65602c272979d7cdea44edae00e5b8"
+  },
+  "direct_console": {
+    "status": "observed",
+    "launch": {
+      "status": "observed",
+      "exit_code": 0,
+      "cleanup": "completed"
+    },
+    "child": {
+      "case": "windows-new-console",
+      "status": "observed",
+      "queries": {
+        "cursor_position": {
+          "status": "observed",
+          "response_hex": "1b5b313b3152",
+          "stimulus_hex": "1b5b366e",
+          "elapsed_ticks": 31267
+        },
+        "device_attributes": {
+          "status": "observed",
+          "response_hex": "1b5b3f36313b343b363b373b31343b32313b32323b32333b32343b32383b33323b34323b353263",
+          "stimulus_hex": "1b5b63",
+          "elapsed_ticks": 1875
+        },
+        "terminal_version": {
+          "status": "silent",
+          "response_hex": "",
+          "stimulus_hex": "1b5b3e71",
+          "elapsed_ticks": 2494362
+        },
+        "foreground_color": {
+          "status": "observed",
+          "response_hex": "1b5d31303b7267623a636363632f636363632f636363631b5c",
+          "stimulus_hex": "1b5d31303b3f1b5c",
+          "elapsed_ticks": 48898
+        },
+        "background_color": {
+          "status": "observed",
+          "response_hex": "1b5d31313b7267623a306330632f306330632f306330631b5c",
+          "stimulus_hex": "1b5d31313b3f1b5c",
+          "elapsed_ticks": 1723
+        },
+        "unknown_private": {
+          "status": "silent",
+          "response_hex": "",
+          "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c",
+          "elapsed_ticks": 2497400
+        },
+        "window_size_before": {
+          "status": "observed",
+          "response_hex": "1b5b383b33303b31313074",
+          "stimulus_hex": "1b5b313874",
+          "elapsed_ticks": 2676
+        }
+      },
+      "cleanup": {
+        "status": "completed",
+        "process_exit_closes_child_handles": true
+      },
+      "handles": {
+        "stdin": {
+          "get_console_mode": true,
+          "mode_flags": 503,
+          "error_code": null
+        },
+        "stdout": {
+          "get_console_mode": true,
+          "mode_flags": 7,
+          "error_code": null
+        },
+        "stderr": {
+          "get_console_mode": true,
+          "mode_flags": 7,
+          "error_code": null
+        }
+      },
+      "console_device_handles": {
+        "CONIN$": {
+          "opened": true,
+          "get_console_mode": true,
+          "mode": {
+            "get_console_mode": true,
+            "mode_flags": 503,
+            "error_code": null
+          }
+        },
+        "CONOUT$": {
+          "opened": true,
+          "get_console_mode": true,
+          "mode": {
+            "get_console_mode": true,
+            "mode_flags": 7,
+            "error_code": null
+          }
+        }
+      },
+      "window": {
+        "available": true,
+        "visible": true,
+        "geometry_status": "observed",
+        "screen_left": 0,
+        "screen_top": 0,
+        "pixel_width": 0,
+        "pixel_height": 0,
+        "serving_process": "OpenConsole.exe",
+        "serving_process_version": "1.23.2601.21001"
+      },
+      "dimensions_before": {
+        "buffer_columns": 110,
+        "buffer_rows": 30,
+        "window_columns": 110,
+        "window_rows": 30
+      },
+      "dimensions_source": "CONOUT$",
+      "mode_experiment": {
+        "status": "observed",
+        "input_before": 503,
+        "output_before": 7,
+        "stderr_get_console_mode": true,
+        "stderr_mode_flags": 7,
+        "input_set_succeeded": true,
+        "output_set_succeeded": true
+      },
+      "handle_topology": "console_child",
+      "visual_stimulus_hex": "1b5d303b43385f52454144595f77696e646f77732d6e65772d636f6e736f6c65071b5b481b5b324a1b5b34383b323b32373b37373b3131356d202020201b5b306d201b5b33383b323b3235303b3139303b37306d43385f46471b5b306d201b5d383b3b68747470733a2f2f6578616d706c652e6f72672f63381b5c43385f4c494e4b1b5d383b3b1b5c0d0a43385f494e5055545f52454144590d0a",
+      "visual_stimulus_status": "observed",
+      "control_sample": {
+        "surface_status": "observed",
+        "screen_text": "     C8_FG C8_LI",
+        "screen_attributes": [
+          23,
+          23,
+          23,
+          23,
+          7,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "input": {
+        "status": "silent",
+        "response_hex": "",
+        "stimulus_hex": "78"
+      },
+      "input_events": {
+        "status": "observed",
+        "stimulus_hex": "78",
+        "response_hex": "78",
+        "synthetic_console_api_event": true
+      },
+      "mode_restoration": {
+        "status": "completed",
+        "input_before": 503,
+        "output_before": 7,
+        "input_after": 503,
+        "output_after": 7,
+        "exactly_restored": true
+      },
+      "dimensions_after": {
+        "buffer_columns": 110,
+        "buffer_rows": 30,
+        "window_columns": 110,
+        "window_rows": 30
+      }
+    }
+  },
+  "source": {
+    "capture": "E24 pilot",
+    "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49440757328",
+    "collector_commit": "04075b6c69aa0d30821d358cec2aa4bc250f6184",
+    "archive_entry": "E24.json",
+    "entry_sha256": "fe8f14533e005a70c4b8ea3e302c1582cfc25a5e6306961efbc74780cd08f080",
+    "retained": "Direct console only. The redirected-pipe control in this earlier run failed. No comparison with the pipe or any other frontend is drawn from this record."
+  }
+}

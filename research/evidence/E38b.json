@@ -1,0 +1,160 @@
+{
+  "question": "Q04.1",
+  "method": "M04.3",
+  "utc": "2026-12-15T05:01:10.702684+00:00",
+  "node": "v26.15.0",
+  "platform": "darwin",
+  "package": "0.6.0",
+  "sha256": "4ed2a8ba918133060a2998c0d04b7176516eb9aec6379666a3e68117ab393dad",
+  "pager": "less 668 (POSIX regular expressions)",
+  "recorder_sha256": "28339a57bb97d3711e608581105064a101eb6afe1840b89aaa41739a34e5bb7b",
+  "child_sha256": "375db868737a12e084b012773fd802509afe55ea9220931c3bc54611dff24e5e",
+  "trials": [
+    {
+      "role": "human",
+      "env": {
+        "TERM": "xterm-256color"
+      },
+      "output": "7b22737461747573223a227265616479227d",
+      "received": "7b22737461747573223a227265616479227d",
+      "fifo": true,
+      "result": {
+        "operation": "colour",
+        "support": "unknown",
+        "inferred": "unknown",
+        "requested": "auto",
+        "source": "automatic",
+        "reasons": [
+          {
+            "rule": "sink.redirected",
+            "evidence": []
+          },
+          {
+            "rule": "colour.unknown",
+            "evidence": []
+          },
+          {
+            "rule": "intent.automatic",
+            "evidence": []
+          },
+          {
+            "rule": "support.missing",
+            "evidence": []
+          }
+        ],
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "sink.redirected"
+        }
+      }
+    },
+    {
+      "role": "human",
+      "env": {
+        "TERM": "xterm-256color",
+        "FORCE_COLOR": "3"
+      },
+      "output": "1b5b33383b323b3235353b303b306d7b22737461747573223a227265616479227d1b5b306d",
+      "received": "1b5b33383b323b3235353b303b306d7b22737461747573223a227265616479227d1b5b306d",
+      "fifo": true,
+      "result": {
+        "operation": "colour",
+        "support": "unknown",
+        "inferred": "unknown",
+        "requested": "rgb",
+        "source": "FORCE_COLOR",
+        "reasons": [
+          {
+            "rule": "colour.forced",
+            "evidence": []
+          },
+          {
+            "rule": "intent.FORCE_COLOR",
+            "evidence": []
+          },
+          {
+            "rule": "support.missing",
+            "evidence": []
+          }
+        ],
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": true
+        }
+      }
+    },
+    {
+      "role": "pager",
+      "env": {
+        "TERM": "xterm-256color"
+      },
+      "output": "1b5b33383b353b3139366d7b22737461747573223a227265616479227d1b5b306d",
+      "received": "1b5b33383b353b3139366d7b22737461747573223a227265616479227d1b5b306d",
+      "fifo": true,
+      "result": {
+        "operation": "colour",
+        "support": "supported",
+        "inferred": "indexed",
+        "requested": "auto",
+        "source": "automatic",
+        "reasons": [
+          {
+            "rule": "colour.pager",
+            "evidence": []
+          },
+          {
+            "rule": "intent.automatic",
+            "evidence": []
+          },
+          {
+            "rule": "support.missing",
+            "evidence": []
+          }
+        ],
+        "action": {
+          "kind": "use",
+          "encoding": "indexed",
+          "forced": false
+        }
+      }
+    },
+    {
+      "role": "machine",
+      "env": {
+        "TERM": "xterm-256color",
+        "FORCE_COLOR": "3"
+      },
+      "output": "7b22737461747573223a227265616479227d",
+      "received": "7b22737461747573223a227265616479227d",
+      "fifo": true,
+      "result": {
+        "operation": "colour",
+        "support": "unknown",
+        "inferred": "unknown",
+        "requested": "rgb",
+        "source": "FORCE_COLOR",
+        "reasons": [
+          {
+            "rule": "sink.machine",
+            "evidence": []
+          },
+          {
+            "rule": "intent.FORCE_COLOR",
+            "evidence": []
+          },
+          {
+            "rule": "support.missing",
+            "evidence": []
+          }
+        ],
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "sink.machine"
+        }
+      }
+    }
+  ]
+}

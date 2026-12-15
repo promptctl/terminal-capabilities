@@ -1,0 +1,54 @@
+{
+  "question": "Q13.1",
+  "method": "M13.5d",
+  "utc": "2026-12-15T00:39:48.958Z",
+  "recorder_sha256": "9d74100e5c142c14f5d2a394155501a69f89fc48cf70361f3ee176615db77e9d",
+  "guest_sha256": "aeea0893a4d42611f40ea5ba30a097d40037dc2e097440165e0e930359bdb1cd",
+  "system": "darwin",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "hosts": {
+    "code": {
+      "version": "1.150.0",
+      "widgets": 1,
+      "guest": {
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "foreground": true,
+        "term": "xterm-256color",
+        "sizes": [
+          [
+            95500,
+            [
+              112,
+              14,
+              0,
+              0
+            ]
+          ],
+          [
+            96991708,
+            [
+              112,
+              14,
+              809,
+              196
+            ]
+          ]
+        ],
+        "reply": "1b5b333b3752",
+        "observed_ns": 509087334,
+        "restored": true
+      },
+      "shutdown": [
+        null,
+        "SIGKILL"
+      ],
+      "failure": "TimeoutError",
+      "removed": true
+    }
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "question": "Q10.1",
+  "method": "M10.1",
+  "utc": "2026-12-15T00:56:46.116375+00:00",
+  "recorder_sha256": "6916f6d2f9af973c95ee260116ead722895e319112634b0ac2d6787d49abd915",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.13.15",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "tmux": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "tmux-256color",
+        "foreground": true,
+        "warmup": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 805493292
+        },
+        "arms": [
+          {
+            "kind": "inline",
+            "exists": false,
+            "source_digest": null,
+            "header": "a=T,f=24,s=8,v=8,i=73,c=4,r=2,t=d",
+            "bytes": 192,
+            "before": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "box": null,
+              "pixels": 0,
+              "following": true,
+              "fallback": true
+            },
+            "elapsed_ns": 452879042,
+            "replies": "1b5b383b31521b5f47693d37333b4f4b1b5c",
+            "placed": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "box": [
+                77,
+                135,
+                153,
+                205
+              ],
+              "pixels": 5280,
+              "following": true,
+              "fallback": true
+            },
+            "redraw": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "box": [
+                77,
+                135,
+                153,
+                205
+              ],
+              "pixels": 5280,
+              "following": true,
+              "fallback": true
+            },
+            "size": [
+              90,
+              26
+            ],
+            "resized": {
+              "dimensions": [
+                1710,
+                974
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                90,
+                26
+              ],
+              "box": [
+                76,
+                134,
+                152,
+                204
+              ],
+              "pixels": 5280,
+              "following": true,
+              "fallback": true
+            },
+            "deleted": {
+              "dimensions": [
+                1710,
+                974
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                90,
+                26
+              ],
+              "box": null,
+              "pixels": 0,
+              "following": true,
+              "fallback": true
+            },
+            "removed": true,
+            "reset": [
+              80,
+              24
+            ]
+          },
+          {
+            "kind": "shared",
+            "exists": true,
+            "source_digest": "a69619964cb16295999e721c291008ba389ca0d13b168531b1f26adfaf018762",
+            "header": "a=T,f=24,s=8,v=8,i=73,c=4,r=2,t=f",
+            "bytes": 25,
+            "before": {
+              "dimensions": [
+                1520,
+                904
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "box": null,
+              "pixels": 0,
+              "following": true,
+              "fallback": true
+            },
+            "elapsed_ns": 452699667,
+            "replies": "1b5b383b31521b5f47693d37333b4f4b1b5c",
+            "placed": {
+              "dimensions": [
+                1520,
+                904
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "box": [
+                76,
+                134,
+                152,
+                204
+              ],
+              "pixels": 5280,
+              "following": true,
+              "fallback": true
+            },
+            "redraw": {
+              "dimensions": [
+                1520,
+                904
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "box": [
+                76,
+                134,
+                152,
+                204
+              ],
+              "pixels": 5280,
+              "following": true,
+              "fallback": true
+            },
+            "size": [
+              90,
+              26
+            ],
+            "resized": {
+              "dimensions": [
+                1710,
+                974
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                90,
+                26
+              ],
+              "box": [
+                76,
+                134,
+                152,
+                204
+              ],
+              "pixels": 5280,
+              "following": true,
+              "fallback": true
+            },
+            "deleted": {
+              "dimensions": [
+                1710,
+                974
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                90,
+                26
+              ],
+              "box": null,
+              "pixels": 0,
+              "following": true,
+              "fallback": true
+            },
+            "removed": true,
+            "reset": [
+              80,
+              24
+            ]
+          },
+          {
+            "kind": "missing",
+            "exists": false,
+            "source_digest": null,
+            "header": "a=T,f=24,s=8,v=8,i=73,c=4,r=2,t=f",
+            "bytes": 25,
+            "before": {
+              "dimensions": [
+                1520,
+                904
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "box": null,
+              "pixels": 0,
+              "following": true,
+              "fallback": true
+            },
+            "elapsed_ns": 451285500,
+            "replies": "1b5b383b31521b5f47693d37333b45424144463a4661696c656420746f207265616420696d6167652066696c651b5c",
+            "placed": {
+              "dimensions": [
+                1520,
+                904
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "box": null,
+              "pixels": 0,
+              "following": true,
+              "fallback": true
+            },
+            "redraw": {
+              "dimensions": [
+                1520,
+                904
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                80,
+                24
+              ],
+              "box": null,
+              "pixels": 0,
+              "following": true,
+              "fallback": true
+            },
+            "size": [
+              90,
+              26
+            ],
+            "resized": {
+              "dimensions": [
+                1710,
+                974
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                90,
+                26
+              ],
+              "box": null,
+              "pixels": 0,
+              "following": true,
+              "fallback": true
+            },
+            "deleted": {
+              "dimensions": [
+                1710,
+                974
+              ],
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "size": [
+                90,
+                26
+              ],
+              "box": null,
+              "pixels": 0,
+              "following": true,
+              "fallback": true
+            },
+            "removed": true,
+            "reset": [
+              80,
+              24
+            ]
+          }
+        ],
+        "restored": true
+      },
+      "removed": true
+    }
+  },
+  "tmux": "tmux 3.8a"
+}

@@ -1,0 +1,293 @@
+{
+  "question": "Q11.1",
+  "method": "M11.1",
+  "utc": "2026-12-15T00:18:21.954Z",
+  "recorder_sha256": "d4327fa171392e01eb585e0a3cb6ceb6dad9aa94523263baa46dd0f1bf059292",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.59",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "addon": {
+    "name": "@xterm/addon-clipboard",
+    "version": "0.2.0"
+  },
+  "results": [
+    {
+      "policy": "both",
+      "operation": "read",
+      "events": [
+        [
+          "read",
+          "c",
+          "allowed"
+        ]
+      ],
+      "responses": [
+        "seed",
+        "cursor"
+      ],
+      "elapsed_ms": 30,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "both",
+      "operation": "write",
+      "events": [
+        [
+          "write",
+          "c",
+          "allowed"
+        ]
+      ],
+      "responses": [
+        "cursor"
+      ],
+      "elapsed_ms": 31,
+      "provider": "updated",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "write-only",
+      "operation": "read",
+      "events": [
+        [
+          "read",
+          "c",
+          "denied"
+        ]
+      ],
+      "responses": [
+        "empty",
+        "cursor"
+      ],
+      "elapsed_ms": 31.399999998509884,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "write-only",
+      "operation": "write",
+      "events": [
+        [
+          "write",
+          "c",
+          "allowed"
+        ]
+      ],
+      "responses": [
+        "cursor"
+      ],
+      "elapsed_ms": 31.600000001490116,
+      "provider": "updated",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "read-only",
+      "operation": "read",
+      "events": [
+        [
+          "read",
+          "c",
+          "allowed"
+        ]
+      ],
+      "responses": [
+        "seed",
+        "cursor"
+      ],
+      "elapsed_ms": 31.700000002980232,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "read-only",
+      "operation": "write",
+      "events": [
+        [
+          "write",
+          "c",
+          "denied"
+        ]
+      ],
+      "responses": [
+        "cursor"
+      ],
+      "elapsed_ms": 31.5,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "neither",
+      "operation": "read",
+      "events": [
+        [
+          "read",
+          "c",
+          "denied"
+        ]
+      ],
+      "responses": [
+        "empty",
+        "cursor"
+      ],
+      "elapsed_ms": 31.600000001490116,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "neither",
+      "operation": "write",
+      "events": [
+        [
+          "write",
+          "c",
+          "denied"
+        ]
+      ],
+      "responses": [
+        "cursor"
+      ],
+      "elapsed_ms": 31.69999999552965,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "empty",
+      "operation": "read",
+      "events": [
+        [
+          "read",
+          "c",
+          "allowed"
+        ]
+      ],
+      "responses": [
+        "empty",
+        "cursor"
+      ],
+      "elapsed_ms": 31.5,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "empty",
+      "operation": "write",
+      "events": [
+        [
+          "write",
+          "c",
+          "allowed"
+        ]
+      ],
+      "responses": [
+        "cursor"
+      ],
+      "elapsed_ms": 31.100000001490116,
+      "provider": "updated",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "unavailable",
+      "operation": "read",
+      "events": [
+        [
+          "read",
+          "c",
+          "missing"
+        ]
+      ],
+      "responses": [
+        "empty",
+        "cursor"
+      ],
+      "elapsed_ms": 31.69999999552965,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "unavailable",
+      "operation": "write",
+      "events": [
+        [
+          "write",
+          "c",
+          "missing"
+        ]
+      ],
+      "responses": [
+        "cursor"
+      ],
+      "elapsed_ms": 31.80000000447035,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "unsupported",
+      "operation": "read",
+      "events": [],
+      "responses": [
+        "cursor"
+      ],
+      "elapsed_ms": 32.100000001490116,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "unsupported",
+      "operation": "write",
+      "events": [],
+      "responses": [
+        "cursor"
+      ],
+      "elapsed_ms": 31.799999997019768,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "filtered",
+      "operation": "read",
+      "events": [],
+      "responses": [
+        "cursor"
+      ],
+      "elapsed_ms": 31.80000000447035,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    },
+    {
+      "policy": "filtered",
+      "operation": "write",
+      "events": [],
+      "responses": [
+        "cursor"
+      ],
+      "elapsed_ms": 31.700000002980232,
+      "provider": "unchanged",
+      "marker": "X",
+      "cleared": true
+    }
+  ],
+  "errors": [],
+  "disconnected": true
+}

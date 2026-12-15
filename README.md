@@ -1,7 +1,133 @@
 # terminal-capabilities
 
-We investigate which terminal operations work, along which paths and under which conditions. We publish the questions, methods, tools and evidence so that anyone can check the findings or build on them.
+We investigate which terminal operations work, along which paths and under which conditions. We publish the questions, methods, tools and evidence so anyone can check the findings or build on them.
 
-Start with the [project brief](PROJECT.md), [replay a real investigation](research/README.md) or explore the [research and preliminary library design](design-docs/README.md).
+Start with the [project brief](PROJECT.md), [replay a real investigation](research/README.md) or explore the [research and design](design-docs/README.md).
 
-The proposed detection library is one use of these findings. No npm release has been published yet.
+## Capture evidence
+
+`capture({output, env})` copies selected facts from a stream or an explicit `{kind: 'browser'}` endpoint. Use `assess(capture, 'hyperlink')` to inspect support. Supply a scope with a target, generation and recipient when attaching observations. Advance the generation when the client changes. The result indexes the original observations by applicability and time. Permission, preference, state and effects remain separate. See [A2](research/implementation/A2.md) and the [examples](test/evidence.test.mjs).
+
+## Verify the package
+
+Use Node 20 or newer and npm. Run `npm ci` and `npm test`. With Google Chrome installed, run `npm run test:packed` under both Node 20 and a current Node. This builds a fresh archive, installs it offline in a disposable project, type-checks a consumer and loads the shipped ESM graph in Node and Chrome. See the [A1 protocol](research/implementation/A1.md). Only the root entry is public. It has no runtime dependencies and reads nothing at import.
+
+## Releases
+
+The 0.x API may change without compatibility guarantees. For each squash commit, review `releaseChange` in package.json and update the lockfile with the version. Use `behaviour` for a minor bump (including fixes that change an answer) or `maintenance` for a patch. A release commit must carry the next version relative to its parent.
+
+Run `npm run release:check` from the clean release checkout. The publish hook checks that the matching `v<version>` tag on origin points to that commit and runs both suites. Neither test command publishes or tags the project. The 0.x workflow refuses stable releases. Version 1.0 requires explicit project owner authorisation.
+
+## Inspect version evidence
+
+`catalogue().lookup({product: 'tmux', version: '3.2a'}, 'passthrough.option')` inspects the option table. Ask about delivery separately. The default variant is the named upstream release. Declare a fork, backport or unknown variant explicitly. Only exact points match. Installed results require the binary digest and the named experimental profile, including its settings. See [A3](research/implementation/A3.md) for the profiles and trace.
+
+Register caller findings separately from rules with `catalogue({findings, rules})`. Each rule references a registered finding. The caller vouches for the cited evidence. Inspect `rulesFor('F33')` before excluding a finding with `catalogue(undefined, ['F33'])`. A direct assessment supplied as the third lookup argument includes the same subject, scope, feature, source and observed support. A definite or conflicting direct answer takes precedence. An unknown observation leaves the inference available. Both remain visible.
+
+## Write a diagnostic
+
+```js
+import {check, snapshot} from 'terminal-capabilities'
+
+const target = {output: process.stderr, env: process.env}
+const link = check('hyperlink', target)
+const held = snapshot(target)
+const sameLink = held.check('hyperlink')
+```
+
+The caller renders the text. A `use` action proposes OSC 8. Keep the visible URL for `include-url`. Use a label alone only after declaring `activation: 'exact'` for the current target and generation. On fallback print the plain URL or move the diagnostic elsewhere for `reroute`. Declare `role: 'machine'`, `overlap: 'machine'`, `formatter: {hyperlink: 'escape'}`, `path: 'unknown'` or `path: {blockedAt: 0}` when applicable. The direct default assumes an ordinary untransformed writer with no known intervening layer. Multiplexer hints make the path uncertain.
+
+For a browser, supply a scoped support observation from the widget. Automatic links currently use explicit support and exact Alacritty parser evidence. Unknown versions stay unknown. A caller can pass its catalogue to `snapshot(target, rules)` or `check('hyperlink', target, rules)`. Explicit `links: 'always'` can request encoding despite uncertainty. It cannot remove a known denial or unsafe hit area. See [the installed writer comparison](research/implementation/A4.md).
+
+## Resolve presentation preferences
+
+```ts
+const view = snapshot({
+  output: process.stderr,
+  env: process.env,
+  colour: {source: 'flag', value: 'auto'},
+  glyph: 'ascii'
+})
+const {inferred, requested, source, action} = view.check('colour')
+const progress = view.check('motion')
+const symbols = view.check('glyph')
+const input = view.check('input.raw')
+```
+
+Supply your winning `call`, `flag`, `config` or `host` colour choice, or pass a pure `resolveColour(env)` returning a choice or `undefined` to defer. Explicit `auto` skips environment preferences. The [default order](design-docs/06-policy.md#a-deterministic-starting-policy) treats nonempty NO_COLOR as an opt-out, checks FORCE_COLOR, CLICOLOR_FORCE and CLICOLOR, then detects. Choices are `auto`, `never`, `minimum`, `basic`, `indexed` and `rgb`. A declared `depth` describes capability. A `pager` role declares an ANSI consumer. Ordinary pipes and CI default to plain output. A forced human pipe may carry colour. Machine output remains plain.
+
+Use `motion: 'never'` for static output. Automatic motion needs positive evidence. Raw input requires both scoped support and a grant. No modes are changed. Glyph selection uses its own preference, observations and UTF-8 locale hint. Colour depth says nothing about font coverage or legibility. See [the caller comparison](research/implementation/A5.md).
+
+## Diagnose and correct an answer
+
+```js
+import {snapshot} from 'terminal-capabilities'
+
+const scope = {target: 'stderr', generation: 2, recipient: 'display'}
+const declaration = {
+  scope, operation: 'hyperlink', when: 'before',
+  source: 'host', kind: 'support', value: false
+}
+const original = snapshot({output: process.stderr, scope, observations: [declaration]})
+const revised = original.correct(0, {...declaration, value: true})
+const trace = revised.explain('hyperlink')
+```
+
+`trace.advice` is the same object as `revised.check('hyperlink')`. Compare `trace.original`, `trace.corrections`, `trace.parser` and `trace.evidence` to see what changed. Observations use their original zero-based positions. A correction can replace a current observation for the same operation, claim and recipient. It cannot change a past effect or grant a denied permission. Start a new generation for a changed client.
+
+**Share the explanation only.** The local `input` and `capture()` contain private values. Reports use local aliases for arbitrary names, normalized versions and positions in the caller's rule list for custom identifiers. Published rules retain their finding references. A reason such as `links.forced` describes intent. Only `after` indexes observed outcomes. See [A6](research/implementation/A6.md) for the privacy and correction checks.
+
+## Follow an operation through a pane
+
+```js
+import {snapshot, tracePath} from 'terminal-capabilities'
+
+const view = snapshot({
+  output: {kind: 'tty'},
+  path: {hops: [{kind: 'layer', handles: {
+    hyperlink: 'native', 'underline.curly': 'blocked', 'underline.single': 'native',
+    text: 'native', 'cursor.query': 'answered'
+  }}], end: 'display'}
+})
+const style = tracePath(view.input, 'underline.curly')
+const {delivery, advice} = view.explain('hyperlink')
+```
+
+The style stops at hop 0 and single underline can reach the display. The link reaches the display boundary, where parser support still needs evidence. Declare hops from application to display. Use `{kind: 'unknown'}` for a gap or `end: 'unknown'` for an unidentified tail. Omitted operations on a layer stay unknown. `answered` identifies a known responder, `consumed` stops a mark locally and `wrapped` records a declared image route. Neither delivery nor a rewritten ID proves activation. The [E04 profiles](research/implementation/B1.md) apply only to their recorded builds and settings.
+
+## Plan a broadcast
+
+`planAudience({operation, payload, reply}, clients, complete)` evaluates delivery of a renderer’s bytes. Supply the captured input, endpoint support for this operation and return channel for each client. Set `complete` only for a known membership list. Inspect `audience` in input order for native delivery, wrapper sizes, channel pairing and reasons. A layer's operation-specific `overrides` take precedence over `handles`. Its optional `forward` describes an independent opaque path. The limit applies to the entire envelope in bytes. See [tested examples](test/audience.test.mjs).
+
+Evaluate user intent and permissions before sending. A route does not grant permission. For a display query use `reply: 'required'`. Multiple responders on a shared pane cannot identify themselves by returning the same bytes. A local answer is separate from delivery to the display. After reattachment supply a new membership and generation even if the dimensions are unchanged.
+
+## Recognise replies in the host input loop
+
+Use `matchReply({kind: 'mode', mode: 2004}, completeFrame)` outside paste. A match carries the typed reply. A mode status of `unrecognised` is a real answer. Silence supplies no frame. For several interests, `parseReply(frame)` and `replyKey(reply)` let the host route a complete candidate once. See [B3](research/implementation/B3.md) for the supported seven-bit forms and [typed consumer](test/consumer.mts) for the byte adapter.
+
+If the host owns raw bytes, call `createFramer(offer, release)` once for that stream. Feed chunks in order. Return true from `offer` only for a complete frame the current owner can claim. `release` receives all remaining bytes, including bracketed paste. Call `flush()` at the ambiguity deadline and before transferring ownership. It releases an incomplete control and leaves an ongoing paste opaque. The host decides how to treat ambiguous keyboard sequences. No reader, timer or stream mode is installed.
+
+## Share a probe
+
+Create one `createCoordinator(host)` per physical input loop. Two callers can await `coordinator.probe({kind: 'mode', mode: 2004}, {timeoutMs: 150, signal})`. The default budget is 200 ms. Identical requests share the host’s write, with separate deadlines. See the [small installed example](test/consumer.mts) and the [two host adapters](test/probe-host.mjs).
+
+* Supply monotonic milliseconds through `now` and a cancellable `schedule` at an absolute deadline. `claim` registers a complete-frame offer with the existing owner. Release unclaimed input in order. Unregister and flush undecided prefixes at transfer.
+* `inspect` reports paired streams, ownership, echo, paste, open synchronized frames, buffered input and ordering. Only report ordered history with independent evidence. An empty local buffer alone cannot establish that a remote answer is no longer in flight.
+* The host queues `write(query, begin, report)` if needed. Call `begin()` once immediately before sending the query. A false result cancels the send. Keep that check and the write synchronous with respect to ownership changes. Report sent, partial or failed. A host veto before begin may report skipped. Return an idempotent cancellation function. Use `queryBytes(query)` for one unwrapped request. The host owns any outer framing, input modes and restoration.
+* A timeout or failed write after begin may leave a late reply. Inspect `possibleLateReply` and `coordinator.unresolved()`. A match with uncertain origin also leaves the shape unresolved. Use `retire()` for a change of owner and `suspend()` and `resume()` for suspension. Only certify `boundary()` after establishing ordering with no active requests. `close()` is final.
+
+## Refine an interactive snapshot
+
+```js
+import {createSession} from 'terminal-capabilities'
+
+const session = createSession(target, coordinator)
+const first = session.snapshot()
+render(first.check('hyperlink'), first.read({kind: 'mode', mode: 2004}))
+const {snapshot: next, outcome} = await session.probe({kind: 'mode', mode: 2004})
+render(next.check('hyperlink'), next.read({kind: 'mode', mode: 2004}))
+```
+
+The initial view is synchronous. A probe addresses the adjacent responder at hop 0. `read(query, at)` returns a scoped reading or undefined. A local reply has no authority over the outer display. Use `declare(reply, at)` for host declarations or `inject(reply, at)` for already parsed observations. Both work without a coordinator. Only inject a result after attributing it to the current attachment. Uncertain replies stay in the outcome without updating the view.
+
+Use `invalidate('resize')`, `invalidate('theme')` or `invalidate({mode: 2004})` as state changes. A session can suspend and resume. After `detach()`, `attach(nextTarget)` requires a new generation for a scoped target even if its dimensions are unchanged. `close()` releases this renderer’s interests. Keep the same coordinator across owners of a continuing input stream. Use a shared explicit scope for renderers observing the same client. For a physical ownership change retire all old interests through the coordinator. A new client cannot join an exchange still serving another scope. See the [handoff study](research/implementation/B5.md).

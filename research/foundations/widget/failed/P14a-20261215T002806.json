@@ -1,0 +1,9 @@
+{
+  "question": "Q14.1",
+  "method": "M14.1",
+  "utc": "2026-12-15T00:28:06.227504+00:00",
+  "recorder_sha256": "683bf5e3b5c91cdf4cb425d39311c60c48944d48c4a6f07636cae4e4da6a9fe5",
+  "failure": "TimeoutError",
+  "failure_detail": "zsh did not exit",
+  "synthetic_only": true
+}

@@ -1,0 +1,375 @@
+{
+  "scope": "Run and setup diagnostics only. Earlier E24 and E25 artifact names repeat across jobs. Each run URL identifies the capture. No screenshot, transcript, account, or environment values are included.",
+  "attempts": [
+    {
+      "commit": "342c9a88221f634752934c13b37181745f0d534d",
+      "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49432465072",
+      "started": "2026-12-15T00:48:24Z",
+      "job": "failure"
+    },
+    {
+      "commit": "6f9b96b77d5c60dcb94e88623bb4c16155231925",
+      "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49432681006",
+      "started": "2026-12-15T00:49:47Z",
+      "job": "success",
+      "E24": {
+        "utc": "2026-12-15T00:50:04.9535267Z",
+        "direct_console": {
+          "status": "failed_setup"
+        },
+        "redirected_pipes": {
+          "status": "observed"
+        },
+        "conpty": {
+          "status": "failed_setup"
+        },
+        "frontend_status": {
+          "windows_terminal": "not_attempted",
+          "conemu": "not_attempted",
+          "vscode": "not_attempted",
+          "console_host": "not_attempted",
+          "wezterm": "not_attempted"
+        },
+        "artifact_entry_sha256": "fa2cd9bdadd1c9a881caf78b96a8a8fbabc42492469f88b7c04bec3b514a7450"
+      },
+      "E25": {
+        "utc": "2026-12-15T00:50:15.2436899Z",
+        "host_harness": {
+          "status": "not_attempted"
+        },
+        "wsl": {
+          "status": "failed_setup"
+        },
+        "frontend_status": {
+          "windows_terminal": "not_attempted",
+          "vscode_wsl": "not_attempted",
+          "conemu": "not_attempted",
+          "mintty": "not_attempted",
+          "wezterm": "not_attempted"
+        },
+        "distro_disposal": "not_applicable",
+        "artifact_entry_sha256": "b601734797bf50d65480f9a9d31460098c42f9bdae727c2aece94db89ab21af2"
+      }
+    },
+    {
+      "commit": "cad401d1ef932a8013253bd8801011b48b437ebf",
+      "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49433141167",
+      "started": "2026-12-15T00:52:42Z",
+      "job": "success",
+      "E24": {
+        "utc": "2026-12-15T00:52:57.8815123Z",
+        "direct_console": {
+          "status": "failed_setup"
+        },
+        "redirected_pipes": {
+          "status": "observed"
+        },
+        "conpty": {
+          "status": "failed_setup"
+        },
+        "frontend_status": {
+          "vscode": "not_attempted",
+          "wezterm": "not_attempted",
+          "console_host": "not_attempted",
+          "conemu": "not_attempted",
+          "windows_terminal": "not_attempted"
+        },
+        "artifact_entry_sha256": "156d0d5984525c8ffbd70496b22293636f9e645cb4b5ae6d8897139c90a475f7"
+      },
+      "E25": {
+        "utc": "2026-12-15T00:53:01.2499255Z",
+        "host_harness": {
+          "status": "not_attempted"
+        },
+        "wsl": {
+          "status": "failed_setup",
+          "failure_stage": "rootfs_checksum_download"
+        },
+        "frontend_status": {
+          "wezterm": "not_attempted",
+          "mintty": "not_attempted",
+          "conemu": "not_attempted",
+          "vscode_wsl": "not_attempted",
+          "windows_terminal": "not_attempted"
+        },
+        "distro_disposal": "not_applicable",
+        "artifact_entry_sha256": "081cc30d5dff93608946a6cf760c8f2ffc24417e8e2db7acb78823f995daeaa3"
+      }
+    },
+    {
+      "commit": "15a01c970b34d85578713cab059f2471d4536593",
+      "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49435257455",
+      "started": "2026-12-15T01:06:26Z",
+      "job": "success",
+      "E24": {
+        "utc": "2026-12-15T01:06:45.0171882Z",
+        "direct_console": {
+          "status": "failed_setup"
+        },
+        "redirected_pipes": {
+          "status": "observed"
+        },
+        "conpty": {
+          "status": "failed_setup"
+        },
+        "frontend_status": {
+          "vscode": "not_attempted",
+          "windows_terminal": "not_attempted",
+          "console_host": "not_attempted",
+          "wezterm": "not_attempted",
+          "conemu": "not_attempted"
+        },
+        "artifact_entry_sha256": "336661186fc0107950156edbe29c070959d4b95b353d2654914bb3ac67e91adc"
+      },
+      "E25": {
+        "utc": "2026-12-15T01:07:06.1826488Z",
+        "host_harness": {
+          "status": "not_attempted"
+        },
+        "wsl": {
+          "status": "failed_setup",
+          "failure_stage": "ubuntu_release_verification",
+          "failure_code": "wsl_release_probe_failed"
+        },
+        "frontend_status": {
+          "windows_terminal": "not_attempted",
+          "wezterm": "not_attempted",
+          "mintty": "not_attempted",
+          "conemu": "not_attempted",
+          "vscode_wsl": "not_attempted"
+        },
+        "distro_disposal": "completed",
+        "artifact_entry_sha256": "7ef03cb1380938ff40146ef8966f2a9df0cf49c081bad0121c2905d9c4b9d944"
+      }
+    },
+    {
+      "commit": "7cc04e1ad861a515ca2f1b0b4d0c00ff4685ca61",
+      "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49436318908",
+      "started": "2026-12-15T01:13:38Z",
+      "job": "success",
+      "E24": {
+        "utc": "2026-12-15T01:13:55.9981186Z",
+        "direct_console": {
+          "status": "observed"
+        },
+        "redirected_pipes": {
+          "status": "observed"
+        },
+        "conpty": {
+          "status": "failed_setup"
+        },
+        "frontend_status": {
+          "vscode": "not_attempted",
+          "wezterm": "not_attempted",
+          "windows_terminal": "not_attempted",
+          "conemu": "not_attempted",
+          "console_host": "not_attempted"
+        },
+        "artifact_entry_sha256": "31f26ef18e65118af1665f7fa4fc595995476347d01de84a9195a506770126dd"
+      },
+      "E25": {
+        "utc": "2026-12-15T01:14:03.5705013Z",
+        "host_harness": {
+          "status": "invalid_control"
+        },
+        "wsl": {
+          "status": "observed"
+        },
+        "frontend_status": {
+          "wezterm": "not_attempted",
+          "vscode_wsl": "not_attempted",
+          "windows_terminal": "not_attempted",
+          "conemu": "not_attempted",
+          "mintty": "not_attempted"
+        },
+        "distro_disposal": "completed",
+        "artifact_entry_sha256": "87d2f27e022d339b66d6f26d3b2130b0f7370bb78c5b73a58cdcb27ad0ba32a3"
+      }
+    },
+    {
+      "commit": "787ea5ce5879d2634f155bd9b4df74f5be66764d",
+      "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49438140816",
+      "started": "2026-12-15T01:25:45Z",
+      "job": "success",
+      "E24": {
+        "utc": "2026-12-15T01:26:14.4755352Z",
+        "collector_failure": "RuntimeException",
+        "direct_console": {
+          "status": "not_attempted"
+        },
+        "redirected_pipes": {
+          "status": "not_attempted"
+        },
+        "conpty": {
+          "status": "not_attempted"
+        },
+        "frontend_status": {
+          "wezterm": "not_attempted",
+          "vscode": "not_attempted",
+          "console_host": "not_attempted",
+          "conemu": "not_attempted",
+          "windows_terminal": "not_attempted"
+        },
+        "artifact_entry_sha256": "dee21740d10e4a844aa93a2e5a7692c4e766bb8ba1b7cf10130cbe2ddf169b99"
+      },
+      "E25": {
+        "utc": "2026-12-15T01:26:14.6289891Z",
+        "host_harness": {
+          "status": "invalid_control"
+        },
+        "wsl": {
+          "status": "observed"
+        },
+        "frontend_status": {
+          "wezterm": "not_attempted",
+          "conemu": "not_attempted",
+          "mintty": "not_attempted",
+          "vscode_wsl": "not_attempted",
+          "windows_terminal": "not_attempted"
+        },
+        "distro_disposal": "completed",
+        "artifact_entry_sha256": "69fd4887baffb2ab2984bab45d37a51ad19c1ad8f1ec9e4af11a73b6e8930c64"
+      }
+    },
+    {
+      "commit": "80827d6d3b6d96d23a24299331ea48d038bd0534",
+      "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49439548460",
+      "started": "2026-12-15T01:35:20Z",
+      "job": "cancelled"
+    },
+    {
+      "commit": "0122bfb3ef1722d41d548d74a75e63aa030a546c",
+      "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49439743683",
+      "started": "2026-12-15T01:36:44Z",
+      "job": "success",
+      "E24": {
+        "utc": "2026-12-15T01:37:16.5249244Z",
+        "collector_failure": "RuntimeException",
+        "direct_console": {
+          "status": "observed"
+        },
+        "redirected_pipes": {
+          "status": "observed"
+        },
+        "conpty": {
+          "status": "failed_setup"
+        },
+        "frontend_status": {
+          "windows_terminal": "failed_setup",
+          "vscode": "not_attempted",
+          "conemu": "not_attempted",
+          "console_host": "observed",
+          "wezterm": "not_attempted"
+        },
+        "artifact_entry_sha256": "2ba8e74752f72963eb3023b929160f2a335432fb3c1483d7ee84c05f6fdcfb2a"
+      },
+      "E25": {
+        "utc": "2026-12-15T01:37:59.8862065Z",
+        "host_harness": {
+          "status": "invalid_control"
+        },
+        "wsl": {
+          "status": "observed"
+        },
+        "frontend_status": {
+          "vscode_wsl": "not_attempted",
+          "mintty": "failed_setup",
+          "conemu": "failed_setup",
+          "wezterm": "not_observed",
+          "windows_terminal": "failed_setup"
+        },
+        "distro_disposal": "completed",
+        "artifact_entry_sha256": "145be87695cadcda594f29f70985a9f9405ecea25fe3b1e3b9e09afd53733642"
+      }
+    },
+    {
+      "commit": "76b0ae9b64e8ecbea3422da677aacdc56e71b8dd",
+      "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49439881590",
+      "started": "2026-12-15T01:37:42Z",
+      "job": "success",
+      "E24": {
+        "utc": "2026-12-15T01:38:17.1810775Z",
+        "collector_failure": "RuntimeException",
+        "direct_console": {
+          "status": "observed"
+        },
+        "redirected_pipes": {
+          "status": "observed"
+        },
+        "conpty": {
+          "status": "failed_setup"
+        },
+        "frontend_status": {
+          "conemu": "not_attempted",
+          "console_host": "observed",
+          "vscode": "not_attempted",
+          "wezterm": "not_attempted",
+          "windows_terminal": "failed_setup"
+        },
+        "artifact_entry_sha256": "e6a5ee17a02b2e68637dcc87e3fea14557a13a33e9bf097da8307c750fe636c0"
+      },
+      "E25": {
+        "utc": "2026-12-15T01:39:01.4846655Z",
+        "host_harness": {
+          "status": "invalid_control"
+        },
+        "wsl": {
+          "status": "observed"
+        },
+        "frontend_status": {
+          "conemu": "failed_setup",
+          "vscode_wsl": "not_attempted",
+          "mintty": "failed_setup",
+          "wezterm": "not_observed",
+          "windows_terminal": "failed_setup"
+        },
+        "distro_disposal": "completed",
+        "artifact_entry_sha256": "5aeb5ed6171ebe47932ed311bddfa1dddaa4a51713431a351f897c8b1af80108"
+      }
+    },
+    {
+      "commit": "04075b6c69aa0d30821d358cec2aa4bc250f6184",
+      "run": "https://github.com/promptctl/terminal-capabilities/actions/runs/49440757328",
+      "started": "2026-12-15T01:43:54Z",
+      "job": "success",
+      "E24": {
+        "utc": "2026-12-15T01:44:32.2983934Z",
+        "direct_console": {
+          "status": "observed"
+        },
+        "redirected_pipes": {
+          "status": "invalid_control"
+        },
+        "conpty": {
+          "status": "observed"
+        },
+        "frontend_status": {
+          "windows_terminal": "invalid_control",
+          "vscode": "not_observed",
+          "conemu": "invalid_control",
+          "wezterm": "not_observed",
+          "console_host": "observed"
+        },
+        "artifact_entry_sha256": "fe8f14533e005a70c4b8ea3e302c1582cfc25a5e6306961efbc74780cd08f080"
+      },
+      "E25": {
+        "utc": "2026-12-15T01:45:49.9495525Z",
+        "host_harness": {
+          "status": "observed"
+        },
+        "wsl": {
+          "status": "observed"
+        },
+        "frontend_status": {
+          "windows_terminal": "not_observed",
+          "mintty": "not_observed",
+          "vscode_wsl": "not_attempted",
+          "conemu": "invalid_control",
+          "wezterm": "not_observed"
+        },
+        "distro_disposal": "completed",
+        "artifact_entry_sha256": "f9989f61b21007b8cb1836c967399cb27dc3de8bdf1082a70cf4b740cbe20e85"
+      }
+    }
+  ]
+}

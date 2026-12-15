@@ -1,0 +1,68 @@
+import {capture, type Capture, type Target} from './evidence.js'
+import {catalogue} from './catalogue.js'
+import {linkDecision} from './links.js'
+import {colourDecision, independent} from './presentation.js'
+import {amend, details, type Correction, type Replacement} from './diagnostics.js'
+
+type Catalogue = ReturnType<typeof catalogue>
+function decisions(input: Capture, rules: Catalogue) {
+  return {
+    hyperlink: linkDecision(input, rules),
+    colour: colourDecision(input),
+    motion: independent(input, 'motion'),
+    glyph: independent(input, 'glyph'),
+    'input.raw': independent(input, 'input.raw')
+  }
+}
+
+type Decisions = ReturnType<typeof decisions>
+export type Advice = {[K in keyof Decisions]: Decisions[K]['advice']}
+function adviceOf(results: Decisions): Advice {
+  return {hyperlink: results.hyperlink.advice, colour: results.colour.advice,
+    motion: results.motion.advice, glyph: results.glyph.advice, 'input.raw': results['input.raw'].advice}
+}
+
+export type Explanation<K extends keyof Advice> = ReturnType<typeof details> & Readonly<{
+  delivery: Decisions[K]['delivery']
+  advice: Advice[K]
+  original: Advice[K]
+}>
+export type Snapshot = Readonly<{
+  input: Capture
+  check<K extends keyof Advice>(operation: K): Advice[K]
+  explain<K extends keyof Advice>(operation: K): Explanation<K>
+  correct(index: number, replacement: Replacement): Snapshot
+}>
+
+// [LAW:no-ambient-temporal-coupling] Correcting a claim never recaptures a stream or invokes the resolver.
+function evaluate(input: Capture, rules: Catalogue, history: readonly Correction[], first?: Advice): Snapshot {
+  const current = decisions(input, rules)
+  const advice = adviceOf(current)
+  const original = first ?? advice
+  function check<K extends keyof Advice>(operation: K): Advice[K] {
+    if (!Object.hasOwn(current, operation)) throw new TypeError('Unknown operation')
+    return advice[operation]
+  }
+  function explain<K extends keyof Advice>(operation: K): Explanation<K> {
+    const advice = check(operation)
+    const parser = operation === 'hyperlink' ? current.hyperlink.parser : undefined
+    return Object.freeze({...details(input, current[operation].facts, parser, history),
+      delivery: current[operation].delivery, advice, original: original[operation]})
+  }
+  function correct(index: number, replacement: Replacement) {
+    const change = amend(input, index, replacement)
+    return evaluate(change.capture, rules, [...history, change.change], original)
+  }
+  // [LAW:effects-at-boundaries] The local input contains private data. Only explicit reports are for sharing.
+  const view = {input, check, explain, correct}
+  Object.defineProperty(view, 'input', {enumerable: false})
+  return Object.freeze(view)
+}
+
+export function snapshot(target: Target, rules = catalogue()): Snapshot {
+  return evaluate(capture(target), rules, [])
+}
+
+export function check<K extends keyof Advice>(operation: K, target: Target, rules?: Catalogue): Advice[K] {
+  return snapshot(target, rules).check(operation)
+}

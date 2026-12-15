@@ -1,0 +1,142 @@
+import type {Capture, Operation} from './evidence.js'
+
+const handling = ['native', 'blocked', 'unknown', 'consumed', 'answered', 'wrapped'] as const
+type Handling = typeof handling[number]
+type Declarations = Readonly<Partial<Record<Operation, Handling>>>
+export type Forwarder = Readonly<{limit: number} & (
+  | {kind: 'tmux'; setting: 'off' | 'on' | 'all' | 'unknown'; visible: boolean | 'unknown'}
+  | {kind: 'screen'; enabled: boolean | 'unknown'}
+)>
+
+function copyForwarder(value: Forwarder): Forwarder {
+  const {kind, limit} = value
+  if (!Number.isSafeInteger(limit) || limit < 0) throw new TypeError('Invalid envelope limit')
+  if (kind === 'tmux') {
+    const {setting, visible} = value
+    if (['off', 'on', 'all', 'unknown'].includes(setting) && [true, false, 'unknown'].includes(visible)) {
+      return Object.freeze({kind, limit, setting, visible})
+    }
+  } else if (kind === 'screen' && [true, false, 'unknown'].includes(value.enabled)) {
+    return Object.freeze({kind, limit, enabled: value.enabled})
+  }
+  throw new TypeError('Invalid forwarding declaration')
+}
+// [LAW:domain-language] A profile names the whole recorded setup. A version alone never selects it.
+export type Hop =
+  | Readonly<{kind: 'unknown'}>
+  | Readonly<{kind: 'layer'; handles: Declarations; overrides?: Declarations; forward?: Forwarder}>
+  | Readonly<{kind: 'tmux'; version: string; profile: 'E04'; hyperlinks: boolean; usstyle: boolean}>
+  | Readonly<{kind: 'screen'; version: string; profile: 'E04'}>
+export type Path = Readonly<{hops: readonly Hop[]; end: 'display' | 'unknown'}>
+export type RouteStep = Readonly<{at: number; kind: Handling | 'transformed'
+  source: 'declaration' | 'override' | 'F02' | 'F03' | 'endpoint' | 'unknown'
+  effect?: 'single-underline-and-inverse' | 'rewritten-id'}>
+
+export function copyPath(path: Path, operations: readonly Operation[]): Path {
+  if (!Array.isArray(path.hops) || !['display', 'unknown'].includes(path.end)) throw new TypeError('Invalid path')
+  function copy(hop: Hop): Hop {
+    switch (hop.kind) {
+      case 'unknown': return Object.freeze({kind: 'unknown'})
+      case 'layer': {
+        function copyRules(rules: Declarations) {
+          const handles: Partial<Record<Operation, Handling>> = {}
+          for (const op of operations) {
+            const value = rules[op]
+            if (value === undefined) continue
+            if (!handling.includes(value) || (value === 'answered' && op !== 'cursor.query') ||
+                (value === 'wrapped' && op !== 'image')) throw new TypeError('Invalid handling for ' + op)
+            handles[op] = value
+          }
+          return Object.freeze(handles)
+        }
+        return Object.freeze({kind: 'layer', handles: copyRules(hop.handles),
+          ...(hop.overrides && {overrides: copyRules(hop.overrides)}),
+          ...(hop.forward && {forward: copyForwarder(hop.forward)})})
+      }
+      case 'tmux':
+      case 'screen': {
+        const {version, profile} = hop
+        if (profile !== 'E04' || typeof version !== 'string') break
+        // [LAW:parse-dont-validate] Keep only recognized build tokens in shared diagnostics.
+        if (hop.kind === 'screen') return Object.freeze({kind: 'screen', profile,
+          version: version === '4.00.03' ? version : 'unknown'})
+        const {hyperlinks, usstyle} = hop
+        if (typeof hyperlinks !== 'boolean' || typeof usstyle !== 'boolean') break
+        return Object.freeze({kind: 'tmux', profile, hyperlinks, usstyle,
+          version: version === '3.8a' ? version : 'unknown'})
+      }
+    }
+    throw new TypeError('Invalid hop')
+  }
+  return Object.freeze({hops: Object.freeze(Array.from(path.hops, copy)), end: path.end})
+}
+
+// [LAW:one-source-of-truth] These are the F02/F03 first-frame effects, independent of intent.
+function step(hop: Hop, at: number, operation: Operation): RouteStep {
+  if (hop.kind === 'layer') {
+    const override = hop.overrides?.[operation]
+    if (override) return {at, kind: override, source: 'override'}
+    return {at, kind: hop.handles[operation] ?? 'unknown', source: 'declaration'}
+  }
+  if (hop.kind !== 'unknown' && hop.version !== 'unknown') {
+    switch (operation) {
+      case 'hyperlink': return hop.kind === 'tmux' && hop.hyperlinks
+        ? {at, kind: 'native', effect: 'rewritten-id', source: 'F02'}
+        : {at, kind: 'blocked', source: 'F02'}
+      case 'underline.curly': return hop.kind === 'screen'
+        ? {at, kind: 'transformed', effect: 'single-underline-and-inverse', source: 'F03'}
+        : {at, kind: hop.usstyle ? 'native' : 'blocked', source: 'F03'}
+      case 'underline.single':
+      case 'text': return {at, kind: 'native', source: 'F03'}
+    }
+  }
+  return {at, kind: 'unknown', source: 'unknown'}
+}
+
+type Outcome = 'delivered' | 'unknown' | 'blocked' | 'transformed' | 'answered' | 'consumed'
+type Delivery = Readonly<{outcome: Outcome; at: number | 'formatter'; steps: readonly RouteStep[]}>
+// [LAW:single-enforcer] An unknown span prevents attribution. A later known barrier still rules out delivery.
+function walk(input: Capture, operation: Operation): Delivery {
+  const {path} = input
+  const steps: RouteStep[] = []
+  const finish = (outcome: Outcome, at: number | 'formatter') =>
+    Object.freeze({outcome, at, steps: Object.freeze(steps)})
+  const formatter = input.formatter[operation]
+  if (formatter === 'escape') return finish('blocked', 'formatter')
+  if (formatter === 'unknown') return finish('unknown', 'formatter')
+  // Legacy blockedAt identifies a failed control sequence. It supplies no evidence about ordinary text.
+  if (typeof path === 'object' && 'blockedAt' in path) {
+    return finish(operation === 'text' ? 'unknown' : 'blocked', path.blockedAt)
+  }
+  const hops = typeof path === 'object' ? path.hops : []
+  const end = typeof path === 'object' ? path.end : path === 'direct' ? 'display' : 'unknown'
+  let gap: number | undefined
+  for (const [at, hop] of hops.entries()) {
+    const next = step(hop, at, operation)
+    steps.push(Object.freeze(next))
+    switch (next.kind) {
+      case 'native':
+      case 'wrapped': break
+      case 'unknown': gap ??= at; break
+      case 'blocked': return finish('blocked', at)
+      case 'consumed':
+      case 'answered':
+      case 'transformed': return gap === undefined ? finish(next.kind, at) : finish('unknown', gap)
+    }
+  }
+  if (end === 'unknown') {
+    steps.push(Object.freeze({at: hops.length, kind: 'unknown', source: 'unknown'}))
+    return finish('unknown', gap ?? hops.length)
+  }
+  if (gap !== undefined) return finish('unknown', gap)
+  steps.push(Object.freeze({at: hops.length, kind: 'native', source: 'endpoint'}))
+  return finish('delivered', hops.length)
+}
+
+// [LAW:domain-language] Delivery ends at the parser boundary. It cannot attest to activation or paint.
+export function tracePath(input: Capture, operation: Operation) {
+  const alternatives: Operation[] = operation === 'underline.curly' ? ['underline.single', 'text']
+    : operation === 'hyperlink' || operation === 'underline.single' ? ['text'] : []
+  const candidates = alternatives.map(op => Object.freeze({operation: op, ...walk(input, op)}))
+  return Object.freeze({operation, ...walk(input, operation), alternatives: Object.freeze(candidates)})
+}

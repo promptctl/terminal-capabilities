@@ -1,0 +1,20 @@
+{
+  "evidence": "E29",
+  "question": "Q19.1",
+  "method": "M19.8",
+  "original_record_sha256": "e6ca17b388d9940706f2b2f157f4798daaf9cd733dbbc0c88f16c960a15bbef8",
+  "corrected_record_sha256": "f66016a447f8951ebf2e6707e626500d5ef17509279a6ccc6bca1f22f0c97c62",
+  "original_recorder_sha256": "f01f28aa52a3fb09b197034bafbc9a86bf5d9daa66e98cb06a11748e1d1bb1db",
+  "corrected_field": "controls.no_terminal_responses",
+  "original_value": true,
+  "corrected_value": false,
+  "provenance": {
+    "response_origin": "synthetic PTY harness, after observed queries only",
+    "normal_cases": "Each fzf case except silent-query contains two CPR replies and one DECRPM 2004 status=2 reply in terminal_responses_sent.",
+    "silence_case": "silent-query contains only the two CPR replies; the observed DECRQM 2004 query received no reply.",
+    "no_capture_rerun": true,
+    "raw_observations_unchanged": true,
+    "original_capture_sha256": "e6ca17b388d9940706f2b2f157f4798daaf9cd733dbbc0c88f16c960a15bbef8"
+  },
+  "corrected_collector_sha256": "7fbe80058c6ca134eae61edc84693f7e9d283099e4f944be8533af7a0f614d88"
+}

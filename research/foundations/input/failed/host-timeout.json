@@ -1,0 +1,33 @@
+{
+  "question": "Q17.1",
+  "method": "M17.1c",
+  "utc": "2026-12-15T01:04:57.399878+00:00",
+  "recorder_sha256": "3296b5c5537c9667620c129a6a994968450c4533b96dd9fcea32831e2553c990",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.13.15",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "direct": {
+      "terminated": true
+    }
+  },
+  "tmux": "tmux 3.8a",
+  "failure": "RuntimeError"
+}

@@ -11,22 +11,39 @@ if __name__ == "__main__":
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT))
 
+# [LAW:one-way-deps] Both entry points compose offline readers without importing collectors.
 if __package__:
     from . import read_clients, read_delivery, read_editor, read_fzf, read_ink, read_native, read_npm, read_sync
+    from .foundations.catalogue import STUDIES
 else:
     import read_clients, read_delivery, read_editor, read_fzf, read_ink, read_native, read_npm, read_sync
+    from foundations.catalogue import STUDIES
 
 # Each use is a candidate inference with a named reader. Recheck it if the finding changes.
 INDEX = {
     "F01": (["Q01.1", "Q01.2"], ["E01", "E02", "E03"], "Theme selection · scope samples to a pane"),
     "F02": (["Q02.1"], ["E04", "E08"], "Link fallback · keep the destination when activation is uncertain"),
     "F03": (["Q03.1"], ["E04", "E08"], "Editor diagnostics · check inverse as well as underline"),
+    "F44": (["Q02.1", "Q03.1"], ["E39"], "Second parser · separate native link scope and changed styles"),
+    "F46": (["Q02.1", "Q03.1"], ["E41"], "Development renderer · compare activation with cleared cells and pixels"),
+    "F47": (["Q14.1"], ["E42"], "Picker · check paste restoration before an editor can change the mode"),
     "F04": (["Q04.1"], ["E05"], "CLI policy · evaluate each operation per writer"),
+    "F42": (["Q04.1"], ["E37b", "E37c"], "Installed CLI · compare link advice with the bytes on each writer"),
+    "F43": (["Q04.1"], ["E38", "E38b"], "Colour policy · a force request changes encoding without proving capability"),
     "F05": (["Q05.1"], ["E06", "E07"], "Input owners · distinguish reset, unrecognised and silent"),
     "F06": (["Q06.1"], ["E11", "E12"], "Input owners · check attribution before reusing a reply shape"),
+    "F45": (["Q06.1"], ["E40"], "Handoff · a skipped request can still leave bytes in the successor’s line"),
+    "F48": (["Q06.1"], ["E43"], "Installed renderer · inspect incoming keys and post-exit flags separately"),
     "F07": (["Q07.1"], ["E09"], "Version catalogue · verify the installed build separately"),
     "F08": (["Q08.1"], ["E13", "E14"], "Shared panes · evaluate each display and the common input separately"),
+    "F49": (["Q08.1"], ["E44"], "Installed clients · preserve the destination on a mixed audience"),
     "F09": (["Q09.1"], ["E07"], "Text layout · check wrapping and glyphs on the target"),
+    "F50": (["Q13.1"], ["E45"], "Warp · distinguish direct replies from pane state and observed paint"),
+    "F51": (["Q13.1"], ["E46a", "E46b", "E46c", "E46d", "E46e", "E46f", "E46g"],
+            "Composited desktop · verify client coordinates and later replies separately"),
+    "F52": (["Q13.1"], ["E47a", "E47b", "E47c"],
+            "Editor · pair the live guest with the widget and check the actual callback after replacement"),
+    "F53": (["Q13.1"], ["E48b"], "Windows and WSL · check the foreground writer against the visible grid"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
     "F20": (["Q20.1"], ["E15"], "CLI output · check the formatter and the final sink"),
     "F21": (["Q21.1"], ["E16"], "Shell widgets · test the next paste after accept and cancel"),
@@ -43,8 +60,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def trace(index, records, questions, methods, findings, superseded, controls):
-    answered = set()
+def trace(index, records, questions, methods, findings, superseded, controls, studies=()):
+    answered = set(studies)
     for finding, (ids, evidence, use) in index.items():
         if finding not in findings:
             raise ValueError(f"Missing finding {finding}")
@@ -74,7 +91,8 @@ def trace(index, records, questions, methods, findings, superseded, controls):
                 raise ValueError(f"Missing control method for {key}")
             sources = f"Control {key}/{method} · {sources}"
         yield f"{sources} → {' + '.join(ids)} → {finding} → {use}"
-    yield "No retained comparison yet · " + ", ".join(sorted(questions - answered))
+    if missing := questions - answered:
+        yield "No retained comparison yet · " + ", ".join(sorted(missing))
 
 
 def activation(row):
@@ -88,16 +106,24 @@ def activation(row):
     return f"{hits}/5 exact, {other} other"
 
 
-def field_comparison(native, ink):
-    yield from read_native.summary(native)
-    child = ink["child"]
+def field_comparison(native, ink, echo):
+    # [LAW:single-enforcer] Only the comparison sees both the executable and the child
+    # terminal observed by all three studies. Each reader checks its own run.
+    def terminal(run):
+        child = run["child"]
+        return run["gui_sha256"], child["version"], child["grid"], child["term"]
+
+    host = terminal(ink)
     if (native["config"] != ink["config"] or native["recorder_sha256"] != ink["shared_sha256"]
-            or not any(run["gui_sha256"] == ink["gui_sha256"]
-                       and run["child"]["version"] == child["version"]
-                       and run["child"]["grid"] == child["grid"]
-                       and run["child"]["term"] == child["term"] for run in native["runs"])):
+            or not any(terminal(run) == host for run in native["runs"])):
         raise ValueError("Ink and native host controls differ")
+    # [LAW:verifiable-goals] M24.1 changes ECHO while keeping the M23.2 application fixed.
+    controls = ("config", "node", "inputs", "versions", "shared_sha256")
+    if terminal(echo) != host or any(ink[key] != echo[key] for key in controls):
+        raise ValueError("Echo contrast changed host or caller")
+    yield from read_native.summary(native)
     yield from read_ink.summary(ink)
+    yield from read_ink.summary(echo)
 
 
 def report(root):
@@ -105,10 +131,16 @@ def report(root):
     data = {file.stem: json.loads(file.read_text()) for file in files.glob("E*.json")}
     questions = set(re.findall(r"^(?:#{2,3} |\| )(Q\d+\.\d+)", (root / "questions.md").read_text(), re.M))
     procedures = (root / "README.md").read_text() + "\n" + (root / "comparisons.md").read_text()
-    methods = set(re.findall(r"^## .*?(M\d+\.\d+)$", procedures, re.M))
+    methods = set(re.findall(r"^## .*?(M\d+\.\d+[a-z]?)$", procedures, re.M))
     findings = set(re.findall(r"^## (F\d+)$", (root / "findings.md").read_text(), re.M))
     yield "Evidence → question → finding → candidate use"
-    yield from trace(INDEX, data, questions, methods, findings, {}, CONTROLS)
+    for study in STUDIES:
+        if study.question not in questions:
+            raise ValueError(f"Missing question {study.question}")
+        yield study.trace(root / "foundations")
+    yield from trace(INDEX, data, questions, methods, findings, {}, CONTROLS,
+                     (study.question for study in STUDIES))
+    yield "Replay each foundations reader with python3 -I research/foundations/catalogue.py --details"
     yield "\nMeasured backgrounds, OSC 11 reply bytes"
     for key in ("E01", "E02", "E03"):
         run = data[key]
@@ -181,11 +213,7 @@ def report(root):
     yield "\nApplications · final sinks, next input owner and native host"
     yield from read_npm.summary(data["E15"])
     yield from read_fzf.summary(data["E16"])
-    yield from field_comparison(data[CONTROLS["F23"]], data["E18"])
-    ink, echo = data[CONTROLS["F24"]], data["E19"]
-    if any(ink[key] != echo[key] for key in ("gui_sha256", "config", "node", "inputs", "versions", "shared_sha256")):
-        raise ValueError("Echo contrast changed host or caller")
-    yield from read_ink.summary(echo)
+    yield from field_comparison(data[CONTROLS["F23"]], data[CONTROLS["F24"]], data["E19"])
     yield from read_editor.summary(data["E20"], (files / (CONTROLS["F25"] + ".json")).read_bytes())
 
     yield "\nSource only · named entries at the pinned revisions"

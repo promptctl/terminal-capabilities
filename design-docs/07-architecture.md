@@ -1,5 +1,7 @@
 # Preliminary architecture
 
+The [foundational comparisons](11-foundations.md) test this architecture against actual outcomes. Carry the observer, operation, recipient and period of validity with each fact. Keep evidence available before a write distinct from the subsequent observations that can explain its outcome. A browser provider can be the relevant participant even when the process has no terminal.
+
 ## What survives a new API
 
 The project owns a [question register](../research/questions.md), [methods and instruments](../research/README.md), retained records and [findings](../research/findings.md). The boundaries between them allow a new instrument to repeat an old study and a new reader to challenge an old conclusion. We can replace the consumer without changing any of these inputs.
@@ -30,7 +32,7 @@ question revision + method revision
 
 Two callers should get the same explanation from the same evidence. A CLI needs an answer before its first write. A renderer can keep working while better evidence arrives. **Make the result a pure function of a target, observations, the fact catalogue and policy.** A session owns the changing inputs to that function.
 
-These are proposed TypeScript call sites and a narrow contract to exercise the design. There is no package implementation yet. The examples use the same vocabulary as the [policy](06-policy.md) and [probe lifecycle](04-queries.md).
+The examples below use the [0.x package](../README.md). The [field study](10-field-study.md) explains the caller requirements behind them. The wider catalogue and extension design below remains provisional.
 
 ## Start with the calls
 
@@ -45,25 +47,23 @@ const text = link.action.kind === 'use' ? linkedLabel : labelWithUrl
 process.stderr.write(text)
 ```
 
-This direct example assumes a dedicated human destination. For a shared machine sink use the routing check below. Here `linkedLabel` and `labelWithUrl` are already formatted by the caller. `check` performs no terminal I/O, installs no listeners and reads no process globals. Its default intent is automatic human output. The structural descriptor accepts a Node stream. The evaluator snapshots only the relevant properties. For an explicit browser surface, use a host declaration. A caller can inspect `link.reasons` without invoking detection again.
+This direct write assumes a dedicated human destination. Here `linkedLabel` and `labelWithUrl` are already formatted by the caller. The linked form includes a readable destination as well. For a shared machine sink, inspect `link.action.text` and reroute the diagnostic before writing. `check` performs no terminal I/O, installs no listeners and reads no process globals. Its default intent is automatic human output. The structural descriptor accepts a Node stream. The evaluator snapshots only the relevant properties. For an explicit browser surface, use a host declaration. A caller can inspect `link.reasons` without invoking detection again.
 
 ### A diagnostic routed through a logger
 
-A caller handing the same message to a formatter needs to describe that step. [E15](../research/findings.md#f20) found a logger that preserves the URL as text while escaping OSC 8. A different destination can also share a pipe with a machine report. Make these facts optional for direct writes. For a known shared machine destination, the caller needs a distinct action before considering any text fallback.
+[E15](../research/findings.md#f20) found a logger that preserves the URL as text while escaping OSC 8. The same diagnostic can also share a pipe with a machine report. The caller knows how the launcher connects its writers and which formatter handles the message.
 
 ```ts
-const advice = check('hyperlink', {
+const {action} = check('hyperlink', {
   output: host.diagnostics,
   env: host.env,
-  delivery: {
-    machineSink: host.reportOverlap,
-    formatter: {hyperlink: 'escapes', source: 'logger integration test'}
-  }
+  overlap: host.reportOverlap, // 'machine', 'separate' or 'unknown'
+  formatter: {hyperlink: 'escape'}
 })
-switch (advice.action.kind) {
-  case 'reroute': host.includeInReport(labelWithUrl); break
-  case 'fallback': host.log(labelWithUrl); break
-  case 'use': host.log(linkedLabel); break
+if (action.text === 'reroute') {
+  host.includeInReport(labelWithUrl)
+} else {
+  host.log(action.kind === 'use' ? linkedLabel : labelWithUrl)
 }
 ```
 
@@ -71,46 +71,40 @@ The host supplies known overlap and decides how to include a diagnostic in its s
 
 ### An interactive renderer behind two layers
 
+The input owner creates one `createCoordinator(host)` for the continuing input stream. The renderer borrows that coordinator. Its first frame can finish before any exchange begins.
+
 ```ts
 import { createSession } from 'terminal-capabilities'
 
-// [LAW:no-ambient-temporal-coupling] This connection belongs to one live input owner.
 const session = createSession({
   output: host.output,
   env: host.env,
-  connection: host.connection,
-  path: [
-    {kind: 'tmux', passthrough: 'off'},
-    {kind: 'screen'},
-    {kind: 'display', product: 'kitty'}
-  ]
-})
+  scope: host.scope,
+  path: {
+    hops: [{kind: 'layer', handles: {hyperlink: 'native'}}, {kind: 'unknown'}],
+    end: 'display'
+  }
+}, host.coordinator)
 
+const mode = {kind: 'mode', mode: 2004} as const
 try {
   const first = session.snapshot()
-  host.render(first.check('hyperlink'), first.check('paste.mode'))
-  // The first frame can close without waiting for the following request.
-
-  const update = await session.probe(['identity', 'paste.mode'], {
-    timeoutMs: 200, signal: host.signal
-  })
-  host.report(update.outcomes)
-  const next = update.snapshot
-  const choice = next.check('hyperlink').action
-  if (choice.kind === 'use') {
-    host.writeLink(choice.encoding, choice.route)
-  } else {
-    host.writePlainUrl()
-  }
-  host.render(next.check('hyperlink'), next.check('paste.mode'))
+  host.render(first.check('hyperlink'), first.read(mode))
+  const results = await Promise.all([
+    session.probe({kind: 'version'}, {signal: host.signal}),
+    session.probe(mode, {signal: host.signal})
+  ])
+  for (const result of results) host.report(result.outcome)
+  const next = session.snapshot()
+  host.render(next.check('hyperlink'), next.read(mode))
 } finally {
   session.close()
 }
 ```
 
-The caller supplied the order because it knows the topology. The queries target the adjacent pane. An XTVERSION reply identifying tmux and a 2004 reset report refine pane knowledge. They do not prove OSC 8 survives Screen. With the evidence above, the renderer falls back. Disabling opaque passthrough alone does not disprove a native tmux route. A confirmed native route for each hop could change the result without changing the renderer. The renderer owns enabling paste and undoing it.
+In the [nested renderer test](../test/session.test.mjs) the first frame used a plain URL. Hop 0 then identified tmux 3.8a and reported mode 2004 reset. The second hop remained unknown, so the display link still lacked a confirmed route. The renderer owns enabling paste and undoing it.
 
-The snapshot is immutable. A CLI can discard it immediately. A framework can subscribe through its own loop, share a session with another library, or pass a snapshot into a pure render pass. A server creates a separate session per remote terminal client. For an application that already parses terminal replies, an adapter supplies the same scoped observations without a second parser or listener on stdin.
+The snapshot is immutable. A CLI can discard it immediately. A framework can keep the original view through a render pass. A host that already parses replies can inject observations attributed to this attachment without another listener. [B5](../research/implementation/B5.md) tests which replies the session can apply after a handoff.
 
 ## Boundaries and data flow
 
@@ -137,7 +131,8 @@ The snapshot is immutable. A CLI can discard it immediately. A framework can sub
 | Catalogue | Operation and encoding definitions, predicate data, sources, version parsers, query vocabulary and known exceptions. | Process state, I/O and user preferences |
 | Evaluator | Match observations to facts, compose paths and expose alternatives, contradictions and missing prerequisites. | Timers, lifecycle, producing output strings |
 | Policy | Reconcile input intent and failure cost, choose a usable candidate or fallback, name the deciding rule. | Reading environment or probing a second time |
-| Session | Own target generation, request ledger, subscriptions, deadlines and immutable snapshots. Coordinate the caller-provided connection. | Owning OS raw mode, assuming stdin, interactive rendering |
+| Session | Own target generation, scoped readings, invalidation and immutable snapshots. | Physical input ownership and OS raw mode |
+| Coordinator | Share exchanges, enforce individual deadlines and retain unresolved reply shapes across owners. | Interactive rendering and host scheduling policy |
 | Development tools | Generate effect bytes, apply and restore state, record transcripts and inspect outcomes in disposable fixtures. | Runtime imports by the package |
 
 The dependency direction is inward. Adapters and the coordinator use the evaluator. The evaluator never calls an adapter to fill a gap. A plan describes the missing observations. The caller decides whether to execute it. A newly arrived reply produces a new snapshot and a new evaluation. No hidden retry loop.
@@ -146,89 +141,20 @@ The dependency direction is inward. Adapters and the coordinator use the evaluat
 
 A finding has a **subject** (target, generation, hop or client), a **claim** (operation, encoding and property), and **evidence** (source and observation). Facts about a name, a supported operation, its current mode and the observed effect are different claims. This prevents a device name from winning a vote against a direct mode result.
 
-The following small declaration tests the two calls above. It intentionally shows just two operations and the query surface they require. Product facts and custom transports can grow without a boolean per feature. Public names are provisional.
+The [exported types](../src/index.ts) define the current contract. The [earlier design](https://github.com/promptctl/terminal-capabilities/blob/0620b05dee5efc16f881b160009d8c42885ffd58/design-docs/07-architecture.md) is the proposal tested in [F26](../research/foundations/model/study.md#f26).
 
-```ts
-type Operation = 'hyperlink' | 'paste.mode'
-type Query = 'identity' | 'paste.mode'
-type Reason = {readonly rule: string; readonly evidence: readonly [string, ...string[]]}
-type Reasons = readonly [Reason, ...Reason[]]
-type Step =
-  | {kind: 'native'; at: number}
-  | {kind: 'translate'; at: number; into: string}
-  | {kind: 'wrap'; at: number; format: 'tmux' | 'screen'}
-type Route = readonly [Step, ...Step[]]
-
-// [LAW:types-are-the-program] Only a usable candidate carries a usable route.
-type Fallback = {kind: 'fallback'; cause: 'intent' | 'unavailable' | 'uncertain' | 'blocked'}
-type Assessment<E extends string> =
-  | {support: 'supported'; action: {kind: 'use'; encoding: E; route: Route} | Fallback}
-  | {support: 'unknown'; action: {kind: 'use'; encoding: E; route: Route; forced: true} | Fallback}
-  | {support: 'conflict' | 'unsupported'; action: Fallback}
-type LinkAdvice =
-  | Assessment<'osc8'>
-  | {support: 'supported' | 'unknown' | 'conflict' | 'unsupported'
-     action: {kind: 'reroute'; cause: 'shared-machine-sink'}}
-type Advice<K extends Operation> = Readonly<{operation: K; reasons: Reasons} &
-  (K extends 'paste.mode'
-    ? Assessment<'dec2004'> & {mode: 'set' | 'reset' | 'permanent-set' | 'permanent-reset' | 'unknown'}
-    : LinkAdvice)>
-
-// [LAW:types-are-the-program] Destination overlap and formatter behaviour can vary independently.
-type Delivery = {
-  machineSink: 'shared' | 'separate' | 'unknown'
-  formatter?: {hyperlink: 'preserves' | 'escapes' | 'unknown'; source: string}
-}
-type Target = {
-  delivery?: Delivery
-  output: {readonly isTTY?: boolean}
-  env: Readonly<Record<string, string | undefined>>
-  intent?: {kind: 'machine'} | {kind: 'human'; links: 'auto' | 'always' | 'never'}
-  path?: readonly Hop[]
-  declarations?: readonly {operation: Operation; at: number; supported: boolean; source: string}[]
-}
-type Hop =
-  | {kind: 'tmux'; passthrough: 'on' | 'off' | 'all' | 'unknown'}
-  | {kind: 'screen'}
-  | {kind: 'display'; product: string}
-type Snapshot = {
-  readonly generation: number
-  check<K extends Operation>(operation: K): Advice<K>
-}
-type Outcome =
-  | {query: Query; kind: 'reply'; evidenceId: string}
-  | {query: Query; kind: 'skipped' | 'timeout' | 'cancelled' | 'failed'; reason: string}
-
-// [LAW:single-enforcer] One owner offers complete frames and retains unclaimed input.
-type Connection = {
-  claim(accept: (frame: Uint8Array) => boolean): () => void
-  // [LAW:single-enforcer] The session records possible delivery when it arms the matcher.
-  sendIfReady(bytes: Uint8Array, signal: AbortSignal, arm: () => boolean): Promise<
-    | {kind: 'sent'}
-    | {kind: 'skipped'; reason: string}
-    | {kind: 'failed'; reason: string}>
-  now(): number
-  schedule(deadline: number, expire: () => void): () => void
-}
-type Session = {
-  snapshot(): Snapshot
-  probe(queries: readonly Query[], options: {timeoutMs: number; signal: AbortSignal}):
-    Promise<{snapshot: Snapshot; outcomes: readonly Outcome[]}>
-  close(): void
-}
-declare function check<K extends Operation>(operation: K, target: Target): Advice<K>
-declare function createSession(target: Target & {connection: Connection}): Session
-```
-
-The sketch leaves runtime invariants to the boundary parser. Reject an unusable route, a stale generation, a mode report for the wrong subject or a display placed before a layer. A declaration's `at` indexes the supplied application-to-display path starting at zero. Preserve partially known paths with explicit unknown spans. In the full model use operation-specific payloads for grids, colours and bitmasks. Expose candidate-level evidence and a lookup for the reason IDs in the detailed view. A compact convenience result should carry the deciding reasons even without that lookup.
+* [`Target`](../src/evidence.ts) separates writer role, sink overlap and formatter behaviour. A shared machine destination and an escaped link can occur independently.
+* [`LinkAdvice`](../src/links.ts) carries a route only for a usable encoding. Inspect the fallback text policy before emitting a plain URL. `reroute` means even plain text could corrupt the recipient’s data.
+* [`ProbeResult`](../src/coordinator.ts) distinguishes a reply from a skipped, failed, cancelled or expired request. A matching frame can still have uncertain origin. Inspect `possibleLateReply` across handoff.
+* [`SessionSnapshot`](../src/session.ts) separates a responder’s mode reading from advice about display support. Hop zero is adjacent to the application. A reading at one hop cannot establish the state of a later one.
 
 **Connection contract.** The host offers only complete candidate control frames, outside paste, in order. False leaves the frame with the host. The returned function unregisters the claim. A byte-stream adapter implements the same contract with a bounded incremental framer. The host controls raw mode, flushing and restoration. It can provide a dedicated interactive pair even when both application data streams are pipes, as in [F21](../research/findings.md#f21).
 
-**Dispatch.** Register interest first. A queued claim stays inactive until the host starts the write. The host checks current ownership and [readiness](04-queries.md#when-the-owner-can-send) at dispatch, including queued writes. It calls `arm` synchronously at that boundary so a reply during the write can match. If the request has expired or lost its owner, `arm` returns false and the host must skip the write.
+**Dispatch.** Register interest first. A queued claim stays inactive until the host starts the write. The host checks current ownership and [readiness](04-queries.md#when-the-owner-can-send) at dispatch, including queued writes. It calls `begin` synchronously at that boundary so a reply during the write can match. If the request has expired or lost its owner, `begin` returns false and the host must skip the write.
 
-**Delivery and handoff.** The session records possible delivery as soon as it grants permission to write. A skip is valid only before that grant. A contradictory skip or a failure after it leaves the reply shape unresolved unless the answer already arrived. This also covers a writer that outlives cancellation. Releasing the last subscriber removes its callbacks while the connection owner preserves unresolved history through reuse. Keep cleanup writes on the interactive endpoint. The [Ink observations](../research/findings.md#f23) make other writers independently testable.
+**Delivery and handoff.** The coordinator records possible delivery as soon as it grants permission to write. A skip is valid only before that grant. A contradictory skip or a failure after it leaves the reply shape unresolved unless the answer already arrived. This also covers a writer that outlives cancellation. Releasing the last subscriber removes its callbacks while the connection owner preserves unresolved history through reuse. Keep cleanup writes on the interactive endpoint. The [Ink observations](../research/findings.md#f23) make other writers independently testable.
 
-**Deadlines.** `now` is monotonic. The production scheduler must also provide cancellable timers for deterministic tests. The session must be able to settle on deadline even when a writer never resolves. Report partial delivery and retire the affected exchange.
+**Deadlines.** `now` is monotonic. The production scheduler must also provide cancellable timers for deterministic tests. The coordinator can expire a subscriber even when a queued writer never reports completion. Report partial delivery and retire the affected exchange.
 
 ## How facts and rules work
 
@@ -263,4 +189,4 @@ Use stable operation keys independent of encodings. A notification might have se
 | Separate passive and active detectors | Each can be implemented independently | Produces two precedence systems and no reliable way to explain why a later answer changed. |
 | An all-in-one terminal driver | Can fully control reads, writes and cleanup | Competes with existing event loops, complicates browser adoption and ties detection to rendering. |
 
-The highest-risk assumption is that a shared frame-claim contract fits both a renderer with its own parser and a byte-stream host. Prototype both before expanding the query vocabulary. If a host cannot preserve unclaimed input, keep passive evaluation and accept externally collected observations instead.
+The [two host adapters](../test/probe-host.mjs) exercise the frame-claim contract for a renderer with its own parser and a byte-stream host. The [installed renderer](../research/implementation/B7.md) checks the effect on the next reader. If a host cannot preserve unclaimed input, keep passive evaluation and accept externally collected observations instead.

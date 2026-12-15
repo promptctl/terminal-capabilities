@@ -56,12 +56,14 @@ The first native study made us change callers. We asked whether an event-loop fr
 
 The path through the application, the initial terminal state and the timing of the write belong in the comparison. A table indexed by emulator and version alone would give the same advice to the two Crossterm calls and to both echo conditions.
 
-## What to test next
+## What later studies established
 
-| Remaining uncertainty | Comparison that would change the design |
+The [evidence model](../research/foundations/model/study.md) reused all six observations. It separates facts available before a write from outcomes only the recipient could observe afterward.
+
+| Field question | Later check and remaining limit |
 | --- | --- |
-| Can a host provide the missing facts without duplicating detection? | Port one direct diagnostic and one logger into the [CLI trial](09-backlog.md). Count retained special cases. If a caller still names terminals to decide what the logger preserves, the model is missing a boundary. |
-| Does a complete widget on a shared PTY recover as ZLE did in isolation? | Follow [Q17.1](../research/questions.md) through a real shell widget, normal delivery and an actual silent responder. Compare the next edited line after acceptance and interruption. |
-| Can a real renderer offer a safe write without delaying paint? | Use [Q06.1](../research/questions.md) with independent observation of first visible content, physical modified keys and the framework's dispatch log. Compare the same flow on another native engine, Windows console paths, WSL and a remote connection before estimating budget or prevalence. |
+| Can the host describe the route without duplicating detection? | The [installed writer](../research/implementation/A4.md) and [colour policy](../research/implementation/A5.md) check delivery, intent and the split npm streams. A [CLI adoption trial](09-backlog.md#acceptance-checks-from-the-field-study) still needs to count special cases in a real integration and parse the final merged report. |
+| Does a complete widget recover as the fresh editor did? | In the [shared ZLE widget](../research/foundations/widget/study.md), the resumed editor accepted a different line when the mode reply was withheld after selection, cancellation and interruption. The [picker comparison](../research/findings.md#f47) observes state before the editor can change it. A withheld reply is an intervention. |
+| Can a renderer send safely during startup and handoff? | [F36](../research/foundations/input/study.md#f36) checks stale replies in an interactive caller. [F45](../research/findings.md#f45) tests replies after restoring echo. [F48](../research/findings.md#f48) follows a delayed response into the successor. Keep first visible paint, physical keys and the dispatch log separate when comparing hosts. These trials cannot establish a general timeout. |
 
-The studies used macOS arm64, private PTYs and controlled input. fzf used a real xterm.js engine in headless Chrome. A zsh editor inherited replayed display history on a fresh PTY. The native trials used actual WezTerm GUI processes with explicit keyboard support, a minimal Rust caller and a minimal React app. We have no user telemetry or usability interviews. The [design changes](07-architecture.md) are proposals for adoption trials. No application here depended on a released version of this project.
+The six original studies used macOS arm64, private PTYs and controlled input. fzf used a real xterm.js engine in headless Chrome. A zsh editor inherited replayed display history on a fresh PTY. The native trials used actual WezTerm GUI processes with explicit keyboard support, a minimal Rust caller and a minimal React app. We have no user telemetry or usability interviews. The [architecture examples](07-architecture.md) now show the 0.x contract. The six original comparisons ran independently of this package.

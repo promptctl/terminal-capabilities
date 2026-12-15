@@ -1,5 +1,7 @@
 # How to establish that a capability works
 
+[Sixteen foundational studies](../research/foundations/README.md) exercise these boundaries. Check a handler again after replacing the row in place, compare a clean first-frame baseline at the same cells, and follow late input beyond the first owner. A failed control excludes its own contrast. A changed result under intact controls is a finding.
+
 The [research process](../research/README.md) applies even when there is no proposed library behaviour to test. Review the question, method, instrument and inference independently. The [retained studies](../research/findings.md) include both failed controls and scoped results. This chapter explains how to choose an independent observation and how to use findings to evaluate a library.
 
 The test oracle for a detection rule must come from outside that rule. A screenshot can show an underline and cannot prove that the previous keyboard mode was restored. A transcript can prove a reply arrived and cannot prove an OS showed a notification. Choose the observation that would disprove the claim.
@@ -44,7 +46,7 @@ For an application claim, run the [field comparison procedure](../research/READM
 | A reply is timely | Log the frame schedule, time in the library, independent close, raw reply and subsequent input on a named host | [F22](../research/findings.md#f22) |
 | The framework consumed its reply safely | Compare requested and applied modes, key events, echo samples, printable PTY output and cleanup on every writer | [F23](../research/findings.md#f23) and [F24](../research/findings.md#f24) |
 
-The records cover these paths once per condition. Use independent visual observation for paint, native key generation for encoding, and a full shell widget to check whether the isolated ZLE result holds in a shared session. The studies do not supply latency percentiles.
+The records cover these paths once per condition. Use independent visual observation for paint and native key generation for encoding. The [subsequent shared widget comparison](../research/foundations/widget/study.md) tests whether the isolated ZLE result survives a return to a running editor. The studies do not supply latency percentiles.
 
 ## Coverage plan
 
@@ -62,7 +64,16 @@ Run a short control suite on every target in [the platform study](03-paths-and-v
 | 2 | Direct xterm.js with a registered handler vs a remote PTY in the listed editor and browser hosts | Engine version, handler invocation, resize propagation, permissions and absence of Node globals |
 | 3 | Images, notifications, badges, shell marks and clipboard in disposable environments | User-visible result, geometry, denial, action delivery, no duplicated events or persistent changes |
 
-**What was actually checked.** [Local results](02-experiments.md) cover split output, variable conflicts, headless state and cursor behaviour, two private multiplexers in both orders and four output captures. [Controlled handoffs](../research/findings.md#f06) cover direct and same-host SSH delivery with a scripted responder, plus parser emission during an update. [Shared tmux clients](../research/findings.md#f08) cover per-client cell effects, gate changes and queued or delayed input on real PTYs. [Source comparisons](03-paths-and-versions.md) establish three release boundaries. The two [API examples](07-architecture.md) type-check against the proposed declarations using TypeScript 7.0.2, Node 20 types, strict checking, exact optional properties and unchecked index checks. The type check also rejected a route for unsupported use and a paste encoding for a hyperlink. These were declaration tests. No production package, native Windows/WSL run, remote SSH latency measurements, Zellij run or visual host certification is implied.
+**Earlier evidence.** [Local results](02-experiments.md) cover split output, variable conflicts, headless state and cursor behaviour, two private multiplexers in both orders and four output captures. [Controlled handoffs](../research/findings.md#f06) cover direct and same-host SSH delivery with a scripted responder, plus parser emission during an update. [Shared tmux clients](../research/findings.md#f08) cover per-client cell effects, gate changes and queued or delayed input on real PTYs. [Source comparisons](03-paths-and-versions.md) establish three release boundaries. The two [API examples](07-architecture.md) type-check against the proposed declarations using TypeScript 7.0.2, Node 20 types, strict checking, exact optional properties and unchecked index checks. The type check also rejected a route for unsupported use and a paste encoding for a hyperlink. These were declaration tests.
+
+**Foundational comparisons.** [The study index](../research/foundations/README.md) adds native applications, Linux kernel and GUI controls, Windows and WSL observations, browser and PTY products, Zellij, and visible effects. For example, [the native link test](../research/foundations/macos/study.md#f27) detected an adjacent activation after calibrating the exact click coordinates. [The installed version comparison](../research/foundations/builds/study.md) checked which cells stored the target separately. A new implementation can use both controls. The SSH paths were local. Remote latency distributions and applicability to other builds remain unmeasured.
+
+## What the installed application changed in the procedure
+
+* Inspect a successor’s raw line and echo separately. [Two late replies](../research/findings.md#f45) survived a renderer change even when both new requests were refused.
+* Verify a cleared patch and the callback at the old position. Repeat after pointer travel across a different row. [The first cleared grid](../research/findings.md#f46) still activated the old link.
+* Observe the next paste before handing control to an editor that can enable the mode. Compare that with the accepted line after the editor resumes. [The kernel settings](../research/findings.md#f47) matched even on a failed restore.
+* Sample state at process launch, application entry, owner change, runtime exit and fixture cleanup. [The PTY pilot](../research/findings.md#f48) observed settings changing again at exit. Check actual receiver effects on a pipe and capture each attached client’s bytes [separately](../research/findings.md#f49).
 
 ## Maintenance and performance
 

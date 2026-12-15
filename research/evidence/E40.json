@@ -1,0 +1,107 @@
+{
+  "question": "Q06.1",
+  "method": "M06.2",
+  "utc": "2026-12-15T10:12:07.547862+00:00",
+  "node": "v26.15.0",
+  "package": "0.11.0",
+  "sha256": "ea8b503f1db59414e11b4a7597237d4688c0bfdcd9a27e7e4775591e647e8db8",
+  "recorder_sha256": "c8ded28225a3ca7392a9ac90404375ecd7cd0dc70d7efa15858935a84efb3904",
+  "child_sha256": "4001cdfe74c8295c9c0d8e6a26dbcb3f5b2275b819232745d587aad6a1fdef58",
+  "platform": "darwin",
+  "platform_release": "27.3.0",
+  "trials": [
+    {
+      "echo": true,
+      "replies": true,
+      "queries": "1b5b3f751b5b63",
+      "stimulus": "1b5b3f30751b5b3f313b32634e4558540a",
+      "master": "5e5b5b3f30755e5b5b3f313b32634e4558540d0a",
+      "pending_mask": 536870912,
+      "lflag_before": 1483,
+      "lflag_raw": 65,
+      "echo_mask": 8,
+      "canonical_mask": 256,
+      "lflag_handoff": 536872395,
+      "rows": 24,
+      "cols": 80,
+      "child": {
+        "timedOut": [
+          "keyboard",
+          "attributes"
+        ],
+        "skipped": [
+          "keyboard",
+          "attributes"
+        ],
+        "claimed": false,
+        "paired": true,
+        "elapsedMs": 40.340832999999996,
+        "line": "1b5b3f30751b5b3f313b32634e4558540a"
+      },
+      "termios_restored": true,
+      "lflag_after": 536872395
+    },
+    {
+      "echo": false,
+      "replies": true,
+      "queries": "1b5b3f751b5b63",
+      "stimulus": "1b5b3f30751b5b3f313b32634e4558540a",
+      "master": "",
+      "pending_mask": 536870912,
+      "lflag_before": 1483,
+      "lflag_raw": 65,
+      "echo_mask": 8,
+      "canonical_mask": 256,
+      "lflag_handoff": 536872387,
+      "rows": 24,
+      "cols": 80,
+      "child": {
+        "timedOut": [
+          "keyboard",
+          "attributes"
+        ],
+        "skipped": [
+          "keyboard",
+          "attributes"
+        ],
+        "claimed": false,
+        "paired": true,
+        "elapsedMs": 41.580584,
+        "line": "1b5b3f30751b5b3f313b32634e4558540a"
+      },
+      "termios_restored": true,
+      "lflag_after": 536872395
+    },
+    {
+      "echo": true,
+      "replies": false,
+      "queries": "1b5b3f751b5b63",
+      "stimulus": "4e4558540a",
+      "master": "4e4558540d0a",
+      "pending_mask": 536870912,
+      "lflag_before": 1483,
+      "lflag_raw": 65,
+      "echo_mask": 8,
+      "canonical_mask": 256,
+      "lflag_handoff": 536872395,
+      "rows": 24,
+      "cols": 80,
+      "child": {
+        "timedOut": [
+          "keyboard",
+          "attributes"
+        ],
+        "skipped": [
+          "keyboard",
+          "attributes"
+        ],
+        "claimed": false,
+        "paired": true,
+        "elapsedMs": 41.79691699999999,
+        "line": "4e4558540a"
+      },
+      "termios_restored": true,
+      "lflag_after": 536872395
+    }
+  ]
+}

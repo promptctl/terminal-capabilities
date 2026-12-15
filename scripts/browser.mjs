@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright-core'
+
+async function load(guarded) {
+  if ('process' in globalThis) throw new Error('Expected a browser without process')
+  const hits = []
+  const original = new Map()
+  const keys = ['process', 'navigator', 'console', 'Deno', 'Bun', 'setTimeout', 'setInterval',
+    'requestAnimationFrame', 'addEventListener', 'queueMicrotask', 'fetch', 'localStorage', 'performance']
+  try {
+    if (guarded) {
+      for (const key of keys) {
+        const descriptor = Object.getOwnPropertyDescriptor(globalThis, key)
+        // [LAW:no-silent-failure] A changed host descriptor must fail the control.
+        if (descriptor && !descriptor.configurable) throw new Error('Cannot instrument ' + key)
+        original.set(key, descriptor)
+        Object.defineProperty(globalThis, key, {configurable: true,
+          get() { hits.push('read ' + key) }, set() { hits.push('write ' + key) }})
+      }
+      for (const key of keys) {
+        void globalThis[key]
+        globalThis[key] = null
+        if (hits.shift() !== 'read ' + key || hits.shift() !== 'write ' + key) {
+          throw new Error('Missing observation for ' + key)
+        }
+      }
+    }
+    const {check, snapshot, createFramer, matchReply, createCoordinator} = await import('/index.js')
+    let accepted = 0
+    const unclaimed = []
+    const input = createFramer(frame => {
+      if (matchReply({kind: 'keyboard'}, frame).kind !== 'matched') return false
+      ++accepted
+      return true
+    }, bytes => unclaimed.push(...bytes))
+    input.feed(Uint8Array.of(65, 27, 91, 63))
+    input.feed(Uint8Array.of(48, 117, 66))
+    if (accepted !== 1 || unclaimed.join() !== '65,66') throw Error('Browser reply routing')
+    let offerFrame, timers = 0
+    const coordinator = createCoordinator({
+      now: () => 1,
+      schedule() { timers++; return () => timers-- },
+      inspect: () => ({paired: true, owned: true, paste: false, frameOpen: false, echo: false,
+        buffered: 'empty', history: 'ordered'}),
+      claim(accept) { offerFrame = accept; return () => { offerFrame = undefined } },
+      write(_query, begin, report) {
+        if (begin()) {
+          offerFrame(Uint8Array.of(27, 91, 63, 48, 117))
+          report('sent')
+        }
+        return () => {}
+      }
+    })
+    const reply = await coordinator.probe({kind: 'keyboard'})
+    if (reply.kind !== 'reply' || reply.reply.flags !== 0 || timers || offerFrame) throw Error('Inline reply')
+    const scope = {target: 'widget', recipient: 'display', generation: 0}
+    const result = check('hyperlink', {output: {kind: 'browser'}, scope, observations: [
+      {scope, operation: 'hyperlink', when: 'before', source: 'widget', kind: 'support', value: true}
+    ]})
+    if (result.action.kind !== 'use' || result.action.text !== 'include-url') throw Error('Browser advice')
+    const claim = {scope, operation: 'hyperlink', when: 'before', source: 'widget', kind: 'support', value: false}
+    const view = snapshot({output: {kind: 'browser'}, scope, observations: [claim], env: {TMUX: 'private-marker'}})
+    const report = view.correct(0, {...claim, value: true}).explain('hyperlink')
+    if (report.original.support !== 'unsupported' || report.advice.support !== 'supported' ||
+        JSON.stringify(report).includes('private-marker')) throw Error('Browser trace')
+    return hits
+  } finally {
+    for (const [key, descriptor] of original) {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor)
+      else delete globalThis[key]
+    }
+  }
+}
+
+export async function browserCheck(modules) {
+  const browser = await chromium.launch({channel: 'chrome', headless: true})
+  try {
+    for (const guarded of [false, true]) {
+      const page = await browser.newPage()
+      await page.route('**/*', route => {
+        const url = new URL(route.request().url())
+        if (url.origin !== 'https://fixture.invalid') return route.abort()
+        if (url.pathname === '/') return route.fulfill({contentType: 'text/html', body: '<!doctype html>'})
+        const body = modules.get(url.pathname.slice(1))
+        return body ? route.fulfill({contentType: 'text/javascript', body}) : route.abort()
+      })
+      await page.goto('https://fixture.invalid/')
+      assert.deepEqual(await page.evaluate(load, guarded), [])
+      await page.close()
+    }
+    return browser.version()
+  } finally {
+    await browser.close()
+  }
+}

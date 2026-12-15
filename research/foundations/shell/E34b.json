@@ -1,0 +1,694 @@
+{
+  "question": "Q15.1",
+  "method": "M15.1c",
+  "utc": "2026-12-15T01:01:06.583844+00:00",
+  "recorder_sha256": "3b2402b6e8c1d79177d3e0e5aa594deeb507a9d025e937ad85212b1f853cd4b6",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.13.15",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "none-pane": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+        "module": "3c0ba1e9b97f23b0585e131678a5aafd13e74f69bfc74015937a3fe7f6879277",
+        "description": "75a5836628e596ab1c236aeff22a298558ed50e2301248f30b8e236e8e52aabd",
+        "stages": [
+          {
+            "command": "",
+            "status": [
+              0
+            ],
+            "ms": 504,
+            "shell": [],
+            "host": [],
+            "screen": {
+              "markers": [],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": ""
+          },
+          {
+            "command": "good",
+            "status": [
+              0,
+              0
+            ],
+            "ms": 859,
+            "shell": [],
+            "host": [],
+            "screen": {
+              "markers": [
+                "ALPHA10",
+                "ALPHA11",
+                "ALPHA12",
+                "ALPHA13",
+                "ALPHA14",
+                "ALPHA15",
+                "ALPHA16",
+                "ALPHA17",
+                "ALPHA18",
+                "ALPHA19",
+                "ALPHA20",
+                "ALPHA21",
+                "ALPHA22",
+                "ALPHA23",
+                "ALPHA24",
+                "ALPHA25",
+                "ALPHA26",
+                "ALPHA27",
+                "ALPHA28",
+                "ALPHA29",
+                "ALPHA30",
+                "ALPHA31",
+                "ALPHA32"
+              ],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": "",
+            "selected": {
+              "markers": [],
+              "prompt": 0,
+              "other": []
+            }
+          },
+          {
+            "command": "bad",
+            "status": [
+              0,
+              0,
+              7
+            ],
+            "ms": 1227,
+            "shell": [],
+            "host": [],
+            "screen": {
+              "markers": [
+                "BETA10",
+                "BETA11",
+                "BETA12",
+                "BETA13",
+                "BETA14",
+                "BETA15",
+                "BETA16",
+                "BETA17",
+                "BETA18",
+                "BETA19",
+                "BETA20",
+                "BETA21",
+                "BETA22",
+                "BETA23",
+                "BETA24",
+                "BETA25",
+                "BETA26",
+                "BETA27",
+                "BETA28",
+                "BETA29",
+                "BETA30",
+                "BETA31",
+                "BETA32"
+              ],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": "",
+            "selected": {
+              "markers": [],
+              "prompt": 0,
+              "other": []
+            }
+          }
+        ],
+        "navigation": [
+          {
+            "line": "STUDY>",
+            "offset": "0"
+          },
+          {
+            "line": "STUDY>",
+            "offset": "0"
+          },
+          {
+            "line": "STUDY>",
+            "offset": "0"
+          }
+        ],
+        "exit": 0,
+        "session_absent": true,
+        "restored": true
+      },
+      "removed": true
+    },
+    "explicit-pane": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+        "module": "3c0ba1e9b97f23b0585e131678a5aafd13e74f69bfc74015937a3fe7f6879277",
+        "description": "75a5836628e596ab1c236aeff22a298558ed50e2301248f30b8e236e8e52aabd",
+        "stages": [
+          {
+            "command": "",
+            "status": [
+              0
+            ],
+            "ms": 505,
+            "shell": [
+              "A"
+            ],
+            "host": [],
+            "screen": {
+              "markers": [],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": ""
+          },
+          {
+            "command": "good",
+            "status": [
+              0,
+              0
+            ],
+            "ms": 863,
+            "shell": [
+              "A",
+              "C",
+              "D;0",
+              "A"
+            ],
+            "host": [],
+            "screen": {
+              "markers": [
+                "ALPHA10",
+                "ALPHA11",
+                "ALPHA12",
+                "ALPHA13",
+                "ALPHA14",
+                "ALPHA15",
+                "ALPHA16",
+                "ALPHA17",
+                "ALPHA18",
+                "ALPHA19",
+                "ALPHA20",
+                "ALPHA21",
+                "ALPHA22",
+                "ALPHA23",
+                "ALPHA24",
+                "ALPHA25",
+                "ALPHA26",
+                "ALPHA27",
+                "ALPHA28",
+                "ALPHA29",
+                "ALPHA30",
+                "ALPHA31",
+                "ALPHA32"
+              ],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": "0",
+            "selected": {
+              "markers": [],
+              "prompt": 0,
+              "other": []
+            }
+          },
+          {
+            "command": "bad",
+            "status": [
+              0,
+              0,
+              7
+            ],
+            "ms": 1233,
+            "shell": [
+              "A",
+              "C",
+              "D;0",
+              "A",
+              "C",
+              "D;7",
+              "A"
+            ],
+            "host": [],
+            "screen": {
+              "markers": [
+                "BETA10",
+                "BETA11",
+                "BETA12",
+                "BETA13",
+                "BETA14",
+                "BETA15",
+                "BETA16",
+                "BETA17",
+                "BETA18",
+                "BETA19",
+                "BETA20",
+                "BETA21",
+                "BETA22",
+                "BETA23",
+                "BETA24",
+                "BETA25",
+                "BETA26",
+                "BETA27",
+                "BETA28",
+                "BETA29",
+                "BETA30",
+                "BETA31",
+                "BETA32"
+              ],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": "7",
+            "selected": {
+              "markers": [],
+              "prompt": 0,
+              "other": []
+            }
+          }
+        ],
+        "navigation": [
+          {
+            "line": "STUDY>",
+            "offset": "0"
+          },
+          {
+            "line": "STUDY>",
+            "offset": "0"
+          },
+          {
+            "line": "STUDY>",
+            "offset": "0"
+          }
+        ],
+        "exit": 0,
+        "session_absent": true,
+        "restored": true
+      },
+      "removed": true
+    },
+    "host-pane": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+        "module": "3c0ba1e9b97f23b0585e131678a5aafd13e74f69bfc74015937a3fe7f6879277",
+        "description": "75a5836628e596ab1c236aeff22a298558ed50e2301248f30b8e236e8e52aabd",
+        "stages": [
+          {
+            "command": "",
+            "status": [
+              0
+            ],
+            "ms": 507,
+            "shell": [
+              "A"
+            ],
+            "host": [],
+            "screen": {
+              "markers": [],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": ""
+          },
+          {
+            "command": "good",
+            "status": [
+              0,
+              0
+            ],
+            "ms": 861,
+            "shell": [
+              "A",
+              "C;cmdline=good",
+              "D;0",
+              "A"
+            ],
+            "host": [],
+            "screen": {
+              "markers": [
+                "ALPHA10",
+                "ALPHA11",
+                "ALPHA12",
+                "ALPHA13",
+                "ALPHA14",
+                "ALPHA15",
+                "ALPHA16",
+                "ALPHA17",
+                "ALPHA18",
+                "ALPHA19",
+                "ALPHA20",
+                "ALPHA21",
+                "ALPHA22",
+                "ALPHA23",
+                "ALPHA24",
+                "ALPHA25",
+                "ALPHA26",
+                "ALPHA27",
+                "ALPHA28",
+                "ALPHA29",
+                "ALPHA30",
+                "ALPHA31",
+                "ALPHA32"
+              ],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": "0",
+            "selected": {
+              "markers": [],
+              "prompt": 0,
+              "other": []
+            }
+          },
+          {
+            "command": "bad",
+            "status": [
+              0,
+              0,
+              7
+            ],
+            "ms": 1235,
+            "shell": [
+              "A",
+              "C;cmdline=good",
+              "D;0",
+              "A",
+              "C;cmdline=bad",
+              "D;7",
+              "A"
+            ],
+            "host": [],
+            "screen": {
+              "markers": [
+                "BETA10",
+                "BETA11",
+                "BETA12",
+                "BETA13",
+                "BETA14",
+                "BETA15",
+                "BETA16",
+                "BETA17",
+                "BETA18",
+                "BETA19",
+                "BETA20",
+                "BETA21",
+                "BETA22",
+                "BETA23",
+                "BETA24",
+                "BETA25",
+                "BETA26",
+                "BETA27",
+                "BETA28",
+                "BETA29",
+                "BETA30",
+                "BETA31",
+                "BETA32"
+              ],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": "7",
+            "selected": {
+              "markers": [],
+              "prompt": 0,
+              "other": []
+            }
+          }
+        ],
+        "navigation": [
+          {
+            "line": "STUDY> bad",
+            "offset": "10"
+          },
+          {
+            "line": "STUDY> good",
+            "offset": "43"
+          },
+          {
+            "line": "STUDY> good",
+            "offset": "43"
+          }
+        ],
+        "exit": 0,
+        "session_absent": true,
+        "restored": true
+      },
+      "removed": true
+    },
+    "both-pane": {
+      "host_exit": 0,
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+        "module": "3c0ba1e9b97f23b0585e131678a5aafd13e74f69bfc74015937a3fe7f6879277",
+        "description": "75a5836628e596ab1c236aeff22a298558ed50e2301248f30b8e236e8e52aabd",
+        "stages": [
+          {
+            "command": "",
+            "status": [
+              0
+            ],
+            "ms": 510,
+            "shell": [
+              "A",
+              "A"
+            ],
+            "host": [],
+            "screen": {
+              "markers": [],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": ""
+          },
+          {
+            "command": "good",
+            "status": [
+              0,
+              0
+            ],
+            "ms": 864,
+            "shell": [
+              "A",
+              "A",
+              "C",
+              "C;cmdline=good",
+              "D;0",
+              "A",
+              "D;0",
+              "A"
+            ],
+            "host": [],
+            "screen": {
+              "markers": [
+                "ALPHA10",
+                "ALPHA11",
+                "ALPHA12",
+                "ALPHA13",
+                "ALPHA14",
+                "ALPHA15",
+                "ALPHA16",
+                "ALPHA17",
+                "ALPHA18",
+                "ALPHA19",
+                "ALPHA20",
+                "ALPHA21",
+                "ALPHA22",
+                "ALPHA23",
+                "ALPHA24",
+                "ALPHA25",
+                "ALPHA26",
+                "ALPHA27",
+                "ALPHA28",
+                "ALPHA29",
+                "ALPHA30",
+                "ALPHA31",
+                "ALPHA32"
+              ],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": "0",
+            "selected": {
+              "markers": [],
+              "prompt": 0,
+              "other": []
+            }
+          },
+          {
+            "command": "bad",
+            "status": [
+              0,
+              0,
+              7
+            ],
+            "ms": 1229,
+            "shell": [
+              "A",
+              "A",
+              "C",
+              "C;cmdline=good",
+              "D;0",
+              "A",
+              "D;0",
+              "A",
+              "C",
+              "C;cmdline=bad",
+              "D;7",
+              "A",
+              "D;7",
+              "A"
+            ],
+            "host": [],
+            "screen": {
+              "markers": [
+                "BETA10",
+                "BETA11",
+                "BETA12",
+                "BETA13",
+                "BETA14",
+                "BETA15",
+                "BETA16",
+                "BETA17",
+                "BETA18",
+                "BETA19",
+                "BETA20",
+                "BETA21",
+                "BETA22",
+                "BETA23",
+                "BETA24",
+                "BETA25",
+                "BETA26",
+                "BETA27",
+                "BETA28",
+                "BETA29",
+                "BETA30",
+                "BETA31",
+                "BETA32"
+              ],
+              "prompt": 1,
+              "other": []
+            },
+            "consumer": {
+              "at_prompt": false,
+              "last_cmd_exit_status": 0
+            },
+            "pane_status": "7",
+            "selected": {
+              "markers": [],
+              "prompt": 0,
+              "other": []
+            }
+          }
+        ],
+        "navigation": [
+          {
+            "line": "STUDY> bad",
+            "offset": "10"
+          },
+          {
+            "line": "STUDY> good",
+            "offset": "43"
+          },
+          {
+            "line": "STUDY> good",
+            "offset": "43"
+          }
+        ],
+        "exit": 0,
+        "session_absent": true,
+        "restored": true
+      },
+      "removed": true
+    }
+  },
+  "tmux": "tmux 3.8a"
+}

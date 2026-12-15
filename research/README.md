@@ -1,5 +1,7 @@
 # How we investigate terminal behaviour
 
+For the sixteen [foundational studies](foundations/README.md), run `python3 -I research/foundations/catalogue.py --details`. Add `--tests` for the offline challenges. The [architecture synthesis](../design-docs/11-foundations.md) links the observations to concrete implementation checks.
+
 A useful contribution can be a better question, a more discriminating method, an instrument someone else can run or evidence that overturns a long-standing assumption. Each deserves review and can ship independently. The terminal library is one consumer. A terminal author comparing two releases and a developer reproducing a bug should be able to use this work directly.
 
 ## Compare the published evidence
@@ -105,6 +107,22 @@ To publish a run, assign a new E number, add the scoped finding and link both in
 
 ## Reproduce the application studies
 
+For offline replay use the [combined report](report.py) and run these readers on the original inputs. The final command also challenges the interpretations with missing controls and contrary outcomes. These checks require no Git history, GUI, Node packages or runtime library.
+
+```sh
+python3 -IB research/read_npm.py research/evidence/E15.json
+python3 -IB research/read_fzf.py research/evidence/E16.json
+python3 -IB research/read_native.py research/evidence/E17.json
+python3 -IB research/read_ink.py research/evidence/E18.json
+python3 -IB research/read_ink.py research/evidence/E19.json
+python3 -IB research/read_editor.py research/evidence/E20.json research/evidence/E16.json
+python3 -B -m unittest discover -s research
+```
+
+The registrations precede the corresponding observations in the [field branch history](https://github.com/promptctl/terminal-capabilities/commits/0620b05dee5efc16f881b160009d8c42885ffd58). Review the [three initial comparisons](https://github.com/promptctl/terminal-capabilities/commit/a18324977e381d546a085be48d5f23f63fb1521f), [Ink on the native host](https://github.com/promptctl/terminal-capabilities/commit/5ad358e29fa5e6aa7136b74c2daee08f6bbfcddf), [revised stderr control](https://github.com/promptctl/terminal-capabilities/commit/66dd38b22e5fab08ae1ac356cd89cd4a229cff8e), [echo intervention](https://github.com/promptctl/terminal-capabilities/commit/1de5ec69e69d409bece148e20e63b01b0620ff53) and [editor handoff](https://github.com/promptctl/terminal-capabilities/commit/c6ad6e1117653fd0b0c67a3159c72b5cbea7782b). The [corpus tests](test_report.py) check the inputs reused by the [evidence model](foundations/model/study.md) and the [npm colour comparison](implementation/A5.md).
+
+### Collect new observations
+
 Use Python 3.11+ on POSIX with Node on PATH. The installed npm must resolve to `npm-cli.js` with its bundled modules. The adapter uses private npm interfaces. The fixture uses an empty home, offline mode and controlled manifests. For fzf install Chrome and fzf and use the locked browser dependencies. The page loads the local engine and does not use the system clipboard. Run from the checkout with a fresh output directory.
 
 ```sh
@@ -174,6 +192,14 @@ Before turning a finding into advice, name the recipient and predict an outcome 
 
 [The field study](../design-docs/10-field-study.md) follows this sequence from the native delay to a new caller, a failed capture, a revised instrument and an echo comparison.
 
+### Test the information available at the time
+
+Before the first trial, list the facts the caller can obtain before writing. Make a second list for the observer who can see the consequences. Use [the model comparison](foundations/model/study.md) to try to construct two cases with the same first list and different outcomes. Identify who could supply an extra observation and when. A callback, controller log or eventual reply may explain the outcome without being available to predict it.
+
+Choose a control at each boundary the claim depends on. For an intervention, read back the effective setting. For a visual claim, sample the same locations before the operation and after it. For a handoff, watch the next owner through its first real action. Report each comparison separately when only some controls pass. [E28c](foundations/builds/study.md), [E31c](foundations/input/study.md) and [E30](foundations/widget/study.md) show why those checks matter.
+
+Challenge the reader in two ways. Preserve the controls and change the outcome, then keep the apparent outcome while breaking a control. The first change should yield a different interpretation. The second should withdraw the affected comparison. A checksum can protect the historical record independently of both tests.
+
 ## Identity, revisions and corrections
 
 Questions use a stable number and a revision, such as Q01.1. Change the revision when the scope or criterion changes. Create a new question for a distinct phenomenon. Record why a question was selected, split, deferred or retired and link its successor. A method revision changes when its controls, stimulus, observation window or interpretation change. An implementation fix that preserves those semantics changes the tool digest.
@@ -195,3 +221,25 @@ Keep raw secrets out of the repository. Capture only controlled inputs. Avoid cl
 **Invalid runs.** Reject an attached client, mismatched settings or builds, a short window, wrong stimulus or failed restoration. Abort the capture on an incomplete write, excess input, closed PTY or child failure. Record the failed attempt separately. Never substitute an empty reply for an aborted capture.
 
 The [registered comparisons](comparisons.md) extend this procedure. The [validation programme](../design-docs/08-validation.md) covers further transport, host and multi-client studies.
+
+## Check the library against the studies
+
+The [package boundary](implementation/A1.md), [scoped observations](implementation/A2.md), [version claims](implementation/A3.md) and [writer comparison](implementation/A4.md) record the implementation questions, controls, scripts and results. Replay the installed writers without npm using `python3 -IB research/implementation/read.py research/evidence/E37b.json`. A fresh POSIX measurement needs Node, Chrome, Python 3.10+ and the root development dependencies. Run `npm run test:packed -- --writers /path/to/new.json` with a fresh filename.
+
+[Colour policy](implementation/A5.md) adds the real-pipe and pager comparison. Inspect [E38](evidence/E38.json) or run `npm run test:packed -- --pipes /path/to/new.json` with a POSIX host and less. The original caller measurements are accessible independently of the renderer.
+
+[Explanation and correction](implementation/A6.md) uses the original observations and private synthetic markers to test which facts are visible in the package's diagnostic output.
+
+[Native paths](implementation/B1.md) compares the same six frames in two terminal engines and checks local consumption separately from display delivery.
+
+[Client planning](implementation/B2.md), [framing](implementation/B3.md) and [input ownership](implementation/B4.md) replay client and keyboard evidence. [Session handoff](implementation/B5.md) adds a combined late-reply comparison. Run `python3 -IB research/implementation/handoff_read.py research/evidence/E40.json` to inspect the next line and echoed bytes independently.
+
+[Development effects](implementation/B6.md) compares browser pixels, link callbacks and a foreground picker's next paste. The retained observations [E41](evidence/E41.json) and [E42](evidence/E42.json) have standard-library readers.
+
+[Installed application pilot](implementation/B7.md) connects split writer decisions and the successor's input to [E43](evidence/E43.json). A second comparison follows a common frame to multiple clients in [E44](evidence/E44.json).
+
+[Desktop launch, input and paint](implementation/B7.1.md) compares Warp with its four controls in [E45](evidence/E45.json) and tests window discovery, crop coordinates and cursor timing on two composited Ubuntu desktops in [E46](implementation/B7.1.md#linux-desktop).
+
+[The editor comparison](implementation/B7.2.md) follows the same foreground guest through resize and distinguishes registration from actual callback delivery in [F52](findings.md#f52). Replay with `python3 -IB research/implementation/editor_read.py research/evidence/E47*.json`.
+
+[Host-window resizes](implementation/B7.3.md) compare each writer, API report and marked surface on Windows and WSL in [F53](findings.md#f53). Replay with `python3 -IB research/implementation/windows_read.py research/evidence/E48b.json`.

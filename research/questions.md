@@ -1,5 +1,7 @@
 # Questions worth investigating
 
+[Foundations](foundations/README.md) applies the questions below to particular builds, participants and recipients. Each study states the narrower comparison under the relevant question ID. See the [field questions](#field-questions) for Q20–Q25.
+
 These questions outlive a particular API. Give a proposed question a reader, a reason it matters and an observation that could change our understanding. Preserve the wording and revision used by a study. The [method](README.md) explains how to change or retire one.
 
 The [findings](findings.md) distinguish measured contrasts from source comparisons. Each result answers part of a question under named conditions. The [original register](https://github.com/promptctl/terminal-capabilities/blob/6563b7834a1c7364144eaf4acd8a7631be750a55/research/questions.md) preserves the first selection and wording.
@@ -56,7 +58,7 @@ The [19 call sites and applications with their own rules](../design-docs/01-curr
 
 **Order.** Start with the cheap counterexamples to mistaken attribution and data loss. Split Q02.1 and Q03.1 because link survival and style can vary independently on the same frame. Q04.1 and Q05.1 check how much the writer and nearest responder explain. Q07.1 checks the source basis for version claims. Q09.1 shares the parser control.
 
-We paired Q06.1 with Q08.1 because an old answer can reach another reader or cross a client change. The controlled cases distinguish delayed release from delayed reading. The [field questions](#field-questions) follow this into a live input loop and native desktop responses. Remote tails, physical keys and other clients still need independent observations. Q14.1 and Q17.1 require independent control of initial state and event delivery. Q13.1 and Q16.1 require paired hosts and geometry observations. Q18.1 needs the actual display. Q10.1, Q12.1 and Q15.1 need a visible surface, a controlled transfer or the shell lifecycle. Q11.1 requires disposable clipboard contents and separate read and write permissions. The [operation catalogue](../design-docs/05-operations.md) gives the individual effects to check within those comparisons.
+We paired Q06.1 with Q08.1 because an old answer can reach another reader or cross a client change. The controlled cases distinguish delayed release from delayed reading. The [field questions](#field-questions) follow this into a live input loop and native desktop responses. The [input study](foundations/input/study.md#f36) now contrasts an early matching answer with a delayed real one in an interactive program. Long-distance network delays still need independent observations. Q14.1 and Q17.1 require independent control of initial state and event delivery. Q13.1 and Q16.1 require paired hosts and geometry observations. Q18.1 needs the actual display. Q10.1, Q12.1 and Q15.1 need a visible surface, a controlled transfer or the shell lifecycle. Q11.1 requires disposable clipboard contents and separate read and write permissions. The [operation catalogue](../design-docs/05-operations.md) gives the individual effects to check within those comparisons.
 
 ## Q19.1
 
@@ -89,3 +91,7 @@ See [F20–F25](findings.md#f20) for the first observations. Q21.1 and Q23.1 nar
 ### Q25.1
 
 **Does a shell editor inherit the broken paste behaviour seen by the raw successor?** [F21](findings.md#f21) observed the next bytes on either side of a withheld report. A shell editor can set its own mode when it resumes. Inspect the line it accepts after the recorded handoff with and without its normal startup writes. [Method](comparisons.md#q251--m251).
+
+## Q26.1
+
+**Which real outcomes collapse to one prediction when a caller uses only the proposed observations?** A recommendation can look correct in retrospect if its inputs include effects the caller could learn only afterward. For each pair hold the caller’s evidence fixed and identify who could supply the smallest distinguishing fact before dispatch. Where both histories are indistinguishable, retain the alternatives. Begin with the [retained contrasts](foundations/model/study.md) and challenge the result on an endpoint without a PTY. A failure here changes the design of every operation that relies on that distinction.

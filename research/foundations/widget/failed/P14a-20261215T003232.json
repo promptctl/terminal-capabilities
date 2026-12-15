@@ -1,0 +1,9 @@
+{
+  "question": "Q14.1",
+  "method": "M14.1",
+  "utc": "2026-12-15T00:32:32.264639+00:00",
+  "recorder_sha256": "46ff82115136e0cf95f8449f60ae063f04736f38a3f304c1048fef0cd1c896d7",
+  "failure": "error",
+  "failure_detail": "(25, 'Inappropriate ioctl for device')",
+  "synthetic_only": true
+}

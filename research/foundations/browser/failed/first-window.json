@@ -1,0 +1,94 @@
+{
+  "question": "Q13.1",
+  "method": "M13.5c",
+  "utc": "2026-12-15T00:36:06.010Z",
+  "recorder_sha256": "a1b98f494e0388933cd52f07766762539eb637f2fe5b8bd731e2fba0ac687f26",
+  "guest_sha256": "67870deb8ec13dbe75b5be6169b4bb9644a320dbef8aaaea79d302b973d2edad",
+  "system": "darwin",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "hosts": {
+    "jupyter": {
+      "version": "4.6.5",
+      "chrome": "159.0.8154.59",
+      "before": {
+        "widget": [
+          714,
+          585
+        ],
+        "child": [
+          102,
+          39,
+          0,
+          0
+        ],
+        "marker": false
+      },
+      "after": {
+        "widget": [
+          497,
+          450
+        ],
+        "child": [
+          71,
+          30,
+          0,
+          0
+        ],
+        "marker": false
+      },
+      "guest": {
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "foreground": true,
+        "term": "xterm-256color",
+        "sizes": [
+          [
+            98250,
+            [
+              80,
+              24,
+              0,
+              0
+            ]
+          ],
+          [
+            422719166,
+            [
+              102,
+              39,
+              0,
+              0
+            ]
+          ],
+          [
+            1029918958,
+            [
+              71,
+              30,
+              0,
+              0
+            ]
+          ]
+        ],
+        "reply": "1b5b333b3752",
+        "observed_ns": 510373500,
+        "restored": true
+      },
+      "shutdown": [
+        0,
+        null
+      ],
+      "removed": true
+    },
+    "code": {
+      "version": "1.150.0",
+      "shutdown": true,
+      "failure": "TimeoutError",
+      "removed": true
+    }
+  }
+}
