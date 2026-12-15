@@ -172,12 +172,19 @@ def main(directory, settled):
         for argv in (["openbox", "--sm-disable"], ["xcompmgr", "-n"]):
             proc = stack.enter_context(subprocess.Popen(argv))
             stack.callback(proc.terminate)
-        time.sleep(1)
+        # [LAW:no-ambient-temporal-coupling] Both desktop owners must be ready before the first launch.
         atom = server.intern_atom("_NET_WM_CM_S0")
-        record["compositor"] = bool(server.get_selection_owner(atom))
-        record["wm"] = "window id" in command("xprop", "-root", "_NET_SUPPORTING_WM_CHECK")
-        if not record["compositor"] or not record["wm"]:
-            raise RuntimeError("unverified composited desktop")
+        check = server.intern_atom("_NET_SUPPORTING_WM_CHECK")
+        until = time.monotonic() + 10
+        while True:
+            record["compositor"] = bool(server.get_selection_owner(atom))
+            owner = server.screen().root.get_full_property(check, X.AnyPropertyType)
+            record["wm"] = bool(owner and len(owner.value) and owner.value[0])
+            if record["compositor"] and record["wm"]:
+                break
+            if time.monotonic() >= until:
+                raise RuntimeError(f"unverified desktop: compositor={record['compositor']} wm={record['wm']}")
+            time.sleep(.05)
         applications = [a for a in APPS if shutil.which(a)]
         record["packages"] = {a: command("dpkg-query", "-W", "-f=" + "$" + "{Version}", a)
                               for a in applications + ["tmux", "xvfb", "openbox", "xcompmgr"]}
