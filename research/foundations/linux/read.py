@@ -124,6 +124,11 @@ def check_vte_policy(policy, evidence_path=None, verify_files=True):
         if row.get("link_text_present") is not True:
             problems.append(f"VTE allow_hyperlink={setting}: visible link fixture missing")
         link_outcomes.append(row.get("link_target_at_cell"))
+        link_query = row.get("link_query", {})
+        if link_query.get("status") not in ALLOWED:
+            problems.append(f"VTE allow_hyperlink={setting}: hyperlink query status invalid")
+        if link_query.get("status") in ("failed_setup", "invalid_control"):
+            problems.append(f"VTE allow_hyperlink={setting}: hyperlink query control failed")
         mode = row.get("mode", {})
         main_pixels = mode.get("main_before", {}).get("pixel_counts", {})
         alternate_pixels = mode.get("alternate", {}).get("pixel_counts", {})
@@ -165,6 +170,8 @@ def check_vte_policy(policy, evidence_path=None, verify_files=True):
     if mode_outcomes[0] != mode_outcomes[1]:
         problems.append("VTE alternate-screen outcomes differ across the hyperlink-only policy change")
     return {"link_targets_by_setting": link_outcomes,
+            "link_query_status_by_setting": [row.get("link_query", {}).get("status")
+                                              for row in rows],
             "mode_outcomes_by_setting": mode_outcomes, "problems": problems}
 
 

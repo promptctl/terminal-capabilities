@@ -36,6 +36,8 @@ def record():
             "allow_hyperlink_requested": enabled,
             "allow_hyperlink_readback": enabled,
             "link_target_at_cell": "https://example.org/vte-policy" if enabled else None,
+            "link_query": {"status": "observed" if enabled else "silent",
+                           "rows_sampled": 3, "columns_sampled": 8},
             "link_text_present": True,
             "mode": {"main_before_present": True, "alternate_present": True,
                      "main_restored_present": True, "alternate_absent_after_restore": True,

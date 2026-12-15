@@ -64,6 +64,16 @@ def run_policy(allow, screenshot_path):
     terminal.set_size(80, 24)
     terminal.set_font(Pango.FontDescription("Monospace 12"))
     terminal.set_allow_hyperlink(allow)
+    targets = set()
+    terminal.add_events(Gdk.EventMask.POINTER_MOTION_MASK)
+
+    def inspect_pointer(widget, event):
+        target = widget.hyperlink_check_event(event)
+        if target:
+            targets.add(target)
+        return False
+
+    terminal.connect("motion-notify-event", inspect_pointer)
     window.add(terminal)
     window.set_default_size(820, 420)
     window.show_all()
@@ -75,16 +85,21 @@ def run_policy(allow, screenshot_path):
                b"\x1b]8;;https://example.org/vte-policy\x1b\\C8LINK\x1b]8;;\x1b\\")
     terminal.feed(fixture)
     pump_until_ready()
-    targets = set()
-    for row in range(3):
-        for column in range(8):
-            event = Gdk.Event.new(Gdk.EventType.MOTION_NOTIFY)
-            event.motion.window = terminal.get_window()
-            event.motion.x = terminal.get_char_width() * (column + 0.5)
-            event.motion.y = terminal.get_char_height() * (row + 0.5)
-            target = terminal.hyperlink_check_event(event)
-            if target:
-                targets.add(target)
+    try:
+        display = Gdk.Display.get_default()
+        pointer = display.get_default_seat().get_pointer()
+        _, origin_x, origin_y = terminal.get_window().get_origin()
+        for row in range(3):
+            for column in range(8):
+                pointer.warp(terminal.get_screen(),
+                             int(origin_x + terminal.get_char_width() * (column + 0.5)),
+                             int(origin_y + terminal.get_char_height() * (row + 0.5)))
+                pump_until_ready()
+        link_query_status = "observed" if targets else "silent"
+        link_query_reason = None
+    except (AttributeError, TypeError, RuntimeError) as error:
+        link_query_status = "failed_setup"
+        link_query_reason = type(error).__name__
     link_text = text_now(terminal)
     html_text = terminal.get_text_format(Vte.Format.HTML) or ""
     visual = screenshot(window, screenshot_path)
@@ -107,6 +122,8 @@ def run_policy(allow, screenshot_path):
         "allow_hyperlink_readback": allow_readback,
         "link_target_at_cell": sorted(targets)[0] if targets else None,
         "link_targets_sampled": sorted(targets),
+        "link_query": {"status": link_query_status, "rows_sampled": 3,
+                       "columns_sampled": 8, "reason": link_query_reason},
         "link_text_present": "C8LINK" in link_text,
         "html_link_target_present": TARGET in html_text,
         "mode": {
