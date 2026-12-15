@@ -33,6 +33,11 @@ async function observe(page, root, result, resize) {
     writeFileSync(root + '/query', '')
     await until(() => 'reply' in read(), 'guest did not observe input')
     async function sample() {
+      if (!await screen.isVisible() && result.widgets) {
+        result.reopened = true
+        await page.keyboard.press('Control+Backquote')
+        await screen.waitFor()
+      }
       const box = await screen.evaluate(el => el.getBoundingClientRect().toJSON())
       const marker = await page.evaluate(async bytes => {
         const img = await createImageBitmap(new Blob([new Uint8Array(bytes)], {type: 'image/png'}))
@@ -102,6 +107,8 @@ async function code(root, env, result) {
   writeFileSync(user + '/settings.json', JSON.stringify({
     'workbench.startupEditor': 'none', 'workbench.welcomePage.walkthroughs.openOnInstall': false,
     'terminal.integrated.shellIntegration.enabled': false, 'terminal.integrated.gpuAcceleration': 'off',
+    'terminal.integrated.hideOnStartup': 'never', 'terminal.integrated.enablePersistentSessions': false,
+    'window.confirmBeforeClose': 'never', 'terminal.integrated.confirmOnExit': 'never',
     'terminal.integrated.profiles.osx': {Study: {path: child[0], args: [...child.slice(1), root]}},
     'terminal.integrated.defaultProfile.osx': 'Study',
     'update.mode': 'none', 'telemetry.telemetryLevel': 'off'
@@ -131,10 +138,13 @@ async function code(root, env, result) {
     page.setDefaultTimeout(4000)
     await page.bringToFront()
     await page.locator('.monaco-workbench').first().waitFor()
+    await page.locator('.monaco-workbench .part.editor').first().waitFor({timeout: 5000})
+    await delay(2200)
     await page.keyboard.press('Control+Backquote')
     await until(() => existsSync(root + '/guest.json'), 'terminal did not start')
     result.widgets = await page.locator('.xterm-screen').count()
     await observe(page, root, result, () => page.setViewportSize({width: 910, height: 620}))
+    await page.close()
   } finally {
     if (instance) await instance.close()
     const timer = setTimeout(() => proc.kill('SIGKILL'), 8000)

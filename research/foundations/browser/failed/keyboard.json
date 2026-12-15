@@ -1,0 +1,21 @@
+{
+  "question": "Q13.1",
+  "method": "M13.5d",
+  "utc": "2026-12-15T00:40:53.530Z",
+  "recorder_sha256": "690307aae07817d29e52c5f72e6118827d57dc2cd145cfa070110ff9e954030d",
+  "guest_sha256": "aeea0893a4d42611f40ea5ba30a097d40037dc2e097440165e0e930359bdb1cd",
+  "system": "darwin",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "hosts": {
+    "code": {
+      "version": "1.150.0",
+      "shutdown": [
+        null,
+        "SIGKILL"
+      ],
+      "failure": "Error",
+      "removed": true
+    }
+  }
+}
