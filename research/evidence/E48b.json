@@ -1,0 +1,2214 @@
+{
+  "utc": "2026-12-15T11:13:32.0142802Z",
+  "digests": {
+    "editor.ps1": "95ac37e0309acb2bc8934317d1fc4aa03285a98a1f22ff53db809ce4be492a58",
+    "frontend.ps1": "a915f59a98e194c88adfde2ddde82d06ee7b914ee7b5198f96a6a2623ba457dd",
+    "child.py": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+    "host.py": "ab02d73c8fafad1158e7fae5d69e3a19779de29671fc78a471efa66f53979ea0",
+    "remote.ps1": "8d9e9ffc685a8e0c7bc0caf7b78583ca06b6467eb56ed68e65fe8b3985b222ad",
+    "editor.cjs": "f7f1057eef30581cd3bb4d2c6e914e558924546a2c103a8a1daa6b7742bf3665",
+    "observe.ps1": "b51a7b91ef00d97a758f7980bfa173baab9237c135b35f4d6ba795abd7485566"
+  },
+  "image": "20261207.335.1",
+  "os": "10.0.26100.0",
+  "method": "M13.8b",
+  "pwsh": "7.6.10",
+  "commit": "8a3393093e7136ae88f05ef12d15e72dc9e0bb85",
+  "question": "Q13.1",
+  "cases": [
+    {
+      "case": "console-native",
+      "host": {
+        "case": "console-native",
+        "app": "console",
+        "target": "native",
+        "version": "10.0.26100.0",
+        "stage": "window",
+        "ready": true,
+        "done": false,
+        "forced": false,
+        "screen": [
+          1024,
+          768
+        ],
+        "child_launched": true,
+        "console_children": [
+          {
+            "name": "conhost.exe",
+            "version": "10.0.26100.33648"
+          }
+        ],
+        "window": {
+          "candidates": 0
+        },
+        "exit": 1,
+        "closed": true,
+        "diagnostics": [],
+        "error": "TimeoutError",
+        "winerror": null,
+        "elapsed_ms": 7360
+      },
+      "version": "10.0.26100.0",
+      "category": "new-console",
+      "app": "console",
+      "stage": "collected",
+      "observer_exit": 0,
+      "child": {
+        "case": "console-native",
+        "python": "3.12.10",
+        "system": "Windows",
+        "kernel": "2025Server",
+        "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "wsl": false,
+        "remote_server_ancestor": null,
+        "samples": [],
+        "restored": true,
+        "before": {
+          "input": 503,
+          "output": 7,
+          "error": 7
+        },
+        "foreground": null,
+        "initial_mapping": {
+          "owner": "OpenConsole.exe",
+          "size": [
+            0,
+            0
+          ],
+          "visible": true
+        },
+        "active": {
+          "input": 1009,
+          "output": 7,
+          "error": 7
+        },
+        "after": {
+          "input": 503,
+          "output": 7,
+          "error": 7
+        },
+        "failure": "draw1",
+        "error": "TimeoutError",
+        "code": null,
+        "elapsed_ns": 7110000000
+      },
+      "target": "native",
+      "elapsed_ms": 7458
+    },
+    {
+      "case": "windows-terminal-native",
+      "host": {
+        "case": "windows-terminal-native",
+        "app": "windows-terminal",
+        "target": "native",
+        "version": "1.25.3131.0",
+        "stage": "completed",
+        "ready": true,
+        "done": true,
+        "forced": false,
+        "screen": [
+          1024,
+          768
+        ],
+        "child_launched": true,
+        "window": {
+          "candidates": 1,
+          "owner": "WindowsTerminal.exe",
+          "version": "1.25.2611.9001",
+          "match": true,
+          "marker": true,
+          "launcher_owner": true
+        },
+        "blank": {
+          "size": [
+            769,
+            521
+          ],
+          "patches": [],
+          "green": 0,
+          "focused": true
+        },
+        "first": {
+          "size": [
+            769,
+            521
+          ],
+          "patches": [
+            [
+              25,
+              68,
+              79,
+              106
+            ],
+            [
+              673,
+              68,
+              727,
+              106
+            ],
+            [
+              25,
+              448,
+              79,
+              486
+            ]
+          ],
+          "green": 6156,
+          "focused": true
+        },
+        "resize": {
+          "requested": [
+            984,
+            688
+          ],
+          "applied": true
+        },
+        "second": {
+          "size": [
+            984,
+            688
+          ],
+          "patches": [
+            [
+              25,
+              68,
+              79,
+              106
+            ],
+            [
+              889,
+              68,
+              943,
+              106
+            ],
+            [
+              25,
+              600,
+              79,
+              638
+            ]
+          ],
+          "green": 6156,
+          "focused": true
+        },
+        "sent": "78",
+        "exit": 0,
+        "closed": true,
+        "diagnostics": [],
+        "elapsed_ms": 4016
+      },
+      "version": "1.25.3131.0",
+      "category": "portable-new-window-new-tab",
+      "app": "windows-terminal",
+      "stage": "collected",
+      "observer_exit": 0,
+      "child": {
+        "case": "windows-terminal-native",
+        "python": "3.12.10",
+        "system": "Windows",
+        "kernel": "2025Server",
+        "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "wsl": false,
+        "remote_server_ancestor": null,
+        "samples": [
+          {
+            "grid": [
+              80,
+              24
+            ],
+            "mapping": {
+              "owner": "python.exe",
+              "size": [
+                0,
+                0
+              ],
+              "visible": true
+            },
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 250000000
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f36313b343b363b373b31343b32313b32323b32333b32343b32383b33323b34323b353263",
+                "elapsed_ns": 250000000
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b32343b383074",
+                "elapsed_ns": 250000000
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 250000000
+              }
+            },
+            "foreground": null,
+            "writer": {
+              "grid": [
+                80,
+                24
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3734482020202020201b5b333b3734482020202020201b5b32323b32482020202020201b5b32333b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              80,
+              24
+            ]
+          },
+          {
+            "grid": [
+              104,
+              32
+            ],
+            "mapping": {
+              "owner": "python.exe",
+              "size": [
+                0,
+                0
+              ],
+              "visible": true
+            },
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 250000000
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f36313b343b363b373b31343b32313b32323b32333b32343b32383b33323b34323b353263",
+                "elapsed_ns": 250000000
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b33323b31303474",
+                "elapsed_ns": 250000000
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 250000000
+              }
+            },
+            "foreground": null,
+            "writer": {
+              "grid": [
+                104,
+                32
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3938482020202020201b5b333b3938482020202020201b5b33303b32482020202020201b5b33313b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              104,
+              32
+            ]
+          }
+        ],
+        "restored": true,
+        "before": {
+          "input": 503,
+          "output": 7,
+          "error": 7
+        },
+        "foreground": null,
+        "initial_mapping": {
+          "owner": "python.exe",
+          "size": [
+            0,
+            0
+          ],
+          "visible": true
+        },
+        "active": {
+          "input": 1009,
+          "output": 7,
+          "error": 7
+        },
+        "key": "78",
+        "key_ns": 94000000,
+        "after": {
+          "input": 503,
+          "output": 7,
+          "error": 7
+        },
+        "elapsed_ns": 3672000000
+      },
+      "target": "native",
+      "elapsed_ms": 4118
+    },
+    {
+      "case": "wezterm-native",
+      "host": {
+        "case": "wezterm-native",
+        "app": "wezterm",
+        "target": "native",
+        "version": "20240203-110809-5046fc22",
+        "stage": "completed",
+        "ready": true,
+        "done": true,
+        "forced": false,
+        "screen": [
+          1024,
+          768
+        ],
+        "child_launched": true,
+        "window": {
+          "candidates": 1,
+          "owner": "wezterm-gui.exe",
+          "version": "1.0.0.0",
+          "match": true,
+          "marker": false,
+          "launcher_owner": true
+        },
+        "blank": {
+          "size": [
+            836,
+            617
+          ],
+          "patches": [],
+          "green": 0,
+          "focused": true
+        },
+        "first": {
+          "size": [
+            836,
+            617
+          ],
+          "patches": [
+            [
+              28,
+              92,
+              88,
+              136
+            ],
+            [
+              748,
+              92,
+              808,
+              136
+            ],
+            [
+              28,
+              532,
+              88,
+              576
+            ]
+          ],
+          "green": 7920,
+          "focused": true
+        },
+        "resize": {
+          "requested": [
+            666,
+            507
+          ],
+          "applied": true
+        },
+        "second": {
+          "size": [
+            666,
+            507
+          ],
+          "patches": [
+            [
+              28,
+              92,
+              88,
+              136
+            ],
+            [
+              578,
+              92,
+              638,
+              136
+            ],
+            [
+              28,
+              422,
+              88,
+              466
+            ]
+          ],
+          "green": 7920,
+          "focused": true
+        },
+        "sent": "78",
+        "exit": 0,
+        "closed": true,
+        "diagnostics": [],
+        "elapsed_ms": 4516
+      },
+      "version": "20240203-110809-5046fc22",
+      "elapsed_ms": 4603,
+      "category": "private-gui-webgpu-fallback",
+      "app": "wezterm",
+      "stage": "collected",
+      "observer_exit": 0,
+      "child": {
+        "case": "wezterm-native",
+        "python": "3.12.10",
+        "system": "Windows",
+        "kernel": "2025Server",
+        "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "wsl": false,
+        "remote_server_ancestor": null,
+        "samples": [
+          {
+            "grid": [
+              80,
+              24
+            ],
+            "mapping": {
+              "owner": "python.exe",
+              "size": [
+                16,
+                16
+              ],
+              "visible": false
+            },
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 250000000
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f36313b363b373b32323b32333b32343b32383b33323b343263",
+                "elapsed_ns": 250000000
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b32343b383074",
+                "elapsed_ns": 250000000
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 250000000
+              }
+            },
+            "foreground": null,
+            "writer": {
+              "grid": [
+                80,
+                24
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3734482020202020201b5b333b3734482020202020201b5b32323b32482020202020201b5b32333b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              80,
+              24
+            ]
+          },
+          {
+            "grid": [
+              63,
+              19
+            ],
+            "mapping": {
+              "owner": "python.exe",
+              "size": [
+                16,
+                16
+              ],
+              "visible": false
+            },
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 250000000
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f36313b363b373b32323b32333b32343b32383b33323b343263",
+                "elapsed_ns": 250000000
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b31393b363374",
+                "elapsed_ns": 250000000
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 250000000
+              }
+            },
+            "foreground": null,
+            "writer": {
+              "grid": [
+                63,
+                19
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3537482020202020201b5b333b3537482020202020201b5b31373b32482020202020201b5b31383b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              63,
+              19
+            ]
+          }
+        ],
+        "restored": true,
+        "before": {
+          "input": 503,
+          "output": 7,
+          "error": 7
+        },
+        "foreground": null,
+        "initial_mapping": {
+          "owner": "python.exe",
+          "size": [
+            16,
+            16
+          ],
+          "visible": false
+        },
+        "active": {
+          "input": 1009,
+          "output": 7,
+          "error": 7
+        },
+        "key": "78",
+        "key_ns": 94000000,
+        "after": {
+          "input": 503,
+          "output": 7,
+          "error": 7
+        },
+        "elapsed_ns": 4047000000
+      },
+      "target": "native",
+      "config": "c861ad6fc9eaafdbe81e97ed95a12c4e44473c1a3bbd62d6cef7b41d44775d19"
+    },
+    {
+      "case": "conemu-native",
+      "host": {
+        "case": "conemu-native",
+        "app": "conemu",
+        "target": "native",
+        "version": "23.07.24",
+        "stage": "completed",
+        "ready": true,
+        "done": true,
+        "forced": false,
+        "screen": [
+          1024,
+          768
+        ],
+        "child_launched": true,
+        "window": {
+          "candidates": 1,
+          "owner": "ConEmu64.exe",
+          "version": "23.7.24.0",
+          "match": true,
+          "marker": true,
+          "launcher_owner": true
+        },
+        "blank": {
+          "size": [
+            664,
+            514
+          ],
+          "patches": [],
+          "green": 179,
+          "focused": true
+        },
+        "first": {
+          "size": [
+            664,
+            514
+          ],
+          "patches": [
+            [
+              20,
+              77,
+              68,
+              111
+            ],
+            [
+              596,
+              77,
+              644,
+              111
+            ],
+            [
+              20,
+              434,
+              68,
+              468
+            ]
+          ],
+          "green": 5075,
+          "focused": true
+        },
+        "resize": {
+          "requested": [
+            984,
+            688
+          ],
+          "applied": true
+        },
+        "second": {
+          "size": [
+            984,
+            688
+          ],
+          "patches": [
+            [
+              20,
+              77,
+              68,
+              111
+            ],
+            [
+              916,
+              77,
+              964,
+              111
+            ],
+            [
+              20,
+              604,
+              68,
+              638
+            ]
+          ],
+          "green": 5075,
+          "focused": true
+        },
+        "sent": "78",
+        "exit": 0,
+        "closed": true,
+        "diagnostics": [],
+        "elapsed_ms": 5172
+      },
+      "version": "23.07.24",
+      "category": "basic-new-process",
+      "app": "conemu",
+      "stage": "collected",
+      "observer_exit": 0,
+      "child": {
+        "case": "conemu-native",
+        "python": "3.12.10",
+        "system": "Windows",
+        "kernel": "2025Server",
+        "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "wsl": false,
+        "remote_server_ancestor": null,
+        "samples": [
+          {
+            "grid": [
+              80,
+              25
+            ],
+            "mapping": {
+              "owner": "ConEmu64.exe",
+              "size": [
+                640,
+                425
+              ],
+              "visible": true
+            },
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 250000000
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f313b3263",
+                "elapsed_ns": 250000000
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b32353b383074",
+                "elapsed_ns": 250000000
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 250000000
+              }
+            },
+            "foreground": null,
+            "writer": {
+              "grid": [
+                80,
+                25
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3734482020202020201b5b333b3734482020202020201b5b32333b32482020202020201b5b32343b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              80,
+              25
+            ]
+          },
+          {
+            "grid": [
+              120,
+              35
+            ],
+            "mapping": {
+              "owner": "ConEmu64.exe",
+              "size": [
+                960,
+                595
+              ],
+              "visible": true
+            },
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 250000000
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f313b3263",
+                "elapsed_ns": 250000000
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b33353b31323074",
+                "elapsed_ns": 250000000
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 250000000
+              }
+            },
+            "foreground": null,
+            "writer": {
+              "grid": [
+                120,
+                35
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b313134482020202020201b5b333b313134482020202020201b5b33333b32482020202020201b5b33343b32482020202020201b5b306d1b5b48",
+              "sent": 111
+            },
+            "final": [
+              120,
+              35
+            ]
+          }
+        ],
+        "restored": true,
+        "before": {
+          "input": 439,
+          "output": 3,
+          "error": 3
+        },
+        "foreground": null,
+        "initial_mapping": {
+          "owner": "ConEmu64.exe",
+          "size": [
+            640,
+            425
+          ],
+          "visible": true
+        },
+        "active": {
+          "input": 945,
+          "output": 7,
+          "error": 7
+        },
+        "key": "78",
+        "key_ns": 94000000,
+        "after": {
+          "input": 439,
+          "output": 3,
+          "error": 3
+        },
+        "elapsed_ns": 3672000000
+      },
+      "target": "native",
+      "elapsed_ms": 5253
+    },
+    {
+      "case": "vscode-native",
+      "host": {
+        "case": "vscode-native",
+        "app": "vscode",
+        "target": "native",
+        "version": "1.150.0",
+        "stage": "completed",
+        "ready": true,
+        "done": true,
+        "forced": false,
+        "screen": [
+          1024,
+          768
+        ],
+        "child_launched": true,
+        "window": {
+          "candidates": 1,
+          "owner": "Code.exe",
+          "version": "1.150.0.0",
+          "match": true,
+          "marker": true,
+          "launcher_owner": true
+        },
+        "blank": {
+          "size": [
+            984,
+            688
+          ],
+          "patches": [],
+          "green": 0,
+          "focused": true
+        },
+        "first": {
+          "size": [
+            984,
+            688
+          ],
+          "patches": [
+            [
+              89,
+              86,
+              135,
+              120
+            ],
+            [
+              904,
+              86,
+              950,
+              120
+            ],
+            [
+              89,
+              596,
+              135,
+              630
+            ]
+          ],
+          "green": 4692,
+          "focused": true
+        },
+        "resize": {
+          "requested": [
+            814,
+            578
+          ],
+          "applied": true
+        },
+        "second": {
+          "size": [
+            814,
+            578
+          ],
+          "patches": [
+            [
+              89,
+              95,
+              135,
+              129
+            ],
+            [
+              735,
+              95,
+              781,
+              129
+            ],
+            [
+              89,
+              486,
+              135,
+              520
+            ]
+          ],
+          "green": 4692,
+          "focused": true
+        },
+        "sent": "78",
+        "exit": 0,
+        "closed": true,
+        "diagnostics": [],
+        "elapsed_ms": 8985
+      },
+      "version": "1.150.0",
+      "category": "local-editor-terminal",
+      "app": "vscode",
+      "editor": {
+        "version": "1.150.0",
+        "desktop": true,
+        "remoteName": null,
+        "authority": true,
+        "processMatched": true,
+        "active": true,
+        "count": 1,
+        "closed": true,
+        "exit": 0,
+        "stage": "closed",
+        "refocus": true
+      },
+      "stage": "collected",
+      "observer_exit": 0,
+      "child": {
+        "case": "vscode-native",
+        "python": "3.12.10",
+        "system": "Windows",
+        "kernel": "2025Server",
+        "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "wsl": false,
+        "remote_server_ancestor": null,
+        "samples": [
+          {
+            "grid": [
+              114,
+              34
+            ],
+            "mapping": {
+              "owner": "python.exe",
+              "size": [
+                0,
+                0
+              ],
+              "visible": false
+            },
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 250000000
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f36313b3463",
+                "elapsed_ns": 250000000
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b33343b31313474",
+                "elapsed_ns": 250000000
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 250000000
+              }
+            },
+            "foreground": null,
+            "writer": {
+              "grid": [
+                114,
+                34
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b313038482020202020201b5b333b313038482020202020201b5b33323b32482020202020201b5b33333b32482020202020201b5b306d1b5b48",
+              "sent": 111
+            },
+            "final": [
+              114,
+              34
+            ]
+          },
+          {
+            "grid": [
+              92,
+              27
+            ],
+            "mapping": {
+              "owner": "python.exe",
+              "size": [
+                0,
+                0
+              ],
+              "visible": false
+            },
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 250000000
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f36313b3463",
+                "elapsed_ns": 250000000
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b32373b393274",
+                "elapsed_ns": 250000000
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 250000000
+              }
+            },
+            "foreground": null,
+            "writer": {
+              "grid": [
+                92,
+                27
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3836482020202020201b5b333b3836482020202020201b5b32353b32482020202020201b5b32363b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              92,
+              27
+            ]
+          }
+        ],
+        "restored": true,
+        "before": {
+          "input": 503,
+          "output": 7,
+          "error": 7
+        },
+        "foreground": null,
+        "initial_mapping": {
+          "owner": "python.exe",
+          "size": [
+            0,
+            0
+          ],
+          "visible": false
+        },
+        "active": {
+          "input": 1009,
+          "output": 7,
+          "error": 7
+        },
+        "key": "78",
+        "key_ns": 140000000,
+        "after": {
+          "input": 503,
+          "output": 7,
+          "error": 7
+        },
+        "elapsed_ns": 3703000000
+      },
+      "target": "native",
+      "elapsed_ms": 9093
+    },
+    {
+      "case": "windows-terminal-wsl",
+      "host": {
+        "case": "windows-terminal-wsl",
+        "app": "windows-terminal",
+        "target": "wsl",
+        "version": "1.25.3131.0",
+        "stage": "completed",
+        "ready": true,
+        "done": true,
+        "forced": false,
+        "screen": [
+          1024,
+          768
+        ],
+        "window": {
+          "candidates": 1,
+          "owner": "WindowsTerminal.exe",
+          "version": "1.25.2611.9001",
+          "match": true,
+          "marker": true,
+          "launcher_owner": true
+        },
+        "blank": {
+          "size": [
+            769,
+            521
+          ],
+          "patches": [],
+          "green": 0,
+          "focused": true
+        },
+        "first": {
+          "size": [
+            769,
+            521
+          ],
+          "patches": [
+            [
+              25,
+              68,
+              79,
+              106
+            ],
+            [
+              673,
+              68,
+              727,
+              106
+            ],
+            [
+              25,
+              448,
+              79,
+              486
+            ]
+          ],
+          "green": 6156,
+          "focused": true
+        },
+        "resize": {
+          "requested": [
+            984,
+            688
+          ],
+          "applied": true
+        },
+        "second": {
+          "size": [
+            984,
+            688
+          ],
+          "patches": [
+            [
+              25,
+              68,
+              79,
+              106
+            ],
+            [
+              889,
+              68,
+              943,
+              106
+            ],
+            [
+              25,
+              600,
+              79,
+              638
+            ]
+          ],
+          "green": 6157,
+          "focused": true
+        },
+        "sent": "78",
+        "exit": 0,
+        "closed": true,
+        "diagnostics": [],
+        "elapsed_ms": 4265
+      },
+      "version": "1.25.3131.0",
+      "category": "portable-new-window-new-tab",
+      "app": "windows-terminal",
+      "stage": "collected",
+      "observer_exit": 0,
+      "child": {
+        "case": "windows-terminal-wsl",
+        "python": "3.12.3",
+        "system": "Linux",
+        "kernel": "6.18.58.1-microsoft-standard-WSL2",
+        "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "wsl": true,
+        "remote_server_ancestor": false,
+        "samples": [
+          {
+            "grid": [
+              80,
+              24
+            ],
+            "mapping": null,
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 253124041
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f36313b343b363b373b31343b32313b32323b32333b32343b32383b33323b34323b353263",
+                "elapsed_ns": 253487909
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b32343b383074",
+                "elapsed_ns": 252932618
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 253654824
+              }
+            },
+            "foreground": true,
+            "writer": {
+              "grid": [
+                80,
+                24
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3734482020202020201b5b333b3734482020202020201b5b32323b32482020202020201b5b32333b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              80,
+              24
+            ]
+          },
+          {
+            "grid": [
+              104,
+              32
+            ],
+            "mapping": null,
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 253483865
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f36313b343b363b373b31343b32313b32323b32333b32343b32383b33323b34323b353263",
+                "elapsed_ns": 252821658
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b33323b31303474",
+                "elapsed_ns": 253433829
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 252576367
+              }
+            },
+            "foreground": true,
+            "writer": {
+              "grid": [
+                104,
+                32
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3938482020202020201b5b333b3938482020202020201b5b33303b32482020202020201b5b33313b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              104,
+              32
+            ]
+          }
+        ],
+        "restored": true,
+        "before": {
+          "iflag": 1280,
+          "oflag": 5,
+          "cflag": 191,
+          "lflag": 35387,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "foreground": true,
+        "initial_mapping": null,
+        "active": {
+          "iflag": 0,
+          "oflag": 4,
+          "cflag": 191,
+          "lflag": 2560,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "key": "78",
+        "key_ns": 103420769,
+        "after": {
+          "iflag": 1280,
+          "oflag": 5,
+          "cflag": 191,
+          "lflag": 35387,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "elapsed_ns": 3846132213
+      },
+      "target": "wsl",
+      "elapsed_ms": 4357
+    },
+    {
+      "case": "wezterm-wsl",
+      "host": {
+        "case": "wezterm-wsl",
+        "app": "wezterm",
+        "target": "wsl",
+        "version": "20240203-110809-5046fc22",
+        "stage": "completed",
+        "ready": true,
+        "done": true,
+        "forced": false,
+        "screen": [
+          1024,
+          768
+        ],
+        "window": {
+          "candidates": 1,
+          "owner": "wezterm-gui.exe",
+          "version": "1.0.0.0",
+          "match": true,
+          "marker": false,
+          "launcher_owner": true
+        },
+        "blank": {
+          "size": [
+            836,
+            617
+          ],
+          "patches": [],
+          "green": 171,
+          "focused": true
+        },
+        "first": {
+          "size": [
+            836,
+            617
+          ],
+          "patches": [
+            [
+              28,
+              92,
+              88,
+              136
+            ],
+            [
+              748,
+              92,
+              808,
+              136
+            ],
+            [
+              28,
+              532,
+              88,
+              576
+            ]
+          ],
+          "green": 8091,
+          "focused": true
+        },
+        "resize": {
+          "requested": [
+            666,
+            507
+          ],
+          "applied": true
+        },
+        "second": {
+          "size": [
+            666,
+            507
+          ],
+          "patches": [
+            [
+              28,
+              92,
+              88,
+              136
+            ],
+            [
+              578,
+              92,
+              638,
+              136
+            ],
+            [
+              28,
+              422,
+              88,
+              466
+            ]
+          ],
+          "green": 7942,
+          "focused": true
+        },
+        "sent": "78",
+        "exit": 0,
+        "closed": true,
+        "diagnostics": [],
+        "elapsed_ms": 4250
+      },
+      "version": "20240203-110809-5046fc22",
+      "elapsed_ms": 4345,
+      "category": "private-gui-webgpu-fallback",
+      "app": "wezterm",
+      "stage": "collected",
+      "observer_exit": 0,
+      "child": {
+        "case": "wezterm-wsl",
+        "python": "3.12.3",
+        "system": "Linux",
+        "kernel": "6.18.58.1-microsoft-standard-WSL2",
+        "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "wsl": true,
+        "remote_server_ancestor": false,
+        "samples": [
+          {
+            "grid": [
+              80,
+              24
+            ],
+            "mapping": null,
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 252398842
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f36313b363b373b32323b32333b32343b32383b33323b343263",
+                "elapsed_ns": 253233251
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b32343b383074",
+                "elapsed_ns": 252762270
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 253127523
+              }
+            },
+            "foreground": true,
+            "writer": {
+              "grid": [
+                80,
+                24
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3734482020202020201b5b333b3734482020202020201b5b32323b32482020202020201b5b32333b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              80,
+              24
+            ]
+          },
+          {
+            "grid": [
+              63,
+              19
+            ],
+            "mapping": null,
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 252729662
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f36313b363b373b32323b32333b32343b32383b33323b343263",
+                "elapsed_ns": 252504519
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b31393b363374",
+                "elapsed_ns": 252556859
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 252399641
+              }
+            },
+            "foreground": true,
+            "writer": {
+              "grid": [
+                63,
+                19
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3537482020202020201b5b333b3537482020202020201b5b31373b32482020202020201b5b31383b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              63,
+              19
+            ]
+          }
+        ],
+        "restored": true,
+        "before": {
+          "iflag": 1280,
+          "oflag": 5,
+          "cflag": 191,
+          "lflag": 35387,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "foreground": true,
+        "initial_mapping": null,
+        "active": {
+          "iflag": 0,
+          "oflag": 4,
+          "cflag": 191,
+          "lflag": 2560,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "key": "78",
+        "key_ns": 79787538,
+        "after": {
+          "iflag": 1280,
+          "oflag": 5,
+          "cflag": 191,
+          "lflag": 35387,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "elapsed_ns": 3786302083
+      },
+      "target": "wsl",
+      "config": "c861ad6fc9eaafdbe81e97ed95a12c4e44473c1a3bbd62d6cef7b41d44775d19"
+    },
+    {
+      "case": "conemu-wsl",
+      "host": {
+        "case": "conemu-wsl",
+        "app": "conemu",
+        "target": "wsl",
+        "version": "23.07.24",
+        "stage": "completed",
+        "ready": true,
+        "done": true,
+        "forced": false,
+        "screen": [
+          1024,
+          768
+        ],
+        "window": {
+          "candidates": 1,
+          "owner": "ConEmu64.exe",
+          "version": "23.7.24.0",
+          "match": true,
+          "marker": true,
+          "launcher_owner": true
+        },
+        "blank": {
+          "size": [
+            664,
+            514
+          ],
+          "patches": [],
+          "green": 194,
+          "focused": true
+        },
+        "first": {
+          "size": [
+            664,
+            514
+          ],
+          "patches": [
+            [
+              20,
+              77,
+              68,
+              111
+            ],
+            [
+              596,
+              77,
+              644,
+              111
+            ],
+            [
+              20,
+              434,
+              68,
+              468
+            ]
+          ],
+          "green": 5090,
+          "focused": true
+        },
+        "resize": {
+          "requested": [
+            984,
+            688
+          ],
+          "applied": true
+        },
+        "second": {
+          "size": [
+            984,
+            688
+          ],
+          "patches": [
+            [
+              20,
+              77,
+              68,
+              111
+            ],
+            [
+              916,
+              77,
+              964,
+              111
+            ],
+            [
+              20,
+              604,
+              68,
+              638
+            ]
+          ],
+          "green": 5065,
+          "focused": true
+        },
+        "sent": "78",
+        "close_requested": true,
+        "exit": 0,
+        "closed": true,
+        "diagnostics": [],
+        "elapsed_ms": 5422
+      },
+      "version": "23.07.24",
+      "category": "basic-new-process",
+      "app": "conemu",
+      "stage": "collected",
+      "observer_exit": 0,
+      "child": {
+        "case": "conemu-wsl",
+        "python": "3.12.3",
+        "system": "Linux",
+        "kernel": "6.18.58.1-microsoft-standard-WSL2",
+        "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "wsl": true,
+        "remote_server_ancestor": false,
+        "samples": [
+          {
+            "grid": [
+              80,
+              25
+            ],
+            "mapping": null,
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 252053228
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f313b3263",
+                "elapsed_ns": 252737499
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b32353b383074",
+                "elapsed_ns": 252983125
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 252692670
+              }
+            },
+            "foreground": true,
+            "writer": {
+              "grid": [
+                80,
+                25
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3734482020202020201b5b333b3734482020202020201b5b32333b32482020202020201b5b32343b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              80,
+              25
+            ]
+          },
+          {
+            "grid": [
+              120,
+              35
+            ],
+            "mapping": null,
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 252487528
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f313b3263",
+                "elapsed_ns": 252706349
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b33353b31323074",
+                "elapsed_ns": 252871263
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 252686225
+              }
+            },
+            "foreground": true,
+            "writer": {
+              "grid": [
+                120,
+                35
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b313134482020202020201b5b333b313134482020202020201b5b33333b32482020202020201b5b33343b32482020202020201b5b306d1b5b48",
+              "sent": 111
+            },
+            "final": [
+              120,
+              35
+            ]
+          }
+        ],
+        "restored": true,
+        "before": {
+          "iflag": 1280,
+          "oflag": 5,
+          "cflag": 191,
+          "lflag": 35387,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "foreground": true,
+        "initial_mapping": null,
+        "active": {
+          "iflag": 0,
+          "oflag": 4,
+          "cflag": 191,
+          "lflag": 2560,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "key": "78",
+        "key_ns": 74008173,
+        "after": {
+          "iflag": 1280,
+          "oflag": 5,
+          "cflag": 191,
+          "lflag": 35387,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "elapsed_ns": 3789739460
+      },
+      "target": "wsl",
+      "elapsed_ms": 5512
+    },
+    {
+      "case": "vscode-wsl",
+      "host": {
+        "case": "vscode-wsl",
+        "app": "vscode",
+        "target": "wsl",
+        "version": "1.150.0",
+        "stage": "completed",
+        "ready": true,
+        "done": true,
+        "forced": false,
+        "screen": [
+          1024,
+          768
+        ],
+        "window": {
+          "candidates": 1,
+          "owner": "Code.exe",
+          "version": "1.150.0.0",
+          "match": true,
+          "marker": true,
+          "launcher_owner": true
+        },
+        "blank": {
+          "size": [
+            984,
+            688
+          ],
+          "patches": [],
+          "green": 1,
+          "focused": true
+        },
+        "first": {
+          "size": [
+            984,
+            688
+          ],
+          "patches": [
+            [
+              345,
+              86,
+              391,
+              120
+            ],
+            [
+              906,
+              86,
+              952,
+              120
+            ],
+            [
+              345,
+              596,
+              391,
+              630
+            ]
+          ],
+          "green": 4693,
+          "focused": true
+        },
+        "resize": {
+          "requested": [
+            814,
+            578
+          ],
+          "applied": true
+        },
+        "second": {
+          "size": [
+            814,
+            578
+          ],
+          "patches": [
+            [
+              345,
+              95,
+              391,
+              129
+            ],
+            [
+              737,
+              95,
+              783,
+              129
+            ],
+            [
+              345,
+              486,
+              391,
+              520
+            ]
+          ],
+          "green": 4834,
+          "focused": true
+        },
+        "sent": "78",
+        "exit": 0,
+        "closed": true,
+        "diagnostics": [],
+        "elapsed_ms": 25734
+      },
+      "version": "1.150.0",
+      "extension": {
+        "install_method": "isolated-extensions-directory",
+        "exit_code": 0,
+        "version": "1.104.7",
+        "install": "completed",
+        "vsix_sha256": "859c5cce8355f262a72b4ce6b28602d2a7a7617d82f64703f3783aba4ae4bd3b",
+        "manifest_sha256": "4dc4f7d2dd20284e2a5b060dd31f0015e83da2f7e9488c0b5a188a69da0cc501",
+        "stage": "installed",
+        "source": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/ms-vscode-remote/vsextensions/remote-wsl/1.104.7/vspackage",
+        "id": "ms-vscode-remote.remote-wsl"
+      },
+      "category": "remote-wsl-linux-terminal",
+      "app": "vscode",
+      "editor": {
+        "version": "1.150.0",
+        "desktop": true,
+        "remoteName": "wsl",
+        "authority": true,
+        "processMatched": true,
+        "active": true,
+        "count": 1,
+        "closed": true,
+        "exit": 0,
+        "stage": "closed",
+        "refocus": true
+      },
+      "stage": "collected",
+      "observer_exit": 0,
+      "child": {
+        "case": "vscode-wsl",
+        "python": "3.12.3",
+        "system": "Linux",
+        "kernel": "6.18.58.1-microsoft-standard-WSL2",
+        "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+        "tty": [
+          true,
+          true,
+          true
+        ],
+        "wsl": true,
+        "remote_server_ancestor": true,
+        "samples": [
+          {
+            "grid": [
+              81,
+              34
+            ],
+            "mapping": null,
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 253468158
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f313b3263",
+                "elapsed_ns": 252468827
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b33343b383174",
+                "elapsed_ns": 252467125
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 252552351
+              }
+            },
+            "foreground": true,
+            "writer": {
+              "grid": [
+                81,
+                34
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3735482020202020201b5b333b3735482020202020201b5b33323b32482020202020201b5b33333b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              81,
+              34
+            ]
+          },
+          {
+            "grid": [
+              59,
+              27
+            ],
+            "mapping": null,
+            "probes": {
+              "cursor": {
+                "request": "1b5b333b37481b5b366e",
+                "sent": 10,
+                "response": "1b5b333b3752",
+                "elapsed_ns": 252601969
+              },
+              "attributes": {
+                "request": "1b5b63",
+                "sent": 3,
+                "response": "1b5b3f313b3263",
+                "elapsed_ns": 253050045
+              },
+              "size": {
+                "request": "1b5b313874",
+                "sent": 5,
+                "response": "1b5b383b32373b353974",
+                "elapsed_ns": 252445276
+              },
+              "unknown": {
+                "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+                "sent": 18,
+                "response": "",
+                "elapsed_ns": 252355770
+              }
+            },
+            "foreground": true,
+            "writer": {
+              "grid": [
+                59,
+                27
+              ],
+              "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3533482020202020201b5b333b3533482020202020201b5b32353b32482020202020201b5b32363b32482020202020201b5b306d1b5b48",
+              "sent": 109
+            },
+            "final": [
+              59,
+              27
+            ]
+          }
+        ],
+        "restored": true,
+        "before": {
+          "iflag": 27906,
+          "oflag": 5,
+          "cflag": 1215,
+          "lflag": 35387,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "foreground": true,
+        "initial_mapping": null,
+        "active": {
+          "iflag": 24576,
+          "oflag": 4,
+          "cflag": 1215,
+          "lflag": 2560,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "key": "78",
+        "key_ns": 100708745,
+        "after": {
+          "iflag": 27906,
+          "oflag": 5,
+          "cflag": 1215,
+          "lflag": 35387,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "elapsed_ns": 3876034419
+      },
+      "target": "wsl",
+      "elapsed_ms": 26348
+    }
+  ],
+  "cleanup": {
+    "unregistered": true,
+    "removed": true
+  },
+  "packages": {
+    "vscode": {
+      "sha256": "8c9d11299e55e46248c344542a9aa0b4943297ff06665fed4c3033b1c6e30f01",
+      "status": "available",
+      "source": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/VSCode-win32-x64-1.150.0.zip",
+      "version": "1.150.0",
+      "failure": null
+    },
+    "wezterm": {
+      "sha256": "57e5d03b585303d81e8b8e96d1230362852eb39aca92b3b29c7a42cfb82f9ac4",
+      "status": "available",
+      "source": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-windows-20240203-110809-5046fc22.zip",
+      "version": "20240203-110809-5046fc22",
+      "failure": null
+    },
+    "conemu": {
+      "sha256": "2a9b98ebecaede62665ef427b05b3a5ccdac7bd3202414fc0f4c10825b4f4ea2",
+      "status": "available",
+      "source": "https://github.com/ConEmu/ConEmu/releases/download/v23.07.24/ConEmuPack.230724.7z",
+      "version": "23.07.24",
+      "failure": null
+    },
+    "windows-terminal": {
+      "sha256": "273d6f1502eca1b5bd95c43f5d4d7ec72cc503df340102f8659717e5bead3437",
+      "status": "available",
+      "source": "https://github.com/microsoft/terminal/releases/download/v1.25.3131.0/Microsoft.WindowsTerminal_1.25.3131.0_x64.zip",
+      "version": "1.25.3131.0",
+      "failure": null
+    }
+  },
+  "wsl": {
+    "release": "24.04",
+    "version": "WSL version: 3.0.5.0  Kernel version: 6.18.58.1-1  WSLg version: 1.0.79  MSRDC version: 1.2.7391  Direct3D version: 1.611.1-81528511  DXCore version: 10.0.26100.1-240331-1435.ge-release  Windows version: 10.0.26100.33828",
+    "v2": true,
+    "sha256": "bb415d824822c4b878125729af451a5d18fb13d1cf5cbed9a7393ad64ac6039e",
+    "stage": "verified"
+  },
+  "run": "49526893135"
+}

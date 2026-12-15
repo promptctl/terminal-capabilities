@@ -42,6 +42,7 @@ INDEX = {
             "Composited desktop · verify client coordinates and later replies separately"),
     "F52": (["Q13.1"], ["E47a", "E47b", "E47c"],
             "Editor · pair the live guest with the widget and check the actual callback after replacement"),
+    "F53": (["Q13.1"], ["E48b"], "Windows and WSL · check the foreground writer against the visible grid"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
