@@ -1,2 +1,7 @@
 export {capture, assess} from './evidence.js'
 export type {Capture, Environment, Observation, Operation, Reason, Reasons, Scope, Source, Support, Target} from './evidence.js'
+export {parseVersion} from './versions.js'
+export type {Build, Product} from './versions.js'
+export {catalogue} from './catalogue.js'
+export type {Subject} from './catalogue.js'
+export type {Rule, Feature, Citation, Conditions} from './facts.js'
