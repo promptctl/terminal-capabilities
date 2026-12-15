@@ -54,6 +54,10 @@ INDEX = {
     "F59": (["Q18.2"], ["E55"], "Recover the actual palette entry after interruption"),
     "F60": (["Q09.1"], ["E56a", "E56b"], "Measure the same sample on each grid"),
     "F61": (["Q09.2"], ["E57"], "Compare a widget copy to logical text and separate ink controls"),
+    "F62": (["Q16.1"], ["E58b"], "Retain each grid through a delayed resize"),
+    "F63": (["Q14.1"], ["E59"], "Recover the original buffer and cursor on interruption"),
+    "F64": (["Q22.1"], ["E60"], "Keep reply timing independent of frame close and paint"),
+    "F67": (["Q17.1"], ["E63"], "Resample focus and paste state on resume"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
     "F20": (["Q20.1"], ["E15"], "CLI output · check the formatter and the final sink"),
     "F21": (["Q21.1"], ["E16"], "Shell widgets · test the next paste after accept and cancel"),
@@ -61,6 +65,11 @@ INDEX = {
     "F23": (["Q23.1"], ["E18"], "Frameworks · observe the input hook, host flags and cleanup writers"),
     "F24": (["Q24.1"], ["E19"], "Input readiness · verify echo before requesting a reply"),
     "F25": (["Q25.1"], ["E20"], "Shell integration · observe what the returning editor actually accepts"),
+    "F71": (["Q12.1"], ["E67"], "Require a progress recipient for update and clear"),
+    "F72": (["Q12.2"], ["E68"], "Check presentation, activation return and dismissal separately"),
+    "F73": (["Q14.1"], ["E69", "E69b"], "Recover only the changed surface"),
+    "F74": (["Q14.1"], ["E70"], "Distinguish text cursor recovery from pointer recovery"),
+    "F75": (["Q15.1"], ["E71"], "Preserve shell ownership, status and disclosure boundaries"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16"}

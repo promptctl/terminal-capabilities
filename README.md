@@ -203,3 +203,46 @@ widths.lookup({grid: 'panel', row: 5, column: 1, text: '中'})?.cells // 2
 Give each grid its own strategy. Measured cursor pairs are one-based [column, row]. An unknown sample returns null. `planText` keeps decoding, glyph coverage, shaping, bidirectional order, selection and copy independent for the exact sample. Its result contains your original text. Keep it local.
 
 For a preview, supply `palette.set` support and permission, plus an exact original `{scope, index, rgb}` as the third argument or known `palette.push` and `palette.pop` support. Keep the original RGB hex strings. For a stack action, save before changing. Apply the indicated restore or pop in your own `finally` on the same recipient. Reset can lose a custom value. These helpers perform no I/O.
+
+## Resize a grid and plan a reversible change
+
+```js
+import {createSession, readGeometry, planScreen, planMode} from 'terminal-capabilities'
+
+const session = createSession({output: {kind: 'browser'}})
+session.resize([{source: 'widget', cells: {columns: 80, rows: 21}},
+                {source: 'writer', cells: {columns: 64, rows: 16}}])
+session.inject({kind: 'mode', mode: 2026, status: 'reset'})
+const view = session.snapshot()
+readGeometry(view).supplied.writer.cells.columns // 64
+planScreen(view.input, 'screen.alternate').action // fallback without a known exit
+planMode(view, 2026).action // pair frame.open with frame.close
+session.close()
+```
+
+Pass a hop index as the second argument to both `resize` and `readGeometry` for another grid. Resize replaces that hop's size observations and retires its position and window requests. Use `session.probe({kind: 'window', measure: 'cells'})` with your input owner. The other measures are `pixels` and `cellPixels`. Zero pixel extents stay unavailable. Read reports independently of supplied sizes, clipped estimates and cursor positions.
+
+`planScreen` checks each operation on its route. For a paired change, supply support for both operations and initial `state` on the requested operation. For example, `screen.alternate` disabled means the main screen is active. It also needs `screen.main` support. Only describe a save slot as free or margins as default if you can verify that. Use ordinary output when the pair is missing.
+
+`planMode` handles reporting focus (1004), bracketing paste (2004) and synchronized frames (2026). Read `status` for the reported setting and `observed` for separate evidence about the actual event or paint. An open or permanent mode stays untouched. When the plan says `pair`, the caller applies the operation and releases a change it made on the same recipient in `finally`. Invalidate the mode after a change, recheck on resume and keep cleanup independent of pending inquiries. Enabling focus reporting can itself generate input. Keep unframed paste away from a reply matcher when the source is ambiguous.
+
+## Choose a host effect
+
+```js
+import {capture, planProgress, planAppearance, planAttention, planLifecycle} from 'terminal-capabilities'
+
+const scope = {target: 'build', recipient: 'tab', generation: 2}
+const input = capture({scope, output: {kind: 'browser'},
+  observations: ['progress.update', 'progress.clear'].map(operation =>
+    ({operation, scope, source: 'host', when: 'before', kind: 'support', value: true}))})
+
+planProgress(input, 'progress-only').action // {kind: 'progress', protocol: '9;4'}
+planProgress(input).action.kind // 'in-band' while the handler is unknown
+planAppearance(input, 'title.set').action.kind // 'skip'
+planAttention(input, {protocol: 99, recipients: 1, activate: true}).action.kind // 'skip'
+planLifecycle(input, {protocol: 633, owner: 'ordinary', emitter: 'sole'}).marks.action.kind // 'skip'
+```
+
+Supply `progress-only` only when the host confirms the current recipient handles progress without alerts. A collision calls for ordinary text where safe. For temporary appearance changes supply `{scope, operation}` as the third argument only when holding the original value for that recipient. The caller restores it in cleanup, or pairs push and pop for a supported stack. Keep title, decorations, text cursor and pointer separate. Reset can discard a custom setting.
+
+BEL, OSC 9, 99 and 777 need their own support and permission, including any required OS approval. Bind the plan to one recipient. For action reports and programmatic dismissal use 99 with an application-owned identifier. Declare `notice.action` and a paired return path for activation, `notice.close` for dismissal. Only a shell or its integration can own command marks. Supply an exit status only when observed. Directory disclosure requires a separate `shell.cwd` grant. The planners generate no events. See [the host comparisons](research/implementation/C6.md).

@@ -368,3 +368,39 @@ In [E56a](evidence/E56a.json) the flag starting at column 80 yielded column 5 of
 ## F61
 
 [E57](evidence/E57.json) preserved the exact wrapped logical string in both xterm.js selections and both isolated copy events. Two characters absent from the primary font produced identical nonempty patches. Inserting a non-joiner changed the Arabic raster. [These comparisons](implementation/C4.md) leave glyph identity, shaping correctness, visual order and the system clipboard unverified.
+
+## F62
+
+In [E58b](evidence/E58b.json) the resized widget reported 80 × 21 before the writer moved from 64 × 16. The controlling PTY remained 37 × 11. The last occupied column was 80, the cursor reported 81, and multiplying 10 reported pixels per cell by 80 overstated the reported width of 768. [Keep the observers separate](implementation/geometry.md).
+
+## F63
+
+[E59](evidence/E59.json) returned to the main marker, original history, visible cursor and original position after normal and interrupted drawing. Omitting the exit left ALT on the active buffer even after showing the cursor. The [cell and native comparisons](implementation/C3.md) support checking both operations and the starting state before changing screens.
+
+## F64
+
+In [E60](evidence/E60.json), both kitty and a tmux pane returned 2026 reset before a frame and set during it. In each open screenshot the five-cell region was still uniform. In each subsequent closed screenshot 985 pixels differed from the dominant background. Compare [F22](#f22), where waiting inside a different host's update delayed progress. [Close independently](implementation/C3.md), and distinguish the observed reply from display timing.
+
+## F67
+
+In [E63](evidence/E63.json) the browser widget emitted focus-out as soon as reporting was enabled. Withholding both initial reports and leaving the original settings in place preserved all successor pastes. Filtering the focus events left the measured paste untouched. A reply-shaped substring in plain paste lacks the framing that protects it in bracketed paste. [Interpret it only with the input owner's context](implementation/C3.md).
+
+## F71
+
+[E67](evidence/E67.json) showed one progress bar with zero alerts. The same ten commands added ten alerts with an intercepting OSC 9 handler, even with the progress add-on installed. [Check the actual handler](implementation/C6.md) before sending clear.
+
+## F72
+
+[E68](evidence/E68.json) kept one identified synthetic notice through an update. Activation could be lost while dismissal worked, or dismissal could fail after one delivered activation. A broadcast duplicated the presentation. [The in-page fixture](implementation/C6.md) cannot test native OS permission.
+
+## F73
+
+[E69](evidence/E69.json) restored a title stack while leaving tab colour, badge and status changed. In [E69b](evidence/E69b.json) the pane title changed independently of the window name. [Recovery](implementation/C6.md) needs evidence for each surface.
+
+## F74
+
+[E70](evidence/E70.json) changed cursor shape and colour independently of pointer style. Reset lost the custom colour. [Measured cell pixels and CSS state](implementation/C6.md) cannot establish native pointer painting.
+
+## F75
+
+[E71](evidence/E71.json) recovered status 7 in both integrated widget protocols. Missing status stayed unknown. A duplicate added a navigation stop and a nested consumer removed the outer marks. Compare [Zsh placement and pane effects](implementation/lifecycle.md).

@@ -249,3 +249,7 @@ The [package boundary](implementation/A1.md), [scoped observations](implementati
 [C2 live queries](implementation/C2.md) compares named reports with pixels, responder defaults with selected cells, flags with actual input, and grid reports with the next printable character. The timing comparison separates host deadlines, first useful output and calibrated paint.
 
 [C4 colour and text](implementation/C4.md) compares parser attributes and palette recovery with visible marks, grid positions and exact copied text.
+
+[C3 interactive callers](implementation/C3.md) pair resized grids, screen transitions and independent frame scheduling with keyboard, mouse, focus and paste handoffs.
+
+[C3 interaction](implementation/C3.md) separates the grid, screen, synchronized paint and input handoff. [C6 host effects](implementation/C6.md) checks recovery, notifications and shell navigation. [C8 adoption](implementation/C8.md) follows each installed caller to the next reader.
