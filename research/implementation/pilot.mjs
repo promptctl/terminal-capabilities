@@ -35,6 +35,10 @@ function dispatch(chunk) {
     if (chunk.includes(10)) lineReady()
   }
 }
+// [LAW:no-ambient-temporal-coupling] Establish descriptor startup independently of the host's raw interval.
+const gate = Buffer.alloc(1)
+send(control, 'L')
+if (readSync(control, gate) !== 1 || gate[0] !== 82) throw Error('missing input owner')
 input.on('data', dispatch)
 function writer(fd) {
   const paired = streams[0] === 'tty' && streams[fd] === 'tty' && fstatSync(0).rdev === fstatSync(fd).rdev
@@ -102,7 +106,6 @@ parser.flush()
 handed = true
 log.pending = owners.map(owner => owner.unresolved())
 send(control, 'H')
-const gate = Buffer.alloc(1)
 if (readSync(control, gate) !== 1 || gate[0] !== 71) throw Error('bad handoff')
 await line
 input.off('data', dispatch)
