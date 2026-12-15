@@ -1,4 +1,6 @@
 # Dot-sourced by capture.ps1 on a disposable Windows runner.
+. (Join-Path $PSScriptRoot '..\wsl\remote.ps1')
+
 # [LAW:one-source-of-truth] These releases identify both what we execute and what appears in E24/E25.
 function Get-FrontendPackages([string]$Root) {
     $packages = @(
@@ -98,8 +100,7 @@ function Get-FrontendLaunch([hashtable]$App, [string]$Command, [string[]]$Argume
         }
         'vscode' {
             if ($Target -eq 'wsl') {
-                # A local profile that launches wsl.exe cannot stand in for a remote extension host.
-                return @{ status = 'unavailable'; category = 'remote-wsl-extension-disabled-by-M13.4' }
+                return Get-RemoteEditorLaunch -App $App -Arguments $Arguments
             }
             $launch.category = 'empty-profile-terminal-startup'
             $profilePath = Join-Path $App.root 'isolated-profile'
