@@ -72,3 +72,20 @@ export function matchReply(query: Query, frame: Uint8Array) {
   if (replyKey(reply) !== key) return Object.freeze({kind: 'unclaimed', reason: 'different-query'} as const)
   return Object.freeze({kind: 'matched', key, reply} as const)
 }
+
+// [LAW:domain-language] A single request cannot append a fence with a separate reply owner.
+export function queryBytes(query: Query): Uint8Array {
+  replyKey(query)
+  function encode() {
+    switch (query.kind) {
+      case 'attributes': return '\x1b[c'
+      case 'version': return '\x1b[>0q'
+      case 'cursor': return '\x1b[6n'
+      case 'keyboard': return '\x1b[?u'
+      case 'mode': return '\x1b[?' + query.mode + '$p'
+      case 'colour': return '\x1b]' + query.selector + ';?\x07'
+      case 'image': return '\x1b_Gi=' + query.id + ',s=1,v=1,a=q,t=d,f=24;AAAA\x1b\\'
+    }
+  }
+  return Uint8Array.from(encode(), c => c.charCodeAt(0))
+}
