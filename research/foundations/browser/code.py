@@ -49,10 +49,10 @@ def sample(pid, guest):
 
 def collect(root, app, row):
     row["version"] = json.loads((app / "Resources/app/package.json").read_bytes())["version"]
-    dev, profile, guest = root / "study", root / "profile", root / "guest.json"
-    dev.mkdir()
+    dev, profile, guest = root / "extensions/local.host-observation-0.0.1", root / "profile", root / "guest.json"
+    dev.mkdir(parents=True)
     manifest = dict(name="host-observation", publisher="local", version="0.0.1", engines={"vscode": "^1.90.0"},
-                    activationEvents=["onStartupFinished"], main="./extension.cjs")
+                    activationEvents=["*"], main="./extension.cjs")
     (dev / "package.json").write_text(json.dumps(manifest))
     shutil.copy(EXTENSION, dev)
     (dev / "fixture.json").write_text(json.dumps(dict(root=str(root), python=sys.executable, guest=str(GUEST))))
@@ -65,7 +65,7 @@ def collect(root, app, row):
     env = dict(PATH="/opt/homebrew/bin:/usr/bin:/bin", HOME=str(root), TMPDIR=str(root),
                SHELL="/bin/zsh", ZDOTDIR=str(root), LANG="en_US.UTF-8")
     command = [app / "MacOS/Code", f"--user-data-dir={profile}", f"--extensions-dir={root}/extensions",
-               f"--extensionDevelopmentPath={dev}", "--skip-welcome", "--skip-release-notes", "--new-window"]
+               "--skip-welcome", "--skip-release-notes", "--new-window"]
     proc = subprocess.Popen(command, env=env, cwd=root, stdin=subprocess.DEVNULL,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
@@ -86,7 +86,13 @@ def collect(root, app, row):
         except subprocess.TimeoutExpired:
             proc.kill()
             row["shutdown"] = proc.wait(timeout=3)
+        row["opened"] = (root / "opened").exists()
         row["closed"] = (root / "closed").exists()
+        if not row["closed"]:
+            for log in profile.glob("logs/**/*.log"):
+                for line in log.read_text(errors="replace").splitlines():
+                    if "host-observation" in line or "extension.cjs" in line:
+                        print(log.name, line.replace(str(root), "<temporary>")[:260], file=sys.stderr)
         if guest.exists():
             row["guest"] = json.loads(guest.read_bytes())
 
