@@ -260,3 +260,23 @@ Compare [the two edges](implementation/C4.md#c43--m091) on the named recipient g
 ## Q09.2 · M09.2
 
 Use [matched browser selections](implementation/C4.md#c44--m092) and the text copied by the widget independently of raster evidence.
+
+## Q12.1 · M12.2
+
+[Progress surface and competing handlers](implementation/C6.md) test the complete lifecycle and count alerts even on clear.
+
+## Q12.2 · M12.3
+
+[In-page attention controls](implementation/C6.md) compare presentation, identifiers, actions, lost responses and dismissal.
+
+## Q14.1 · M14.4
+
+[Title recovery](implementation/C6.md) pairs the shell and pane with the tab and window observations.
+
+## Q14.1 · M14.5
+
+[Cursor and pointer](implementation/C6.md) compare independent visible changes through focus, nesting and an interrupted update.
+
+## Q15.1 · M15.2
+
+[Shell navigation](implementation/C6.md) contrasts direct, duplicate and consumed boundaries with explicit and omitted statuses.
