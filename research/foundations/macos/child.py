@@ -83,9 +83,11 @@ def measure(root, route, row):
         if not re.fullmatch(rb"(?:\x1b\[<\d+;\d+;\d+[Mm])*", raw):
             raise RuntimeError("unexpected input")
         row["calibration"] = raw.hex()
+    output(CSI + b"?25l")
+    row["queries"]["clear_row"] = query(CSI + b"8;1H" + CSI + b"6n")
     (root / (route + ".ready")).touch()
     wait(root / (route + ".observed"), 12)
-    output(CSI + b"0m" + CSI + b"7;1H" + b"AFTER")
+    output(CSI + b"?25h" + CSI + b"0m" + CSI + b"7;1H" + b"AFTER")
     row["queries"]["after"] = query(CHECKS["initial"])
 
 

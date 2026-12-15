@@ -80,6 +80,8 @@ def activation(root, pid, row, route):
     row.update(cell=[w, h], dimensions=list(image.size), clicks=[])
     if not 4 < w < 80 or not 1 < h / w < 4 or abs(image.width - w * 80) > 10:
         raise RuntimeError("unmatched marker")
+    row["blank_rgb_range"] = [hi - lo for lo, hi in image.crop(
+        (x, y + 7*h, x + 20*w, y + 8*h)).getextrema()[:3]]
     red = ImageChops.subtract(r, g)
     row["underline"] = []
     for col in (0, 5, 10, 15):
@@ -93,7 +95,7 @@ def activation(root, pid, row, route):
     time.sleep(.25)
     scale = image.width / bounds["Width"]
     for label, col, line in [("neighbour", 0, 1), ("label", 3, 1), ("right", 6, 1),
-                             ("escaped", 3, 2), ("fallback", 8, 3)]:
+                             ("escaped", 3, 2), ("fallback", 8, 3), ("again", 0, 1)]:
         pos = (bounds["X"] + (x + w*(col + .5))/scale, bounds["Y"] + (y + h*(line + .5))/scale)
         # Only click at a known fixture cell in our foreground window.
         previous = q.CGEventGetLocation(q.CGEventCreate(None))
@@ -105,7 +107,7 @@ def activation(root, pid, row, route):
                 raise RuntimeError(f"lost private window: {front=} {hit=} {error=}")
             click = q.CGEventCreateMouseEvent(None, event, pos, q.kCGMouseButtonLeft)
             q.CGEventSetIntegerValueField(click, q.kCGMouseEventClickState, 1)
-            if route == "tmux":
+            if route != "calibrate":
                 q.CGEventSetFlags(click, q.kCGEventFlagMaskShift)
             q.CGEventPost(q.kCGSessionEventTap, click)
             time.sleep(.08)
@@ -192,7 +194,7 @@ def launch(app, name, root, result):
 
 
 def main():
-    record = dict(question="Q13.1", method="M13.1b", utc=datetime.now(timezone.utc).isoformat(),
+    record = dict(question="Q13.1", method="M13.1c", utc=datetime.now(timezone.utc).isoformat(),
                   recorder_sha256=digest(HERE), child_sha256=digest(child.HERE),
                   system=platform.mac_ver()[0], python=platform.python_version(),
                   build=subprocess.check_output(["sw_vers", "-buildVersion"], text=True).strip(),
