@@ -1,0 +1,129 @@
+{
+  "revision": "0620b05dee5efc16f881b160009d8c42885ffd58",
+  "file": "research/evidence/E15.json",
+  "sha256": "d8d1357c412263c28633952f114682e74755596f25e3c4a36a5fe1f5ca335890",
+  "method": "M20.1",
+  "question": "Q20.1",
+  "versions": {
+    "npm": "11.21.3",
+    "proc-log": "6.1.0",
+    "@npmcli/config": "10.14.1",
+    "chalk": "5.6.2",
+    "supports-color": "10.2.2",
+    "@npmcli/redact": "4.0.0"
+  },
+  "pairs": [
+    {
+      "key": "split/auto",
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "exit": 1,
+      "stdout": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+      "stderr": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m ELSPROBLEMS\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Log files were not written due to the config logs-max=0\r\n"
+    },
+    {
+      "key": "split/--no-color",
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {},
+        "argv": [
+          "ls",
+          "--json",
+          "--no-color"
+        ]
+      },
+      "exit": 1,
+      "stdout": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+      "stderr": "npm error code ELSPROBLEMS\r\nnpm error missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\nnpm error Log files were not written due to the config logs-max=0\r\n"
+    },
+    {
+      "key": "split/NO_COLOR=0",
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {
+          "NO_COLOR": "0"
+        },
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "exit": 1,
+      "stdout": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+      "stderr": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m ELSPROBLEMS\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Log files were not written due to the config logs-max=0\r\n"
+    },
+    {
+      "key": "split/NO_COLOR=1",
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {
+          "NO_COLOR": "1"
+        },
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "exit": 1,
+      "stdout": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+      "stderr": "npm error code ELSPROBLEMS\r\nnpm error missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\nnpm error Log files were not written due to the config logs-max=0\r\n"
+    },
+    {
+      "key": "split/FORCE_COLOR=0",
+      "request": {
+        "route": "split",
+        "manifest": {
+          "name": "tc-fixture",
+          "version": "1.0.0",
+          "dependencies": {
+            "tc-absent": "2.0.0"
+          }
+        },
+        "env": {
+          "FORCE_COLOR": "0"
+        },
+        "argv": [
+          "ls",
+          "--json"
+        ]
+      },
+      "exit": 1,
+      "stdout": "{\n  \"version\": \"1.0.0\",\n  \"name\": \"tc-fixture\",\n  \"problems\": [\n    \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n  ],\n  \"dependencies\": {\n    \"tc-absent\": {\n      \"required\": \"2.0.0\",\n      \"missing\": true,\n      \"problems\": [\n        \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\"\n      ]\n    }\n  },\n  \"error\": {\n    \"code\": \"ELSPROBLEMS\",\n    \"summary\": \"missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\",\n    \"detail\": \"\"\n  }\n}\n",
+      "stderr": "\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m \u001b[94mcode\u001b[39m ELSPROBLEMS\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m missing: tc-absent@2.0.0, required by tc-fixture@1.0.0\r\n\u001b[1mnpm\u001b[22m \u001b[31merror\u001b[39m Log files were not written due to the config logs-max=0\r\n"
+    }
+  ]
+}

@@ -24,3 +24,17 @@ class WriterTest(unittest.TestCase):
         self.run_record['trials'][0]['writers'][0]['tty'] = False
         with self.assertRaisesRegex(ValueError, 'descriptor'):
             compare(self.run_record)
+
+
+class PipeTest(unittest.TestCase):
+    def test_recorder_and_complete_payloads(self):
+        data = json.loads((ROOT.parent / 'evidence/E38.json').read_bytes())
+        for field, name in [('recorder_sha256', 'pipe.py'), ('child_sha256', 'pipe.mjs')]:
+            self.assertEqual(data[field], hashlib.sha256((ROOT / name).read_bytes()).hexdigest())
+        self.assertEqual([r['role'] for r in data['trials']], ['human', 'human', 'pager', 'machine'])
+        plain = b'{"status":"ready"}'
+        for row, sgr in zip(data['trials'], [None, b'38;2;255;0;0', b'38;5;196', None], strict=True):
+            self.assertTrue(row['fifo'])
+            expected = b'\x1b[' + sgr + b'm' + plain + b'\x1b[0m' if sgr else plain
+            self.assertEqual(bytes.fromhex(row['received']), expected)
+            self.assertEqual(row['received'], row['output'])
