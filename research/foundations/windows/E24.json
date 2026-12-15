@@ -1,0 +1,1339 @@
+{
+  "evidence": "E24",
+  "question": "Q13.1",
+  "method": "M13.3",
+  "schema": "promptctl-windows-evidence/1",
+  "utc": "2026-12-15T01:56:00.8923735Z",
+  "source_versions": {
+    "powershell": "7.6.10",
+    "windows": {
+      "version": "10.0.26100",
+      "caption": "Microsoft Windows Server 2025 Datacenter",
+      "build": "26100"
+    },
+    "runner_image": {
+      "image_version": "20261207.335.1",
+      "image_os": "win25-vs2026"
+    },
+    "architecture": "X64"
+  },
+  "collector_digests": {
+    "remote_ps1": "8d9e9ffc685a8e0c7bc0caf7b78583ca06b6467eb56ed68e65fe8b3985b222ad",
+    "linux_probe_py": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+    "native_host_cs": "199e00eb3e5eaac2265966155a42398b779c8bb5a57aa95958b682937dc3ac3c",
+    "native_child_cs": "c7b5ad7e6110ff6e52e8d4d744873e97a40fffec4e0775cc9d16d278f3834751",
+    "capture_ps1": "6ea49f939938636d49a8ede7e6b60f6218fe4326cca96233109f73368821f4dd",
+    "frontend_ps1": "a915f59a98e194c88adfde2ddde82d06ee7b914ee7b5198f96a6a2623ba457dd"
+  },
+  "native_child_compiler": {
+    "version": "4.8.9221.0 built by: NET481REL1LAST_25H2",
+    "exit_code": 0,
+    "diagnostics": [],
+    "status": "observed"
+  },
+  "frontend_packages": {
+    "conemu": {
+      "status": "available",
+      "digest_scope": "downloaded_package",
+      "failure": null,
+      "version_kind": "verified_release",
+      "package_sha256": "2a9b98ebecaede62665ef427b05b3a5ccdac7bd3202414fc0f4c10825b4f4ea2",
+      "source": "https://github.com/ConEmu/ConEmu/releases/download/v23.07.24/ConEmuPack.230724.7z",
+      "version": "23.07.24"
+    },
+    "windows-terminal": {
+      "status": "available",
+      "digest_scope": "downloaded_package",
+      "failure": null,
+      "version_kind": "verified_release",
+      "package_sha256": "273d6f1502eca1b5bd95c43f5d4d7ec72cc503df340102f8659717e5bead3437",
+      "source": "https://github.com/microsoft/terminal/releases/download/v1.25.3131.0/Microsoft.WindowsTerminal_1.25.3131.0_x64.zip",
+      "version": "1.25.3131.0"
+    },
+    "mintty": {
+      "status": "available",
+      "digest_scope": "executable",
+      "failure": null,
+      "version_kind": "observed_executable",
+      "package_sha256": "c42538dcb59ddc4b46001d50480fb2c5962e957c3022aadc70a8ca0266221ff7",
+      "source": "Git for Windows runner executable",
+      "version": "3.8.3.0"
+    },
+    "vscode": {
+      "status": "available",
+      "digest_scope": "downloaded_package",
+      "failure": null,
+      "version_kind": "verified_release",
+      "package_sha256": "8c9d11299e55e46248c344542a9aa0b4943297ff06665fed4c3033b1c6e30f01",
+      "source": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/VSCode-win32-x64-1.150.0.zip",
+      "version": "1.150.0"
+    },
+    "wezterm": {
+      "status": "available",
+      "digest_scope": "downloaded_package",
+      "failure": null,
+      "version_kind": "verified_release",
+      "package_sha256": "57e5d03b585303d81e8b8e96d1230362852eb39aca92b3b29c7a42cfb82f9ac4",
+      "source": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-windows-20240203-110809-5046fc22.zip",
+      "version": "20240203-110809-5046fc22"
+    }
+  },
+  "environment_markers_present": {
+    "VTE_VERSION": false,
+    "TERM_PROGRAM": false,
+    "WSL_DISTRO_NAME": false,
+    "ConEmuPID": false,
+    "WT_SESSION": false,
+    "WSL_INTEROP": false
+  },
+  "path_categories": {
+    "windows_system32_present": true,
+    "python_path_present": false,
+    "git_for_windows_present": true,
+    "windows_apps_present": true
+  },
+  "runner_handles": {
+    "stdin": {
+      "get_console_mode": false,
+      "mode_flags": null,
+      "error_code": 6
+    },
+    "stdout": {
+      "get_console_mode": false,
+      "mode_flags": null,
+      "error_code": 6
+    },
+    "stderr": {
+      "get_console_mode": false,
+      "mode_flags": null,
+      "error_code": 6
+    }
+  },
+  "direct_console": {
+    "child": {
+      "case": "windows-new-console",
+      "status": "observed",
+      "queries": {
+        "cursor_position": {
+          "status": "observed",
+          "response_hex": "1b5b313b3152",
+          "stimulus_hex": "1b5b366e",
+          "elapsed_ticks": 27928
+        },
+        "device_attributes": {
+          "status": "observed",
+          "response_hex": "1b5b3f36313b343b363b373b31343b32313b32323b32333b32343b32383b33323b34323b353263",
+          "stimulus_hex": "1b5b63",
+          "elapsed_ticks": 2207
+        },
+        "terminal_version": {
+          "status": "silent",
+          "response_hex": "",
+          "stimulus_hex": "1b5b3e71",
+          "elapsed_ticks": 2509992
+        },
+        "foreground_color": {
+          "status": "observed",
+          "response_hex": "1b5d31303b7267623a636363632f636363632f636363631b5c",
+          "stimulus_hex": "1b5d31303b3f1b5c",
+          "elapsed_ticks": 52171
+        },
+        "background_color": {
+          "status": "observed",
+          "response_hex": "1b5d31313b7267623a306330632f306330632f306330631b5c",
+          "stimulus_hex": "1b5d31313b3f1b5c",
+          "elapsed_ticks": 2298
+        },
+        "unknown_private": {
+          "status": "silent",
+          "response_hex": "",
+          "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c",
+          "elapsed_ticks": 2533181
+        },
+        "window_size_before": {
+          "status": "observed",
+          "response_hex": "1b5b383b33303b31313074",
+          "stimulus_hex": "1b5b313874",
+          "elapsed_ticks": 3349
+        }
+      },
+      "cleanup": {
+        "status": "completed",
+        "process_exit_closes_child_handles": true
+      },
+      "handles": {
+        "stdin": {
+          "get_console_mode": true,
+          "mode_flags": 503,
+          "error_code": null
+        },
+        "stdout": {
+          "get_console_mode": true,
+          "mode_flags": 7,
+          "error_code": null
+        },
+        "stderr": {
+          "get_console_mode": true,
+          "mode_flags": 7,
+          "error_code": null
+        }
+      },
+      "console_device_handles": {
+        "CONIN$": {
+          "opened": true,
+          "get_console_mode": true,
+          "mode": {
+            "get_console_mode": true,
+            "mode_flags": 503,
+            "error_code": null
+          }
+        },
+        "CONOUT$": {
+          "opened": true,
+          "get_console_mode": true,
+          "mode": {
+            "get_console_mode": true,
+            "mode_flags": 7,
+            "error_code": null
+          }
+        }
+      },
+      "window": {
+        "available": true,
+        "visible": true,
+        "geometry_status": "observed",
+        "screen_left": 0,
+        "screen_top": 0,
+        "pixel_width": 0,
+        "pixel_height": 0,
+        "serving_process": "windows-native-child.exe",
+        "serving_process_version": "0.0.0.0"
+      },
+      "dimensions_before": {
+        "buffer_columns": 110,
+        "buffer_rows": 30,
+        "window_columns": 110,
+        "window_rows": 30
+      },
+      "dimensions_source": "CONOUT$",
+      "mode_experiment": {
+        "status": "observed",
+        "input_before": 503,
+        "output_before": 7,
+        "stderr_get_console_mode": true,
+        "stderr_mode_flags": 7,
+        "input_set_succeeded": true,
+        "output_set_succeeded": true
+      },
+      "handle_topology": "console_child",
+      "visual_stimulus_hex": "1b5d303b43385f52454144595f77696e646f77732d6e65772d636f6e736f6c65071b5b481b5b324a1b5b34383b323b32373b37373b3131356d202020201b5b306d201b5b33383b323b3235303b3139303b37306d43385f46471b5b306d201b5d383b3b68747470733a2f2f6578616d706c652e6f72672f63381b5c43385f4c494e4b1b5d383b3b1b5c0d0a43385f494e5055545f52454144590d0a",
+      "visual_stimulus_status": "observed",
+      "control_sample": {
+        "surface_status": "observed",
+        "screen_text": "     C8_FG C8_LI",
+        "screen_attributes": [
+          23,
+          23,
+          23,
+          23,
+          7,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "input": {
+        "status": "silent",
+        "response_hex": "",
+        "stimulus_hex": "78"
+      },
+      "input_events": {
+        "status": "observed",
+        "stimulus_hex": "78",
+        "response_hex": "78",
+        "synthetic_console_api_event": true
+      },
+      "mode_restoration": {
+        "status": "completed",
+        "input_before": 503,
+        "output_before": 7,
+        "input_after": 503,
+        "output_after": 7,
+        "exactly_restored": true
+      },
+      "dimensions_after": {
+        "buffer_columns": 110,
+        "buffer_rows": 30,
+        "window_columns": 110,
+        "window_rows": 30
+      }
+    },
+    "launch": {
+      "status": "observed",
+      "exit_code": 0,
+      "cleanup": "completed"
+    },
+    "status": "observed"
+  },
+  "redirected_pipes": {
+    "stdout_hex": "43385f5354444f5554",
+    "child": {
+      "case": "redirected-pipe-control",
+      "console_api_handles": {
+        "stdin": {
+          "get_console_mode": false,
+          "mode_flags": null,
+          "error_code": 6
+        },
+        "stdout": {
+          "get_console_mode": false,
+          "mode_flags": null,
+          "error_code": 6
+        },
+        "stderr": {
+          "get_console_mode": false,
+          "mode_flags": null,
+          "error_code": 6
+        }
+      },
+      "console_redirected": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      },
+      "synthetic_input_hex": "78",
+      "exit_status": "observed"
+    },
+    "stderr_hex": "43385f535444455252",
+    "exit_code": 0,
+    "status": "observed"
+  },
+  "conpty": {
+    "child": {
+      "case": "windows-child-conpty",
+      "status": "observed",
+      "queries": {
+        "cursor_position": {
+          "status": "observed",
+          "response_hex": "1b5b313b3152",
+          "stimulus_hex": "1b5b366e",
+          "elapsed_ticks": 26321
+        },
+        "device_attributes": {
+          "status": "observed",
+          "response_hex": "1b5b3f36313b363b373b32313b32323b32333b32343b32383b33323b343263",
+          "stimulus_hex": "1b5b63",
+          "elapsed_ticks": 1129
+        },
+        "terminal_version": {
+          "status": "observed",
+          "response_hex": "1b507c43705054592d6861726e6573732f312e301b5c",
+          "stimulus_hex": "1b5b3e71",
+          "elapsed_ticks": 122333
+        },
+        "foreground_color": {
+          "status": "silent",
+          "response_hex": "",
+          "stimulus_hex": "1b5d31303b3f1b5c",
+          "elapsed_ticks": 2524252
+        },
+        "background_color": {
+          "status": "silent",
+          "response_hex": "",
+          "stimulus_hex": "1b5d31313b3f1b5c",
+          "elapsed_ticks": 2515413
+        },
+        "unknown_private": {
+          "status": "silent",
+          "response_hex": "",
+          "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c",
+          "elapsed_ticks": 2510663
+        },
+        "window_size_before": {
+          "status": "observed",
+          "response_hex": "1b5b383b32343b383074",
+          "stimulus_hex": "1b5b313874",
+          "elapsed_ticks": 2514
+        },
+        "window_size_after": {
+          "status": "observed",
+          "response_hex": "1b5b383b33323b31303074",
+          "stimulus_hex": "1b5b313874",
+          "elapsed_ticks": 1183
+        }
+      },
+      "cleanup": {
+        "status": "completed",
+        "process_exit_closes_child_handles": true
+      },
+      "handles": {
+        "stdin": {
+          "get_console_mode": false,
+          "mode_flags": null,
+          "error_code": 6
+        },
+        "stdout": {
+          "get_console_mode": false,
+          "mode_flags": null,
+          "error_code": 6
+        },
+        "stderr": {
+          "get_console_mode": false,
+          "mode_flags": null,
+          "error_code": 6
+        }
+      },
+      "console_device_handles": {
+        "CONIN$": {
+          "opened": true,
+          "get_console_mode": true,
+          "mode": {
+            "get_console_mode": true,
+            "mode_flags": 503,
+            "error_code": null
+          }
+        },
+        "CONOUT$": {
+          "opened": true,
+          "get_console_mode": true,
+          "mode": {
+            "get_console_mode": true,
+            "mode_flags": 7,
+            "error_code": null
+          }
+        }
+      },
+      "window": {
+        "available": true,
+        "visible": false,
+        "geometry_status": "observed",
+        "screen_left": 0,
+        "screen_top": 0,
+        "pixel_width": 16,
+        "pixel_height": 16,
+        "serving_process": "windows-native-child.exe",
+        "serving_process_version": "0.0.0.0"
+      },
+      "dimensions_before": {
+        "buffer_columns": 80,
+        "buffer_rows": 24,
+        "window_columns": 80,
+        "window_rows": 24
+      },
+      "dimensions_source": "CONOUT$",
+      "mode_experiment": {
+        "status": "observed",
+        "input_before": 503,
+        "output_before": 7,
+        "stderr_get_console_mode": false,
+        "stderr_mode_flags": null,
+        "input_set_succeeded": true,
+        "output_set_succeeded": true
+      },
+      "handle_topology": "conpty_child_standard_streams",
+      "visual_stimulus_hex": "1b5d303b43385f52454144595f77696e646f77732d6368696c642d636f6e707479071b5b481b5b324a1b5b34383b323b32373b37373b3131356d202020201b5b306d201b5b33383b323b3235303b3139303b37306d43385f46471b5b306d201b5d383b3b68747470733a2f2f6578616d706c652e6f72672f63381b5c43385f4c494e4b1b5d383b3b1b5c0d0a43385f494e5055545f52454144590d0a",
+      "visual_stimulus_status": "observed",
+      "control_sample": {
+        "surface_status": "observed",
+        "screen_text": "     C8_FG C8_LI",
+        "screen_attributes": [
+          23,
+          23,
+          23,
+          23,
+          7,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "input": {
+        "status": "observed",
+        "response_hex": "78",
+        "stimulus_hex": "78"
+      },
+      "input_events": {
+        "status": "not_applicable",
+        "reason": "ConPTY input is a byte stream"
+      },
+      "mode_restoration": {
+        "status": "completed",
+        "input_before": 503,
+        "output_before": 7,
+        "input_after": 503,
+        "output_after": 7,
+        "exactly_restored": true
+      },
+      "dimensions_after": {
+        "buffer_columns": 100,
+        "buffer_rows": 32,
+        "window_columns": 100,
+        "window_rows": 32
+      }
+    },
+    "host_harness": "promptctl-conpty-synthetic-host/1",
+    "host": {
+      "status": "observed",
+      "initial_cells": {
+        "columns": 80,
+        "rows": 24
+      },
+      "requested_cells": {
+        "columns": 100,
+        "rows": 32
+      },
+      "resize": {
+        "status": "observed",
+        "hresult": 0,
+        "elapsed_ticks": 8404403,
+        "source": "ResizePseudoConsole",
+        "observed_after_input_wait": true
+      },
+      "input": {
+        "status": "observed",
+        "stimulus_hex": "78",
+        "elapsed_ticks": 8409432,
+        "ready_marker_seen": true
+      },
+      "output_hex": "1b5b3f39303031681b5b3f31303034681b5b3f32356c1b5b324a1b5b6d1b5b481b5d303b43385f52454144595f77696e646f77732d6368696c642d636f6e707479071b5b3f3235681b5b3e711b5d3939393b43382d636f6e74726f6c1b5c1b5b324a1b5b3f32356c1b5b34383b323b32373b37373b3131356d202020201b5b6d201b5b33383b323b3235303b3139303b37306d43385f4647201b5b6d1b5d383b69643d303030302d313b68747470733a2f2f6578616d706c652e6f72672f63381b5c43385f4c494e4b1b5d383b3b1b5c1b5b4b0d0a43385f494e5055545f52454144591b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b333b31481b5b3f3235681b5b383b33323b313030741b5b3f32356c1b5b34383b323b32373b37373b3131356d1b5b48202020201b5b6d201b5b33383b323b3235303b3139303b37306d43385f4647201b5b6d1b5d383b69643d303030302d313b68747470733a2f2f6578616d706c652e6f72672f63381b5c43385f4c494e4b1b5d383b3b1b5c1b5b4b0d0a43385f494e5055545f52454144591b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b333b31481b5b3f323568",
+      "child_exit_code": 0,
+      "host_responses": [
+        {
+          "request": "terminal_version",
+          "request_hex": "1b5b3e71",
+          "reply_hex": "1b507c43705054592d6861726e6573732f312e301b5c",
+          "stage": "query",
+          "status": "observed"
+        }
+      ],
+      "unknown_private_request": {
+        "status": "observed",
+        "reply_sent": false,
+        "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+      },
+      "cleanup": {
+        "status": "completed",
+        "owned_child_terminated": false
+      },
+      "stdio_bridge": "direct_conpty_child",
+      "output_redactions": {
+        "osc8_numeric_ids": 2,
+        "length_preserved": true
+      },
+      "output_bytes": 660
+    },
+    "status": "observed"
+  },
+  "frontends": {
+    "conemu": {
+      "case": "conemu-native",
+      "app": "conemu",
+      "version": "23.07.24",
+      "launch": {
+        "exit_code": null,
+        "status": "observed"
+      },
+      "endpoint": "native",
+      "ready_marker": {
+        "status": "observed"
+      },
+      "window": {
+        "available": true,
+        "visible": true,
+        "geometry_status": "observed",
+        "screen_left": 83,
+        "screen_top": 90,
+        "pixel_width": 664,
+        "pixel_height": 514,
+        "serving_process": "ConEmu64.exe",
+        "serving_process_version": "230724",
+        "title_match": true,
+        "focus": {
+          "status": "observed",
+          "title_match": true,
+          "foreground_verified": true
+        }
+      },
+      "screenshot": {
+        "sampled_blue_pixels": 0,
+        "status": "observed",
+        "crop_origin": "window_content_upper_left",
+        "file": "conemu-native.png",
+        "window": {
+          "available": true,
+          "visible": true,
+          "geometry_status": "observed",
+          "screen_left": 83,
+          "screen_top": 90,
+          "pixel_width": 664,
+          "pixel_height": 514,
+          "serving_process": "ConEmu64.exe",
+          "serving_process_version": "230724",
+          "title_match": true
+        },
+        "pixel_width": 500,
+        "sha256": "54ded5724ac8d959a8c5c035e446562fd551040ed1f1d4af04690e99c78aeae8",
+        "sampled_gold_pixels": 0,
+        "pixel_height": 180
+      },
+      "synthetic_input": {
+        "status": "observed",
+        "title_match": true,
+        "foreground_verified": true,
+        "stimulus_hex": "78",
+        "sent_key_events": 2
+      },
+      "probe": {
+        "case": "conemu-native",
+        "status": "observed",
+        "queries": {
+          "cursor_position": {
+            "status": "observed",
+            "response_hex": "1b5b313b3152",
+            "stimulus_hex": "1b5b366e",
+            "elapsed_ticks": 29437
+          },
+          "device_attributes": {
+            "status": "observed",
+            "response_hex": "1b5b3f313b3263",
+            "stimulus_hex": "1b5b63",
+            "elapsed_ticks": 3163
+          },
+          "terminal_version": {
+            "status": "silent",
+            "response_hex": "",
+            "stimulus_hex": "1b5b3e71",
+            "elapsed_ticks": 2579101
+          },
+          "foreground_color": {
+            "status": "silent",
+            "response_hex": "",
+            "stimulus_hex": "1b5d31303b3f1b5c",
+            "elapsed_ticks": 2508024
+          },
+          "background_color": {
+            "status": "silent",
+            "response_hex": "",
+            "stimulus_hex": "1b5d31313b3f1b5c",
+            "elapsed_ticks": 2501918
+          },
+          "unknown_private": {
+            "status": "silent",
+            "response_hex": "",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c",
+            "elapsed_ticks": 2582062
+          },
+          "window_size_before": {
+            "status": "observed",
+            "response_hex": "1b5b383b32353b383074",
+            "stimulus_hex": "1b5b313874",
+            "elapsed_ticks": 4435
+          }
+        },
+        "cleanup": {
+          "status": "completed",
+          "process_exit_closes_child_handles": true
+        },
+        "handles": {
+          "stdin": {
+            "get_console_mode": true,
+            "mode_flags": 439,
+            "error_code": null
+          },
+          "stdout": {
+            "get_console_mode": true,
+            "mode_flags": 3,
+            "error_code": null
+          },
+          "stderr": {
+            "get_console_mode": true,
+            "mode_flags": 3,
+            "error_code": null
+          }
+        },
+        "console_device_handles": {
+          "CONIN$": {
+            "opened": true,
+            "get_console_mode": true,
+            "mode": {
+              "get_console_mode": true,
+              "mode_flags": 439,
+              "error_code": null
+            }
+          },
+          "CONOUT$": {
+            "opened": true,
+            "get_console_mode": true,
+            "mode": {
+              "get_console_mode": true,
+              "mode_flags": 3,
+              "error_code": null
+            }
+          }
+        },
+        "window": {
+          "available": true,
+          "visible": true,
+          "geometry_status": "observed",
+          "screen_left": 95,
+          "screen_top": 150,
+          "pixel_width": 640,
+          "pixel_height": 425,
+          "serving_process": "ConEmu64.exe",
+          "serving_process_version": "230724"
+        },
+        "dimensions_before": {
+          "buffer_columns": 80,
+          "buffer_rows": 32766,
+          "window_columns": 80,
+          "window_rows": 25
+        },
+        "dimensions_source": "CONOUT$",
+        "mode_experiment": {
+          "status": "observed",
+          "input_before": 439,
+          "output_before": 3,
+          "stderr_get_console_mode": true,
+          "stderr_mode_flags": 3,
+          "input_set_succeeded": true,
+          "output_set_succeeded": true
+        },
+        "handle_topology": "console_child",
+        "visual_stimulus_hex": "1b5d303b43385f52454144595f636f6e656d752d6e6174697665071b5b481b5b324a1b5b34383b323b32373b37373b3131356d202020201b5b306d201b5b33383b323b3235303b3139303b37306d43385f46471b5b306d201b5d383b3b68747470733a2f2f6578616d706c652e6f72672f63381b5c43385f4c494e4b1b5d383b3b1b5c0d0a43385f494e5055545f52454144590d0a",
+        "visual_stimulus_status": "observed",
+        "control_sample": {
+          "surface_status": "observed",
+          "screen_text": "     C8_FG C8_LI",
+          "screen_attributes": [
+            23,
+            23,
+            23,
+            23,
+            7,
+            12,
+            12,
+            12,
+            12,
+            12,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "input": {
+          "status": "observed",
+          "response_hex": "78",
+          "stimulus_hex": "78"
+        },
+        "input_events": {
+          "status": "observed",
+          "stimulus_hex": "78",
+          "response_hex": "78",
+          "synthetic_console_api_event": true
+        },
+        "mode_restoration": {
+          "status": "completed",
+          "input_before": 439,
+          "output_before": 3,
+          "input_after": 439,
+          "output_after": 3,
+          "exactly_restored": true
+        },
+        "dimensions_after": {
+          "buffer_columns": 80,
+          "buffer_rows": 32766,
+          "window_columns": 80,
+          "window_rows": 25
+        }
+      },
+      "cleanup": {
+        "process_exited": true,
+        "status": "completed"
+      },
+      "host_cleanup_window": {
+        "status": "observed",
+        "window_found": true
+      },
+      "status": "observed",
+      "package": {
+        "status": "available",
+        "digest_scope": "downloaded_package",
+        "failure": null,
+        "version_kind": "verified_release",
+        "package_sha256": "2a9b98ebecaede62665ef427b05b3a5ccdac7bd3202414fc0f4c10825b4f4ea2",
+        "source": "https://github.com/ConEmu/ConEmu/releases/download/v23.07.24/ConEmuPack.230724.7z",
+        "version": "23.07.24"
+      },
+      "launch_category": "basic-new-process"
+    },
+    "vscode": {
+      "case": "vscode-native",
+      "app": "vscode",
+      "version": "1.150.0",
+      "launch": {
+        "exit_code": null,
+        "status": "observed"
+      },
+      "endpoint": "native",
+      "ready_marker": {
+        "status": "observed"
+      },
+      "window": {
+        "available": true,
+        "visible": true,
+        "geometry_status": "observed",
+        "screen_left": -8,
+        "screen_top": 0,
+        "pixel_width": 1040,
+        "pixel_height": 728,
+        "serving_process": "Code.exe",
+        "serving_process_version": "1.150.0",
+        "title_match": true,
+        "focus": {
+          "status": "observed",
+          "title_match": true,
+          "foreground_verified": true
+        }
+      },
+      "screenshot": {
+        "sampled_blue_pixels": 1,
+        "status": "observed",
+        "crop_origin": "window_content_upper_left",
+        "file": "vscode-native.png",
+        "window": {
+          "available": true,
+          "visible": true,
+          "geometry_status": "observed",
+          "screen_left": -8,
+          "screen_top": 0,
+          "pixel_width": 1040,
+          "pixel_height": 728,
+          "serving_process": "Code.exe",
+          "serving_process_version": "1.150.0",
+          "title_match": true
+        },
+        "pixel_width": 500,
+        "sha256": "adbe4cfd8a1c966b2ecf7b102e8e7e5f3025653d93b4e46e702f418a9d4a1717",
+        "sampled_gold_pixels": 0,
+        "pixel_height": 180
+      },
+      "synthetic_input": {
+        "status": "observed",
+        "title_match": true,
+        "foreground_verified": true,
+        "stimulus_hex": "78",
+        "sent_key_events": 2
+      },
+      "probe": {
+        "case": "vscode-native",
+        "status": "observed",
+        "queries": {
+          "cursor_position": {
+            "status": "observed",
+            "response_hex": "1b5b313b3152",
+            "stimulus_hex": "1b5b366e",
+            "elapsed_ticks": 157064
+          },
+          "device_attributes": {
+            "status": "observed",
+            "response_hex": "1b5b3f36313b3463",
+            "stimulus_hex": "1b5b63",
+            "elapsed_ticks": 223759
+          },
+          "terminal_version": {
+            "status": "observed",
+            "response_hex": "1b503e7c787465726d2e6a7328362e312e302d626574612e333337291b5c",
+            "stimulus_hex": "1b5b3e71",
+            "elapsed_ticks": 150629
+          },
+          "foreground_color": {
+            "status": "observed",
+            "response_hex": "1b5d31303b7267623a636363632f636363632f636363631b5c",
+            "stimulus_hex": "1b5d31303b3f1b5c",
+            "elapsed_ticks": 192765
+          },
+          "background_color": {
+            "status": "observed",
+            "response_hex": "1b5d31313b7267623a313931392f316131612f316231621b5c",
+            "stimulus_hex": "1b5d31313b3f1b5c",
+            "elapsed_ticks": 127177
+          },
+          "unknown_private": {
+            "status": "silent",
+            "response_hex": "",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c",
+            "elapsed_ticks": 2543634
+          },
+          "window_size_before": {
+            "status": "observed",
+            "response_hex": "1b5b383b33363b393774",
+            "stimulus_hex": "1b5b313874",
+            "elapsed_ticks": 372298
+          }
+        },
+        "cleanup": {
+          "status": "completed",
+          "process_exit_closes_child_handles": true
+        },
+        "handles": {
+          "stdin": {
+            "get_console_mode": true,
+            "mode_flags": 503,
+            "error_code": null
+          },
+          "stdout": {
+            "get_console_mode": true,
+            "mode_flags": 7,
+            "error_code": null
+          },
+          "stderr": {
+            "get_console_mode": true,
+            "mode_flags": 7,
+            "error_code": null
+          }
+        },
+        "console_device_handles": {
+          "CONIN$": {
+            "opened": true,
+            "get_console_mode": true,
+            "mode": {
+              "get_console_mode": true,
+              "mode_flags": 503,
+              "error_code": null
+            }
+          },
+          "CONOUT$": {
+            "opened": true,
+            "get_console_mode": true,
+            "mode": {
+              "get_console_mode": true,
+              "mode_flags": 7,
+              "error_code": null
+            }
+          }
+        },
+        "window": {
+          "available": true,
+          "visible": false,
+          "geometry_status": "observed",
+          "screen_left": 0,
+          "screen_top": 0,
+          "pixel_width": 0,
+          "pixel_height": 0,
+          "serving_process": "windows-native-child.exe",
+          "serving_process_version": "0.0.0.0"
+        },
+        "dimensions_before": {
+          "buffer_columns": 97,
+          "buffer_rows": 36,
+          "window_columns": 97,
+          "window_rows": 36
+        },
+        "dimensions_source": "CONOUT$",
+        "mode_experiment": {
+          "status": "observed",
+          "input_before": 503,
+          "output_before": 7,
+          "stderr_get_console_mode": true,
+          "stderr_mode_flags": 7,
+          "input_set_succeeded": true,
+          "output_set_succeeded": true
+        },
+        "handle_topology": "console_child",
+        "visual_stimulus_hex": "1b5d303b43385f52454144595f7673636f64652d6e6174697665071b5b481b5b324a1b5b34383b323b32373b37373b3131356d202020201b5b306d201b5b33383b323b3235303b3139303b37306d43385f46471b5b306d201b5d383b3b68747470733a2f2f6578616d706c652e6f72672f63381b5c43385f4c494e4b1b5d383b3b1b5c0d0a43385f494e5055545f52454144590d0a",
+        "visual_stimulus_status": "observed",
+        "control_sample": {
+          "surface_status": "observed",
+          "screen_text": "     C8_FG C8_LI",
+          "screen_attributes": [
+            23,
+            23,
+            23,
+            23,
+            7,
+            6,
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "input": {
+          "status": "observed",
+          "response_hex": "78",
+          "stimulus_hex": "78"
+        },
+        "input_events": {
+          "status": "observed",
+          "stimulus_hex": "78",
+          "response_hex": "78",
+          "synthetic_console_api_event": true
+        },
+        "mode_restoration": {
+          "status": "completed",
+          "input_before": 503,
+          "output_before": 7,
+          "input_after": 503,
+          "output_after": 7,
+          "exactly_restored": true
+        },
+        "dimensions_after": {
+          "buffer_columns": 97,
+          "buffer_rows": 36,
+          "window_columns": 97,
+          "window_rows": 36
+        }
+      },
+      "cleanup": {
+        "process_exited": true,
+        "status": "completed"
+      },
+      "host_cleanup_window": {
+        "status": "observed",
+        "window_found": true
+      },
+      "status": "observed",
+      "package": {
+        "status": "available",
+        "digest_scope": "downloaded_package",
+        "failure": null,
+        "version_kind": "verified_release",
+        "package_sha256": "8c9d11299e55e46248c344542a9aa0b4943297ff06665fed4c3033b1c6e30f01",
+        "source": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/c1c08d4bc39acf595a956a93846b9cd257d466af/VSCode-win32-x64-1.150.0.zip",
+        "version": "1.150.0"
+      },
+      "launch_category": "empty-profile-terminal-startup"
+    },
+    "wezterm": {
+      "case": "wezterm-native",
+      "app": "wezterm",
+      "version": "20240203-110809-5046fc22",
+      "launch": {
+        "exit_code": 0,
+        "status": "observed"
+      },
+      "endpoint": "native",
+      "ready_marker": {
+        "status": "timeout"
+      },
+      "window": {
+        "status": "not_observed"
+      },
+      "screenshot": {
+        "status": "not_observed"
+      },
+      "synthetic_input": {
+        "stimulus_hex": "78",
+        "status": "not_attempted"
+      },
+      "probe": null,
+      "cleanup": {
+        "process_exited": true,
+        "status": "completed"
+      },
+      "host_cleanup_window": {
+        "status": "not_observed",
+        "window_found": false
+      },
+      "status": "not_observed",
+      "package": {
+        "status": "available",
+        "digest_scope": "downloaded_package",
+        "failure": null,
+        "version_kind": "verified_release",
+        "package_sha256": "57e5d03b585303d81e8b8e96d1230362852eb39aca92b3b29c7a42cfb82f9ac4",
+        "source": "https://github.com/wezterm/wezterm/releases/download/20240203-110809-5046fc22/WezTerm-windows-20240203-110809-5046fc22.zip",
+        "version": "20240203-110809-5046fc22"
+      },
+      "launch_category": "private-gui-software-renderer"
+    },
+    "console_host": {
+      "source": "native child console window mapping",
+      "window": {
+        "available": true,
+        "visible": true,
+        "geometry_status": "observed",
+        "screen_left": 0,
+        "screen_top": 0,
+        "pixel_width": 0,
+        "pixel_height": 0,
+        "serving_process": "windows-native-child.exe",
+        "serving_process_version": "0.0.0.0"
+      },
+      "status": "observed"
+    },
+    "windows_terminal": {
+      "case": "windows-terminal-native",
+      "app": "windows-terminal",
+      "version": "1.25.3131.0",
+      "launch": {
+        "exit_code": null,
+        "status": "observed"
+      },
+      "endpoint": "native",
+      "ready_marker": {
+        "status": "observed"
+      },
+      "window": {
+        "available": true,
+        "visible": true,
+        "geometry_status": "observed",
+        "screen_left": 96,
+        "screen_top": 104,
+        "pixel_width": 769,
+        "pixel_height": 521,
+        "serving_process": "WindowsTerminal.exe",
+        "serving_process_version": "1.25.2611.09001",
+        "title_match": true,
+        "focus": {
+          "status": "observed",
+          "title_match": true,
+          "foreground_verified": true
+        }
+      },
+      "screenshot": {
+        "sampled_blue_pixels": 72,
+        "status": "observed",
+        "crop_origin": "window_content_upper_left",
+        "file": "windows-terminal-native.png",
+        "window": {
+          "available": true,
+          "visible": true,
+          "geometry_status": "observed",
+          "screen_left": 96,
+          "screen_top": 104,
+          "pixel_width": 769,
+          "pixel_height": 521,
+          "serving_process": "WindowsTerminal.exe",
+          "serving_process_version": "1.25.2611.09001",
+          "title_match": true
+        },
+        "pixel_width": 500,
+        "sha256": "e4de50105423a3c0bf21379f2dc30e1863c360de7f5f8ee7741a3dc551ba4ff9",
+        "sampled_gold_pixels": 10,
+        "pixel_height": 180
+      },
+      "synthetic_input": {
+        "status": "observed",
+        "title_match": true,
+        "foreground_verified": true,
+        "stimulus_hex": "78",
+        "sent_key_events": 2
+      },
+      "probe": {
+        "case": "windows-terminal-native",
+        "status": "observed",
+        "queries": {
+          "cursor_position": {
+            "status": "observed",
+            "response_hex": "1b5b313b3152",
+            "stimulus_hex": "1b5b366e",
+            "elapsed_ticks": 26847
+          },
+          "device_attributes": {
+            "status": "observed",
+            "response_hex": "1b5b3f36313b343b363b373b31343b32313b32323b32333b32343b32383b33323b34323b353263",
+            "stimulus_hex": "1b5b63",
+            "elapsed_ticks": 2035
+          },
+          "terminal_version": {
+            "status": "silent",
+            "response_hex": "",
+            "stimulus_hex": "1b5b3e71",
+            "elapsed_ticks": 2519229
+          },
+          "foreground_color": {
+            "status": "observed",
+            "response_hex": "1b5d31303b7267623a636363632f636363632f636363631b5c",
+            "stimulus_hex": "1b5d31303b3f1b5c",
+            "elapsed_ticks": 4390
+          },
+          "background_color": {
+            "status": "observed",
+            "response_hex": "1b5d31313b7267623a306330632f306330632f306330631b5c",
+            "stimulus_hex": "1b5d31313b3f1b5c",
+            "elapsed_ticks": 1791
+          },
+          "unknown_private": {
+            "status": "silent",
+            "response_hex": "",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c",
+            "elapsed_ticks": 2515865
+          },
+          "window_size_before": {
+            "status": "observed",
+            "response_hex": "1b5b383b32343b383074",
+            "stimulus_hex": "1b5b313874",
+            "elapsed_ticks": 2719
+          }
+        },
+        "cleanup": {
+          "status": "completed",
+          "process_exit_closes_child_handles": true
+        },
+        "handles": {
+          "stdin": {
+            "get_console_mode": true,
+            "mode_flags": 503,
+            "error_code": null
+          },
+          "stdout": {
+            "get_console_mode": true,
+            "mode_flags": 7,
+            "error_code": null
+          },
+          "stderr": {
+            "get_console_mode": true,
+            "mode_flags": 7,
+            "error_code": null
+          }
+        },
+        "console_device_handles": {
+          "CONIN$": {
+            "opened": true,
+            "get_console_mode": true,
+            "mode": {
+              "get_console_mode": true,
+              "mode_flags": 503,
+              "error_code": null
+            }
+          },
+          "CONOUT$": {
+            "opened": true,
+            "get_console_mode": true,
+            "mode": {
+              "get_console_mode": true,
+              "mode_flags": 7,
+              "error_code": null
+            }
+          }
+        },
+        "window": {
+          "available": true,
+          "visible": true,
+          "geometry_status": "observed",
+          "screen_left": 0,
+          "screen_top": 0,
+          "pixel_width": 0,
+          "pixel_height": 0,
+          "serving_process": "windows-native-child.exe",
+          "serving_process_version": "0.0.0.0"
+        },
+        "dimensions_before": {
+          "buffer_columns": 80,
+          "buffer_rows": 24,
+          "window_columns": 80,
+          "window_rows": 24
+        },
+        "dimensions_source": "CONOUT$",
+        "mode_experiment": {
+          "status": "observed",
+          "input_before": 503,
+          "output_before": 7,
+          "stderr_get_console_mode": true,
+          "stderr_mode_flags": 7,
+          "input_set_succeeded": true,
+          "output_set_succeeded": true
+        },
+        "handle_topology": "console_child",
+        "visual_stimulus_hex": "1b5d303b43385f52454144595f77696e646f77732d7465726d696e616c2d6e6174697665071b5b481b5b324a1b5b34383b323b32373b37373b3131356d202020201b5b306d201b5b33383b323b3235303b3139303b37306d43385f46471b5b306d201b5d383b3b68747470733a2f2f6578616d706c652e6f72672f63381b5c43385f4c494e4b1b5d383b3b1b5c0d0a43385f494e5055545f52454144590d0a",
+        "visual_stimulus_status": "observed",
+        "control_sample": {
+          "surface_status": "observed",
+          "screen_text": "     C8_FG C8_LI",
+          "screen_attributes": [
+            23,
+            23,
+            23,
+            23,
+            7,
+            6,
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        },
+        "input": {
+          "status": "observed",
+          "response_hex": "78",
+          "stimulus_hex": "78"
+        },
+        "input_events": {
+          "status": "observed",
+          "stimulus_hex": "78",
+          "response_hex": "78",
+          "synthetic_console_api_event": true
+        },
+        "mode_restoration": {
+          "status": "completed",
+          "input_before": 503,
+          "output_before": 7,
+          "input_after": 503,
+          "output_after": 7,
+          "exactly_restored": true
+        },
+        "dimensions_after": {
+          "buffer_columns": 80,
+          "buffer_rows": 24,
+          "window_columns": 80,
+          "window_rows": 24
+        }
+      },
+      "cleanup": {
+        "process_exited": true,
+        "status": "completed"
+      },
+      "host_cleanup_window": {
+        "status": "not_observed",
+        "window_found": false
+      },
+      "status": "observed",
+      "package": {
+        "status": "available",
+        "digest_scope": "downloaded_package",
+        "failure": null,
+        "version_kind": "verified_release",
+        "package_sha256": "273d6f1502eca1b5bd95c43f5d4d7ec72cc503df340102f8659717e5bead3437",
+        "source": "https://github.com/microsoft/terminal/releases/download/v1.25.3131.0/Microsoft.WindowsTerminal_1.25.3131.0_x64.zip",
+        "version": "1.25.3131.0"
+      },
+      "launch_category": "portable-new-window-new-tab"
+    }
+  },
+  "cleanup": {
+    "collector_owned_children_closed": true,
+    "status": "completed"
+  }
+}
