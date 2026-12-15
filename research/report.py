@@ -35,6 +35,7 @@ INDEX = {
     "F48": (["Q06.1"], ["E43"], "Installed renderer · inspect incoming keys and post-exit flags separately"),
     "F07": (["Q07.1"], ["E09"], "Version catalogue · verify the installed build separately"),
     "F08": (["Q08.1"], ["E13", "E14"], "Shared panes · evaluate each display and the common input separately"),
+    "F49": (["Q08.1"], ["E44"], "Installed clients · preserve the destination on a mixed audience"),
     "F09": (["Q09.1"], ["E07"], "Text layout · check wrapping and glyphs on the target"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
 }
