@@ -13,3 +13,7 @@ Read dimensions at the widget, wire, PTY and writer before and after a deliberat
 ## M13.5b
 
 The [first comparison](same-row.json) still invoked the original callback over an unlinked label. It also reported the previous handler's choice after replacement. Test for cross-row invalidation. Repeat the exact six requests under three histories. In each use the same browser and settings, starting with a fresh widget. First replace the row as before. Then add one pointer move to another row between frames. Finally dispose and recreate the widget between frames. Record handler identity and which callback receives the click independently of the request. Require a working linked control and a fresh unlinked negative. A stale target in the reused arm is evidence. Do not conflate handler invocation with browser navigation.
+
+## M13.5c
+
+Check the process boundary in actual VS Code and JupyterLab sessions with a dedicated terminal profile and the same synthetic foreground child. Start each app on a clean home, serve JupyterLab on loopback only, avoid user extensions and retain no credentials. Open a real integrated terminal. Check that a fixed label and cursor query pass from the child, that a widget appears and whether its cursor reply reaches that child. Change the window or viewport dimensions, then compare the child grid and widget pixels. Close the synthetic session and verify termios. Missing setup, no terminal or failed cleanup invalidate those comparisons. Unknown product-side handler policy stays unknown. Do not navigate to an external site.
