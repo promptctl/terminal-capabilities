@@ -334,3 +334,7 @@ The same signed Warp binary as the [failed E22 launch](foundations/macos/failed/
 ## F53
 
 In [E48b](evidence/E48b.json) the [Windows and WSL pairs](implementation/B7.3.md) followed real host-window changes. At both sizes on Windows Terminal, ConEmu, WezTerm and VS Code the writer, foreground child and returned cell counts agreed. Pixel estimates rounded to those grids. The same editor window size yielded 114 columns locally and 81 remotely. Its device attributes also differed. The separate new console mapped a zero-size OpenConsole window while a direct conhost child existed. No qualifying visible window was found for that case. A process association alone cannot supply display geometry. The [first run](failed/E48a.json) failed final scratch cleanup and remains excluded.
+
+## F54
+
+In [E49c](evidence/E49c.json), changing the private terminfo database under [M07.2](implementation/C1.1.md) changed what the writer could look up for the same TERM. The installed entry reported 256 colours, automatic margins and a cursor template. Both PTY masters received the same framed label. Together with the [container pair](foundations/transport/study.md), this supports separating local lookup from direct delivery. Neither PTY establishes rendering or activation.
