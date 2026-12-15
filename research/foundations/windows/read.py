@@ -24,61 +24,41 @@ def handle_category(value):
 
 
 def restored(child):
-    if not isinstance(child, dict):
-        return False
-    if isinstance(child.get("mode_restoration"), dict):
-        modes = child["mode_restoration"]
-        return (modes.get("exactly_restored") is True
-                and modes.get("input_before") == modes.get("input_after")
-                and modes.get("output_before") == modes.get("output_after"))
-    if "termios_restored" in child:
-        return child.get("termios_restored") is True
-    return True
+    modes = child.get("mode_restoration", {})
+    return (status(modes) == "completed" and modes.get("exactly_restored") is True
+            and all(type(modes.get(f"{side}_before")) is int
+                    and modes[f"{side}_before"] == modes.get(f"{side}_after")
+                    for side in ("input", "output")))
 
 
-def arm_cleanup(value):
-    if not isinstance(value, dict):
-        return "unobserved"
-    if value.get("status") in ("not_attempted", "failed_setup") and not any(
-            key in value for key in ("launch", "child", "probe", "host", "result", "exit_code")):
-        return "not_applicable"
-    launch = value.get("launch")
-    if isinstance(launch, dict) and launch.get("cleanup") not in (None, "completed", "not_started"):
-        return "failed"
-    if isinstance(launch, dict) and launch.get("status") == "observed" and launch.get("cleanup") is None:
-        if not isinstance(value.get("cleanup"), dict) or value["cleanup"].get("status") != "completed":
-            return "unobserved"
-    nested_states = []
-    for key in ("host", "result", "child", "probe"):
-        nested = value.get(key)
-        if isinstance(nested, dict):
-            nested_states.append(arm_cleanup(nested))
-    own_cleanup = value.get("cleanup")
-    if isinstance(own_cleanup, dict) and "status" in own_cleanup:
-        if own_cleanup["status"] not in ("completed", "not_applicable"):
-            return "failed"
-        if own_cleanup["status"] == "completed":
-            nested_states.append("completed")
-    child_record = value.get("child")
-    if (isinstance(child_record, dict) and child_record.get("case") == "redirected-pipe-control"
-            and isinstance(value.get("exit_code"), int)
-            and child_record.get("exit_status") == "observed"):
+def disposal(record):
+    # [LAW:verifiable-goals] The original aggregate flag was unconditional. Each launched
+    # process supplies its own exit result. The pipe child has no console modes to undo.
+    def checked(case, process_exit, child):
+        if status(case) in {"not_attempted", "unobserved"}:
+            return "not_attempted"
+        if not process_exit:
+            return "unverified"
+        if child is not None and (status(child.get("cleanup")) != "completed" or not restored(child)):
+            return "unverified"
         return "completed"
-    elif value.get("exit_code") == 0 and isinstance(value.get("child"), dict):
-        nested_states.append("completed")
-    elif isinstance(launch, dict) and launch.get("cleanup") == "completed":
-        nested_states.append("completed")
-    elif value.get("status") in ("not_attempted", "failed_setup") and not nested_states:
-        return "not_applicable"
-    if any(state == "failed" for state in nested_states):
-        return "failed"
-    if any(state == "unobserved" for state in nested_states):
-        return "unobserved"
-    for key in ("child", "probe"):
-        nested = value.get(key)
-        if isinstance(nested, dict) and status(nested) == "observed" and not restored(nested):
-            return "failed"
-    return "completed" if nested_states else "unobserved"
+
+    direct = record["direct_console"]
+    launch = direct.get("launch", {})
+    pipe = record["redirected_pipes"]
+    conpty = record["conpty"]
+    host = conpty.get("host") or {}
+    states = {
+        "direct_console": checked(direct, launch.get("exit_code") == 0 and launch.get("cleanup") == "completed", direct.get("child")),
+        "redirected_pipes": checked(pipe, pipe.get("exit_code") == 0, None),
+        "conpty": checked(conpty, host.get("child_exit_code") == 0 and status(host.get("cleanup")) == "completed", conpty.get("child")),
+    }
+    for name, attempt in record["frontends"].items():
+        if name != "console_host":
+            cleanup = attempt.get("cleanup", {})
+            states[name] = checked(attempt, status(cleanup) == "completed" and cleanup.get("process_exited") is True,
+                                   attempt.get("probe"))
+    return states
 
 
 def validate(record, evidence_directory=None):
@@ -97,7 +77,7 @@ def validate(record, evidence_directory=None):
                 and isinstance(direct_handles[name].get("mode_flags"), int)
                 for name in ("stdin", "stdout", "stderr"))
         and status(direct_child.get("cleanup")) == "completed"
-        and direct_child.get("mode_restoration", {}).get("exactly_restored") is True
+        and restored(direct_child)
         and status(direct_child.get("input_events")) == "observed"
         and direct_child.get("input_events", {}).get("response_hex") == "78")
     if status(direct) == "observed" and not direct_control_valid:
@@ -110,6 +90,8 @@ def validate(record, evidence_directory=None):
     pipe_control_valid = bool(
         isinstance(pipe_child, dict) and status(pipe_child.get("exit_status")) == "observed"
         and pipe_child.get("synthetic_input_hex") == "78"
+        and all(pipe_child.get("console_api_handles", {}).get(name, {}).get("get_console_mode") is False
+                for name in ("stdin", "stdout", "stderr"))
         and all(pipe_child.get("console_redirected", {}).get(name) is True for name in ("stdin", "stdout", "stderr"))
         and pipe.get("stdout_hex") == "43385f5354444f5554"
         and pipe.get("stderr_hex") == "43385f535444455252"
@@ -120,14 +102,13 @@ def validate(record, evidence_directory=None):
         raise ValueError("pipe controls pass but status says failed_setup")
 
     conpty = record.get("conpty", {})
-    host = conpty.get("host", {})
+    host = conpty.get("host") or {}
     child = conpty.get("child")
     requested = host.get("requested_cells", {})
     initial = host.get("initial_cells", {})
     child_dimensions = (child or {}).get("dimensions_after", {})
     device_handles = (child or {}).get("console_device_handles", {})
     child_handles = (child or {}).get("handles", {})
-    mode_restore = (child or {}).get("mode_restoration", {})
     output_redactions = host.get("output_redactions", {})
     conpty_control_valid = bool(
         status(host) == "observed" and isinstance(child, dict) and status(child) == "observed"
@@ -146,9 +127,7 @@ def validate(record, evidence_directory=None):
         and (child.get("dimensions_before") or {}).get("window_columns") == 80
         and (child.get("dimensions_before") or {}).get("window_rows") == 24
         and requested.get("columns") == 100 and requested.get("rows") == 32
-        and mode_restore.get("exactly_restored") is True
-        and mode_restore.get("input_before") == mode_restore.get("input_after")
-        and mode_restore.get("output_before") == mode_restore.get("output_after")
+        and restored(child)
         and output_redactions.get("length_preserved") is True
         and isinstance(output_redactions.get("osc8_numeric_ids"), int)
         and child_dimensions.get("window_columns") == requested.get("columns")
@@ -158,16 +137,11 @@ def validate(record, evidence_directory=None):
     if status(conpty) == "failed_setup" and conpty_control_valid:
         raise ValueError("ConPTY controls pass but status says failed_setup")
 
-    observed = (status(direct) == "observed" or status(conpty) == "observed"
-                or any(status(value) == "observed" for value in record.get("frontends", {}).values()))
-    arm_states = {"direct_console": arm_cleanup(direct),
-                  "redirected_pipes": arm_cleanup(pipe),
-                  "conpty": arm_cleanup(conpty)}
-    arm_states.update({name: arm_cleanup(value) for name, value in record.get("frontends", {}).items()
-                       if name != "console_host"})
-    if observed and any(state in ("failed", "unobserved") for state in arm_states.values()
-                        if state != "not_applicable"):
-        raise ValueError("observed Windows data lacks verified per-arm disposal")
+    states = disposal(record)
+    arms = {**record["frontends"], "direct_console": direct, "conpty": conpty, "redirected_pipes": pipe}
+    for name, result in states.items():
+        if status(arms[name]) in {"observed", "not_observed"} and result != "completed":
+            raise ValueError(f"{name} lacks verified process exit or mode restoration")
 
     for name, attempt in record.get("frontends", {}).items():
         if name == "console_host" or not isinstance(attempt, dict):
@@ -219,7 +193,7 @@ def render(record, evidence_directory=None):
         print(f"  dimensions={child.get('dimensions_before')}→{child.get('dimensions_after')} "
               f"mode-restored={child.get('mode_restoration', {}).get('exactly_restored')} "
               f"synthetic-console-key={status(child.get('input_events'))}")
-        window = child.get("window", {})
+        window = child.get("window") or {}
         process = window.get("serving_process") or "unobserved"
         identity = "observed" if isinstance(process, str) and process.lower() in ("openconsole.exe", "conhost.exe") else "unestablished"
         lookup = "observed" if window.get("available") is True else "not_observed"
@@ -234,7 +208,7 @@ def render(record, evidence_directory=None):
     print(f"redirected-pipe control={status(pipe)} stdin/stdout/stderr redirected="
           f"{pipe_child.get('console_redirected')} stdout={pipe.get('stdout_hex')} stderr={pipe.get('stderr_hex')}")
     conpty = record.get("conpty", {})
-    host = conpty.get("host", {})
+    host = conpty.get("host") or {}
     child = conpty.get("child") or {}
     print(f"synthetic ConPTY host={status(host)} child={status(child)} "
           f"resize={status(host.get('resize'))} input={status(host.get('input'))} "
@@ -257,7 +231,7 @@ def render(record, evidence_directory=None):
             if name == "console_host":
                 continue
             package = packages.get(name.replace("windows_terminal", "windows-terminal"), {})
-            window = value.get("window", {})
+            window = value.get("window") or {}
             print(f"  {name}: {status(value)} version={value.get('version', package.get('version', 'unobserved'))} "
                   f"launch={value.get('launch_category', 'unobserved')} ready={status(value.get('ready_marker'))} "
                   f"visible={window.get('visible', 'unobserved')} screenshot={status(value.get('screenshot'))} "
@@ -266,19 +240,7 @@ def render(record, evidence_directory=None):
             if isinstance(value.get("probe"), dict):
                 probe = value["probe"]
                 print(f"    probe={status(probe)} handles={probe.get('handles')} input={probe.get('input')}")
-        mapped = frontends.get("console_host", {})
-        mapped_window = mapped.get("window", {})
-        process = mapped_window.get("serving_process") or "unobserved"
-        identity = "observed" if isinstance(process, str) and process.lower() in ("openconsole.exe", "conhost.exe") else "unestablished"
-        print(f"Console Host window identity={identity} serving-process={process} "
-              f"visible={mapped_window.get('visible', 'unobserved')} "
-              f"geometry={mapped_window.get('pixel_width', 'unobserved')}x{mapped_window.get('pixel_height', 'unobserved')}")
-    arm_states = {"direct-console": arm_cleanup(record.get("direct_console")),
-                  "pipes": arm_cleanup(record.get("redirected_pipes")),
-                  "ConPTY": arm_cleanup(record.get("conpty"))}
-    arm_states.update({name: arm_cleanup(value) for name, value in record.get("frontends", {}).items()
-                       if name != "console_host"})
-    print("per-arm disposal=" + ", ".join(f"{name}:{value}" for name, value in arm_states.items()))
+    print("per-arm disposal=" + ", ".join(f"{name}:{value}" for name, value in disposal(record).items()))
 
 
 def main(argv=None):

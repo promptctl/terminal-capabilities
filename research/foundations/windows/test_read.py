@@ -1,141 +1,92 @@
+"""Challenge the measurements that give E24 its interpretation."""
 import contextlib
-import hashlib
 import io
-import tempfile
-import unittest
 from pathlib import Path
+import unittest
 
 import read
 
+HERE = Path(__file__).resolve().parent
+
 
 class WindowsReaderTests(unittest.TestCase):
-    def record(self):
-        return {
-            "evidence": "E24", "question": "Q13.1",
-            "schema": "promptctl-windows-evidence/1", "utc": "2026-01-01T00:00:00Z",
-            "source_versions": {"windows": {"build": "26100"}, "runner_image": {"image_os": "windows-2025", "image_version": "test"}, "powershell": "7"},
-            "runner_handles": {name: {"get_console_mode": False} for name in ("stdin", "stdout", "stderr")},
-            "direct_console": {"status": "failed_setup", "launch": {"status": "failed_setup"}, "child": None},
-            "redirected_pipes": {"status": "observed", "stdout_hex": "43385f5354444f5554", "stderr_hex": "43385f535444455252", "exit_code": 0, "child": {"case": "redirected-pipe-control", "console_redirected": {"stdin": True, "stdout": True, "stderr": True}, "synthetic_input_hex": "78", "exit_status": "observed"}},
-            "conpty": {"status": "failed_setup", "host": {"status": "invalid_control", "resize": {"status": "not_attempted"}, "input": {"status": "not_attempted"}, "cleanup": {"status": "completed"}}},
-            "frontends": {"windows_terminal": {"status": "not_attempted"}},
-            "cleanup": {"status": "completed"},
-        }
+    def setUp(self):
+        self.record = read.load(HERE / "E24.json")
+        self.console = self.record["direct_console"]
+        self.child = self.console["child"]
+        self.bridge = self.record["conpty"]
 
     def test_renders_failed_setup_and_pipe_control_separately(self):
+        self.record["direct_console"] = {"status": "failed_setup", "launch": {"status": "failed_setup"}}
+        self.record["frontends"]["console_host"] = {"status": "not_observed", "window": None}
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            read.render(self.record())
-        text = output.getvalue()
-        self.assertIn("new console launch=failed_setup", text)
-        self.assertIn("redirected-pipe control=observed", text)
-        self.assertIn("synthetic ConPTY host=invalid_control", text)
-        self.assertIn("windows_terminal: not_attempted", text)
+            read.render(self.record, HERE)
+        self.assertIn("new console launch=failed_setup", output.getvalue())
+        self.assertIn("redirected-pipe control=observed", output.getvalue())
+        self.assertIn("synthetic ConPTY host=observed", output.getvalue())
 
     def test_rejects_other_schema(self):
-        record = self.record()
-        record["schema"] = "future"
-        with self.assertRaises(ValueError):
-            read.validate(record)
+        self.record["schema"] = "future"
+        with self.assertRaisesRegex(ValueError, "schema"):
+            read.validate(self.record)
 
     def test_rejects_missing_positive_console_key_marker(self):
-        record = self.record()
-        record["direct_console"] = {
-            "status": "observed", "launch": {"status": "observed"},
-            "child": {"status": "observed", "handles": {name: {"get_console_mode": True, "mode_flags": 7} for name in ("stdin", "stdout", "stderr")}, "cleanup": {"status": "completed"},
-                      "mode_restoration": {"exactly_restored": True},
-                      "input_events": {"status": "observed", "response_hex": ""}},
-        }
-        with self.assertRaises(ValueError):
-            read.validate(record)
+        self.child["input_events"]["response_hex"] = ""
+        with self.assertRaisesRegex(ValueError, "new-console"):
+            read.validate(self.record)
 
     def test_rejects_observed_console_without_handle_measurements(self):
-        record = self.record()
-        record["cleanup"] = {"status": "completed", "collector_owned_children_closed": True}
-        record["direct_console"] = {
-            "status": "observed", "launch": {"status": "observed"},
-            "child": {"status": "observed", "cleanup": {"status": "completed"},
-                      "mode_restoration": {"exactly_restored": True},
-                      "input_events": {"status": "observed", "response_hex": "78"}},
-        }
-        with self.assertRaises(ValueError):
-            read.validate(record)
+        del self.child["handles"]["stderr"]
+        with self.assertRaisesRegex(ValueError, "new-console"):
+            read.validate(self.record)
 
     def test_rejects_observed_console_with_invalid_cleanup(self):
-        record = self.record()
-        record["direct_console"] = {
-            "status": "observed", "launch": {"status": "observed"},
-            "child": {"status": "observed", "handles": {name: {"get_console_mode": True, "mode_flags": 7} for name in ("stdin", "stdout", "stderr")}, "cleanup": {"status": "failed"},
-                      "mode_restoration": {"exactly_restored": True},
-                      "input_events": {"status": "observed", "response_hex": "78"}},
-        }
-        with self.assertRaises(ValueError):
-            read.validate(record)
+        self.child["cleanup"]["status"] = "failed"
+        with self.assertRaisesRegex(ValueError, "new-console"):
+            read.validate(self.record)
 
     def test_rejects_passing_console_mislabeled_failed_setup(self):
-        record = self.record()
-        record["direct_console"] = {
-            "status": "failed_setup", "launch": {"status": "observed"},
-            "child": {"status": "observed", "handles": {name: {"get_console_mode": True, "mode_flags": 7} for name in ("stdin", "stdout", "stderr")}, "cleanup": {"status": "completed"},
-                      "mode_restoration": {"exactly_restored": True},
-                      "input_events": {"status": "observed", "response_hex": "78"}},
-        }
-        with self.assertRaises(ValueError):
-            read.validate(record)
+        self.console["status"] = "failed_setup"
+        with self.assertRaisesRegex(ValueError, "controls pass"):
+            read.validate(self.record)
 
-    def test_observed_console_requires_completed_collector_disposal(self):
-        record = self.record()
-        record["direct_console"] = {
-            "status": "observed", "launch": {"status": "observed"},
-            "child": {"status": "observed", "handles": {name: {"get_console_mode": True, "mode_flags": 7} for name in ("stdin", "stdout", "stderr")}, "cleanup": {"status": "completed"},
-                      "mode_restoration": {"exactly_restored": True},
-                      "input_events": {"status": "observed", "response_hex": "78"}},
-        }
-        record["cleanup"] = {"status": "completed", "collector_owned_children_closed": False}
-        with self.assertRaises(ValueError):
-            read.validate(record)
+    def test_observed_console_requires_process_exit_despite_summary(self):
+        del self.console["launch"]["exit_code"]
+        with self.assertRaisesRegex(ValueError, "direct_console lacks verified"):
+            read.validate(self.record)
 
     def test_observed_frontend_screenshot_digest_matches_file(self):
-        record = self.record()
-        record["cleanup"] = {"status": "completed", "collector_owned_children_closed": True}
-        record["frontends"]["windows_terminal"] = {
-            "status": "observed", "ready_marker": {"status": "observed"},
-            "synthetic_input": {"status": "observed"}, "cleanup": {"status": "completed"},
-            "probe": {"status": "observed", "input": {"response_hex": "78"},
-                      "cleanup": {"status": "completed"}},
-            "screenshot": {"status": "observed", "file": "windows-terminal.png"},
-        }
-        with tempfile.TemporaryDirectory() as directory:
-            screenshot = Path(directory) / "windows-terminal.png"
-            screenshot.write_bytes(b"synthetic PNG fixture")
-            record["frontends"]["windows_terminal"]["screenshot"]["sha256"] = hashlib.sha256(screenshot.read_bytes()).hexdigest()
-            read.validate(record, directory)
-            record["frontends"]["windows_terminal"]["screenshot"]["sha256"] = "0" * 64
-            with self.assertRaises(ValueError):
-                read.validate(record, directory)
+        read.validate(self.record, HERE)
+        self.record["frontends"]["windows_terminal"]["screenshot"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "screenshot digest"):
+            read.validate(self.record, HERE)
 
-    def test_conpty_success_requires_initial_and_resized_grid_and_restoration(self):
-        record = self.record()
-        host = {"status": "observed", "initial_cells": {"columns": 80, "rows": 24},
-                "requested_cells": {"columns": 100, "rows": 32},
-                "resize": {"status": "observed"}, "input": {"status": "observed"},
-                "cleanup": {"status": "completed"},
-                "output_redactions": {"osc8_numeric_ids": 0, "length_preserved": True}}
-        child = {"status": "observed", "cleanup": {"status": "completed"},
-                 "handles": {name: {"get_console_mode": False} for name in ("stdin", "stdout", "stderr")},
-                 "console_device_handles": {name: {"get_console_mode": True} for name in ("CONIN$", "CONOUT$")},
-                 "dimensions_before": {"window_columns": 80, "window_rows": 24},
-                 "dimensions_after": {"window_columns": 100, "window_rows": 32},
-                 "mode_restoration": {"exactly_restored": True, "input_before": 503, "input_after": 503,
-                                      "output_before": 7, "output_after": 7},
-                 "input": {"status": "observed", "response_hex": "78"}}
-        record["cleanup"] = {"status": "completed", "collector_owned_children_closed": True}
-        record["conpty"] = {"status": "observed", "host": host, "child": child}
-        read.validate(record)
-        host["initial_cells"] = {"columns": 79, "rows": 24}
-        with self.assertRaises(ValueError):
-            read.validate(record)
+    def test_conpty_requires_initial_and_resized_grid(self):
+        for when, key in (("initial_cells", "columns"), ("requested_cells", "rows")):
+            with self.subTest(when=when):
+                cells = self.bridge["host"][when]
+                cells[key] -= 1
+                with self.assertRaisesRegex(ValueError, "ConPTY observed"):
+                    read.validate(self.record)
+                cells[key] += 1
 
+    def test_conpty_modes_must_be_measured_before_and_after(self):
+        modes = self.bridge["child"]["mode_restoration"]
+        del modes["input_before"], modes["input_after"]
+        with self.assertRaisesRegex(ValueError, "ConPTY observed"):
+            read.validate(self.record)
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_changed_handle_observation_remains_reportable(self):
+        self.bridge["child"]["handles"]["stdout"].update(get_console_mode=True, mode_flags=7, error_code=None)
+        read.validate(self.record)
+
+    def test_frontend_input_does_not_excuse_missing_mode_readback(self):
+        del self.record["frontends"]["vscode"]["probe"]["mode_restoration"]
+        with self.assertRaisesRegex(ValueError, "vscode lacks verified"):
+            read.validate(self.record)
+
+    def test_pipe_requires_separate_api_measurements(self):
+        del self.record["redirected_pipes"]["child"]["console_api_handles"]["stdout"]
+        with self.assertRaisesRegex(ValueError, "pipe control"):
+            read.validate(self.record)

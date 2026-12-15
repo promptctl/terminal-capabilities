@@ -50,6 +50,10 @@ def validate(record, evidence_directory=None):
     if record.get("schema") != "promptctl-wsl-evidence/1":
         raise ValueError("unsupported E25 schema")
     wsl = record.get("wsl", {})
+    if (status(record.get("host_harness")) == "observed"
+            or any(status(value) == "observed" for value in record.get("frontend_attempts", {}).values())):
+        if status(wsl) != "observed":
+            raise ValueError("observed child without verified WSL installation")
     if status(wsl) == "observed":
         release = wsl.get("ubuntu_release", {})
         if wsl.get("generation") != 2 or release.get("id") != "ubuntu" or release.get("version_id") != "24.04":
@@ -86,6 +90,7 @@ def validate(record, evidence_directory=None):
                 or status(probe.get("cleanup")) != "completed"
                 or probe.get("collector_sha256") != wsl.get("probe_collector_sha256")
                 or status(result) != "observed"
+                or result.get("child_exit_code") != 0
                 or status(result.get("resize")) != "observed"
                 or status(result.get("input")) != "observed"
                 or result.get("input", {}).get("stimulus_hex") != "78"
@@ -103,10 +108,16 @@ def validate(record, evidence_directory=None):
     for name, attempt in record.get("frontend_attempts", {}).items():
         if not isinstance(attempt, dict):
             continue
+        if status(attempt) in {"observed", "not_observed"}:
+            cleanup = attempt.get("cleanup", {})
+            if status(cleanup) != "completed" or cleanup.get("process_exited") is not True:
+                raise ValueError(f"WSL frontend {name} process exit unverified")
         if status(attempt) == "observed":
             probe = attempt.get("probe")
             if (not isinstance(probe, dict) or probe.get("schema") != "promptctl-linux-probe/1"
                     or status(probe.get("child_exit")) != "completed"
+                    or probe.get("termios_restored") is not True
+                    or probe.get("collector_sha256") != wsl.get("probe_collector_sha256")
                     or status(probe.get("ordinary_input")) != "observed"
                     or probe.get("ordinary_input", {}).get("response_hex") != "78"
                     or status(probe.get("cleanup")) != "completed"
@@ -218,12 +229,11 @@ def render(record, pair=None, evidence_directory=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence", type=Path)
-    parser.add_argument("--pair", type=Path,
-                        default=Path(__file__).resolve().parents[1] / "linux" / "evidence" / "ubuntu-24.04" / "E23.json")
+    parser.add_argument("--pair", type=Path, help="Explicit Ubuntu E23 record for the cross-host comparison")
     args = parser.parse_args(argv)
     try:
         record = load(args.evidence)
-        pair = load(args.pair) if args.pair.is_file() else None
+        pair = load(args.pair) if args.pair is not None else None
         render(record, pair, args.evidence.resolve().parent)
     except (OSError, json.JSONDecodeError, ValueError) as error:
         print(f"invalid evidence: {type(error).__name__}: {error}", file=sys.stderr)
