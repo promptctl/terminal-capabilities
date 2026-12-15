@@ -7,13 +7,11 @@ on:
         type: choice
         required: true
         options: [linux, console, windows, container]
-  push:
-    branches: [codex/foundational-research]
 permissions:
   contents: read
 jobs:
   console:
-    if: inputs.study == 'console' || contains(github.event.head_commit.message, '[measure console]')
+    if: inputs.study == 'console'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -32,7 +30,7 @@ jobs:
           if-no-files-found: error
           retention-days: 5
   container:
-    if: inputs.study == 'container' || contains(github.event.head_commit.message, '[measure container]')
+    if: inputs.study == 'container'
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -51,7 +49,7 @@ jobs:
           if-no-files-found: error
           retention-days: 5
   desktop:
-    if: inputs.study == 'linux' || contains(github.event.head_commit.message, '[measure linux]')
+    if: inputs.study == 'linux'
     strategy:
       fail-fast: false
       matrix:
@@ -81,7 +79,7 @@ jobs:
           if-no-files-found: error
           retention-days: 5
   windows:
-    if: inputs.study == 'windows' || contains(github.event.head_commit.message, '[measure windows]')
+    if: inputs.study == 'windows'
     runs-on: windows-2025
     timeout-minutes: 25
     steps:
