@@ -1,0 +1,11 @@
+# Dispatch, paint and the next input owner
+
+## Q17.1
+
+Can an application safely dispatch a query if a matching frame is already waiting or if a late answer arrives when another owner has restored echo? Does a successful key event say anything about the screen?
+
+## M17.1
+
+Use an installed event-loop renderer in a separate native terminal engine. Feed the same fixture through a private PTY relay and compare with E17–E19. Observe a marked visible patch independently of the frame write. Timestamp caller writes, host answer, any deliberate hold, release, frame receipt, first observed paint, handoff and next input on a common monotonic clock or retain bounds across clocks. Observe stdout, stderr, input hook and restored kernel flags. Compare normal delivery, a matching frame before the write and hold until a new owner with echo. Repeat across an extra bridge. Test a modified key encoded by the host from a targeted synthetic event and distinguish raw byte injection, synthetic keyboard events and actual physical hardware.
+
+A response could be produced late by the device, delayed by the relay or read late by the caller. Distinguish each interval. A clean hook can coexist with line echo or input consumed by a successor. Require a delivered ordinary control, known marker on a private screen, acknowledged handoff and verified cleanup. Reject unexpected input, wrong windows, absent frame controls or a failed handoff. Keep any failed paint or keyboard observation separate from successful transport measurements.

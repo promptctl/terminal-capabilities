@@ -1,0 +1,13 @@
+# Native macOS labels, styles and replies
+
+## Q13.1
+
+Does the same link reach the same destination when we change what writes it or interpose a pane? Compare the cursor, formatting and reply behaviour on one OS build. In particular, can a caller predict all of these effects from the program version?
+
+## M13.1
+
+Use Terminal.app, iTerm2, Ghostty, WezTerm and Warp on the same Mac. Record the signed app identity and configuration, OS build, private process or new session and chosen terminal description. Verify that only the synthetic child has foreground input. Keep launch barriers separate. Do not read existing sessions. Reject unexpected input and restore termios and changed modes before leaving the child.
+
+Write directly and through a private tmux server. Compare a fixed non-URL label with a neighbour, a visible fallback, and a formatter which escapes the same control bytes. Keep the content and target constant. Observe what the child wrote, what left the pane, and cursor position after ASCII, CJK and emoji. Check a known cursor position, mode reports, a following ordinary cell and restoration. Record timed silence separately from a failed read. The competing explanations are a different response at the host, changed pane output, writer transformation, and failed setup.
+
+On a dedicated native window with an interceptable link handler, sample a synthetic colour marker to locate the cells. Click only in that window. Intercept activation inside the app, verify the exact URL and count unexpected activations on the negative and formatter controls. Never open external links. Use a completely rendered marker and working direct positive to interpret a missing event. Compare an independently coloured underline and style to a plain neighbour and following text. Check for visible debris after queries. Record only synthetic crops or derived pixel counts. Reject uncalibrated samples, missing positive controls and failed cleanup. Do not extrapolate from this one handler to other hosts.

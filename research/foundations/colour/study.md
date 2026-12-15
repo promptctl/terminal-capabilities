@@ -1,0 +1,11 @@
+# Colour at the responder and at the display
+
+## Q18.1
+
+Can a foreground, background or palette reply predict the colour of a specific rendered cell?
+
+## M18.1
+
+Use a real display and sample default foreground, background, explicit underline, neighbouring plain text and the next reset cell. Compare direct output and a private pane. Keep the build and workload fixed and change only inverse video or one palette entry. Record requests, timed replies and the responder boundary. Compare returned sample values with the pixels of independently calibrated patches.
+
+Two explanations compete. The reported colour may track the visible patch or describe an earlier default independent of per-cell presentation. Require a visible positive patch, a nearby negative, matched geometry, following text and restoration. Exclude missing windows or failed colour calibration. Treat silence separately from a black sample, and identify any quantisation. Pixel differences alone cannot establish readability.
