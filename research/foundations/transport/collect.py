@@ -115,7 +115,8 @@ def command(root, path, phases, zellij):
             config.write_text("pane_frames false\nshow_startup_tips false\nshow_release_notes false\n"
                               "session_serialization false\ndefault_shell \"/bin/sh\"\n")
             layout = 'layout { pane command="' + str(executable) + '" close_on_exit=true; }'
-            cmd = [str(zellij), "--config", str(config), "-s", root.name, "--layout-string", layout]
+            (root / "layout.kdl").write_text(layout + "\n")
+            cmd = [str(zellij), "--config", str(config), "-s", root.name, "-n", str(root / "layout.kdl")]
     return cmd
 
 
@@ -224,6 +225,20 @@ async def observe(root, path, zellij, record, stack):
                 await pump(.05)
                 frame["grid"] = grid(inspectGrid=True)["grid"]
             (root / "exit").touch()
+            # Screen and tmux may wait for the client PTY to drain before they close.
+            end = time.monotonic() + 4
+            record["teardown_bytes"] = 0
+            while proc.poll() is None and time.monotonic() < end:
+                if select.select([rx], [], [], .05)[0]:
+                    try:
+                        data = os.read(rx, 16384)
+                    except OSError as error:
+                        if error.errno != errno.EIO:
+                            raise
+                        break
+                    if not data:
+                        break
+                    record["teardown_bytes"] += len(data)
             record["exit"] = proc.wait(timeout=4)
             if path == "ssh-pipe":
                 record["stderr_bytes"] = len(proc.stderr.read())
@@ -245,7 +260,11 @@ async def observe(root, path, zellij, record, stack):
                 subprocess.run(["tmux", "-S", root / "mux", "kill-session", "-t", "marks"],
                                env=env, timeout=3, capture_output=True)
             proc.terminate()
-            proc.wait(timeout=3)
+            try:
+                proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=2)
         parser.stdin.close()
         record["parser_exit"] = parser.wait(timeout=3)
 
@@ -271,6 +290,8 @@ async def main(zellij, cases):
                 await observe(Path(tmp), path, zellij, record, stack)
             except Exception as error:
                 record["failure"] = type(error).__name__
+                if isinstance(error, OSError):
+                    record["errno"] = error.errno
                 if isinstance(error, TimeoutError):
                     record["gate"] = str(error)[:24]
             for frame in record.get("frames", []):
