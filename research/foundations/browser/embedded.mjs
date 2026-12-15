@@ -1,4 +1,4 @@
-import {chromium, _electron as electron} from 'playwright-core'
+import {chromium} from 'playwright-core'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {randomUUID} from 'node:crypto'
@@ -106,13 +106,21 @@ async function code(root, env, result) {
     'terminal.integrated.defaultProfile.osx': 'Study',
     'update.mode': 'none', 'telemetry.telemetryLevel': 'off'
   }))
-  const instance = await electron.launch({executablePath: app + 'MacOS/Code', env,
-    args: ['--user-data-dir=' + root + '/profile', '--extensions-dir=' + root + '/extensions',
-      '--disable-extensions', '--skip-welcome', '--skip-release-notes', '--new-window'], timeout: 18000})
+  const proc = spawn(app + 'MacOS/Code', [
+    '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
+    '--user-data-dir=' + root + '/profile', '--extensions-dir=' + root + '/extensions',
+    '--disable-extensions', '--skip-welcome', '--skip-release-notes', '--new-window'
+  ], {env, cwd: root, stdio: 'ignore'})
+  const stopped = once(proc, 'exit')
+  let instance
   try {
+    const path = root + '/profile/DevToolsActivePort'
+    await until(() => existsSync(path), 'missing private window endpoint')
+    const port = Number(readFileSync(path, 'utf8').split('\n')[0])
+    instance = await chromium.connectOverCDP('http://127.0.0.1:' + port, {timeout: 5000})
     let page
     await until(async () => {
-      for (const win of instance.windows()) {
+      for (const win of instance.contexts()[0].pages()) {
         if (await win.locator('.monaco-workbench').count()) {
           page = win
           return true
@@ -120,18 +128,24 @@ async function code(root, env, result) {
       }
       return false
     }, 'editor did not appear')
+    page.setDefaultTimeout(4000)
     await page.bringToFront()
+    await page.locator('.monaco-workbench').first().waitFor()
     await page.keyboard.press('Control+Backquote')
-    await observe(page, root, result, () => instance.evaluate(({BrowserWindow}) => {
-      const win = BrowserWindow.getAllWindows().find(w => w.isVisible())
-      const [width, height] = win.getSize()
-      win.setSize(width > 980 ? 870 : 1120, height)
-    }))
+    await until(() => existsSync(root + '/guest.json'), 'terminal did not start')
+    result.widgets = await page.locator('.xterm-screen').count()
+    const session = await page.context().newCDPSession(page)
+    await observe(page, root, result, async () => {
+      const {windowId, bounds} = await session.send('Browser.getWindowForTarget')
+      await session.send('Browser.setWindowBounds', {windowId, bounds: {width: bounds.width > 980 ? 870 : 1120}})
+    })
+    await page.close()
   } finally {
-    const proc = instance.process()
-    const stopped = once(proc, 'exit')
-    await instance.evaluate(({app}) => app.exit(0)).catch(() => {})
+    if (instance) await instance.close()
+    proc.kill('SIGTERM')
+    const timer = setTimeout(() => proc.kill('SIGKILL'), 4000)
     result.shutdown = await stopped
+    clearTimeout(timer)
   }
 }
 
