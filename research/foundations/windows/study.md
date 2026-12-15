@@ -36,3 +36,7 @@ Compare observations by endpoint and host, not by process name alone. A differen
 ### Invalid runs and cleanup
 
 Reject a run when the VM/image/build or child version is unknown; the expected handle topology is not verified; a synthetic stimulus is incomplete; the observer misses bytes beyond its bound; the resize was not issued or timed; a process remains alive; or any changed mode cannot be restored and compared. Preserve failed setup records separately from valid observations. Kill only descendants started by this collector, close pseudoconsole and pipe handles, and verify the child exited. The GitHub-hosted VM is disposable; no external machine or user terminal is a target.
+
+### Portable settings and observation timing
+
+The [first window capture](https://github.com/promptctl/terminal-capabilities/actions/runs/49440757328) showed a settings error dialog over the Windows Terminal fixture. Although the sample had painted, a synthetic key sent to the window did not reach the child. Use [portable mode](https://learn.microsoft.com/en-us/windows/terminal/distributions) with an explicit private settings directory, a fixed grid and a known starting directory. Use an empty profile for the editor and check the foreground window title immediately before sending input. Limit the raster sample to the inside of that window. Allow a 12-second native input window for named frontends. The measurement still requires actual delivery of the exact key. These corrections affect the named windows, independently of the console and ConPTY controls.
