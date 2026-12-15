@@ -15,12 +15,35 @@ CURRENT_COLLECTOR = (FOLDER / "collect.py").read_bytes()
 
 
 def check(data):
-    return read.validate(data, copy.deepcopy(CORRECTION), ORIGINAL, ORIGINAL_COLLECTOR, CURRENT_COLLECTOR)
+    return read.validate(data)
 
 
 class ReplayTests(unittest.TestCase):
     def test_record_replays_with_metadata_correction(self):
         self.assertEqual(check(copy.deepcopy(DATA)), [])
+        self.assertEqual(read.verify_publication((FOLDER / "E29.json").read_bytes(), CORRECTION,
+                                                ORIGINAL, ORIGINAL_COLLECTOR, CURRENT_COLLECTOR), [])
+
+    def test_fresh_capture_can_restore_flags_before_fixture_cleanup(self):
+        item = copy.deepcopy(DATA)
+        row = item["interactive"][0]
+        row["termios_changed_fields"] = []
+        row["termios_pendin_after"] = False
+        self.assertEqual(check(item), [])
+        self.assertIn("PENDIN False", list(read.summarize(item))[len(item["cli"])])
+
+    def test_correction_cannot_change_a_case_even_with_a_new_digest(self):
+        item = copy.deepcopy(DATA)
+        item["cli"][0]["elapsed_ns"] += 1
+        changed = json.dumps(item).encode()
+        correction = dict(CORRECTION, corrected_record_sha256=read.digest(changed))
+        self.assertIn("correction changed a recorded observation", read.verify_publication(
+            changed, correction, ORIGINAL, ORIGINAL_COLLECTOR, CURRENT_COLLECTOR))
+
+    def test_extra_repeated_case_rejected(self):
+        item = copy.deepcopy(DATA)
+        item["interactive"].append(item["interactive"][0])
+        self.assertTrue(check(item))
 
     def test_changed_valid_color_outcome_is_accepted(self):
         item = copy.deepcopy(DATA)

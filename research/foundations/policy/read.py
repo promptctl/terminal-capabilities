@@ -12,10 +12,6 @@ CORRECTION = FOLDER / "corrections/E29-metadata.json"
 ORIGINAL = FOLDER / "corrections/E29-original.json"
 ORIGINAL_COLLECTOR = FOLDER / "corrections/collect-E29-original.py"
 CURRENT_COLLECTOR = FOLDER / "collect.py"
-CLI_CASES = {"auto-absent", "auto-empty", "auto-zero", "auto-one", "auto-stale-dumb",
-             "always-over-no-color", "never-explicit", "always-stale-dumb"}
-FZF_CASES = {"default-absent", "default-empty", "default-zero", "default-one", "default-stale-dumb",
-             "forced-default", "forced-default-denied", "forced-stale-dumb", "silent-query"}
 COLOR_SPEC = "--color=fg:green,hl:red,prompt:blue,info:yellow"
 CLI_SETTINGS = {
     "auto-absent": (None, "xterm-256color", "auto"),
@@ -57,25 +53,23 @@ def has_color(codes):
     return any(any(part.isdigit() and int(part) in COLOR_PARAMS for part in code.split(";")) for code in codes)
 
 
-def validate(data, correction, original, original_collector, current_collector):
+def verify_publication(published, correction, original, original_collector, current_collector):
+    # [LAW:verifiable-goals] The erratum changed metadata only. Check actual captures independently.
+    data = json.loads(published)
+    controls = data["controls"]
     errors = []
+
     def need(ok, message):
         if not ok:
             errors.append(message)
-    need(data.get("evidence") == "E29" and data.get("question") == "Q19.1", "wrong evidence or question")
-    need(data.get("method") == "M19.8", "method is not the registered final revision")
+
     need(data.get("recorder_sha256") == digest(original_collector), "original recorder digest mismatch")
     need(digest(original) == correction.get("original_record_sha256"), "correction source digest mismatch")
-    need(digest(EVIDENCE.read_bytes()) == correction.get("corrected_record_sha256"), "corrected record digest mismatch")
+    need(digest(published) == correction.get("corrected_record_sha256"), "corrected record digest mismatch")
     need(correction.get("original_recorder_sha256") == data.get("recorder_sha256"), "correction recorder provenance mismatch")
     need(correction.get("corrected_field") == "controls.no_terminal_responses" and correction.get("original_value") is True and correction.get("corrected_value") is False, "incorrect metadata correction")
     need(digest(current_collector) == correction.get("corrected_collector_sha256"), "current collector correction digest mismatch")
 
-    controls = data.get("controls", {})
-    need(controls.get("synthetic_only") is True and controls.get("no_user_configuration") is True, "synthetic isolation control missing")
-    need(controls.get("private_home") is True and controls.get("fzf_rows") == ["alpha", "beta"], "private fzf fixture mismatch")
-    need(controls.get("fzf_size") == [80, 24], "fzf geometry changed")
-    need(controls.get("no_terminal_responses") is False, "corrected response metadata still says no responses")
     response_prov = controls.get("terminal_response_provenance", {})
     need(response_prov.get("response_source") == correction.get("provenance", {}).get("response_origin"), "terminal response source correction missing")
     need(data.get("metadata_correction") == "corrections/E29-metadata.json", "metadata correction link missing")
@@ -83,10 +77,28 @@ def validate(data, correction, original, original_collector, current_collector):
     old = json.loads(original)
     need(old.get("controls", {}).get("no_terminal_responses") is True, "original metadata source does not match correction")
     need(data.get("recorder_sha256") == correction.get("original_recorder_sha256"), "recorded source digest changed")
+    need(data["cli"] == old["cli"] and data["interactive"] == old["interactive"],
+         "correction changed a recorded observation")
+    return errors
+
+
+def validate(data):
+    """Independently interpret the measured rows in a historical or new record."""
+    errors = []
+    def need(ok, message):
+        if not ok:
+            errors.append(message)
+    need(data.get("evidence") == "E29" and data.get("question") == "Q19.1", "wrong evidence or question")
+    need(data.get("method") == "M19.8", "method is not the registered final revision")
+    controls = data.get("controls", {})
+    need(controls.get("synthetic_only") is True and controls.get("no_user_configuration") is True, "synthetic isolation control missing")
+    need(controls.get("private_home") is True and controls.get("fzf_rows") == ["alpha", "beta"], "private fzf fixture mismatch")
+    need(controls.get("fzf_size") == [80, 24], "fzf geometry changed")
+    need(controls.get("no_terminal_responses") is False, "corrected response metadata still says no responses")
     need(bool(data.get("provenance", {}).get("platform")), "platform provenance missing")
 
     cli = data.get("cli", [])
-    need({c.get("name") for c in cli} == CLI_CASES, "CLI case matrix incomplete")
+    need({c.get("name") for c in cli} == CLI_SETTINGS.keys() and len(cli) == len(CLI_SETTINGS), "CLI case matrix incomplete")
     for case in cli:
         setting = CLI_SETTINGS.get(case.get("name"))
         if setting is not None:
@@ -106,7 +118,7 @@ def validate(data, correction, original, original_collector, current_collector):
         need(case.get("elapsed_ns", 0) > 0 and len(case.get("binary_sha256", "")) == 64, f"CLI {case.get('name')}: provenance/timing missing")
 
     interactive = data.get("interactive", [])
-    need({c.get("name") for c in interactive} == FZF_CASES, "interactive case matrix incomplete")
+    need({c.get("name") for c in interactive} == FZF_SETTINGS.keys() and len(interactive) == len(FZF_SETTINGS), "interactive case matrix incomplete")
     by_name = {c.get("name"): c for c in interactive}
     for case in interactive:
         name = case.get("name")
@@ -136,7 +148,8 @@ def validate(data, correction, original, original_collector, current_collector):
         need(events == expected, f"fzf {name}: response policy or ordered replies mismatch")
         need(MODE_QUERY in ui and b"\x1b[?2004h" in ui and b"\x1b[?2004l" in ui, f"fzf {name}: mode lifecycle bytes missing")
         need(codes == case.get("sgr_codes") and has_color(codes) is case.get("color_sgr"), f"fzf {name}: color summary disagrees with PTY bytes")
-        need(case.get("termios_changed_fields") == [3] and case.get("termios_pendin_after") is True, f"fzf {name}: adverse PTY state not retained")
+        need(isinstance(case.get("termios_changed_fields"), list) and
+             isinstance(case.get("termios_pendin_after"), bool), f"fzf {name}: missing PTY state after exit")
         need(case.get("termios_restored") is True, f"fzf {name}: fixture not restored")
         need(case.get("elapsed_ns", 0) > 0 and len(case.get("binary_sha256", "")) == 64, f"fzf {name}: provenance/timing missing")
     silence = by_name.get("silent-query", {})
@@ -146,17 +159,31 @@ def validate(data, correction, original, original_collector, current_collector):
     return errors
 
 
+def summarize(data):
+    for series in ("cli", "interactive"):
+        for row in data[series]:
+            output = "stdout_hex" if series == "cli" else "pty_output_hex"
+            colour = has_color(sgr_codes(bytes.fromhex(row[output])))
+            state = "" if series == "cli" else f" · PENDIN {row['termios_pendin_after']} · {len(row['terminal_responses_sent'])} replies"
+            yield f"{row['version']} · {row['name']} · colour {colour}{state}"
+
+
 def main():
-    evidence_path = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else EVIDENCE.resolve()
-    if evidence_path != EVIDENCE.resolve():
-        raise SystemExit("this replay validates the registered E29 record only")
-    data = json.loads(evidence_path.read_text())
-    correction = json.loads(CORRECTION.read_text())
-    errors = validate(data, correction, ORIGINAL.read_bytes(), ORIGINAL_COLLECTOR.read_bytes(), CURRENT_COLLECTOR.read_bytes())
+    if len(sys.argv) > 2:
+        raise SystemExit("usage: read.py [E29.json]")
+    path = Path(sys.argv[1]) if len(sys.argv) == 2 else EVIDENCE
+    payload = path.read_bytes()
+    data = json.loads(payload)
+    errors = validate(data)
+    if path.resolve() == EVIDENCE.resolve():
+        errors.extend(verify_publication(payload, json.loads(CORRECTION.read_bytes()),
+                                         ORIGINAL.read_bytes(), ORIGINAL_COLLECTOR.read_bytes(),
+                                         CURRENT_COLLECTOR.read_bytes()))
+    elif data.get("recorder_sha256") != digest(CURRENT_COLLECTOR.read_bytes()):
+        errors.append("new record does not identify the current recorder")
     if errors:
         raise SystemExit("INVALID\n" + "\n".join("- " + e for e in errors))
-    print("E29 valid. ripgrep bytes and fzf PTY bytes independently determine color; metadata correction applied from the hashed original record.")
-    print("Corrected no_terminal_responses=false: CPR queries were answered; only silent-query withheld the bracketed-paste status report.")
+    print("\n".join(summarize(data)))
 
 
 if __name__ == "__main__":
