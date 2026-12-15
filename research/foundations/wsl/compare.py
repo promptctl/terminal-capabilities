@@ -65,12 +65,32 @@ def compare(windows, wsl, name):
     return grid, first, second
 
 
+def bridge_rows(windows, wsl):
+    """Require both endpoints and compare the independent host output with their grid reports."""
+    native_arm, linux_arm = windows["conpty"], wsl["host_harness"]
+    if (native_arm["status"] != "observed" or linux_arm["status"] != "observed"
+            or native_arm["host_harness"] != linux_arm["host"]):
+        raise ValueError("missing or unmatched ConPTY paths")
+    for label, host in (("native", native_arm["host"]), ("WSL", linux_arm["result"])):
+        if (host["child_exit_code"] != 0 or host["cleanup"]["owned_child_terminated"] is not False
+                or host["input"]["ready_marker_seen"] is not True or host["resize"]["hresult"] != 0):
+            raise ValueError(f"{label} ConPTY launch, readiness, resize or exit failed")
+        output = bytes.fromhex(host["output_hex"])
+        if len(output) != host["output_bytes"] or b"C8_INPUT_READY" not in output:
+            raise ValueError(f"{label} incomplete ConPTY output")
+        # A changed bridge signal is an outcome, independent of the observed child grid.
+        before, resize, after = output.partition(b"\x1b[8;32;100t")
+        yield (f"{label} · outer resize frame={bool(resize)} · "
+               f"label before={b'C8_LINK' in before} after={b'C8_LINK' in after if resize else 'unclassified'}")
+
+
 def paired_rows(windows, wsl):
     for key in ("windows", "runner_image"):
         if windows["source_versions"][key] != wsl["source_versions"][key]:
             raise ValueError(f"different {key} builds")
     if windows["collector_digests"] != wsl["collector_digests"]:
         raise ValueError("collector revisions differ")
+    yield from bridge_rows(windows, wsl)
     for name in ("windows_terminal", "conemu"):
         (columns, rows), first, second = compare(windows, wsl, name)
         yield f"{name} · {columns}×{rows} · native / WSL response bytes"

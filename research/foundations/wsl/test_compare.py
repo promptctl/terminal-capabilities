@@ -71,6 +71,26 @@ class PairedReplies(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cursor"):
             list(compare.paired_rows(self.windows, self.wsl))
 
+    def test_host_resize_frame_is_a_separate_observation(self):
+        host = self.wsl["host_harness"]["result"]
+        raw = bytes.fromhex(host["output_hex"])
+        self.assertIn(b"\x1b[8;32;100t", raw)
+        host["output_hex"] = raw.replace(b"\x1b[8;32;100t", b"\x1b[8;24;080t").hex()
+        rows = list(compare.bridge_rows(self.windows, self.wsl))
+        self.assertIn("outer resize frame=True", rows[0])
+        self.assertIn("outer resize frame=False", rows[1])
+        self.assertIn("after=unclassified", rows[1])
+
+    def test_incomplete_output_or_forced_exit_breaks_the_comparison(self):
+        host = self.windows["conpty"]["host"]
+        host["output_bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            list(compare.bridge_rows(self.windows, self.wsl))
+        host["output_bytes"] -= 1
+        host["cleanup"]["owned_child_terminated"] = True
+        with self.assertRaisesRegex(ValueError, "exit failed"):
+            list(compare.bridge_rows(self.windows, self.wsl))
+
     def test_wrong_query_stimulus(self):
         self.terminal["queries"]["background_color"]["stimulus_hex"] = "00"
         with self.assertRaisesRegex(ValueError, "query changed"):
