@@ -45,3 +45,5 @@ The first parent in 9332084 did not exit within two seconds after the successor 
 ## Keyboard boundary and adoption replay
 
 A JavaScript caller can supply an empty scope or an unknown encoding in both the preference list and a row. Treat the provider, version, route, screen and attachment as mandatory identifiers. Check the public constructor with malformed evidence and ensure the existing valid direct, pane and fallback outcomes still hold. The package archive changes. Apply the unchanged [adopter comparisons](C8.md) on this revised build in fresh records E77 (command), E78, E78b, E78c (renderer) and E79, E79b, E79c (server). Keep E64–E66c as the first installed comparison. Expect the same recipient outcomes with different timings and digest. The packed caller must still work on both Node baselines and in Chrome.
+
+[E61j](../evidence/E61j.json) retained both PTYs through the successor read. Both restored the four application flag words and passed the intact line. Both also recorded a cursor-show command on redirected stderr. See [C3](C3.md) for the flag transitions and fresh collection command.

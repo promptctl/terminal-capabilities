@@ -50,6 +50,11 @@ class Activation(unittest.TestCase):
             read(self.data, self.run)
 
 
+
+class ReleaseActivation(Activation):
+    source, record = ROOT / "evidence/E79b.json", ROOT / "evidence/E79c.json"
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3:
         Activation.source, Activation.record = map(Path, sys.argv[1:])

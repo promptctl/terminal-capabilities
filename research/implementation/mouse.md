@@ -48,3 +48,11 @@ E62b is retained as a failed control: teardown stopped reading the host input pi
 ## M17.3b · E62e · What does the next click do after interruption?
 
 E62d exercised final cleanup after a full schedule. Force an exception in a private xterm.js 6.0.0 Chrome widget after enabling 1002 and again after enabling 1006 as well. Compare initial all-reset, an inherited 1003 and 1006 pair, and an omitted cleanup control. Hold the cell point and keyboard sentinel fixed. Record the bytes of a click before, during and after the forced exit, the five actual mode reports and observed keyboard input. Expect the next click and modes to return to baseline after a release, or to stay inherited when the caller made no change. The omitted reset should leave a distinct click. If it does not, withdraw that sensitivity claim. Require a positive in-use click, stable geometry, an initial reset control, ordinary key and disposal.
+
+The E62e launch stopped before opening the widget because the research dependency set was missing. No record was produced. After installing the lock, [E62f](../evidence/E62f.json) recorded four interruptions. A click on cell (4,3) first generated no input. While active it emitted a legacy press and release or two SGR frames. Both cleanup paths restored silence and all five mode reports. Inherited tracking kept its two SGR frames with no writes. With cleanup omitted the two SGR frames outlasted the application. All four delivered the ordinary x. The test forces a JavaScript exception at a known acquisition step. A process killed before cleanup is a separate condition.
+
+```sh
+python3 -IB research/implementation/mouse_exit_read.py research/evidence/E62f.json
+npm ci --ignore-scripts --prefix research/foundations
+node research/display/mouse-exit.mjs > fresh-interruption.json
+```

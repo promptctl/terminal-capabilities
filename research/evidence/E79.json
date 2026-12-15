@@ -1,0 +1,947 @@
+{
+  "question": "Q08.1",
+  "method": "M08.4",
+  "utc": "2026-12-15T22:09:28.288238+00:00",
+  "package": "0.15.0",
+  "sha256": "6682c10d63f838a4c5d2493c1e43385ad4df14b89887c4df0ba70f21b9bbd94c",
+  "node": "v26.15.0",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "recorder": "711b9352e4dd6918f98549a55a3b6583dd8cc16c69caea9d681ad0b914febdd6",
+  "caller": "1db287bdaaeb43b6f1624db2a57f921bbbb14c129033f31d53dcafdad26c602d",
+  "result": {
+    "before": {
+      "links": [
+        {
+          "scope": {
+            "target": "local-1",
+            "recipient": "local-2",
+            "generation": 1
+          },
+          "output": {
+            "kind": "tty"
+          },
+          "role": "human",
+          "overlap": "unknown",
+          "path": {
+            "hops": [
+              {
+                "kind": "tmux",
+                "profile": "E04",
+                "hyperlinks": true,
+                "usstyle": false,
+                "version": "3.8a"
+              }
+            ],
+            "end": "display"
+          },
+          "formatter": "preserve",
+          "evidence": [
+            {
+              "index": 0,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 1
+              },
+              "operation": "hyperlink",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "applicable"
+            },
+            {
+              "index": 1,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 1
+              },
+              "operation": "underline.single",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "other-operation"
+            },
+            {
+              "index": 2,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 1
+              },
+              "operation": "underline.colour",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "other-operation"
+            }
+          ],
+          "before": [
+            0
+          ],
+          "after": [],
+          "discarded": [
+            1,
+            2
+          ],
+          "observedSupport": "supported",
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "corroborated"
+          },
+          "corrections": [],
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 1,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "effect": "rewritten-id",
+                "source": "F02"
+              },
+              {
+                "at": 1,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 1,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "F03"
+                  },
+                  {
+                    "at": 1,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.present",
+                "evidence": [
+                  0
+                ]
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                },
+                {
+                  "kind": "native",
+                  "at": 1
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "original": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.present",
+                "evidence": [
+                  0
+                ]
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                },
+                {
+                  "kind": "native",
+                  "at": 1
+                }
+              ],
+              "text": "include-url"
+            }
+          }
+        },
+        {
+          "scope": {
+            "target": "local-1",
+            "recipient": "local-2",
+            "generation": 1
+          },
+          "output": {
+            "kind": "tty"
+          },
+          "role": "human",
+          "overlap": "unknown",
+          "path": {
+            "hops": [
+              {
+                "kind": "tmux",
+                "profile": "E04",
+                "hyperlinks": false,
+                "usstyle": false,
+                "version": "3.8a"
+              }
+            ],
+            "end": "display"
+          },
+          "formatter": "preserve",
+          "evidence": [
+            {
+              "index": 0,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 1
+              },
+              "operation": "hyperlink",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "applicable"
+            },
+            {
+              "index": 1,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 1
+              },
+              "operation": "underline.single",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "other-operation"
+            },
+            {
+              "index": 2,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 1
+              },
+              "operation": "underline.colour",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "other-operation"
+            }
+          ],
+          "before": [
+            0
+          ],
+          "after": [],
+          "discarded": [
+            1,
+            2
+          ],
+          "observedSupport": "supported",
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "corroborated"
+          },
+          "corrections": [],
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "blocked",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "blocked",
+                "source": "F02"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 1,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "F03"
+                  },
+                  {
+                    "at": 1,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.blocked",
+                "evidence": []
+              },
+              {
+                "rule": "support.present",
+                "evidence": [
+                  0
+                ]
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.blocked",
+              "text": "plain-url"
+            }
+          },
+          "original": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.blocked",
+                "evidence": []
+              },
+              {
+                "rule": "support.present",
+                "evidence": [
+                  0
+                ]
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.blocked",
+              "text": "plain-url"
+            }
+          }
+        }
+      ],
+      "generations": [
+        1,
+        1
+      ],
+      "widths": [
+        80,
+        80
+      ],
+      "paste": [
+        "set",
+        "unknown"
+      ],
+      "common": "text",
+      "returns": "return.ambiguous"
+    },
+    "after": {
+      "links": [
+        {
+          "scope": {
+            "target": "local-1",
+            "recipient": "local-2",
+            "generation": 1
+          },
+          "output": {
+            "kind": "tty"
+          },
+          "role": "human",
+          "overlap": "unknown",
+          "path": {
+            "hops": [
+              {
+                "kind": "tmux",
+                "profile": "E04",
+                "hyperlinks": true,
+                "usstyle": false,
+                "version": "3.8a"
+              }
+            ],
+            "end": "display"
+          },
+          "formatter": "preserve",
+          "evidence": [
+            {
+              "index": 0,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 1
+              },
+              "operation": "hyperlink",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "applicable"
+            },
+            {
+              "index": 1,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 1
+              },
+              "operation": "underline.single",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "other-operation"
+            },
+            {
+              "index": 2,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 1
+              },
+              "operation": "underline.colour",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "other-operation"
+            }
+          ],
+          "before": [
+            0
+          ],
+          "after": [],
+          "discarded": [
+            1,
+            2
+          ],
+          "observedSupport": "supported",
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "corroborated"
+          },
+          "corrections": [],
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 1,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "effect": "rewritten-id",
+                "source": "F02"
+              },
+              {
+                "at": 1,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 1,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "F03"
+                  },
+                  {
+                    "at": 1,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.present",
+                "evidence": [
+                  0
+                ]
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                },
+                {
+                  "kind": "native",
+                  "at": 1
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "original": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.present",
+                "evidence": [
+                  0
+                ]
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                },
+                {
+                  "kind": "native",
+                  "at": 1
+                }
+              ],
+              "text": "include-url"
+            }
+          }
+        },
+        {
+          "scope": {
+            "target": "local-1",
+            "recipient": "local-2",
+            "generation": 2
+          },
+          "output": {
+            "kind": "tty"
+          },
+          "role": "human",
+          "overlap": "unknown",
+          "path": {
+            "hops": [
+              {
+                "kind": "tmux",
+                "profile": "E04",
+                "hyperlinks": true,
+                "usstyle": false,
+                "version": "3.8a"
+              }
+            ],
+            "end": "display"
+          },
+          "formatter": "preserve",
+          "evidence": [
+            {
+              "index": 0,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 2
+              },
+              "operation": "hyperlink",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "applicable"
+            },
+            {
+              "index": 1,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 2
+              },
+              "operation": "underline.single",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "other-operation"
+            },
+            {
+              "index": 2,
+              "scope": {
+                "target": "local-1",
+                "recipient": "local-2",
+                "generation": 2
+              },
+              "operation": "underline.colour",
+              "source": "host",
+              "kind": "support",
+              "when": "before",
+              "value": true,
+              "disposition": "other-operation"
+            }
+          ],
+          "before": [
+            0
+          ],
+          "after": [],
+          "discarded": [
+            1,
+            2
+          ],
+          "observedSupport": "supported",
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "corroborated"
+          },
+          "corrections": [],
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 1,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "effect": "rewritten-id",
+                "source": "F02"
+              },
+              {
+                "at": 1,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 1,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "F03"
+                  },
+                  {
+                    "at": 1,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.present",
+                "evidence": [
+                  0
+                ]
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                },
+                {
+                  "kind": "native",
+                  "at": 1
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "original": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.present",
+                "evidence": [
+                  0
+                ]
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                },
+                {
+                  "kind": "native",
+                  "at": 1
+                }
+              ],
+              "text": "include-url"
+            }
+          }
+        }
+      ],
+      "generations": [
+        1,
+        2
+      ],
+      "widths": [
+        80,
+        80
+      ],
+      "paste": [
+        "set",
+        "unknown"
+      ],
+      "common": "native",
+      "returns": "return.ambiguous"
+    },
+    "previous": {
+      "kind": "retired",
+      "key": "mode/2004",
+      "possibleLateReply": true
+    },
+    "replacement": {
+      "kind": "skipped",
+      "reason": "unresolved-reply",
+      "key": "mode/2004",
+      "possibleLateReply": true
+    },
+    "count": 1,
+    "timers": 0,
+    "active": false,
+    "pending": 0,
+    "bytes": "1b5b3f323030343b3124794e455854",
+    "timeline": [
+      [
+        "send",
+        0,
+        "1b5b3f323030342470"
+      ],
+      [
+        "receive",
+        40,
+        "1b5b3f323030343b3124794e455854"
+      ]
+    ]
+  },
+  "diagnostics": "",
+  "exit": 0,
+  "audience": "66903f773b3d1da3b40c35c95397c0045058db2dd9e6e45ef702e5420de30222"
+}

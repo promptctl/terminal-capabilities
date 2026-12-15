@@ -411,19 +411,19 @@ In [E63](evidence/E63.json) the browser widget emitted focus-out as soon as repo
 
 ## F66
 
-In [E62d](evidence/E62d.json) tmux converted one SGR stream to legacy bytes. Direct 1016 reported pixels while the pane reported cells. [The reader](implementation/mouse.md) checked gestures, keyboard input, resize and cleanup on 13 paths.
+In [E62d](evidence/E62d.json) tmux converted one SGR stream to legacy bytes. Direct 1016 reported pixels while the pane reported cells. [The reader](implementation/mouse.md) checked gestures, keyboard input, resize and cleanup on 13 paths. [E62f](evidence/E62f.json) retained the next click only on the inherited and omitted-cleanup paths.
 
 ## F68
 
-[E64](evidence/E64.json) produced one complete JSON document in every trial. The shared writer retained the error inside the document. [All twelve commands](implementation/C8.md) had no stream access through the first answer.
+[E64](evidence/E64.json) produced one complete JSON document in every trial. The shared writer retained the error inside the document. [All twelve commands](implementation/C8.md) had no stream access through the first answer. [E77](evidence/E77.json) reproduced the outcomes on the release build.
 
 ## F69
 
-[E65](evidence/E65.json) coalesced eligible inquiries and kept the paste intact. The late CPR in [E65b](evidence/E65b.json) reached the next reader. [E65c](evidence/E65c.json) changed the next paste after failed restoration. See [host responsibilities](implementation/C8.md).
+[E65](evidence/E65.json) coalesced eligible inquiries and kept the paste intact. The late CPR in [E65b](evidence/E65b.json) reached the next reader. [E65c](evidence/E65c.json) changed the next paste after failed restoration. [E78](evidence/E78.json), [the PTY](evidence/E78b.json) and [the picker](evidence/E78c.json) reproduced the outcomes. See [host responsibilities](implementation/C8.md).
 
 ## F70
 
-[E66](evidence/E66.json) replaced one client without applying an old answer. [E66b](evidence/E66b.json) measured real shared and individual paths. [E66c](evidence/E66c.json) activated only the linked labels. [Return attribution](implementation/C8.md) remained ambiguous.
+[E66](evidence/E66.json) replaced one client without applying an old answer. [E66b](evidence/E66b.json) measured real shared and individual paths. [E66c](evidence/E66c.json) activated only the linked labels. [Return attribution](implementation/C8.md) remained ambiguous on the [release server](evidence/E79.json) with the [same-size clients](evidence/E79b.json) and [activation checks](evidence/E79c.json).
 
 ## F76
 

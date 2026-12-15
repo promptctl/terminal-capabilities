@@ -122,9 +122,10 @@ def server(record, audience):
 
 if __name__ == '__main__':
     root = Path(sys.argv[1])
+    cli, app, host = ('E77','E78','E79') if sys.argv[2:] == ['--release'] else ('E64','E65','E66')
     data = [json.loads((root / (key + '.json')).read_bytes())
-            for key in ['E64', 'E65', 'E66', 'E65b', 'E65c', 'E66b']]
+            for key in [cli, app, host, app+'b', app+'c', host+'b']]
     require(len({r['sha256'] for r in data}) == 1, 'different packages')
     print(command(data[0]))
     print(renderer(data[1]))
-    print(server(data[2], root / 'E66b.json'))
+    print(server(data[2], root / (host+'b.json')))

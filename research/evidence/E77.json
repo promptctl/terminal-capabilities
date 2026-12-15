@@ -1,0 +1,1429 @@
+{
+  "question": "Q20.1",
+  "method": "M20.2",
+  "utc": "2026-12-15T22:09:20.368106+00:00",
+  "package": "0.15.0",
+  "sha256": "6682c10d63f838a4c5d2493c1e43385ad4df14b89887c4df0ba70f21b9bbd94c",
+  "node": "v26.15.0",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "recorder": "91b50ab0e278cd8c7e3f462d505756d89a3e549ceff37465e6c93c9992b600b0",
+  "logger": "fa67f72dce30f358f5c25ceb847a7c0585ab674266ad1e0213e460923d56f582",
+  "grid": "81f7e0c6b96efbd49d563d8ee72da9de78eaffaf5bf111a39792db326c74165f",
+  "source": "d8d1357c412263c28633952f114682e74755596f25e3c4a36a5fe1f5ca335890",
+  "helper": "00fcf4b06ab59089ee7a24593dd33828ffbb9e7c277289c00055b78ce3580156",
+  "observer": "4f34b70820c7af4e566950a200a2fefb741b6d16dadf1278e54fbf9efcd79fcd",
+  "engine": "6.0.0",
+  "trials": [
+    {
+      "route": "split",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0"
+      },
+      "stdout": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            57886666,
+            93
+          ]
+        ],
+        "eof": true,
+        "end_ns": 60566041,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[],\"diagnosis\":\"ok\",\"url\":\"https://example.org/dependencies\"}\n",
+        "bytes": 93,
+        "replacements": 0
+      },
+      "stderr": {
+        "kind": "pty",
+        "grid": [
+          80,
+          24
+        ],
+        "reads": [
+          [
+            57908166,
+            92
+          ]
+        ],
+        "eof": true,
+        "end_ns": 60572208,
+        "utf8": "ok [\u001b]8;;https://example.org/dependencies\u0007there\u001b]8;;\u0007]END https://example.org/dependencies\r\n",
+        "bytes": 92,
+        "replacements": 0
+      },
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5671500,
+        "firstNs": 1335917,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "links.available",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "use",
+            "encoding": "osc8",
+            "route": [
+              {
+                "kind": "native",
+                "at": 0
+              }
+            ],
+            "text": "include-url"
+          }
+        },
+        "tty": [
+          false,
+          false,
+          true
+        ],
+        "ci": false
+      },
+      "exit": 0,
+      "terminal": {
+        "replies": [],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 3,
+              "links": [
+                null,
+                "https://example.org/dependencies",
+                "https://example.org/dependencies",
+                "https://example.org/dependencies",
+                "https://example.org/dependencies",
+                "https://example.org/dependencies",
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            0,
+            1
+          ]
+        }
+      },
+      "text": [
+        "ok [there]END https://example.org/dependencies",
+        ""
+      ]
+    },
+    {
+      "route": "reverse",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0"
+      },
+      "stdout": {
+        "kind": "pty",
+        "grid": [
+          80,
+          24
+        ],
+        "reads": [
+          [
+            57515833,
+            94
+          ]
+        ],
+        "eof": true,
+        "end_ns": 60138583,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[],\"diagnosis\":\"ok\",\"url\":\"https://example.org/dependencies\"}\r\n",
+        "bytes": 94,
+        "replacements": 0
+      },
+      "stderr": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            57523833,
+            47
+          ]
+        ],
+        "eof": true,
+        "end_ns": 60143125,
+        "utf8": "ok [there]END https://example.org/dependencies\n",
+        "bytes": 47,
+        "replacements": 0
+      },
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5432208,
+        "firstNs": 1391375,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "sink.redirected",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "fallback",
+            "cause": "sink.redirected",
+            "text": "plain-url"
+          }
+        },
+        "tty": [
+          false,
+          true,
+          false
+        ],
+        "ci": false
+      },
+      "exit": 0,
+      "terminal": {
+        "replies": [],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 3,
+              "links": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            46,
+            1
+          ]
+        }
+      },
+      "text": [
+        "ok [there]END https://example.org/dependencies",
+        ""
+      ]
+    },
+    {
+      "route": "pipes",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0"
+      },
+      "stdout": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            59908541,
+            93
+          ]
+        ],
+        "eof": true,
+        "end_ns": 62388958,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[],\"diagnosis\":\"ok\",\"url\":\"https://example.org/dependencies\"}\n",
+        "bytes": 93,
+        "replacements": 0
+      },
+      "stderr": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            59917125,
+            47
+          ]
+        ],
+        "eof": true,
+        "end_ns": 62393458,
+        "utf8": "ok [there]END https://example.org/dependencies\n",
+        "bytes": 47,
+        "replacements": 0
+      },
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5531166,
+        "firstNs": 1286500,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "sink.redirected",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "fallback",
+            "cause": "sink.redirected",
+            "text": "plain-url"
+          }
+        },
+        "tty": [
+          false,
+          false,
+          false
+        ],
+        "ci": false
+      },
+      "exit": 0,
+      "terminal": {
+        "replies": [],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 3,
+              "links": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            46,
+            1
+          ]
+        }
+      },
+      "text": [
+        "ok [there]END https://example.org/dependencies",
+        ""
+      ]
+    },
+    {
+      "route": "ci",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0"
+      },
+      "stdout": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            56297959,
+            93
+          ]
+        ],
+        "eof": true,
+        "end_ns": 58643750,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[],\"diagnosis\":\"ok\",\"url\":\"https://example.org/dependencies\"}\n",
+        "bytes": 93,
+        "replacements": 0
+      },
+      "stderr": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            56309084,
+            47
+          ]
+        ],
+        "eof": true,
+        "end_ns": 58648000,
+        "utf8": "ok [there]END https://example.org/dependencies\n",
+        "bytes": 47,
+        "replacements": 0
+      },
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5784958,
+        "firstNs": 1342167,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "sink.redirected",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "fallback",
+            "cause": "sink.redirected",
+            "text": "plain-url"
+          }
+        },
+        "tty": [
+          false,
+          false,
+          false
+        ],
+        "ci": true
+      },
+      "exit": 0,
+      "terminal": {
+        "replies": [],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 3,
+              "links": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            46,
+            1
+          ]
+        }
+      },
+      "text": [
+        "ok [there]END https://example.org/dependencies",
+        ""
+      ]
+    },
+    {
+      "route": "pager",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0"
+      },
+      "stdout": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            57234375,
+            93
+          ]
+        ],
+        "eof": true,
+        "end_ns": 59441208,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[],\"diagnosis\":\"ok\",\"url\":\"https://example.org/dependencies\"}\n",
+        "bytes": 93,
+        "replacements": 0
+      },
+      "stderr": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            57244333,
+            47
+          ]
+        ],
+        "eof": true,
+        "end_ns": 59445458,
+        "utf8": "ok [there]END https://example.org/dependencies\n",
+        "bytes": 47,
+        "replacements": 0
+      },
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5359916,
+        "firstNs": 1351125,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "sink.redirected",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "fallback",
+            "cause": "sink.redirected",
+            "text": "plain-url"
+          }
+        },
+        "tty": [
+          false,
+          false,
+          false
+        ],
+        "ci": false
+      },
+      "exit": 0,
+      "terminal": {
+        "replies": [],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 3,
+              "links": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            46,
+            1
+          ]
+        }
+      },
+      "text": [
+        "ok [there]END https://example.org/dependencies",
+        ""
+      ]
+    },
+    {
+      "route": "merged",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0"
+      },
+      "stdout": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            55492541,
+            93
+          ]
+        ],
+        "eof": true,
+        "end_ns": 57902958,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[],\"diagnosis\":\"ok\",\"url\":\"https://example.org/dependencies\"}\n",
+        "bytes": 93,
+        "replacements": 0
+      },
+      "stderr": null,
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5185416,
+        "firstNs": 1268750,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "sink.shared-machine",
+              "evidence": []
+            },
+            {
+              "rule": "sink.redirected",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "fallback",
+            "cause": "sink.shared-machine",
+            "text": "reroute"
+          }
+        },
+        "tty": [
+          false,
+          false,
+          false
+        ],
+        "ci": false
+      },
+      "exit": 0
+    },
+    {
+      "route": "split",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0",
+        "dependencies": {
+          "tc-absent": "2.0.0"
+        }
+      },
+      "stdout": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            58608125,
+            119
+          ]
+        ],
+        "eof": true,
+        "end_ns": 61348375,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[\"tc-absent\"],\"diagnosis\":\"missing tc-absent\",\"url\":\"https://example.org/dependencies\"}\n",
+        "bytes": 119,
+        "replacements": 0
+      },
+      "stderr": {
+        "kind": "pty",
+        "grid": [
+          80,
+          24
+        ],
+        "reads": [
+          [
+            58618375,
+            107
+          ]
+        ],
+        "eof": true,
+        "end_ns": 61354750,
+        "utf8": "missing tc-absent [\u001b]8;;https://example.org/dependencies\u0007there\u001b]8;;\u0007]END https://example.org/dependencies\r\n",
+        "bytes": 107,
+        "replacements": 0
+      },
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5870333,
+        "firstNs": 1248667,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "links.available",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "use",
+            "encoding": "osc8",
+            "route": [
+              {
+                "kind": "native",
+                "at": 0
+              }
+            ],
+            "text": "include-url"
+          }
+        },
+        "tty": [
+          false,
+          false,
+          true
+        ],
+        "ci": false
+      },
+      "exit": 1,
+      "terminal": {
+        "replies": [],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 18,
+              "links": [
+                null,
+                "https://example.org/dependencies",
+                "https://example.org/dependencies",
+                "https://example.org/dependencies",
+                "https://example.org/dependencies",
+                "https://example.org/dependencies",
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            0,
+            1
+          ]
+        }
+      },
+      "text": [
+        "missing tc-absent [there]END https://example.org/dependencies",
+        ""
+      ]
+    },
+    {
+      "route": "reverse",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0",
+        "dependencies": {
+          "tc-absent": "2.0.0"
+        }
+      },
+      "stdout": {
+        "kind": "pty",
+        "grid": [
+          80,
+          24
+        ],
+        "reads": [
+          [
+            58948666,
+            120
+          ]
+        ],
+        "eof": true,
+        "end_ns": 61334666,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[\"tc-absent\"],\"diagnosis\":\"missing tc-absent\",\"url\":\"https://example.org/dependencies\"}\r\n",
+        "bytes": 120,
+        "replacements": 0
+      },
+      "stderr": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            58957375,
+            62
+          ]
+        ],
+        "eof": true,
+        "end_ns": 61339458,
+        "utf8": "missing tc-absent [there]END https://example.org/dependencies\n",
+        "bytes": 62,
+        "replacements": 0
+      },
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 6025750,
+        "firstNs": 1392125,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "sink.redirected",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "fallback",
+            "cause": "sink.redirected",
+            "text": "plain-url"
+          }
+        },
+        "tty": [
+          false,
+          true,
+          false
+        ],
+        "ci": false
+      },
+      "exit": 1,
+      "terminal": {
+        "replies": [],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 18,
+              "links": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            61,
+            1
+          ]
+        }
+      },
+      "text": [
+        "missing tc-absent [there]END https://example.org/dependencies",
+        ""
+      ]
+    },
+    {
+      "route": "pipes",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0",
+        "dependencies": {
+          "tc-absent": "2.0.0"
+        }
+      },
+      "stdout": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            56724750,
+            119
+          ]
+        ],
+        "eof": true,
+        "end_ns": 65373000,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[\"tc-absent\"],\"diagnosis\":\"missing tc-absent\",\"url\":\"https://example.org/dependencies\"}\n",
+        "bytes": 119,
+        "replacements": 0
+      },
+      "stderr": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            56733250,
+            62
+          ]
+        ],
+        "eof": true,
+        "end_ns": 65378250,
+        "utf8": "missing tc-absent [there]END https://example.org/dependencies\n",
+        "bytes": 62,
+        "replacements": 0
+      },
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5359792,
+        "firstNs": 1297667,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "sink.redirected",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "fallback",
+            "cause": "sink.redirected",
+            "text": "plain-url"
+          }
+        },
+        "tty": [
+          false,
+          false,
+          false
+        ],
+        "ci": false
+      },
+      "exit": 1,
+      "terminal": {
+        "replies": [],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 18,
+              "links": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            61,
+            1
+          ]
+        }
+      },
+      "text": [
+        "missing tc-absent [there]END https://example.org/dependencies",
+        ""
+      ]
+    },
+    {
+      "route": "ci",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0",
+        "dependencies": {
+          "tc-absent": "2.0.0"
+        }
+      },
+      "stdout": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            57165041,
+            119
+          ]
+        ],
+        "eof": true,
+        "end_ns": 59643041,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[\"tc-absent\"],\"diagnosis\":\"missing tc-absent\",\"url\":\"https://example.org/dependencies\"}\n",
+        "bytes": 119,
+        "replacements": 0
+      },
+      "stderr": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            57176000,
+            62
+          ]
+        ],
+        "eof": true,
+        "end_ns": 59649000,
+        "utf8": "missing tc-absent [there]END https://example.org/dependencies\n",
+        "bytes": 62,
+        "replacements": 0
+      },
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5675334,
+        "firstNs": 1997750,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "sink.redirected",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "fallback",
+            "cause": "sink.redirected",
+            "text": "plain-url"
+          }
+        },
+        "tty": [
+          false,
+          false,
+          false
+        ],
+        "ci": true
+      },
+      "exit": 1,
+      "terminal": {
+        "replies": [],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 18,
+              "links": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            61,
+            1
+          ]
+        }
+      },
+      "text": [
+        "missing tc-absent [there]END https://example.org/dependencies",
+        ""
+      ]
+    },
+    {
+      "route": "pager",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0",
+        "dependencies": {
+          "tc-absent": "2.0.0"
+        }
+      },
+      "stdout": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            57201000,
+            119
+          ]
+        ],
+        "eof": true,
+        "end_ns": 59547833,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[\"tc-absent\"],\"diagnosis\":\"missing tc-absent\",\"url\":\"https://example.org/dependencies\"}\n",
+        "bytes": 119,
+        "replacements": 0
+      },
+      "stderr": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            57215417,
+            62
+          ]
+        ],
+        "eof": true,
+        "end_ns": 59552875,
+        "utf8": "missing tc-absent [there]END https://example.org/dependencies\n",
+        "bytes": 62,
+        "replacements": 0
+      },
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5524750,
+        "firstNs": 1281250,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "sink.redirected",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "fallback",
+            "cause": "sink.redirected",
+            "text": "plain-url"
+          }
+        },
+        "tty": [
+          false,
+          false,
+          false
+        ],
+        "ci": false
+      },
+      "exit": 1,
+      "terminal": {
+        "replies": [],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 18,
+              "links": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            61,
+            1
+          ]
+        }
+      },
+      "text": [
+        "missing tc-absent [there]END https://example.org/dependencies",
+        ""
+      ]
+    },
+    {
+      "route": "merged",
+      "manifest": {
+        "name": "tc-fixture",
+        "version": "1.0.0",
+        "dependencies": {
+          "tc-absent": "2.0.0"
+        }
+      },
+      "stdout": {
+        "kind": "pipe",
+        "grid": null,
+        "reads": [
+          [
+            58433667,
+            119
+          ]
+        ],
+        "eof": true,
+        "end_ns": 60883750,
+        "utf8": "{\"name\":\"tc-fixture\",\"missing\":[\"tc-absent\"],\"diagnosis\":\"missing tc-absent\",\"url\":\"https://example.org/dependencies\"}\n",
+        "bytes": 119,
+        "replacements": 0
+      },
+      "stderr": null,
+      "result": {
+        "passive": [],
+        "control": [
+          [
+            0,
+            "read"
+          ],
+          [
+            1,
+            "write"
+          ],
+          [
+            2,
+            "write"
+          ]
+        ],
+        "importNs": 5450541,
+        "firstNs": 1423625,
+        "answer": {
+          "operation": "hyperlink",
+          "preference": "auto",
+          "reasons": [
+            {
+              "rule": "sink.shared-machine",
+              "evidence": []
+            },
+            {
+              "rule": "sink.redirected",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "support": "supported",
+          "action": {
+            "kind": "fallback",
+            "cause": "sink.shared-machine",
+            "text": "reroute"
+          }
+        },
+        "tty": [
+          false,
+          false,
+          false
+        ],
+        "ci": false
+      },
+      "exit": 1
+    }
+  ]
+}

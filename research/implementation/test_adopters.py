@@ -61,3 +61,15 @@ class Adoption(unittest.TestCase):
         self.assertEqual([r['case'] for r in picker if not r['paste_same']], ['restore', 'write-restore'])
         members = audience_read.read(samples[5])
         self.assertTrue(all(r['agreement'] for r in members))
+
+    def test_revised_keyboard_boundary_preserves_installed_caller_outcomes(self):
+        # The public advice changed only for invalid keyboard inputs. Preserve all recipient outcomes.
+        clean = lambda rows: [{k:v for k,v in row.items() if not k.endswith('_ns')} for row in command(rows)]
+        self.assertEqual(clean(load('E64')), clean(load('E77')))
+        self.assertEqual(renderer(load('E65')), renderer(load('E78')))
+        self.assertEqual(server(load('E66'),HERE/'E66b.json'), server(load('E79'),HERE/'E79b.json'))
+        samples = [load(k) for k in ['E77','E78','E78b','E78c','E79','E79b']]
+        self.assertEqual(len({r['sha256'] for r in samples}), 1)
+        for reader, original, current in [(pilot_read,'E65b','E78b'), (paste_read,'E65c','E78c'),
+                                           (audience_read,'E66b','E79b')]:
+            self.assertEqual(reader.read(load(original)),reader.read(load(current)))
