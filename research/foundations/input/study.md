@@ -17,3 +17,7 @@ The [first startup](failed/entry.json) failed the initial flags grammar before a
 ## M17.1c
 
 [The next pilot](failed/no-display.json) received both controls but the first screenshot had no stripe. Its maximum green minus red was 13, well below the independently calibrated minimum. Require the reference stripe on a blank picker row before starting the program. Sample that startup control for at most four seconds. Retain missing-stripe times, reject wrong geometry and fail on an absent positive. This is a display readiness gate before the comparison. During the application run keep the original fixed observation procedure. The earliest sampled positive bounds the time of display from above.
+
+## M17.1d
+
+In E31a, the preloaded case had two matching frames available. It cannot establish which one enabled extended keys. Keep the late schedule exactly as before, including the successor and genuine answer released after handoff. Add **only** the earlier matching response before the caller starts, using the actual entry control as in the early arm. Compare the active keyboard mode and host-encoded Ctrl+A with the late arm on each path. Reject a premature genuine release, a changed preloaded payload or a failed ordinary key. A mode change under these conditions would show that an earlier matching frame can affect a later negotiation. The receiver still cannot reconstruct origin from those bytes alone.

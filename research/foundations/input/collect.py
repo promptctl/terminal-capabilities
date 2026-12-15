@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import select
+import signal
 import subprocess
 import sys
 import termios
@@ -12,7 +13,6 @@ import time
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import channel
 import surface
 
 QUERY = b"\x1b[?u"
@@ -212,12 +212,23 @@ async def study(root, path, row, app):
 
 
 def collect(root, path, row, app):
+    def timed_out(signum, frame):
+        row["waiting"] = []
+        while frame:
+            row["waiting"].append(frame.f_code.co_name)
+            frame = frame.f_back
+        raise RuntimeError("private operation timed out")
+
+    signal.signal(signal.SIGALRM, timed_out)
+    signal.alarm(26)
     with surface.owner(row):
         asyncio.run(study(root, path, row, Path(app)))
+    signal.alarm(0)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "--next":
         next_owner()
     else:
+        import channel
         surface.run("Q17.1", "M17.1c", collect, ("direct", "ssh"), timeout=35)
