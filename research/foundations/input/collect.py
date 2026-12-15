@@ -87,7 +87,17 @@ async def measure(root, app, mode, row, master, slave, transfer):
     row["entry_echo"] = bool(original[3] & termios.ECHO)
     surface.emit(b"\x1b[2J" + surface.CALIBRATION + b"\x1b[4;1H")
     entry = flags("entry")
-    row["blank"] = paint(root, start)
+    row["startup"] = []
+    deadline = time.monotonic() + 4
+    while True:
+        try:
+            row["blank"] = paint(root, start)
+            break
+        except ValueError as error:
+            if not str(error).startswith("no reference stripe") or time.monotonic() > deadline:
+                raise
+            row["startup"].append(time.monotonic_ns() - start)
+            time.sleep(.04)
     if mode == "early":
         await deliver("preload", entry)
         await drain(.03)
@@ -210,4 +220,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "--next":
         next_owner()
     else:
-        surface.run("Q17.1", "M17.1b", collect, ("direct", "ssh"), timeout=35)
+        surface.run("Q17.1", "M17.1c", collect, ("direct", "ssh"), timeout=35)
