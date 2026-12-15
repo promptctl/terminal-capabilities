@@ -25,12 +25,17 @@ async function load(guarded) {
         }
       }
     }
-    const {check} = await import('/index.js')
+    const {check, snapshot} = await import('/index.js')
     const scope = {target: 'widget', recipient: 'display', generation: 0}
     const result = check('hyperlink', {output: {kind: 'browser'}, scope, observations: [
       {scope, operation: 'hyperlink', when: 'before', source: 'widget', kind: 'support', value: true}
     ]})
     if (result.action.kind !== 'use' || result.action.text !== 'include-url') throw Error('Browser advice')
+    const claim = {scope, operation: 'hyperlink', when: 'before', source: 'widget', kind: 'support', value: false}
+    const view = snapshot({output: {kind: 'browser'}, scope, observations: [claim], env: {TMUX: 'private-marker'}})
+    const report = view.correct(0, {...claim, value: true}).explain('hyperlink')
+    if (report.original.support !== 'unsupported' || report.advice.support !== 'supported' ||
+        JSON.stringify(report).includes('private-marker')) throw Error('Browser trace')
     return hits
   } finally {
     for (const [key, descriptor] of original) {

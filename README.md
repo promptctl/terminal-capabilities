@@ -57,3 +57,22 @@ const input = view.check('input.raw')
 Supply your winning `call`, `flag`, `config` or `host` colour choice, or pass a pure `resolveColour(env)` returning a choice or `undefined` to defer. Explicit `auto` skips environment preferences. The [default order](design-docs/06-policy.md#a-deterministic-starting-policy) treats nonempty NO_COLOR as an opt-out, checks FORCE_COLOR, CLICOLOR_FORCE and CLICOLOR, then detects. Choices are `auto`, `never`, `minimum`, `basic`, `indexed` and `rgb`. A declared `depth` describes capability. A `pager` role declares an ANSI consumer. Ordinary pipes and CI default to plain output. A forced human pipe may carry colour. Machine output remains plain.
 
 Use `motion: 'never'` for static output. Automatic motion needs positive evidence. Raw input requires both scoped support and a grant. No modes are changed. Glyph selection uses its own preference, observations and UTF-8 locale hint. Colour depth says nothing about font coverage or legibility. See [the caller comparison](research/implementation/A5.md).
+
+## Diagnose and correct an answer
+
+```js
+import {snapshot} from 'terminal-capabilities'
+
+const scope = {target: 'stderr', generation: 2, recipient: 'display'}
+const declaration = {
+  scope, operation: 'hyperlink', when: 'before',
+  source: 'host', kind: 'support', value: false
+}
+const original = snapshot({output: process.stderr, scope, observations: [declaration]})
+const revised = original.correct(0, {...declaration, value: true})
+const trace = revised.explain('hyperlink')
+```
+
+`trace.advice` is the same object as `revised.check('hyperlink')`. Compare `trace.original`, `trace.corrections`, `trace.parser` and `trace.evidence` to see what changed. Observations use their original zero-based positions. A correction can replace a current observation for the same operation, claim and recipient. It cannot change a past effect or grant a denied permission. Start a new generation for a changed client.
+
+**Share the explanation only.** The local `input` and `capture()` contain private values. Reports use local aliases for arbitrary names, normalized versions and positions in the caller's rule list for custom identifiers. Published rules retain their finding references. A reason such as `links.forced` describes intent. Only `after` indexes observed outcomes. See [A6](research/implementation/A6.md) for the privacy and correction checks.
