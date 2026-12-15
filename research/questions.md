@@ -100,3 +100,13 @@ See [F20–F25](findings.md#f20) for the first observations. Q21.1 and Q23.1 nar
 ## Q26.1
 
 **Which real outcomes collapse to one prediction when a caller uses only the proposed observations?** A recommendation can look correct in retrospect if its inputs include effects the caller could learn only afterward. For each pair hold the caller’s evidence fixed and identify who could supply the smallest distinguishing fact before dispatch. Where both histories are indistinguishable, retain the alternatives. Begin with the [retained contrasts](foundations/model/study.md) and challenge the result on an endpoint without a PTY. A failure here changes the design of every operation that relies on that distinction.
+
+## Delegating a decision
+
+### Q27.1
+
+**Which first-frame choices survive when a renderer stops supplying the answers?** A renderer author deciding whether to remove a detector needs to separate what the package infers from decisions the integration already made. Start with the [C8 renderer](implementation/C8.md). Withdraw scoped link and style support while retaining the build and environment, then vary those inputs independently. Inspect the selected encoding or fallback and its explanation. A label that remains clickable in a display would need a separate observer. [M27.1](comparisons.md#q271--m271) is first because later adoption trials depend on this distinction.
+
+### Q28.1
+
+**Can a caller obey the recommended fallback on this same destination?** A build tool may replace a failed preview or progress display with text. A picker may offer keyboard access after losing mouse tracking. Compare each alternative with asking about that action directly. Keep the preferred feature unavailable while varying only support, permission or conflict for the alternative. A difference matters when the caller sends text to a rejected sink or relies on raw input it cannot own. Start with the [text and keyboard contrasts](comparisons.md#q281--m281) before testing recipient effects.
