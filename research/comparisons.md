@@ -137,3 +137,7 @@ Compare [the Xvfb pilot](foundations/linux/pilot-log.md) with isolated Ubuntu de
 ### M13.6 amendment after E46a/b
 
 The first direct cursor query missed its positive on kitty on Ubuntu 24.04 and Ptyxis on 26.04. Keep those outcomes. For direct GNOME Terminal, kitty and available Ptyxis repeat the startup protocol in new disposable desktops. In each child ask the same CPR again after the host opens the window, sends x and resizes it. Move to row 3, column 7 and demand an exact response in a separate 250 ms window. Compare early and later receipt within the same process. Require a foreground PTY, actual x, changed grid and restoration. This distinguishes a working late path from a persistent missing control. It cannot isolate elapsed time from the change in size, focus and prior traffic.
+
+### M13.6 Mac screen contrast
+
+If the default Warp block does not establish the fixed cursor control, use a fresh child of the same build with the same workload on the alternate screen. Request 1049 set on entry and reset in cleanup. Record both requests, actual cursor replies and restoration separately. Compare the two surfaces only after establishing foreground ownership. A successful alternate-screen reply cannot establish support in an ordinary block.
