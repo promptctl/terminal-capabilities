@@ -55,6 +55,8 @@ function slot(query: Query, at: number) {
 export function createSession(target: Target, owner?: InputOwner) {
   let base = snapshot(target)
   let generation = base.input.scope?.generation ?? 0
+  // [LAW:domain-language] Sharing an input stream does not identify a common recipient.
+  let subject = base.input.scope ?? Symbol()
   let status: Status = 'attached'
   const readings = new Map<string, Reading>()
   type Interest = {query: Query; retire?: () => void}
@@ -96,7 +98,6 @@ export function createSession(target: Target, owner?: InputOwner) {
       return Object.freeze({outcome, applied: false, snapshot: view()})
     }
     // [LAW:no-ambient-temporal-coupling] Retirement can happen after acceptance but before this continuation.
-    const subject = base.input.scope ?? generation
     const entry: Interest = {query: Object.freeze({...query})}
     pending.add(entry)
     try {
@@ -138,6 +139,7 @@ export function createSession(target: Target, owner?: InputOwner) {
     readings.clear()
     generation = nextGeneration
     base = fresh
+    subject = fresh.input.scope ?? Symbol()
     status = 'attached'
     retireWhere(() => true)
   }

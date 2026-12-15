@@ -210,3 +210,15 @@ test('a client switch inside preflight cannot emit a request for the retired ren
   assert.deepEqual(h.writes, [])
   h.clean()
 })
+
+test('unscoped renderers cannot assert a common client by generation number alone', async () => {
+  const h = fixture(false)
+  const a = createSession({output: {kind: 'tty'}}, h.coordinator)
+  const b = createSession({output: {kind: 'tty'}}, h.coordinator)
+  const active = a.probe(mode)
+  assert.equal((await b.probe(mode)).outcome.reason, 'prior-subject')
+  h.send(frame('decrqm_2004'))
+  assert.ok((await active).applied)
+  assert.equal(b.snapshot().read(mode), undefined)
+  h.clean()
+})

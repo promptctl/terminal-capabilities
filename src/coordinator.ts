@@ -35,8 +35,8 @@ type Decision =
 export type ProbeResult = Readonly<Decision & {key: string; possibleLateReply: boolean; cleanupFailed?: true}>
 
 type Subscriber = {deadline: number; finish: (result: ProbeResult) => void; cleanup: Cleanup[]}
-// [LAW:domain-language] An unscoped session still has a generation. A bare probe has neither.
-type Subject = Scope | number | undefined
+// [LAW:domain-language] An unscoped attachment has its own identity. A bare probe has neither.
+type Subject = Scope | symbol | undefined
 
 function sameSubject(a: Subject, b: Subject) {
   return typeof a === 'object' && typeof b === 'object' ? sameScope(a, b) : a === b
