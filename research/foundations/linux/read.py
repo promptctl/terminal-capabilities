@@ -125,6 +125,16 @@ def check_vte_policy(policy, evidence_path=None, verify_files=True):
             problems.append(f"VTE allow_hyperlink={setting}: visible link fixture missing")
         link_outcomes.append(row.get("link_target_at_cell"))
         mode = row.get("mode", {})
+        main_pixels = mode.get("main_before", {}).get("pixel_counts", {})
+        alternate_pixels = mode.get("alternate", {}).get("pixel_counts", {})
+        restored_pixels = mode.get("restored", {}).get("pixel_counts", {})
+        if main_pixels.get("background_rgb_1b4d73", 0) <= 0:
+            problems.append(f"VTE allow_hyperlink={setting}: main-screen raster control failed")
+        if alternate_pixels.get("foreground_rgb_fabe46", 0) <= 0:
+            problems.append(f"VTE allow_hyperlink={setting}: alternate-screen raster control failed")
+        if (restored_pixels.get("background_rgb_1b4d73", 0) <= 0 or
+                restored_pixels.get("foreground_rgb_fabe46", 0) != 0):
+            problems.append(f"VTE allow_hyperlink={setting}: restored-screen raster control failed")
         controls = (mode.get("main_before_present") is True and
                     mode.get("alternate_present") is True and
                     mode.get("main_restored_present") is True and
@@ -145,6 +155,13 @@ def check_vte_policy(policy, evidence_path=None, verify_files=True):
             image = Path(evidence_path).resolve().parent / "surfaces" / appearance["image"]
             require(image.is_file() and hashlib.sha256(image.read_bytes()).hexdigest() ==
                     appearance.get("sha256"), f"VTE screenshot digest mismatch for setting {setting}")
+        if evidence_path is not None and verify_files:
+            for name in ("main_before", "alternate", "restored"):
+                shot = mode.get(name, {})
+                image = Path(evidence_path).resolve().parent / "surfaces" / shot.get("image", "")
+                require(image.is_file() and hashlib.sha256(image.read_bytes()).hexdigest() ==
+                        shot.get("sha256"),
+                        f"VTE {name} screenshot digest mismatch for setting {setting}")
     if mode_outcomes[0] != mode_outcomes[1]:
         problems.append("VTE alternate-screen outcomes differ across the hyperlink-only policy change")
     return {"link_targets_by_setting": link_outcomes,

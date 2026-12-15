@@ -75,21 +75,26 @@ def run_policy(allow, screenshot_path):
                b"\x1b]8;;https://example.org/vte-policy\x1b\\C8LINK\x1b]8;;\x1b\\")
     terminal.feed(fixture)
     pump_until_ready()
-    event = Gdk.Event.new(Gdk.EventType.MOTION_NOTIFY)
-    event.motion.window = terminal.get_window()
-    event.motion.x = terminal.get_char_width() * 2
-    event.motion.y = terminal.get_char_height() * 1.5
-    target = terminal.hyperlink_check_event(event)
+    targets = set()
+    for row in range(3):
+        for column in range(8):
+            event = Gdk.Event.new(Gdk.EventType.MOTION_NOTIFY)
+            event.motion.window = terminal.get_window()
+            event.motion.x = terminal.get_char_width() * (column + 0.5)
+            event.motion.y = terminal.get_char_height() * (row + 0.5)
+            target = terminal.hyperlink_check_event(event)
+            if target:
+                targets.add(target)
     link_text = text_now(terminal)
     html_text = terminal.get_text_format(Vte.Format.HTML) or ""
     visual = screenshot(window, screenshot_path)
 
-    terminal.feed(b"\x1b[H\x1b[2J\x1b[1;1HC8_MAIN\r\n")
-    main_before = text_now(terminal)
-    terminal.feed(b"\x1b[?1049h\x1b[H\x1b[1;1HC8_ALT\r\n")
-    alternate = text_now(terminal)
+    terminal.feed(b"\x1b[H\x1b[2J\x1b[1;1H\x1b[48;2;27;77;115mC8_MAIN\x1b[0m\r\n")
+    main_before = screenshot(window, screenshot_path.with_name(screenshot_path.stem + "-main.png"))
+    terminal.feed(b"\x1b[?1049h\x1b[H\x1b[2J\x1b[1;1H\x1b[48;2;250;190;70mC8_ALT\x1b[0m\r\n")
+    alternate = screenshot(window, screenshot_path.with_name(screenshot_path.stem + "-alternate.png"))
     terminal.feed(b"\x1b[?1049l")
-    restored = text_now(terminal)
+    restored = screenshot(window, screenshot_path.with_name(screenshot_path.stem + "-restored.png"))
     allow_readback = terminal.get_allow_hyperlink()
     window.destroy()
     pump_until_ready()
@@ -97,15 +102,19 @@ def run_policy(allow, screenshot_path):
     return {
         "allow_hyperlink_requested": allow,
         "allow_hyperlink_readback": allow_readback,
-        "link_target_at_cell": target,
+        "link_target_at_cell": sorted(targets)[0] if targets else None,
+        "link_targets_sampled": sorted(targets),
         "link_text_present": "C8LINK" in link_text,
         "html_link_target_present": TARGET in html_text,
         "mode": {
             "stimulus_hex": "1b5b3f31303439681b5b481b5b313b314843385f414c540d0a1b5b3f313034396c",
-            "main_before_present": "C8_MAIN" in main_before,
-            "alternate_present": "C8_ALT" in alternate,
-            "main_restored_present": "C8_MAIN" in restored,
-            "alternate_absent_after_restore": "C8_ALT" not in restored,
+            "main_before_present": main_before["pixel_counts"]["background_rgb_1b4d73"] > 0,
+            "alternate_present": alternate["pixel_counts"]["foreground_rgb_fabe46"] > 0,
+            "main_restored_present": restored["pixel_counts"]["background_rgb_1b4d73"] > 0,
+            "alternate_absent_after_restore": restored["pixel_counts"]["foreground_rgb_fabe46"] == 0,
+            "main_before": main_before,
+            "alternate": alternate,
+            "restored": restored,
         },
         "appearance": visual,
         "cleanup": {"status": "completed", "window_destroyed": True},
