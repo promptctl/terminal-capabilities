@@ -72,7 +72,23 @@ def owner(row):
 
 
 def screenshot(root):
-    """Only the new process's window is eligible. No screenshots are persisted."""
+    """Request an observation from outside this terminal, in its private directory."""
+    from PIL import Image
+    path = root / "pixels.png"
+    (root / "request").touch()
+    deadline = time.monotonic() + 4
+    while not path.exists():
+        if time.monotonic() > deadline:
+            raise RuntimeError("no capture")
+        time.sleep(.005)
+    with Image.open(path) as im:
+        screen = im.convert("RGB")
+    path.unlink()
+    return screen
+
+
+def capture(root):
+    """Only the new process's window is eligible."""
     import Quartz as q
     from PIL import Image
     pid = int((root / "owner").read_text())
@@ -91,10 +107,11 @@ def screenshot(root):
 def locate(image):
     from PIL import ImageChops
     r, g, b = image.split()
-    green = ImageChops.subtract(g, r).point(lambda p: 255 if p > 165 else 0)
+    diff = ImageChops.subtract(g, r)
+    green = diff.point(lambda p: 255 if p > 110 else 0)
     box = green.getbbox()
     if box is None:
-        raise ValueError("no reference stripe")
+        raise ValueError(f"no reference stripe {image.size} {image.getextrema()} {diff.getextrema()}")
     x, y, right, bottom = box
     w, h = (right - x) // 10, bottom - y
     if not (4 <= w <= 80 and 1 < h/w < 4 and w*10 == right - x):
@@ -126,7 +143,16 @@ def launch(root, exe, script, route, row, args, timeout):
                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
     (root / "owner").write_text(str(proc.pid))
     try:
-        row["host_exit"] = proc.wait(timeout=timeout)
+        deadline = time.monotonic() + timeout
+        while proc.poll() is None:
+            if time.monotonic() > deadline:
+                raise RuntimeError("host timeout")
+            if (root / "request").exists():
+                (root / "request").unlink()
+                capture(root).save(root / "pending.png")
+                (root / "pending.png").rename(root / "pixels.png")
+            time.sleep(.005)
+        row["host_exit"] = proc.returncode
     finally:
         if proc.poll() is None:
             if route == "tmux":

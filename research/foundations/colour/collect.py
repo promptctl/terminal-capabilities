@@ -1,7 +1,6 @@
 """Query a colour, then measure the screen with and without cell-local reverse video."""
 from pathlib import Path
 import sys
-import time
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -12,7 +11,8 @@ def pixels(root):
     screen = surface.screenshot(root)
     x, y, w, h = surface.locate(screen)
     row = {"dimensions": screen.size, "stripe": [x, y, w, h], "patches": []}
-    for start in (0, 5, 10, 15, 20):
+    row["reference"] = screen.getpixel((x + w, y + h//2))
+    for start in (0, 5, 10, 15, 20, 25):
         patch = screen.crop((x+w*start, y+h, x+w*(start+5), y+2*h))
         pairs = sorted(patch.getcolors(5*w*h), reverse=True)
         row["patches"].append({"dominant": pairs[0][1], "count": pairs[0][0],
@@ -40,4 +40,4 @@ def collect(root, route, row):
 
 
 if __name__ == "__main__":
-    surface.run("Q18.1", "M18.1b", collect)
+    surface.run("Q18.1", "M18.1c", collect)
