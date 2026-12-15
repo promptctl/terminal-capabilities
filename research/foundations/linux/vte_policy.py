@@ -8,6 +8,7 @@ from pathlib import Path
 import gi
 
 gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
 gi.require_version("Vte", "2.91")
 from gi.repository import Gdk, Gtk, Pango, Vte
 
@@ -76,9 +77,11 @@ def run_policy(allow, screenshot_path):
                b"\x1b]8;;https://example.org/vte-policy\x1b\\C8LINK\x1b]8;;\x1b\\")
     terminal.feed(fixture)
     pump_until_ready()
-    x = terminal.get_char_width() * 3.5
-    y = terminal.get_char_height() * 1.5
-    target = terminal.check_hyperlink_at(x, y)
+    event = Gdk.Event.new(Gdk.EventType.MOTION_NOTIFY)
+    event.motion.window = terminal.get_window()
+    event.motion.x = terminal.get_char_width() * 2
+    event.motion.y = terminal.get_char_height() * 1.5
+    target = terminal.hyperlink_check_event(event)
     link_text = text_now(terminal)
     visual = screenshot(window, screenshot_path)
 
@@ -90,10 +93,11 @@ def run_policy(allow, screenshot_path):
     restored = text_now(terminal)
     window.destroy()
     pump_until_ready()
+    allow_readback = terminal.get_allow_hyperlink()
 
     return {
         "allow_hyperlink_requested": allow,
-        "allow_hyperlink_readback": terminal.get_allow_hyperlink(),
+        "allow_hyperlink_readback": allow_readback,
         "link_target_at_cell": target,
         "link_text_present": "C8LINK" in link_text,
         "mode": {
