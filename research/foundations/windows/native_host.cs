@@ -480,24 +480,26 @@ public static class NativeHost
         return -1;
     }
 
-    static void RespondToQueries(byte[] observed, IntPtr inputWrite, HashSet<string> sent, List<Dictionary<string, object>> responses)
+    static void RespondToQueries(byte[] observed, IntPtr inputWrite, HashSet<string> sent, List<Dictionary<string, object>> responses, bool resized)
     {
         // This is an explicit synthetic host control, not a terminal emulator certification.
-        string[] names = { "cursor_position", "device_attributes", "terminal_version", "foreground_color", "background_color" };
-        string[] requestHex = { "1b5b366e", "1b5b63", "1b5b3e71", "1b5d31303b3f1b5c", "1b5d31313b3f1b5c" };
-        string[] replyHex = { "1b5b313b3152", "1b5b3f313b3263", "1b507c43705054592d6861726e6573732f312e301b5c", "1b5d31303b7267623a666666662f666666662f666666661b5c", "1b5d31313b7267623a303030302f303030302f303030301b5c" };
+        string[] names = { "cursor_position", "device_attributes", "terminal_version", "foreground_color", "background_color", "window_size" };
+        string[] requestHex = { "1b5b366e", "1b5b63", "1b5b3e71", "1b5d31303b3f1b5c", "1b5d31313b3f1b5c", "1b5b313874" };
+        string[] replyHex = { "1b5b313b3152", "1b5b3f313b3263", "1b507c43705054592d6861726e6573732f312e301b5c", "1b5d31303b7267623a666666662f666666662f666666661b5c", "1b5d31313b7267623a303030302f303030302f303030301b5c", null };
         for (int i = 0; i < names.Length; i++) {
             if (sent.Contains(names[i])) continue;
             byte[] request = new byte[requestHex[i].Length / 2];
-            byte[] reply = new byte[replyHex[i].Length / 2];
+            string selectedReply = i == 5 ? (resized ? "1b5b383b33323b31303074" : "1b5b383b32343b383074") : replyHex[i];
+            byte[] reply = new byte[selectedReply.Length / 2];
             for (int j = 0; j < request.Length; j++) request[j] = Convert.ToByte(requestHex[i].Substring(j * 2, 2), 16);
-            for (int j = 0; j < reply.Length; j++) reply[j] = Convert.ToByte(replyHex[i].Substring(j * 2, 2), 16);
+            for (int j = 0; j < reply.Length; j++) reply[j] = Convert.ToByte(selectedReply.Substring(j * 2, 2), 16);
             if (IndexOf(observed, request) < 0) continue;
             uint written;
             bool ok = WriteFile(inputWrite, reply, (uint)reply.Length, out written, IntPtr.Zero);
             sent.Add(names[i]);
             responses.Add(new Dictionary<string, object> {
-                ["request"] = names[i], ["request_hex"] = requestHex[i], ["reply_hex"] = replyHex[i],
+                ["request"] = names[i], ["request_hex"] = requestHex[i], ["reply_hex"] = selectedReply,
+                ["stage"] = i == 5 ? (resized ? "after_resize" : "before_resize") : "query",
                 ["status"] = ok && written == reply.Length ? "observed" : "failed_setup"
             });
         }
@@ -668,7 +670,7 @@ public static class NativeHost
                     if (got > 0) {
                         allBytes.Write(buffer, 0, (int)got);
                         byte[] observed = allBytes.ToArray();
-                        RespondToQueries(observed, inputWrite, sentQueries, hostResponses);
+                        RespondToQueries(observed, inputWrite, sentQueries, hostResponses, resized);
                         string tail = Encoding.UTF8.GetString(observed);
                         if (tail.Contains("C8-control"))
                             result["unknown_private_request"] = new Dictionary<string, object> { ["status"] = "observed", ["reply_sent"] = false, ["stimulus_hex"] = "1b5d3939393b43382d636f6e74726f6c1b5c" };
@@ -682,6 +684,7 @@ public static class NativeHost
                                 ["source"] = "ResizePseudoConsole"
                             };
                             resized = resizeHr == 0;
+                            sentQueries.Remove("window_size");
                             byte[] x = Encoding.ASCII.GetBytes("x"); uint sent;
                             inputTicks = Stopwatch.GetTimestamp();
                             sentInput = WriteFile(inputWrite, x, 1, out sent, IntPtr.Zero) && sent == 1;

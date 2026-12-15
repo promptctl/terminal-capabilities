@@ -132,6 +132,16 @@ function Get-HostMarkerPresence {
     return $values
 }
 
+function Get-PathCategories {
+    $parts = @($env:PATH -split ';' | ForEach-Object { $_.TrimEnd('\') })
+    return @{
+        windows_system32_present = [bool]($parts | Where-Object { $_ -ieq (Join-Path $env:WINDIR 'System32') })
+        windows_apps_present = [bool]($parts | Where-Object { $_ -match '(?i)\\WindowsApps$' })
+        git_for_windows_present = [bool]($parts | Where-Object { $_ -match '(?i)\\Git\\(cmd|bin|usr\\bin)$' })
+        python_path_present = [bool]($parts | Where-Object { $_ -match '(?i)\\Python[^\\]*$|\\python[^\\]*$' })
+    }
+}
+
 function Get-JsonFile([string]$Path) {
     if (-not [System.IO.File]::Exists($Path)) { return $null }
     return Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
@@ -363,6 +373,7 @@ $windowsRecord = [ordered]@{
     collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; native_child_cs = $nativeChildHash; linux_probe_py = $probeHash }
     native_child_compiler = @{ status = if ($nativeChildReady) { 'observed' } else { 'failed_setup' }; version = $compilerVersion; exit_code = $compileResult.exit_code }
     environment_markers_present = Get-HostMarkerPresence
+    path_categories = Get-PathCategories
     runner_handles = [NativeHost]::ObserveProcessHandles()
     direct_console = @{ status = 'not_attempted' }
     redirected_pipes = @{ status = 'not_attempted' }
@@ -410,7 +421,7 @@ $wslRecord = [ordered]@{
     source_versions = @{ windows = $windowsRecord.source_versions.windows; runner_image = $windowsRecord.source_versions.runner_image }
     collector_digests = @{ capture_ps1 = $scriptHash; native_host_cs = $nativeHash; native_child_cs = $nativeChildHash; linux_probe_py = $probeHash }
     wsl = @{ status = 'not_attempted'; version = 'not_observed'; distro = 'not_observed'; generation = 'not_observed'; ubuntu_release = 'not_observed'; install_source = 'not_observed'; install_digest_sha256 = $null }
-    comparison = @{ same_probe_bytes = $false; same_cli = $false; native_ubuntu_case = 'ubuntu24-gnome-terminal-direct'; paired_native_reference = 'not_available' }
+    comparison = @{ same_probe_bytes = $false; same_cli = $false; same_cli_options = $false; native_ubuntu_case = 'gnome-terminal-direct'; paired_native_reference = 'not_available' }
     host_harness = @{ status = 'not_attempted' }
     frontend_attempts = @{
         windows_terminal = @{ status = 'not_attempted' }
@@ -431,8 +442,14 @@ try {
     $wslStage = 'wsl_version'
     $versionResult = New-ProcessResult $wslExe @('--version') 20000
     if ($versionResult.status -ne 'completed' -or $versionResult.exit_code -ne 0) { throw 'wsl_version_unavailable' }
-    $versionText = $versionResult.stdout + "`n" + $versionResult.stderr
-    $wslRecord.wsl.version = (($versionText -split "`r?`n" | Where-Object { $_ -match '^\s*(WSL|Kernel|WSLg|MSRDC) version:' } | ForEach-Object { $_.Trim() }) -join '; ')
+    $versionText = (($versionResult.stdout + "`n" + $versionResult.stderr) -replace "`0", '')
+    $wslRecord.wsl.version = (($versionText -split "`r?`n" | Where-Object { $_ -match '(?i)\b(WSL|Kernel|WSLg|MSRDC)\s+version\s*:\s*[0-9]' } | ForEach-Object { ($_.Trim() -replace '^\s+', '') }) -join '; ')
+    if (-not $wslRecord.wsl.version) {
+        $wslRecord.wsl.version = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($wslExe).FileVersion
+        $wslRecord.wsl.version_source = 'wsl.exe file version fallback'
+    } else { $wslRecord.wsl.version_source = 'wsl --version output' }
+    $wslRecord.wsl.version_command_status = 'observed'
+    $wslRecord.wsl.version_output_sha256 = if ($versionText.Trim()) { [Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData([System.Text.Encoding]::UTF8.GetBytes($versionText))).ToLowerInvariant() } else { $null }
     $wslStage = 'wsl_status'
     $statusResult = New-ProcessResult $wslExe @('--status') 20000
     $wslRecord.wsl.status_output = if ($statusResult.status -eq 'completed' -and $statusResult.exit_code -eq 0) { 'observed' } else { $statusResult.status }
@@ -508,18 +525,55 @@ try {
 
     if (-not (Test-Path -LiteralPath $probePath)) { throw 'portable_probe_missing' }
     $linuxProbe = ConvertTo-WslPath $probePath
+    $wslStage = 'portable_probe_readability'
+    $probeFileCheck = New-ProcessResult $wslExe @('--distribution', $distroName, '--user', 'root', '--exec', 'sha256sum', $linuxProbe) 20000
+    $wslRecord.wsl.probe_file_check_status = if ($probeFileCheck.status -eq 'completed' -and $probeFileCheck.exit_code -eq 0 -and $probeFileCheck.stdout -match '^\s*([0-9a-fA-F]{64})\s') { 'observed' } else { 'failed_setup' }
+    if ($wslRecord.wsl.probe_file_check_status -eq 'observed') {
+        $wslRecord.wsl.probe_collector_sha256 = $Matches[1].ToLowerInvariant()
+    }
+    $probeHelp = New-ProcessResult $wslExe @('--distribution', $distroName, '--user', 'root', '--exec', 'python3', '-I', $linuxProbe, '--help') 20000
+    $wslRecord.wsl.probe_cli_check_status = if ($probeHelp.status -eq 'completed' -and $probeHelp.exit_code -eq 0) { 'observed' } else { 'failed_setup' }
+    $namedPython = New-ProcessResult $wslExe @('--distribution', $distroName, '--user', 'root', '--exec', 'python3', '--version') 20000
+    $absolutePython = New-ProcessResult $wslExe @('--distribution', $distroName, '--user', 'root', '--exec', '/usr/bin/python3', '--version') 20000
+    $pathCode = 'case ":$PATH:" in *:/usr/bin:*) usr_bin=yes;; *) usr_bin=no;; esac; command -v python3 >/dev/null 2>&1; python_status=$?; printf "%s|%s" "$usr_bin" "$python_status"'
+    $wslPathResult = New-ProcessResult $wslExe @('--distribution', $distroName, '--user', 'root', '--exec', '/bin/sh', '-c', $pathCode) 20000
+    $pathParts = if ($wslPathResult.status -eq 'completed' -and $wslPathResult.exit_code -eq 0) { $wslPathResult.stdout.Trim().Split('|') } else { @() }
+    $wslRecord.wsl.python_resolution = @{
+        wsl_path_status = if ($pathParts.Count -eq 2) { 'observed' } else { 'failed_setup' }
+        wsl_path_contains_usr_bin = if ($pathParts.Count -eq 2) { $pathParts[0] -eq 'yes' } else { $null }
+        python3_resolves_in_path = if ($pathParts.Count -eq 2) { $pathParts[1] -eq '0' } else { $null }
+        command_name_status = if ($namedPython.status -eq 'completed' -and $namedPython.exit_code -eq 0) { 'observed' } else { 'failed_setup' }
+        absolute_path_status = if ($absolutePython.status -eq 'completed' -and $absolutePython.exit_code -eq 0) { 'observed' } else { 'failed_setup' }
+        command_name_version = (($namedPython.stdout + $namedPython.stderr) -split "`r?`n" | Where-Object { $_ -match '^Python [0-9.]+' } | Select-Object -First 1)
+        absolute_path_version = (($absolutePython.stdout + $absolutePython.stderr) -split "`r?`n" | Where-Object { $_ -match '^Python [0-9.]+' } | Select-Object -First 1)
+    }
+    if ($wslRecord.wsl.probe_file_check_status -ne 'observed' -or $wslRecord.wsl.probe_collector_sha256 -ne $probeHash) { throw 'wsl_probe_source_unreadable' }
+    if ($wslRecord.wsl.probe_cli_check_status -ne 'observed') { throw 'wsl_probe_cli_failed' }
     $wslOutputWindows = Join-Path $stagingDirectory 'wsl-conpty-probe.json'
     $wslReadyWindows = Join-Path $stagingDirectory 'wsl-conpty-ready'
     $linuxOutput = ConvertTo-WslPath $wslOutputWindows
     $linuxReady = ConvertTo-WslPath $wslReadyWindows
-    $wslArguments = @('--distribution', $distroName, '--user', 'root', '--exec', 'python3', '-I', $linuxProbe,
-        '--output', $linuxOutput, '--case', 'wsl-conpty', '--input-wait-ms', '5000', '--ready-file', $linuxReady)
+    $wslProcessCheckPath = Join-Path $stagingDirectory 'wsl-process-stream-check.json'
+    $wslProcessCheckLinux = ConvertTo-WslPath $wslProcessCheckPath
+    $probePythonExecutable = if ($wslRecord.wsl.python_resolution.command_name_status -eq 'observed') { 'python3' } else { '/usr/bin/python3' }
+    $wslRecord.comparison.python_command = if ($probePythonExecutable -eq 'python3') { 'path_resolution' } else { 'absolute_usr_bin_fallback' }
+    $streamCheckArgs = @('--distribution', $distroName, '--user', 'root', '--exec', $probePythonExecutable, '-I', $linuxProbe,
+        '--output', $wslProcessCheckLinux, '--case', 'wsl-process-stream-check', '--input-wait-ms', '0')
+    $streamCheck = New-ProcessResult $wslExe $streamCheckArgs 30000
+    $wslRecord.process_stream_control = @{
+        status = if ($streamCheck.status -eq 'completed' -and $streamCheck.exit_code -eq 0) { 'observed' } else { 'failed_setup' }
+        exit_code = $streamCheck.exit_code
+        probe = Get-JsonFile $wslProcessCheckPath
+    }
+    $wslArguments = @('--distribution', $distroName, '--user', 'root', '--exec', $probePythonExecutable, '-I', $linuxProbe,
+        '--output', $linuxOutput, '--case', 'wsl-conpty', '--input-wait-ms', '12000', '--ready-file', $linuxReady)
     $wslStage = 'wsl_conpty_probe'
     $wslRecord.host_harness = @{ host = 'promptctl-conpty-synthetic-host/1'; result = [NativeHost]::RunConPty($wslExe, $wslArguments, $repoRoot, 30000); probe = Get-JsonFile $wslOutputWindows }
     $wslRecord.host_harness.status = $wslRecord.host_harness.result.status
     if ($wslRecord.host_harness.probe) {
-        $wslRecord.comparison.same_probe_bytes = $wslRecord.host_harness.probe.collector_sha256 -eq $probeHash
-        $wslRecord.comparison.same_cli = $wslRecord.host_harness.probe.schema -eq 'promptctl-linux-probe/1'
+        $wslRecord.comparison.same_source_bytes_vs_checkout = $wslRecord.host_harness.probe.collector_sha256 -eq $probeHash
+        $wslRecord.comparison.same_cli_options = $wslRecord.host_harness.probe.schema -eq 'promptctl-linux-probe/1'
+        $wslRecord.comparison.same_cli = $wslRecord.comparison.same_cli_options -and $wslRecord.comparison.python_command -eq 'path_resolution'
     }
 } catch {
     $wslRecord.wsl.failure_type = $_.Exception.GetType().Name
