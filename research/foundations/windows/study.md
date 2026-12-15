@@ -1,0 +1,38 @@
+# C8.3 · Native Windows console and terminal hosts
+
+## Q13.1
+
+**Which observations change between Windows, WSL, native Linux and an embedded terminal?** A host adapter must separate process, bridge and display. This study covers native Windows processes and the Windows console/ConPTY boundaries on one named Windows Server 2025 runner image. It does not infer a frontend from process environment or operating-system version.
+
+## M13.3 · Console API, pipes, ConPTY and frontend controls
+
+### Subject and scope
+
+The observational unit is one fresh GitHub-hosted `windows-2025` VM and the installed Windows build/image version recorded at runtime. The native child is the Windows probe built from the retained collector source. The tested paths are: a new direct console allocated for the child; known redirected stdin/stdout/stderr pipes; a fresh ConPTY created by the collector; and each named host that can actually be installed and launched in the runner session: Windows Terminal, Console Host, VS Code, WezTerm and ConEmu. A host is a measured subject only when its executable/version and the child-to-host path are observed. An unavailable app or session is recorded as setup failure or not attempted, never as an unsupported capability.
+
+### Competing explanations
+
+1. A process-side handle or environment marker accurately identifies the renderer and its behavior.
+2. The same Windows process can have different per-handle API state and different observed output/input behavior when only the process endpoint, bridge or host changes.
+
+### Fixed workload and provenance
+
+Use one controlled child that reports `GetConsoleMode` independently for stdin, stdout and stderr; the call result and flags; console membership; buffer/window cells; available pixel/window measurements; and exact controlled bytes and synthetic input events. Use only synthetic labels, keys and small cursor/mode queries. Capture process, child, host, console and bridge as separate roles. Record Windows build, runner image version, executable and engine versions, architecture, profile/settings, launch path category, handle topology, environment marker presence only, relative timing, result, and cleanup. Never retain PIDs, usernames, machine names, raw paths, session IDs, arbitrary environment values or ordinary keystrokes.
+
+### Procedure and controls
+
+1. Record per-handle `GetConsoleMode` results before any operation in the workflow PowerShell process. Do not infer that workflow stdout is a console.
+2. Launch the child in a fresh new-console session. Verify the child is attached to a console, inspect `GetConsoleMode` on all three handles separately, read console buffer/window geometry, and map the console window to its serving host process when those observations are available. Use the console screen buffer as the independent output oracle for the synthetic cell/color sample.
+3. Run a redirected-pipe control with independent stdin, stdout and stderr pipes. Verify the known pipe endpoints and capture stdout and stderr independently. `GetConsoleMode` failure on a pipe is a control outcome; it is not a terminal feature result.
+4. Create a fresh 80×24 ConPTY using `CreatePseudoConsole`. Attach the child with the pseudoconsole process attribute. Record input/output stream bytes and child handle modes. Send only scripted VT input; record exact output bytes. Resize once to 100×32, observe the size from the child console API, the host-side resize request and the independent writer/pipe endpoint, and record event order and delay. A missing endpoint measurement remains explicit.
+5. Exercise the actual interactive console input API with a synthetic `KEY_EVENT_RECORD`; exercise ConPTY input with synthetic bytes. Keep these cases separate. Use one valid input as positive control and a pipe as negative API control.
+6. Where a host UI session is available, launch the same controlled child through each named frontend from official distribution channels, record exact app/version and child bridge, and capture only that test window if the session allows it. A successful download or process start without an observed child path is not evidence of host behavior. Do not use user input, clipboard, external destinations or general desktop screenshots.
+7. If a VT mode bit must be changed to exercise processing, change it only in the disposable console/ConPTY fixture, retain the exact before/after flags, restore in `finally`, and require exact restoration. No mode mutation is permitted on workflow-owned handles or outside the isolated fixture.
+
+### Decision rule
+
+Compare observations by endpoint and host, not by process name alone. A difference is attributable to one factor only when the other recorded sides of the path match. A valid control must show the known pipe/console distinction and the harness must receive the expected synthetic stimulus. A complete response, an explicit empty response after a valid stimulus, a missing response, unavailable UI, invalid setup and an unattempted host are separate outcomes. Report API mode facts separately from VT bytes, cell appearance, pixel appearance and UI activation. A ConPTY observation describes the tested host harness; it does not certify Windows Terminal, VS Code, WezTerm or ConEmu.
+
+### Invalid runs and cleanup
+
+Reject a run when the VM/image/build or child version is unknown; the expected handle topology is not verified; a synthetic stimulus is incomplete; the observer misses bytes beyond its bound; the resize was not issued or timed; a process remains alive; or any changed mode cannot be restored and compared. Preserve failed setup records separately from valid observations. Kill only descendants started by this collector, close pseudoconsole and pipe handles, and verify the child exited. The GitHub-hosted VM is disposable; no external machine or user terminal is a target.

@@ -1,0 +1,37 @@
+# C8.4 · WSL process, Windows host and bridge
+
+## Q13.1
+
+**Which observations change between Windows, WSL, native Linux and an embedded terminal?** A host adapter must separate process, bridge and display. This study covers a named Ubuntu 24.04 WSL distribution and named Windows launch paths on the same fresh Windows Server 2025 runner image. A Linux-side marker does not establish which Windows renderer is active.
+
+## M13.4 · Cross native Linux, WSL and Windows host paths
+
+### Subject and scope
+
+The observational unit is one fresh GitHub-hosted `windows-2025` VM, one isolated Ubuntu 24.04 WSL distribution, one exact checked-in POSIX probe, and each frontend path that can be installed and actually launched: Windows Terminal, VS Code connected to WSL, WezTerm, mintty and ConEmu. Compare its WSL child with the same script bytes and CLI used in the native Ubuntu 24.04 run. Then compare a native Windows child and a WSL child under one explicitly held Windows host/ConPTY harness. Record WSL generation/version, distro release/kernel, installation source and digest, launch argv category, host/app version, bridge, handle topology and marker presence. Hosts not successfully exercised remain unmeasured.
+
+### Competing explanations
+
+1. WSL processes inherit enough host identity and terminal behavior to be treated like the Windows frontend, and differences are only Linux-distribution differences.
+2. WSL exposes Linux process/TTY semantics across a bridge whose host, launcher, environment forwarding, input, replies and resize can vary independently.
+
+### Fixed workload and provenance
+
+The POSIX child is `research/foundations/linux/probe.py`, invoked as `python3 -I ... --output <path>` from both native Ubuntu and WSL. Record the SHA-256 of that exact file in both records. Do not copy, patch or transform the child between the native and WSL runs. Use controlled inputs only and retain no raw host IDs, arbitrary environment values, usernames, paths, machine names or ordinary keystrokes. Include process, host, bridge, display and per-endpoint results as separate fields. Output files are on the disposable runner or its WSL-mounted workspace and are redacted before retention.
+
+### Procedure and controls
+
+1. In the Windows runner, record OS build/image version and `wsl --version`, `wsl --status`, and installed distro generation. Verify the distro name, WSL 2 generation and Ubuntu release before use. Prefer a unique distro name and install location. Use an official Ubuntu 24.04 distribution source and retain its package/image version or digest. If installation requires a reboot, fails checksum, network/setup or produces the wrong generation/release, record the failure and stop the WSL comparison; do not reinterpret it as a terminal negative.
+2. Run the checked-in POSIX child natively on `ubuntu-24.04` and in the isolated WSL distribution with the same source digest and CLI. Run direct, redirected and pseudo-terminal cases where the actual host path permits them. Compare TTY/termios, per-fd TTY and grid observations, marker presence, exact bounded query replies, input bytes, resize reports and cleanup. Keep native Linux and WSL metadata separate.
+3. Under one Windows host harness and fixed grid/settings, run the native Windows child and WSL child in turn. Use the same synthetic queries, scripted input and one resize from 80×24 to 100×32. Observe the WSL child’s Linux-side dimensions and bytes, Windows host-side size request/response, and independent output writer. Record source and timing for each row/column/pixel measurement; zero, delayed, missing and unavailable are distinct states.
+4. Attempt the named frontend paths independently. Windows Terminal can be obtained from its official release distribution; VS Code from its official ZIP; WezTerm from its official portable ZIP; mintty only from the runner’s installed Git for Windows distribution if present; ConEmu from its official portable distribution. Record package digests/version and invocation category. Do not enable extensions, authenticate accounts, install from an untrusted package source or send traffic outside the controlled localhost/child path. For VS Code, the WSL integration must actually start the child remotely; merely opening VS Code or launching a local shell does not count.
+5. Where the runner exposes an interactive desktop surface, capture only the named test window and synthetic result. Otherwise record UI effect/activation as unavailable. API/PTY output alone cannot prove frontend drawing or clicking.
+6. Unregister the unique WSL distribution and terminate only collector-started processes in `finally`; record cleanup success. Since the entire worker is ephemeral, do not alter a preexisting named distro if one is discovered; choose another unique name or record a setup conflict.
+
+### Decision rule
+
+Attribute a difference to WSL only when the executable bytes, distro release, child input and relevant Windows host are held fixed. Attribute a difference to a Windows frontend only when WSL generation/distro/probe match and the child-to-host path is observed. Environment marker presence is an observation, never proof of the renderer. A controlled reply/input/resize difference can support a scoped finding; a missing marker or blank response alone cannot establish absence. Report UI effects only from a direct UI observation. State which native Ubuntu or native Windows claims remain untested under the other bridge.
+
+### Invalid runs and cleanup
+
+Reject the paired comparison if the probe digest differs; the WSL distro is not the stated release/generation; the Windows build, host version, launch path or endpoint topology is unknown; the control stimulus or resize is not observed; a response is truncated; or cleanup fails. Preserve setup failures separately. An absent frontend, no interactive desktop, unavailable pixel measurement, delayed resize report, or missing marker is not silently dropped and does not generalize to other hosts. No operation may target a local user’s machine; all installations and state changes are confined to this disposable job VM and its uniquely named distro.
