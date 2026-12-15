@@ -1,5 +1,7 @@
 # Published Linux E23 evidence
 
+[E23b](E23b.json) supplies a separate virtual-console control in a private guest. Its source, screen and reply checks run with `python3 -IB research/foundations/catalogue.py linux --details` alongside the two desktop records.
+
 This directory contains the redacted Ubuntu 24.04.5 and 26.04.1 E23 records plus every PNG referenced by each record. It is committed so the evidence remains available for offline review beyond hosted artifact retention.
 
 Replay the retained positive controls and verify collector source digests and referenced screenshots from the repository root:

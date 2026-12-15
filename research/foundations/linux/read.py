@@ -272,6 +272,41 @@ def retained_replay_problems(record, summaries):
     return problems
 
 
+def console_summary(record):
+    """Interpret E23b independently of the guest and the graphical controls."""
+    require((record["question"], record["method"], record["evidence"]) ==
+            (QUESTION, "M13.2b", "E23b"), "wrong kernel console record")
+    guest = record["guest"]
+    require(guest["active"] == 1 and guest["kd_mode"] == 0 and record["qemu_exit"] == 0,
+            "inactive console, wrong mode or guest failure")
+    require(record["package"].startswith("linux-image-" + guest["kernel"] + "_") and record["qemu"],
+            "missing kernel or emulator version")
+    for name in ("console.c", "console.sh"):
+        require(hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest() ==
+                record["sha256"][name], f"guest source mismatch for {name}")
+    settings = valid_hex(guest["termios_before"], "termios")
+    require(len(settings) == 60 and settings.hex() == guest["termios_after"],
+            "guest termios not restored")
+    require(valid_hex(guest["pattern_hex"], "pattern") ==
+            b"\x1b[2J\x1b[H\x1b[31mX\x1b[0mY\x1b[3;7H", "wrong markers")
+    before = valid_hex(guest["before_hex"], "initial cells")
+    after = valid_hex(guest["after_hex"], "final cells")
+    require(len(before) == len(after) == 8 and list(before[:2]) == guest["grid"] and
+            before[2:4] == bytes((6, 2)) and before[4::2] == b"XY", "vcsa1 control failed")
+    replies = {}
+    for (name, request), observation in zip(EXPECTED_QUERIES.items(), guest["queries"], strict=True):
+        require(observation["stimulus_hex"] == request and observation["elapsed_ns"] >= 250_000_000,
+                f"{name} request or window changed")
+        replies[name] = valid_hex(observation["response_hex"], name)
+    # [LAW:verifiable-goals] The two independent positions use different origins and axis orders.
+    position = f"\x1b[{before[3]+1};{before[2]+1}R".encode()
+    require(replies["cursor_position"] == position and not replies["unknown_private"],
+            "guest position or private control failed")
+    return (f"tty1 {guest['kernel']} · {guest['grid']} rows/columns · "
+            f"attributes {before[5]}, {before[7]} · sampled header and cells changed {before != after}"
+            f" · {replies!r}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence", type=Path)
@@ -280,6 +315,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         record = json.loads(args.evidence.read_bytes())
+        if record["method"] == "M13.2b":
+            print(console_summary(record))
+            return 0
         summaries = check_record(record, args.evidence)
     except (OSError, json.JSONDecodeError, ValueError) as error:
         print(f"evidence invalid: {error}")

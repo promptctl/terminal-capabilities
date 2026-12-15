@@ -43,7 +43,7 @@ The exact collector digests below are recorded in both final E23 files and verif
 | `run.sh` | `6aabef935efb929f670be7cbc7cdab7818038eb1272d2eb7e394451d4dd4af35` |
 | `vte_policy.py` | `f318b7cac6f0d52b6e3ac7a0b4c7785945de6d65ab2da23488e9bae8d89499ae` |
 
-The reader and tests are support tools rather than collector inputs. Their exact checked-in digests are `read.py` `14dd866900a189c432112000089a1fdc98aafac9cbbd3efcba09e7288685d2dd`, `test_probe.py` `8bef79c70cbadd8679c5e257cf17b109ceaca0aea42b9b8c4adffb2e5da1517c`, and `test_read.py` `02143b59bae27b8930df9527069bba4e2dca46258d211230c550df131019d4a8`.
+The original reader and tests are available at [the E23 publication](https://github.com/promptctl/terminal-capabilities/tree/b23b80e/research/foundations/linux). The new reader also handles the isolated kernel guest in E23b.
 
 ## Publication redactions and replay
 
