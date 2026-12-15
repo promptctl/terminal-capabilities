@@ -30,27 +30,33 @@ export function createFramer(offer: Offer, release: (bytes: Uint8Array) => void)
     const bytes = drain()
     if (discard || !bytes.length) return
     if (String.fromCharCode(...bytes) === pasteStart) paste = true
-    if (paste || !offer(bytes)) release(bytes)
+    // [LAW:effects-at-boundaries] A declining consumer cannot alter the host's retained input.
+    if (paste || !offer(bytes.slice())) release(bytes)
   }
 
   function feed(chunk: Uint8Array) {
-    for (const byte of chunk) {
+    // [LAW:carrying-cost] Forward ordinary input and large pastes as spans, without a callback per byte.
+    let start = 0
+    function forward(end: number) {
+      if (start < end) release(chunk.subarray(start, end))
+      start = end
+    }
+    for (let i = 0; i < chunk.length; ++i) {
+      const byte = chunk[i]!
       if (paste) {
         closing = byte === pasteEnd.charCodeAt(closing) ? closing + 1 : byte === 27 ? 1 : 0
         if (closing === pasteEnd.length) {
           paste = false
           closing = 0
         }
-        release(Uint8Array.of(byte))
         continue
       }
+      if (!pending.length && !overflow && byte !== 27) continue
+      forward(i)
+      start = i + 1
       if (!string && byte === 27) {
         flush()
         pending.push(byte)
-        continue
-      }
-      if (!pending.length && !overflow) {
-        release(Uint8Array.of(byte))
         continue
       }
       if (pending.length === frameLimit) {
@@ -71,6 +77,7 @@ export function createFramer(offer: Offer, release: (bytes: Uint8Array) => void)
       } else if (byte >= 64 && byte <= 126) finish()
       else if (byte < 32 || byte > 126) flush()
     }
+    forward(chunk.length)
   }
   return Object.freeze({feed, flush, get pending() { return pending.length }, get pasting() { return paste }})
 }

@@ -125,3 +125,23 @@ test('handoff drains a prefix once, and an oversized string cannot expose its co
   assert.deepEqual(owner.kept(), Buffer.concat([answer, long]))
   assert.deepEqual(owner.replies, [{...mode, status: 'reset'}])
 })
+
+test('a declining parser cannot mutate a frame before returning it to the host', () => {
+  const returned = []
+  const owner = createFramer(bytes => { bytes.fill(0); return false }, chunk => returned.push(...chunk))
+  owner.feed(answer)
+  assert.deepEqual(Buffer.from(returned), answer)
+})
+
+test('paste survives a claim change and retains its boundary across chunks', () => {
+  const owner = stream()
+  const opening = Buffer.from('\x1b[200~')
+  const closing = Buffer.from('\x1b[201~')
+  owner.framer.feed(opening)
+  owner.framer.flush()
+  assert.ok(owner.framer.pasting)
+  owner.framer.feed(Buffer.concat([answer, closing.subarray(0, 3)]))
+  owner.framer.feed(Buffer.concat([closing.subarray(3), answer]))
+  assert.deepEqual(owner.kept(), Buffer.concat([opening, answer, closing]))
+  assert.deepEqual(owner.replies, [{...mode, status: 'reset'}])
+})

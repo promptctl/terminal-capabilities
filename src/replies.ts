@@ -14,6 +14,7 @@ export type Reply =
   | Readonly<{kind: 'colour'; selector: 10 | 11; rgb: readonly [string, string, string]}>
   | Readonly<{kind: 'image'; id: number; result: 'ok' | 'error'; code: string}>
 
+// [LAW:one-source-of-truth] Both input adapters use the same per-candidate budget registered in B3.
 export const frameLimit = 512
 
 // [LAW:single-enforcer] The selector that identifies interest also defines which claims can collide.
