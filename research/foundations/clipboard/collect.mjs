@@ -9,8 +9,8 @@ await capture(import.meta.url, 'Q11.1', 'M11.1', 'clipboard', page => page.evalu
       const target = document.createElement('section')
       document.body.append(target)
       term.open(target)
-      const sample = crypto.randomUUID()
-      const initial = policy === 'empty' ? '' : crypto.randomUUID()
+      const sample = crypto.getRandomValues(new Uint32Array(4)).join('-')
+      const initial = policy === 'empty' ? '' : crypto.getRandomValues(new Uint32Array(4)).join('-')
       let selection = initial
       const events = []
       const responses = []
