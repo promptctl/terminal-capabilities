@@ -119,10 +119,12 @@ public static class NativeChild
     public static int Main(string[] args)
     {
         string outputPath=null, caseName="windows-native-child", readyFile=null;
+        int inputWaitMs=5000;
         for(int i=0;i<args.Length;i++) {
             if(args[i]=="--output" && i+1<args.Length) outputPath=args[++i];
             else if(args[i]=="--case" && i+1<args.Length) caseName=args[++i];
             else if(args[i]=="--ready-file" && i+1<args.Length) readyFile=args[++i];
+            else if(args[i]=="--input-wait-ms" && i+1<args.Length) { int parsed; if(int.TryParse(args[++i],out parsed)&&parsed>=0&&parsed<=60000) inputWaitMs=parsed; }
         }
         var result=new Dictionary<string,object>{{"case",caseName},{"status","failed_setup"},{"queries",new Dictionary<string,object>()},{"cleanup",new Dictionary<string,object>{{"status","not_started"}}}};
         if(String.IsNullOrEmpty(outputPath)) return 2;
@@ -184,7 +186,7 @@ public static class NativeChild
             } else sample["surface_status"]="not_applicable";
             result["control_sample"]=sample;
             if(visualOk&&written==visual.Length&&!String.IsNullOrEmpty(readyFile)) File.WriteAllText(readyFile,"ready\n",new UTF8Encoding(false));
-            result["input"]=ReadInput(queryInput,5000,inputPipe);
+            result["input"]=ReadInput(queryInput,inputWaitMs,inputPipe);
             ((Dictionary<string,object>)result["input"])["stimulus_hex"]="78";
             if(!String.IsNullOrEmpty(readyFile)&&File.Exists(readyFile)) File.Delete(readyFile);
             if(conpty) queries["window_size_after"]=Query(queryInput,modeOutput,"window_size_after","1b5b313874",inputPipe);

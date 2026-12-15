@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 
 // [LAW:effects-at-boundaries] All console and pseudoconsole effects are confined to
@@ -238,28 +239,55 @@ public static class NativeHost
         return -1;
     }
 
-    static void RespondToQueries(byte[] observed, IntPtr inputWrite, HashSet<string> sent, List<Dictionary<string, object>> responses, bool resized)
+    static int CountOccurrences(byte[] haystack, byte[] needle)
+    {
+        int count = 0, from = 0;
+        while (from <= haystack.Length - needle.Length) {
+            int found = -1;
+            for (int i = from; i <= haystack.Length - needle.Length; i++) {
+                int j = 0;
+                while (j < needle.Length && haystack[i + j] == needle[j]) j++;
+                if (j == needle.Length) { found = i; break; }
+            }
+            if (found < 0) break;
+            count++; from = found + needle.Length;
+        }
+        return count;
+    }
+
+    static byte[] RedactOpaqueOscIds(byte[] bytes, out int count)
+    {
+        string text = Encoding.UTF8.GetString(bytes);
+        MatchCollection matches = Regex.Matches(text, @"id=(\d+)-1", RegexOptions.IgnoreCase);
+        count = matches.Count;
+        string redacted = Regex.Replace(text, @"id=(\d+)-1", m => "id=" + new String('0', m.Groups[1].Length) + "-1", RegexOptions.IgnoreCase);
+        return Encoding.UTF8.GetBytes(redacted);
+    }
+
+    static void RespondToQueries(byte[] observed, IntPtr inputWrite, Dictionary<string, int> sent, List<Dictionary<string, object>> responses, bool resized)
     {
         // This is an explicit synthetic host control, not a terminal emulator certification.
         string[] names = { "cursor_position", "device_attributes", "terminal_version", "foreground_color", "background_color", "window_size" };
         string[] requestHex = { "1b5b366e", "1b5b63", "1b5b3e71", "1b5d31303b3f1b5c", "1b5d31313b3f1b5c", "1b5b313874" };
         string[] replyHex = { "1b5b313b3152", "1b5b3f313b3263", "1b507c43705054592d6861726e6573732f312e301b5c", "1b5d31303b7267623a666666662f666666662f666666661b5c", "1b5d31313b7267623a303030302f303030302f303030301b5c", null };
         for (int i = 0; i < names.Length; i++) {
-            if (sent.Contains(names[i])) continue;
             byte[] request = new byte[requestHex[i].Length / 2];
             string selectedReply = i == 5 ? (resized ? "1b5b383b33323b31303074" : "1b5b383b32343b383074") : replyHex[i];
             byte[] reply = new byte[selectedReply.Length / 2];
             for (int j = 0; j < request.Length; j++) request[j] = Convert.ToByte(requestHex[i].Substring(j * 2, 2), 16);
             for (int j = 0; j < reply.Length; j++) reply[j] = Convert.ToByte(selectedReply.Substring(j * 2, 2), 16);
-            if (IndexOf(observed, request) < 0) continue;
-            uint written;
-            bool ok = WriteFile(inputWrite, reply, (uint)reply.Length, out written, IntPtr.Zero);
-            sent.Add(names[i]);
-            responses.Add(new Dictionary<string, object> {
-                ["request"] = names[i], ["request_hex"] = requestHex[i], ["reply_hex"] = selectedReply,
-                ["stage"] = i == 5 ? (resized ? "after_resize" : "before_resize") : "query",
-                ["status"] = ok && written == reply.Length ? "observed" : "failed_setup"
-            });
+            int count = CountOccurrences(observed, request);
+            int previous = sent.ContainsKey(names[i]) ? sent[names[i]] : 0;
+            for (int occurrence = previous; occurrence < count; occurrence++) {
+                uint written;
+                bool ok = WriteFile(inputWrite, reply, (uint)reply.Length, out written, IntPtr.Zero);
+                responses.Add(new Dictionary<string, object> {
+                    ["request"] = names[i], ["request_hex"] = requestHex[i], ["reply_hex"] = selectedReply,
+                    ["stage"] = i == 5 ? (resized ? "after_resize" : "before_resize") : "query",
+                    ["status"] = ok && written == reply.Length ? "observed" : "failed_setup"
+                });
+            }
+            sent[names[i]] = count;
         }
     }
 
@@ -281,7 +309,7 @@ public static class NativeHost
         EnumWindows(delegate(IntPtr hwnd, IntPtr parameter) {
             var text = new StringBuilder(512);
             GetWindowTextW(hwnd, text, text.Capacity);
-            if (text.ToString().IndexOf(title, StringComparison.Ordinal) >= 0) { found = hwnd; return false; }
+            if (IsWindowVisible(hwnd) && text.ToString().IndexOf(title, StringComparison.Ordinal) >= 0) { found = hwnd; return false; }
             return true;
         }, IntPtr.Zero);
         return found;
@@ -423,7 +451,7 @@ public static class NativeHost
             if (!created) { result["error_code"] = Marshal.GetLastWin32Error(); return result; }
             var allBytes = new MemoryStream();
             bool ready = false, resized = false, sentInput = false;
-            var sentQueries = new HashSet<string>();
+            var sentQueries = new Dictionary<string, int>();
             var hostResponses = (List<Dictionary<string, object>>)result["host_responses"];
             long started = Stopwatch.GetTimestamp(), resizeTicks = 0, inputTicks = 0;
             bool exited = false;
@@ -453,7 +481,6 @@ public static class NativeHost
                                 ["source"] = "ResizePseudoConsole"
                             };
                             resized = resizeHr == 0;
-                            sentQueries.Remove("window_size");
                             byte[] x = Encoding.ASCII.GetBytes("x"); uint sent;
                             inputTicks = Stopwatch.GetTimestamp();
                             sentInput = WriteFile(inputWrite, x, 1, out sent, IntPtr.Zero) && sent == 1;
@@ -480,7 +507,10 @@ public static class NativeHost
             result["status"] = exited ? (exitCode == 0 && ready && resized && sentInput ? "observed" : "invalid_control") : "timeout";
             result["child_exit_code"] = exited ? (object)exitCode : null;
             ((Dictionary<string, object>)result["resize"])["observed_after_input_wait"] = ready && resized;
-            result["output_hex"] = BitConverter.ToString(allBytes.ToArray()).Replace("-", "").ToLowerInvariant();
+            int idRedactions;
+            byte[] retainedOutput = RedactOpaqueOscIds(allBytes.ToArray(), out idRedactions);
+            result["output_hex"] = BitConverter.ToString(retainedOutput).Replace("-", "").ToLowerInvariant();
+            result["output_redactions"] = new Dictionary<string, object> { ["osc8_numeric_ids"] = idRedactions, ["length_preserved"] = retainedOutput.Length == allBytes.Length };
             result["output_bytes"] = allBytes.Length;
             ((Dictionary<string, object>)result["input"])["ready_marker_seen"] = ready;
             if (!exited && process.hProcess != IntPtr.Zero) {

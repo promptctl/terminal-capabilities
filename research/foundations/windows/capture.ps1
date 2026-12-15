@@ -1,7 +1,9 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string]$OutputDirectory
+    [string]$OutputDirectory,
+    [switch]$PipeChild,
+    [string]$PipeOutput
 )
 
 Set-StrictMode -Version Latest
@@ -14,6 +16,23 @@ function Write-JsonFile([string]$Path, [object]$Value) {
     $json = ConvertTo-Json -InputObject $Value -Depth 30
     $encoding = [System.Text.UTF8Encoding]::new($false)
     [System.IO.File]::WriteAllText($Path, $json + "`n", $encoding)
+}
+
+if ($PipeChild) {
+    $modes = [NativeHost]::ObserveProcessHandles()
+    $inputText = [Console]::ReadLine()
+    $result = [ordered]@{
+        case = 'redirected-pipe-control'
+        console_api_handles = $modes
+        console_redirected = @{ stdin = [Console]::IsInputRedirected; stdout = [Console]::IsOutputRedirected; stderr = [Console]::IsErrorRedirected }
+        synthetic_input_hex = if ($inputText -eq 'x') { '78' } else { '' }
+        exit_status = if ($inputText -eq 'x') { 'observed' } else { 'invalid_control' }
+    }
+    Write-JsonFile -Path $PipeOutput -Value $result
+    [Console]::Out.Write('C8_STDOUT')
+    [Console]::Error.Write('C8_STDERR')
+    if ($inputText -eq 'x') { exit 0 }
+    exit 1
 }
 
 if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
@@ -141,7 +160,7 @@ function Run-PipeControl {
 
 function Get-SafeLaunchEnvironment {
     $environment = @{}
-    foreach ($name in @('SystemRoot', 'WINDIR', 'PATH', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA')) {
+    foreach ($name in @('SystemRoot', 'WINDIR', 'PATH', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'ProgramData', 'ProgramFiles', 'ProgramFiles(x86)', 'CommonProgramFiles', 'CommonProgramFiles(x86)', 'SystemDrive', 'ComSpec', 'PATHEXT', 'HOMEDRIVE', 'HOMEPATH', 'PROCESSOR_ARCHITECTURE', 'OS', 'USERNAME')) {
         $value = [System.Environment]::GetEnvironmentVariable($name)
         if ($value) { $environment[$name] = $value }
     }
@@ -149,7 +168,7 @@ function Get-SafeLaunchEnvironment {
 }
 
 function Get-WindowScreenshot([string]$Title, [string]$CaseName) {
-    $window = [NativeHost]::DescribeWindow($Title)
+        $window = [NativeHost]::DescribeWindow($Title)
     if (-not $window.available -or -not $window.visible -or $window.geometry_status -ne 'observed') {
         return @{ status = 'not_observed'; window = $window }
     }
@@ -158,21 +177,26 @@ function Get-WindowScreenshot([string]$Title, [string]$CaseName) {
     if ($width -lt 1 -or $height -lt 1 -or $width -gt 4096 -or $height -gt 4096) {
         return @{ status = 'invalid_control'; window = $window }
     }
+    $left = [int]$window.screen_left + 12
+    $top = [int]$window.screen_top + 40
+    $cropWidth = [Math]::Min(500, $width - 24)
+    $cropHeight = [Math]::Min(180, $height - 80)
+    if ($cropWidth -lt 1 -or $cropHeight -lt 1) { return @{ status = 'not_observed'; reason = 'window_content_too_small' } }
     $path = Join-Path $resolvedOutput ($CaseName + '.png')
     try {
         Add-Type -AssemblyName System.Drawing
-        $bitmap = [System.Drawing.Bitmap]::new($width, $height)
+            $bitmap = [System.Drawing.Bitmap]::new($cropWidth, $cropHeight)
         $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
         try {
-            $graphics.CopyFromScreen([int]$window.screen_left, [int]$window.screen_top, 0, 0,
-                [System.Drawing.Size]::new($width, $height), [System.Drawing.CopyPixelOperation]::SourceCopy)
+            $graphics.CopyFromScreen($left, $top, 0, 0,
+                [System.Drawing.Size]::new($cropWidth, $cropHeight), [System.Drawing.CopyPixelOperation]::SourceCopy)
             $bitmap.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
         } finally { $graphics.Dispose(); $bitmap.Dispose() }
         $bitmap = [System.Drawing.Bitmap]::FromFile($path)
         $blueCount = 0
         $goldCount = 0
-        for ($y = 1; $y -lt $height; $y += 3) {
-            for ($x = 1; $x -lt $width; $x += 3) {
+        for ($y = 1; $y -lt $cropHeight; $y += 3) {
+            for ($x = 1; $x -lt $cropWidth; $x += 3) {
                 $pixel = $bitmap.GetPixel($x, $y)
                 if ([Math]::Abs($pixel.R - 27) -le 24 -and [Math]::Abs($pixel.G - 77) -le 24 -and [Math]::Abs($pixel.B - 115) -le 24) { $blueCount++ }
                 if ([Math]::Abs($pixel.R - 250) -le 24 -and [Math]::Abs($pixel.G - 190) -le 24 -and [Math]::Abs($pixel.B - 70) -le 24) { $goldCount++ }
@@ -183,8 +207,9 @@ function Get-WindowScreenshot([string]$Title, [string]$CaseName) {
             status = 'observed'
             file = [System.IO.Path]::GetFileName($path)
             sha256 = Get-Sha256 $path
-            pixel_width = $width
-            pixel_height = $height
+            pixel_width = $cropWidth
+            pixel_height = $cropHeight
+            crop_origin = 'window_content_upper_left'
             sampled_blue_pixels = $blueCount
             sampled_gold_pixels = $goldCount
             window = $window
@@ -251,7 +276,8 @@ function Invoke-FrontendProbe([string]$CaseName, [string]$AppName, [string]$Exe,
             } else {
                 $result.synthetic_input.status = 'not_observed'
             }
-            $fileDeadline = [DateTime]::UtcNow.AddSeconds(8)
+            $fileWaitSeconds = if ($Endpoint -eq 'wsl') { 17 } else { 8 }
+            $fileDeadline = [DateTime]::UtcNow.AddSeconds($fileWaitSeconds)
             while ([DateTime]::UtcNow -lt $fileDeadline -and -not (Test-Path -LiteralPath $ProbeOutput)) {
                 Start-Sleep -Milliseconds 100
             }
@@ -288,7 +314,6 @@ function Invoke-WslFrontendCase([string]$CaseName, [string]$AppName, [string]$Ex
 }
 
 . (Join-Path $PSScriptRoot 'frontend.ps1')
-. (Join-Path $PSScriptRoot '..\wsl\remote.ps1')
 
 function ConvertTo-FrontendPackageRecord([hashtable]$App) {
     return @{
@@ -308,21 +333,12 @@ function Invoke-C8FrontendCase([hashtable]$App, [string]$CaseName, [string]$Targ
     if ($App.status -ne 'available') {
         return @{ case = $CaseName; app = $App.name; status = 'failed_setup'; package = $packageRecord; failure = $App.failure }
     }
-    $launch = if ($Target -eq 'wsl' -and $App.name -eq 'vscode') {
-        Get-RemoteEditorLaunch -App $App -Arguments $CommandArguments
-    } else {
-        Get-FrontendLaunch -App $App -Command $Command -Arguments $CommandArguments -Target $Target
-    }
+    $launch = Get-FrontendLaunch -App $App -Command $Command -Arguments $CommandArguments -Target $Target
     if ($launch.ContainsKey('extension')) { $packageRecord.extension = $launch.extension }
     if ($launch.status -ne 'ready') {
         return @{ case = $CaseName; app = $App.name; status = 'not_attempted'; package = $packageRecord; launch_category = $launch.category }
     }
     $launchArguments = @($launch.arguments)
-    if ($App.name -eq 'vscode' -and $Target -eq 'native') {
-        $workspace = Join-Path $stagingDirectory ($CaseName + '-workspace')
-        [System.IO.Directory]::CreateDirectory($workspace) | Out-Null
-        $launchArguments += $workspace
-    }
     $readinessSeconds = if ($Target -eq 'wsl' -and $App.name -eq 'vscode') { 70 } else { 25 }
     $result = Invoke-FrontendProbe $CaseName $App.name $launch.file $launchArguments $ProbeOutput $ReadyPath $App.version $Target $readinessSeconds
     $result.package = $packageRecord
@@ -416,7 +432,7 @@ try {
         $case = $spec.package + '-native'
         $output = Join-Path $stagingDirectory ($case + '.json')
         $ready = Join-Path $stagingDirectory ($case + '.ready')
-        $childArguments = @('--case', $case, '--output', $output, '--ready-file', $ready)
+        $childArguments = @('--case', $case, '--output', $output, '--ready-file', $ready, '--input-wait-ms', '12000')
         try { $windowsRecord.frontends[$spec.key] = Invoke-C8FrontendCase $frontendAppMap[$spec.package] $case 'native' $nativeChildExe $childArguments $output $ready }
         catch { $windowsRecord.frontends[$spec.key] = @{ case = $case; status = 'failed_setup'; failure_type = $_.Exception.GetType().Name } }
     }
