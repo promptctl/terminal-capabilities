@@ -1,0 +1,2364 @@
+{
+  "question": "Q13.1",
+  "method": "M13.6",
+  "utc": "2026-12-15T10:49:17.291491+00:00",
+  "runner": "ubuntu24",
+  "run": "49522497734",
+  "recorder_sha256": "6f04a77fc2fbdab10e6ae23e0a4734996cef49db8879e63dc20d6772286dcf31",
+  "trials": [
+    {
+      "case": "gnome-terminal-direct",
+      "app": "gnome-terminal",
+      "layer": "direct",
+      "ready": true,
+      "new_windows": 1,
+      "exact_title": true,
+      "contains_marker": true,
+      "before": {
+        "x": 433,
+        "y": 298,
+        "width": 736,
+        "height": 459
+      },
+      "absolute": {
+        "x": 432,
+        "y": 278,
+        "width": 736,
+        "height": 459
+      },
+      "client": {
+        "size": [
+          736,
+          459
+        ],
+        "blue": {
+          "count": 648,
+          "bounds": [
+            1,
+            26,
+            37,
+            44
+          ]
+        },
+        "gold": {
+          "count": 687,
+          "bounds": [
+            46,
+            26,
+            135,
+            44
+          ]
+        }
+      },
+      "composite": {
+        "size": [
+          736,
+          459
+        ],
+        "blue": {
+          "count": 648,
+          "bounds": [
+            0,
+            6,
+            36,
+            24
+          ]
+        },
+        "gold": {
+          "count": 687,
+          "bounds": [
+            45,
+            6,
+            134,
+            24
+          ]
+        }
+      },
+      "aligned": {
+        "size": [
+          736,
+          459
+        ],
+        "blue": {
+          "count": 648,
+          "bounds": [
+            1,
+            26,
+            37,
+            44
+          ]
+        },
+        "gold": {
+          "count": 687,
+          "bounds": [
+            46,
+            26,
+            135,
+            44
+          ]
+        }
+      },
+      "after": {
+        "x": 433,
+        "y": 298,
+        "width": 1096,
+        "height": 693
+      },
+      "focused": true,
+      "sent": "78",
+      "exit": 0,
+      "closed": true,
+      "child": {
+        "case": "gnome-terminal-direct",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 120,
+          "rows": 37
+        },
+        "controlling_tty_cells_before": {
+          "columns": 80,
+          "rows": 24
+        },
+        "elapsed_ns": 7007623789,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 120,
+              "rows": 37
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 120,
+              "rows": 37
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 120,
+              "rows": 37
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": true,
+          "STY": false,
+          "TERM_PROGRAM": false,
+          "TMUX": false,
+          "VTE_VERSION": true,
+          "WSL_DISTRO_NAME": false,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 5504574899,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250325806,
+            "response_hex": "1b5d31313b7267623a666666662f666666662f666666661b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250329427,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250360376,
+            "response_hex": "1b5b3f36313b313b32313b323263",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250327125,
+            "response_hex": "1b5d31303b7267623a303030302f303030302f303030301b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250353543,
+            "response_hex": "1b503e7c5654452837363030291b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250354180,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 120,
+            "rows": 37
+          },
+          "before": {
+            "columns": 80,
+            "rows": 24
+          },
+          "elapsed_ns": 7007623789,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "observed"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "7.0.0-1020-azure",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "xterm-256color",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T10:49:18.937600+00:00"
+      },
+      "elapsed_ns": 7609542435
+    },
+    {
+      "case": "gnome-terminal-tmux",
+      "app": "gnome-terminal",
+      "layer": "tmux",
+      "ready": true,
+      "new_windows": 1,
+      "exact_title": true,
+      "contains_marker": true,
+      "before": {
+        "x": 433,
+        "y": 298,
+        "width": 736,
+        "height": 459
+      },
+      "absolute": {
+        "x": 432,
+        "y": 278,
+        "width": 736,
+        "height": 459
+      },
+      "client": {
+        "size": [
+          736,
+          459
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "composite": {
+        "size": [
+          736,
+          459
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "aligned": {
+        "size": [
+          736,
+          459
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "after": {
+        "x": 433,
+        "y": 298,
+        "width": 1096,
+        "height": 693
+      },
+      "focused": true,
+      "sent": "78",
+      "exit": 0,
+      "closed": true,
+      "pane_remaining": false,
+      "child": {
+        "case": "gnome-terminal-tmux",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 120,
+          "rows": 36
+        },
+        "controlling_tty_cells_before": {
+          "columns": 80,
+          "rows": 23
+        },
+        "elapsed_ns": 7007931724,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 80,
+              "rows": 23
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 80,
+              "rows": 23
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 80,
+              "rows": 23
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 120,
+              "rows": 36
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 120,
+              "rows": 36
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 120,
+              "rows": 36
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": true,
+          "STY": false,
+          "TERM_PROGRAM": true,
+          "TMUX": true,
+          "VTE_VERSION": true,
+          "WSL_DISTRO_NAME": false,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 5504715122,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250327539,
+            "response_hex": "1b5d31313b7267623a666666662f666666662f666666661b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250389755,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250362327,
+            "response_hex": "1b5b3f313b323b3463",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250459117,
+            "response_hex": "1b5d31303b7267623a303030302f303030302f303030301b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250308575,
+            "response_hex": "1b503e7c746d757820332e341b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250380167,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 120,
+            "rows": 36
+          },
+          "before": {
+            "columns": 80,
+            "rows": 23
+          },
+          "elapsed_ns": 7007931724,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "observed"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "7.0.0-1020-azure",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "tmux-256color",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T10:49:26.180724+00:00"
+      },
+      "elapsed_ns": 7227806340
+    },
+    {
+      "case": "konsole-direct",
+      "app": "konsole",
+      "layer": "direct",
+      "ready": true,
+      "new_windows": 1,
+      "exact_title": false,
+      "contains_marker": false,
+      "before": {
+        "x": 349,
+        "y": 272,
+        "width": 904,
+        "height": 510
+      },
+      "absolute": {
+        "x": 348,
+        "y": 252,
+        "width": 904,
+        "height": 510
+      },
+      "client": {
+        "size": [
+          904,
+          510
+        ],
+        "blue": {
+          "count": 544,
+          "bounds": [
+            4,
+            33,
+            36,
+            50
+          ]
+        },
+        "gold": {
+          "count": 547,
+          "bounds": [
+            44,
+            33,
+            114,
+            50
+          ]
+        }
+      },
+      "composite": {
+        "size": [
+          904,
+          510
+        ],
+        "blue": {
+          "count": 544,
+          "bounds": [
+            3,
+            13,
+            35,
+            30
+          ]
+        },
+        "gold": {
+          "count": 547,
+          "bounds": [
+            43,
+            13,
+            113,
+            30
+          ]
+        }
+      },
+      "aligned": {
+        "size": [
+          904,
+          510
+        ],
+        "blue": {
+          "count": 544,
+          "bounds": [
+            4,
+            33,
+            36,
+            50
+          ]
+        },
+        "gold": {
+          "count": 547,
+          "bounds": [
+            44,
+            33,
+            114,
+            50
+          ]
+        }
+      },
+      "after": {
+        "x": 349,
+        "y": 272,
+        "width": 1100,
+        "height": 700
+      },
+      "focused": true,
+      "sent": "78",
+      "exit": 0,
+      "closed": true,
+      "child": {
+        "case": "konsole-direct",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 134,
+          "rows": 39
+        },
+        "controlling_tty_cells_before": {
+          "columns": 110,
+          "rows": 28
+        },
+        "elapsed_ns": 7007758051,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 110,
+              "rows": 28
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 110,
+              "rows": 28
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 110,
+              "rows": 28
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 134,
+              "rows": 39
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 134,
+              "rows": 39
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 134,
+              "rows": 39
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": true,
+          "STY": false,
+          "TERM_PROGRAM": false,
+          "TMUX": false,
+          "VTE_VERSION": false,
+          "WSL_DISTRO_NAME": false,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 5504676611,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250344304,
+            "response_hex": "1b5d31313b7267623a323332332f323632362f323732371b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250351393,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250332276,
+            "response_hex": "1b5b3f36323b313b3463",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250322954,
+            "response_hex": "1b5d31303b7267623a666366632f666366632f666366631b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250333195,
+            "response_hex": "1b503e7c4b6f6e736f6c652032332e30382e351b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250356498,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 134,
+            "rows": 39
+          },
+          "before": {
+            "columns": 110,
+            "rows": 28
+          },
+          "elapsed_ns": 7007758051,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "observed"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "7.0.0-1020-azure",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "xterm-256color",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T10:49:33.570384+00:00"
+      },
+      "elapsed_ns": 7396318695
+    },
+    {
+      "case": "konsole-tmux",
+      "app": "konsole",
+      "layer": "tmux",
+      "ready": true,
+      "new_windows": 1,
+      "exact_title": false,
+      "contains_marker": false,
+      "before": {
+        "x": 349,
+        "y": 272,
+        "width": 904,
+        "height": 510
+      },
+      "absolute": {
+        "x": 348,
+        "y": 252,
+        "width": 904,
+        "height": 510
+      },
+      "client": {
+        "size": [
+          904,
+          510
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "composite": {
+        "size": [
+          904,
+          510
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "aligned": {
+        "size": [
+          904,
+          510
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "after": {
+        "x": 349,
+        "y": 272,
+        "width": 1100,
+        "height": 700
+      },
+      "focused": true,
+      "sent": "78",
+      "exit": 0,
+      "closed": true,
+      "pane_remaining": false,
+      "child": {
+        "case": "konsole-tmux",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 134,
+          "rows": 38
+        },
+        "controlling_tty_cells_before": {
+          "columns": 110,
+          "rows": 27
+        },
+        "elapsed_ns": 7007665243,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 110,
+              "rows": 27
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 110,
+              "rows": 27
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 110,
+              "rows": 27
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 134,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 134,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 134,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": true,
+          "STY": false,
+          "TERM_PROGRAM": true,
+          "TMUX": true,
+          "VTE_VERSION": false,
+          "WSL_DISTRO_NAME": false,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 5504664070,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250416184,
+            "response_hex": "1b5d31313b7267623a323332332f323632362f323732371b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250329533,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250331651,
+            "response_hex": "1b5b3f313b323b3463",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250319341,
+            "response_hex": "1b5d31303b7267623a666366632f666366632f666366631b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250285319,
+            "response_hex": "1b503e7c746d757820332e341b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250318230,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 134,
+            "rows": 38
+          },
+          "before": {
+            "columns": 110,
+            "rows": 27
+          },
+          "elapsed_ns": 7007665243,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "observed"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "7.0.0-1020-azure",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "tmux-256color",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T10:49:40.874600+00:00"
+      },
+      "elapsed_ns": 7349369479
+    },
+    {
+      "case": "kitty-direct",
+      "app": "kitty",
+      "layer": "direct",
+      "ready": true,
+      "new_windows": 1,
+      "exact_title": true,
+      "contains_marker": true,
+      "before": {
+        "x": 440,
+        "y": 311,
+        "width": 721,
+        "height": 433
+      },
+      "absolute": {
+        "x": 439,
+        "y": 291,
+        "width": 721,
+        "height": 433
+      },
+      "client": {
+        "size": [
+          721,
+          433
+        ],
+        "blue": {
+          "count": 648,
+          "bounds": [
+            0,
+            0,
+            36,
+            18
+          ]
+        },
+        "gold": {
+          "count": 670,
+          "bounds": [
+            45,
+            0,
+            128,
+            18
+          ]
+        }
+      },
+      "composite": {
+        "size": [
+          721,
+          433
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "aligned": {
+        "size": [
+          721,
+          433
+        ],
+        "blue": {
+          "count": 648,
+          "bounds": [
+            0,
+            0,
+            36,
+            18
+          ]
+        },
+        "gold": {
+          "count": 670,
+          "bounds": [
+            45,
+            0,
+            128,
+            18
+          ]
+        }
+      },
+      "after": {
+        "x": 440,
+        "y": 311,
+        "width": 1100,
+        "height": 700
+      },
+      "focused": true,
+      "sent": "78",
+      "exit": 0,
+      "closed": true,
+      "child": {
+        "case": "kitty-direct",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 122,
+          "rows": 38
+        },
+        "controlling_tty_cells_before": {
+          "columns": 80,
+          "rows": 24
+        },
+        "elapsed_ns": 7007298836,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 122,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 122,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 122,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": true,
+          "STY": false,
+          "TERM_PROGRAM": false,
+          "TMUX": false,
+          "VTE_VERSION": false,
+          "WSL_DISTRO_NAME": false,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 5504735525,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250302767,
+            "response_hex": "1b5d31313b7267623a303030302f303030302f303030301b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250235031,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250318152,
+            "response_hex": "1b5b3f36323b63",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250307160,
+            "response_hex": "1b5d31303b7267623a646464642f646464642f646464641b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250316387,
+            "response_hex": "1b503e7c6b6974747928302e33322e32291b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250061915,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 122,
+            "rows": 38
+          },
+          "before": {
+            "columns": 80,
+            "rows": 24
+          },
+          "elapsed_ns": 7007298836,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "observed"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "7.0.0-1020-azure",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "xterm-kitty",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T10:49:48.822655+00:00"
+      },
+      "elapsed_ns": 7960000204
+    },
+    {
+      "case": "kitty-tmux",
+      "app": "kitty",
+      "layer": "tmux",
+      "ready": true,
+      "new_windows": 1,
+      "exact_title": true,
+      "contains_marker": true,
+      "before": {
+        "x": 440,
+        "y": 311,
+        "width": 721,
+        "height": 433
+      },
+      "absolute": {
+        "x": 439,
+        "y": 291,
+        "width": 721,
+        "height": 433
+      },
+      "client": {
+        "size": [
+          721,
+          433
+        ],
+        "blue": {
+          "count": 648,
+          "bounds": [
+            0,
+            0,
+            36,
+            18
+          ]
+        },
+        "gold": {
+          "count": 670,
+          "bounds": [
+            45,
+            0,
+            128,
+            18
+          ]
+        }
+      },
+      "composite": {
+        "size": [
+          721,
+          433
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "aligned": {
+        "size": [
+          721,
+          433
+        ],
+        "blue": {
+          "count": 648,
+          "bounds": [
+            0,
+            0,
+            36,
+            18
+          ]
+        },
+        "gold": {
+          "count": 670,
+          "bounds": [
+            45,
+            0,
+            128,
+            18
+          ]
+        }
+      },
+      "after": {
+        "x": 440,
+        "y": 311,
+        "width": 1100,
+        "height": 700
+      },
+      "focused": true,
+      "sent": "78",
+      "exit": 0,
+      "closed": true,
+      "pane_remaining": false,
+      "child": {
+        "case": "kitty-tmux",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 122,
+          "rows": 37
+        },
+        "controlling_tty_cells_before": {
+          "columns": 80,
+          "rows": 23
+        },
+        "elapsed_ns": 7007560767,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 80,
+              "rows": 23
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 80,
+              "rows": 23
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 80,
+              "rows": 23
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 122,
+              "rows": 37
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 122,
+              "rows": 37
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 122,
+              "rows": 37
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": true,
+          "STY": false,
+          "TERM_PROGRAM": true,
+          "TMUX": true,
+          "VTE_VERSION": false,
+          "WSL_DISTRO_NAME": false,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 5504722384,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250308949,
+            "response_hex": "1b5d31313b7267623a303030302f303030302f303030301b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250325883,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250319151,
+            "response_hex": "1b5b3f313b323b3463",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250309885,
+            "response_hex": "1b5d31303b7267623a646464642f646464642f646464641b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250306837,
+            "response_hex": "1b503e7c746d757820332e341b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250317378,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 122,
+            "rows": 37
+          },
+          "before": {
+            "columns": 80,
+            "rows": 23
+          },
+          "elapsed_ns": 7007560767,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "observed"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "7.0.0-1020-azure",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "tmux-256color",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T10:49:56.536179+00:00"
+      },
+      "elapsed_ns": 7694787699
+    },
+    {
+      "case": "kitty-direct-pixels",
+      "app": "kitty",
+      "layer": "direct",
+      "ready": true,
+      "new_windows": 1,
+      "exact_title": true,
+      "contains_marker": true,
+      "before": {
+        "x": 761,
+        "y": 515,
+        "width": 80,
+        "height": 24
+      },
+      "absolute": {
+        "x": 760,
+        "y": 495,
+        "width": 80,
+        "height": 24
+      },
+      "client": {
+        "size": [
+          80,
+          24
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "composite": {
+        "size": [
+          80,
+          24
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "aligned": {
+        "size": [
+          80,
+          24
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "after": {
+        "x": 500,
+        "y": 315,
+        "width": 1100,
+        "height": 700
+      },
+      "focused": true,
+      "sent": "78",
+      "exit": 0,
+      "closed": true,
+      "child": {
+        "case": "kitty-direct-pixels",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 122,
+          "rows": 38
+        },
+        "controlling_tty_cells_before": {
+          "columns": 8,
+          "rows": 1
+        },
+        "elapsed_ns": 7008015344,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 8,
+              "rows": 1
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 8,
+              "rows": 1
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 8,
+              "rows": 1
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 122,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 122,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 122,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": true,
+          "STY": false,
+          "TERM_PROGRAM": false,
+          "TMUX": false,
+          "VTE_VERSION": false,
+          "WSL_DISTRO_NAME": false,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 5505078838,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250319156,
+            "response_hex": "1b5d31313b7267623a303030302f303030302f303030301b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250238259,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250339582,
+            "response_hex": "1b5b3f36323b63",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250393459,
+            "response_hex": "1b5d31303b7267623a646464642f646464642f646464641b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250319750,
+            "response_hex": "1b503e7c6b6974747928302e33322e32291b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250334385,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 122,
+            "rows": 38
+          },
+          "before": {
+            "columns": 8,
+            "rows": 1
+          },
+          "elapsed_ns": 7008015344,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "observed"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "7.0.0-1020-azure",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "xterm-kitty",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T10:50:04.239453+00:00"
+      },
+      "elapsed_ns": 7685045528
+    },
+    {
+      "case": "alacritty-direct",
+      "app": "alacritty",
+      "layer": "direct",
+      "ready": true,
+      "new_windows": 1,
+      "exact_title": true,
+      "contains_marker": true,
+      "before": {
+        "x": 441,
+        "y": 311,
+        "width": 720,
+        "height": 432
+      },
+      "absolute": {
+        "x": 440,
+        "y": 291,
+        "width": 720,
+        "height": 432
+      },
+      "client": {
+        "size": [
+          720,
+          432
+        ],
+        "blue": {
+          "count": 648,
+          "bounds": [
+            0,
+            0,
+            36,
+            18
+          ]
+        },
+        "gold": {
+          "count": 658,
+          "bounds": [
+            45,
+            0,
+            133,
+            18
+          ]
+        }
+      },
+      "composite": {
+        "size": [
+          720,
+          432
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "aligned": {
+        "size": [
+          720,
+          432
+        ],
+        "blue": {
+          "count": 648,
+          "bounds": [
+            0,
+            0,
+            36,
+            18
+          ]
+        },
+        "gold": {
+          "count": 658,
+          "bounds": [
+            45,
+            0,
+            133,
+            18
+          ]
+        }
+      },
+      "after": {
+        "x": 441,
+        "y": 311,
+        "width": 1100,
+        "height": 700
+      },
+      "focused": true,
+      "sent": "78",
+      "exit": 0,
+      "closed": true,
+      "child": {
+        "case": "alacritty-direct",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 122,
+          "rows": 38
+        },
+        "controlling_tty_cells_before": {
+          "columns": 80,
+          "rows": 24
+        },
+        "elapsed_ns": 7007861548,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 80,
+              "rows": 24
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 122,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 122,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 122,
+              "rows": 38
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": true,
+          "STY": false,
+          "TERM_PROGRAM": false,
+          "TMUX": false,
+          "VTE_VERSION": false,
+          "WSL_DISTRO_NAME": false,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 5504702925,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250373848,
+            "response_hex": "1b5d31313b7267623a313831382f313831382f313831381b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250260833,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250435193,
+            "response_hex": "1b5b3f3663",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250349251,
+            "response_hex": "1b5d31303b7267623a643864382f643864382f643864381b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250373972,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250423314,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 122,
+            "rows": 38
+          },
+          "before": {
+            "columns": 80,
+            "rows": 24
+          },
+          "elapsed_ns": 7007861548,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "observed"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "7.0.0-1020-azure",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "alacritty",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T10:50:11.447104+00:00"
+      },
+      "elapsed_ns": 7195914268
+    },
+    {
+      "case": "alacritty-tmux",
+      "app": "alacritty",
+      "layer": "tmux",
+      "ready": true,
+      "new_windows": 1,
+      "exact_title": false,
+      "contains_marker": false,
+      "before": {
+        "x": 441,
+        "y": 311,
+        "width": 720,
+        "height": 432
+      },
+      "absolute": {
+        "x": 440,
+        "y": 291,
+        "width": 720,
+        "height": 432
+      },
+      "client": {
+        "size": [
+          720,
+          432
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "composite": {
+        "size": [
+          720,
+          432
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "aligned": {
+        "size": [
+          720,
+          432
+        ],
+        "blue": {
+          "count": 0,
+          "bounds": null
+        },
+        "gold": {
+          "count": 0,
+          "bounds": null
+        }
+      },
+      "after": {
+        "x": 441,
+        "y": 311,
+        "width": 1100,
+        "height": 700
+      },
+      "focused": true,
+      "sent": "78",
+      "exit": 0,
+      "closed": true,
+      "pane_remaining": false,
+      "child": {
+        "case": "alacritty-tmux",
+        "child_exit": {
+          "status": "completed"
+        },
+        "cleanup": {
+          "status": "completed",
+          "termios_restored": true
+        },
+        "collector_sha256": "960ed5cd8864ed9fa988fe233e4044399a3542004c7a0efc8b0e41a191260464",
+        "controlling_tty": "controlling-tty",
+        "controlling_tty_cells_after": {
+          "columns": 122,
+          "rows": 37
+        },
+        "controlling_tty_cells_before": {
+          "columns": 80,
+          "rows": 23
+        },
+        "elapsed_ns": 7007764666,
+        "evidence": "E23",
+        "fds": {
+          "0": {
+            "cells": {
+              "columns": 80,
+              "rows": 23
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 80,
+              "rows": 23
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 80,
+              "rows": 23
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "fds_after": {
+          "0": {
+            "cells": {
+              "columns": 122,
+              "rows": 37
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "1": {
+            "cells": {
+              "columns": 122,
+              "rows": 37
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          },
+          "2": {
+            "cells": {
+              "columns": 122,
+              "rows": 37
+            },
+            "isatty": true,
+            "tty_category": "pts"
+          }
+        },
+        "host_markers_present": {
+          "COLORTERM": true,
+          "STY": false,
+          "TERM_PROGRAM": true,
+          "TMUX": true,
+          "VTE_VERSION": false,
+          "WSL_DISTRO_NAME": false,
+          "WT_SESSION": false
+        },
+        "method": "M13.2",
+        "ordinary_input": {
+          "elapsed_ns": 5504794956,
+          "reason": null,
+          "response_hex": "78",
+          "status": "observed",
+          "stimulus_hex": "78"
+        },
+        "queries": {
+          "background_color": {
+            "elapsed_ns": 250323606,
+            "response_hex": "1b5d31313b7267623a313831382f313831382f313831381b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31313b3f1b5c"
+          },
+          "cursor_position": {
+            "elapsed_ns": 250341568,
+            "response_hex": "1b5b313b3152",
+            "status": "observed",
+            "stimulus_hex": "1b5b366e"
+          },
+          "device_attributes": {
+            "elapsed_ns": 250357392,
+            "response_hex": "1b5b3f313b323b3463",
+            "status": "observed",
+            "stimulus_hex": "1b5b63"
+          },
+          "foreground_color": {
+            "elapsed_ns": 250325225,
+            "response_hex": "1b5d31303b7267623a643864382f643864382f643864381b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5d31303b3f1b5c"
+          },
+          "terminal_version": {
+            "elapsed_ns": 250310161,
+            "response_hex": "1b503e7c746d757820332e341b5c",
+            "status": "observed",
+            "stimulus_hex": "1b5b3e71"
+          },
+          "unknown_private": {
+            "elapsed_ns": 250318936,
+            "response_hex": "",
+            "status": "silent",
+            "stimulus_hex": "1b5d3939393b43382d636f6e74726f6c1b5c"
+          }
+        },
+        "question": "Q13.1",
+        "resize_observation": {
+          "after": {
+            "columns": 122,
+            "rows": 37
+          },
+          "before": {
+            "columns": 80,
+            "rows": 23
+          },
+          "elapsed_ns": 7007764666,
+          "source": "TIOCGWINSZ on controlling tty",
+          "status": "observed"
+        },
+        "schema": "promptctl-linux-probe/1",
+        "source_versions": {
+          "distro": {
+            "id": "ubuntu",
+            "pretty_name": "Ubuntu 24.04.5 LTS",
+            "version_id": "24.04"
+          },
+          "kernel": "7.0.0-1020-azure",
+          "machine": "x86_64",
+          "platform": "linux",
+          "python": "3.12.3"
+        },
+        "term": "tmux-256color",
+        "termios_after": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_before": {
+          "echo": true,
+          "icanon": true,
+          "isig": true,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "termios_restored": true,
+        "utc": "2026-12-15T10:50:18.649381+00:00"
+      },
+      "elapsed_ns": 7201171181
+    }
+  ],
+  "compositor": true,
+  "wm": true,
+  "packages": {
+    "gnome-terminal": "3.52.0-1ubuntu2",
+    "konsole": "4:23.08.5-0ubuntu4",
+    "kitty": "0.32.2-1ubuntu0.4",
+    "alacritty": "0.13.2-1ubuntu1",
+    "tmux": "3.4-1ubuntu0.3",
+    "xvfb": "2:21.1.12-1ubuntu1.9",
+    "openbox": "3.6.1-12build5",
+    "xcompmgr": "1.1.8-1"
+  },
+  "aligned": true,
+  "settled": false,
+  "still_composited": true,
+  "desktop_closed": true
+}

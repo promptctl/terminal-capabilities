@@ -37,6 +37,9 @@ INDEX = {
     "F08": (["Q08.1"], ["E13", "E14"], "Shared panes · evaluate each display and the common input separately"),
     "F49": (["Q08.1"], ["E44"], "Installed clients · preserve the destination on a mixed audience"),
     "F09": (["Q09.1"], ["E07"], "Text layout · check wrapping and glyphs on the target"),
+    "F50": (["Q13.1"], ["E45"], "Warp · distinguish direct replies from pane state and observed paint"),
+    "F51": (["Q13.1"], ["E46a", "E46b", "E46c", "E46d", "E46e", "E46f", "E46g"],
+            "Composited desktop · verify client coordinates and later replies separately"),
     "F19": (["Q19.1"], ["E10"], "Caller study · verify the application decision on the installed build"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.

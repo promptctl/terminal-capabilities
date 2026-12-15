@@ -233,3 +233,11 @@ In [M06.3](comparisons.md#q061--m063), an installed CLI and an interactive rende
 ## F49
 
 [The installed writer](implementation/audience.mjs) ran on real PTYs with [four audiences](evidence/E44.json) under [M08.3](comparisons.md#q081--m083). An independent parser found all five label cells linked directly and with one hyperlink-enabled tmux client. Screen delivered text. With two tmux clients the common choice was a visible plain destination on both displays. A separate reference link survived for A alone. The per-client explanations retained that difference. This confirms the output choice given the measured membership and declared paths. The pane did not discover the clients. These are grid observations, without click evidence. See [B7](implementation/B7.md).
+
+## F50
+
+The same signed Warp binary as the [failed E22 launch](foundations/macos/failed/not-frontmost.json) produced an identified foreground child on a [dedicated guest](implementation/warp/README.md). [E45](evidence/E45.json) reproduced the cursor responses of the four earlier hosts directly and through tmux, showed a 144 × 29 pixel marker on each path and restored terminal state. Mode 2004 drew no direct answer in either read. The private pane reported reset both times. Both paths reported 2026 reset. The client frame carried the target. This leaves activation unmeasured. The guest OS and launch changed together.
+
+## F51
+
+[The composited comparison](implementation/B7.1.md) paired all 20 initial launches with a real child. Title matching would miss Konsole and the Alacritty pane. Requesting cell units brought back the kitty patches in the client. The [absolute crop](evidence/E46e.json) recovered both first-row colours where an offset desktop sample had missed them. In [E46d](evidence/E46d.json) the same direct kitty and Ptyxis children with silent startup controls returned 3,7 after a key and resize. Use the specific operation and observation interval. None of these results verifies a link handler.

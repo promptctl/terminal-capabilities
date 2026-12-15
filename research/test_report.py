@@ -37,7 +37,8 @@ class ReportTest(unittest.TestCase):
         tools = {'E01': 'capture.py', 'E02': 'capture.py', 'E03': 'replicate.py',
                  'E04': 'display/capture.py', 'E06': 'responders.py', 'E07': 'display/probe.mjs',
                  'E08': 'display/activate.mjs', 'E09': 'sources.py', 'E10': 'callers.py',
-                 'E11': 'delivery.py', 'E14': 'clients.py'}
+                 'E11': 'delivery.py', 'E14': 'clients.py', 'E45': 'implementation/warp/guest.py',
+                 'E46f': 'implementation/desktop.py', 'E46g': 'implementation/desktop.py'}
         for key, path in tools.items():
             item = record(key)
             self.assertEqual(digest(ROOT / path), item.get('recorder_sha256') or item['instrument_sha256'], key)
@@ -54,6 +55,16 @@ class ReportTest(unittest.TestCase):
         ]:
             self.assertEqual(item['recorder_sha256'], sha256)
 
+    def test_earlier_desktops(self):
+        # Verified against the three collector commits linked in B7.1.
+        for suffixes, expected in [
+            ('ab', 'a0acbda9108cbffc1f99050743d09cb3193da10725e4f4c03d124f071f20a928'),
+            ('cd', '690b1c8da2be9dc8f39e488de13d528fa8ecd6e348f42f8bdf6d3460f3da3869'),
+            ('e', '6f04a77fc2fbdab10e6ae23e0a4734996cef49db8879e63dc20d6772286dcf31'),
+        ]:
+            for suffix in suffixes:
+                self.assertEqual(record('E46' + suffix)['recorder_sha256'], expected)
+
     def test_index_and_source_boundaries(self):
         lines = list(report(ROOT))
         self.assertFalse(any(line.startswith('No retained') for line in lines))
@@ -63,7 +74,8 @@ class ReportTest(unittest.TestCase):
         self.assertIn('clipboard/E32/M11.1 (Q11.1)', model)
         wsl = next(line for line in lines if '→ F30' in line)
         self.assertIn('linux/evidence/ubuntu-24.04/E23/M13.2 (Q13.1)', wsl)
-        self.assertEqual(sum('→ Q13.1 →' in line for line in lines), 5)
+        host_findings = [line.split('→ Q13.1 → ')[1].split()[0] for line in lines if '→ Q13.1 → ' in line]
+        self.assertCountEqual(host_findings, ['F27', 'F28', 'F29', 'F30', 'F31', 'F50', 'F51'])
         self.assertIn('E11/M06.1, E12/M06.1 → Q06.1 → F06', '\n'.join(lines))
         self.assertIn('Control E04/M02.1 · E13/M08.1, E14/M08.2 → Q08.1 → F08', '\n'.join(lines))
         self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', '\n'.join(lines))
