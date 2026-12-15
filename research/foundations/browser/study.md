@@ -21,3 +21,7 @@ Check the process boundary in actual VS Code and JupyterLab sessions with a dedi
 ## M13.5d
 
 The first installed product run observed a JupyterLab PTY response but no DOM text marker, which is inconclusive with a canvas renderer. VS Code’s first reported window lacked a workbench. Find the actual editor among the isolated process’s windows and wait for a rendered workbench. In each product put a known eight-cell green stripe after the label. Count green-dominant pixels in a screenshot of the private terminal widget, retaining no screenshot or unrelated text. Require a visible stripe before and after the resize. A matching cursor reply and a positive stripe together establish bidirectional activity on that terminal. Neither validates link activation.
+
+## M13.5e
+
+The shortcut-driven observer did not keep the editor and guest paired. For VS Code, make a fresh local development extension create exactly one terminal with the existing fixed-purpose guest. Use its open and close lifecycle and toggle the sidebar to change the space available. Keep the same stripe and cursor query. Independently count the stripe in the new editor window via Quartz. Require the guest's terminal cleanup, the extension's close event and process shutdown, with bounded waits. Measure only the private window. The guest's kernel sizes are independent of the screen sample.
