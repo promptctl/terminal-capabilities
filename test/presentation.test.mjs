@@ -18,6 +18,9 @@ test('F58 • indexed translation keeps the request and profile independently ex
     assert.equal(answer.inferred, 'rgb')
     assert.equal(answer.action.encoding, 'indexed')
     assert.equal(answer.encodings[0].support, 'unsupported')
+    assert.equal(answer.encodings[0].blocked, true)
+    assert.deepEqual(view.explain('colour').before, [0, 1, 2])
+    assert.deepEqual(view.explain('colour').discarded, [])
     assert.deepEqual(answer.encodings[0].reasons[0].evidence, [0])
     const corrected = view.correct(0, claim('colour.rgb'))
     assert.equal(corrected.check('colour').action.encoding, 'rgb')
@@ -31,6 +34,7 @@ test('F58 • indexed translation keeps the request and profile independently ex
     .check('colour').action.encoding, 'basic')
   assert.equal(decide([claim('colour.indexed')], 'auto', {env: {}}).check('colour').action.encoding, 'indexed')
   assert.equal(decide([claim('colour.rgb')], 'never').check('colour').action.text, 'plain')
+  assert.equal(decide([]).check('colour').encodings[0].support, 'unknown')
 })
 
 test('F61 • mixed content, wrapped copy and unknown visual properties remain independent', () => {

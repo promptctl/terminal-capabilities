@@ -28,8 +28,8 @@ function fidelity(input: Capture, depth: Depth) {
   const {facts, delivery, blocks, active} = context(input, `colour.${depth}`)
   if (active.some(item => (item.kind === 'preference' && item.value === 'never') ||
     (item.kind === 'state' && item.value === 'disabled'))) blocks.push(reason('operation.disabled'))
-  const available = !blocks.length && facts.support !== 'unsupported' && facts.support !== 'conflict'
-  return Object.freeze({depth, support: facts.support, delivery, available,
+  const blocked = blocks.length > 0 || facts.support === 'unsupported' || facts.support === 'conflict'
+  return Object.freeze({depth, support: facts.support, delivery, blocked,
     reasons: Object.freeze([...blocks, ...facts.reasons])})
 }
 
@@ -38,12 +38,13 @@ export function colourDecision(input: Capture) {
   const {requested, source, malformed, suppressed} = input.colour
   const inferred = profile(input)
   const encodings = Object.freeze(depths.map(depth => fidelity(input, depth)))
-  const confirmed = encodings.find(e => e.available && e.support === 'supported')
+  // [LAW:single-enforcer] A hint can guide the first choice. Require positive evidence to substitute another encoding.
+  const confirmed = encodings.find(e => !e.blocked && e.support === 'supported')
   const explicit = requested === 'basic' || requested === 'indexed' || requested === 'rgb'
   const preferred = explicit ? requested : confirmed?.depth ??
     (inferred === 'unknown' || inferred === 'none' ? 'basic' : inferred)
   const choice = encodings.slice(depths.indexOf(preferred)).find(e =>
-    e.available && (e.depth === preferred || e.support === 'supported'))
+    !e.blocked && (e.depth === preferred || e.support === 'supported'))
   const support: Support = facts.support !== 'unknown' ? facts.support
     : inferred === 'none' ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
   const forced = requested !== 'never' && requested !== 'auto'

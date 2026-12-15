@@ -92,7 +92,9 @@ export function details(input: Capture, facts: ReturnType<typeof assess>, parser
   return Object.freeze({
     scope, output: input.output, role: input.role, overlap: input.overlap,
     path: input.path, formatter: input.formatter[op] ?? 'preserve',
-    evidence, before: facts.before, after: facts.after, discarded: facts.discarded,
+    evidence, before: Object.freeze(evidence.filter(e => e.disposition === 'applicable').map(e => e.index)),
+    after: Object.freeze(evidence.filter(e => e.disposition === 'post-action').map(e => e.index)),
+    discarded: Object.freeze(evidence.filter(e => e.disposition.startsWith('other-')).map(e => e.index)),
     observedSupport: facts.support, parser: describeParser(parser, input, facts),
     terminfo: input.terminfo?.summary(input.env.TERM),
     conventions, corrections: Object.freeze(corrections)

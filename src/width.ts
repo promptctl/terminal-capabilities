@@ -39,10 +39,11 @@ function copyPosition(value: WidthPosition): WidthPosition {
 // [LAW:types-are-the-program] Scope every exact-text measurement to one named grid and starting row.
 export function widthStrategy(input: WidthStrategyInput): WidthLookup {
   const {grid: suppliedGrid, row, provider, version, unicode, source} = input
-  if (!suppliedGrid.id || !positive(suppliedGrid.columns) || !positive(suppliedGrid.rows) || !positive(row) || row > suppliedGrid.rows) {
+  if (typeof suppliedGrid.id !== 'string' || !suppliedGrid.id || !positive(suppliedGrid.columns) || !positive(suppliedGrid.rows) || !positive(row) || row > suppliedGrid.rows) {
     throw new TypeError('A width strategy needs a named grid and an in-grid starting row')
   }
-  if (!provider || !version || (unicode !== null && !unicode) || !['measured', 'supplied'].includes(source)) {
+  if (typeof provider !== 'string' || !provider || typeof version !== 'string' || !version ||
+      (unicode !== null && (typeof unicode !== 'string' || !unicode)) || !['measured', 'supplied'].includes(source)) {
     throw new TypeError('A width strategy needs provider, version, Unicode (or null), and source metadata')
   }
   const grid = Object.freeze({id: suppliedGrid.id, columns: suppliedGrid.columns, rows: suppliedGrid.rows})

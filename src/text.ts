@@ -21,7 +21,8 @@ export function planText(input: Capture, sample: string, critical?: {ascii: stri
       return Object.freeze({kind: 'reroute', cause: text.blocks[0]?.rule ?? text.facts.reasons[0].rule} as const)
     }
     if (critical) {
-      const cause = input.glyph === 'ascii' ? 'glyph.ascii'
+      const disabled = general.active.some(item => item.kind === 'preference' && item.value === 'never')
+      const cause = input.glyph === 'ascii' || disabled ? 'glyph.ascii'
         : general.blocks[0]?.rule ?? (['unsupported', 'conflict'].includes(general.facts.support) ? 'glyph.unavailable'
           : !decode.usable ? 'text.decode' : !glyph.usable ? 'text.glyph' : undefined)
       if (cause) return Object.freeze({kind: 'ascii', text: critical.ascii, cause} as const)

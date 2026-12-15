@@ -10,7 +10,7 @@ const sources = ['writer', 'launcher', 'widget', 'provider', 'host', 'measuremen
 export type Source = typeof sources[number]
 export type Support = 'supported' | 'unsupported' | 'unknown' | 'conflict'
 
-// [LAW:types-are-the-program] An effect cannot participate in a pre-dispatch assessment.
+// [LAW:types-are-the-program] F61. Every claim about a string carries the sample it describes.
 type SampleOperation = Extract<Operation, `text.${string}`>
 type Subject = {operation: SampleOperation; sample: string} |
   {operation: Exclude<Operation, SampleOperation>; sample?: never}
@@ -68,9 +68,9 @@ function copySubject(item: Subject): Subject {
   throw new TypeError('Only text properties require an exact sample')
 }
 
-export function copyObservation(item: Observation): Observation {
+export function copyObservation(item: Observation, vocabulary = operations()): Observation {
   const {scope, source, operation, kind, when, value} = item
-  if (!sources.includes(source) || !operations().includes(operation)) throw new TypeError('Observation needs an operation and source')
+  if (!sources.includes(source) || !vocabulary.includes(operation)) throw new TypeError('Observation needs an operation and source')
   const subject = {scope: copyScope(scope), source, ...copySubject(item)}
   switch (kind) {
     case 'support':
@@ -102,13 +102,13 @@ function copyBuild(build: Build) {
 }
 
 // [LAW:domain-language] F32 shows why a layer hint defeats the ordinary direct-writer assumption.
-function pathOf(path: Target['path'], env: Environment) {
+function pathOf(path: Target['path'], env: Environment, vocabulary: readonly Operation[]) {
   if (path === undefined) {
     const layered = env.TMUX !== undefined || env.STY !== undefined || /^(tmux|screen)(-|$)/.test(env.TERM ?? '')
     return layered ? 'unknown' : 'direct'
   }
   if (path === 'direct' || path === 'unknown') return path
-  if ('hops' in path) return copyPath(path, operations())
+  if ('hops' in path) return copyPath(path, vocabulary)
   if (!Number.isSafeInteger(path.blockedAt) || path.blockedAt < 0) throw new TypeError('Invalid blocking hop')
   return Object.freeze({blockedAt: path.blockedAt})
 }
@@ -140,7 +140,8 @@ export function capture(target: Target) {
   const environment: Environment = Object.freeze(selected)
   const colour = preferences(environment, target.colour, target.resolveColour)
   const transforms: Formatter = {}
-  for (const op of operations()) {
+  const vocabulary = operations()
+  for (const op of vocabulary) {
     const value = formatter[op]
     if (value === undefined) continue
     if (value !== 'escape' && value !== 'preserve' && value !== 'unknown') throw new TypeError('Invalid formatter')
@@ -149,11 +150,11 @@ export function capture(target: Target) {
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,
     output: Object.freeze({kind, isTTY}),
-    build: build && copyBuild(build), activation, links, path: pathOf(target.path, selected),
+    build: build && copyBuild(build), activation, links, path: pathOf(target.path, selected, vocabulary),
     role, overlap, formatter: Object.freeze(transforms),
     env: environment, colour, depth, motion, glyph,
     terminfo: target.terminfo && describeTerminfo(target.terminfo),
-    observations: Object.freeze((observations ?? []).map(copyObservation))
+    observations: Object.freeze((observations ?? []).map(item => copyObservation(item, vocabulary)))
   })
 }
 export type Capture = ReturnType<typeof capture>
@@ -175,7 +176,8 @@ export function supportOf(positive: boolean, negative: boolean): Support {
   return negative ? 'unsupported' : 'unknown'
 }
 
-// [LAW:single-enforcer] The index always refers to the unfiltered capture, including later events.
+// [LAW:single-enforcer] Exact sample matching prevents reusing a copy result for another string.
+// All indexes refer to the unfiltered capture, including later events.
 export function assess(input: Capture, operation: Operation, sample?: string) {
   const before: number[] = [], after: number[] = [], discarded: number[] = [], claims: number[] = []
   let positive = false, negative = false
