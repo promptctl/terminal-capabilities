@@ -13,7 +13,7 @@ export type Transmission = Readonly<{
 }>
 
 // [LAW:one-source-of-truth] tmux applies visibility only to 'on'. Native redrawing never uses this gate.
-function gate(layer: Forwarder) {
+export function gate(layer: Forwarder) {
   if (layer.kind === 'screen') return layer.enabled === 'unknown' ? 'gate.unknown'
     : layer.enabled ? 'open' : 'gate.off'
   switch (layer.setting) {

@@ -1,18 +1,7 @@
-import {context, display} from './decision.js'
-import {reason, type Capture, type Operation} from './evidence.js'
+import {effect} from './decision.js'
+import type {Capture} from './evidence.js'
 import {screen, type ScreenOperation} from './operations.js'
 import type {SessionSnapshot} from './session.js'
-
-// [LAW:single-enforcer] An interactive change and its reversal travel through the same checks.
-function capability(input: Capture, operation: Operation) {
-  const {facts, blocks, active, delivery} = context(input, operation)
-  if (!display(input) || input.role === 'pager') blocks.push(reason('sink.noninteractive'))
-  if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
-  if (active.some(x => x.kind === 'preference' && x.value === 'never')) blocks.push(reason('operation.disabled'))
-  if (facts.support === 'unsupported' || facts.support === 'conflict') blocks.push(facts.reasons[0])
-  return Object.freeze({...facts, delivery, blocked: blocks.length > 0,
-    reasons: Object.freeze([...blocks, ...facts.reasons]), usable: !blocks.length && facts.support === 'supported'})
-}
 
 const reversals = {
   'cursor.hide': 'cursor.show', 'cursor.save': 'cursor.restore', 'wrap.disable': 'wrap.enable',
@@ -22,9 +11,10 @@ const reversals = {
 // [LAW:domain-language] A working command pair still loses an inherited alternate screen or saved cursor.
 export function planScreen(input: Capture, operation: ScreenOperation) {
   if (!screen.includes(operation)) throw new TypeError('Invalid screen operation')
-  const request = capability(input, operation)
   const paired = Object.hasOwn(reversals, operation) ? reversals[operation as keyof typeof reversals] : undefined
-  const restore = paired && capability(input, paired)
+  // [LAW:domain-language] For a reversible operation, disabled describes the initial state to restore.
+  const request = effect(input, operation, {initialState: !!paired})
+  const restore = paired && effect(input, paired)
   const states = request.before.map(i => input.observations[i]!).filter(x => x.kind === 'state')
   const initial = !states.length ? 'unknown' : states.every(x => x.value === states[0]!.value)
     ? states[0]!.value : 'conflict'
@@ -50,9 +40,9 @@ export type InteractionMode = keyof typeof controls
 // The host releases only a successful acquisition on this attachment, without waiting for another reply.
 export function planMode(view: SessionSnapshot, mode: InteractionMode) {
   if (!Number.isInteger(mode) || !Object.hasOwn(controls, mode)) throw new TypeError('Invalid interaction mode')
-  const [enter, leave, effect] = controls[mode]
-  const enable = capability(view.input, enter), disable = capability(view.input, leave)
-  const observed = capability(view.input, effect)
+  const [enter, leave, outcome] = controls[mode]
+  const enable = effect(view.input, enter), disable = effect(view.input, leave)
+  const observed = effect(view.input, outcome)
   const reading = view.read({kind: 'mode', mode})
   const status = reading?.reply.kind === 'mode' ? reading.reply.status : 'unknown'
   function choose() {

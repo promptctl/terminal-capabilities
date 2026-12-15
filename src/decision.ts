@@ -30,13 +30,13 @@ export function context(input: Capture, operation: Operation, sample?: string) {
 }
 
 // [LAW:single-enforcer] Scoped support, an interactive destination and a usable path precede a host effect.
-export function effect(input: Capture, operation: Operation, options: {block?: string | undefined; grant?: string | undefined} = {}) {
+export function effect(input: Capture, operation: Operation, options: {block?: string | undefined; grant?: string | undefined; initialState?: boolean} = {}) {
   const {facts, active, delivery, blocks} = context(input, operation)
   if (options.block) blocks.push(reason(options.block))
   if (!display(input) || input.role === 'pager') blocks.push(reason('sink.noninteractive'))
   if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
   if (active.some(item => item.kind === 'preference' && item.value === 'never' ||
-      item.kind === 'state' && item.value === 'disabled')) blocks.push(reason('operation.disabled'))
+      !options.initialState && item.kind === 'state' && item.value === 'disabled')) blocks.push(reason('operation.disabled'))
   const grants = facts.before.filter(i => {
     const item = input.observations[i]!
     return item.kind === 'permission' && item.value === 'allow'
@@ -46,5 +46,6 @@ export function effect(input: Capture, operation: Operation, options: {block?: s
     ? Object.freeze([...facts.reasons, reason('permission.allowed', grants)] as const) : facts.reasons
   const reasons: Reasons<string> = blocks.length
     ? Object.freeze([blocks[0]!, ...blocks.slice(1), ...evidence] as const) : evidence
-  return Object.freeze({...facts, delivery, reasons, usable: !blocks.length && facts.support === 'supported'})
+  const blocked = !!blocks.length || facts.support === 'unsupported' || facts.support === 'conflict'
+  return Object.freeze({...facts, delivery, reasons, blocked, usable: !blocks.length && facts.support === 'supported'})
 }

@@ -1,0 +1,81 @@
+{
+  "question": "Q17.1",
+  "method": "M17.2",
+  "utc": "2026-12-15T21:28:46.177853+00:00",
+  "node": "v26.15.0",
+  "npm": "11.21.3",
+  "collector_sha256": "6a77d8e1b87db3e3e047e56935db607174ab24bc7bec756a83451bfc28f77fee",
+  "app_source_sha256": "c6668bfe20c0a916efd7d1aeeaa8da96cabe09eb51440754809d73907a39cb1f",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "kitty": "kitty 0.51.1 created by Kovid Goyal",
+  "kitty_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "tmux": "tmux 3.8a",
+  "grid": [
+    80,
+    24
+  ],
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "direct": {
+      "host_exit": 0,
+      "child": {
+        "route": "direct",
+        "app_version": "ink 8.0.0 / react 19.3.1",
+        "grid": [
+          80,
+          24
+        ],
+        "source_types": [
+          "kitty-send-key-synthetic",
+          "kitty-send-text-injected"
+        ],
+        "physical_input_attempted": false,
+        "events": {},
+        "modes": {},
+        "lifecycle": {},
+        "termios_initial": {
+          "iflag": 27394,
+          "oflag": 3,
+          "cflag": 19200,
+          "lflag": 1483
+        },
+        "warmup": {
+          "label": "cursor",
+          "sent_hex": "1b5b333b37481b5b366e",
+          "sent_ns": 141981167998916,
+          "reply_hex": "1b5b333b3752",
+          "reads": [
+            [
+              141981169288458,
+              "1b5b333b3752"
+            ]
+          ],
+          "finished_ns": 141982172205166
+        },
+        "primary_before": "\n\nPRIMARY-E61\n",
+        "app_ready": false,
+        "failure": "RuntimeError",
+        "control": "Ink ready frame missing",
+        "app_killed": true,
+        "termios_restored": false,
+        "successor_hex": "4e4558540a",
+        "successor_ok": true
+      }
+    }
+  },
+  "ink_lock_sha256": "284091bee215c21185d2f72746a9ad493f87e6342238d954be934c0ccbfb7551",
+  "failure": "RuntimeError"
+}

@@ -36,6 +36,6 @@ function App() {
 }
 
 const app = render(createElement(App), {kittyKeyboard: {mode: 'disabled'}, alternateScreen: true,
-  exitOnCtrlC: false, patchConsole: false})
+  exitOnCtrlC: false, interactive: true, patchConsole: false})
 await app.waitUntilExit()
 writeFileSync(reportPath, JSON.stringify({events}), {flag: 'wx'})

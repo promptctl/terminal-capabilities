@@ -168,3 +168,8 @@ test('F35 • accepted editor text is independent from the successful selection'
     assert.equal(item.fzf_status, selected ? '0' : '130')
   }
 })
+
+test('An inactive alternate screen is a baseline, disabled one-way operations remain blocked', () => {
+  const observations = [claim('cursor.absolute'), claim('cursor.absolute', 'disabled', 'state')]
+  assert.equal(planScreen(capture({...target, observations}), 'cursor.absolute').action.cause, 'operation.disabled')
+})

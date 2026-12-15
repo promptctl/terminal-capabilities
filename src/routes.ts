@@ -44,7 +44,7 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
             const value = rules[op]
             if (value === undefined) continue
             if (!handling.includes(value) || (value === 'answered' && op !== 'cursor.query') ||
-                (value === 'wrapped' && op !== 'image')) throw new TypeError('Invalid handling for ' + op)
+                (value === 'wrapped' && op !== 'image' && !op.startsWith('clipboard.52.'))) throw new TypeError('Invalid handling for ' + op)
             handles[op] = value
           }
           return Object.freeze(handles)
