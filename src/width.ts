@@ -30,8 +30,8 @@ export type WidthLookup = Readonly<{
   lookup: (query: {grid: string; row: number; column: number; text: string}) => WidthObservation | null
 }>
 
-const positive = (value: number): boolean => Number.isSafeInteger(value) && value > 0
-const copyPosition = (value: WidthPosition): WidthPosition => {
+function positive(value: number) { return Number.isSafeInteger(value) && value > 0 }
+function copyPosition(value: WidthPosition): WidthPosition {
   if (value.length !== 2 || !value.every(positive)) throw new TypeError('Cursor positions use positive one-based column and row values')
   return Object.freeze([value[0], value[1]])
 }

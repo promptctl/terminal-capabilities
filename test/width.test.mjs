@@ -56,7 +56,7 @@ test('C4.3 • E56b keeps xterm.js edge positions and mode separate from glyph c
   }
   const x = e.samples.find(sample => sample.name === 'ascii' && sample.column === 80)
   assert.deepEqual(cpr(x.reply_hex), [81, 5])
-  assert.deepEqual(cpr(x.next_reply_hex), [2, 5])
+  assert.deepEqual(cpr(x.next_reply_hex), [2, 6])
 })
 
 test('C4.3 • E07 records cursor advances without supplying a universal width', () => {

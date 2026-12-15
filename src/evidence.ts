@@ -4,7 +4,7 @@ import {preferences, type ColourIntent, type Depth, type Resolver} from './prefe
 import type {Build} from './versions.js'
 import {describeTerminfo, type Terminfo} from './terminfo.js'
 
-export type Operation = typeof operations[number]
+export type Operation = ReturnType<typeof operations>[number]
 export type Scope = Readonly<{target: string; generation: number; recipient: string}>
 const sources = ['writer', 'launcher', 'widget', 'provider', 'host', 'measurement'] as const
 export type Source = typeof sources[number]
@@ -70,7 +70,7 @@ function copySubject(item: Subject): Subject {
 
 export function copyObservation(item: Observation): Observation {
   const {scope, source, operation, kind, when, value} = item
-  if (!sources.includes(source) || !operations.includes(operation)) throw new TypeError('Observation needs an operation and source')
+  if (!sources.includes(source) || !operations().includes(operation)) throw new TypeError('Observation needs an operation and source')
   const subject = {scope: copyScope(scope), source, ...copySubject(item)}
   switch (kind) {
     case 'support':
@@ -108,7 +108,7 @@ function pathOf(path: Target['path'], env: Environment) {
     return layered ? 'unknown' : 'direct'
   }
   if (path === 'direct' || path === 'unknown') return path
-  if ('hops' in path) return copyPath(path, operations)
+  if ('hops' in path) return copyPath(path, operations())
   if (!Number.isSafeInteger(path.blockedAt) || path.blockedAt < 0) throw new TypeError('Invalid blocking hop')
   return Object.freeze({blockedAt: path.blockedAt})
 }
@@ -140,7 +140,7 @@ export function capture(target: Target) {
   const environment: Environment = Object.freeze(selected)
   const colour = preferences(environment, target.colour, target.resolveColour)
   const transforms: Formatter = {}
-  for (const op of operations) {
+  for (const op of operations()) {
     const value = formatter[op]
     if (value === undefined) continue
     if (value !== 'escape' && value !== 'preserve' && value !== 'unknown') throw new TypeError('Invalid formatter')
