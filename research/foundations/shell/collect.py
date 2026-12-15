@@ -16,6 +16,7 @@ import surface
 
 INIT = r"""
 PS1='STUDY> '
+if [[ $EMBED == 1 ]]; then PS1=$'%{\033]133;A\007%}'"$PS1"; fi
 unsetopt PROMPT_SP
 function good { local n; for n in {1..32}; do print -r -- ALPHA$n; done; return 0 }
 function bad { local n; for n in {1..32}; do print -r -- BETA$n; done; return 7 }
@@ -24,7 +25,7 @@ function precmd {
     print -r -- "$status_code" >> "$HOME/status"
     if [[ $EXPLICIT == 1 ]]; then
         if [[ -n $previous ]]; then printf '\033]133;D;%d\007' "$status_code"; fi
-        printf '\033]133;A\007'
+        if [[ $EMBED != 1 ]]; then printf '\033]133;A\007'; fi
     fi
 }
 function preexec {
@@ -78,6 +79,7 @@ def trial(root, path, row, slave, master):
     env = dict(HOME=str(root), ZDOTDIR=str(root), PATH="/opt/homebrew/bin:/usr/bin:/bin",
                TERM="xterm-kitty", SHELL="/bin/zsh", LANG="en_US.UTF-8", MODULE=str(module),
                EXPLICIT=str(int(mode in ("explicit", "both"))),
+               EMBED=str(int(path == "explicit-embedded-pane")),
                INTEGRATION=str(int(mode in ("host", "both"))))
     (root / ".zshrc").write_text(INIT)
     cmd = ["/bin/zsh", "-d", "-i"]
@@ -191,7 +193,9 @@ def collect(root, path, row, *options):
 
 
 if __name__ == "__main__":
-    if "--direct" in sys.argv:
+    if "--embedded" in sys.argv:
+        surface.run("Q15.1", "M15.1d", collect, ("explicit-embedded-pane",))
+    elif "--direct" in sys.argv:
         surface.run("Q15.1", "M15.1", collect, MODES)
     else:
         surface.run("Q15.1", "M15.1c", collect, tuple(m + "-pane" for m in MODES))
