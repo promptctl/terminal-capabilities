@@ -92,7 +92,7 @@ display.close()
 
 For a live query use `await session.probe({kind: 'version'}, {responder: 0})` with your coordinator. For saved XTVERSION bytes use `const reply = parseReply(bytes)` and, if `reply?.kind === 'version'`, `session.inject(reply, {responder: 0})`. Supply a responder only when the host can identify it. The display is at zero on a direct path or at `hops.length` on a path ending in a display. A numeric observation slot alone leaves attribution unknown. A declared build takes precedence over a reply, which displaces inherited hints. An unknown identity can therefore remove stale support. Read the raw identity locally with `read({kind: 'version'}, at)`.
 
-[The identity comparison](research/implementation/D2.1.md) covers two exact executable outputs and two VTE replies. A matching engine can parse links even when its widget policy disables them. Supply a scoped `kind: 'state', value: 'disabled'` observation when the widget disables hyperlinks. An attributed version takes precedence over an unbound reading at the same slot. Keep the visible URL unless activation has been verified.
+[The identity comparison](research/implementation/D2.1.md) covers two exact executable outputs and two VTE replies. A matching engine can parse links even when its widget policy disables them. Supply a scoped `kind: 'state', value: 'disabled'` observation when the widget disables hyperlinks. An attributed version takes precedence over an unbound reading at the same slot. Inspect the latter with `readUnbound({kind: 'version'}, at)`. Keep the visible URL unless activation has been verified.
 
 ## Write a diagnostic
 

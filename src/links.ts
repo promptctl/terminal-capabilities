@@ -1,6 +1,7 @@
 import {catalogue} from './catalogue.js'
 import {context, display, type textDecision} from './decision.js'
 import {reason, type Capture, type Reasons, type Support} from './evidence.js'
+import {alacritty} from './facts.js'
 import type {Build} from './versions.js'
 
 type Fallback = Readonly<{kind: 'fallback'; text: 'plain-url' | 'reroute'; cause: string}>
@@ -30,11 +31,12 @@ export type DisplayIdentity = Readonly<{
 
 // [LAW:parse-dont-validate] E28b/e contain executable output. Only E23 supplies a wire spelling.
 function identify({source, identity}: DisplayIdentity): Build | undefined {
-  const vte = /^VTE\(([1-9]\d{2,5})\)$/.exec(identity)
+  const vte = /^VTE\((\d+)\)$/.exec(identity)
   if (vte) return {product: 'vte', version: vte[1]!}
   if (source === 'declared') {
-    if (identity === 'alacritty 0.10.1 (2844606)') return {product: 'alacritty', version: '0.10.1'}
-    if (identity === 'alacritty 0.11.0 (8dbaa0b)') return {product: 'alacritty', version: '0.11.0'}
+    for (const [version, revision] of alacritty) {
+      if (identity === 'alacritty ' + version + ' (' + revision + ')') return {product: 'alacritty', version}
+    }
   }
   return undefined
 }
@@ -67,7 +69,7 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   if (preference === 'never') blocks.push(reason('links.disabled'))
   if (support === 'unsupported' || support === 'conflict') blocks.push(reason('links.' + support))
   // [LAW:domain-language] A disabled widget still has its parser, even under explicit link preference.
-  checkEnabled({considerPreference: false})
+  checkEnabled('state')
   if (input.activation === 'unsafe') blocks.push(reason('activation.unsafe'))
   if (!forced) {
     if (!display(input)) blocks.push(reason('sink.redirected'))

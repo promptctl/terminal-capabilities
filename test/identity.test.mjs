@@ -106,6 +106,7 @@ test('an unbound reading cannot cancel or displace an identified display', async
   session.inject({...version, identity: 'tmux 3.8a'})
   assert.equal(session.snapshot().check(link).support, 'unsupported')
   assert.equal(session.snapshot().read(version).responder, 0)
+  assert.equal(session.snapshot().readUnbound(version).reply.identity, 'tmux 3.8a')
   h.send(frame('24.04'))
   assert.equal((await pending).applied, true)
   assert.equal(session.snapshot().check(link).support, 'supported')
@@ -159,4 +160,40 @@ test('a saved responder respects known query termination', () => {
   const layer = {kind: 'layer', handles: {'cursor.query': 'answered'}}
   const session = createSession({...target, path: {hops: [layer], end: 'display'}})
   assert.throws(() => session.inject({kind: 'cursor', row: 2, column: 1}, {responder: 1}), /Contradictory/)
+})
+
+test('preflight cannot steal a pane exchange or send after the input owner closes', async () => {
+  const h = fixture(false)
+  const session = createSession({...target, path: {hops: [{kind: 'unknown'}], end: 'display'}}, h.coordinator)
+  const inspect = h.host.inspect
+  let inner
+  h.host.inspect = () => {
+    h.host.inspect = inspect
+    inner = session.probe(version, direct)
+    return inspect()
+  }
+  const display = session.probe(version, {responder: 1})
+  h.send(frame('24.04'))
+  assert.equal((await display).outcome.reason, 'prior-subject')
+  assert.equal((await inner).snapshot.check(link).support, 'unknown')
+  h.host.inspect = () => { h.coordinator.close(); return inspect() }
+  assert.equal((await session.probe(version, direct)).outcome.kind, 'closed')
+  assert.equal(h.writes.length, 1)
+  h.clean()
+})
+
+test('a nested probe can complete before its caller reserves a wire exchange', async () => {
+  const h = fixture(false)
+  const session = createSession(target, h.coordinator)
+  let inner
+  const outer = session.probe(version, {responder: 0, get timeoutMs() {
+    inner = session.probe(version, direct)
+    h.send(frame('24.04'))
+    return 200
+  }})
+  h.send(frame('26.04'))
+  await inner
+  assert.equal((await outer).applied, true)
+  assert.equal(session.snapshot().explain(link).parser.version, '0.84.0')
+  h.clean()
 })

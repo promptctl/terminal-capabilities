@@ -7,7 +7,7 @@ import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './
 import {tracePath} from './routes.js'
 
 type InputOwner = ReturnType<typeof createCoordinator>
-type Source = 'declared' | 'injected' | 'probe'
+type Source = import('./links.js').DisplayIdentity['source']
 // [LAW:types-are-the-program] Each reading identifies one subject and a source within that attachment.
 type Reading = Readonly<{at: number; generation: number; source: Source; reply: Reply
   responder?: number; timing?: ReplyTiming}>
@@ -17,6 +17,7 @@ export type SessionSnapshot = Snapshot & Readonly<{
   generation: number
   status: Status
   read(query: Query, at?: number): Reading | undefined
+  readUnbound(query: {kind: 'version'}, at?: number): Reading | undefined
   sizes(at?: number): ReturnType<typeof copySizes>
 }>
 
@@ -40,27 +41,41 @@ function copy(reply: Reply): Reply {
       if (typeof identity !== 'string' || !identity) break
       return Object.freeze({kind: 'version', identity})
     }
-    case 'attributes':
-      if (!Array.isArray(reply.codes) || !reply.codes.length || ![...reply.codes].every(n => positive(n) || n === 0)) break
-      return Object.freeze({kind, codes: Object.freeze([...reply.codes])})
-    case 'mode':
-      if (!statuses.includes(reply.status)) break
-      return Object.freeze({kind, mode: reply.mode, status: reply.status})
-    case 'keyboard':
-      if (!(positive(reply.flags) || reply.flags === 0)) break
-      return Object.freeze({kind, flags: reply.flags})
-    case 'cursor':
-      if (!positive(reply.row) || !positive(reply.column)) break
-      return Object.freeze({kind, row: reply.row, column: reply.column})
-    case 'colour':
-      if (!Array.isArray(reply.rgb) || reply.rgb.length !== 3 ||
-        ![...reply.rgb].every(c => typeof c === 'string' && /^[0-9a-f]{1,4}$/i.test(c))) break
-      return Object.freeze({kind, selector: reply.selector,
-        rgb: Object.freeze([reply.rgb[0], reply.rgb[1], reply.rgb[2]] as const)})
-    case 'image':
-      if (typeof reply.code !== 'string' || !(reply.result === 'ok' && reply.code === 'OK' ||
-        reply.result === 'error' && /^E[A-Z0-9_]+$/.test(reply.code))) break
-      return Object.freeze({kind, id: reply.id, result: reply.result, code: reply.code})
+    case 'attributes': {
+      const {codes} = reply
+      if (!Array.isArray(codes)) break
+      const values = [...codes]
+      if (!values.length || !values.every(n => positive(n) || n === 0)) break
+      return Object.freeze({kind, codes: Object.freeze(values)})
+    }
+    case 'mode': {
+      const {mode, status} = reply
+      if (!statuses.includes(status)) break
+      return Object.freeze({kind, mode, status})
+    }
+    case 'keyboard': {
+      const {flags} = reply
+      if (!(positive(flags) || flags === 0)) break
+      return Object.freeze({kind, flags})
+    }
+    case 'cursor': {
+      const {row, column} = reply
+      if (!positive(row) || !positive(column)) break
+      return Object.freeze({kind, row, column})
+    }
+    case 'colour': {
+      const {rgb, selector} = reply
+      if (!Array.isArray(rgb) || rgb.length !== 3) break
+      const values = [rgb[0], rgb[1], rgb[2]] as const
+      if (!values.every(c => typeof c === 'string' && /^[0-9a-f]{1,4}$/i.test(c))) break
+      return Object.freeze({kind, selector, rgb: Object.freeze(values)})
+    }
+    case 'image': {
+      const {code, id, result} = reply
+      if (typeof code !== 'string' || !(result === 'ok' && code === 'OK' ||
+        result === 'error' && /^E[A-Z0-9_]+$/.test(code))) break
+      return Object.freeze({kind, id, result, code})
+    }
   }
   throw new TypeError('Invalid terminal observation')
 }
@@ -81,12 +96,11 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
   let status: Status = 'attached'
   const readings = new Map<string, Reading>()
   const sizes = new Map<number, ReturnType<typeof copySizes>>()
-  type Interest = {query: Query; at: number; key: string; retire?: () => void}
+  type Interest = {query: Query; at: number; key: string; order?: number; retire?: () => void}
   const pending = new Set<Interest>()
 
-  function retireWhere(affected: (entry: Interest) => boolean, before?: Interest) {
+  function retireWhere(affected: (entry: Interest) => boolean) {
     for (const entry of [...pending]) {
-      if (entry === before) break
       if (!affected(entry)) continue
       pending.delete(entry)
       entry.retire?.()
@@ -109,6 +123,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
       : base
     const result = {...current, ...attachment,
       sizes: (at = 0) => grids.get(at) ?? copySizes([]),
+      readUnbound: (query: {kind: 'version'}, at = 0) => retained.get(slot(query, at)),
       read: (query: Query, at = 0) => retained.get(slot(query, at, at)) ?? retained.get(slot(query, at))}
     Object.defineProperty(result, 'input', {value: input, enumerable: false})
     return Object.freeze(result)
@@ -161,7 +176,8 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     const entry: Interest = {query: request, at, key: slot(request, at, responder)}
     pending.add(entry)
     try {
-      const outcome = await owner.subscribe(entry.query, options, subject, retire => {
+      const outcome = await owner.subscribe(entry.query, options, subject, (retire, order) => {
+        entry.order = order
         entry.retire = retire
         return pending.has(entry)
       }, responder)
@@ -169,7 +185,9 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
       if (applied) {
         remember(outcome.reply, 'probe', responder === undefined ? at : {responder}, outcome.timing)
         // [LAW:no-ambient-temporal-coupling] Host cleanup may finish a later exchange before this continuation.
-        retireWhere(earlier => earlier.key === entry.key, entry)
+        const order = entry.order
+        if (order !== undefined) retireWhere(earlier => earlier.key === entry.key &&
+          earlier.order !== undefined && earlier.order < order)
       }
       return Object.freeze({outcome, applied, snapshot: view()})
     } finally {
