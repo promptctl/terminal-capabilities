@@ -9,8 +9,12 @@ def live():
 
 
 class TmuxComparison(unittest.TestCase):
+    def test_original_and_repeat(self):
+        original = json.loads((ROOT/'evidence/E86.json').read_bytes())
+        self.assertEqual(list(grid(original)), list(grid(live())))
+
     def test_installed(self):
-        for file in ['E87.json', 'E87b.json']:
+        for file in ['E87.json', 'E87b.json', 'E87c.json']:
             sample = json.loads((ROOT/'evidence'/file).read_bytes())
             results = list(read(sample))
             self.assertEqual(len(results), 13)

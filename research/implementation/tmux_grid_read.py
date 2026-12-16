@@ -47,7 +47,10 @@ def spans(raw):
 def read(data):
     require(data['method'] == 'M02.3' and data['question'] == 'Q02.1' and 'failure' not in data, 'method')
     paths = ['implementation/tmux_grid.py', 'clients.py', 'foundations/transport/grid.mjs', 'display/package-lock.json']
-    require(data['instruments'] == {p: digest(ROOT/p) for p in paths}, 'instruments')
+    instruments = {p: digest(ROOT/p) for p in paths}
+    # [LAW:verifiable-goals] E86 predates moving the teardown registration before PID lookup (49746b2).
+    original = {**instruments, paths[0]: '7a93b3e8f72091539ab65e77f0b81d028069960a72b5dedbd9c5c84299735315'}
+    require(data['instruments'] in (instruments, original), 'instruments')
     require(data['version'] == 'tmux 3.8a' and data['binary'] == SERVER and data['frame'] == FRAME.hex(), 'build')
     require({r['description_sha256'] for r in data['rows']} ==
             {'9bf1d9f75886134b6a7d94d31ce14684fa2b3d8a9156debc9be85709d9f88b39'}, 'description changed')

@@ -477,4 +477,4 @@ All three reports retained the original advice and rejected an unrelated claim, 
 
 ## F87
 
-[Two four-way tmux runs](implementation/D2.2.md) kept the URI on exactly the intended label cells with effective hyperlinks for native output or an open passthrough gate for wrapped output. Blocking the envelope removed its label too. Only the native path rewrote the ID. [E87b](evidence/E87b.json) reproduced the four route choices and the narrower claims from the older build pairs. These observations support one visible client's initial presentation. They establish neither later repaint survival nor activation.
+[Two four-way tmux runs](implementation/D2.2.md) kept the URI on exactly the intended label cells with effective hyperlinks for native output or an open passthrough gate for wrapped output. Blocking the envelope removed its label too. Only the native path rewrote the ID. [E87c](evidence/E87c.json) reproduced the four route choices and the narrower claims from the older build pairs. These observations support one visible client's initial presentation. They establish neither later repaint survival nor activation.
