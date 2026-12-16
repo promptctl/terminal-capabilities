@@ -144,11 +144,10 @@ export function createCoordinator(host: ProbeHost) {
     // [LAW:effects-at-boundaries] The host calls begin immediately before committing bytes, after queueing.
     function begin() {
       if (!live(exchange) || exchange.sentAt !== undefined) return false
-      const sentAt = expire(exchange)
-      if (!live(exchange)) return false
       const current = host.inspect()
       const reason = obstacle(current, query)
       const ordered = current.history === 'ordered'
+      const sentAt = expire(exchange)
       if (reason) settle(exchange, {kind: 'skipped', reason})
       if (!live(exchange)) return false
       exchange.ordered = ordered

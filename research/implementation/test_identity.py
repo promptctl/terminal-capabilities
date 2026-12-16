@@ -5,7 +5,7 @@ from identity_read import ROOT, LINUX, read, vte
 
 
 def recorded():
-    return json.loads((ROOT/'evidence/E85.json').read_bytes())
+    return json.loads((ROOT/'evidence/E85d.json').read_bytes())
 
 
 class DisplayIdentity(unittest.TestCase):
@@ -22,14 +22,24 @@ class DisplayIdentity(unittest.TestCase):
         with self.assertRaises(ValueError):
             read(sample)
 
+    def test_broken_provenance_and_route(self):
+        sample = recorded()
+        sample['rows'][1]['result']['current']['advice']['action']['route'] = []
+        self.assertFalse(read(sample)['alacritty 0.11.0 (8dbaa0b)'])
+        sample['sha256'] = '0' * 64
+        with self.assertRaises(ValueError):
+            read(sample)
+
     def test_policy_disagreement_and_failed_control(self):
         for path, engine in LINUX.items():
             raw = json.loads((ROOT/path).read_bytes())
             enabled = raw['vte_policy']['runs'][1]
             uri = enabled['link_target_at_cell']
             enabled['link_target_at_cell'] += '/other'
+            enabled['link_targets_sampled'] = [enabled['link_target_at_cell']]
             self.assertFalse(vte(raw, ROOT/path, engine)[1])
             enabled['link_target_at_cell'] = uri
+            enabled['link_targets_sampled'] = [uri]
             enabled['allow_hyperlink_readback'] = False
             with self.assertRaises(ValueError):
                 vte(raw, ROOT/path, engine)

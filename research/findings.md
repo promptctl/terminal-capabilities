@@ -470,3 +470,7 @@ In [E83](evidence/E83.json) an [installed caller](implementation/D1.2.md) with p
 The installed 0.18.0 caller in [E84](evidence/E84.json) retained the single-line declaration that [E80](evidence/E80.json) discarded. Withdrawing it changed curly's fallback from single underline to plain while curly support stayed unknown. Withdrawing the [E81](evidence/E81.json) text claim rerouted the plain URL and stopped in-band progress and preview. With raw permission denied, withdrawing the added line support changed cooked input to unavailable. A separately constructed picker agreed.
 
 All three reports retained the original advice and rejected an unrelated claim, a stale generation and a past effect. Direct curly and raw success excluded the skipped alternatives. [M28.4](comparisons.md#q281--m284) tests attribution and caller decisions on supplied declarations. The [installed comparison](implementation/D1.3.md) makes no claim about displayed pixels or key delivery.
+
+## F86
+
+[The attributed identity comparison](implementation/D2.1.md) matched both signed executable observations to their Alacritty parser points and both direct XTVERSION frames to VTE 0.76.0 and 0.84.0. The enabled VTE widgets retained the URL and the disabled pair retained none. The [installed repeat](evidence/E85d.json) kept the URL visible in every case. The same VTE reply identified a parser beyond an unknown hop without justifying link delivery. A changed URI on an otherwise valid policy comparison challenges the inference. A failed setting readback withdraws that comparison.

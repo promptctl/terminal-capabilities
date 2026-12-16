@@ -211,3 +211,19 @@ test('retirement during the last host property read prevents committing a stale 
   assert.deepEqual(h.writes, [])
   h.clean()
 })
+
+test('a write expiring during inspection leaves no late response for the next display', async () => {
+  const h = fixture(false)
+  const session = createSession(target, h.coordinator)
+  const inspect = h.host.inspect
+  let calls = 0
+  h.host.inspect = () => {
+    if (++calls === 2) h.advance(5, false)
+    return inspect()
+  }
+  const {outcome} = await session.probe(version, {...direct, timeoutMs: 5})
+  assert.equal(outcome.kind, 'timeout')
+  assert.deepEqual(h.writes, [])
+  assert.deepEqual(h.coordinator.unresolved(), [])
+  h.clean()
+})

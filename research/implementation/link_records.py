@@ -19,16 +19,21 @@ def digest(path):
 
 
 # [LAW:single-enforcer] Bind each comparison to the inputs and instruments that produced it.
-def installed(record, question, method, caller, files):
+def installed(record, question, method, caller, files, version, study):
     require((record['question'], record['method']) == (question, method), 'registration')
-    require(record['node'].startswith('v26.') and re.fullmatch(r'0\.\d+\.\d+', record['package']) and
+    require(record['node'].startswith('v26.') and record['package'] == version and
             re.fullmatch('[0-9a-f]{64}', record['sha256']) and record['python'] and record['system'] and
             record['utc'].endswith('+00:00'), 'provenance')
+    receipt = (HERE/study).read_text()
+    require(any(line.startswith(f"Node {record['node']} passed") and
+                f"The {version} archive SHA-256 was `{record['sha256']}`" in line
+                for line in receipt.splitlines()), 'package receipt')
     require(record['recorder'] == digest(HERE/(caller+'.py')) and
             record['caller'] == digest(HERE/(caller+'.mjs')), 'instrument changed')
     require(same_json(record['exit'], 0) and not record['diagnostics'], 'caller exit')
-    require(record['controls'] == {p: digest(ROOT/p) for p in files}, 'input changed')
-    return [json.loads((ROOT/p).read_bytes()) for p in files]
+    raw = {p: (ROOT/p).read_bytes() for p in files}
+    require(record['controls'] == {p: sha256(b).hexdigest() for p, b in raw.items()}, 'input changed')
+    return [json.loads(b) for b in raw.values()]
 
 
 def vte(record, path, engine):
@@ -47,7 +52,13 @@ def vte(record, path, engine):
     targets = checks['vte-policy']['link_targets_by_setting']
     require(checks['vte-policy']['link_query_status_by_setting'] ==
             ['silent' if uri is None else 'observed' for uri in targets], 'query status')
-    return frame, targets == [None, policy['stimulus_target']]
+    for run, uri in zip(policy['runs'], targets, strict=True):
+        query = run['link_query']
+        require((query['columns_sampled'], query['rows_sampled'], query['reason']) == (8, 3, None),
+                'sampling window')
+        samples = run['link_targets_sampled']
+        require((samples[0] if samples else None) == uri, 'sample summary')
+    return frame, [r['link_targets_sampled'] for r in policy['runs']] == [[], [policy['stimulus_target']]]
 
 
 def alacritty(source, grids):
