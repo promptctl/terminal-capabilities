@@ -176,3 +176,12 @@ test('a changing option readback cannot mix active and withdrawn settings', () =
   assert.equal(result.withdrawn[0].id, id)
   assert.equal(result.support, 'unknown')
 })
+
+test('an extension keeps the same finding from registration through withdrawal', () => {
+  let reads = 0
+  const source = {...citation, get finding() { return reads++ ? 'F07' : citation.finding }}
+  const corrected = catalogue({rules: [rule], findings: [source]}, [citation.finding])
+  assert.equal(reads, 1)
+  assert.deepEqual(corrected.rulesFor('F07'), facts.rulesFor('F07'))
+  assert.deepEqual(corrected.lookup(rule, rule.feature).withdrawn, [{origin: 'caller', index: 0}])
+})

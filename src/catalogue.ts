@@ -42,7 +42,8 @@ function compile(rule: Rule, extensionIndex?: number) {
 
 // [LAW:single-enforcer] Caller rules resolve only through their own explicit finding register.
 function extensions({rules, findings}: Extension): Rule[] {
-  const byId = new Map(findings.map(c => [c.finding, c]))
+  const byId = new Map(findings.map(({finding, question, method, evidence}) =>
+    [finding, {finding, question, method, evidence}] as const))
   if (byId.size !== findings.length) throw new TypeError('Duplicate finding')
   return rules.map(({finding, ...rule}) => {
     const citation = byId.get(finding)
