@@ -28,22 +28,23 @@ function fidelity(input: Capture, depth: Depth) {
   const {facts, delivery, blocks, checkEnabled} = context(input, `colour.${depth}`)
   checkEnabled()
   const blocked = blocks.length > 0 || facts.support === 'unsupported' || facts.support === 'conflict'
-  return Object.freeze({depth, support: facts.support, delivery, blocked,
-    reasons: Object.freeze([...blocks, ...facts.reasons])})
+  const reasons = Object.freeze([...blocks, ...facts.reasons])
+  return {facts, encoding: Object.freeze({depth, support: facts.support, delivery, blocked, reasons})}
 }
 
-export function colourDecision(input: Capture, text: ReturnType<typeof textDecision>['advice']) {
+export function colourDecision(input: Capture, text: ReturnType<typeof textDecision>) {
   const {facts, blocks, delivery} = context(input, 'colour')
   const {requested, source, malformed, suppressed} = input.colour
   const inferred = profile(input)
-  const encodings = Object.freeze(depths.map(depth => fidelity(input, depth)))
+  const assessed = depths.map(depth => fidelity(input, depth))
+  const encodings = Object.freeze(assessed.map(item => item.encoding))
   // [LAW:single-enforcer] A hint can guide the first choice. Require positive evidence to substitute another encoding.
   const confirmed = encodings.find(e => !e.blocked && e.support === 'supported')
   const explicit = requested === 'basic' || requested === 'indexed' || requested === 'rgb'
   const preferred = explicit ? requested : confirmed?.depth ??
     (inferred === 'unknown' || inferred === 'none' ? 'basic' : inferred)
-  const choice = encodings.slice(depths.indexOf(preferred)).find(e =>
-    !e.blocked && (e.depth === preferred || e.support === 'supported'))
+  const eligible = (e: typeof encodings[number]) => !e.blocked && (e.depth === preferred || e.support === 'supported')
+  const choice = encodings.slice(depths.indexOf(preferred)).find(eligible)
   const support: Support = facts.support !== 'unknown' ? facts.support
     : inferred === 'none' ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
   const forced = requested !== 'never' && requested !== 'auto'
@@ -62,9 +63,11 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
     ...suppressed.map(s => reason('suppressed.' + s)),
     ...facts.reasons] as const)
   const action = blocks.length || !choice
-    ? Object.freeze({kind: 'fallback', text: text.action.kind === 'write' ? 'plain' : 'reroute', cause: lead.rule} as const)
+    ? Object.freeze({kind: 'fallback', text: text.advice.action.kind === 'write' ? 'plain' : 'reroute', cause: lead.rule} as const)
     : Object.freeze({kind: 'use', encoding: choice.depth, forced} as const)
-  return {facts, delivery, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, encodings, reasons, action})}
+  const related = assessed.map(({facts, encoding}) => ({facts, reasons: encoding.reasons, usable: eligible(encoding)}))
+  if (action.kind === 'fallback') related.push(text)
+  return {facts, delivery, related, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, encodings, reasons, action})}
 }
 
 type Independent = 'motion' | 'glyph'

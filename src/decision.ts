@@ -76,5 +76,5 @@ export function textDecision(input: WriterFacts, isolation?: Reason<string>) {
   const advice = (support === 'supported' || support === 'unknown') && !blocks.length
     ? Object.freeze({...base, support, action: Object.freeze({kind: 'write'} as const)})
     : Object.freeze({...base, support, action: Object.freeze({kind: 'reroute', cause: reasons[0].rule} as const)})
-  return {facts, delivery, advice}
+  return {facts, delivery, advice, reasons, usable: advice.action.kind === 'write'}
 }

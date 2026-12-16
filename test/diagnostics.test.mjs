@@ -133,3 +133,71 @@ test('diagnostic serialization emits only known fields, never raw labels, event 
   for (const secret of secrets) assert.ok(!serialized.includes(secret))
   assert.equal(network.mock.callCount(), 0)
 })
+
+test('E80 • the enabling observation stays visible on both sides of a fallback correction', () => {
+  const {target} = record('evidence/E80.json').rows[0]
+  const op = 'underline.curly'
+  const first = snapshot(target)
+  const claim = target.observations[1]
+  const before = first.explain(op)
+  assert.equal(before.observedSupport, 'unknown')
+  assert.deepEqual(before.discarded, [0, 2])
+  assert.deepEqual(before.before, [1])
+  assert.equal(before.advice.action.text, claim.operation)
+  const revised = first.correctFor(op, 1, {...claim, value: false})
+  const after = revised.explain(op)
+  assert.equal(after.advice.action.text, 'plain')
+  assert.equal(after.advice, revised.check(op))
+  assert.equal(after.original, before.advice)
+  assert.equal(after.corrections[0].previous.value, true)
+  assert.equal(after.corrections[0].replacement.value, false)
+  const single = after.related.find(item => item.operation === claim.operation)
+  assert.equal(single.usable, false)
+  assert.deepEqual(single.reasons[0].evidence, [1])
+  assert.deepEqual(first.explain(op), before)
+  assert.throws(() => { single.before[0] = 0 }, TypeError)
+  assert.doesNotMatch(JSON.stringify([before, after]), /private-/)
+  assert.throws(() => first.correctFor(op, 0, target.observations[0]), /applicable/)
+  const restored = revised.correctFor(op, 1, claim).explain(op)
+  assert.equal(restored.corrections.length, 2)
+  assert.equal(restored.original, before.advice)
+  assert.equal(restored.advice.action.text, 'underline.single')
+})
+
+test('skipped alternatives are unrelated even when the separate decision succeeded', () => {
+  const curly = 'underline.curly'
+  const text = {...support, operation: 'text'}
+  const single = {...support, operation: 'underline.single'}
+  const view = snapshot({...widget, depth: 'rgb', observations: [text, single, {...support, operation: curly}]})
+  assert.deepEqual(view.explain(curly).before, [0, 2])
+  assert.throws(() => view.correctFor(curly, 1, single), /applicable/)
+  assert.throws(() => view.correctFor('underline.reset', 0, text), /applicable/)
+  assert.throws(() => view.correctFor('colour', 0, text), /applicable/)
+  const blocked = view.correctFor(curly, 0, {...text, value: false})
+  assert.equal(blocked.check(curly).action.text, 'reroute')
+  assert.throws(() => blocked.correctFor(curly, 1, single), /applicable/)
+  const fallback = snapshot({...widget, preferences: {colour: 'never'}, depth: 'none', observations: [text]})
+  assert.equal(fallback.correctFor('colour', 0, {...text, value: false}).check('colour').action.text, 'reroute')
+})
+
+test('a rejected raw request includes line access only while considering a cooked callback', () => {
+  const op = 'input.raw'
+  const raw = {...support, operation: op}
+  const line = {...support, operation: 'input.line'}
+  const grant = {...line, kind: 'permission', value: 'allow'}
+  const effect = {...line, kind: 'effect', when: 'after', value: 'succeeded'}
+  const observations = [raw, line, grant, effect, {...line, scope: {...scope, generation: 2}}]
+  const view = snapshot({...widget, observations})
+  assert.equal(view.check(op).action.text, 'cooked')
+  assert.deepEqual(view.explain(op).after, [3])
+  assert.deepEqual(view.explain(op).discarded, [4])
+  for (const index of [3, 4]) assert.throws(() => view.correctFor(op, index, line), /applicable/)
+  const denied = view.correctFor(op, 2, {...grant, value: 'deny'})
+  assert.equal(denied.check(op).action.text, 'unavailable')
+  assert.throws(() => denied.correctFor(op, 2, grant), /denied/)
+  assert.throws(() => view.correctFor(op, 1, raw), /preserve/)
+  const available = snapshot({...widget, observations: [...observations, {...grant, operation: op}]})
+  assert.equal(available.check(op).action.kind, 'use')
+  assert.deepEqual(available.explain(op).related, [])
+  assert.throws(() => available.correctFor(op, 1, line), /applicable/)
+})

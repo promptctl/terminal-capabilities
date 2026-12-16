@@ -104,6 +104,12 @@ async function load(guarded) {
         planMode(installed, 2004).action.cause !== 'mode.set') throw Error('Grid or inherited state')
     live.close()
     const scope = {target: 'widget', recipient: 'display', generation: 0}
+    const label = {scope, operation: 'text', kind: 'support', value: true, when: 'before', source: 'widget'}
+    const url = snapshot({scope, output: panel.output, observations: [label]})
+    const updated = url.correctFor('hyperlink', 0, {...label, value: false})
+    if (url.check('hyperlink').action.text !== 'plain-url' || updated.check('hyperlink').action.text !== 'reroute') {
+      throw Error('Lost text correction')
+    }
     const result = check('hyperlink', {output: {kind: 'browser'}, scope, observations: [
       {scope, operation: 'hyperlink', when: 'before', source: 'widget', kind: 'support', value: true}
     ]})

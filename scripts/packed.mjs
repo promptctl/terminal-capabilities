@@ -44,6 +44,7 @@ try {
   const instruments = new Map([['--writers', ['writer.mjs', 'writers.py']], ['--pipes', ['pipe.mjs', 'pipe.py']],
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
+    ['--corrections', ['corrections.mjs', 'corrections.py']],
     ['--input', ['input.mjs', 'input.py']],
     ['--diagnostics', ['diagnostics.mjs', 'diagnostics.py']],
     ['--command', ['adopt-cli.mjs', 'adopt_cli.py']], ['--adopters', ['adopters.mjs', 'adopters.py']]])

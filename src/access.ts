@@ -39,5 +39,7 @@ export function keyboardDecisions(input: Capture) {
   const action = choice.kind === 'use' ? choice : line.advice.action.kind === 'use'
     ? Object.freeze({kind: 'fallback', text: 'cooked', binding: line.advice.action.binding, cause: choice.cause} as const)
     : Object.freeze({kind: 'fallback', text: 'unavailable', cause: choice.cause} as const)
-  return {'input.line': line, 'input.raw': {...raw, advice: Object.freeze({...raw.advice, action})}}
+  const related = choice.kind === 'use' ? [] : [{facts: line.facts, reasons: line.advice.reasons,
+    usable: line.advice.action.kind === 'use'}]
+  return {'input.line': line, 'input.raw': {...raw, related, advice: Object.freeze({...raw.advice, action})}}
 }
