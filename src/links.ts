@@ -22,22 +22,42 @@ export type LinkAdvice = Readonly<{
   | {support: 'conflict' | 'unsupported'; action: Fallback}
 )>
 
-// [LAW:effects-at-boundaries] A caller declaration supersedes inherited process hints.
-function identity(input: Capture): Build | undefined {
-  if (input.build) return input.build
+export type DisplayIdentity = Readonly<{
+  source: 'probe' | 'declared' | 'injected'
+  at: number
+  identity: string
+}>
+
+// [LAW:parse-dont-validate] E28b/e contain executable output. Only E23 supplies a wire spelling.
+function identify({source, identity}: DisplayIdentity): Build | undefined {
+  const vte = /^VTE\(([1-9]\d{2,5})\)$/.exec(identity)
+  if (vte) return {product: 'vte', version: vte[1]!}
+  if (source === 'declared') {
+    if (identity === 'alacritty 0.10.1 (2844606)') return {product: 'alacritty', version: '0.10.1'}
+    if (identity === 'alacritty 0.11.0 (8dbaa0b)') return {product: 'alacritty', version: '0.11.0'}
+  }
+  return undefined
+}
+
+// [LAW:one-source-of-truth] An unmatched display identity also displaces a weaker environment hint.
+function identity(input: Capture, display?: DisplayIdentity) {
+  if (input.build) return {build: input.build, source: 'declared'} as const
+  if (display) return {build: identify(display), source: display.source, at: display.at} as const
   const {TERM_PROGRAM: name, TERM_PROGRAM_VERSION: version} = input.env
   if (name?.toLowerCase() === 'alacritty') {
-    return version ? {product: 'alacritty', version} : {product: 'alacritty'}
+    const build: Build = version ? {product: 'alacritty', version} : {product: 'alacritty'}
+    return {build, source: 'environment-hint'} as const
   }
   return undefined
 }
 
 export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>,
-  text: ReturnType<typeof textDecision>) {
+  text: ReturnType<typeof textDecision>, observed?: DisplayIdentity) {
   const plain = text.advice
   const {facts, active, blocks, delivery} = context(input, 'hyperlink')
-  const build = identity(input)
-  const parser = build && rules.lookup(build, 'osc8.parser')
+  const selected = identity(input, observed)
+  const parser = selected?.build && {...rules.lookup(selected.build, 'osc8.parser'),
+    source: selected.source, ...('at' in selected && {at: selected.at})}
   const support: Support = facts.support === 'unknown' ? parser?.inferred ?? 'unknown' : facts.support
   const preferences = active.filter(x => x.kind === 'preference')
   // [LAW:single-enforcer] Explicit intent can cross uncertainty, never denial or a shared sink.
@@ -56,8 +76,8 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   if (plain.action.kind === 'reroute' && !blocks.length) blocks.push(plain.reasons[0])
   const lead = blocks[0] ?? reason(forced ? 'links.forced' : 'links.available')
   const reasons: Reasons<string> = Object.freeze([lead, ...blocks.slice(1), ...facts.reasons,
-    ...(parser ? [reason(input.build ? 'identity.declared' : 'identity.environment-hint'),
-      reason('parser.' + parser.inferred)] : []),
+    ...(selected ? [reason('identity.' + selected.source),
+      reason(parser ? 'parser.' + parser.inferred : 'identity.unrecognized')] : []),
     ...(forced && delivery.outcome === 'unknown' ? [reason('path.unknown')] : []),
     ...(input.activation === 'unsafe' ? [] : [reason('activation.' + input.activation)])] as const)
   const base = {operation: 'hyperlink', preference, reasons} as const

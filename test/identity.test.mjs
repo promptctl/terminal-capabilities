@@ -1,0 +1,99 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {catalogue, createSession, parseReply} from 'terminal-capabilities'
+import {record} from './records.mjs'
+import {fixture} from './probe-host.mjs'
+
+const version = {kind: 'version'}
+const target = {output: {kind: 'tty'}}
+const positive = {...version, identity: 'alacritty 0.11.0 (8dbaa0b)'}
+const hinted = {...target, env: {TERM_PROGRAM: 'alacritty', TERM_PROGRAM_VERSION: '0.11.0'}}
+const direct = {responder: 0}
+const link = 'hyperlink'
+const frame = release => Buffer.from(record('foundations/linux/evidence/ubuntu-' + release + '/E23.json')
+  .runs.find(r => r.case === 'gnome-terminal-direct').probe.queries.terminal_version.response_hex, 'hex')
+
+test('ordered XTVERSION refines the display alone and retires with the attachment', async () => {
+  for (const [release, engine] of [['24.04', '0.76.0'], ['26.04', '0.84.0']]) {
+    const h = fixture(true)
+    const session = createSession(target, h.coordinator)
+    const first = session.snapshot()
+    const pending = session.probe(version, direct)
+    h.send(frame(release))
+    const {snapshot: next, applied} = await pending
+    assert.equal(applied, true)
+    const trace = next.explain(link)
+    assert.equal(trace.parser.version, engine)
+    assert.equal(trace.parser.source, 'probe')
+    assert.equal(trace.parser.at, 0)
+    assert.equal(trace.advice.action.text, 'include-url')
+    assert.equal(first.check(link).support, 'unknown')
+    session.attach(target)
+    assert.equal(session.snapshot().check(link).support, 'unknown')
+    assert.equal(next.check(link).support, 'supported')
+    session.close()
+  }
+})
+
+test('a writer slot, a pane and an uncertain endpoint leave passive evidence alone', async () => {
+  const h = fixture(true)
+  const session = createSession(target, h.coordinator)
+  const first = session.snapshot().explain(link)
+  const pending = session.probe(version)
+  const bytes = frame('24.04')
+  h.send(bytes)
+  assert.deepEqual((await pending).snapshot.explain(link), first)
+  const reply = parseReply(bytes)
+  session.inject(reply, 0)
+  assert.deepEqual(session.snapshot().explain(link), first)
+  for (const end of ['display', 'unknown']) {
+    session.attach({...target, path: {hops: [{kind: 'unknown'}], end}})
+    session.inject(reply, direct)
+    assert.equal(session.snapshot().check(link).support, 'unknown')
+    session.inject(reply, {responder: 1})
+    const {support, action} = session.snapshot().check(link)
+    assert.equal(support, end === 'display' ? 'supported' : 'unknown')
+    assert.equal(action.text, 'plain-url')
+  }
+})
+
+test('bad identities displace inherited guesses and stay private, executable forms need a host', () => {
+  const session = createSession(hinted)
+  assert.equal(session.snapshot().check(link).support, 'supported')
+  for (const identity of ['alacritty 0.11.0 (8dbaa0c)', 'VTE(7600)private', 'VTE(07600)', 'VTE(7601)']) {
+    session.declare({...version, identity}, direct)
+    const report = session.snapshot().explain(link)
+    assert.equal(report.advice.support, 'unknown')
+    assert.ok(!JSON.stringify(report).includes(identity))
+  }
+  session.inject(positive, direct)
+  assert.equal(session.snapshot().check(link).support, 'unknown')
+  session.attach({...hinted, build: {product: 'alacritty', variant: 'fork', version: '0.11.0'}})
+  session.declare(positive, direct)
+  assert.equal(session.snapshot().check(link).support, 'unknown')
+})
+
+test('a corrected denial exposes the initial parser evidence without reacquiring the host', () => {
+  const scope = {target: 'w', recipient: 'd', generation: 1}
+  const denial = {scope, source: 'host', operation: link, kind: 'support', value: false, when: 'before'}
+  let reads = 0
+  const session = createSession({scope, output: {get isTTY() { reads++; return true }}, observations: [denial]})
+  session.declare(positive, direct)
+  const before = session.snapshot()
+  assert.equal(before.explain(link).parser.disposition, 'superseded')
+  const fixed = before.correctFor(link, 0, {...denial, value: true}).explain(link)
+  assert.equal(fixed.original, before.check(link))
+  assert.equal(fixed.parser.disposition, 'corroborated')
+  assert.equal(reads, 1)
+})
+
+test('a withdrawn rule stays withdrawn across suspend, resume and reattachment', () => {
+  const session = createSession(hinted, undefined, catalogue(undefined, ['F07']))
+  session.declare(positive, direct)
+  for (const change of [session.suspend, session.resume, () => session.attach(hinted)]) {
+    assert.equal(session.snapshot().check(link).support, 'unknown')
+    change()
+    assert.equal(session.snapshot().read(version), undefined)
+  }
+  assert.equal(session.snapshot().check(link).support, 'unknown')
+})

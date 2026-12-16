@@ -44,6 +44,11 @@ export function published(): Rule[] {
     add('alacritty', version, 'osc8.parser', parser, tags)
     add('alacritty', version, 'osc8.cells', parser, cells, {binary, profile: 'M07.3'})
   }
+  // [LAW:domain-language] Both E23 widgets exposed the URI with policy enabled. No activation claim.
+  for (const version of ['0.76.0', '0.84.0']) {
+    add('vte', version, 'osc8.parser', true,
+      {question: 'Q07.1', method: 'M07.5', finding: 'F86', evidence: 'E85'})
+  }
   add('tmux', '3.2a', 'passthrough.option', false, tags)
   add('tmux', '3.3', 'passthrough.option', true, tags)
   add('tmux', '3.3a', 'hyperlinks.registered', false, tags)

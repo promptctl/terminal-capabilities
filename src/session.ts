@@ -1,5 +1,6 @@
 import type {Target} from './evidence.js'
-import {snapshot, releaseInput, type Snapshot} from './snapshot.js'
+import {catalogue} from './catalogue.js'
+import {snapshot, withIdentity, releaseInput, type Snapshot} from './snapshot.js'
 import {statuses, copyCapability, copyWindow, replyKey, type Reply, type Query} from './replies.js'
 import {copySizes, type GeometrySample} from './geometry.js'
 import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
@@ -33,9 +34,11 @@ function copy(reply: Reply): Reply {
       if (saved) return saved
       break
     }
-    case 'version':
-      if (typeof reply.identity !== 'string' || !reply.identity) break
-      return Object.freeze({kind: reply.kind, identity: reply.identity})
+    case 'version': {
+      const {identity} = reply
+      if (typeof identity !== 'string' || !identity) break
+      return Object.freeze({kind: 'version', identity})
+    }
     case 'attributes':
       if (!Array.isArray(reply.codes) || !reply.codes.length || ![...reply.codes].every(n => positive(n) || n === 0)) break
       return Object.freeze({kind: reply.kind, codes: Object.freeze([...reply.codes])})
@@ -65,8 +68,10 @@ function slot(query: Query, at: number) {
   return at + ':' + replyKey(query)
 }
 
-export function createSession(target: Target, owner?: InputOwner) {
-  let base = snapshot(target)
+type Position = number | Readonly<{responder: number}>
+
+export function createSession(target: Target, owner?: InputOwner, rules = catalogue()) {
+  let base = snapshot(target, rules)
   let generation = base.input.scope?.generation ?? 0
   // [LAW:domain-language] Sharing an input stream does not identify a common recipient.
   let subject = base.input.scope ?? Symbol()
@@ -87,7 +92,15 @@ export function createSession(target: Target, owner?: InputOwner) {
   function view(): SessionSnapshot {
     const retained = new Map(readings)
     const grids = new Map(sizes)
-    const result = {...base, generation, status,
+    // [LAW:domain-language] A writer slot and an ordered reply alone cannot identify the display.
+    const {path} = base.input
+    const end = path === 'direct' ? 0 : typeof path === 'object' && 'hops' in path && path.end === 'display'
+      ? path.hops.length : undefined
+    const version = end === undefined ? undefined : retained.get(slot({kind: 'version'}, end))
+    const current = version?.reply.kind === 'version' && version.responder !== undefined
+      ? withIdentity(base.input, rules, {at: version.at, source: version.source, identity: version.reply.identity})
+      : base
+    const result = {...current, generation, status,
       sizes: (at = 0) => grids.get(at) ?? copySizes([]),
       read: (query: Query, at = 0) => retained.get(slot(query, at))}
     Object.defineProperty(result, 'input', {value: base.input, enumerable: false})
@@ -103,8 +116,10 @@ export function createSession(target: Target, owner?: InputOwner) {
   }
 
   function remember(reply: Reply, source: Source, at: number, timing?: ReplyTiming, responder?: number) {
-    checkHop(at)
+    const initial = base
     const saved = copy(reply)
+    if (initial !== base) throw new Error('Session changed during observation')
+    checkHop(at)
     const key = slot(saved, at)
     // [LAW:no-ambient-temporal-coupling] Commit before invoking cleanup that can change the attachment.
     readings.set(key, Object.freeze({at, generation, source, reply: saved, ...(timing && {timing}),
@@ -168,7 +183,7 @@ export function createSession(target: Target, owner?: InputOwner) {
     status = next
     readings.clear()
     sizes.clear()
-    base = next === 'suspended' ? releaseInput(base) : snapshot({output: {}, inputs: []})
+    base = next === 'suspended' ? releaseInput(base, rules) : snapshot({output: {}, inputs: []}, rules)
     retireWhere(() => true)
   }
 
@@ -176,7 +191,7 @@ export function createSession(target: Target, owner?: InputOwner) {
   function attach(next: Target) {
     if (status === 'closed') throw new Error('Session is closed')
     const previous = base
-    const fresh = snapshot(next)
+    const fresh = snapshot(next, rules)
     // [LAW:no-ambient-temporal-coupling] A host getter can release or replace the attachment during capture.
     if (base !== previous) throw new Error('Session changed during attachment')
     const nextGeneration = fresh.input.scope?.generation ?? generation + 1
@@ -189,9 +204,14 @@ export function createSession(target: Target, owner?: InputOwner) {
     status = 'attached'
     retireWhere(() => true)
   }
+  function save(source: 'declared' | 'injected', reply: Reply, position: Position) {
+    if (typeof position === 'number') return remember(reply, source, position)
+    const {responder} = position
+    remember(reply, source, responder, undefined, responder)
+  }
   return Object.freeze({snapshot: view, probe, invalidate, resize, attach,
-    declare(reply: Reply, at = 0) { remember(reply, 'declared', at) },
-    inject(reply: Reply, at = 0) { remember(reply, 'injected', at) },
+    declare(reply: Reply, position: Position = 0) { save('declared', reply, position) },
+    inject(reply: Reply, position: Position = 0) { save('injected', reply, position) },
     suspend() { if (status === 'attached') leave('suspended') },
     resume() { if (status === 'suspended') status = 'attached' },
     detach() { leave('detached') }, close() { leave('closed') }})
