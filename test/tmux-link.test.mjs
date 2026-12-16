@@ -104,6 +104,7 @@ test('a size-constrained wrapper needs a measured payload and a hidden pane cann
   const limited = target(measured[1])
   limited.path.hops[0].limit = 0
   assert.equal(snapshot(limited).explain(link).delivery.outcome, 'unknown')
+  assert.equal(snapshot({...limited, links: 'always'}).check(link).action.cause, 'path.payload-size')
   const hidden = target({...measured[2], visible: false})
   assert.equal(snapshot(hidden).explain('text').delivery.outcome, 'unknown')
 })

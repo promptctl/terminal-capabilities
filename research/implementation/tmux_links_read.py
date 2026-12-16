@@ -67,8 +67,13 @@ def read(record):
         action = (dict(kind='use', encoding='osc8', text='include-url',
                        route=[dict(kind=route, at=0), dict(kind='native', at=1)]) if expected == 'delivered'
                   else dict(kind='fallback', text='plain-url', cause='path.'+expected))
+        parser = result['parser']
+        step = delivery['steps'][0]
+        kind = route if expected == 'delivered' else expected
         yield (client['version'], route, valid and correct and plan['route'] == route and
-               result['parser']['disposition'] == 'applied' and result['parser']['at'] == 1 and
+               parser['disposition'] == 'applied' and parser['at'] == 1 and parser['inferred'] == 'supported' and
+               (parser['source'], parser['product'], parser['version']) == ('declared', 'alacritty', '0.11.0') and
+               step['at'] == 0 and step['kind'] == kind and step['source'] == 'tmux' and
                delivery['outcome'] == expected and same_json(delivery['steps'][0]['tmux'], plan) and
                advice['support'] == 'supported' and same_json(advice['action'], action))
 

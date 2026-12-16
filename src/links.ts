@@ -80,6 +80,9 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   const parser = selected?.build && {...rules.lookup(selected.build, 'osc8.parser'),
     source: selected.source, ...('at' in selected && {at: selected.at})}
   const {facts, blocks, preference, support, delivery, forced} = linkPolicy(input, rules, parser?.inferred ?? 'unknown')
+  // [LAW:composability] A preference cannot construct a missing envelope or establish its size.
+  const unresolved = delivery.steps.find(step => step.needs)?.needs
+  if (unresolved) blocks.push(reason('path.' + unresolved))
   if (!forced) {
     if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
     if (support === 'unknown') blocks.push(reason('links.unknown'))

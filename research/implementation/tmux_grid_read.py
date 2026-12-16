@@ -12,7 +12,36 @@ SERVER = '39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0'
 LABEL = b'[\x1b]8;id=sample;https://synthetic.invalid/id\x1b\\there\x1b]8;;\x1b\\]END'
 FRAME = (b'\x1b[1;1H'+LABEL+b'\x1b[5;1HREADY\x1bPtmux;'+
          (b'\x1b[3;1H'+LABEL).replace(b'\x1b', b'\x1b\x1b')+b'\x1b\\\x1b[7;1HFINISH')
-LINK = re.compile(rb'\[\x1b\]8;id=([^;\x1b]+);([^\x1b]+)\x1b\\there\x1b\]8;;\x1b\\\]END')
+# The collector paints only at column one. Reject cursor motions outside this fixture.
+TOKEN = re.compile(rb'\x1b\]8;([^;\x1b]*);([^\x1b]*)\x1b\\|\x1b\[(\d+);1H|'
+                   rb'\x1b\[\?[\d;]+[hl]|\x1b\[1;24r|\x1b\[m|\x1b\(B|([ -~])')
+
+
+def spans(raw):
+    '''Derive OSC scope, independently of the widget and the expected label boundaries.'''
+    line, offset, target = 0, 0, None
+    text, links, ids = {}, {}, []
+    while offset < len(raw):
+        match = TOKEN.match(raw, offset)
+        require(match is not None, 'unexpected operation')
+        params, uri, position, char = match.groups()
+        if position is not None:
+            line = int(position)-1
+        elif uri is not None:
+            target = uri.decode() if uri else None
+            if target:
+                ids.extend(token[3:] for token in params.decode().split(':') if token.startswith('id='))
+        elif char:
+            text[line] = text.get(line, b'')+char
+            links.setdefault(line, []).append(target)
+        offset = match.end()
+    require(text.pop(4, None) == b'READY' and text.pop(6, None) == b'FINISH', 'plain controls')
+    require(set(text) <= {0, 2} and all(label in (b'[there]END', b'[]END') for label in text.values()),
+            'broken adjacent label')
+    painted = {i: links[i][:7] for i in text if text[i] == b'[there]END'}
+    exact = (target is None and len(painted) == len(text) and
+             all(uri is None for i, cells in links.items() for uri in cells[7 if i in painted else 0:]))
+    return painted, ids, exact
 
 
 def read(data):
@@ -53,28 +82,10 @@ def read(data):
             require(labels[index]['col'] == 0 and len(cells) == 7, 'cell window')
             targets.append('plain' if cells == [None]*7 else
                            'linked' if cells == [None]+[URI]*5+[None] else 'different')
-        # [LAW:verifiable-goals] A partial control label cannot count as an absent envelope.
-        visible = re.sub(rb'\x1b(?:\[[?;0-9]*[a-zA-Z]|\(B|\]8;[^\x1b]*\x1b\\)', b'', raw)
-        require(re.fullmatch(rb'(?:\[(?:there)?\]END){0,2}READYFINISH', visible), 'broken adjacent label')
-        # The pane's native repaint and direct envelope may arrive in reverse order.
-        positioned = re.split(rb'\x1b\[(\d+);1H', raw)
-        chunks = [(0, positioned[0])] + [(int(row)-1, part)
-                   for row, part in zip(positioned[1::2], positioned[2::2], strict=True)]
-        painted = {}
-        for row_number, part in chunks:
-            if b']END' not in part:
-                continue
-            require(row_number not in painted, 'duplicate paint')
-            if re.sub(rb'\x1b\]8;[^\x1b]*\x1b\\', b'', part).startswith(b'[]END'):
-                continue
-            match = LINK.match(part)
-            require(match or part.startswith(b'[there]END'), 'unreadable label')
-            painted[row_number] = [None]+[match.group(2).decode() if match else None]*5+[None]
+        painted, ids, exact = spans(raw)
         require(painted == {n: label['links'] for n, label in labels.items()}, 'byte and cell disagreement')
-        encoded = LINK.findall(raw)
-        yield dict(native=targets[0], wrapped=targets[1], ids=[s.decode() for s, _ in encoded],
-                   exact_bytes=all(uri.decode() == URI for _, uri in encoded) and
-                   len(encoded) == targets.count('linked') and raw.count(b']END') == len(labels))
+        yield dict(native=targets[0], wrapped=targets[1], ids=ids,
+                   exact_bytes=exact and 'different' not in targets)
 
 
 if __name__ == '__main__':

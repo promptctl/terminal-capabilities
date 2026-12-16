@@ -119,6 +119,7 @@ class ReportTest(unittest.TestCase):
         self.assertIn('E82/M28.2, E82b/M28.2 → Q28.1 → F83', output)
         self.assertIn('E83/M28.3 → Q28.1 → F84', output)
         self.assertIn('E84/M28.4 → Q28.1 → F85', output)
+        self.assertIn('E86b/M02.3, E87/M02.3, E87b/M02.3 → Q02.1 → F87', output)
         self.assertIn('E85c/M07.5b, E85d/M07.5b, E85e/M07.5b, E85f/M07.5b → Q07.1 → F86', output)
         self.assertIn('Control E78/M06.5 · E81/M28.1 → Q28.1 → F82', output)
         self.assertIn('E35a/M10.1, E35b/M10.1 → Q10.1 → F40', output)

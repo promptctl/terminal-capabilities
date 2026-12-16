@@ -45,6 +45,15 @@ class TmuxComparison(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(grid(data))
 
+    def test_a_linked_bracket_is_counterevidence(self):
+        data = live()
+        row = data['rows'][2]
+        uri = b'https://synthetic.invalid/id'
+        raw = bytes.fromhex(row['observed']['hex'])
+        row['observed']['hex'] = raw.replace(b'[\x1b]', b'\x1b]').replace(b'\\there', b'\\[there').hex()
+        row['parser']['grid']['labels'][0]['links'][0] = uri.decode()
+        self.assertEqual(list(grid(data))[2]['native'], 'different')
+
     def test_missing_label_with_intact_controls(self):
         data = live()
         row = data['rows'][1]

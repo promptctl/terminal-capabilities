@@ -474,3 +474,7 @@ All three reports retained the original advice and rejected an unrelated claim, 
 ## F86
 
 [The attributed identity comparison](implementation/D2.1.md) matched both signed executable observations to their Alacritty parser points and both direct XTVERSION frames to VTE 0.76.0 and 0.84.0. The enabled VTE widgets retained the URL and the disabled pair retained none. The [installed repeat](evidence/E85f.json) kept the URL visible in every case. The same VTE reply identified a parser beyond an unknown hop without justifying link delivery. A changed URI on an otherwise valid policy comparison challenges the inference. A failed setting readback withdraws that comparison.
+
+## F87
+
+[Two four-way tmux runs](implementation/D2.2.md) kept the URI on exactly the intended label cells with effective hyperlinks for native output or an open passthrough gate for wrapped output. Blocking the envelope removed its label too. Only the native path rewrote the ID. [E87b](evidence/E87b.json) reproduced the four route choices and the narrower claims from the older build pairs. These observations support one visible client's initial presentation. They establish neither later repaint survival nor activation.
