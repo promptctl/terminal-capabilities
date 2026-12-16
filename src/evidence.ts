@@ -115,6 +115,11 @@ function pathOf(path: Target['path'], env: Environment, vocabulary: readonly Ope
 
 // [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
 export function capture(target: Target) {
+  return captureTarget(target, target.resolveColour)
+}
+
+// [LAW:effects-at-boundaries] Plain writer selection has no colour policy to resolve.
+export function captureTarget(target: Target, resolveColour: Resolver | undefined) {
   const {output, env, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
   const {kind, isTTY} = output
   const {depth, motion = 'auto', glyph = 'auto'} = target
@@ -138,7 +143,7 @@ export function capture(target: Target) {
     }
   }
   const environment: Environment = Object.freeze(selected)
-  const colour = preferences(environment, target.colour, target.resolveColour)
+  const colour = preferences(environment, target.colour, resolveColour)
   const transforms: Formatter = {}
   const vocabulary = operations()
   for (const op of vocabulary) {

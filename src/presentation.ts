@@ -1,4 +1,4 @@
-import {context, display} from './decision.js'
+import {context, display, type textDecision} from './decision.js'
 import {reason, type Capture, type Reasons, type Support} from './evidence.js'
 import type {Depth} from './preferences.js'
 import {terminfoDepth} from './terminfo.js'
@@ -33,7 +33,7 @@ function fidelity(input: Capture, depth: Depth) {
     reasons: Object.freeze([...blocks, ...facts.reasons])})
 }
 
-export function colourDecision(input: Capture) {
+export function colourDecision(input: Capture, text: ReturnType<typeof textDecision>['advice']) {
   const {facts, blocks, delivery} = context(input, 'colour')
   const {requested, source, malformed, suppressed} = input.colour
   const inferred = profile(input)
@@ -63,7 +63,7 @@ export function colourDecision(input: Capture) {
     ...suppressed.map(s => reason('suppressed.' + s)),
     ...facts.reasons] as const)
   const action = blocks.length || !choice
-    ? Object.freeze({kind: 'fallback', text: 'plain', cause: lead.rule} as const)
+    ? Object.freeze({kind: 'fallback', text: text.action.kind === 'write' ? 'plain' : 'reroute', cause: lead.rule} as const)
     : Object.freeze({kind: 'use', encoding: choice.depth, forced} as const)
   return {facts, delivery, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, encodings, reasons, action})}
 }

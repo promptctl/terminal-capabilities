@@ -12,7 +12,7 @@ function decisions(input: Capture, rules: Catalogue) {
   const text = textDecision(input)
   const result = {
     text, hyperlink: linkDecision(input, rules, text.advice),
-    colour: colourDecision(input),
+    colour: colourDecision(input, text.advice),
     motion: independent(input, 'motion'),
     glyph: independent(input, 'glyph'),
     'input.raw': independent(input, 'input.raw')

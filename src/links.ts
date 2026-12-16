@@ -52,7 +52,7 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
     if (support === 'unknown') blocks.push(reason('links.unknown'))
   }
   // [LAW:composability] Even OSC 8 requires a printable label.
-  if (plain.action.kind === 'reroute') blocks.push(plain.reasons[0])
+  if (plain.action.kind === 'reroute' && !blocks.length) blocks.push(plain.reasons[0])
   const lead = blocks[0] ?? reason(forced ? 'links.forced' : 'links.available')
   const reasons: Reasons<string> = Object.freeze([lead, ...blocks.slice(1), ...facts.reasons,
     ...(parser ? [reason(input.build ? 'identity.declared' : 'identity.environment-hint'),

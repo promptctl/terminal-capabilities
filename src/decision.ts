@@ -52,14 +52,21 @@ export function effect(input: Capture, operation: Operation, options: {block?: s
 
 // [LAW:single-enforcer] F82. Plain text needs no feature advertisement. A known refusal still applies.
 export function textDecision(input: Capture, isolation?: Reason<string>) {
-  const {facts, delivery, active, blocks} = context(input, 'text')
-  if (isolation) blocks.push(isolation)
-  if (active.some(item => item.kind === 'state' && item.value === 'disabled' ||
-      item.kind === 'preference' && item.value === 'never')) blocks.push(reason('operation.disabled'))
+  const {facts, delivery, blocks} = context(input, 'text')
+  if (isolation) blocks.unshift(isolation)
+  const disabled = facts.before.filter(i => {
+    const item = input.observations[i]!
+    return item.kind === 'state' && item.value === 'disabled' ||
+      item.kind === 'preference' && item.value === 'never'
+  })
+  if (disabled.length) blocks.push(reason('operation.disabled', disabled))
   const reasons: Reasons<string> = blocks.length
     ? Object.freeze([blocks[0]!, ...blocks.slice(1), ...facts.reasons] as const) : facts.reasons
-  const action = blocks.length || facts.support === 'unsupported' || facts.support === 'conflict'
-    ? Object.freeze({kind: 'reroute', cause: reasons[0].rule} as const)
-    : Object.freeze({kind: 'write'} as const)
-  return {facts, delivery, advice: Object.freeze({operation: 'text', support: facts.support, reasons, action} as const)}
+  // [LAW:types-are-the-program] A rejected writer cannot supply a write action, even after narrowing.
+  const {support} = facts
+  const base = {operation: 'text', reasons} as const
+  const advice = (support === 'supported' || support === 'unknown') && !blocks.length
+    ? Object.freeze({...base, support, action: Object.freeze({kind: 'write'} as const)})
+    : Object.freeze({...base, support, action: Object.freeze({kind: 'reroute', cause: reasons[0].rule} as const)})
+  return {facts, delivery, advice}
 }

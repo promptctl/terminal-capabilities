@@ -1,5 +1,6 @@
 import type {Capture, Operation, Support} from './evidence.js'
 import {textDecision} from './decision.js'
+import {attributes} from './operations.js'
 import {tracePath, type Forwarder} from './routes.js'
 
 export type Client = Readonly<{
@@ -84,15 +85,18 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
   }
   const shape = measure(payload)
   const query = operation === 'cursor.query' || reply === 'required'
+  // [LAW:single-enforcer] Neither a wrapper nor a native route overrides a refusal of visible text.
+  const needsText = operation === 'text' || operation === 'hyperlink' || attributes.some(op => op === operation)
   const routes = clients.map(({input, endpoint, channel}, index) => {
     const native = tracePath(input, operation)
     const opaque = forwarding(input, shape, operation)
     const direct = native.outcome === 'delivered' && native.steps.every(s => s.kind === 'native')
     const paired = channel === 'paired'
-    const reason = endpoint !== 'supported' ? 'endpoint.' + endpoint
+    const text = needsText ? textDecision(input).advice.action : undefined
+    const reason = text?.kind === 'reroute' ? text.cause : endpoint !== 'supported' ? 'endpoint.' + endpoint
       : query && !paired ? 'return.unpaired'
       : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable'
-    return Object.freeze({index, generation: input.scope?.generation, native, opaque, direct, paired, reason})
+    return Object.freeze({index, text, generation: input.scope?.generation, native, opaque, direct, paired, reason})
   })
   const audience = Object.freeze(routes)
   const finish = (action: 'native' | 'wrapped' | 'text' | 'decline', reason: string) =>
@@ -109,6 +113,6 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
     }
   }
   const plain = !query && routes.every(r => r.native.alternatives.some(a =>
-    a.operation === 'text' && a.outcome === 'delivered') && textDecision(clients[r.index]!.input).advice.action.kind === 'write')
+    a.operation === 'text' && a.outcome === 'delivered') && r.text?.kind === 'write')
   return finish(plain ? 'text' : 'decline', failed?.reason ?? 'no-common-encoding')
 }

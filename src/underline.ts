@@ -26,10 +26,12 @@ export function attributeDecision<K extends Attribute>(input: Capture, operation
   const {facts, delivery, usable, reasons} = assessment(input, operation)
   const cause = reasons[0].rule
 
-  const action = usable
+  const action = text.action.kind === 'reroute'
+    ? Object.freeze({kind: 'fallback', text: 'reroute', cause: text.action.cause} as const)
+    : usable
     ? Object.freeze({kind: 'use', encoding: operation} as const)
     : fancyUnderlines.includes(operation) && assessment(input, 'underline.single').usable
       ? Object.freeze({kind: 'fallback', text: 'underline.single', cause} as const)
-      : Object.freeze({kind: 'fallback', text: text.action.kind === 'reroute' ? 'reroute' : 'plain', cause} as const)
+      : Object.freeze({kind: 'fallback', text: 'plain', cause} as const)
   return {facts, delivery, advice: Object.freeze({operation, support: facts.support, reasons, action} as const)}
 }

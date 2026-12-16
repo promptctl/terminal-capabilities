@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -12,8 +13,16 @@ def require(condition, field):
         raise ValueError(field)
 
 
+# [LAW:parse-dont-validate] A JSON boolean cannot address the caller's array by integer index.
+def same_json(left, right):
+    return json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
+
+
 def read(record):
     require((record['question'], record['method']) == ('Q28.1', 'M28.2'), 'registration')
+    require(record['node'].startswith('v26.') and re.fullmatch(r'0\.\d+\.\d+', record['package']) and
+            re.fullmatch('[0-9a-f]{64}', record['sha256']) and record['python'] and record['system'] and
+            record['pager'].startswith('less ') and record['utc'], 'provenance')
     for key, path in [('recorder', 'diagnostics.py'), ('caller', 'diagnostics.mjs'), ('helper', '../npm_field.py')]:
         require(record[key] == sha256((HERE/path).read_bytes()).hexdigest(), path)
     # [LAW:verifiable-goals] Expected routes are fixed before inspecting the observed selection.
@@ -37,11 +46,17 @@ def read(record):
         inputs = [dict(role='machine', sink='report', output=dict(isTTY=False)), err]
         if 'alternate' in wanted:
             inputs.append(dict(role='human', sink='alternate', output=dict(isTTY=True)))
-        require(row['writers'] == inputs and row['cleaned'] is True and row['exit'] == 0, 'caller')
+        require(same_json(row['writers'], inputs) and row['cleaned'] is True and same_json(row['exit'], 0), 'caller')
         for sink in sinks.values():
+            previous = 0
+            for elapsed, count in sink['reads']:
+                require(previous <= elapsed <= sink['end_ns'] and count > 0, 'read order')
+                previous = elapsed
+            require(0 <= sink['end_ns'] <= 10_000_000_000, 'deadline')
             require(sink['eof'] is True and sink['replacements'] == 0 and
                     sum(size for _, size in sink['reads']) == sink['bytes'] == len(sink['utf8'].encode()), 'capture')
         raw = sinks['report']['utf8']
+        # [LAW:verifiable-goals] Malformed output after complete capture refutes delivery.
         try:
             intact = json.loads(raw) == {'missing': ['example']} and raw == '{"missing":["example"]}\n'
         except json.JSONDecodeError:
@@ -52,7 +67,7 @@ def read(record):
         if name == 'pager':
             complete = complete and row['received'] == 'missing dependency\n'
         action = dict(kind='decline') if expected is None else dict(kind='write', index=expected)
-        results[name] = dict(report=intact, human=complete, decision=row['action'] == action)
+        results[name] = dict(report=intact, human=complete, decision=same_json(row['action'], action))
     return results
 
 

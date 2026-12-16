@@ -61,3 +61,42 @@ test('an unknown earlier hop cannot undo a known loss of text', () => {
   for (const text of ['escape', 'unknown']) compare({...pipe, formatter: {text}}, false)
   compare({...pipe, formatter: {hyperlink: 'escape'}}, true)
 })
+
+test('a broadcast cannot send rejected text directly or through a wrapper', () => {
+  const refusal = {scope, source: 'host', operation: 'text', kind: 'support', when: 'before', value: false}
+  const forward = {kind: 'tmux', setting: 'all', visible: true, limit: 256}
+  const layer = {kind: 'layer', handles: {}, forward}
+  for (const hops of [[], [layer]]) {
+    const input = snapshot({...terminal, path: {end: 'display', hops}, scope, observations: [refusal]}).input
+    for (const operation of ['text', 'hyperlink', 'italic']) {
+      const request = {operation, payload: Uint8Array.of(65), reply: 'none'}
+      const client = {input, channel: 'unpaired', endpoint: 'supported'}
+      const result = planAudience(request, [client], true)
+      assert.equal(result.action, 'decline')
+      assert.equal(result.reason, 'support.absent')
+    }
+  }
+})
+
+test('a duplicate scope cannot erase a refusal, and a text check never runs the colour resolver', () => {
+  const refused = {...terminal, scope, observations: [
+    {scope, source: 'host', operation: 'text', kind: 'state', when: 'before', value: 'disabled'}]}
+  assert.throws(() => selectWriter([refused, {...terminal, scope}]), /Duplicate writer scope/)
+  assert.deepEqual(selectWriter([refused]).checks[0].reasons[0].evidence, [0])
+  const guarded = selectWriter([machine, {...terminal, resolveColour() { throw Error('unexpected callback') }}])
+  assert.deepEqual(guarded.checks[0].reasons.map(r => r.rule), ['sink.machine', 'support.missing'])
+  assert.equal(guarded.action.index, 1)
+})
+
+test('selection indexes the array and the known report alias takes priority over formatter effects', () => {
+  const list = [machine, {...pipe, sink: machine.sink, formatter: {text: 'escape'}}, terminal]
+  list[Symbol.iterator] = function* () { yield terminal; yield machine }
+  const choice = selectWriter(list)
+  assert.equal(list[choice.action.index], terminal)
+  assert.equal(choice.checks[1].action.cause, 'sink.shared-machine')
+  const before = {scope, when: 'before', source: 'host', kind: 'support'}
+  const view = snapshot({...terminal, scope, observations: [
+    {...before, operation: 'text', value: false}, {...before, operation: 'underline.single', value: true}]})
+  assert.equal(view.check('underline.curly').action.text, 'reroute')
+  assert.equal(view.check('colour').action.text, 'reroute')
+})

@@ -51,7 +51,7 @@ Run `npm run release:check` from the clean release checkout. The publish hook ch
 
 ## Choose a diagnostic writer
 
-Supply the writers in preference order, including any machine outputs. Use the same `sink` for handles that end at the same destination after forwarding. Use distinct identities only when the launcher knows the destinations differ. File descriptor numbers and TTY status alone do not establish this.
+Supply the writers in preference order, including any machine outputs. Describe each scoped writer once. Use the same `sink` for handles that end at the same destination after forwarding. Use distinct identities only when the launcher knows the destinations differ. File descriptor numbers and TTY status alone do not establish this.
 
 ```js
 import {selectWriter} from 'terminal-capabilities'

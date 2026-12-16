@@ -33,3 +33,14 @@ class Diagnostics(unittest.TestCase):
         sample['trials'][2]['sinks']['report']['eof'] = False
         with self.assertRaisesRegex(ValueError, 'capture'):
             read(sample)
+
+    def test_false_control_and_wrong_json_type(self):
+        sample = record()
+        sample['trials'][0]['action']['index'] = True
+        self.assertFalse(read(sample)['terminal']['decision'])
+        sample['trials'][1]['sinks']['report']['reads'] = [[0, 25], [1, -1]]
+        with self.assertRaisesRegex(ValueError, 'read order'):
+            read(sample)
+        sample['sha256'] = ''
+        with self.assertRaisesRegex(ValueError, 'provenance'):
+            read(sample)
