@@ -277,3 +277,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 ## Replay hyperlink detection
 
 [Display identity](implementation/D2.1.md) joins two executable observations to the source and cell comparisons and two actual XTVERSION replies to independent widget controls.
+
+[tmux client delivery](implementation/D2.2.md) compares direct repaint and DCS passthrough at two positions on the same client and checks the installed caller separately.

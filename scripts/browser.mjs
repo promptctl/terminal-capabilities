@@ -25,7 +25,7 @@ async function load(guarded) {
         }
       }
     }
-    const {check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
+    const {tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
       keyEventStrategy, planMouse, selectWriter, selectInput} = await import('/index.js')
@@ -33,6 +33,7 @@ async function load(guarded) {
     display.inject({kind: 'version', identity: 'VTE(7600)'}, {responder: 0})
     if (display.snapshot().check('hyperlink').action.text !== 'include-url') throw Error('Display identity')
     display.close()
+    if (tmuxLink({version: 'tmux 3.8a'}).route !== 'unknown') throw Error('Missing tmux facts')
     if (selectInput([]).line.kind !== 'decline') throw Error('Unowned input')
     const destination = selectWriter([{output: {kind: 'browser'}}])
     if (destination.action.index !== 0) throw Error('Browser writer')

@@ -1,3 +1,4 @@
+import type {catalogue} from './catalogue.js'
 import {tracePath} from './routes.js'
 import {assess, reason, type Capture, type WriterFacts, type Operation, type Reason, type Reasons} from './evidence.js'
 
@@ -12,7 +13,7 @@ export function machineReason(input: WriterFacts) {
     : input.role === 'machine' ? reason('sink.machine') : undefined
 }
 
-export function context(input: WriterFacts, operation: Operation, sample?: string) {
+export function context(input: WriterFacts, operation: Operation, sample?: string, rules?: ReturnType<typeof catalogue>) {
   const facts = assess(input, operation, sample)
   const active = facts.before.map(i => input.observations[i]!)
   const transform = input.formatter[operation] ?? 'preserve'
@@ -22,10 +23,10 @@ export function context(input: WriterFacts, operation: Operation, sample?: strin
   if (machine) blocks.push(machine)
   if (transform !== 'preserve') blocks.push(reason('formatter.' + transform))
   // [LAW:single-enforcer] Only uncertainty can be crossed by an operation's explicit force policy.
-  const delivery = tracePath(input, operation)
-  if (delivery.at !== 'formatter' && delivery.outcome !== 'delivered' && delivery.outcome !== 'unknown') {
-    blocks.push(reason('path.' + delivery.outcome))
-  }
+  const delivery = tracePath(input, operation, rules)
+  const pathBlock = delivery.at !== 'formatter' && delivery.outcome !== 'delivered' && delivery.outcome !== 'unknown'
+    ? reason('path.' + delivery.outcome) : undefined
+  if (pathBlock) blocks.push(pathBlock)
   for (const [position, item] of active.entries()) {
     if (item.kind === 'permission' && item.value === 'deny') {
       blocks.push(reason('permission.denied', [facts.before[position]!]))
@@ -40,7 +41,7 @@ export function context(input: WriterFacts, operation: Operation, sample?: strin
     })
     if (disabled.length) blocks.push(reason('operation.disabled', disabled))
   }
-  return {facts, active, blocks, delivery, checkEnabled}
+  return {facts, active, blocks, delivery, checkEnabled, pathBlock}
 }
 
 // [LAW:single-enforcer] Scoped support, an interactive destination and a usable path precede a host effect.

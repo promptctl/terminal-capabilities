@@ -1,3 +1,5 @@
+import {copyScope, sameScope, supportOf, type Scope} from './scope.js'
+export {copyScope, sameScope, supportOf, type Scope, type Support} from './scope.js'
 import {selectInput, type InputHandle} from './input.js'
 import {operations} from './operations.js'
 import {copyPath, type Path} from './routes.js'
@@ -6,10 +8,8 @@ import type {Build} from './versions.js'
 import {describeTerminfo, type Terminfo} from './terminfo.js'
 
 export type Operation = ReturnType<typeof operations>[number]
-export type Scope = Readonly<{target: string; generation: number; recipient: string}>
 const sources = ['writer', 'launcher', 'widget', 'provider', 'host', 'measurement'] as const
 export type Source = typeof sources[number]
-export type Support = 'supported' | 'unsupported' | 'unknown' | 'conflict'
 
 // [LAW:types-are-the-program] F61. Every claim about a string carries the sample it describes.
 type SampleOperation = Extract<Operation, `text.${string}`>
@@ -53,14 +53,6 @@ export type Target = Readonly<{
   motion?: 'always' | 'never' | 'auto'
   glyph?: 'unicode' | 'ascii' | 'auto'
 } & ({scope: Scope; observations?: readonly Observation[]} | {scope?: never; observations?: never})>
-
-// [LAW:parse-dont-validate] Turn untrusted JavaScript inputs into owned, immutable facts.
-export function copyScope({target, generation, recipient}: Scope): Scope {
-  if (typeof target !== 'string' || !target || typeof recipient !== 'string' || !recipient || !Number.isSafeInteger(generation) || generation < 0) {
-    throw new TypeError('A scope needs a target, recipient and non-negative generation')
-  }
-  return Object.freeze({target, generation, recipient})
-}
 
 function copySubject({operation, sample}: Subject): Subject {
   if (typeof operation !== 'string') throw new TypeError('Invalid operation')
@@ -175,21 +167,12 @@ export function capture(target: Target) {
 }
 export type Capture = ReturnType<typeof capture>
 
-export function sameScope(a: Scope, b: Scope): boolean {
-  return a.target === b.target && a.generation === b.generation && a.recipient === b.recipient
-}
-
 type EvidenceRule = 'support.present' | 'support.absent' | 'support.missing' | 'support.conflict'
 export type Reason<R extends string = EvidenceRule> = Readonly<{rule: R; evidence: readonly number[]}>
 export type Reasons<R extends string = EvidenceRule> = readonly [Reason<R>, ...Reason<R>[]]
 
 export function reason<R extends string>(rule: R, evidence: readonly number[] = []): Reason<R> {
   return Object.freeze({rule, evidence: Object.freeze([...evidence])})
-}
-
-export function supportOf(positive: boolean, negative: boolean): Support {
-  if (positive) return negative ? 'conflict' : 'supported'
-  return negative ? 'unsupported' : 'unknown'
 }
 
 // [LAW:single-enforcer] Exact sample matching prevents reusing a copy result for another string.

@@ -1,3 +1,6 @@
+import {tmuxGate} from './tmux.js'
+import {linkPolicy} from './links.js'
+import {catalogue} from './catalogue.js'
 import type {Capture, Operation, Support} from './evidence.js'
 import {textDecision} from './decision.js'
 import {carriesText} from './operations.js'
@@ -18,12 +21,7 @@ export type Transmission = Readonly<{
 export function gate(layer: Forwarder) {
   if (layer.kind === 'screen') return layer.enabled === 'unknown' ? 'gate.unknown'
     : layer.enabled ? 'open' : 'gate.off'
-  switch (layer.setting) {
-    case 'all': return 'open'
-    case 'off': return 'gate.off'
-    case 'unknown': return 'gate.unknown'
-    case 'on': return layer.visible === 'unknown' ? 'visibility.unknown' : layer.visible ? 'open' : 'hidden'
-  }
+  return tmuxGate(layer.setting, layer.visible)
 }
 
 // [LAW:effects-at-boundaries] Count framing overhead without retaining payloads or producing terminal output.
@@ -42,7 +40,8 @@ function measure(bytes: Uint8Array) {
 type Envelope = Readonly<{at: number; kind: Forwarder['kind']; size: number;
   reason: ReturnType<typeof gate> | 'nested-terminator' | 'size-limit'}>
 
-function forwarding(input: Capture, shape: ReturnType<typeof measure>, operation: Operation) {
+function forwarding(input: Capture, shape: ReturnType<typeof measure>, delivery: ReturnType<typeof tracePath>) {
+  const {operation} = delivery
   const {path} = input
   const steps: Envelope[] = []
   function result(reason: string, at?: number) {
@@ -58,9 +57,13 @@ function forwarding(input: Capture, shape: ReturnType<typeof measure>, operation
   // [LAW:domain-language] The nearest layer removes the last envelope applied by the writer.
   for (let at = path.hops.length - 1; at >= 0; --at) {
     const hop = path.hops[at]!
-    if (hop.kind !== 'layer' || !hop.forward) return result('wrapper.unknown', at)
-    const layer = hop.forward
-    let reason: Envelope['reason'] = gate(layer)
+    // [LAW:composability] Even a native-capable client may need its measured wrapper for a shared write.
+    const layer = hop.kind === 'layer' ? hop.forward :
+      'client' in hop && path.hops.length === 1 && hop.limit !== undefined &&
+      delivery.steps[at]?.tmux?.wrapped.support === 'supported'
+        ? {kind: 'tmux', limit: hop.limit} as const : undefined
+    if (!layer) return result('wrapper.unknown', at)
+    let reason: Envelope['reason'] = 'visible' in layer || layer.kind === 'screen' ? gate(layer) : 'open'
     if (layer.kind === 'tmux') {
       length += 9 + escapes
       escapes = 2 * escapes + 2
@@ -78,7 +81,7 @@ function forwarding(input: Capture, shape: ReturnType<typeof measure>, operation
 }
 
 // [LAW:domain-language] A broadcast needs one representation. Independent per-client successes may differ.
-export function planAudience(request: Transmission, clients: readonly Client[], complete: boolean) {
+export function planAudience(request: Transmission, clients: readonly Client[], complete: boolean, rules?: ReturnType<typeof catalogue>) {
   const {operation, payload, reply} = request
   if (!(payload instanceof Uint8Array) || !payload.length || !['required', 'none'].includes(reply)) {
     throw new TypeError('Expected nonempty bytes and reply requirement')
@@ -87,16 +90,18 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
   const query = operation === 'cursor.query' || reply === 'required'
   // [LAW:single-enforcer] Neither a wrapper nor a native route overrides a refusal of visible text.
   const needsText = carriesText(operation)
+  const linkRules = operation === 'hyperlink' ? rules ?? catalogue() : undefined
   const routes = clients.map(({input, endpoint, channel}, index) => {
     const decision = needsText ? textDecision(input) : undefined
-    const native = operation === 'text' ? decision!.delivery : tracePath(input, operation)
-    const opaque = forwarding(input, shape, operation)
+    const link = linkRules && linkPolicy(input, linkRules, endpoint)
+    const native = operation === 'text' ? decision!.delivery : link?.delivery ?? tracePath(input, operation, rules)
+    const opaque = forwarding(input, shape, native)
     const direct = native.outcome === 'delivered' && native.steps.every(s => s.kind === 'native')
     const paired = channel === 'paired'
     const text = decision?.advice.action
     const reason = text?.kind === 'reroute' ? text.cause : endpoint !== 'supported' ? 'endpoint.' + endpoint
-      : query && !paired ? 'return.unpaired'
-      : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable'
+      : link?.restriction ?? (query && !paired ? 'return.unpaired'
+      : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable')
     return Object.freeze({index, text, generation: input.scope?.generation, native, opaque, direct, paired, reason})
   })
   const audience = Object.freeze(routes)

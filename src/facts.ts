@@ -28,6 +28,11 @@ export const alacritty = [
   ['0.11.0', '8dbaa0b', true, '74ed82887d335d4cf81f1e1bbffa2078beb605fbc81c15e65c9e9bc27e26348d']
 ] as const
 
+// [LAW:one-source-of-truth] Only the four-way grid comparison varied the gate with the native route.
+export function nativeProfile(version: string | undefined) {
+  return version === '3.8a' ? 'M02.3' : 'M07.4'
+}
+
 // [LAW:verifiable-goals] test/catalogue.test.mjs checks these points against E09 and the installed records.
 export function published(): Rule[] {
   const rules: Rule[] = []
@@ -65,6 +70,14 @@ export function published(): Rule[] {
     ['3.3', 'f1f2d976014ee0c8f823801cec048952a0e9b5dc46f6aa4c92d80f283ed9dbe8'],
     ['3.8a', '39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0']
   ] as const) {
+    if (nativeProfile(version) === 'M02.3') {
+      const grid = {question: 'Q02.1', method: 'M02.3', finding: 'F87', evidence: 'E86b'}
+      for (const setting of ['off', 'on'] as const) for (const featureActive of [false, true]) {
+        add('tmux', version, 'native.delivery', featureActive, grid,
+          {profile: nativeProfile(version), binary, setting, featureActive, request: featureActive ? 'hyperlinks' : 'default'},
+          setting + '/' + featureActive)
+      }
+    }
     const profile = {binary, profile: 'M07.2'}
     add('tmux', version, 'description.hls', false, wrapped, profile)
     const settings = version === '3.2a' ? ['unsupported'] as const : ['on', 'off'] as const
@@ -79,7 +92,7 @@ export function published(): Rule[] {
     // The 3.3a explicit request failed its control. Only the default arm is usable.
     for (const featureActive of version === '3.4' ? [false, true] : [false]) {
       add('tmux', version, 'native.delivery', featureActive, native,
-        {binary, profile: 'M07.4', featureActive, request: featureActive ? 'hyperlinks' : 'default'}, String(featureActive))
+        {binary, profile: nativeProfile(version), featureActive, request: featureActive ? 'hyperlinks' : 'default'}, String(featureActive))
     }
   }
   return rules

@@ -1,3 +1,5 @@
+export {tmuxLink} from './tmux.js'
+export type {TmuxClient} from './tmux.js'
 export {tracePath} from './routes.js'
 export type {Path, Hop, RouteStep} from './routes.js'
 export {capture, assess} from './evidence.js'

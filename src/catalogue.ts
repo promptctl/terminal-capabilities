@@ -1,6 +1,6 @@
 import {published, type Citation, type Rule, type Feature, type Conditions} from './facts.js'
 import {parseVersion, type Build} from './versions.js'
-import {copyScope, sameScope, supportOf, type Scope, type Support} from './evidence.js'
+import {copyScope, sameScope, supportOf, type Scope, type Support} from './scope.js'
 
 export type Subject = Build & Conditions & {readonly scope?: Scope}
 export type Measurement = Readonly<{
@@ -96,4 +96,12 @@ export function catalogue(extension?: Extension, withdrawn: readonly string[] = 
         matches: Object.freeze(matches)})
     }
   })
+}
+
+export function references(matches: readonly ReturnType<typeof compile>[]) {
+  // [LAW:domain-language] Extension positions identify caller rules without logging their free-form IDs.
+  const rules = matches.map(rule => rule.extensionIndex === undefined
+    ? Object.freeze({origin: 'published', id: rule.id, citation: rule.citation} as const)
+    : Object.freeze({origin: 'caller', index: rule.extensionIndex} as const))
+  return Object.freeze(rules)
 }

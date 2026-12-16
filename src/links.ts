@@ -9,7 +9,7 @@ type Use = Readonly<{
   kind: 'use'
   encoding: 'osc8'
   forced?: true
-  route: readonly Readonly<{kind: 'native' | 'unknown'; at: number}>[]
+  route: readonly Readonly<{kind: 'native' | 'wrapped' | 'unknown'; at: number}>[]
   text: 'include-url' | 'linked-label'
 }>
 // [LAW:types-are-the-program] A negative or conflicting answer carries no usable route.
@@ -53,14 +53,10 @@ function identity(input: Capture, display?: DisplayIdentity) {
   return undefined
 }
 
-export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>,
-  text: ReturnType<typeof textDecision>, observed?: DisplayIdentity) {
-  const plain = text.advice
-  const {facts, active, blocks, delivery, checkEnabled} = context(input, 'hyperlink')
-  const selected = identity(input, observed)
-  const parser = selected?.build && {...rules.lookup(selected.build, 'osc8.parser'),
-    source: selected.source, ...('at' in selected && {at: selected.at})}
-  const support: Support = facts.support === 'unknown' ? parser?.inferred ?? 'unknown' : facts.support
+// [LAW:one-source-of-truth] A broadcast already has the effective endpoint, including any attributed reply.
+export function linkPolicy(input: Capture, rules: ReturnType<typeof catalogue>, endpoint: Support) {
+  const {facts, active, blocks, delivery, checkEnabled, pathBlock} = context(input, 'hyperlink', undefined, rules)
+  const support: Support = facts.support === 'unknown' ? endpoint : facts.support
   const preferences = active.filter(x => x.kind === 'preference')
   // [LAW:single-enforcer] Explicit intent can cross uncertainty, never denial or a shared sink.
   const preference = input.links ?? (preferences.some(p => p.value === 'never') ? 'never'
@@ -71,8 +67,23 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   // [LAW:domain-language] A disabled widget still has its parser, even under explicit link preference.
   checkEnabled('state')
   if (input.activation === 'unsafe') blocks.push(reason('activation.unsafe'))
+  if (!forced && !display(input)) blocks.push(reason('sink.redirected'))
+  // [LAW:single-enforcer] A shared encoder may supply its own path and endpoint, never override a refusal.
+  const restriction = blocks.find(item => item !== pathBlock)?.rule
+  return {support, facts, preference, blocks, delivery, restriction, forced}
+}
+
+export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>,
+  text: ReturnType<typeof textDecision>, observed?: DisplayIdentity) {
+  const plain = text.advice
+  const selected = identity(input, observed)
+  const parser = selected?.build && {...rules.lookup(selected.build, 'osc8.parser'),
+    source: selected.source, ...('at' in selected && {at: selected.at})}
+  const {facts, blocks, preference, support, delivery, forced} = linkPolicy(input, rules, parser?.inferred ?? 'unknown')
+  // [LAW:composability] A preference cannot construct a missing envelope or establish its size.
+  const unresolved = delivery.steps.find(step => step.needs)?.needs
+  if (unresolved) blocks.push(reason('path.' + unresolved))
   if (!forced) {
-    if (!display(input)) blocks.push(reason('sink.redirected'))
     if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
     if (support === 'unknown') blocks.push(reason('links.unknown'))
   }
@@ -91,7 +102,7 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
         text: plain.action.kind === 'reroute' ? 'reroute' : 'plain-url'} as const)}
     }
     const route = Object.freeze(delivery.steps.map(({kind, at}) =>
-      Object.freeze({kind: kind === 'native' ? 'native' : 'unknown', at} as const)))
+      Object.freeze({kind: kind === 'native' || kind === 'wrapped' ? kind : 'unknown', at} as const)))
     const action: Use = Object.freeze({kind: 'use', encoding: 'osc8', route,
       text: input.activation === 'exact' && delivery.outcome === 'delivered' ? 'linked-label' : 'include-url'})
     if (support === 'unknown' || forced) return {...base, support, action: Object.freeze({...action, forced: true})}
