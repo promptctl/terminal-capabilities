@@ -218,11 +218,9 @@ export function createCoordinator(host: ProbeHost) {
         }
         if (signal) {
           signal.addEventListener('abort', abort)
-          if (!exchange.subscribers.has(user)) {
-            signal.removeEventListener('abort', abort)
-            return
-          }
-          user.cleanup.push(() => signal.removeEventListener('abort', abort))
+          const remove = () => signal.removeEventListener('abort', abort)
+          if (exchange.subscribers.has(user)) user.cleanup.push(remove)
+          else remove()
         }
         const stop = host.schedule(deadline, () => settle(exchange, {kind: 'timeout'}, user))
         if (exchange.subscribers.has(user)) user.cleanup.push(stop)

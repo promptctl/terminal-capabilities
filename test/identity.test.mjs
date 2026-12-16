@@ -227,3 +227,19 @@ test('a write expiring during inspection leaves no late response for the next di
   assert.deepEqual(h.coordinator.unresolved(), [])
   h.clean()
 })
+
+test('cancelling the first subscription still lets a surviving subscriber start', async () => {
+  const h = fixture(false)
+  const session = createSession(target, h.coordinator)
+  let other, removed = false
+  const signal = {aborted: false, addEventListener(_type, abort) {
+    other = session.probe(version, direct)
+    abort()
+  }, removeEventListener() { removed = true }}
+  const first = session.probe(version, {...direct, signal})
+  h.send(frame('24.04'))
+  assert.equal((await first).outcome.kind, 'cancelled')
+  assert.equal((await other).applied, true)
+  assert.equal(removed, true)
+  h.clean()
+})
