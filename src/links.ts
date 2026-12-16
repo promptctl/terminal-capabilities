@@ -73,6 +73,10 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   if (input.activation === 'unsafe') blocks.push(reason('activation.unsafe'))
   if (!forced) {
     if (!display(input)) blocks.push(reason('sink.redirected'))
+  }
+  // [LAW:single-enforcer] A shared encoder may supply its own path and endpoint, never override a refusal.
+  const restriction = blocks.find(item => !item.rule.startsWith('path.'))?.rule
+  if (!forced) {
     if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
     if (support === 'unknown') blocks.push(reason('links.unknown'))
   }
@@ -97,5 +101,5 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
     if (support === 'unknown' || forced) return {...base, support, action: Object.freeze({...action, forced: true})}
     return {...base, support, action}
   }
-  return {advice: Object.freeze(decide()), parser, facts, delivery, related: [text]}
+  return {advice: Object.freeze(decide()), parser, facts, delivery, restriction, related: [text]}
 }

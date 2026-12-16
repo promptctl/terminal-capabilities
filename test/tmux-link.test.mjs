@@ -107,3 +107,22 @@ test('a size-constrained wrapper needs a measured payload and a hidden pane cann
   const hidden = target({...measured[2], visible: false})
   assert.equal(snapshot(hidden).explain('text').delivery.outcome, 'unknown')
 })
+
+test('RGB is independent of hyperlinks. Invalid request and option tokens are not evidence', () => {
+  assert.equal(tmuxLink({...measured[2], features: 'RGB,hyperlinks'}).route, 'native')
+  assert.throws(() => tmuxLink({...measured[0], request: 'hyperlink'}), TypeError)
+  assert.throws(() => tmuxLink({...measured[0], allowPassthrough: 'none'}), TypeError)
+})
+
+test('shared wrappers cannot bypass a scoped link refusal', () => {
+  const scope = {recipient: 'outer', target: 'tty', generation: 1}
+  const input = target(measured[1])
+  input.path.hops[0].limit = 500
+  const request = {operation: link, payload: Buffer.from('label'), reply: 'none'}
+  for (const [kind, value] of [['permission', 'deny'], ['state', 'disabled'], ['preference', 'never']]) {
+    const view = snapshot({...input, scope, observations: [
+      {kind, value, operation: link, source: 'host', scope, when: 'before'}
+    ]})
+    assert.equal(planAudience(request, [{input: view.input, endpoint: 'supported', channel: 'paired'}], true).action, 'text')
+  }
+})

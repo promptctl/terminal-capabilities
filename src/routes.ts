@@ -108,7 +108,7 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
     // [LAW:composability] A native repaint cannot construct an enclosing DCS for another layer.
     const kind = tmux.route === 'unavailable' ? 'blocked' :
       tmux.route === 'wrapped' && (!single || hop.limit !== undefined) ? 'unknown' : tmux.route
-    return {at, kind, source: 'tmux', tmux, ...(kind === 'native' && {effect: 'rewritten-id' as const})}
+    return {at, kind, source: 'tmux', tmux}
   }
   if (hop.kind !== 'unknown' && hop.version !== 'unknown') {
     switch (operation) {

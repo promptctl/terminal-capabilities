@@ -1,4 +1,5 @@
 import {catalogue, references} from './catalogue.js'
+import {nativeProfile} from './facts.js'
 import {parseVersion} from './versions.js'
 
 // [LAW:domain-language] A request and a per-client feature readback are independent observations.
@@ -17,6 +18,10 @@ export function copyClient(client: TmuxClient): TmuxClient {
   if (features !== undefined && typeof features !== 'string' && !Array.isArray(features)) {
     throw new TypeError('Expected a tmux client feature list')
   }
+  if (request !== undefined && request !== 'default' && request !== 'hyperlinks') throw new TypeError('Invalid feature request')
+  if (allowPassthrough !== undefined && !['unsupported', 'on', 'off', 'all'].includes(allowPassthrough)) {
+    throw new TypeError('Invalid allow-passthrough readback')
+  }
   const tokens = typeof features === 'string' ? features.split(',') : features && [...features]
   if (tokens && !tokens.every(t => typeof t === 'string')) {
     throw new TypeError('Expected a tmux client feature list')
@@ -24,8 +29,8 @@ export function copyClient(client: TmuxClient): TmuxClient {
   return Object.freeze({
     ...(typeof version === 'string' && {version}), ...(typeof binary === 'string' && {binary}),
     ...(typeof term === 'string' && {term}), ...(tokens && {features: Object.freeze(tokens)}),
-    ...((request === 'default' || request === 'hyperlinks') && {request}), ...(typeof visible === 'boolean' && {visible}),
-    ...(typeof allowPassthrough === 'string' && {allowPassthrough})
+    ...(request !== undefined && {request}), ...(typeof visible === 'boolean' && {visible}),
+    ...(allowPassthrough !== undefined && {allowPassthrough})
   })
 }
 
@@ -43,13 +48,13 @@ export function tmuxLink(client: TmuxClient, rules = catalogue()) {
   const subject = {product: 'tmux', version: version ?? '', binary: binary ?? ''} as const
 
   function nativePath() {
-    if (!Array.isArray(features) || !features.length || features.some(f => !/^[a-z0-9_-]+$/.test(f))) {
+    if (!Array.isArray(features) || !features.length || features.some(f => !/^[a-zA-Z0-9_-]+$/.test(f))) {
       return candidate('features.missing')
     }
     const featureActive = features.includes('hyperlinks')
     if (!featureActive && request === 'hyperlinks') return candidate('features.unconfirmed')
     // [LAW:domain-language] The E28c negative arm required a default request. E86 held the option fixed per pair.
-    const profile = version === '3.8a' ? 'M02.3' : 'M07.4'
+    const profile = nativeProfile(version)
     const match = rules.lookup({...subject, profile, featureActive,
       ...(request !== undefined && {request}),
       ...(setting && setting !== 'all' && {setting})}, 'native.delivery')

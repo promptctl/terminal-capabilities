@@ -20,7 +20,8 @@ def read(data):
     paths = ['implementation/tmux_grid.py', 'clients.py', 'foundations/transport/grid.mjs', 'display/package-lock.json']
     require(data['instruments'] == {p: digest(ROOT/p) for p in paths}, 'instruments')
     require(data['version'] == 'tmux 3.8a' and data['binary'] == SERVER and data['frame'] == FRAME.hex(), 'build')
-    require(len({r['description_sha256'] for r in data['rows']}) == 1, 'description changed')
+    require({r['description_sha256'] for r in data['rows']} ==
+            {'9bf1d9f75886134b6a7d94d31ce14684fa2b3d8a9156debc9be85709d9f88b39'}, 'description changed')
     expected = [(request, setting) for request in ('', 'hyperlinks') for setting in ('off', 'on')]
     require([(r['request'], r['setting']) for r in data['rows']] == expected, 'treatments')
     for row in data['rows']:
@@ -29,6 +30,7 @@ def read(data):
                 control['option'] == row['setting'], 'client readback')
         term, width, height, features = control['client'].split('|')
         require((term, width, height) == ('xterm-256color', '80', '24') and
+                re.fullmatch('[a-zA-Z0-9_-]+(,[a-zA-Z0-9_-]+)*', features) and
                 ('hyperlinks' in features.split(',')) == bool(row['request']), 'feature control')
         require(row['pane']['pane_term'] == 'xterm-256color' and row['ack']['sent'] == data['frame'] and
                 row['observed']['elapsed_ns'] > 0 and row['startup']['elapsed_ns'] > 0, 'stimulus')
@@ -50,6 +52,22 @@ def read(data):
             require(labels[index]['col'] == 0 and len(cells) == 7, 'cell window')
             targets.append('plain' if cells == [None]*7 else
                            'linked' if cells == [None]+[URI]*5+[None] else 'different')
+        # [LAW:verifiable-goals] A partial control label cannot count as an absent envelope.
+        visible = re.sub(rb'\x1b(?:\[[?;0-9]*[a-zA-Z]|\(B|\]8;[^\x1b]*\x1b\\)', b'', raw)
+        require(visible == b'[there]END'*len(labels)+b'READYFINISH', 'broken adjacent label')
+        # The pane's native repaint and direct envelope may arrive in reverse order.
+        positioned = re.split(rb'\x1b\[(\d+);1H', raw)
+        chunks = [(0, positioned[0])] + [(int(row)-1, part)
+                   for row, part in zip(positioned[1::2], positioned[2::2], strict=True)]
+        painted = {}
+        for row_number, part in chunks:
+            if b']END' not in part:
+                continue
+            require(row_number not in painted, 'duplicate paint')
+            match = LINK.match(part)
+            require(match or part.startswith(b'[there]END'), 'unreadable label')
+            painted[row_number] = [None]+[match.group(2).decode() if match else None]*5+[None]
+        require(painted == {n: label['links'] for n, label in labels.items()}, 'byte and cell disagreement')
         encoded = LINK.findall(raw)
         yield dict(native=targets[0], wrapped=targets[1], ids=[s.decode() for s, _ in encoded],
                    exact_bytes=all(uri.decode() == URI for _, uri in encoded) and

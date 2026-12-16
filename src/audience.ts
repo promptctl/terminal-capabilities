@@ -1,4 +1,5 @@
-import type {catalogue} from './catalogue.js'
+import {linkDecision} from './links.js'
+import {catalogue} from './catalogue.js'
 import type {Capture, Operation, Support} from './evidence.js'
 import {textDecision} from './decision.js'
 import {carriesText} from './operations.js'
@@ -95,14 +96,15 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
   const needsText = carriesText(operation)
   const routes = clients.map(({input, endpoint, channel}, index) => {
     const decision = needsText ? textDecision(input) : undefined
-    const native = operation === 'text' ? decision!.delivery : tracePath(input, operation, rules)
+    const link = operation === 'hyperlink' ? linkDecision(input, rules ?? catalogue(), decision!) : undefined
+    const native = operation === 'text' ? decision!.delivery : link?.delivery ?? tracePath(input, operation, rules)
     const opaque = forwarding(input, shape, native)
     const direct = native.outcome === 'delivered' && native.steps.every(s => s.kind === 'native')
     const paired = channel === 'paired'
     const text = decision?.advice.action
     const reason = text?.kind === 'reroute' ? text.cause : endpoint !== 'supported' ? 'endpoint.' + endpoint
-      : query && !paired ? 'return.unpaired'
-      : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable'
+      : link?.restriction ?? (query && !paired ? 'return.unpaired'
+      : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable')
     return Object.freeze({index, text, generation: input.scope?.generation, native, opaque, direct, paired, reason})
   })
   const audience = Object.freeze(routes)
