@@ -1,3 +1,5 @@
+import type {catalogue} from './catalogue.js'
+import {copyClient, tmuxLink, type TmuxClient} from './tmux.js'
 import type {WriterFacts, Operation} from './evidence.js'
 
 const handling = ['native', 'blocked', 'unknown', 'consumed', 'answered', 'wrapped'] as const
@@ -26,11 +28,13 @@ function copyForwarder(value: Forwarder): Forwarder {
 export type Hop =
   | Readonly<{kind: 'unknown'}>
   | Readonly<{kind: 'layer'; handles: Declarations; overrides?: Declarations; forward?: Forwarder}>
+  | Readonly<{kind: 'tmux'; client: TmuxClient; limit?: number}>
   | Readonly<{kind: 'tmux'; version: string; profile: 'E04'; hyperlinks: boolean; usstyle: boolean}>
   | Readonly<{kind: 'screen'; version: string; profile: 'E04'}>
 export type Path = Readonly<{hops: readonly Hop[]; end: 'display' | 'unknown'}>
 export type RouteStep = Readonly<{at: number; kind: Handling | 'transformed'
-  source: 'declaration' | 'override' | 'F02' | 'F03' | 'endpoint' | 'unknown'
+  tmux?: ReturnType<typeof tmuxLink>
+  source: 'tmux' | 'declaration' | 'override' | 'F02' | 'F03' | 'endpoint' | 'unknown'
   effect?: 'single-underline-and-inverse' | 'rewritten-id'}>
 
 export function copyPath(path: Path, operations: readonly Operation[]): Path {
@@ -59,6 +63,11 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
       }
       case 'tmux':
       case 'screen': {
+        if ('client' in hop) {
+          const {client, limit} = hop
+          if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 0)) throw new TypeError('Invalid envelope limit')
+          return Object.freeze({kind: 'tmux', client: copyClient(client), ...(limit !== undefined && {limit})})
+        }
         const {version, profile} = hop
         if (profile !== 'E04' || typeof version !== 'string') break
         // [LAW:parse-dont-validate] Keep only recognized build tokens in shared diagnostics.
@@ -75,12 +84,30 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
   return Object.freeze({hops: Object.freeze(Array.from({length: hops.length}, (_, i) => copy(hops[i]!))), end})
 }
 
+// [LAW:effects-at-boundaries] Reports expose the matched rules and omit private client reports and hashes.
+export function publicPath(path: WriterFacts['path']) {
+  if (typeof path !== 'object' || !('hops' in path)) return path
+  return Object.freeze({end: path.end, hops: Object.freeze(path.hops.map(hop =>
+    'client' in hop ? Object.freeze({kind: 'tmux', client: Object.freeze({})} as const) : hop))})
+}
+
+type Rules = ReturnType<typeof catalogue>
+
 // [LAW:one-source-of-truth] These are the F02/F03 first-frame effects, independent of intent.
-function step(hop: Hop, at: number, operation: Operation): RouteStep {
+function step(hop: Hop, at: number, operation: Operation, single: boolean, rules?: Rules): RouteStep {
   if (hop.kind === 'layer') {
     const override = hop.overrides?.[operation]
     if (override) return {at, kind: override, source: 'override'}
     return {at, kind: hop.handles[operation] ?? 'unknown', source: 'declaration'}
+  }
+  if ('client' in hop) {
+    if (operation === 'text') return {at, kind: 'native', source: 'tmux'}
+    if (operation !== 'hyperlink') return {at, kind: 'unknown', source: 'unknown'}
+    const tmux = tmuxLink(hop.client, rules)
+    // [LAW:composability] A native repaint cannot construct an enclosing DCS for another layer.
+    const kind = tmux.route === 'unavailable' ? 'blocked' :
+      tmux.route === 'wrapped' && !single ? 'unknown' : tmux.route
+    return {at, kind, source: 'tmux', tmux, ...(kind === 'native' && {effect: 'rewritten-id' as const})}
   }
   if (hop.kind !== 'unknown' && hop.version !== 'unknown') {
     switch (operation) {
@@ -100,7 +127,7 @@ function step(hop: Hop, at: number, operation: Operation): RouteStep {
 type Outcome = 'delivered' | 'unknown' | 'blocked' | 'transformed' | 'answered' | 'consumed'
 type Delivery = Readonly<{outcome: Outcome; at: number | 'formatter'; steps: readonly RouteStep[]}>
 // [LAW:single-enforcer] An unknown span prevents attribution. A later known barrier still rules out delivery.
-function walk(input: WriterFacts, operation: Operation): Delivery {
+function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery {
   const {path} = input
   const steps: RouteStep[] = []
   const finish = (outcome: Outcome, at: number | 'formatter') =>
@@ -116,7 +143,7 @@ function walk(input: WriterFacts, operation: Operation): Delivery {
   const end = typeof path === 'object' ? path.end : path === 'direct' ? 'display' : 'unknown'
   let gap: number | undefined
   for (const [at, hop] of hops.entries()) {
-    const next = step(hop, at, operation)
+    const next = step(hop, at, operation, hops.length === 1 && end === 'display', rules)
     steps.push(Object.freeze(next))
     switch (next.kind) {
       case 'native':
@@ -141,9 +168,9 @@ function walk(input: WriterFacts, operation: Operation): Delivery {
 }
 
 // [LAW:domain-language] Delivery ends at the parser boundary. It cannot attest to activation or paint.
-export function tracePath(input: WriterFacts, operation: Operation) {
+export function tracePath(input: WriterFacts, operation: Operation, rules?: Rules) {
   const alternatives: Operation[] = operation === 'underline.curly' ? ['underline.single', 'text']
     : operation === 'hyperlink' || operation === 'underline.single' ? ['text'] : []
   const candidates = alternatives.map(op => Object.freeze({operation: op, ...walk(input, op)}))
-  return Object.freeze({operation, ...walk(input, operation), alternatives: Object.freeze(candidates)})
+  return Object.freeze({operation, ...walk(input, operation, rules), alternatives: Object.freeze(candidates)})
 }

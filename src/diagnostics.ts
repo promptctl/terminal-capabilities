@@ -1,3 +1,5 @@
+import {references} from './catalogue.js'
+import {publicPath} from './routes.js'
 import {copyObservation, sameScope, type assess, type Capture, type Observation, type Operation, type Reason, type Scope} from './evidence.js'
 import type {linkDecision} from './links.js'
 
@@ -89,14 +91,10 @@ type Parser = ReturnType<typeof linkDecision>['parser']
 function describeParser(parser: Parser, input: Capture, facts: ReturnType<typeof assess>) {
   if (!parser) return undefined
   const {version, inferred, matches} = parser
-  // [LAW:domain-language] Extension positions identify caller rules without logging their free-form IDs.
-  const rules = matches.map(rule => rule.extensionIndex === undefined
-    ? Object.freeze({origin: 'published', id: rule.id, citation: rule.citation} as const)
-    : Object.freeze({origin: 'caller', index: rule.extensionIndex} as const))
   return Object.freeze({
     product: version.product, version: version.exact ?? 'unknown',
     source: parser.source, ...(parser.at !== undefined && {at: parser.at}),
-    variant: input.build?.variant ?? (parser.source === 'environment-hint' ? 'environment-hint' : 'upstream'), inferred, rules: Object.freeze(rules),
+    variant: input.build?.variant ?? (parser.source === 'environment-hint' ? 'environment-hint' : 'upstream'), inferred, rules: references(matches),
     disposition: inferred === 'unknown' ? 'no-match' : facts.support === 'unknown' ? 'applied'
       : facts.support === inferred ? 'corroborated' : 'superseded'
   })
@@ -125,7 +123,7 @@ export function details(input: Capture, decision: Decision, parser: Parser, hist
   }) : undefined
   return Object.freeze({
     scope, output: input.output, role: input.role, overlap: input.overlap,
-    path: input.path, formatter: input.formatter[op] ?? 'preserve',
+    path: publicPath(input.path), formatter: input.formatter[op] ?? 'preserve',
     evidence, before: Object.freeze(evidence.filter(e => e.disposition === 'applicable').map(e => e.index)),
     after: Object.freeze(evidence.filter(e => e.disposition === 'post-action').map(e => e.index)),
     discarded: Object.freeze(evidence.filter(e => e.disposition.startsWith('other-')).map(e => e.index)),

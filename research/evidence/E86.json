@@ -1,0 +1,345 @@
+{
+  "question": "Q02.1",
+  "method": "M02.3",
+  "utc": "2026-12-16T18:59:46.846648+00:00",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "node": "v26.15.0",
+  "version": "tmux 3.8a",
+  "binary": "39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0",
+  "frame": "1b5b313b31485b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d454e441b5b353b314852454144591b50746d75783b1b1b5b333b31485b1b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b1b5c74686572651b1b5d383b3b1b1b5c5d454e441b5c1b5b373b314846494e495348",
+  "instruments": {
+    "implementation/tmux_grid.py": "7a93b3e8f72091539ab65e77f0b81d028069960a72b5dedbd9c5c84299735315",
+    "clients.py": "36c26a7f9ffeb4b727006d4744aacf57e612f83798a579aa2af317641f6a7916",
+    "foundations/transport/grid.mjs": "81f7e0c6b96efbd49d563d8ee72da9de78eaffaf5bf111a39792db326c74165f",
+    "display/package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+  },
+  "rows": [
+    {
+      "request": "",
+      "setting": "off",
+      "config": "set -g status off\nset -g set-titles off\nset -g default-terminal xterm-256color\nset -g allow-passthrough off\n",
+      "before": {
+        "client": "xterm-256color|80|24|bpaste,ccolour,clipboard,cstyle,focus,title",
+        "option": "off",
+        "visible": "1|1"
+      },
+      "pane": {
+        "pane_term": "xterm-256color"
+      },
+      "ack": {
+        "sent": "1b5b313b31485b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d454e441b5b353b314852454144591b50746d75783b1b1b5b333b31485b1b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b1b5c74686572651b1b5d383b3b1b1b5c5d454e441b5c1b5b373b314846494e495348"
+      },
+      "startup": {
+        "hex": "1b5b3f31303439681b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b48",
+        "elapsed_ns": 154368375
+      },
+      "observed": {
+        "hex": "5b74686572655d454e441b5b353b314852454144591b5b373b314846494e495348",
+        "elapsed_ns": 20792
+      },
+      "after": {
+        "client": "xterm-256color|80|24|bpaste,ccolour,clipboard,cstyle,focus,title",
+        "option": "off",
+        "visible": "1|1"
+      },
+      "parser": {
+        "replies": [
+          "1b5b3f313b3263",
+          "1b5b3e303b3237363b3063",
+          "1b5b3f323032363b322479"
+        ],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 0,
+              "links": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            6,
+            6
+          ]
+        }
+      },
+      "teardown": {
+        "exit": 0,
+        "changed": [
+          3
+        ],
+        "lflag_delta": 536870912,
+        "restored": true
+      },
+      "writer": {
+        "restored": true
+      },
+      "server_exited": true,
+      "description_sha256": "9bf1d9f75886134b6a7d94d31ce14684fa2b3d8a9156debc9be85709d9f88b39",
+      "elapsed_ns": 403287000
+    },
+    {
+      "request": "",
+      "setting": "on",
+      "config": "set -g status off\nset -g set-titles off\nset -g default-terminal xterm-256color\nset -g allow-passthrough on\n",
+      "before": {
+        "client": "xterm-256color|80|24|bpaste,ccolour,clipboard,cstyle,focus,title",
+        "option": "on",
+        "visible": "1|1"
+      },
+      "pane": {
+        "pane_term": "xterm-256color"
+      },
+      "ack": {
+        "sent": "1b5b313b31485b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d454e441b5b353b314852454144591b50746d75783b1b1b5b333b31485b1b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b1b5c74686572651b1b5d383b3b1b1b5c5d454e441b5c1b5b373b314846494e495348"
+      },
+      "startup": {
+        "hex": "1b5b3f31303439681b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b48",
+        "elapsed_ns": 155047708
+      },
+      "observed": {
+        "hex": "1b5b333b31485b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d454e441b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31485b74686572655d454e441b5b353b314852454144591b5b373b314846494e4953481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+        "elapsed_ns": 87292
+      },
+      "after": {
+        "client": "xterm-256color|80|24|bpaste,ccolour,clipboard,cstyle,focus,title",
+        "option": "on",
+        "visible": "1|1"
+      },
+      "parser": {
+        "replies": [
+          "1b5b3f313b3263",
+          "1b5b3e303b3237363b3063",
+          "1b5b3f323032363b322479"
+        ],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 0,
+              "links": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "row": 2,
+              "col": 0,
+              "links": [
+                null,
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            6,
+            6
+          ]
+        }
+      },
+      "teardown": {
+        "exit": 0,
+        "changed": [
+          3
+        ],
+        "lflag_delta": 536870912,
+        "restored": true
+      },
+      "writer": {
+        "restored": true
+      },
+      "server_exited": true,
+      "description_sha256": "9bf1d9f75886134b6a7d94d31ce14684fa2b3d8a9156debc9be85709d9f88b39",
+      "elapsed_ns": 435926584
+    },
+    {
+      "request": "hyperlinks",
+      "setting": "off",
+      "config": "set -g status off\nset -g set-titles off\nset -g default-terminal xterm-256color\nset -g allow-passthrough off\n",
+      "before": {
+        "client": "xterm-256color|80|24|bpaste,ccolour,clipboard,hyperlinks,cstyle,focus,title",
+        "option": "off",
+        "visible": "1|1"
+      },
+      "pane": {
+        "pane_term": "xterm-256color"
+      },
+      "ack": {
+        "sent": "1b5b313b31485b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d454e441b5b353b314852454144591b50746d75783b1b1b5b333b31485b1b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b1b5c74686572651b1b5d383b3b1b1b5c5d454e441b5c1b5b373b314846494e495348"
+      },
+      "startup": {
+        "hex": "1b5b3f31303439681b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b48",
+        "elapsed_ns": 154188833
+      },
+      "observed": {
+        "hex": "5b1b5d383b69643d746d7578313b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d454e441b5b353b314852454144591b5b373b314846494e495348",
+        "elapsed_ns": 21459
+      },
+      "after": {
+        "client": "xterm-256color|80|24|bpaste,ccolour,clipboard,hyperlinks,cstyle,focus,title",
+        "option": "off",
+        "visible": "1|1"
+      },
+      "parser": {
+        "replies": [
+          "1b5b3f313b3263",
+          "1b5b3e303b3237363b3063",
+          "1b5b3f323032363b322479"
+        ],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 0,
+              "links": [
+                null,
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            6,
+            6
+          ]
+        }
+      },
+      "teardown": {
+        "exit": 0,
+        "changed": [
+          3
+        ],
+        "lflag_delta": 536870912,
+        "restored": true
+      },
+      "writer": {
+        "restored": true
+      },
+      "server_exited": true,
+      "description_sha256": "9bf1d9f75886134b6a7d94d31ce14684fa2b3d8a9156debc9be85709d9f88b39",
+      "elapsed_ns": 444064333
+    },
+    {
+      "request": "hyperlinks",
+      "setting": "on",
+      "config": "set -g status off\nset -g set-titles off\nset -g default-terminal xterm-256color\nset -g allow-passthrough on\n",
+      "before": {
+        "client": "xterm-256color|80|24|bpaste,ccolour,clipboard,hyperlinks,cstyle,focus,title",
+        "option": "on",
+        "visible": "1|1"
+      },
+      "pane": {
+        "pane_term": "xterm-256color"
+      },
+      "ack": {
+        "sent": "1b5b313b31485b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d454e441b5b353b314852454144591b50746d75783b1b1b5b333b31485b1b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b1b5c74686572651b1b5d383b3b1b1b5c5d454e441b5c1b5b373b314846494e495348"
+      },
+      "startup": {
+        "hex": "1b5b3f31303439681b5b481b5b324a1b5b3f31681b3d1b5b3f31326c1b5b3f3235681b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f313030366c1b5b3f313030356c1b5b3f32303034681b5b3f32303331681b5b3f3939366e1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b631b5b3e631b5b3e711b5b3f3230323624701b5d31303b3f1b5c1b5d31313b3f1b5c1b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b481b5b3138741b5b3134741b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f31303032681b5b3f32356c1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b0d0a1b5b4b1b5b3f31326c1b5b3f3235681b5b48",
+        "elapsed_ns": 152116375
+      },
+      "observed": {
+        "hex": "1b5b333b31485b1b5d383b69643d73616d706c653b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d454e441b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b31485b1b5d383b69643d746d7578313b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c74686572651b5d383b3b1b5c5d454e441b5b353b314852454144591b5b373b314846494e4953481b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+        "elapsed_ns": 29500
+      },
+      "after": {
+        "client": "xterm-256color|80|24|bpaste,ccolour,clipboard,hyperlinks,cstyle,focus,title",
+        "option": "on",
+        "visible": "1|1"
+      },
+      "parser": {
+        "replies": [
+          "1b5b3f313b3263",
+          "1b5b3e303b3237363b3063",
+          "1b5b3f323032363b322479"
+        ],
+        "grid": {
+          "labels": [
+            {
+              "row": 0,
+              "col": 0,
+              "links": [
+                null,
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                null
+              ]
+            },
+            {
+              "row": 2,
+              "col": 0,
+              "links": [
+                null,
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                "https://synthetic.invalid/id",
+                null
+              ]
+            }
+          ],
+          "size": [
+            80,
+            24
+          ],
+          "cursor": [
+            6,
+            6
+          ]
+        }
+      },
+      "teardown": {
+        "exit": 0,
+        "changed": [
+          3
+        ],
+        "lflag_delta": 536870912,
+        "restored": true
+      },
+      "writer": {
+        "restored": true
+      },
+      "server_exited": true,
+      "description_sha256": "9bf1d9f75886134b6a7d94d31ce14684fa2b3d8a9156debc9be85709d9f88b39",
+      "elapsed_ns": 436523625
+    }
+  ]
+}

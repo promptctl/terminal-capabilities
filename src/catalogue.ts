@@ -97,3 +97,11 @@ export function catalogue(extension?: Extension, withdrawn: readonly string[] = 
     }
   })
 }
+
+export function references(matches: readonly ReturnType<typeof compile>[]) {
+  // [LAW:domain-language] Extension positions identify caller rules without logging their free-form IDs.
+  const rules = matches.map(rule => rule.extensionIndex === undefined
+    ? Object.freeze({origin: 'published', id: rule.id, citation: rule.citation} as const)
+    : Object.freeze({origin: 'caller', index: rule.extensionIndex} as const))
+  return Object.freeze(rules)
+}

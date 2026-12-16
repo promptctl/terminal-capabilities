@@ -9,7 +9,7 @@ type Use = Readonly<{
   kind: 'use'
   encoding: 'osc8'
   forced?: true
-  route: readonly Readonly<{kind: 'native' | 'unknown'; at: number}>[]
+  route: readonly Readonly<{kind: 'native' | 'wrapped' | 'unknown'; at: number}>[]
   text: 'include-url' | 'linked-label'
 }>
 // [LAW:types-are-the-program] A negative or conflicting answer carries no usable route.
@@ -56,7 +56,7 @@ function identity(input: Capture, display?: DisplayIdentity) {
 export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>,
   text: ReturnType<typeof textDecision>, observed?: DisplayIdentity) {
   const plain = text.advice
-  const {facts, active, blocks, delivery, checkEnabled} = context(input, 'hyperlink')
+  const {facts, active, blocks, delivery, checkEnabled} = context(input, 'hyperlink', undefined, rules)
   const selected = identity(input, observed)
   const parser = selected?.build && {...rules.lookup(selected.build, 'osc8.parser'),
     source: selected.source, ...('at' in selected && {at: selected.at})}
@@ -91,7 +91,7 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
         text: plain.action.kind === 'reroute' ? 'reroute' : 'plain-url'} as const)}
     }
     const route = Object.freeze(delivery.steps.map(({kind, at}) =>
-      Object.freeze({kind: kind === 'native' ? 'native' : 'unknown', at} as const)))
+      Object.freeze({kind: kind === 'native' || kind === 'wrapped' ? kind : 'unknown', at} as const)))
     const action: Use = Object.freeze({kind: 'use', encoding: 'osc8', route,
       text: input.activation === 'exact' && delivery.outcome === 'delivered' ? 'linked-label' : 'include-url'})
     if (support === 'unknown' || forced) return {...base, support, action: Object.freeze({...action, forced: true})}

@@ -216,3 +216,22 @@ for (const [identity, expected] of [
 terminal.inject({kind: 'version', identity: 'VTE(7600)'}, {responder: 0})
 if (terminal.snapshot().explain('hyperlink').parser?.version !== '0.76.0') throw Error('VTE identity')
 terminal.close()
+
+import {tmuxLink, type TmuxClient} from 'terminal-capabilities'
+const clientFacts: TmuxClient = {
+  version: 'tmux 3.8a', binary: '39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0',
+  term: 'xterm-256color', features: 'bpaste,ccolour,clipboard,cstyle,focus,title',
+  visible: true, allowPassthrough: 'on', request: 'default'
+}
+if (tmuxLink(clientFacts).route !== 'wrapped' ||
+    tmuxLink({...clientFacts, allowPassthrough: 'off'}).route !== 'unavailable' ||
+    tmuxLink({...clientFacts, features: 'hyperlinks', request: 'hyperlinks'}).route !== 'native' ||
+    tmuxLink({version: '3.8a'}).route !== 'unknown') throw Error('Per-client link routes')
+const layered = createSession({output: {kind: 'tty'},
+  path: {hops: [{kind: 'tmux', client: clientFacts}], end: 'display'}})
+layered.declare({kind: 'version', identity: 'alacritty 0.11.0 (8dbaa0b)'}, {responder: 1})
+const routed = layered.snapshot().check('hyperlink').action
+if (routed.kind !== 'use' || routed.route[0].kind !== 'wrapped' || routed.text !== 'include-url') {
+  throw Error('Wrapped link and visible destination')
+}
+layered.close()

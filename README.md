@@ -94,6 +94,31 @@ For a live query use `await session.probe({kind: 'version'}, {responder: 0})` wi
 
 [The identity comparison](research/implementation/D2.1.md) covers two exact executable outputs and two VTE replies. A matching engine can parse links even when its widget policy disables them. Supply a scoped `kind: 'state', value: 'disabled'` observation when the widget disables hyperlinks. An attributed version takes precedence over an unbound reading at the same slot. Inspect the latter with `readUnbound({kind: 'version'}, at)`. Keep the visible URL unless activation has been verified.
 
+## Choose a tmux hyperlink route
+
+```js
+import {tmuxLink, createSession} from 'terminal-capabilities'
+
+// One captured outer client. Use server build and client facts from the same attachment.
+const client = {
+  version: 'tmux 3.8a',
+  binary: '39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0',
+  term: 'xterm-256color',
+  features: 'bpaste,ccolour,clipboard,cstyle,focus,title',
+  request: 'default', visible: true, allowPassthrough: 'on'
+}
+const transport = tmuxLink(client) // route 'wrapped'
+const session = createSession({output: {kind: 'tty'},
+  path: {hops: [{kind: 'tmux', client}], end: 'display'}})
+session.declare({kind: 'version', identity: 'alacritty 0.11.0 (8dbaa0b)'}, {responder: 1})
+const report = session.snapshot().explain('hyperlink')
+session.close()
+```
+
+Supply the release or `tmux -V` string, server executable SHA-256, outer `client_termname`, effective `client_termfeatures` (CSV or tokens), actual feature request and pane visibility. Read the effective `allow-passthrough` value. Use `'unsupported'` for a confirmed absent option. Omit unknown fields. Refresh the facts on client change. [The tmux comparison](research/implementation/D2.2.md) documents the measured configurations and limits.
+
+`native` permits ordinary OSC 8. For `wrapped` the writer supplies a tmux DCS envelope with doubled escapes around the link. The route describes transport of a short frame to one visible client. Check the actual payload and the byte `limit` on each hop with `planAudience` for a shared write. A later redraw can replace opaque content. Use the fallback for `unavailable` (both routes excluded) or `unknown` (insufficient evidence). Inspect `transport.native` and `transport.wrapped` for the individual rule citations. Follow the session action for parser support, permission and visible URL policy. Pass the same optional catalogue to `tmuxLink`, `tracePath`, `createSession` and `planAudience` when testing a withdrawal.
+
 ## Write a diagnostic
 
 ```js
