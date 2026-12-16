@@ -456,3 +456,7 @@ With neither build nor colour hint the same writer got plain output for all four
 In [E81](evidence/E81.json), negative or contradictory text support made the prose and italic decisions reroute. With the same facts the link advised a plain URL, the empty preview list advised text and progress with an unknown handler advised in-band output. Positive or absent text evidence let prose stay on the original writer. A caller following the different fallbacks can get conflicting instructions for one diagnosis.
 
 With raw support declared but no grant, the standalone check chose cooked input. The mouse plan preserved the unknown mode and called the keyboard fallback available. A grant enabled the raw recommendation. Denial blocked the keyboard alternative. The [seven cases](comparisons.md#q281--m281) do not show a permission bypass. They expose an ambiguity about which keyboard path is available. No terminal bytes were sent.
+
+## F83
+
+In [E82](evidence/E82.json), the [installed CLI](implementation/D1.1.md) kept all six JSON reports intact. One diagnosis reached the separate PTY or redirected less process. The shared pipe and both unidentified layouts sent it to the other PTY. The unidentified split pipe was physically usable but indistinguishable from a shared one at decision time. Without a separate writer the caller declined. This tests the supplied launcher identities and final bytes under [M28.2](comparisons.md#q281--m282). It cannot discover an alias hidden by an incorrect launcher declaration.
