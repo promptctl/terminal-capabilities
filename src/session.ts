@@ -23,7 +23,8 @@ export type SessionSnapshot = Snapshot & Readonly<{
 // [LAW:parse-dont-validate] Copy caller-owned lists and keep only fields belonging to the observation.
 function copy(reply: Reply): Reply {
   const positive = (v: number) => Number.isSafeInteger(v) && v > 0
-  switch (reply.kind) {
+  const {kind} = reply
+  switch (kind) {
     case 'window': {
       const saved = copyWindow(reply)
       if (saved) return saved
@@ -41,31 +42,33 @@ function copy(reply: Reply): Reply {
     }
     case 'attributes':
       if (!Array.isArray(reply.codes) || !reply.codes.length || ![...reply.codes].every(n => positive(n) || n === 0)) break
-      return Object.freeze({kind: reply.kind, codes: Object.freeze([...reply.codes])})
+      return Object.freeze({kind, codes: Object.freeze([...reply.codes])})
     case 'mode':
       if (!statuses.includes(reply.status)) break
-      return Object.freeze({kind: reply.kind, mode: reply.mode, status: reply.status})
+      return Object.freeze({kind, mode: reply.mode, status: reply.status})
     case 'keyboard':
       if (!(positive(reply.flags) || reply.flags === 0)) break
-      return Object.freeze({kind: reply.kind, flags: reply.flags})
+      return Object.freeze({kind, flags: reply.flags})
     case 'cursor':
       if (!positive(reply.row) || !positive(reply.column)) break
-      return Object.freeze({kind: reply.kind, row: reply.row, column: reply.column})
+      return Object.freeze({kind, row: reply.row, column: reply.column})
     case 'colour':
       if (!Array.isArray(reply.rgb) || reply.rgb.length !== 3 ||
         ![...reply.rgb].every(c => typeof c === 'string' && /^[0-9a-f]{1,4}$/i.test(c))) break
-      return Object.freeze({kind: reply.kind, selector: reply.selector,
+      return Object.freeze({kind, selector: reply.selector,
         rgb: Object.freeze([reply.rgb[0], reply.rgb[1], reply.rgb[2]] as const)})
     case 'image':
       if (typeof reply.code !== 'string' || !(reply.result === 'ok' && reply.code === 'OK' ||
         reply.result === 'error' && /^E[A-Z0-9_]+$/.test(reply.code))) break
-      return Object.freeze({kind: reply.kind, id: reply.id, result: reply.result, code: reply.code})
+      return Object.freeze({kind, id: reply.id, result: reply.result, code: reply.code})
   }
   throw new TypeError('Invalid terminal observation')
 }
 
-function slot(query: Query, at: number) {
-  return at + ':' + replyKey(query)
+// [LAW:one-source-of-truth] A writer-only version must neither replace nor cancel an attributed one.
+function slot(query: Query, at: number, responder?: number) {
+  const scope = query.kind === 'version' && responder !== undefined ? 'responder:' : ''
+  return scope + at + ':' + replyKey(query)
 }
 
 type Position = number | Readonly<{responder: number}>
@@ -78,11 +81,13 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
   let status: Status = 'attached'
   const readings = new Map<string, Reading>()
   const sizes = new Map<number, ReturnType<typeof copySizes>>()
-  type Interest = {query: Query; at: number; retire?: () => void}
+  type Interest = {query: Query; at: number; key: string; retire?: () => void}
   const pending = new Set<Interest>()
 
-  function retireWhere(affected: (query: Query, at: number) => boolean) {
-    for (const entry of [...pending]) if (affected(entry.query, entry.at)) {
+  function retireWhere(affected: (entry: Interest) => boolean, before?: Interest) {
+    for (const entry of [...pending]) {
+      if (entry === before) break
+      if (!affected(entry)) continue
       pending.delete(entry)
       entry.retire?.()
     }
@@ -93,17 +98,19 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     const retained = new Map(readings)
     const grids = new Map(sizes)
     // [LAW:domain-language] A writer slot and an ordered reply alone cannot identify the display.
-    const {path} = base.input
+    const {input} = base
+    const {path} = input
+    const attachment = {generation, status}
     const end = path === 'direct' ? 0 : typeof path === 'object' && 'hops' in path && path.end === 'display'
       ? path.hops.length : undefined
-    const version = end === undefined ? undefined : retained.get(slot({kind: 'version'}, end))
+    const version = end === undefined ? undefined : retained.get(slot({kind: 'version'}, end, end))
     const current = version?.reply.kind === 'version' && version.responder !== undefined
-      ? withIdentity(base.input, rules, {at: version.at, source: version.source, identity: version.reply.identity})
+      ? withIdentity(input, rules, {at: version.at, source: version.source, identity: version.reply.identity})
       : base
-    const result = {...current, generation, status,
+    const result = {...current, ...attachment,
       sizes: (at = 0) => grids.get(at) ?? copySizes([]),
-      read: (query: Query, at = 0) => retained.get(slot(query, at))}
-    Object.defineProperty(result, 'input', {value: base.input, enumerable: false})
+      read: (query: Query, at = 0) => retained.get(slot(query, at, at)) ?? retained.get(slot(query, at))}
+    Object.defineProperty(result, 'input', {value: input, enumerable: false})
     return Object.freeze(result)
   }
 
@@ -115,16 +122,26 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     }
   }
 
-  function remember(reply: Reply, source: Source, at: number, timing?: ReplyTiming, responder?: number) {
+  // [LAW:single-enforcer] A declared answer point constrains live and saved responder claims alike.
+  function boundResponder(request: Query, explicit?: number) {
+    const route = request.kind === 'cursor' ? tracePath(base.input, 'cursor.query') : undefined
+    const known = route?.outcome === 'answered' && typeof route.at === 'number' ? route.at : undefined
+    if (known !== undefined && explicit !== undefined && known !== explicit) throw new RangeError('Contradictory responder')
+    return explicit ?? known
+  }
+
+  function remember(reply: Reply, source: Source, position: Position, timing?: ReplyTiming) {
     const initial = base
+    const at = typeof position === 'number' ? position : position.responder
+    checkHop(at)
     const saved = copy(reply)
     if (initial !== base) throw new Error('Session changed during observation')
-    checkHop(at)
-    const key = slot(saved, at)
+    const responder = typeof position === 'number' ? undefined : boundResponder(saved, at)
+    const key = slot(saved, at, responder)
     // [LAW:no-ambient-temporal-coupling] Commit before invoking cleanup that can change the attachment.
     readings.set(key, Object.freeze({at, generation, source, reply: saved, ...(timing && {timing}),
       ...(responder !== undefined && {responder})}))
-    if (source !== 'probe') retireWhere((query, position) => slot(query, position) === key)
+    if (source !== 'probe') retireWhere(entry => entry.key === key)
   }
 
   async function probe(query: Query, options?: ProbeOptions & {readonly responder?: number}) {
@@ -135,13 +152,13 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     }
     // [LAW:no-ambient-temporal-coupling] Retirement can happen after acceptance but before this continuation.
     // [LAW:domain-language] The observation point defaults to the writer. Only a declared path identifies a responder.
-    const route = query.kind === 'cursor' ? tracePath(base.input, 'cursor.query') : undefined
-    const known = route?.outcome === 'answered' && typeof route.at === 'number' ? route.at : undefined
-    const responder = options?.responder ?? known
-    if (known !== undefined && known !== responder) throw new RangeError('Contradictory responder')
+    const initial = base
+    const request = Object.freeze({...query})
+    const responder = boundResponder(request, options?.responder)
+    if (initial !== base) throw new Error('Session changed during probe')
     const at = responder ?? 0
     checkHop(at)
-    const entry: Interest = {query: Object.freeze({...query}), at}
+    const entry: Interest = {query: request, at, key: slot(request, at, responder)}
     pending.add(entry)
     try {
       const outcome = await owner.subscribe(entry.query, options, subject, retire => {
@@ -149,7 +166,11 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
         return pending.has(entry)
       }, responder)
       const applied = pending.has(entry) && outcome.kind === 'reply' && outcome.origin === 'ordered'
-      if (applied) remember(outcome.reply, 'probe', at, outcome.timing, responder)
+      if (applied) {
+        remember(outcome.reply, 'probe', responder === undefined ? at : {responder}, outcome.timing)
+        // [LAW:no-ambient-temporal-coupling] Host cleanup may finish a later exchange before this continuation.
+        retireWhere(earlier => earlier.key === entry.key, entry)
+      }
       return Object.freeze({outcome, applied, snapshot: view()})
     } finally {
       pending.delete(entry)
@@ -163,7 +184,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
         : change === 'output' ? q.kind === 'cursor'
           : change === 'theme' ? q.kind === 'colour' : q.kind === 'mode' && q.mode === change.mode)
     for (const [key, reading] of readings) if (affects(reading.reply, reading.at)) readings.delete(key)
-    retireWhere(affects)
+    retireWhere(entry => affects(entry.query, entry.at))
   }
 
   function invalidate(change: Change) {
@@ -204,14 +225,9 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     status = 'attached'
     retireWhere(() => true)
   }
-  function save(source: 'declared' | 'injected', reply: Reply, position: Position) {
-    if (typeof position === 'number') return remember(reply, source, position)
-    const {responder} = position
-    remember(reply, source, responder, undefined, responder)
-  }
   return Object.freeze({snapshot: view, probe, invalidate, resize, attach,
-    declare(reply: Reply, position: Position = 0) { save('declared', reply, position) },
-    inject(reply: Reply, position: Position = 0) { save('injected', reply, position) },
+    declare(reply: Reply, position: Position = 0) { remember(reply, 'declared', position) },
+    inject(reply: Reply, position: Position = 0) { remember(reply, 'injected', position) },
     suspend() { if (status === 'attached') leave('suspended') },
     resume() { if (status === 'suspended') status = 'attached' },
     detach() { leave('detached') }, close() { leave('closed') }})

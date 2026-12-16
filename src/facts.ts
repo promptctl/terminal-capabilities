@@ -47,7 +47,7 @@ export function published(): Rule[] {
   // [LAW:domain-language] Both E23 widgets exposed the URI with policy enabled. No activation claim.
   for (const version of ['0.76.0', '0.84.0']) {
     add('vte', version, 'osc8.parser', true,
-      {question: 'Q07.1', method: 'M07.5', finding: 'F86', evidence: 'E85'})
+      {question: 'Q07.1', method: 'M07.5b', finding: 'F86', evidence: 'E85b'})
   }
   add('tmux', '3.2a', 'passthrough.option', false, tags)
   add('tmux', '3.3', 'passthrough.option', true, tags)

@@ -97,3 +97,66 @@ test('a withdrawn rule stays withdrawn across suspend, resume and reattachment',
   }
   assert.equal(session.snapshot().check(link).support, 'unknown')
 })
+
+test('an unbound reading cannot cancel or displace an identified display', async () => {
+  const h = fixture(true)
+  const session = createSession(hinted, h.coordinator)
+  session.declare({...version, identity: 'alacritty 0.10.1 (2844606)'}, direct)
+  const pending = session.probe(version, direct)
+  session.inject({...version, identity: 'tmux 3.8a'})
+  assert.equal(session.snapshot().check(link).support, 'unsupported')
+  assert.equal(session.snapshot().read(version).responder, 0)
+  h.send(frame('24.04'))
+  assert.equal((await pending).applied, true)
+  assert.equal(session.snapshot().check(link).support, 'supported')
+})
+
+test('a replacement during attribution cannot inherit the previous display identity', async () => {
+  const h = fixture(true)
+  const session = createSession(target, h.coordinator)
+  const position = {get responder() { session.attach(target); return 0 }}
+  assert.throws(() => session.declare(positive, position), /Session changed/)
+  await assert.rejects(session.probe(version, position), /Session changed/)
+  assert.equal(session.snapshot().check(link).support, 'unknown')
+  assert.deepEqual(h.writes, [])
+})
+
+test('disabled VTE policy blocks encoding even with a parser and explicit preference', () => {
+  const scope = {target: 'w', recipient: 'd', generation: 1}
+  const session = createSession({...target, scope, links: 'always', observations: [
+    {operation: link, scope, source: 'widget', when: 'before', kind: 'state', value: 'disabled'}
+  ]})
+  session.inject(parseReply(frame('24.04')), direct)
+  const advice = session.snapshot().check(link)
+  assert.equal(advice.support, 'supported')
+  assert.equal(advice.action.text, 'plain-url')
+  assert.equal(advice.action.cause, 'operation.disabled')
+})
+
+test('a newer answer wins when cleanup completes another exchange within the same clock tick', async () => {
+  const h = fixture(false)
+  const session = createSession(target, h.coordinator)
+  const claim = h.host.claim
+  let newer
+  h.host.claim = offer => {
+    const release = claim(offer)
+    h.host.claim = claim
+    return () => {
+      release()
+      newer = session.probe(version, direct)
+      h.send(frame('26.04'))
+    }
+  }
+  const older = session.probe(version, direct)
+  h.send(frame('24.04'))
+  assert.equal((await older).applied, false)
+  assert.equal((await newer).applied, true)
+  assert.equal(session.snapshot().explain(link).parser.version, '0.84.0')
+  h.clean()
+})
+
+test('a saved responder respects known query termination', () => {
+  const layer = {kind: 'layer', handles: {'cursor.query': 'answered'}}
+  const session = createSession({...target, path: {hops: [layer], end: 'display'}})
+  assert.throws(() => session.inject({kind: 'cursor', row: 2, column: 1}, {responder: 1}), /Contradictory/)
+})

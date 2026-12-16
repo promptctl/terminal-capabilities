@@ -32,10 +32,10 @@ export function context(input: WriterFacts, operation: Operation, sample?: strin
     }
   }
   // [LAW:single-enforcer] Mode acquisition can use initially disabled state. A preference still applies.
-  function checkEnabled(initialState = false) {
+  function checkEnabled({initialState = false, considerPreference = true} = {}) {
     const disabled = facts.before.filter(i => {
       const item = input.observations[i]!
-      return item.kind === 'preference' && item.value === 'never' ||
+      return considerPreference && item.kind === 'preference' && item.value === 'never' ||
         !initialState && item.kind === 'state' && item.value === 'disabled'
     })
     if (disabled.length) blocks.push(reason('operation.disabled', disabled))
@@ -49,7 +49,7 @@ export function effect(input: Capture, operation: Operation, options: {block?: s
   if (options.block) blocks.push(reason(options.block))
   if (!display(input) || input.role === 'pager') blocks.push(reason('sink.noninteractive'))
   if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
-  checkEnabled(options.initialState)
+  checkEnabled({initialState: options.initialState ?? false})
   const grants = facts.before.filter(i => {
     const item = input.observations[i]!
     return item.kind === 'permission' && item.value === 'allow'

@@ -54,7 +54,7 @@ function identity(input: Capture, display?: DisplayIdentity) {
 export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>,
   text: ReturnType<typeof textDecision>, observed?: DisplayIdentity) {
   const plain = text.advice
-  const {facts, active, blocks, delivery} = context(input, 'hyperlink')
+  const {facts, active, blocks, delivery, checkEnabled} = context(input, 'hyperlink')
   const selected = identity(input, observed)
   const parser = selected?.build && {...rules.lookup(selected.build, 'osc8.parser'),
     source: selected.source, ...('at' in selected && {at: selected.at})}
@@ -66,6 +66,8 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   const forced = preference === 'always'
   if (preference === 'never') blocks.push(reason('links.disabled'))
   if (support === 'unsupported' || support === 'conflict') blocks.push(reason('links.' + support))
+  // [LAW:domain-language] A disabled widget still has its parser, even under explicit link preference.
+  checkEnabled({considerPreference: false})
   if (input.activation === 'unsafe') blocks.push(reason('activation.unsafe'))
   if (!forced) {
     if (!display(input)) blocks.push(reason('sink.redirected'))

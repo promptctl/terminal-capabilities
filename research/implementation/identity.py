@@ -1,4 +1,4 @@
-"""M07.5. Pass retained host strings and recorded response bytes to a private install."""
+"""M07.5b. Pass retained host strings and recorded response bytes to a private install."""
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -40,7 +40,7 @@ if __name__ == '__main__':
                          timeout=10, check=True)
     rows = [dict(request=request, result=result)
             for request, result in zip(inputs, json.loads(run.stdout), strict=True)]
-    record = dict(question='Q07.1', method='M07.5', utc=datetime.now(timezone.utc).isoformat(),
+    record = dict(question='Q07.1', method='M07.5b', utc=datetime.now(timezone.utc).isoformat(),
                   package=package, sha256=sha, node=version, python=platform.python_version(),
                   system=platform.platform(), recorder=sha256(HERE.read_bytes()).hexdigest(),
                   caller=sha256(caller.read_bytes()).hexdigest(),

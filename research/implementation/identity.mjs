@@ -16,9 +16,10 @@ function inspect({executable, hint, frame, responder, pane}) {
   if (frame) session.inject(reply, responder === undefined ? 0 : {responder})
   else session.declare(reply, {responder: 0})
   const current = report()
+  const reading = session.snapshot().read(reply, responder)
   session.close()
   const closed = session.snapshot()
-  return {passive, current, status: closed.status, retired: !closed.read(reply, responder)}
+  return {passive, current, reading, status: closed.status, retired: !closed.read(reply, responder)}
 }
 
 console.log(JSON.stringify(JSON.parse(readFileSync(0, 'utf8')).map(inspect)))
