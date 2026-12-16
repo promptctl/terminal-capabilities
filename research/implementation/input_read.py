@@ -40,7 +40,7 @@ def read(record):
         choice = dict(kind='use', mode=mode, index=1) if mode else None
         keys = mode in ('acquire', 'inherited')
         line = dict(kind='use', mode='line', index=1) if name in ('line', 'acquired', 'failure') else None
-        decline = dict(kind='decline')
+        decline = dict(kind='decline', cause='input.no-handle')
         standalone = same_json(seen['choices']['line'], line or decline) and same_json(
             seen['choices']['raw'], choice if keys else decline)
         prompt = same_json(seen['prompt'].get('binding'), line) and seen['prompt']['kind'] == ('use' if line else 'decline')

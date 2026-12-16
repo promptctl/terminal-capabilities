@@ -185,10 +185,10 @@ if (modes.raw.kind !== 'use' || modes.raw.index !== 1 || modes.raw.mode !== 'acq
 const owner = createSession({output: {}, inputs: handles})
 const observed = owner.snapshot()
 const prompt = observed.check('input.line').action
-if (prompt.kind !== 'use' || prompt.binding.kind !== 'use') throw Error('No prompt')
+if (prompt.kind !== 'use' || prompt.binding.kind === 'declared') throw Error('No prompt')
 const cooked: 'line' = prompt.binding.mode
 const fallback = planMouse(observed, {mode: 1000, encoding: 'sgr', coordinates: 'cell'}).keyboardFallback
-if (fallback.kind !== 'available' || fallback.binding.kind !== 'use') throw Error('No key')
+if (fallback.kind !== 'available' || fallback.binding.kind === 'declared') throw Error('No key')
 const keyMode: 'inherited' | 'acquire' = fallback.binding.mode
 if (keyMode !== 'acquire' || cooked !== 'line') throw Error('Unexpected mode')
 owner.close()

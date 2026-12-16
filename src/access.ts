@@ -1,5 +1,10 @@
 import {assess, reason, type Capture, type Reasons} from './evidence.js'
 
+type Selection = NonNullable<Capture['inputs']>
+function chosen<T extends Selection['raw' | 'line']>(item: T | undefined): item is Extract<T, {kind: 'use'}> {
+  return item?.kind === 'use'
+}
+
 // [LAW:one-way-deps] Output routing and display support say nothing about a separately opened reader.
 function access<M extends 'line' | 'raw'>(input: Capture, mode: M) {
   const operation = `input.${mode}` as const
@@ -14,13 +19,12 @@ function access<M extends 'line' | 'raw'>(input: Capture, mode: M) {
         (item.kind === 'preference' && item.value === 'never')) denials.push(index)
   }
   const delivery = input.inputs
-  const uncertain = delivery?.checks.some(check => check[mode].endsWith('.unknown'))
   // [LAW:single-enforcer] A declaration can describe a host dispatcher, never override a measured refusal.
   const refused = denials.length ? reason('input.denied', denials) :
     facts.support === 'unsupported' || facts.support === 'conflict' ? facts.reasons[0] :
-    selected?.kind === 'decline' ? reason(uncertain ? 'input.unknown' : 'input.no-handle') :
+    selected?.kind === 'decline' ? reason(selected.cause) :
     !selected && (!grants.length || facts.support !== 'supported') ? reason('input.grant-required') : undefined
-  const binding = selected?.kind === 'use' ? selected : Object.freeze({kind: 'declared'} as const)
+  const binding = chosen(selected) ? selected : Object.freeze({kind: 'declared'} as const)
   const lead = refused ?? reason('input.' + (binding.kind === 'use' ? binding.mode : 'declared'), grants)
   const reasons: Reasons<string> = Object.freeze(lead === facts.reasons[0] ? [lead] as const : [lead, ...facts.reasons] as const)
   const action = refused ? Object.freeze({kind: 'decline', cause: lead.rule} as const)

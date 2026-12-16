@@ -44,9 +44,10 @@ function inspect(source: InputHandle, names: Set<string>) {
   if (!['caller', 'other', 'denied', 'unknown'].includes(reader) ||
       ![true, false, 'unknown'].includes(foreground) ||
       change !== undefined && change !== 'allow' && change !== 'deny') throw new TypeError('Invalid input ownership')
-  const block = reader !== 'caller' ? 'reader.' + reader : foreground === false ? 'input.not-foreground'
+  const block = mode === 'nonterminal' ? 'mode.nonterminal' : foreground === false ? 'input.not-foreground'
+    : reader !== 'caller' ? 'reader.' + reader
     : foreground === 'unknown' ? 'foreground.unknown'
-    : mode === 'nonterminal' || mode === 'unknown' ? 'mode.' + mode : undefined
+    : mode === 'unknown' ? 'mode.unknown' : undefined
   const line = block ?? (mode === 'line' ? 'line' : 'mode.not-line')
   // [LAW:single-enforcer] A grant permits a transition. It is never needed to leave inherited state untouched.
   const raw = block ?? (mode === 'raw' ? 'inherited' : change === 'allow' ? 'acquire' :
@@ -61,9 +62,13 @@ export function selectInput(inputs: readonly InputHandle[]) {
   const checks = Object.freeze(Array.from({length: inputs.length}, (_, index) => inspect(inputs[index]!, names)))
   const line = checks.findIndex(c => c.line === 'line')
   const raw = checks.findIndex(c => c.raw === 'inherited' || c.raw === 'acquire')
-  const decline = Object.freeze({kind: 'decline'} as const)
+  function decline(mode: 'line' | 'raw') {
+    const unknown = checks.some(check => ['reader.unknown', 'foreground.unknown', 'mode.unknown',
+      'input.grant-required'].includes(check[mode]))
+    return Object.freeze({kind: 'decline', cause: unknown ? 'input.unknown' : 'input.no-handle'} as const)
+  }
   return Object.freeze({checks,
-    line: line < 0 ? decline : Object.freeze({kind: 'use', index: line, mode: 'line'} as const),
-    raw: raw < 0 ? decline : Object.freeze({kind: 'use', index: raw,
+    line: line < 0 ? decline('line') : Object.freeze({kind: 'use', index: line, mode: 'line'} as const),
+    raw: raw < 0 ? decline('raw') : Object.freeze({kind: 'use', index: raw,
       mode: checks[raw]!.raw === 'inherited' ? 'inherited' : 'acquire'} as const)})
 }

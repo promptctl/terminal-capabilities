@@ -93,6 +93,9 @@ test('inherited key delivery needs a blocking one-key read and a current owner',
     const view = createSession({...target, inputs: [candidate]}).snapshot()
     assert.equal(planMouse(view, request).keyboardFallback.kind, 'unknown')
   }
+  const kind = candidate => planMouse(createSession({...target, inputs: [candidate]}).snapshot(), request).keyboardFallback.kind
+  assert.equal(kind({...raw, termios: {...raw.termios, vmin: 2}}), 'unknown')
+  assert.equal(kind({...pipe, reader: 'unknown'}), 'blocked')
   let calls = 0
   const unstable = {...raw, get handle() { return ++calls === 1 ? line.handle : 'alias' }}
   assert.throws(() => selectInput([line, unstable]), /Duplicate/)
