@@ -40,7 +40,8 @@ def evidence(report, facts, before, after):
         status = ('applicable' if i in before else 'post-action' if i in after else
                   'other-generation' if scope['generation'] != 1 else 'other-operation')
         rows.append(dict(fact, index=i, scope=scope, disposition=status))
-    return (same_json(report['evidence'], rows) and same_json(report['before'], before)
+    return (same_json(report['scope'], dict(target='local-1', recipient='local-2', generation=1))
+            and same_json(report['evidence'], rows) and same_json(report['before'], before)
             and same_json(report['after'], after) and same_json(report['discarded'], discarded))
 
 
@@ -54,7 +55,6 @@ def decision(side, op, facts, index, text, action, positive):
     after = [len(facts) - 1]
     observations = list(facts)
     observations[index] = dict(facts[index], value=positive)
-    matches = [item for item in report['related'] if item['operation'] == alternative]
     reason = dict(rule='support.present' if positive else 'support.absent', evidence=[index])
     reasons = [reason]
     expected_action = dict(kind=action)
@@ -65,15 +65,25 @@ def decision(side, op, facts, index, text, action, positive):
         expected_action.update(dict(encoding=alternative) if positive else dict(text='plain'))
     if not positive:
         expected_action['cause'] = 'support.absent'
+    missing = dict(rule='support.missing', evidence=[])
+    primary_reasons = {
+        'input.raw': [dict(rule='input.denied', evidence=[1]), dict(rule='support.present', evidence=[0])],
+        'underline.curly': [missing],
+        'hyperlink': [dict(rule='links.unknown', evidence=[]), missing, dict(rule='activation.unknown', evidence=[])]
+    }[op]
+    fallback = dict(kind='fallback', text=text, cause=primary_reasons[0]['rule'])
+    if text == 'cooked':
+        fallback['binding'] = dict(kind='declared')
+    related = [dict(operation=alternative, support=expected, before=enabled, after=after, reasons=reasons, usable=positive)]
+    if op == 'underline.curly':
+        related.insert(0, dict(operation='text', support='unknown', before=[], after=[], reasons=[missing], usable=True))
     advice = report['advice']
     return (side['same'] is True and advice['operation'] == op and advice['support'] == primary
-            and report['observedSupport'] == primary and advice['action']['kind'] == 'fallback'
-            and advice['action']['text'] == text and direct['operation'] == alternative
+            and report['observedSupport'] == primary and same_json(advice['reasons'], primary_reasons)
+            and same_json(advice['action'], fallback) and direct['operation'] == alternative
             and same_json(direct['action'], expected_action) and direct['support'] == expected
-            and evidence(report, observations, before, after) and len(matches) == 1
-            and same_json(direct['reasons'], reasons)
-            and same_json(matches[0], dict(operation=alternative, support=expected, before=enabled,
-                         after=after, reasons=reasons, usable=positive)))
+            and evidence(report, observations, before, after)
+            and same_json(direct['reasons'], reasons) and same_json(report['related'], related))
 
 
 def read(record):
@@ -119,9 +129,9 @@ def read(record):
                                  and report['advice']['action']['encoding'] == op
                                  and not any(item['operation'] == facts[index]['operation'] for item in report['related']))
         if job == 'keyboard':
-            checks['picker'] = all(side['picker']['kind'] == kind and
-                                   same_json(side['picker']['capability'], side['report']['advice'])
-                                   for side, kind in [(first, 'line'), (last, 'blocked')])
+            checks['picker'] = (same_json(first['picker'], dict(kind='line', capability=old['advice'],
+                                                              binding=dict(kind='declared')))
+                                and same_json(last['picker'], dict(kind='blocked', capability=new['advice'])))
         results[job] = checks
     return results
 

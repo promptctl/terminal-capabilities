@@ -56,25 +56,23 @@ function assessments({facts, related = []}: Decision) {
   return [facts, ...related.map(item => item.facts)]
 }
 
-export function applies(decision: Decision, index: number) {
-  return assessments(decision).some(item => item.before.includes(index))
+export function applicable(decision: Decision) {
+  return new Set(assessments(decision).flatMap(item => item.before))
 }
 
 // [LAW:no-ambient-temporal-coupling] An edit may first affect an alternative several decisions later.
 // Preserve that connection when leaving each snapshot, even if nobody opened the explanation.
 export function retain(decisions: Decision[], history: readonly Correction[], change: Change) {
+  const uses = decisions.map(item => ({operation: item.facts.operation, before: applicable(item)}))
   return [...history, {...change, affected: []}].map(edit => {
     const affected = new Set<Operation>(edit.affected)
-    for (const decision of decisions) {
-      if (applies(decision, edit.index)) affected.add(decision.facts.operation)
-    }
+    for (const {operation, before} of uses) if (before.has(edit.index)) affected.add(operation)
     return {...edit, affected: [...affected]}
   })
 }
 
 function consulted(decision: Decision) {
-  const all = assessments(decision)
-  return {before: new Set(all.flatMap(item => item.before)), after: new Set(all.flatMap(item => item.after))}
+  return {before: applicable(decision), after: new Set(assessments(decision).flatMap(item => item.after))}
 }
 
 function disposition(scope: Scope | undefined, item: Observation, index: number, used: ReturnType<typeof consulted>) {

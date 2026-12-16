@@ -44,6 +44,18 @@ class CorrectionStudy(unittest.TestCase):
         self.assertFalse(rows['text']['corrected'])
         self.assertFalse(rows['keyboard']['initial'] or rows['keyboard']['corrected'] or rows['keyboard']['skipped'])
 
+    def test_primary_evidence_and_picker_binding_have_independent_controls(self):
+        sample = record()
+        span, text, keys = [row['result'] for row in sample['rows']]
+        span['after']['report']['scope']['generation'] = 0
+        text['before']['report']['related'].append({'operation': 'glyph'})
+        keys['after']['report']['advice']['reasons'][0]['evidence'] = [5]
+        keys['after']['picker']['capability']['reasons'][0]['evidence'] = [5]
+        keys['before']['picker']['binding'] = dict(kind='use', index=8, mode='inherited')
+        rows = read(sample)
+        self.assertFalse(rows['span']['corrected'] or rows['text']['initial'])
+        self.assertFalse(rows['keyboard']['corrected'] or rows['keyboard']['picker'])
+
     def test_withdraw_on_changed_generation(self):
         sample = record()
         sample['rows'][1]['request']['target']['observations'][0]['scope']['generation'] = 2
