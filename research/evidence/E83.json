@@ -1,0 +1,801 @@
+{
+  "question": "Q28.1",
+  "method": "M28.3",
+  "utc": "2026-12-16T17:29:47.984644+00:00",
+  "package": "0.17.0",
+  "sha256": "cf37e60ce4243e1f0773d4fd2ea6472e0fdbe18f8b7ae95174aa187911daa509",
+  "node": "v26.15.0",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "recorder": "d857951604d7f6030a649069dd1c9c86b6c68dc5ebc5d1fa5909af92ea6c493d",
+  "caller": "0eada8ee0f14aa425552e3942bb4c012a23908ba8cacad8319c9b57ba7404b71",
+  "helper": "c8ded28225a3ca7392a9ac90404375ecd7cd0dc70d7efa15858935a84efb3904",
+  "barrier": "ee0f30d409ab5efc11bc537169bba511f11e8c7570664de268004999548256ba",
+  "trials": [
+    {
+      "case": "line",
+      "decision": {
+        "choices": {
+          "checks": [
+            {
+              "mode": "nonterminal",
+              "line": "mode.nonterminal",
+              "raw": "mode.nonterminal"
+            },
+            {
+              "mode": "line",
+              "line": "line",
+              "raw": "input.change-denied"
+            }
+          ],
+          "line": {
+            "kind": "use",
+            "index": 1,
+            "mode": "line"
+          },
+          "raw": {
+            "kind": "decline",
+            "cause": "input.no-handle"
+          }
+        },
+        "inputs": [
+          {
+            "handle": "stdin",
+            "transport": "pipe",
+            "foreground": false,
+            "reader": "other",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": false
+          },
+          {
+            "handle": "tty",
+            "foreground": true,
+            "reader": "caller",
+            "termios": {
+              "canonical": true,
+              "echo": true,
+              "signals": true,
+              "vmin": 1,
+              "vtime": 0
+            },
+            "change": "deny",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": true
+          }
+        ],
+        "picker": "line",
+        "action": {
+          "kind": "fallback",
+          "text": "cooked",
+          "binding": {
+            "kind": "use",
+            "index": 1,
+            "mode": "line"
+          },
+          "cause": "input.no-handle"
+        },
+        "prompt": {
+          "kind": "use",
+          "encoding": "input.line",
+          "binding": {
+            "kind": "use",
+            "index": 1,
+            "mode": "line"
+          }
+        }
+      },
+      "observed": {
+        "callback": "line:yes\n",
+        "data": "dataset\n"
+      },
+      "entry": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "active": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "handoff": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "preserved": true,
+      "changed": false,
+      "queued": false,
+      "stimulus": "7965730a",
+      "successor": "4e4558540a",
+      "exit": 0,
+      "restored": true
+    },
+    {
+      "case": "acquired",
+      "decision": {
+        "choices": {
+          "checks": [
+            {
+              "mode": "nonterminal",
+              "line": "mode.nonterminal",
+              "raw": "mode.nonterminal"
+            },
+            {
+              "mode": "line",
+              "line": "line",
+              "raw": "acquire"
+            }
+          ],
+          "line": {
+            "kind": "use",
+            "index": 1,
+            "mode": "line"
+          },
+          "raw": {
+            "kind": "use",
+            "index": 1,
+            "mode": "acquire"
+          }
+        },
+        "inputs": [
+          {
+            "handle": "stdin",
+            "transport": "pipe",
+            "foreground": false,
+            "reader": "other",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": false
+          },
+          {
+            "handle": "tty",
+            "foreground": true,
+            "reader": "caller",
+            "termios": {
+              "canonical": true,
+              "echo": true,
+              "signals": true,
+              "vmin": 1,
+              "vtime": 0
+            },
+            "change": "allow",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": true
+          }
+        ],
+        "picker": "available",
+        "action": {
+          "kind": "use",
+          "encoding": "input.raw",
+          "binding": {
+            "kind": "use",
+            "index": 1,
+            "mode": "acquire"
+          }
+        },
+        "prompt": {
+          "kind": "use",
+          "encoding": "input.line",
+          "binding": {
+            "kind": "use",
+            "index": 1,
+            "mode": "line"
+          }
+        }
+      },
+      "observed": {
+        "callback": "key:k",
+        "data": "dataset\n"
+      },
+      "entry": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "active": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "handoff": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "preserved": true,
+      "changed": true,
+      "queued": true,
+      "stimulus": "6b",
+      "successor": "4e4558540a",
+      "exit": 0,
+      "restored": true
+    },
+    {
+      "case": "inherited",
+      "decision": {
+        "choices": {
+          "checks": [
+            {
+              "mode": "nonterminal",
+              "line": "mode.nonterminal",
+              "raw": "mode.nonterminal"
+            },
+            {
+              "mode": "raw",
+              "line": "mode.not-line",
+              "raw": "inherited"
+            }
+          ],
+          "line": {
+            "kind": "decline",
+            "cause": "input.no-handle"
+          },
+          "raw": {
+            "kind": "use",
+            "index": 1,
+            "mode": "inherited"
+          }
+        },
+        "inputs": [
+          {
+            "handle": "stdin",
+            "transport": "pipe",
+            "foreground": false,
+            "reader": "other",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": false
+          },
+          {
+            "handle": "tty",
+            "foreground": true,
+            "reader": "caller",
+            "termios": {
+              "canonical": false,
+              "echo": false,
+              "signals": false,
+              "vmin": 1,
+              "vtime": 0
+            },
+            "change": "deny",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": true
+          }
+        ],
+        "picker": "available",
+        "action": {
+          "kind": "use",
+          "encoding": "input.raw",
+          "binding": {
+            "kind": "use",
+            "index": 1,
+            "mode": "inherited"
+          }
+        },
+        "prompt": {
+          "kind": "decline",
+          "cause": "input.no-handle"
+        }
+      },
+      "observed": {
+        "callback": "key:k",
+        "data": "dataset\n"
+      },
+      "entry": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "active": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "handoff": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "preserved": true,
+      "changed": false,
+      "queued": true,
+      "stimulus": "6b",
+      "successor": "4e4558540a",
+      "exit": 0,
+      "restored": true
+    },
+    {
+      "case": "denied",
+      "decision": {
+        "choices": {
+          "checks": [
+            {
+              "mode": "nonterminal",
+              "line": "mode.nonterminal",
+              "raw": "mode.nonterminal"
+            },
+            {
+              "mode": "line",
+              "line": "reader.denied",
+              "raw": "reader.denied"
+            }
+          ],
+          "line": {
+            "kind": "decline",
+            "cause": "input.no-handle"
+          },
+          "raw": {
+            "kind": "decline",
+            "cause": "input.no-handle"
+          }
+        },
+        "inputs": [
+          {
+            "handle": "stdin",
+            "transport": "pipe",
+            "foreground": false,
+            "reader": "other",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": false
+          },
+          {
+            "handle": "tty",
+            "foreground": true,
+            "reader": "denied",
+            "termios": {
+              "canonical": true,
+              "echo": true,
+              "signals": true,
+              "vmin": 1,
+              "vtime": 0
+            },
+            "change": "deny",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": true
+          }
+        ],
+        "picker": "blocked",
+        "action": {
+          "kind": "fallback",
+          "text": "unavailable",
+          "cause": "input.no-handle"
+        },
+        "prompt": {
+          "kind": "decline",
+          "cause": "input.no-handle"
+        }
+      },
+      "observed": {
+        "callback": "none",
+        "data": "dataset\n"
+      },
+      "entry": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "active": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "handoff": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "preserved": true,
+      "changed": false,
+      "queued": false,
+      "stimulus": "",
+      "successor": "4e4558540a",
+      "exit": 0,
+      "restored": true
+    },
+    {
+      "case": "absent",
+      "decision": {
+        "choices": {
+          "checks": [
+            {
+              "mode": "nonterminal",
+              "line": "mode.nonterminal",
+              "raw": "mode.nonterminal"
+            }
+          ],
+          "line": {
+            "kind": "decline",
+            "cause": "input.no-handle"
+          },
+          "raw": {
+            "kind": "decline",
+            "cause": "input.no-handle"
+          }
+        },
+        "inputs": [
+          {
+            "handle": "stdin",
+            "transport": "pipe",
+            "foreground": false,
+            "reader": "other",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": false
+          }
+        ],
+        "picker": "blocked",
+        "action": {
+          "kind": "fallback",
+          "text": "unavailable",
+          "cause": "input.no-handle"
+        },
+        "prompt": {
+          "kind": "decline",
+          "cause": "input.no-handle"
+        }
+      },
+      "observed": {
+        "callback": "none",
+        "data": "dataset\n"
+      },
+      "entry": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "active": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "handoff": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "preserved": true,
+      "changed": false,
+      "queued": false,
+      "stimulus": "",
+      "successor": "4e4558540a",
+      "exit": 0,
+      "restored": true
+    },
+    {
+      "case": "failure",
+      "decision": {
+        "choices": {
+          "checks": [
+            {
+              "mode": "nonterminal",
+              "line": "mode.nonterminal",
+              "raw": "mode.nonterminal"
+            },
+            {
+              "mode": "line",
+              "line": "line",
+              "raw": "acquire"
+            }
+          ],
+          "line": {
+            "kind": "use",
+            "index": 1,
+            "mode": "line"
+          },
+          "raw": {
+            "kind": "use",
+            "index": 1,
+            "mode": "acquire"
+          }
+        },
+        "inputs": [
+          {
+            "handle": "stdin",
+            "transport": "pipe",
+            "foreground": false,
+            "reader": "other",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": false
+          },
+          {
+            "handle": "tty",
+            "foreground": true,
+            "reader": "caller",
+            "termios": {
+              "canonical": true,
+              "echo": true,
+              "signals": true,
+              "vmin": 1,
+              "vtime": 0
+            },
+            "change": "allow",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": true
+          }
+        ],
+        "picker": "available",
+        "action": {
+          "kind": "use",
+          "encoding": "input.raw",
+          "binding": {
+            "kind": "use",
+            "index": 1,
+            "mode": "acquire"
+          }
+        },
+        "prompt": {
+          "kind": "use",
+          "encoding": "input.line",
+          "binding": {
+            "kind": "use",
+            "index": 1,
+            "mode": "line"
+          }
+        }
+      },
+      "observed": {
+        "callback": "key:k:failed",
+        "data": "dataset\n"
+      },
+      "entry": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "active": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "handoff": {
+        "canonical": true,
+        "echo": true,
+        "signals": true,
+        "vmin": 1,
+        "vtime": 0
+      },
+      "preserved": true,
+      "changed": true,
+      "queued": true,
+      "stimulus": "6b",
+      "successor": "4e4558540a",
+      "exit": 0,
+      "restored": true
+    },
+    {
+      "case": "polling",
+      "decision": {
+        "choices": {
+          "checks": [
+            {
+              "mode": "nonterminal",
+              "line": "mode.nonterminal",
+              "raw": "mode.nonterminal"
+            },
+            {
+              "mode": "partial",
+              "line": "mode.not-line",
+              "raw": "input.change-denied"
+            }
+          ],
+          "line": {
+            "kind": "decline",
+            "cause": "input.no-handle"
+          },
+          "raw": {
+            "kind": "decline",
+            "cause": "input.no-handle"
+          }
+        },
+        "inputs": [
+          {
+            "handle": "stdin",
+            "transport": "pipe",
+            "foreground": false,
+            "reader": "other",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": false
+          },
+          {
+            "handle": "tty",
+            "foreground": true,
+            "reader": "caller",
+            "termios": {
+              "canonical": false,
+              "echo": false,
+              "signals": false,
+              "vmin": 0,
+              "vtime": 0
+            },
+            "change": "deny",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": true
+          }
+        ],
+        "picker": "blocked",
+        "action": {
+          "kind": "fallback",
+          "text": "unavailable",
+          "cause": "input.no-handle"
+        },
+        "prompt": {
+          "kind": "decline",
+          "cause": "input.no-handle"
+        }
+      },
+      "observed": {
+        "callback": "none",
+        "data": "dataset\n"
+      },
+      "entry": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 0,
+        "vtime": 0
+      },
+      "active": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 0,
+        "vtime": 0
+      },
+      "handoff": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 0,
+        "vtime": 0
+      },
+      "preserved": true,
+      "changed": false,
+      "queued": false,
+      "stimulus": "",
+      "successor": "4e4558540a",
+      "exit": 0,
+      "restored": true
+    },
+    {
+      "case": "threshold",
+      "decision": {
+        "choices": {
+          "checks": [
+            {
+              "mode": "nonterminal",
+              "line": "mode.nonterminal",
+              "raw": "mode.nonterminal"
+            },
+            {
+              "mode": "partial",
+              "line": "mode.not-line",
+              "raw": "input.change-denied"
+            }
+          ],
+          "line": {
+            "kind": "decline",
+            "cause": "input.no-handle"
+          },
+          "raw": {
+            "kind": "decline",
+            "cause": "input.no-handle"
+          }
+        },
+        "inputs": [
+          {
+            "handle": "stdin",
+            "transport": "pipe",
+            "foreground": false,
+            "reader": "other",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": false
+          },
+          {
+            "handle": "tty",
+            "foreground": true,
+            "reader": "caller",
+            "termios": {
+              "canonical": false,
+              "echo": false,
+              "signals": false,
+              "vmin": 2,
+              "vtime": 0
+            },
+            "change": "deny",
+            "platform": "posix",
+            "direction": "input",
+            "isTTY": true
+          }
+        ],
+        "picker": "blocked",
+        "action": {
+          "kind": "fallback",
+          "text": "unavailable",
+          "cause": "input.no-handle"
+        },
+        "prompt": {
+          "kind": "decline",
+          "cause": "input.no-handle"
+        }
+      },
+      "observed": {
+        "callback": "none",
+        "data": "dataset\n"
+      },
+      "entry": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 2,
+        "vtime": 0
+      },
+      "active": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 2,
+        "vtime": 0
+      },
+      "handoff": {
+        "canonical": false,
+        "echo": false,
+        "signals": false,
+        "vmin": 2,
+        "vtime": 0
+      },
+      "preserved": true,
+      "changed": false,
+      "queued": false,
+      "stimulus": "",
+      "successor": "4e4558540a",
+      "exit": 0,
+      "restored": true
+    }
+  ]
+}
