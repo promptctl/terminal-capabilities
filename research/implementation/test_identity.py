@@ -10,7 +10,7 @@ def recorded():
 
 class DisplayIdentity(unittest.TestCase):
     def test_installed(self):
-        for evidence in ('E85c', 'E85d', 'E85e'):
+        for evidence in ('E85c', 'E85d', 'E85e', 'E85f'):
             results = read(json.loads((ROOT/f'evidence/{evidence}.json').read_bytes()))
             self.assertEqual(len(results), 19)
             self.assertTrue(all(results.values()), results)
