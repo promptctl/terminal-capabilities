@@ -45,6 +45,7 @@ function sameSubject(a: Subject, b: Subject) {
 }
 
 type Exchange = {
+  order: number
   key: string
   sentAt?: number
   responder: number | undefined
@@ -70,6 +71,7 @@ function obstacle(state: Readiness, query: Query) {
 // [LAW:no-ambient-temporal-coupling] A coordinator follows the physical input, across renderer lifetimes.
 export function createCoordinator(host: ProbeHost) {
   const active = new Map<string, Exchange>()
+  let nextOrder = 0
   const unresolved = new Set<string>()
   let state: 'open' | 'suspended' | 'closed' = 'open'
   let unclaim: Cleanup | undefined
@@ -110,10 +112,9 @@ export function createCoordinator(host: ProbeHost) {
 
   function expire(exchange: Exchange) {
     const now = host.now()
-    for (const user of [...exchange.subscribers]) {
-      if (user.deadline <= now) settle(exchange, {kind: 'timeout'}, user)
-    }
-    return now
+    const due = [...exchange.subscribers].filter(user => user.deadline <= now)
+    for (const user of due) settle(exchange, {kind: 'timeout'}, user)
+    return {now, expired: due.length}
   }
 
   function offer(frame: Uint8Array): boolean {
@@ -121,17 +122,18 @@ export function createCoordinator(host: ProbeHost) {
     if (!reply) return false
     const exchange = active.get(replyKey(reply))
     if (!exchange) return false
-    const receivedAt = expire(exchange)
+    const {now: receivedAt} = expire(exchange)
     if (!live(exchange)) return false
     if (exchange.sentAt === undefined) {
       settle(exchange, {kind: 'skipped', reason: 'preexisting-reply'})
       return false
     }
-    const current = host.inspect()
-    if (!current.owned || !current.paired || current.paste) return false
+    // [LAW:effects-at-boundaries] Finish reading host properties before committing an offer.
+    const {owned, paired, paste, cursor, history} = host.inspect()
+    if (!owned || !paired || paste || !live(exchange)) return false
     // [LAW:domain-language] A modified function key can look exactly like a position report.
-    if (reply.kind === 'cursor' && current.cursor === 'ambiguous') return false
-    exchange.ordered &&= current.history === 'ordered'
+    if (reply.kind === 'cursor' && cursor === 'ambiguous') return false
+    exchange.ordered &&= history === 'ordered'
     const timing = Object.freeze({sentAt: exchange.sentAt, receivedAt})
     settle(exchange, {kind: 'reply', reply, timing, origin: exchange.ordered ? 'ordered' : 'uncertain'})
     return true
@@ -140,16 +142,20 @@ export function createCoordinator(host: ProbeHost) {
   function launch(exchange: Exchange, query: Query) {
     // [LAW:effects-at-boundaries] The host calls begin immediately before committing bytes, after queueing.
     function begin() {
-      if (!live(exchange) || exchange.sentAt !== undefined) return false
-      const current = host.inspect()
-      const sentAt = expire(exchange)
-      if (!live(exchange)) return false
-      const reason = obstacle(current, query)
-      if (reason) settle(exchange, {kind: 'skipped', reason})
-      if (!live(exchange)) return false
-      exchange.ordered = current.history === 'ordered'
-      exchange.sentAt = sentAt
-      return true
+      // [LAW:no-ambient-temporal-coupling] Expiration runs disposers. Only commit a sample with no intervening cleanup.
+      while (live(exchange) && exchange.sentAt === undefined) {
+        const current = host.inspect()
+        const reason = obstacle(current, query)
+        const ordered = current.history === 'ordered'
+        const {now, expired} = expire(exchange)
+        if (expired) continue
+        if (reason) settle(exchange, {kind: 'skipped', reason})
+        if (!live(exchange) || exchange.sentAt !== undefined) return false
+        exchange.ordered = ordered
+        exchange.sentAt = now
+        return true
+      }
+      return false
     }
     let failure = 'claim.failed'
     try {
@@ -176,7 +182,7 @@ export function createCoordinator(host: ProbeHost) {
   }
 
   function subscribe(request: Query, options: ProbeOptions = {}, subject?: Subject,
-    register?: (retire: Cleanup) => boolean, responder?: number): Promise<ProbeResult> {
+    register?: (retire: Cleanup, order: number) => boolean, responder?: number): Promise<ProbeResult> {
     const query = Object.freeze({...request})
     const key = replyKey(query)
     const {timeoutMs = 200, signal} = options
@@ -190,15 +196,18 @@ export function createCoordinator(host: ProbeHost) {
     if (prior) expire(prior)
     if (unresolved.has(key)) return immediate({kind: 'skipped', reason: 'unresolved-reply'})
     const deadline = host.now() + timeoutMs
+    const reason = active.has(key) ? undefined : obstacle(host.inspect(), query)
+    // [LAW:no-ambient-temporal-coupling] Reserve only after callbacks. Inspection can close or start another exchange.
+    if (signal?.aborted) return immediate({kind: 'cancelled'})
+    if (state !== 'open') return immediate({kind: state})
+    if (unresolved.has(key)) return immediate({kind: 'skipped', reason: 'unresolved-reply'})
     const existing = active.get(key)
     if (existing && (!existing.joinable || existing.responder !== responder || !sameSubject(existing.subject, subject))) {
       return immediate({kind: 'skipped', reason: 'prior-subject'})
     }
-    if (!existing) {
-      const reason = obstacle(host.inspect(), query)
-      if (reason) return immediate({kind: 'skipped', reason})
-    }
-    const exchange: Exchange = existing ?? {key, subject, responder, joinable: true, ordered: false, subscribers: new Set()}
+    if (!existing && reason) return immediate({kind: 'skipped', reason})
+    const exchange: Exchange = existing ?? {key, subject, responder, order: ++nextOrder,
+      joinable: true, ordered: false, subscribers: new Set()}
     active.set(key, exchange)
     return new Promise<ProbeResult>(finish => {
       const user: Subscriber = {deadline, finish, cleanup: []}
@@ -206,13 +215,15 @@ export function createCoordinator(host: ProbeHost) {
       const abort = () => settle(exchange, {kind: 'cancelled'}, user)
       try {
         // [LAW:no-ambient-temporal-coupling] Host inspection may already have changed the subject.
-        if (register && !register(() => settle(exchange, {kind: 'retired'}, user))) {
+        if (register && !register(() => settle(exchange, {kind: 'retired'}, user), exchange.order)) {
           settle(exchange, {kind: 'retired'}, user)
           return
         }
         if (signal) {
           signal.addEventListener('abort', abort)
-          user.cleanup.push(() => signal.removeEventListener('abort', abort))
+          const remove = () => signal.removeEventListener('abort', abort)
+          if (exchange.subscribers.has(user)) user.cleanup.push(remove)
+          else remove()
         }
         const stop = host.schedule(deadline, () => settle(exchange, {kind: 'timeout'}, user))
         if (exchange.subscribers.has(user)) user.cleanup.push(stop)

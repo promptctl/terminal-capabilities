@@ -77,6 +77,23 @@ With a protected report, omit an unknown identity and the selector looks for ano
 
 Register caller findings separately from rules with `catalogue({findings, rules})`. Each rule references a registered finding. The caller vouches for the cited evidence. Inspect `rulesFor('F33')` before excluding a finding with `catalogue(undefined, ['F33'])`. A direct assessment supplied as the third lookup argument includes the same subject, scope, feature, source and observed support. A definite or conflicting direct answer takes precedence. An unknown observation leaves the inference available. Both remain visible.
 
+## Identify the display before sending a link
+
+```js
+import {createSession} from 'terminal-capabilities'
+
+const display = createSession({output: {kind: 'tty'}})
+const first = display.snapshot().check('hyperlink') // unknown
+// A launcher knows which executable is attached and has its trimmed --version output.
+display.declare({kind: 'version', identity: 'alacritty 0.11.0 (8dbaa0b)'}, {responder: 0})
+const next = display.snapshot().explain('hyperlink') // supported, include-url
+display.close()
+```
+
+For a live query use `await session.probe({kind: 'version'}, {responder: 0})` with your coordinator. For saved XTVERSION bytes use `const reply = parseReply(bytes)` and, if `reply?.kind === 'version'`, `session.inject(reply, {responder: 0})`. Supply a responder only when the host can identify it. The display is at zero on a direct path or at `hops.length` on a path ending in a display. A numeric observation slot alone leaves attribution unknown. A declared build takes precedence over a reply, which displaces inherited hints. An unknown identity can therefore remove stale support. Read the raw identity locally with `read({kind: 'version'}, at)`.
+
+[The identity comparison](research/implementation/D2.1.md) covers two exact executable outputs and two VTE replies. A matching engine can parse links even when its widget policy disables them. Supply a scoped `kind: 'state', value: 'disabled'` observation when the widget disables hyperlinks. An attributed version takes precedence over an unbound reading at the same slot. Inspect the latter with `readUnbound({kind: 'version'}, at)`. Keep the visible URL unless activation has been verified.
+
 ## Write a diagnostic
 
 ```js
@@ -90,7 +107,7 @@ const sameLink = held.check('hyperlink')
 
 The caller renders the text. A `use` action proposes OSC 8. Keep the visible URL for `include-url`. Use a label alone only after declaring `activation: 'exact'` for the current target and generation. On fallback print the plain URL or move the diagnostic elsewhere for `reroute`. Declare `role: 'machine'`, `overlap: 'machine'`, `formatter: {hyperlink: 'escape'}`, `path: 'unknown'` or `path: {blockedAt: 0}` when applicable. The direct default assumes an ordinary untransformed writer with no known intervening layer. Multiplexer hints make the path uncertain.
 
-For a browser, supply a scoped support observation from the widget. Automatic links currently use explicit support and exact Alacritty parser evidence. Unknown versions stay unknown. A caller can pass its catalogue to `snapshot(target, rules)` or `check('hyperlink', target, rules)`. Explicit `links: 'always'` can request encoding despite uncertainty. It cannot remove a known denial or unsafe hit area. See [the installed writer comparison](research/implementation/A4.md).
+For a browser, supply a scoped support observation from the widget. Automatic links currently use explicit support and exact Alacritty and VTE parser evidence. Unknown versions stay unknown. A caller can pass its catalogue to `snapshot(target, rules)` or `check('hyperlink', target, rules)`. Explicit `links: 'always'` can request encoding despite uncertainty. It cannot remove a known denial or unsafe hit area. See [the installed writer comparison](research/implementation/A4.md).
 
 ## Resolve presentation preferences
 

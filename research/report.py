@@ -85,6 +85,7 @@ INDEX = {
     "F83": (["Q28.1"], ["E82", "E82b"], "Diagnostic writer · preserve the report and deliver one human line"),
     "F84": (["Q28.1"], ["E83"], "Foreground keyboard · select a binding and preserve queued input"),
     "F85": (["Q28.1"], ["E84"], "Fallback corrections · preserve the reason and the original report"),
+    "F86": (["Q07.1"], ["E85", "E85b", "E85c", "E85d", "E85e", "E85f"], "Link identity · bind the actual display before inferring parsing"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}

@@ -95,7 +95,8 @@ function describeParser(parser: Parser, input: Capture, facts: ReturnType<typeof
     : Object.freeze({origin: 'caller', index: rule.extensionIndex} as const))
   return Object.freeze({
     product: version.product, version: version.exact ?? 'unknown',
-    variant: input.build?.variant ?? 'environment-hint', inferred, rules: Object.freeze(rules),
+    source: parser.source, ...(parser.at !== undefined && {at: parser.at}),
+    variant: input.build?.variant ?? (parser.source === 'environment-hint' ? 'environment-hint' : 'upstream'), inferred, rules: Object.freeze(rules),
     disposition: inferred === 'unknown' ? 'no-match' : facts.support === 'unknown' ? 'applied'
       : facts.support === inferred ? 'corroborated' : 'superseded'
   })

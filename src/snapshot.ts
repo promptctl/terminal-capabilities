@@ -3,17 +3,17 @@ import {catalogue} from './catalogue.js'
 import {keyboardDecisions} from './access.js'
 import {selectInput} from './input.js'
 import {textDecision} from './decision.js'
-import {linkDecision} from './links.js'
+import {linkDecision, type DisplayIdentity} from './links.js'
 import {attributeDecision} from './underline.js'
 import {colourDecision, independent} from './presentation.js'
 import {amend, applicable, retain, details, type Correction, type Replacement} from './diagnostics.js'
 import {attributes, type Attribute} from './operations.js'
 
 type Catalogue = ReturnType<typeof catalogue>
-function decisions(input: Capture, rules: Catalogue) {
+function decisions(input: Capture, rules: Catalogue, display?: DisplayIdentity) {
   const text = textDecision(input)
   const result = {
-    text, hyperlink: linkDecision(input, rules, text),
+    text, hyperlink: linkDecision(input, rules, text, display),
     colour: colourDecision(input, text),
     motion: independent(input, 'motion'),
     glyph: independent(input, 'glyph'),
@@ -53,8 +53,9 @@ export type Snapshot = Readonly<{
 }>
 
 // [LAW:no-ambient-temporal-coupling] Correcting a claim never recaptures a stream or invokes the resolver.
-function evaluate(input: Capture, rules: Catalogue, history: readonly Correction[], first?: Advice): Snapshot {
-  const current = decisions(input, rules)
+function evaluate(input: Capture, rules: Catalogue, history: readonly Correction[], first?: Advice,
+  display?: DisplayIdentity): Snapshot {
+  const current = decisions(input, rules, display)
   const advice = adviceOf(current)
   const original = first ?? advice
   function check<K extends keyof Advice>(operation: K): Advice[K] {
@@ -75,7 +76,7 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
   function correct(index: number, replacement: Replacement) {
     const change = amend(input, index, replacement)
     const edits = retain(Object.values(current), history, change.change)
-    return evaluate(change.capture, rules, edits, original)
+    return evaluate(change.capture, rules, edits, original, display)
   }
   // [LAW:effects-at-boundaries] The local input contains private data. Only explicit reports are for sharing.
   const view = {input, check, explain, correct, correctFor}
@@ -83,9 +84,13 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
   return Object.freeze(view)
 }
 
+export function withIdentity(input: Capture, rules: Catalogue, display: DisplayIdentity) {
+  return evaluate(input, rules, [], undefined, display)
+}
+
 // [LAW:no-ambient-temporal-coupling] Suspension ends the reader lease even if the same renderer resumes.
-export function releaseInput(view: Snapshot) {
-  return evaluate(Object.freeze({...view.input, inputs: selectInput([])}), catalogue(), [])
+export function releaseInput(view: Snapshot, rules: Catalogue) {
+  return evaluate(Object.freeze({...view.input, inputs: selectInput([])}), rules, [])
 }
 
 export function snapshot(target: Target, rules = catalogue()): Snapshot {

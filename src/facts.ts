@@ -22,6 +22,12 @@ export type Rule = Readonly<{
   conditions?: Conditions
 }>
 
+// [LAW:one-source-of-truth] E09 and E28b bind release, commit, parser and executable.
+export const alacritty = [
+  ['0.10.1', '2844606', false, 'c8759bac3b5a51753e34ac94a1858f8e25c2b875a4f0e163c59266d1ba5167c0'],
+  ['0.11.0', '8dbaa0b', true, '74ed82887d335d4cf81f1e1bbffa2078beb605fbc81c15e65c9e9bc27e26348d']
+] as const
+
 // [LAW:verifiable-goals] test/catalogue.test.mjs checks these points against E09 and the installed records.
 export function published(): Rule[] {
   const rules: Rule[] = []
@@ -37,12 +43,14 @@ export function published(): Rule[] {
     rules.push({id: [product, version, feature, suffix].filter(Boolean).join('/'),
       product, version, feature, supported, citation, conditions})
   }
-  for (const [version, parser, binary] of [
-    ['0.10.1', false, 'c8759bac3b5a51753e34ac94a1858f8e25c2b875a4f0e163c59266d1ba5167c0'],
-    ['0.11.0', true, '74ed82887d335d4cf81f1e1bbffa2078beb605fbc81c15e65c9e9bc27e26348d']
-  ] as const) {
+  for (const [version, , parser, binary] of alacritty) {
     add('alacritty', version, 'osc8.parser', parser, tags)
     add('alacritty', version, 'osc8.cells', parser, cells, {binary, profile: 'M07.3'})
+  }
+  // [LAW:domain-language] Both E23 widgets exposed the URI with policy enabled. No activation claim.
+  for (const version of ['0.76.0', '0.84.0']) {
+    add('vte', version, 'osc8.parser', true,
+      {question: 'Q07.1', method: 'M07.5b', finding: 'F86', evidence: 'E85c'})
   }
   add('tmux', '3.2a', 'passthrough.option', false, tags)
   add('tmux', '3.3', 'passthrough.option', true, tags)

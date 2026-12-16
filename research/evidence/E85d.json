@@ -1,0 +1,2305 @@
+{
+  "question": "Q07.1",
+  "method": "M07.5b",
+  "utc": "2026-12-16T18:48:51.031936+00:00",
+  "package": "0.19.0",
+  "sha256": "6542bc792a2af110af76d03ec9414c1378de275077b4ef99ace66d0d5ee20c38",
+  "node": "v26.15.0",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "recorder": "d773bbadf3c9dabc5eeb5a8505f3e3a9e213021407d7ee26f4f5d2a54a6b3f50",
+  "caller": "0b274148dc9d3569e3b8be87e4208c8d2e418ff835746bffad7fdca5322a9ee4",
+  "controls": {
+    "evidence/E09.json": "d1b5a20ab2d4cf5be7302816d63cac26692c713dd7269081a3d224a1a9e9d61e",
+    "evidence/E06.json": "bf252dd63f80beff77228e2eedd23ceead4094196f4261995c9bf28f7bf9ca10",
+    "foundations/builds/E28b.json": "4e3b37de0d994cd0d359a1ce5879216e20e9738fa7ef59926aff6187bdf880a2",
+    "foundations/builds/E28e.json": "a6d3598507fd3f4f0d44a97238a5f18c4a7c08773e4dbefc594da7367cab13d9",
+    "foundations/linux/evidence/ubuntu-24.04/E23.json": "119ed6c1f0d97aa88208a3ec07ae58730671a4092f910e533dc41268b6d3f0e9",
+    "foundations/linux/evidence/ubuntu-26.04/E23.json": "5987738c0e7b4f915d1206c0a4279dc713deae3a57e116a3a160fe31c08315ce"
+  },
+  "rows": [
+    {
+      "request": {
+        "executable": "alacritty 0.10.1 (2844606)"
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unsupported",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "parser.unsupported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unsupported",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unsupported",
+              "text": "plain-url"
+            }
+          },
+          "parser": {
+            "product": "alacritty",
+            "version": "0.10.1",
+            "source": "declared",
+            "at": 0,
+            "variant": "upstream",
+            "inferred": "unsupported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.10.1/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "declared",
+          "reply": {
+            "kind": "version",
+            "identity": "alacritty 0.10.1 (2844606)"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "executable": "alacritty 0.11.0 (8dbaa0b)"
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "source": "declared",
+            "at": 0,
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "declared",
+          "reply": {
+            "kind": "version",
+            "identity": "alacritty 0.11.0 (8dbaa0b)"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "executable": "alacritty 0.11.0 (8dbaa0c)",
+        "hint": true
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.environment-hint",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "source": "environment-hint",
+            "variant": "environment-hint",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "identity.unrecognized",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "declared",
+          "reply": {
+            "kind": "version",
+            "identity": "alacritty 0.11.0 (8dbaa0c)"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "executable": "alacritty 0.11.1 (8dbaa0b)",
+        "hint": true
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.environment-hint",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "source": "environment-hint",
+            "variant": "environment-hint",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "identity.unrecognized",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "declared",
+          "reply": {
+            "kind": "version",
+            "identity": "alacritty 0.11.1 (8dbaa0b)"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "executable": "alacritty 0.11.0 (8dbaa0b) fork",
+        "hint": true
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.environment-hint",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "source": "environment-hint",
+            "variant": "environment-hint",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "identity.unrecognized",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "declared",
+          "reply": {
+            "kind": "version",
+            "identity": "alacritty 0.11.0 (8dbaa0b) fork"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "executable": "alacritty 0..11",
+        "hint": true
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.environment-hint",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "source": "environment-hint",
+            "variant": "environment-hint",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.declared",
+                "evidence": []
+              },
+              {
+                "rule": "identity.unrecognized",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "declared",
+          "reply": {
+            "kind": "version",
+            "identity": "alacritty 0..11"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "frame": "1b503e7c5654452837363030291b5c",
+        "responder": 0
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.injected",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "parser": {
+            "product": "vte",
+            "version": "0.76.0",
+            "source": "injected",
+            "at": 0,
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "vte/0.76.0/osc8.parser",
+                "citation": {
+                  "finding": "F86",
+                  "question": "Q07.1",
+                  "method": "M07.5b",
+                  "evidence": "E85c"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "injected",
+          "reply": {
+            "kind": "version",
+            "identity": "VTE(7600)"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "frame": "1b503e7c5654452837363030291b5c"
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "injected",
+          "reply": {
+            "kind": "version",
+            "identity": "VTE(7600)"
+          }
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "frame": "1b503e7c5654452837363030291b5c",
+        "responder": 0,
+        "pane": true
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "unknown",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "unknown",
+                "source": "unknown"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "unknown",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "unknown",
+                    "source": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "unknown",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "unknown",
+                "source": "unknown"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "unknown",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "unknown",
+                    "source": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "injected",
+          "reply": {
+            "kind": "version",
+            "identity": "VTE(7600)"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "frame": "1b503e7c5654452837363030291b5c",
+        "responder": 1,
+        "pane": true
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "unknown",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "unknown",
+                "source": "unknown"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "unknown",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "unknown",
+                    "source": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.injected",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.unknown",
+              "text": "plain-url"
+            }
+          },
+          "parser": {
+            "product": "vte",
+            "version": "0.76.0",
+            "source": "injected",
+            "at": 1,
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "vte/0.76.0/osc8.parser",
+                "citation": {
+                  "finding": "F86",
+                  "question": "Q07.1",
+                  "method": "M07.5b",
+                  "evidence": "E85c"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "unknown",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "unknown",
+                "source": "unknown"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "unknown",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "unknown",
+                    "source": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 1,
+          "generation": 0,
+          "source": "injected",
+          "reply": {
+            "kind": "version",
+            "identity": "VTE(7600)"
+          },
+          "responder": 1
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "frame": "1b503e7c5654452838343030291b5c",
+        "responder": 0
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.available",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.injected",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "use",
+              "encoding": "osc8",
+              "route": [
+                {
+                  "kind": "native",
+                  "at": 0
+                }
+              ],
+              "text": "include-url"
+            }
+          },
+          "parser": {
+            "product": "vte",
+            "version": "0.84.0",
+            "source": "injected",
+            "at": 0,
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "vte/0.84.0/osc8.parser",
+                "citation": {
+                  "finding": "F86",
+                  "question": "Q07.1",
+                  "method": "M07.5b",
+                  "evidence": "E85c"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "injected",
+          "reply": {
+            "kind": "version",
+            "identity": "VTE(8400)"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "frame": "1b503e7c5654452838343030291b5c"
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "links.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "delivered",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "native",
+                "source": "endpoint"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "delivered",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "native",
+                    "source": "endpoint"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "injected",
+          "reply": {
+            "kind": "version",
+            "identity": "VTE(8400)"
+          }
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "frame": "1b503e7c5654452838343030291b5c",
+        "responder": 0,
+        "pane": true
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "unknown",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "unknown",
+                "source": "unknown"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "unknown",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "unknown",
+                    "source": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "unknown",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "unknown",
+                "source": "unknown"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "unknown",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "unknown",
+                    "source": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "injected",
+          "reply": {
+            "kind": "version",
+            "identity": "VTE(8400)"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "frame": "1b503e7c5654452838343030291b5c",
+        "responder": 1,
+        "pane": true
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "unknown",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "unknown",
+                "source": "unknown"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "unknown",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "unknown",
+                    "source": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "identity.injected",
+                "evidence": []
+              },
+              {
+                "rule": "parser.supported",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.unknown",
+              "text": "plain-url"
+            }
+          },
+          "parser": {
+            "product": "vte",
+            "version": "0.84.0",
+            "source": "injected",
+            "at": 1,
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "vte/0.84.0/osc8.parser",
+                "citation": {
+                  "finding": "F86",
+                  "question": "Q07.1",
+                  "method": "M07.5b",
+                  "evidence": "E85c"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "unknown",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "unknown",
+                "source": "unknown"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "unknown",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "unknown",
+                    "source": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 1,
+          "generation": 0,
+          "source": "injected",
+          "reply": {
+            "kind": "version",
+            "identity": "VTE(8400)"
+          },
+          "responder": 1
+        },
+        "status": "closed",
+        "retired": true
+      }
+    },
+    {
+      "request": {
+        "frame": "1b503e7c746d757820332e38611b5c",
+        "responder": 0,
+        "pane": true
+      },
+      "result": {
+        "passive": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "unknown",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "unknown",
+                "source": "unknown"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "unknown",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "unknown",
+                    "source": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "current": {
+          "advice": {
+            "operation": "hyperlink",
+            "preference": "auto",
+            "reasons": [
+              {
+                "rule": "path.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "links.unknown",
+                "evidence": []
+              },
+              {
+                "rule": "support.missing",
+                "evidence": []
+              },
+              {
+                "rule": "activation.unknown",
+                "evidence": []
+              }
+            ],
+            "support": "unknown",
+            "action": {
+              "kind": "fallback",
+              "cause": "path.unknown",
+              "text": "plain-url"
+            }
+          },
+          "delivery": {
+            "operation": "hyperlink",
+            "outcome": "unknown",
+            "at": 0,
+            "steps": [
+              {
+                "at": 0,
+                "kind": "unknown",
+                "source": "unknown"
+              }
+            ],
+            "alternatives": [
+              {
+                "operation": "text",
+                "outcome": "unknown",
+                "at": 0,
+                "steps": [
+                  {
+                    "at": 0,
+                    "kind": "unknown",
+                    "source": "unknown"
+                  }
+                ]
+              }
+            ]
+          },
+          "observedSupport": "unknown"
+        },
+        "reading": {
+          "at": 0,
+          "generation": 0,
+          "source": "injected",
+          "reply": {
+            "kind": "version",
+            "identity": "tmux 3.8a"
+          },
+          "responder": 0
+        },
+        "status": "closed",
+        "retired": true
+      }
+    }
+  ],
+  "exit": 0,
+  "diagnostics": ""
+}

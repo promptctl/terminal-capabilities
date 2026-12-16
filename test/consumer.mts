@@ -201,3 +201,18 @@ if (retry.original.action.kind !== 'fallback' || retry.original.action.text !== 
     !retry.related.some(item => item.operation === simple.operation && !item.usable && item.before[0] === 0)) {
   throw Error('Missing fallback correction')
 }
+
+const terminal = createSession({output: {kind: 'tty'}})
+for (const [identity, expected] of [
+  ['alacritty 0.10.1 (2844606)', 'unsupported'], ['alacritty 0.11.0 (8dbaa0b)', 'supported'],
+  ['alacritty 0.11.1 (8dbaa0b)', 'unknown'], ['alacritty 0.11.0 (8dbaa0b) fork', 'unknown'],
+  ['malformed', 'unknown']
+] as const) {
+  terminal.declare({kind: 'version', identity}, {responder: 0})
+  const {support, action} = terminal.snapshot().check('hyperlink')
+  if (support !== expected || action.text !== (expected === 'supported' ? 'include-url' : 'plain-url'))
+    throw Error('Executable identity')
+}
+terminal.inject({kind: 'version', identity: 'VTE(7600)'}, {responder: 0})
+if (terminal.snapshot().explain('hyperlink').parser?.version !== '0.76.0') throw Error('VTE identity')
+terminal.close()

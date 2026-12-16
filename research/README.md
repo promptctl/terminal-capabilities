@@ -273,3 +273,7 @@ npm pack terminal-capabilities@0.15.0 --pack-destination "$trial" --ignore-scrip
 python3 -IB research/implementation/delegation.py "$trial/terminal-capabilities-0.15.0.tgz" "$trial/span.json" "$trial/fallback.json"
 python3 -IB research/implementation/delegation_read.py research/evidence/E78.json "$trial/span.json" "$trial/fallback.json"
 ```
+
+## Replay hyperlink detection
+
+[Display identity](implementation/D2.1.md) joins two executable observations to the source and cell comparisons and two actual XTVERSION replies to independent widget controls.
