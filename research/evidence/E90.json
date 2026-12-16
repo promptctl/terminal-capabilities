@@ -1,0 +1,1034 @@
+{
+  "question": "Q29.1",
+  "method": "M29.1",
+  "registration": {
+    "path": "comparisons.md",
+    "heading": "## Q29.1 \u00b7 M29.1",
+    "sha256": "836e2a371f290e759b49964d15faf796ffacff363e774b43ed4fb709f80f71d7"
+  },
+  "readers": {
+    "claims.py": "44a78814499109ffb667bf3d2f179639c1080279a03e07f40557b13e8743042b",
+    "claim_sources.py": "a52a07c70fc29c903e018f51d6a05feb8b88b1dacc756dc3e5698937d68b2db8",
+    "claim_read.py": "824c45e9da4fecec68eff39cc57e5bb6b89b81f88a1a544adb37e9834c0b3503",
+    "link_records.py": "c633d69d9b7d9c32f546e5cd1c9385d3fb120060aebe96c8448a38aa18903231",
+    "diagnostics_read.py": "9c259f544a5fed14a4f0fbda36da20e6041990e87f3af51c0e944f02b1012d51",
+    "../read_npm.py": "9abe3a25cffdf806de822e727129a3595ae760e62e18b2737f3b4b129aaaf4fd"
+  },
+  "utc": "2026-12-16T19:40:02.708778+00:00",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "sources": {
+    "evidence/E09.json": {
+      "question": "Q07.1",
+      "method": "M07.1",
+      "revision": "M07.1",
+      "path": "evidence/E09.json",
+      "sha256": "d1b5a20ab2d4cf5be7302816d63cac26692c713dd7269081a3d224a1a9e9d61e",
+      "registration": [
+        {
+          "path": "comparisons.md",
+          "heading": "## Q07.1 \u00b7 M07.1",
+          "sha256": "482b872a3e3e5344fd8642fea28157e6fa6c0895d159aa734f9e05d12ccf79b8"
+        }
+      ],
+      "instruments": {
+        "sources.py": "073f741ac0cbcadb593e7daf8d5eb6f3018e2689b0b5dc87aa4b82dc29e9fafc"
+      }
+    },
+    "foundations/builds/E28.json": {
+      "question": "Q07.1",
+      "method": "M07.2",
+      "revision": "M07.2",
+      "path": "foundations/builds/E28.json",
+      "sha256": "40a7b22e240123b663800a42876ca8cf9da1e2611cced2406bbcaeff399fc5ba",
+      "registration": [
+        {
+          "path": "foundations/builds/study.md",
+          "heading": "## M07.2",
+          "sha256": "5ee789dd1d5281f465cab4757ce7925deed585c66dde8bb5b2e6297dac07848e"
+        },
+        {
+          "path": "foundations/builds/study.md",
+          "heading": "## M07.2 protocol amendment before collection",
+          "sha256": "86758ed125f09e4d51d40dae2a94b6af08c970cbd32ca54db83329944ca5ba50"
+        }
+      ],
+      "instruments": {
+        "foundations/builds/read.py": "ec1a1e2701109a8a0a6f5730725817388b2902dea52f760919d2af39a133c186"
+      }
+    },
+    "foundations/builds/E28d.json": {
+      "question": "Q07.1",
+      "method": "M07.2",
+      "revision": "M07.2",
+      "path": "foundations/builds/E28d.json",
+      "sha256": "287e8c4450471f29b8745281e7242cdc06432894427cc0b797aae2294d53cc89",
+      "registration": [
+        {
+          "path": "foundations/builds/study.md",
+          "heading": "## M07.2",
+          "sha256": "5ee789dd1d5281f465cab4757ce7925deed585c66dde8bb5b2e6297dac07848e"
+        },
+        {
+          "path": "foundations/builds/study.md",
+          "heading": "## M07.2 protocol amendment before collection",
+          "sha256": "86758ed125f09e4d51d40dae2a94b6af08c970cbd32ca54db83329944ca5ba50"
+        },
+        {
+          "path": "implementation/A3.md",
+          "heading": "## Registered comparison",
+          "sha256": "090a32eaac1563a78befe5b3639a06335cbebe1ab23a7ceecd4155210da8d97c"
+        }
+      ],
+      "instruments": {
+        "foundations/builds/read.py": "ec1a1e2701109a8a0a6f5730725817388b2902dea52f760919d2af39a133c186"
+      }
+    },
+    "foundations/builds/E28b.json": {
+      "question": "Q07.1",
+      "method": "M07.3",
+      "revision": "M07.3",
+      "path": "foundations/builds/E28b.json",
+      "sha256": "4e3b37de0d994cd0d359a1ce5879216e20e9738fa7ef59926aff6187bdf880a2",
+      "registration": [
+        {
+          "path": "foundations/builds/study.md",
+          "heading": "## M07.3 \u00b7 Installed Alacritty comparison",
+          "sha256": "ad9735bbedda856d67846df39627f824a713bc0a3f675e71e261312858e7b065"
+        },
+        {
+          "path": "foundations/builds/study.md",
+          "heading": "### Recording path correction",
+          "sha256": "4491cade259061cec9569e43dbf4ee7fa6235132592f4e05681015275455a2a4"
+        }
+      ],
+      "instruments": {
+        "foundations/builds/read.py": "ec1a1e2701109a8a0a6f5730725817388b2902dea52f760919d2af39a133c186"
+      }
+    },
+    "foundations/builds/E28e.json": {
+      "question": "Q07.1",
+      "method": "M07.3",
+      "revision": "M07.3",
+      "path": "foundations/builds/E28e.json",
+      "sha256": "a6d3598507fd3f4f0d44a97238a5f18c4a7c08773e4dbefc594da7367cab13d9",
+      "registration": [
+        {
+          "path": "foundations/builds/study.md",
+          "heading": "## M07.3 \u00b7 Installed Alacritty comparison",
+          "sha256": "ad9735bbedda856d67846df39627f824a713bc0a3f675e71e261312858e7b065"
+        },
+        {
+          "path": "foundations/builds/study.md",
+          "heading": "### Recording path correction",
+          "sha256": "4491cade259061cec9569e43dbf4ee7fa6235132592f4e05681015275455a2a4"
+        },
+        {
+          "path": "implementation/A3.md",
+          "heading": "## Registered comparison",
+          "sha256": "090a32eaac1563a78befe5b3639a06335cbebe1ab23a7ceecd4155210da8d97c"
+        }
+      ],
+      "instruments": {
+        "foundations/builds/read.py": "ec1a1e2701109a8a0a6f5730725817388b2902dea52f760919d2af39a133c186"
+      }
+    },
+    "foundations/builds/E28c.json": {
+      "question": "Q07.1",
+      "method": "M07.4",
+      "revision": "M07.4-r1",
+      "path": "foundations/builds/E28c.json",
+      "sha256": "436eb37eb4ee70d76f782cb5ed320c429374b1babb5e2f71e8aca2e28a30ffd9",
+      "registration": [
+        {
+          "path": "foundations/builds/study.md",
+          "heading": "## M07.4 \u00b7 Native tmux hyperlink feature",
+          "sha256": "5e15c827de42131f057828b26fefd107a9ed244b1fabd8c56b74b1dacef61e58"
+        },
+        {
+          "path": "foundations/builds/study.md",
+          "heading": "### M07.4 evaluation amendment",
+          "sha256": "c236a87f1a6d975423fa61806c01c139c2dba2880ffbabf5cd3db9b81b07b4a6"
+        }
+      ],
+      "instruments": {
+        "foundations/builds/read_native.py": "f83c0463699787311c6894028ad791aa7dd36c91d5f5b7799662953adf20784b"
+      }
+    },
+    "evidence/E49c.json": {
+      "question": "Q07.1",
+      "method": "M07.2",
+      "revision": "M07.2",
+      "path": "evidence/E49c.json",
+      "sha256": "431045f3fc3a1b282c0ea8b1da51e717bbae7de75af914b89166194c350c075d",
+      "registration": [
+        {
+          "path": "comparisons.md",
+          "heading": "## Q07.1 \u00b7 M07.2",
+          "sha256": "509c896f251ea8bc05b5749eea756665af666672de4109a8a914860d7917f7f6"
+        },
+        {
+          "path": "implementation/C1.1.md",
+          "heading": "### M07.2 \u00b7 Derive the comparison again from the transcript",
+          "sha256": "a948a57cd6ade0c3323880e81c532b8c854f26a9a382449c05a48d2cc793d820"
+        }
+      ],
+      "instruments": {
+        "implementation/description_read.py": "7f28edec06194f7fe8c478fe23cb868dd600692ee3bfd742ef4dfc471d991047"
+      }
+    },
+    "foundations/linux/evidence/ubuntu-24.04/E23.json": {
+      "question": "Q13.1",
+      "method": "M13.2",
+      "revision": "M13.2",
+      "path": "foundations/linux/evidence/ubuntu-24.04/E23.json",
+      "sha256": "119ed6c1f0d97aa88208a3ec07ae58730671a4092f910e533dc41268b6d3f0e9",
+      "registration": [
+        {
+          "path": "foundations/linux/study.md",
+          "heading": "## M13.2",
+          "sha256": "887203e66efe90e8a8f7c232e6a6e38ce36339996fa2b503782a96e37539378d"
+        }
+      ],
+      "instruments": {
+        "foundations/linux/read.py": "17f430dde0e12aec77196c5897e98cd7fce765ffcf4d124dc4424a43c2ee85bb"
+      }
+    },
+    "foundations/linux/evidence/ubuntu-26.04/E23.json": {
+      "question": "Q13.1",
+      "method": "M13.2",
+      "revision": "M13.2",
+      "path": "foundations/linux/evidence/ubuntu-26.04/E23.json",
+      "sha256": "5987738c0e7b4f915d1206c0a4279dc713deae3a57e116a3a160fe31c08315ce",
+      "registration": [
+        {
+          "path": "foundations/linux/study.md",
+          "heading": "## M13.2",
+          "sha256": "887203e66efe90e8a8f7c232e6a6e38ce36339996fa2b503782a96e37539378d"
+        }
+      ],
+      "instruments": {
+        "foundations/linux/read.py": "17f430dde0e12aec77196c5897e98cd7fce765ffcf4d124dc4424a43c2ee85bb"
+      }
+    },
+    "evidence/E85c.json": {
+      "question": "Q07.1",
+      "method": "M07.5b",
+      "revision": "M07.5b",
+      "path": "evidence/E85c.json",
+      "sha256": "30ad6b157b5e465d504f541b4d9ec1a9ea5a803a5152e09573d5987ba60c8003",
+      "registration": [
+        {
+          "path": "comparisons.md",
+          "heading": "## Q07.1 \u00b7 M07.5",
+          "sha256": "7bac92ce2f6200b01e0a49432ed0bd6ae197533caeac6966a61ee200958904b2"
+        },
+        {
+          "path": "comparisons.md",
+          "heading": "## Q07.1 \u00b7 M07.5b",
+          "sha256": "d1319cf8db27b07982b53c60f92401316b69e6998fa8d08f6b712b4fd20cc534"
+        }
+      ],
+      "instruments": {
+        "implementation/identity_read.py": "e2668a3faeefe0817a0701bc50a79090c0f45253125e39f906908cdf66c85acf"
+      }
+    },
+    "evidence/E86b.json": {
+      "question": "Q02.1",
+      "method": "M02.3",
+      "revision": "M02.3",
+      "path": "evidence/E86b.json",
+      "sha256": "788f702525fb8ad86525fdb4f1648e390eebc72cc956c36ff7f13037a3e9d1f2",
+      "registration": [
+        {
+          "path": "comparisons.md",
+          "heading": "## Q02.1 \u00b7 M02.3",
+          "sha256": "997e3670689f1f64ad1e2e2c628a1bb5edf124ed26eed3cbc5277c1056a4d83b"
+        }
+      ],
+      "instruments": {
+        "implementation/tmux_grid_read.py": "2fe3f10cbd4fe74613f95a03786665844a8c06461df30ef793a23411e07781fc"
+      }
+    },
+    "evidence/E88.json": {
+      "question": "Q29.1",
+      "method": "M29.1",
+      "revision": "M29.1",
+      "path": "evidence/E88.json",
+      "sha256": "e6d15f2daf0df303e4121f42f2c1cbc70f80e30d6b4ef81c4f7cb9469708fb32",
+      "registration": [
+        {
+          "path": "comparisons.md",
+          "heading": "## Q29.1 \u00b7 M29.1",
+          "sha256": "836e2a371f290e759b49964d15faf796ffacff363e774b43ed4fb709f80f71d7"
+        }
+      ],
+      "instruments": {
+        "implementation/guard.py": "8b13ffd0eb0eb038690d9eccb1594d855d0d8a96f7a04c9f41258b0ffe774efb"
+      }
+    },
+    "evidence/E88b.json": {
+      "question": "Q29.1",
+      "method": "M29.1",
+      "revision": "M29.1",
+      "path": "evidence/E88b.json",
+      "sha256": "eab475c2f7f3c9f10de235788c8eba648aafbc1581661bbe3d35955e4c383d0b",
+      "registration": [
+        {
+          "path": "comparisons.md",
+          "heading": "## Q29.1 \u00b7 M29.1",
+          "sha256": "836e2a371f290e759b49964d15faf796ffacff363e774b43ed4fb709f80f71d7"
+        }
+      ],
+      "instruments": {
+        "implementation/tmux_links.py": "a3031fed98dda8f5238e6fcd9d2b00054b59a89cf531a675da639367743a8e90",
+        "implementation/withdrawals.py": "8ac4d403ccfcbecb28f64c8b3bc506065f025502688d77d58ff4d9d3d261688e",
+        "implementation/withdrawals.mjs": "fa63d82c7aeb59d75f0bb93dd2d5b38788d523cf127c548336771b096c78d088",
+        "implementation/withdrawals_read.py": "8c4167d4dd8e4d85f7e770ea72a7ed50dcf100ccf29fb00eea3531795fd9fa75"
+      }
+    },
+    "evidence/E89.json": {
+      "question": "Q29.1",
+      "method": "M29.1",
+      "revision": "M29.1",
+      "path": "evidence/E89.json",
+      "sha256": "d18cba6ce92a3bff85b94f0ff8e52b0b56f1ca058ee00d37ea39a5c569dd9d8c",
+      "registration": [
+        {
+          "path": "comparisons.md",
+          "heading": "## Q29.1 \u00b7 M29.1",
+          "sha256": "836e2a371f290e759b49964d15faf796ffacff363e774b43ed4fb709f80f71d7"
+        }
+      ],
+      "instruments": {
+        "implementation/tmux_links.py": "a3031fed98dda8f5238e6fcd9d2b00054b59a89cf531a675da639367743a8e90",
+        "implementation/withdrawals.py": "8ac4d403ccfcbecb28f64c8b3bc506065f025502688d77d58ff4d9d3d261688e",
+        "implementation/withdrawals.mjs": "fa63d82c7aeb59d75f0bb93dd2d5b38788d523cf127c548336771b096c78d088",
+        "implementation/withdrawals_read.py": "8c4167d4dd8e4d85f7e770ea72a7ed50dcf100ccf29fb00eea3531795fd9fa75"
+      }
+    },
+    "evidence/E89b.json": {
+      "question": "Q29.1",
+      "method": "M29.1",
+      "revision": "M29.1",
+      "path": "evidence/E89b.json",
+      "sha256": "dd611e0ed2c4ca19d4bcb4c8d9b30b73b52de0ac476b6661a4e5c35afa73ffb1",
+      "registration": [
+        {
+          "path": "comparisons.md",
+          "heading": "## Q29.1 \u00b7 M29.1",
+          "sha256": "836e2a371f290e759b49964d15faf796ffacff363e774b43ed4fb709f80f71d7"
+        }
+      ],
+      "instruments": {
+        "implementation/tmux_links.py": "a3031fed98dda8f5238e6fcd9d2b00054b59a89cf531a675da639367743a8e90",
+        "implementation/withdrawals.py": "8ac4d403ccfcbecb28f64c8b3bc506065f025502688d77d58ff4d9d3d261688e",
+        "implementation/withdrawals.mjs": "fa63d82c7aeb59d75f0bb93dd2d5b38788d523cf127c548336771b096c78d088",
+        "implementation/withdrawals_read.py": "8c4167d4dd8e4d85f7e770ea72a7ed50dcf100ccf29fb00eea3531795fd9fa75"
+      }
+    }
+  },
+  "claims": {
+    "alacritty/0.10.1/osc8.parser": {
+      "sources": [
+        "evidence/E09.json"
+      ],
+      "rule": {
+        "id": "alacritty/0.10.1/osc8.parser",
+        "product": "alacritty",
+        "version": "0.10.1",
+        "feature": "osc8.parser",
+        "supported": false,
+        "citation": {
+          "finding": "F07",
+          "question": "Q07.1",
+          "method": "M07.1",
+          "evidence": "E09"
+        },
+        "conditions": {}
+      }
+    },
+    "alacritty/0.11.0/osc8.parser": {
+      "sources": [
+        "evidence/E09.json"
+      ],
+      "rule": {
+        "id": "alacritty/0.11.0/osc8.parser",
+        "product": "alacritty",
+        "version": "0.11.0",
+        "feature": "osc8.parser",
+        "supported": true,
+        "citation": {
+          "finding": "F07",
+          "question": "Q07.1",
+          "method": "M07.1",
+          "evidence": "E09"
+        },
+        "conditions": {}
+      }
+    },
+    "tmux/3.2a/passthrough.option": {
+      "sources": [
+        "evidence/E09.json"
+      ],
+      "rule": {
+        "id": "tmux/3.2a/passthrough.option",
+        "product": "tmux",
+        "version": "3.2a",
+        "feature": "passthrough.option",
+        "supported": false,
+        "citation": {
+          "finding": "F07",
+          "question": "Q07.1",
+          "method": "M07.1",
+          "evidence": "E09"
+        },
+        "conditions": {}
+      }
+    },
+    "tmux/3.3/passthrough.option": {
+      "sources": [
+        "evidence/E09.json"
+      ],
+      "rule": {
+        "id": "tmux/3.3/passthrough.option",
+        "product": "tmux",
+        "version": "3.3",
+        "feature": "passthrough.option",
+        "supported": true,
+        "citation": {
+          "finding": "F07",
+          "question": "Q07.1",
+          "method": "M07.1",
+          "evidence": "E09"
+        },
+        "conditions": {}
+      }
+    },
+    "tmux/3.3a/hyperlinks.registered": {
+      "sources": [
+        "evidence/E09.json"
+      ],
+      "rule": {
+        "id": "tmux/3.3a/hyperlinks.registered",
+        "product": "tmux",
+        "version": "3.3a",
+        "feature": "hyperlinks.registered",
+        "supported": false,
+        "citation": {
+          "finding": "F07",
+          "question": "Q07.1",
+          "method": "M07.1",
+          "evidence": "E09"
+        },
+        "conditions": {}
+      }
+    },
+    "tmux/3.4/hyperlinks.registered": {
+      "sources": [
+        "evidence/E09.json"
+      ],
+      "rule": {
+        "id": "tmux/3.4/hyperlinks.registered",
+        "product": "tmux",
+        "version": "3.4",
+        "feature": "hyperlinks.registered",
+        "supported": true,
+        "citation": {
+          "finding": "F07",
+          "question": "Q07.1",
+          "method": "M07.1",
+          "evidence": "E09"
+        },
+        "conditions": {}
+      }
+    },
+    "tmux/3.4/hls.compiled/openbsd": {
+      "sources": [
+        "evidence/E09.json",
+        "evidence/E88.json"
+      ],
+      "rule": {
+        "id": "tmux/3.4/hls.compiled/openbsd",
+        "product": "tmux",
+        "version": "3.4",
+        "feature": "hls.compiled",
+        "supported": true,
+        "citation": {
+          "finding": "F07",
+          "question": "Q07.1",
+          "method": "M07.1",
+          "evidence": "E09"
+        },
+        "conditions": {
+          "platform": "openbsd"
+        }
+      }
+    },
+    "tmux/3.4/hls.compiled/ncurses>5.8": {
+      "sources": [
+        "evidence/E09.json",
+        "evidence/E88.json"
+      ],
+      "rule": {
+        "id": "tmux/3.4/hls.compiled/ncurses>5.8",
+        "product": "tmux",
+        "version": "3.4",
+        "feature": "hls.compiled",
+        "supported": true,
+        "citation": {
+          "finding": "F07",
+          "question": "Q07.1",
+          "method": "M07.1",
+          "evidence": "E09"
+        },
+        "conditions": {
+          "platform": "ncurses>5.8"
+        }
+      }
+    },
+    "tmux/3.4/hls.compiled/other": {
+      "sources": [
+        "evidence/E09.json",
+        "evidence/E88.json"
+      ],
+      "rule": {
+        "id": "tmux/3.4/hls.compiled/other",
+        "product": "tmux",
+        "version": "3.4",
+        "feature": "hls.compiled",
+        "supported": false,
+        "citation": {
+          "finding": "F07",
+          "question": "Q07.1",
+          "method": "M07.1",
+          "evidence": "E09"
+        },
+        "conditions": {
+          "platform": "other"
+        }
+      }
+    },
+    "alacritty/0.10.1/osc8.cells": {
+      "sources": [
+        "foundations/builds/E28b.json",
+        "foundations/builds/E28e.json"
+      ],
+      "rule": {
+        "id": "alacritty/0.10.1/osc8.cells",
+        "product": "alacritty",
+        "version": "0.10.1",
+        "feature": "osc8.cells",
+        "supported": false,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.3",
+          "evidence": "E28b"
+        },
+        "conditions": {
+          "binary": "c8759bac3b5a51753e34ac94a1858f8e25c2b875a4f0e163c59266d1ba5167c0",
+          "profile": "M07.3"
+        }
+      }
+    },
+    "alacritty/0.11.0/osc8.cells": {
+      "sources": [
+        "foundations/builds/E28b.json",
+        "foundations/builds/E28e.json"
+      ],
+      "rule": {
+        "id": "alacritty/0.11.0/osc8.cells",
+        "product": "alacritty",
+        "version": "0.11.0",
+        "feature": "osc8.cells",
+        "supported": true,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.3",
+          "evidence": "E28b"
+        },
+        "conditions": {
+          "binary": "74ed82887d335d4cf81f1e1bbffa2078beb605fbc81c15e65c9e9bc27e26348d",
+          "profile": "M07.3"
+        }
+      }
+    },
+    "tmux/3.2a/passthrough.delivery/unsupported": {
+      "sources": [
+        "foundations/builds/E28.json",
+        "foundations/builds/E28d.json"
+      ],
+      "rule": {
+        "id": "tmux/3.2a/passthrough.delivery/unsupported",
+        "product": "tmux",
+        "version": "3.2a",
+        "feature": "passthrough.delivery",
+        "supported": true,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.2",
+          "evidence": "E28"
+        },
+        "conditions": {
+          "setting": "unsupported",
+          "binary": "257746bd0a6d314d8fe03537b20b391efeef3adb1dc411ec64c86b842a13c382",
+          "profile": "M07.2"
+        }
+      }
+    },
+    "tmux/3.3/passthrough.delivery/off": {
+      "sources": [
+        "foundations/builds/E28.json",
+        "foundations/builds/E28d.json"
+      ],
+      "rule": {
+        "id": "tmux/3.3/passthrough.delivery/off",
+        "product": "tmux",
+        "version": "3.3",
+        "feature": "passthrough.delivery",
+        "supported": false,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.2",
+          "evidence": "E28"
+        },
+        "conditions": {
+          "setting": "off",
+          "binary": "f1f2d976014ee0c8f823801cec048952a0e9b5dc46f6aa4c92d80f283ed9dbe8",
+          "profile": "M07.2"
+        }
+      }
+    },
+    "tmux/3.3/passthrough.delivery/on": {
+      "sources": [
+        "foundations/builds/E28.json",
+        "foundations/builds/E28d.json"
+      ],
+      "rule": {
+        "id": "tmux/3.3/passthrough.delivery/on",
+        "product": "tmux",
+        "version": "3.3",
+        "feature": "passthrough.delivery",
+        "supported": true,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.2",
+          "evidence": "E28"
+        },
+        "conditions": {
+          "setting": "on",
+          "binary": "f1f2d976014ee0c8f823801cec048952a0e9b5dc46f6aa4c92d80f283ed9dbe8",
+          "profile": "M07.2"
+        }
+      }
+    },
+    "tmux/3.8a/passthrough.delivery/off": {
+      "sources": [
+        "foundations/builds/E28.json",
+        "foundations/builds/E28d.json"
+      ],
+      "rule": {
+        "id": "tmux/3.8a/passthrough.delivery/off",
+        "product": "tmux",
+        "version": "3.8a",
+        "feature": "passthrough.delivery",
+        "supported": false,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.2",
+          "evidence": "E28"
+        },
+        "conditions": {
+          "setting": "off",
+          "binary": "39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0",
+          "profile": "M07.2"
+        }
+      }
+    },
+    "tmux/3.8a/passthrough.delivery/on": {
+      "sources": [
+        "foundations/builds/E28.json",
+        "foundations/builds/E28d.json"
+      ],
+      "rule": {
+        "id": "tmux/3.8a/passthrough.delivery/on",
+        "product": "tmux",
+        "version": "3.8a",
+        "feature": "passthrough.delivery",
+        "supported": true,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.2",
+          "evidence": "E28"
+        },
+        "conditions": {
+          "setting": "on",
+          "binary": "39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0",
+          "profile": "M07.2"
+        }
+      }
+    },
+    "tmux/3.2a/description.hls": {
+      "sources": [
+        "foundations/builds/E28.json",
+        "foundations/builds/E28d.json"
+      ],
+      "rule": {
+        "id": "tmux/3.2a/description.hls",
+        "product": "tmux",
+        "version": "3.2a",
+        "feature": "description.hls",
+        "supported": false,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.2",
+          "evidence": "E28"
+        },
+        "conditions": {
+          "binary": "257746bd0a6d314d8fe03537b20b391efeef3adb1dc411ec64c86b842a13c382",
+          "profile": "M07.2"
+        }
+      }
+    },
+    "tmux/3.3/description.hls": {
+      "sources": [
+        "foundations/builds/E28.json",
+        "foundations/builds/E28d.json"
+      ],
+      "rule": {
+        "id": "tmux/3.3/description.hls",
+        "product": "tmux",
+        "version": "3.3",
+        "feature": "description.hls",
+        "supported": false,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.2",
+          "evidence": "E28"
+        },
+        "conditions": {
+          "binary": "f1f2d976014ee0c8f823801cec048952a0e9b5dc46f6aa4c92d80f283ed9dbe8",
+          "profile": "M07.2"
+        }
+      }
+    },
+    "tmux/3.8a/description.hls": {
+      "sources": [
+        "foundations/builds/E28.json",
+        "foundations/builds/E28d.json"
+      ],
+      "rule": {
+        "id": "tmux/3.8a/description.hls",
+        "product": "tmux",
+        "version": "3.8a",
+        "feature": "description.hls",
+        "supported": false,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.2",
+          "evidence": "E28"
+        },
+        "conditions": {
+          "binary": "39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0",
+          "profile": "M07.2"
+        }
+      }
+    },
+    "tmux/3.3a/native.delivery/false": {
+      "sources": [
+        "foundations/builds/E28c.json"
+      ],
+      "rule": {
+        "id": "tmux/3.3a/native.delivery/false",
+        "product": "tmux",
+        "version": "3.3a",
+        "feature": "native.delivery",
+        "supported": false,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.4",
+          "evidence": "E28c"
+        },
+        "conditions": {
+          "binary": "81a5b3236458257d6338ac1d69bb6202e719f83c30239e1056db1ff5b498c3e4",
+          "profile": "M07.4",
+          "featureActive": false,
+          "request": "default"
+        }
+      }
+    },
+    "tmux/3.4/native.delivery/false": {
+      "sources": [
+        "foundations/builds/E28c.json"
+      ],
+      "rule": {
+        "id": "tmux/3.4/native.delivery/false",
+        "product": "tmux",
+        "version": "3.4",
+        "feature": "native.delivery",
+        "supported": false,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.4",
+          "evidence": "E28c"
+        },
+        "conditions": {
+          "binary": "80f890e82e297ac51a6571a7e2922de7abcffc1ec3a82512328cfab8dfbfc0dd",
+          "profile": "M07.4",
+          "featureActive": false,
+          "request": "default"
+        }
+      }
+    },
+    "tmux/3.4/native.delivery/true": {
+      "sources": [
+        "foundations/builds/E28c.json"
+      ],
+      "rule": {
+        "id": "tmux/3.4/native.delivery/true",
+        "product": "tmux",
+        "version": "3.4",
+        "feature": "native.delivery",
+        "supported": true,
+        "citation": {
+          "finding": "F33",
+          "question": "Q07.1",
+          "method": "M07.4",
+          "evidence": "E28c"
+        },
+        "conditions": {
+          "binary": "80f890e82e297ac51a6571a7e2922de7abcffc1ec3a82512328cfab8dfbfc0dd",
+          "profile": "M07.4",
+          "featureActive": true,
+          "request": "hyperlinks"
+        }
+      }
+    },
+    "tmux/3.8a/native.delivery/off/false": {
+      "sources": [
+        "evidence/E86b.json"
+      ],
+      "rule": {
+        "id": "tmux/3.8a/native.delivery/off/false",
+        "product": "tmux",
+        "version": "3.8a",
+        "feature": "native.delivery",
+        "supported": false,
+        "citation": {
+          "finding": "F87",
+          "question": "Q02.1",
+          "method": "M02.3",
+          "evidence": "E86b"
+        },
+        "conditions": {
+          "setting": "off",
+          "binary": "39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0",
+          "profile": "M02.3",
+          "featureActive": false,
+          "request": "default"
+        }
+      }
+    },
+    "tmux/3.8a/native.delivery/on/false": {
+      "sources": [
+        "evidence/E86b.json"
+      ],
+      "rule": {
+        "id": "tmux/3.8a/native.delivery/on/false",
+        "product": "tmux",
+        "version": "3.8a",
+        "feature": "native.delivery",
+        "supported": false,
+        "citation": {
+          "finding": "F87",
+          "question": "Q02.1",
+          "method": "M02.3",
+          "evidence": "E86b"
+        },
+        "conditions": {
+          "setting": "on",
+          "binary": "39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0",
+          "profile": "M02.3",
+          "featureActive": false,
+          "request": "default"
+        }
+      }
+    },
+    "tmux/3.8a/native.delivery/off/true": {
+      "sources": [
+        "evidence/E86b.json"
+      ],
+      "rule": {
+        "id": "tmux/3.8a/native.delivery/off/true",
+        "product": "tmux",
+        "version": "3.8a",
+        "feature": "native.delivery",
+        "supported": true,
+        "citation": {
+          "finding": "F87",
+          "question": "Q02.1",
+          "method": "M02.3",
+          "evidence": "E86b"
+        },
+        "conditions": {
+          "setting": "off",
+          "binary": "39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0",
+          "profile": "M02.3",
+          "featureActive": true,
+          "request": "hyperlinks"
+        }
+      }
+    },
+    "tmux/3.8a/native.delivery/on/true": {
+      "sources": [
+        "evidence/E86b.json"
+      ],
+      "rule": {
+        "id": "tmux/3.8a/native.delivery/on/true",
+        "product": "tmux",
+        "version": "3.8a",
+        "feature": "native.delivery",
+        "supported": true,
+        "citation": {
+          "finding": "F87",
+          "question": "Q02.1",
+          "method": "M02.3",
+          "evidence": "E86b"
+        },
+        "conditions": {
+          "setting": "on",
+          "binary": "39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0",
+          "profile": "M02.3",
+          "featureActive": true,
+          "request": "hyperlinks"
+        }
+      }
+    },
+    "vte/0.76.0/osc8.parser": {
+      "sources": [
+        "evidence/E85c.json",
+        "foundations/linux/evidence/ubuntu-24.04/E23.json"
+      ],
+      "rule": {
+        "id": "vte/0.76.0/osc8.parser",
+        "product": "vte",
+        "version": "0.76.0",
+        "feature": "osc8.parser",
+        "supported": true,
+        "citation": {
+          "finding": "F86",
+          "question": "Q07.1",
+          "method": "M07.5b",
+          "evidence": "E85c"
+        },
+        "conditions": {}
+      }
+    },
+    "vte/0.84.0/osc8.parser": {
+      "sources": [
+        "evidence/E85c.json",
+        "foundations/linux/evidence/ubuntu-26.04/E23.json"
+      ],
+      "rule": {
+        "id": "vte/0.84.0/osc8.parser",
+        "product": "vte",
+        "version": "0.84.0",
+        "feature": "osc8.parser",
+        "supported": true,
+        "citation": {
+          "finding": "F86",
+          "question": "Q07.1",
+          "method": "M07.5b",
+          "evidence": "E85c"
+        },
+        "conditions": {}
+      }
+    }
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "rule": "alacritty/0.11.0/osc8.parser",
+      "before": "native",
+      "after": "links.unknown"
+    },
+    {
+      "trial": 1,
+      "rule": "alacritty/0.11.0/osc8.parser",
+      "before": "links.unsupported",
+      "after": "links.unsupported"
+    },
+    {
+      "trial": 2,
+      "rule": "tmux/3.8a/passthrough.delivery/on",
+      "before": "wrapped",
+      "after": "path.unknown"
+    },
+    {
+      "trial": 3,
+      "rule": "tmux/3.8a/passthrough.delivery/on",
+      "before": "path.blocked",
+      "after": "path.blocked"
+    },
+    {
+      "trial": 4,
+      "rule": "tmux/3.8a/native.delivery/on/true",
+      "before": "native",
+      "after": "wrapped"
+    },
+    {
+      "trial": 5,
+      "rule": "tmux/3.8a/native.delivery/on/true",
+      "before": "native",
+      "after": "native"
+    }
+  ],
+  "challenge": {
+    "rule": "tmux/3.8a/passthrough.delivery/on",
+    "original": {
+      "output_hex": "1b5d383b3b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c4c494e4b1b5d383b3b1b5c1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b314820534146455f434f4e54524f4c0d0a1b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+      "verdict": "agrees",
+      "destination": "https://synthetic.invalid/id"
+    },
+    "changed_target": {
+      "output_hex": "1b5d383b3b68747470733a2f2f73796e7468657469632e696e76616c69642f6e6f1b5c4c494e4b1b5d383b3b1b5c1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b314820534146455f434f4e54524f4c0d0a1b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+      "verdict": "contrary",
+      "destination": "https://synthetic.invalid/no"
+    },
+    "failed_control": {
+      "output_hex": "1b5d383b3b68747470733a2f2f73796e7468657469632e696e76616c69642f69641b5c4c494e4b1b5d383b3b1b5c1b28421b5b6d1b5b3f31326c1b5b3f3235681b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b313b31481b5b313b3234721b5b313b3148204c4f53545f434f4e54524f4c0d0a1b5b3f313030366c1b5b3f313030306c1b5b3f313030326c1b5b3f313030336c1b5b3f31303036681b5b3f31303030681b5b3f3130303268",
+      "verdict": "invalid",
+      "error": "invalid label or adjacent control"
+    }
+  },
+  "swaps": [
+    {
+      "expected": "foundations/builds/E28.json",
+      "rejected": "evidence/E49c.json"
+    },
+    {
+      "expected": "evidence/E49c.json",
+      "rejected": "foundations/builds/E28.json"
+    },
+    {
+      "expected": "foundations/linux/evidence/ubuntu-24.04/E23.json",
+      "rejected": "foundations/linux/evidence/ubuntu-26.04/E23.json"
+    },
+    {
+      "expected": "foundations/linux/evidence/ubuntu-26.04/E23.json",
+      "rejected": "foundations/linux/evidence/ubuntu-24.04/E23.json"
+    }
+  ]
+}
