@@ -34,6 +34,7 @@ export type Hop =
 export type Path = Readonly<{hops: readonly Hop[]; end: 'display' | 'unknown'}>
 export type RouteStep = Readonly<{at: number; kind: Handling | 'transformed'
   tmux?: ReturnType<typeof tmuxLink>
+  needs?: 'payload-size' | 'composition'
   source: 'tmux' | 'declaration' | 'override' | 'F02' | 'F03' | 'endpoint' | 'unknown'
   effect?: 'single-underline-and-inverse' | 'rewritten-id'}>
 
@@ -106,8 +107,10 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
     if (operation !== 'hyperlink') return {at, kind: 'unknown', source: 'unknown'}
     const tmux = tmuxLink(hop.client, rules)
     // [LAW:composability] A native repaint cannot construct an enclosing DCS for another layer.
-    const kind = tmux.route === 'unavailable' ? 'blocked' :
-      tmux.route === 'wrapped' && (!single || hop.limit !== undefined) ? 'unknown' : tmux.route
+    if (tmux.route === 'wrapped' && (!single || hop.limit !== undefined)) {
+      return {at, kind: 'unknown', source: 'tmux', tmux, needs: single ? 'payload-size' : 'composition'}
+    }
+    const kind = tmux.route === 'unavailable' ? 'blocked' : tmux.route
     return {at, kind, source: 'tmux', tmux}
   }
   if (hop.kind !== 'unknown' && hop.version !== 'unknown') {

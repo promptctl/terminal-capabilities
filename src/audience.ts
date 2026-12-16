@@ -1,4 +1,5 @@
-import {linkDecision} from './links.js'
+import {tmuxGate} from './tmux.js'
+import {linkPolicy} from './links.js'
 import {catalogue} from './catalogue.js'
 import type {Capture, Operation, Support} from './evidence.js'
 import {textDecision} from './decision.js'
@@ -20,12 +21,7 @@ export type Transmission = Readonly<{
 export function gate(layer: Forwarder) {
   if (layer.kind === 'screen') return layer.enabled === 'unknown' ? 'gate.unknown'
     : layer.enabled ? 'open' : 'gate.off'
-  switch (layer.setting) {
-    case 'all': return 'open'
-    case 'off': return 'gate.off'
-    case 'unknown': return 'gate.unknown'
-    case 'on': return layer.visible === 'unknown' ? 'visibility.unknown' : layer.visible ? 'open' : 'hidden'
-  }
+  return tmuxGate(layer.setting, layer.visible)
 }
 
 // [LAW:effects-at-boundaries] Count framing overhead without retaining payloads or producing terminal output.
@@ -94,9 +90,10 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
   const query = operation === 'cursor.query' || reply === 'required'
   // [LAW:single-enforcer] Neither a wrapper nor a native route overrides a refusal of visible text.
   const needsText = carriesText(operation)
+  const linkRules = operation === 'hyperlink' ? rules ?? catalogue() : undefined
   const routes = clients.map(({input, endpoint, channel}, index) => {
     const decision = needsText ? textDecision(input) : undefined
-    const link = operation === 'hyperlink' ? linkDecision(input, rules ?? catalogue(), decision!) : undefined
+    const link = linkRules && linkPolicy(input, linkRules, endpoint)
     const native = operation === 'text' ? decision!.delivery : link?.delivery ?? tracePath(input, operation, rules)
     const opaque = forwarding(input, shape, native)
     const direct = native.outcome === 'delivered' && native.steps.every(s => s.kind === 'native')

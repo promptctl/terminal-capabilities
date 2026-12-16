@@ -74,7 +74,8 @@ export function published(): Rule[] {
       const grid = {question: 'Q02.1', method: 'M02.3', finding: 'F87', evidence: 'E86b'}
       for (const setting of ['off', 'on'] as const) for (const featureActive of [false, true]) {
         add('tmux', version, 'native.delivery', featureActive, grid,
-          {profile: nativeProfile(version), binary, setting, featureActive}, setting + '/' + featureActive)
+          {profile: nativeProfile(version), binary, setting, featureActive, request: featureActive ? 'hyperlinks' : 'default'},
+          setting + '/' + featureActive)
       }
     }
     const profile = {binary, profile: 'M07.2'}

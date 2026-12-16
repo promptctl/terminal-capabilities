@@ -126,3 +126,30 @@ test('shared wrappers cannot bypass a scoped link refusal', () => {
     assert.equal(planAudience(request, [{input: view.input, endpoint: 'supported', channel: 'paired'}], true).action, 'text')
   }
 })
+
+test('the catalogue and client resolver agree when a requested feature failed readback', () => {
+  const client = {...measured[0], request: 'hyperlinks'}
+  assert.equal(tmuxLink(client).native.support, 'unknown')
+  const raw = {product: 'tmux', version: '3.8a', profile: 'M02.3', binary: client.binary,
+    setting: 'off', featureActive: false, request: 'hyperlinks'}
+  assert.equal(catalogue().lookup(raw, 'native.delivery').support, 'unknown')
+})
+
+test('a generic caller rule cannot open a gate the client has disabled', () => {
+  const rules = catalogue({findings: [{question: 'q', finding: 'f', method: 'm', evidence: 'e'}],
+    rules: [{id: 'unconditional', finding: 'f', feature: 'passthrough.delivery',
+      version: '3.4', product: 'tmux', supported: true}]})
+  const client = {...raw(build('E28c')[2]), allowPassthrough: 'off'}
+  assert.equal(tmuxLink(client, rules).route, 'unknown')
+})
+
+test('a broadcast uses the attributed endpoint even when passive hints disagree', () => {
+  const entry = target(measured[1])
+  entry.path.hops[0].limit = 500
+  const session = createSession({...entry, env: {TERM_PROGRAM: 'alacritty', TERM_PROGRAM_VERSION: '0.10.1'}})
+  session.declare({kind: 'version', identity: 'alacritty 0.11.0 (8dbaa0b)'}, {responder: 1})
+  const view = session.snapshot()
+  const request = {operation: link, payload: Buffer.from('label'), reply: 'none'}
+  const client = {input: view.input, endpoint: view.check(link).support, channel: 'paired'}
+  assert.equal(planAudience(request, [client], true).action, 'wrapped')
+})

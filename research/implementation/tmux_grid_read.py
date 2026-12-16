@@ -41,6 +41,7 @@ def read(data):
         grid = row['parser']['grid']
         require(grid['size'] == [80, 24] and grid['cursor'] == [6, 6], 'final position')
         labels = {label['row']: label for label in grid['labels']}
+        require(all(type(item['row']) is int and type(item['col']) is int for item in grid['labels']), 'coordinates')
         require(len(labels) == len(grid['labels']) and set(labels) <= {0, 2}, 'unexpected label')
         # [LAW:verifiable-goals] Inspect both brackets and every target cell. ID is not part of the destination.
         targets = []
@@ -54,7 +55,7 @@ def read(data):
                            'linked' if cells == [None]+[URI]*5+[None] else 'different')
         # [LAW:verifiable-goals] A partial control label cannot count as an absent envelope.
         visible = re.sub(rb'\x1b(?:\[[?;0-9]*[a-zA-Z]|\(B|\]8;[^\x1b]*\x1b\\)', b'', raw)
-        require(visible == b'[there]END'*len(labels)+b'READYFINISH', 'broken adjacent label')
+        require(re.fullmatch(rb'(?:\[(?:there)?\]END){0,2}READYFINISH', visible), 'broken adjacent label')
         # The pane's native repaint and direct envelope may arrive in reverse order.
         positioned = re.split(rb'\x1b\[(\d+);1H', raw)
         chunks = [(0, positioned[0])] + [(int(row)-1, part)
@@ -64,6 +65,8 @@ def read(data):
             if b']END' not in part:
                 continue
             require(row_number not in painted, 'duplicate paint')
+            if re.sub(rb'\x1b\]8;[^\x1b]*\x1b\\', b'', part).startswith(b'[]END'):
+                continue
             match = LINK.match(part)
             require(match or part.startswith(b'[there]END'), 'unreadable label')
             painted[row_number] = [None]+[match.group(2).decode() if match else None]*5+[None]

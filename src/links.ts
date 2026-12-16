@@ -53,14 +53,10 @@ function identity(input: Capture, display?: DisplayIdentity) {
   return undefined
 }
 
-export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>,
-  text: ReturnType<typeof textDecision>, observed?: DisplayIdentity) {
-  const plain = text.advice
-  const {facts, active, blocks, delivery, checkEnabled} = context(input, 'hyperlink', undefined, rules)
-  const selected = identity(input, observed)
-  const parser = selected?.build && {...rules.lookup(selected.build, 'osc8.parser'),
-    source: selected.source, ...('at' in selected && {at: selected.at})}
-  const support: Support = facts.support === 'unknown' ? parser?.inferred ?? 'unknown' : facts.support
+// [LAW:one-source-of-truth] A broadcast already has the effective endpoint, including any attributed reply.
+export function linkPolicy(input: Capture, rules: ReturnType<typeof catalogue>, endpoint: Support) {
+  const {facts, active, blocks, delivery, checkEnabled, pathBlock} = context(input, 'hyperlink', undefined, rules)
+  const support: Support = facts.support === 'unknown' ? endpoint : facts.support
   const preferences = active.filter(x => x.kind === 'preference')
   // [LAW:single-enforcer] Explicit intent can cross uncertainty, never denial or a shared sink.
   const preference = input.links ?? (preferences.some(p => p.value === 'never') ? 'never'
@@ -71,11 +67,19 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   // [LAW:domain-language] A disabled widget still has its parser, even under explicit link preference.
   checkEnabled('state')
   if (input.activation === 'unsafe') blocks.push(reason('activation.unsafe'))
-  if (!forced) {
-    if (!display(input)) blocks.push(reason('sink.redirected'))
-  }
+  if (!forced && !display(input)) blocks.push(reason('sink.redirected'))
   // [LAW:single-enforcer] A shared encoder may supply its own path and endpoint, never override a refusal.
-  const restriction = blocks.find(item => !item.rule.startsWith('path.'))?.rule
+  const restriction = blocks.find(item => item !== pathBlock)?.rule
+  return {support, facts, preference, blocks, delivery, restriction, forced}
+}
+
+export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>,
+  text: ReturnType<typeof textDecision>, observed?: DisplayIdentity) {
+  const plain = text.advice
+  const selected = identity(input, observed)
+  const parser = selected?.build && {...rules.lookup(selected.build, 'osc8.parser'),
+    source: selected.source, ...('at' in selected && {at: selected.at})}
+  const {facts, blocks, preference, support, delivery, forced} = linkPolicy(input, rules, parser?.inferred ?? 'unknown')
   if (!forced) {
     if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
     if (support === 'unknown') blocks.push(reason('links.unknown'))
@@ -101,5 +105,5 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
     if (support === 'unknown' || forced) return {...base, support, action: Object.freeze({...action, forced: true})}
     return {...base, support, action}
   }
-  return {advice: Object.freeze(decide()), parser, facts, delivery, restriction, related: [text]}
+  return {advice: Object.freeze(decide()), parser, facts, delivery, related: [text]}
 }

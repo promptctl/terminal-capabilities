@@ -13,7 +13,18 @@ export type TmuxClient = Readonly<{
   allowPassthrough?: 'unsupported' | 'off' | 'on' | 'all'
 }>
 
-export function copyClient(client: TmuxClient): TmuxClient {
+// [LAW:single-enforcer] A known closed gate always defeats a positive forwarding inference.
+export function tmuxGate(setting: 'on' | 'off' | 'all' | 'unknown', visible: boolean | 'unknown') {
+  switch (setting) {
+    case 'all': return 'open'
+    case 'off': return 'gate.off'
+    case 'unknown': return 'gate.unknown'
+    case 'on': return visible === 'unknown' ? 'visibility.unknown' : visible ? 'open' : 'hidden'
+  }
+}
+
+// [LAW:parse-dont-validate] Preserve absent facts while normalizing actual feature records once.
+export function copyClient(client: TmuxClient) {
   const {version, binary, term, features, request, visible, allowPassthrough} = client
   if (features !== undefined && typeof features !== 'string' && !Array.isArray(features)) {
     throw new TypeError('Expected a tmux client feature list')
@@ -52,18 +63,22 @@ export function tmuxLink(client: TmuxClient, rules = catalogue()) {
       return candidate('features.missing')
     }
     const featureActive = features.includes('hyperlinks')
-    if (!featureActive && request === 'hyperlinks') return candidate('features.unconfirmed')
     // [LAW:domain-language] The E28c negative arm required a default request. E86 held the option fixed per pair.
     const profile = nativeProfile(version)
     const match = rules.lookup({...subject, profile, featureActive,
       ...(request !== undefined && {request}),
       ...(setting && setting !== 'all' && {setting})}, 'native.delivery')
+    if (!match.matches.length && !featureActive && request === 'hyperlinks') return candidate('features.unconfirmed')
     return candidate(match.matches.length ? 'features.measured' : 'native.unmeasured', match)
   }
 
   function wrappedPath() {
     if (setting !== 'unsupported' && setting !== 'off' && setting !== 'on') return candidate('gate.unmeasured')
     const match = rules.lookup({...subject, profile: 'M07.2', setting}, 'passthrough.delivery')
+    // [LAW:domain-language] 3.2a has no option. Only its measured implicit forwarding is usable.
+    if (setting !== 'unsupported' && tmuxGate(setting, visible ?? 'unknown') !== 'open' && match.support === 'supported') {
+      return candidate('gate.off')
+    }
     return candidate(match.matches.length ? 'gate.' + setting : 'wrapped.unmeasured', match)
   }
 
