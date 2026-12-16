@@ -49,3 +49,17 @@ export function effect(input: Capture, operation: Operation, options: {block?: s
   const blocked = !!blocks.length || facts.support === 'unsupported' || facts.support === 'conflict'
   return Object.freeze({...facts, delivery, reasons, blocked, usable: !blocks.length && facts.support === 'supported'})
 }
+
+// [LAW:single-enforcer] F82. Plain text needs no feature advertisement. A known refusal still applies.
+export function textDecision(input: Capture, isolation?: Reason<string>) {
+  const {facts, delivery, active, blocks} = context(input, 'text')
+  if (isolation) blocks.push(isolation)
+  if (active.some(item => item.kind === 'state' && item.value === 'disabled' ||
+      item.kind === 'preference' && item.value === 'never')) blocks.push(reason('operation.disabled'))
+  const reasons: Reasons<string> = blocks.length
+    ? Object.freeze([blocks[0]!, ...blocks.slice(1), ...facts.reasons] as const) : facts.reasons
+  const action = blocks.length || facts.support === 'unsupported' || facts.support === 'conflict'
+    ? Object.freeze({kind: 'reroute', cause: reasons[0].rule} as const)
+    : Object.freeze({kind: 'write'} as const)
+  return {facts, delivery, advice: Object.freeze({operation: 'text', support: facts.support, reasons, action} as const)}
+}

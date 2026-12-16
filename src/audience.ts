@@ -1,4 +1,5 @@
 import type {Capture, Operation, Support} from './evidence.js'
+import {textDecision} from './decision.js'
 import {tracePath, type Forwarder} from './routes.js'
 
 export type Client = Readonly<{
@@ -108,6 +109,6 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
     }
   }
   const plain = !query && routes.every(r => r.native.alternatives.some(a =>
-    a.operation === 'text' && a.outcome === 'delivered'))
+    a.operation === 'text' && a.outcome === 'delivered') && textDecision(clients[r.index]!.input).advice.action.kind === 'write')
   return finish(plain ? 'text' : 'decline', failed?.reason ?? 'no-common-encoding')
 }

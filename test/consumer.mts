@@ -165,3 +165,10 @@ if (keyPlan.choose('escape', 'press').outcome !== 'unmeasured' ||
     tmuxClipboard('external', true) !== 'blocked' || clipboardOutcome('empty-frame') !== 'ambiguous') {
   throw Error('Unexpected host action')
 }
+
+import {selectWriter, type Writer} from 'terminal-capabilities'
+const writers: Writer[] = [{role: 'machine', output: {kind: 'pipe'}, sink: 'report'},
+  {output: {kind: 'pipe'}, sink: 'report'}, {output: {kind: 'tty'}, sink: 'tty'}]
+const destination = selectWriter(writers)
+if (destination.action.kind !== 'write' || destination.action.index !== 2 ||
+    destination.checks[1]?.action.kind !== 'reroute') throw Error('Aliased diagnostic')

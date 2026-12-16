@@ -1,5 +1,6 @@
 import {capture, type Capture, type Target} from './evidence.js'
 import {catalogue} from './catalogue.js'
+import {textDecision} from './decision.js'
 import {linkDecision} from './links.js'
 import {attributeDecision} from './underline.js'
 import {colourDecision, independent} from './presentation.js'
@@ -8,8 +9,9 @@ import {attributes, type Attribute} from './operations.js'
 
 type Catalogue = ReturnType<typeof catalogue>
 function decisions(input: Capture, rules: Catalogue) {
+  const text = textDecision(input)
   const result = {
-    hyperlink: linkDecision(input, rules),
+    text, hyperlink: linkDecision(input, rules, text.advice),
     colour: colourDecision(input),
     motion: independent(input, 'motion'),
     glyph: independent(input, 'glyph'),
@@ -18,7 +20,7 @@ function decisions(input: Capture, rules: Catalogue) {
   for (const operation of attributes) {
     let cached: ReturnType<typeof attributeDecision> | undefined
     Object.defineProperty(result, operation, {enumerable: true, get() {
-      return cached ??= attributeDecision(input, operation)
+      return cached ??= attributeDecision(input, operation, text.advice)
     }})
   }
   return result as typeof result & {[K in Attribute]: ReturnType<typeof attributeDecision<K>>}
@@ -27,7 +29,7 @@ function decisions(input: Capture, rules: Catalogue) {
 type Decisions = ReturnType<typeof decisions>
 export type Advice = {[K in keyof Decisions]: Decisions[K]['advice']}
 function adviceOf(results: Decisions): Advice {
-  const advice = {hyperlink: results.hyperlink.advice, colour: results.colour.advice,
+  const advice = {text: results.text.advice, hyperlink: results.hyperlink.advice, colour: results.colour.advice,
     motion: results.motion.advice, glyph: results.glyph.advice, 'input.raw': results['input.raw'].advice}
   for (const operation of attributes) Object.defineProperty(advice, operation, {enumerable: true,
     get: () => results[operation].advice})

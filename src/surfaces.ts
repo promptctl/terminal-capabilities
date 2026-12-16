@@ -1,4 +1,4 @@
-import {effect, context} from './decision.js'
+import {effect, textDecision} from './decision.js'
 import {sameScope, type Capture, type Scope} from './evidence.js'
 
 function skip(cause: string) {
@@ -14,8 +14,8 @@ export function planProgress(input: Capture, handler: 'progress-only' | 'collisi
   const failure = [update, clear].find(check => !check.usable)
   function choose() {
     if (!failure) return Object.freeze({kind: 'progress', protocol: '9;4'} as const)
-    const text = context(input, 'text')
-    if (text.blocks.length) return skip(text.blocks[0]!.rule)
+    const text = textDecision(input).advice.action
+    if (text.kind === 'reroute') return skip(text.cause)
     return Object.freeze({kind: 'in-band', cause: failure.reasons[0].rule} as const)
   }
   return Object.freeze({update, clear, action: choose()})

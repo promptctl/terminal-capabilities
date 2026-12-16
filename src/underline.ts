@@ -1,4 +1,4 @@
-import {context, display} from './decision.js'
+import {context, display, type textDecision} from './decision.js'
 import {reason, type Capture, type Reasons} from './evidence.js'
 import type {Attribute} from './operations.js'
 
@@ -21,19 +21,15 @@ function assessment(input: Capture, operation: Attribute) {
 }
 
 // [LAW:single-enforcer] Each text attribute uses its own scoped support and delivery evidence.
-export function attributeDecision<K extends Attribute>(input: Capture, operation: K) {
+export function attributeDecision<K extends Attribute>(input: Capture, operation: K,
+  text: ReturnType<typeof textDecision>['advice']) {
   const {facts, delivery, usable, reasons} = assessment(input, operation)
   const cause = reasons[0].rule
 
-  const plain = () => {
-    const text = context(input, 'text')
-    const unavailable = text.blocks.length > 0 || text.facts.support === 'unsupported' || text.facts.support === 'conflict'
-    return Object.freeze({kind: 'fallback', text: unavailable ? 'reroute' : 'plain', cause} as const)
-  }
   const action = usable
     ? Object.freeze({kind: 'use', encoding: operation} as const)
     : fancyUnderlines.includes(operation) && assessment(input, 'underline.single').usable
       ? Object.freeze({kind: 'fallback', text: 'underline.single', cause} as const)
-      : plain()
+      : Object.freeze({kind: 'fallback', text: text.action.kind === 'reroute' ? 'reroute' : 'plain', cause} as const)
   return {facts, delivery, advice: Object.freeze({operation, support: facts.support, reasons, action} as const)}
 }

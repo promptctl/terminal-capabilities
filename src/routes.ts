@@ -120,6 +120,9 @@ function walk(input: Capture, operation: Operation): Delivery {
       case 'unknown': gap ??= at; break
       case 'blocked': return finish('blocked', at)
       case 'consumed':
+        // [LAW:domain-language] An earlier gap obscures attribution, but the text cannot reach the far side.
+        if (gap !== undefined) return finish('blocked', at)
+        return finish('consumed', at)
       case 'answered':
       case 'transformed': return gap === undefined ? finish(next.kind, at) : finish('unknown', gap)
     }

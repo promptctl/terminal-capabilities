@@ -49,6 +49,24 @@ The 0.x API may change without compatibility guarantees. For each squash commit,
 
 Run `npm run release:check` from the clean release checkout. The publish hook checks that the matching `v<version>` tag on origin points to that commit and runs both suites. Neither test command publishes or tags the project. The 0.x workflow refuses stable releases. Version 1.0 requires explicit project owner authorisation.
 
+## Choose a diagnostic writer
+
+Supply the writers in preference order, including any machine outputs. Use the same `sink` for handles that end at the same destination after forwarding. Use distinct identities only when the launcher knows the destinations differ. File descriptor numbers and TTY status alone do not establish this.
+
+```js
+import {selectWriter} from 'terminal-capabilities'
+
+const {action, checks} = selectWriter([
+  {role: 'machine', output: {kind: 'pipe'}, sink: 'report'},
+  {output: {kind: 'pipe'}, sink: 'report'}, // stderr redirected to stdout
+  {output: {kind: 'tty'}, sink: 'terminal'}
+])
+// action is {kind: 'write', index: 2}. The caller writes once to that handle.
+// checks[1].action.cause is 'sink.shared-machine'.
+```
+
+With a protected report, omit an unknown identity and the selector looks for another writer. A launcher that knows a writer is independent of every report can also declare `overlap: 'separate'`. A known alias wins over that assertion. If none qualifies, `action.kind` is `'decline'`. With no machine sink, ordinary text needs no terminal feature claim. Pipes and pagers can carry text. Use `snapshot(target).explain('text')` to inspect an individual writer. [Installed comparison](research/implementation/D1.1.md).
+
 ## Inspect version evidence
 
 `catalogue().lookup({product: 'tmux', version: '3.2a'}, 'passthrough.option')` inspects the option table. Ask about delivery separately. The default variant is the named upstream release. Declare a fork, backport or unknown variant explicitly. Only exact points match. Installed results require the binary digest and the named experimental profile, including its settings. See [A3](research/implementation/A3.md) for the profiles and trace.
