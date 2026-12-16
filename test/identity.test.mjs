@@ -243,3 +243,21 @@ test('cancelling the first subscription still lets a surviving subscriber start'
   assert.equal(removed, true)
   h.clean()
 })
+
+test('an expired subscriber can restore echo before its peer commits the query', async () => {
+  const h = fixture(false, true)
+  const session = createSession(target, h.coordinator)
+  const schedule = h.host.schedule
+  h.host.schedule = (deadline, expire) => {
+    const stop = schedule(deadline, expire)
+    return () => { stop(); if (deadline === 5) h.state.echo = true }
+  }
+  const first = session.probe(version, {...direct, timeoutMs: 5})
+  const second = session.probe(version, {...direct, timeoutMs: 10})
+  h.advance(5, false)
+  h.release()
+  assert.equal((await first).outcome.kind, 'timeout')
+  assert.equal((await second).outcome.reason, 'echo')
+  assert.deepEqual(h.writes, [])
+  h.clean()
+})

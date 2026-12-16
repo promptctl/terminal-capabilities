@@ -10,9 +10,10 @@ def recorded():
 
 class DisplayIdentity(unittest.TestCase):
     def test_installed(self):
-        results = read(recorded())
-        self.assertEqual(len(results), 19)
-        self.assertTrue(all(results.values()), results)
+        for evidence in ('E85c', 'E85d', 'E85e'):
+            results = read(json.loads((ROOT/f'evidence/{evidence}.json').read_bytes()))
+            self.assertEqual(len(results), 19)
+            self.assertTrue(all(results.values()), results)
 
     def test_contrary_use_and_invalid_treatment(self):
         sample = recorded()

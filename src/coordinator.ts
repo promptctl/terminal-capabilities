@@ -112,10 +112,9 @@ export function createCoordinator(host: ProbeHost) {
 
   function expire(exchange: Exchange) {
     const now = host.now()
-    for (const user of [...exchange.subscribers]) {
-      if (user.deadline <= now) settle(exchange, {kind: 'timeout'}, user)
-    }
-    return now
+    const due = [...exchange.subscribers].filter(user => user.deadline <= now)
+    for (const user of due) settle(exchange, {kind: 'timeout'}, user)
+    return {now, expired: due.length}
   }
 
   function offer(frame: Uint8Array): boolean {
@@ -123,7 +122,7 @@ export function createCoordinator(host: ProbeHost) {
     if (!reply) return false
     const exchange = active.get(replyKey(reply))
     if (!exchange) return false
-    const receivedAt = expire(exchange)
+    const {now: receivedAt} = expire(exchange)
     if (!live(exchange)) return false
     if (exchange.sentAt === undefined) {
       settle(exchange, {kind: 'skipped', reason: 'preexisting-reply'})
@@ -143,16 +142,20 @@ export function createCoordinator(host: ProbeHost) {
   function launch(exchange: Exchange, query: Query) {
     // [LAW:effects-at-boundaries] The host calls begin immediately before committing bytes, after queueing.
     function begin() {
-      if (!live(exchange) || exchange.sentAt !== undefined) return false
-      const current = host.inspect()
-      const reason = obstacle(current, query)
-      const ordered = current.history === 'ordered'
-      const sentAt = expire(exchange)
-      if (reason) settle(exchange, {kind: 'skipped', reason})
-      if (!live(exchange)) return false
-      exchange.ordered = ordered
-      exchange.sentAt = sentAt
-      return true
+      // [LAW:no-ambient-temporal-coupling] Expiration runs disposers. Only commit a sample with no intervening cleanup.
+      while (live(exchange) && exchange.sentAt === undefined) {
+        const current = host.inspect()
+        const reason = obstacle(current, query)
+        const ordered = current.history === 'ordered'
+        const {now, expired} = expire(exchange)
+        if (expired) continue
+        if (reason) settle(exchange, {kind: 'skipped', reason})
+        if (!live(exchange) || exchange.sentAt !== undefined) return false
+        exchange.ordered = ordered
+        exchange.sentAt = now
+        return true
+      }
+      return false
     }
     let failure = 'claim.failed'
     try {
