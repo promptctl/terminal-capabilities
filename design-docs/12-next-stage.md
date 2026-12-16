@@ -1,8 +1,14 @@
 # After 0.15.0 · What can an application stop detecting?
 
-**Start with the fallback.** A CLI that learns its diagnostic cannot reach a writer should be able to act on that answer. In [seven installed comparisons](../research/findings.md#f82), a writer rejecting text got a reroute from the prose planner and a plain URL, text preview or in-band progress from three other paths. Fix that inconsistency first. Then make the library earn the right to replace an application's own detector, one decision at a time.
+**Who uses it?** A command, renderer or interactive host that needs to decide what it can send to a particular recipient.
 
-The D series expands [C8's three application trials](../research/implementation/C8.md) to **twelve distinct installed workflows**. That is a proposed fourfold increase in the breadth of the adoption trials. We have no multiplier for accuracy, user adoption or overall maturity. The more important test is how many local checks a caller can delete while its user still gets the right result.
+**What can it do first?** D1.1 lets a command supply its writers and find one that can carry a human diagnosis alongside a machine report.
+
+**What stays with the application?** Its stream handles, display encoder, permissions, input dispatcher and clock.
+
+**What moves into the library?** Detection from available evidence, so each caller can delete a local capability check. The [delivery map](#delivery-map) groups those checks into usable releases.
+
+The first detector fixes a concrete disagreement. In [seven installed comparisons](../research/findings.md#f82), a writer rejecting text got a reroute from the prose planner and a plain URL, text preview or in-band progress from three other paths. D1.1 gives all four paths a common answer about text delivery.
 
 ## What the release can do
 
@@ -37,11 +43,13 @@ We [registered two comparisons](../research/comparisons.md#q271--m271) before co
 
 [E80](../research/evidence/E80.json) also restores each declaration individually. Restoring just single underline recovers the fallback. Restoring its colour recovers only that attribute. [E81](../research/evidence/E81.json) exposes the text disagreement and a keyboard ambiguity. With raw support but no grant, the direct check chose cooked input while mouse planning called its keyboard alternative available. A cooked shortcut may work. An adopter needs to know which kind of access is available. [Replay both without installing the library.](../research/README.md#replay-the-0150-delegation-assessment)
 
-## What to build on the research side
+## Evidence for each shipped capability
+
+Use sound existing evidence first. Where the detector needs a new distinction, register and run that comparison within the feature ticket before encoding the rule. Record limits even when the answer is unknown. A completed investigation alone cannot close a delivery ticket.
 
 1. **Questions.** Keep [Q29–32](../research/questions.md#q291) visible before results exist. Their discriminators cover independent reproduction, checks removed at adoption, stale activation and competing owners. The report test now checks published findings for missing traces and permits unanswered questions.
 2. **Process.** Register the incumbent behaviour, scope, costs of each error and which information exists before dispatch. Give each new comparison a versioned method. Capture failed pilots and contradictory effects. Revise the interpretation separately from the run.
-3. **Instruments.** Give an investigator a way to run a specific comparison and its counterexamples offline. The existing [foundation catalogue](../research/foundations/catalogue.py) pairs readers with inputs. Extend this practice across the implementation studies. Distinguish a reader printing a negative result from a control failure and from an unavailable observer.
+3. **Instruments.** Give an investigator a way to run the relevant comparison and its counterexamples offline. The existing [foundation catalogue](../research/foundations/catalogue.py) pairs readers with inputs. Distinguish a negative result from a control failure and from an unavailable observer.
 4. **Evidence.** Bind the exact record path and digest to its registration, reader, controls, finding and affected rules. [Tmux delivery](../research/foundations/builds/study.md#m072) and [the PTY lookup](../research/implementation/C1.1.md) both have Q07.1/M07.2. Two [Ubuntu directories](../research/foundations/linux/evidence/README.md) have E23.json. Keep historical files intact. A corrected observation should show which answers change and leave the earlier interpretation reproducible.
 
 ## Direction for the library
@@ -50,6 +58,35 @@ We [registered two comparisons](../research/comparisons.md#q271--m271) before co
 - **Make every alternative accountable.** Evaluate eligibility of the actual encoding, fallback, exit and return route on the same recipient. Show what enabled the chosen action and which evidence lost. Keep intent, permissions, support, current state and observed effect separate. A user turning off colour should leave the evidence intact.
 - **Refine the next frame.** Keep the initial decision synchronous. Attribute replies to the answering hop. Apply only what the reply demonstrates. A pane can answer about its background without measuring the display. Preserve earlier snapshots. Replacing a provider or changing the active client can invalidate facts at the same size.
 - **Return ownership cleanly.** Leave scheduling, actual bytes and restoration with the host. Make incomplete acquisition, lost attribution and failed cleanup visible to the next owner. Two histories with identical observable inputs may require the same conservative plan. Keep that limit as a publishable result.
+
+## Delivery map
+
+An application identifies the writer, checks what will arrive, chooses an encoding, refines the next frame and releases the state it acquired. The same writer and path evidence should serve a command that exits after one line and an application that remains attached for hours.
+
+In Lit, **every D epic ships a detector through the public package**. Each starts with that detector. Additional delivery tickets ship usable detection or integration tools. Each epic has at most one separate supporting ticket for research, replay, measurement, corrections, fallbacks or explanations combined. The final column lists that ticket where one exists.
+
+| Epic | What an installed caller can detect or use | Workflow | Separate supporting work |
+| --- | --- | --- | --- |
+| D1 | Reachable diagnostic writer and cooked or raw keyboard access | W1, W8 | D1.3 · Evidence behind a fallback |
+| D2 | OSC 8 parser support and native or wrapped delivery through tmux | W1, W3, W4 | D2.3 · Replay and correct hyperlink rules |
+| D3 | Per-output colour depth through a logger, pager or quantising layer | W1, W4 | — |
+| D4 | VT processing on Windows and terminal controls on POSIX, WSL and browser writers | W1 | D4.4 · Foreground host checks |
+| D5 | Underline shape, colour, reset and the active link provider for a span | W4 | D5.5 · Provider replacement in VS Code and xterm.js |
+| D6 | Foreground, background, palette readback and reversible appearance changes | W5 | D6.5 · Competing owners and actual paint |
+| D7 | Current grid, text advance and width provider changes during resize | W6 | — |
+| D14 | Cursor movement, erase and alternate-screen capabilities for a renderer choosing a redraw strategy | W1, W4–6 | D14.3 · Caller checks removed at handoff |
+| D8 | Keyboard events, synchronised frames, paste, focus and mouse delivery in an existing dispatcher | W2, W7, W8 | — |
+| D9 | Native, wrapped, private and common delivery through changing clients | W3 | D9.4 · Remote timing |
+| D10 | Inline graphics protocols, effective frame size and placement after resize | W9 | — |
+| D11 | Host progress, terminal animation and actionable notifications | W10 | D11.4 · Native Windows and WSL progress |
+| D12 | Shell mark consumer, command status, directory reporting and decorations | W11 | — |
+| D13 | Clipboard access by direction and selection, effective capacity and matched exchange | W12 | — |
+
+**First release path.** D1.1 can ship on its own. D2.1 and D3.1 can proceed independently. The logger integration in D4.3 combines writer, colour and link decisions. Its real formatter check covers the escape transformation that [the C8 port missed](../research/findings.md#f20).
+
+**Renderer handoff.** D14 is ranked after D7 so the first consumer can use the results early. D14.1 needs the writer adapters in D4.2. D14.2 combines that detector with D4.3, D5.3, D6.4 and D7.3. Use the [high-level renderer inventory](01-current-practice.md#where-applications-still-write-their-own-rules) for the independent example. Keep actual downstream integration and feedback distinct from first-party demonstrations.
+
+**Interactive and remote applications.** D8 and D9 connect the existing dispatcher and live client membership. D10–13 use the applicable writer, route and session capabilities for their own operations. Lit records the specific dependencies. No feature depends on completion of a separate supporting ticket.
 
 ## Twelve workflows
 
@@ -78,19 +115,10 @@ Count one job once, across all versions and platforms, after replay verifies its
 
 For each job publish the caller's before and after decision code, product branches and support declarations removed, remaining necessary host inputs, wrong positive choices, avoidable fallbacks and unresolved cases. Compare time to first usable output and extra requests on the same setup. Count a removed rule only if the host did not have to reimplement it elsewhere and the recipient checks still pass. A justified unknown can complete an investigation. It earns no removed rule. Track external integrations separately.
 
-## Execution order
+## Shipping and field checks
 
-Lit holds the individual tests, dependencies and live checks. The D series starts with **D1.1** on text fallback. D2 prepares independent replay and D3 prepares the three-way adoption comparison. Both can begin while the inconsistency is fixed. Build a small usable path from facts to a diagnosis before generalising.
-
-| Work | Outcome |
-| --- | --- |
-| D1–D3 | Consistent fallback and explanation, independently traceable evidence, repeatable adoption comparison |
-| D4–D5 | First useful CLI and styled renderer decisions from real host facts, link activation through provider changes |
-| D6–D7 | Live refinement, recovery and layout with independent theme, width, selection and copy observations |
-| D8–D9 | Interactive handoff and real multi-client changes across local and remote paths |
-| D10–D13 | Remote previews, progress and attention, shell integration and private copy |
-| D14 | Independent renderer handoff, field feedback and a release comparison across the twelve jobs |
+Use the [behaviour checks](09-backlog.md#completion-standard-for-every-behaviour-change) on the installed public entry. Demonstrate a positive result from facts the host can supply before dispatch, a near miss, and an unknown or conflicting case. A caller passing the desired support verdict straight back to the detector cannot establish detection. Ship experimental [0.x releases](../PROJECT.md#releases) as useful changes land. Record the version and installed example against the relevant tickets.
 
 Run platform comparisons where the observation can discriminate. Start with installed macOS and native Ubuntu hosts from [F27–28](../research/foundations/README.md), compare the same Windows Terminal host across native Windows and WSL, and keep VS Code and standalone xterm.js distinct. Record actual builds, backend, foreground writer and effective settings. Treat local SSH, a delayed fixture and a real remote link as separate evidence. A missing live environment leaves that specific check outstanding.
 
-Offer the first consumer an independent example after the CLI, style, theme and layout comparisons demonstrate useful decisions. Use the [high-level renderer inventory](01-current-practice.md#where-applications-still-write-their-own-rules) until the integration trial. Keep first-party examples separate from external feedback. Ship experimental [0.x releases](../PROJECT.md#releases) as improvements land. The comparison across all twelve is a review of accumulated progress, independent of the release schedule.
+The twelve workflows expand the breadth of [C8's three application trials](../research/implementation/C8.md) fourfold. Report progress from the evidence collected alongside the shipped capabilities. A release need not wait for the full comparison.

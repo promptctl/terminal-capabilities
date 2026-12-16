@@ -1,6 +1,6 @@
 # Terminal capability research and preliminary design
 
-**After 0.15.0** · The [adoption assessment and D series](12-next-stage.md) compare the founding requirements with the shipped package, show which renderer choices survived removing declared support and set out twelve workflows to check with real recipients.
+**After 0.15.0** · The [D-series delivery map](12-next-stage.md#delivery-map) shows which detectors each epic ships, starting with diagnostic writers, OSC 8 links and colour depth. The [assessment](12-next-stage.md) traces those priorities to installed callers.
 
 **The project delivers questions, a repeatable process, tools that implement it and the evidence it produces.** A terminal maintainer can use those results to find a regression. A library author can turn the same findings into a recommendation. The process remains useful if the entire proposed API is replaced.
 

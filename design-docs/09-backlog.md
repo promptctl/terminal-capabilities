@@ -67,7 +67,7 @@ The [question register](../research/questions.md) and [procedure](../research/RE
 | C8.1–6 | Independent platform studies | R5 | Run the [platform comparisons](08-validation.md) including native Linux vs WSL, actual GUI hosts, SSH, Zellij, containers and browser integrations. Preserve comparable observations even if the package is unavailable. |
 | C8.7–9 | Library adoption trials | B7, C1 | Port one short CLI, one event-loop renderer and one multi-client host as development fixtures. Record every retained workaround and link uncovered needs to the question register. |
 
-The [implementation studies](../research/README.md#check-the-library-against-the-studies) record the A through C comparisons. The [D series](12-next-stage.md) starts from the three C8 release trials and tests which decisions a caller can delegate. Lit tracks current status and order.
+The [implementation studies](../research/README.md#check-the-library-against-the-studies) record the A through C comparisons. The [D series](12-next-stage.md#delivery-map) groups the next releases by the capabilities a caller can detect. Lit tracks current status and order.
 
 ## Acceptance checks from the field study
 
