@@ -47,7 +47,11 @@ Use Node 20 or newer and npm. Run `npm ci` and `npm test`. With Google Chrome in
 
 The 0.x API may change without compatibility guarantees. For each squash commit, review `releaseChange` in package.json and update the lockfile with the version. Use `behaviour` for a minor bump (including fixes that change an answer) or `maintenance` for a patch. A release commit must carry the next version relative to its parent.
 
-Run `npm run release:check` from the clean release checkout. The publish hook checks that the matching `v<version>` tag on origin points to that commit and runs both suites. Neither test command publishes or tags the project. The 0.x workflow refuses stable releases. Version 1.0 requires explicit project owner authorisation.
+After the change merges, push the matching `v0.x.y` tag to `origin`. [Publish to npm](.github/workflows/publish.yml) checks the tag against the package version, release category, parent commit and history of `master`. It runs `npm run release:check`, the tests and the installed TypeScript and Chrome checks. Only the tested archive can pass the digest checks in both jobs.
+
+The publish job uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) through the GitHub `npm` environment. npm trusts `promptctl/terminal-capabilities`, workflow `publish.yml` and environment `npm`. Keep these names in sync when moving the workflow. No npm token is needed. A tag push uses automatic provenance. The job waits for registry processing, then checks the exact version and an unversioned install in separate anonymous, empty caches.
+
+For a failed run, check the Actions log and npm first. Re-running the job verifies an identical existing upload. A conflicting archive or newer `latest` stops the release. For a tag that predates the workflow, run **Publish to npm** on `master` with the existing tag and reviewed archive SHA-256. That dispatch disables provenance because its workflow commit differs from the release commit.
 
 ## Choose a diagnostic writer
 
