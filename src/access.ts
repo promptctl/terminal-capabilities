@@ -1,7 +1,9 @@
 import {assess, reason, type Capture, type Reasons} from './evidence.js'
 
 // [LAW:one-way-deps] Output routing and display support say nothing about a separately opened reader.
-function access<K extends 'input.raw' | 'input.line'>(input: Capture, operation: K) {
+function access<M extends 'line' | 'raw'>(input: Capture, mode: M) {
+  const operation = `input.${mode}` as const
+  const selected = input.inputs?.[mode]
   const facts = assess(input, operation)
   const grants: number[] = [], denials: number[] = []
   for (const index of facts.before) {
@@ -12,11 +14,11 @@ function access<K extends 'input.raw' | 'input.line'>(input: Capture, operation:
         (item.kind === 'preference' && item.value === 'never')) denials.push(index)
   }
   const delivery = input.inputs
-  const selected = operation === 'input.raw' ? delivery?.raw : delivery?.line
+  const uncertain = delivery?.checks.some(check => check[mode].endsWith('.unknown'))
   // [LAW:single-enforcer] A declaration can describe a host dispatcher, never override a measured refusal.
   const refused = denials.length ? reason('input.denied', denials) :
     facts.support === 'unsupported' || facts.support === 'conflict' ? facts.reasons[0] :
-    selected?.kind === 'decline' ? reason('input.no-handle') :
+    selected?.kind === 'decline' ? reason(uncertain ? 'input.unknown' : 'input.no-handle') :
     !selected && (!grants.length || facts.support !== 'supported') ? reason('input.grant-required') : undefined
   const binding = selected?.kind === 'use' ? selected : Object.freeze({kind: 'declared'} as const)
   const lead = refused ?? reason('input.' + (binding.kind === 'use' ? binding.mode : 'declared'), grants)
@@ -27,8 +29,8 @@ function access<K extends 'input.raw' | 'input.line'>(input: Capture, operation:
 }
 
 export function keyboardDecisions(input: Capture) {
-  const line = access(input, 'input.line')
-  const raw = access(input, 'input.raw')
+  const line = access(input, 'line')
+  const raw = access(input, 'raw')
   const choice = raw.advice.action
   const action = choice.kind === 'use' ? choice : line.advice.action.kind === 'use'
     ? Object.freeze({kind: 'fallback', text: 'cooked', binding: line.advice.action.binding, cause: choice.cause} as const)

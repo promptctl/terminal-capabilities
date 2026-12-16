@@ -3,7 +3,7 @@ import {readSync, readFileSync, writeSync} from 'node:fs'
 import {isatty} from 'node:tty'
 import {createSession, selectInput, planMouse} from 'terminal-capabilities'
 
-const [control, supplied, failure] = process.argv.slice(2)
+const [control, supplied, failure, gate] = process.argv.slice(2)
 const stdin = {handle: 'stdin', transport: 'pipe', foreground: false, reader: 'other'}
 const handles = [stdin]
 if (control !== '-') handles.push(JSON.parse(supplied))
@@ -24,8 +24,10 @@ const key = value => {
   if (failure === 'fail') throw Error('fixture failure')
 }
 try {
+  const ready = Buffer.alloc(1)
+  if (readSync(Number(gate), ready) !== 1 || ready.toString() !== 'G') throw Error('Missing host release')
   if (binding) {
-    const data = Buffer.alloc(32)
+    const data = Buffer.alloc(binding.mode === 'line' ? 32 : 1)
     const count = readSync(fds[binding.index], data)
     const deliver = binding.mode === 'line' ? line : key
     deliver(data.subarray(0, count).toString())

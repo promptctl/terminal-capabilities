@@ -9,7 +9,7 @@ const pipe = {platform: 'posix', direction: 'input', handle: 'stdin', isTTY: fal
   reader: 'caller', foreground: true, transport: 'pipe'}
 const line = {...pipe, handle: 'private-terminal', transport: 'pty', isTTY: true,
   termios: {canonical: true, echo: true, signals: true}}
-const raw = {...line, termios: {canonical: false, echo: false, signals: false}}
+const raw = {...line, termios: {canonical: false, echo: false, signals: false, vmin: 1, vtime: 0}}
 const target = {scope, output: {kind: 'pipe'}, role: 'machine', path: {blockedAt: 1}}
 
 test('read a separate terminal without relying on the writer or taking another reader’s mode', () => {
@@ -81,4 +81,27 @@ test('suspension expires access and resume cannot resurrect an earlier grant', (
   noReader()
   session.close()
   noReader()
+})
+
+test('inherited key delivery needs a blocking one-key read and a current owner', () => {
+  for (const settings of [{vmin: 0}, {vmin: 2}, {vtime: 3}, {vmin: undefined}, {signals: true}]) {
+    const input = {...raw, termios: {...raw.termios, ...settings}}
+    assert.equal(selectInput([input]).raw.kind, 'decline')
+    assert.equal(selectInput([{...input, change: 'allow'}]).raw.mode, 'acquire')
+  }
+  for (const candidate of [{...raw, reader: 'unknown'}, {...line, termios: undefined}, {...raw, foreground: 'unknown'}]) {
+    const view = createSession({...target, inputs: [candidate]}).snapshot()
+    assert.equal(planMouse(view, request).keyboardFallback.kind, 'unknown')
+  }
+  let calls = 0
+  const unstable = {...raw, get handle() { return ++calls === 1 ? line.handle : 'alias' }}
+  assert.throws(() => selectInput([line, unstable]), /Duplicate/)
+  assert.equal(calls, 1)
+})
+
+test('capture cannot revive a session closed while supplying the input list', () => {
+  const session = createSession(target)
+  assert.throws(() => session.attach({output: {}, get inputs() { session.close(); return [raw] }}), /changed/)
+  assert.equal(session.snapshot().status, 'closed')
+  assert.equal(session.snapshot().check('input.raw').action.text, 'unavailable')
 })

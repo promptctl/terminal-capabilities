@@ -6,12 +6,11 @@ export type InputHandle = Readonly<Endpoint & {direction: 'input'
   reader: 'caller' | 'other' | 'denied' | 'unknown'
   change?: 'allow' | 'deny'
 } & (
-  | {platform: 'posix'; termios?: Readonly<{canonical: boolean; echo: boolean; signals: boolean}>}
+  | {platform: 'posix'; termios?: Readonly<{canonical: boolean; echo: boolean; signals: boolean; vmin?: number; vtime?: number}>}
   | {platform: 'windows'}
 )>
 
-function observedMode(source: InputHandle) {
-  const endpoint = inspectEndpoint(source)
+function observedMode(source: InputHandle, endpoint: Endpoint) {
   if (endpoint.direction !== 'input') throw new TypeError('Expected an input handle')
   if (endpoint.transport === 'file' || endpoint.transport === 'pipe') return 'nonterminal'
   if (endpoint.platform === 'windows') {
@@ -24,23 +23,34 @@ function observedMode(source: InputHandle) {
   if (endpoint.isTTY === false) return 'nonterminal'
   const mode = source.termios
   if (!mode) return 'unknown'
-  const {canonical, echo, signals} = mode
+  const {canonical, echo, signals, vmin, vtime} = mode
   if (![canonical, echo, signals].every(flag => typeof flag === 'boolean')) throw new TypeError('Invalid termios flags')
-  return canonical ? 'line' : echo || signals ? 'partial' : 'raw'
+  for (const value of [vmin, vtime]) {
+    if (value !== undefined && (!Number.isInteger(value) || value < 0 || value > 255)) throw new TypeError('Invalid termios timing')
+  }
+  if (canonical) return 'line'
+  if (echo || signals) return 'partial'
+  // [LAW:domain-language] A polling read may return nothing. A larger minimum can wait for the next key.
+  if (vmin === undefined || vtime === undefined) return 'unmeasured'
+  return vmin === 1 && vtime === 0 ? 'raw' : 'partial'
 }
 
-function inspect(source: InputHandle) {
-  const mode = observedMode(source)
+function inspect(source: InputHandle, names: Set<string>) {
+  const endpoint = inspectEndpoint(source)
+  if (names.has(endpoint.handle)) throw new TypeError('Duplicate input handle')
+  names.add(endpoint.handle)
+  const mode = observedMode(source, endpoint)
   const {reader, foreground, change} = source
   if (!['caller', 'other', 'denied', 'unknown'].includes(reader) ||
       ![true, false, 'unknown'].includes(foreground) ||
       change !== undefined && change !== 'allow' && change !== 'deny') throw new TypeError('Invalid input ownership')
-  const block = reader !== 'caller' ? 'reader.' + reader : foreground !== true ? 'input.not-foreground'
-    : mode === 'line' || mode === 'raw' ? undefined : 'mode.' + mode
+  const block = reader !== 'caller' ? 'reader.' + reader : foreground === false ? 'input.not-foreground'
+    : foreground === 'unknown' ? 'foreground.unknown'
+    : mode === 'nonterminal' || mode === 'unknown' ? 'mode.' + mode : undefined
   const line = block ?? (mode === 'line' ? 'line' : 'mode.not-line')
   // [LAW:single-enforcer] A grant permits a transition. It is never needed to leave inherited state untouched.
   const raw = block ?? (mode === 'raw' ? 'inherited' : change === 'allow' ? 'acquire' :
-    change === 'deny' ? 'input.change-denied' : 'input.grant-required')
+    mode === 'unmeasured' ? 'mode.unknown' : change === 'deny' ? 'input.change-denied' : 'input.grant-required')
   return Object.freeze({mode, line, raw})
 }
 
@@ -48,12 +58,7 @@ function inspect(source: InputHandle) {
 export function selectInput(inputs: readonly InputHandle[]) {
   if (!Array.isArray(inputs)) throw new TypeError('Expected an array of input handles')
   const names = new Set<string>()
-  const checks = Object.freeze(Array.from({length: inputs.length}, (_, index) => {
-    const source = inputs[index]!
-    if (names.has(source.handle)) throw new TypeError('Duplicate input handle')
-    names.add(source.handle)
-    return inspect(source)
-  }))
+  const checks = Object.freeze(Array.from({length: inputs.length}, (_, index) => inspect(inputs[index]!, names)))
   const line = checks.findIndex(c => c.line === 'line')
   const raw = checks.findIndex(c => c.raw === 'inherited' || c.raw === 'acquire')
   const decline = Object.freeze({kind: 'decline'} as const)

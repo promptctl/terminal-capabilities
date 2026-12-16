@@ -1,5 +1,6 @@
 import {effect} from './decision.js'
 import type {Operation} from './evidence.js'
+import type {Advice} from './snapshot.js'
 import type {SessionSnapshot} from './session.js'
 
 const trackers = [1000, 1002, 1003] as const
@@ -8,6 +9,15 @@ export type MouseEncoding = 'legacy' | 'sgr'
 export type MouseCoordinates = 'cell' | 'pixel'
 export type MouseRequest = Readonly<{mode: MouseMode; encoding: MouseEncoding; coordinates: MouseCoordinates}>
 type MouseOperation = Extract<Operation, `mouse.${string}`>
+
+type Keyboard = Advice['input.raw']
+function keyboardChoice(capability: Keyboard) {
+  const {action} = capability
+  if (action.kind === 'use') return Object.freeze({kind: 'available', capability, binding: action.binding} as const)
+  if (action.text === 'cooked') return Object.freeze({kind: 'line', capability, binding: action.binding} as const)
+  const unknown = action.cause === 'input.grant-required' || action.cause === 'input.unknown'
+  return Object.freeze({kind: unknown ? 'unknown' : 'blocked', capability} as const)
+}
 
 // [LAW:domain-language] E62d. Enabling 1016 can replace 1006. A reset on the requested tracker
 // alone says nothing about the parent application's tracking or encoding.
@@ -35,10 +45,7 @@ export function planMouse(view: SessionSnapshot, {mode, encoding, coordinates}: 
   const checks: MouseOperation[] = [...needed, 'mouse.wheel', 'mouse.modifier', 'mouse.reserved']
   const operations = Object.freeze(Object.fromEntries(checks.map(op => [op, effect(view.input, op)])))
   // [LAW:one-source-of-truth] A picker uses the same binding as a direct keyboard caller.
-  const keyboard = view.check('input.raw')
-  const keyboardFallback = Object.freeze({kind: keyboard.action.kind === 'use' ? 'available'
-    : keyboard.action.text === 'cooked' ? 'line'
-    : keyboard.action.cause === 'input.grant-required' ? 'unknown' : 'blocked', capability: keyboard} as const)
+  const keyboardFallback = keyboardChoice(view.check('input.raw'))
   function choose() {
     const preserve = (cause: string) => Object.freeze({kind: 'preserve', cause} as const)
     if (view.status !== 'attached') return preserve(view.status)

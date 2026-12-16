@@ -175,7 +175,10 @@ export function createSession(target: Target, owner?: InputOwner) {
   // [LAW:no-ambient-temporal-coupling] Same-size replacement still needs a fresh generation.
   function attach(next: Target) {
     if (status === 'closed') throw new Error('Session is closed')
+    const previous = base
     const fresh = snapshot(next)
+    // [LAW:no-ambient-temporal-coupling] A host getter can release or replace the attachment during capture.
+    if (base !== previous) throw new Error('Session changed during attachment')
     const nextGeneration = fresh.input.scope?.generation ?? generation + 1
     if (!Number.isSafeInteger(nextGeneration) || nextGeneration <= generation) throw new RangeError('Attachment needs a fresh generation')
     readings.clear()
