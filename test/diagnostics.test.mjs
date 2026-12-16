@@ -133,3 +133,129 @@ test('diagnostic serialization emits only known fields, never raw labels, event 
   for (const secret of secrets) assert.ok(!serialized.includes(secret))
   assert.equal(network.mock.callCount(), 0)
 })
+
+test('E80 • the enabling observation stays visible on both sides of a fallback correction', () => {
+  const {target} = record('evidence/E80.json').rows[0]
+  const op = 'underline.curly'
+  const first = snapshot(target)
+  const claim = target.observations[1]
+  const before = first.explain(op)
+  assert.equal(before.observedSupport, 'unknown')
+  assert.deepEqual(before.discarded, [0, 2])
+  assert.deepEqual(before.before, [1])
+  assert.equal(before.advice.action.text, claim.operation)
+  const revised = first.correctFor(op, 1, {...claim, value: false})
+  const after = revised.explain(op)
+  assert.equal(after.advice.action.text, 'plain')
+  assert.equal(after.advice, revised.check(op))
+  assert.equal(after.original, before.advice)
+  assert.equal(after.corrections[0].previous.value, true)
+  assert.equal(after.corrections[0].replacement.value, false)
+  const single = after.related.find(item => item.operation === claim.operation)
+  assert.equal(single.usable, false)
+  assert.deepEqual(single.reasons[0].evidence, [1])
+  assert.deepEqual(first.explain(op), before)
+  assert.throws(() => { single.before[0] = 0 }, TypeError)
+  assert.doesNotMatch(JSON.stringify([before, after]), /private-/)
+  assert.throws(() => first.correctFor(op, 0, target.observations[0]), /applicable/)
+  const restored = revised.correctFor(op, 1, claim).explain(op)
+  assert.equal(restored.corrections.length, 2)
+  assert.equal(restored.original, before.advice)
+  assert.equal(restored.advice.action.text, 'underline.single')
+})
+
+test('skipped alternatives are unrelated even when the separate decision succeeded', () => {
+  const curly = 'underline.curly'
+  const text = {...support, operation: 'text'}
+  const single = {...support, operation: 'underline.single'}
+  const view = snapshot({...widget, depth: 'rgb', observations: [text, single, {...support, operation: curly}]})
+  assert.deepEqual(view.explain(curly).before, [0, 2])
+  assert.throws(() => view.correctFor(curly, 1, single), /applicable/)
+  assert.throws(() => view.correctFor('underline.reset', 0, text), /applicable/)
+  assert.throws(() => view.correctFor('colour', 0, text), /applicable/)
+  const blocked = view.correctFor(curly, 0, {...text, value: false})
+  assert.equal(blocked.check(curly).action.text, 'reroute')
+  assert.throws(() => blocked.correctFor(curly, 1, single), /applicable/)
+  const fallback = snapshot({...widget, colour: {source: 'call', value: 'never'}, depth: 'rgb', observations: [text]})
+  assert.equal(fallback.correctFor('colour', 0, {...text, value: false}).check('colour').action.text, 'reroute')
+})
+
+test('a rejected raw request includes line access only while considering a cooked callback', () => {
+  const op = 'input.raw'
+  const raw = {...support, operation: op}
+  const line = {...support, operation: 'input.line'}
+  const grant = {...line, kind: 'permission', value: 'allow'}
+  const effect = {...line, kind: 'effect', when: 'after', value: 'succeeded'}
+  const observations = [raw, line, grant, effect, {...line, scope: {...scope, generation: 2}}]
+  const view = snapshot({...widget, observations})
+  assert.equal(view.check(op).action.text, 'cooked')
+  assert.deepEqual(view.explain(op).after, [3])
+  assert.deepEqual(view.explain(op).discarded, [4])
+  for (const index of [3, 4]) assert.throws(() => view.correctFor(op, index, line), /applicable/)
+  const denied = view.correctFor(op, 2, {...grant, value: 'deny'})
+  assert.equal(denied.check(op).action.text, 'unavailable')
+  assert.throws(() => denied.correctFor(op, 2, grant), /denied/)
+  assert.throws(() => view.correctFor(op, 1, raw), /preserve/)
+  const available = snapshot({...widget, observations: [...observations, {...grant, operation: op}]})
+  assert.equal(available.check(op).action.kind, 'use')
+  assert.deepEqual(available.explain(op).related, [])
+  assert.throws(() => available.correctFor(op, 1, line), /applicable/)
+})
+
+test('past corrections remain auditable when a later change bypasses the alternative', () => {
+  const curly = {...support, operation: 'underline.curly', value: false}
+  const single = {...support, operation: 'underline.single'}
+  const op = curly.operation
+  const view = snapshot({...widget, observations: [curly, single]})
+  const plain = view.correctFor(op, 1, {...single, value: false})
+  const direct = plain.correctFor(op, 0, {...curly, value: true})
+  const report = direct.explain(op)
+  assert.equal(report.original.action.text, 'underline.single')
+  assert.equal(report.advice.action.kind, 'use')
+  assert.deepEqual(report.corrections.map(c => c.previous.index), [1, 0])
+  assert.deepEqual(report.discarded, [1])
+  assert.equal(report.corrections[0].previous.disposition, 'applicable')
+  assert.throws(() => direct.correctFor(op, 1, single), /applicable/)
+  assert.deepEqual(direct.explain('hyperlink').corrections, [])
+  assert.deepEqual(direct.correctFor(op, 0, curly).explain(op).corrections.map(c => c.previous.index), [1, 0, 0])
+})
+
+test('a supported higher depth stays outside a basic request', () => {
+  const view = snapshot({...widget, colour: {source: 'call', value: 'basic'}, observations: [
+    {...support, operation: 'colour.rgb'}, {...support, operation: 'colour.basic', value: false}
+  ]})
+  const report = view.explain('colour')
+  assert.equal(report.advice.action.text, 'plain')
+  assert.equal(report.related.find(item => item.operation === 'colour.rgb').usable, false)
+})
+
+test('an explanation reports the same bounded values it captured before correction', () => {
+  const once = first => {
+    let read = false
+    return () => { if (read) return 'private-second-read'; read = true; return first }
+  }
+  const forward = Object.defineProperty({kind: 'screen', limit: 12}, 'enabled', {get: once(true)})
+  const path = Object.defineProperty({hops: [{kind: 'layer', handles: {}, forward}]}, 'end', {get: once('display')})
+  const colour = Object.defineProperty({value: 'auto'}, 'source', {get: once('call')})
+  const blocked = Object.defineProperty({}, 'blockedAt', {get: once(1)})
+  const colors = Object.defineProperty({}, 'status', {get: once('absent')})
+  const terminfo = Object.defineProperty({term: 'xterm', origin: 'private-source', values: {colors}},
+    'status', {get: once('found')})
+  const target = {...widget, observations: [support], terminfo}
+  const corrected = snapshot({...target, path, colour}).correctFor(link, 0, {...support, value: false})
+  const reports = [corrected.explain('colour'), corrected.explain(link), snapshot({...widget, path: blocked}).explain(link)]
+  assert.equal(reports[0].terminfo.colors.original.status, 'absent')
+  assert.doesNotMatch(JSON.stringify(reports), /private-/)
+  assert.throws(() => snapshot({...widget, observations: [, support]}), TypeError)
+})
+
+test('corrections can become relevant after a later edit, then remain in history', () => {
+  const curly = {...support, operation: 'underline.curly'}
+  const single = {...support, operation: 'underline.single'}
+  const view = snapshot({...widget, observations: [curly, single]})
+  const first = view.correct(1, {...single, value: false})
+  assert.deepEqual(first.explain(curly.operation).corrections, [])
+  const second = first.correctFor(curly.operation, 0, {...curly, value: false})
+  const latest = second.correctFor(curly.operation, 0, curly)
+  assert.deepEqual(latest.explain(curly.operation).corrections.map(c => c.previous.index), [1, 0, 0])
+})

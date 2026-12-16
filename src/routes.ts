@@ -16,8 +16,9 @@ function copyForwarder(value: Forwarder): Forwarder {
     if (['off', 'on', 'all', 'unknown'].includes(setting) && [true, false, 'unknown'].includes(visible)) {
       return Object.freeze({kind, limit, setting, visible})
     }
-  } else if (kind === 'screen' && [true, false, 'unknown'].includes(value.enabled)) {
-    return Object.freeze({kind, limit, enabled: value.enabled})
+  } else if (kind === 'screen') {
+    const {enabled} = value
+    if ([true, false, 'unknown'].includes(enabled)) return Object.freeze({kind, limit, enabled})
   }
   throw new TypeError('Invalid forwarding declaration')
 }
@@ -33,9 +34,11 @@ export type RouteStep = Readonly<{at: number; kind: Handling | 'transformed'
   effect?: 'single-underline-and-inverse' | 'rewritten-id'}>
 
 export function copyPath(path: Path, operations: readonly Operation[]): Path {
-  if (!Array.isArray(path.hops) || !['display', 'unknown'].includes(path.end)) throw new TypeError('Invalid path')
+  const {hops, end} = path
+  if (!Array.isArray(hops) || !['display', 'unknown'].includes(end)) throw new TypeError('Invalid path')
   function copy(hop: Hop): Hop {
-    switch (hop.kind) {
+    const {kind} = hop
+    switch (kind) {
       case 'unknown': return Object.freeze({kind: 'unknown'})
       case 'layer': {
         function copyRules(rules: Declarations) {
@@ -49,16 +52,17 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
           }
           return Object.freeze(handles)
         }
-        return Object.freeze({kind: 'layer', handles: copyRules(hop.handles),
-          ...(hop.overrides && {overrides: copyRules(hop.overrides)}),
-          ...(hop.forward && {forward: copyForwarder(hop.forward)})})
+        const {handles, overrides, forward} = hop
+        return Object.freeze({kind, handles: copyRules(handles),
+          ...(overrides && {overrides: copyRules(overrides)}),
+          ...(forward && {forward: copyForwarder(forward)})})
       }
       case 'tmux':
       case 'screen': {
         const {version, profile} = hop
         if (profile !== 'E04' || typeof version !== 'string') break
         // [LAW:parse-dont-validate] Keep only recognized build tokens in shared diagnostics.
-        if (hop.kind === 'screen') return Object.freeze({kind: 'screen', profile,
+        if (kind === 'screen') return Object.freeze({kind: 'screen', profile,
           version: version === '4.00.03' ? version : 'unknown'})
         const {hyperlinks, usstyle} = hop
         if (typeof hyperlinks !== 'boolean' || typeof usstyle !== 'boolean') break
@@ -68,7 +72,7 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
     }
     throw new TypeError('Invalid hop')
   }
-  return Object.freeze({hops: Object.freeze(Array.from({length: path.hops.length}, (_, i) => copy(path.hops[i]!))), end: path.end})
+  return Object.freeze({hops: Object.freeze(Array.from({length: hops.length}, (_, i) => copy(hops[i]!))), end})
 }
 
 // [LAW:one-source-of-truth] These are the F02/F03 first-frame effects, independent of intent.

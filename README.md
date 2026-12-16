@@ -146,11 +146,13 @@ const declaration = {
   source: 'host', kind: 'support', value: false
 }
 const original = snapshot({output: process.stderr, scope, observations: [declaration]})
-const revised = original.correct(0, {...declaration, value: true})
+const revised = original.correctFor('hyperlink', 0, {...declaration, value: true})
 const trace = revised.explain('hyperlink')
 ```
 
 `trace.advice` is the same object as `revised.check('hyperlink')`. Compare `trace.original`, `trace.corrections`, `trace.parser` and `trace.evidence` to see what changed. Observations use their original zero-based positions. A correction can replace a current observation for the same operation, claim and recipient. It cannot change a past effect or grant a denied permission. Start a new generation for a changed client.
+
+When a decision tries an alternative, `trace.related` shows the other operation's support, reasons, usability and observation indices. If curly underline falls back to single, find the `underline.single` support claim in `trace.evidence` and pass its index and a revised local claim to `view.correctFor('underline.curly', index, replacement)`. A rejected alternative stays visible. A skipped one cannot be edited through that decision. Use `view.correct(index, replacement)` for a snapshot-wide correction. Both return a new snapshot. See the [installed correction study](research/implementation/D1.3.md).
 
 **Share the explanation only.** The local `input` and `capture()` contain private values. Reports use local aliases for arbitrary names, normalized versions and positions in the caller's rule list for custom identifiers. Published rules retain their finding references. A reason such as `links.forced` describes intent. Only `after` indexes observed outcomes. See [A6](research/implementation/A6.md) for the privacy and correction checks.
 

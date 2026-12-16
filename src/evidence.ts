@@ -113,8 +113,9 @@ function pathOf(path: Target['path'], env: Environment, vocabulary: readonly Ope
   }
   if (path === 'direct' || path === 'unknown') return path
   if ('hops' in path) return copyPath(path, vocabulary)
-  if (!Number.isSafeInteger(path.blockedAt) || path.blockedAt < 0) throw new TypeError('Invalid blocking hop')
-  return Object.freeze({blockedAt: path.blockedAt})
+  const {blockedAt} = path
+  if (!Number.isSafeInteger(blockedAt) || blockedAt < 0) throw new TypeError('Invalid blocking hop')
+  return Object.freeze({blockedAt})
 }
 
 // [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
@@ -125,6 +126,7 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
   if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
   if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
   if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
+  if (observations !== undefined && !Array.isArray(observations)) throw new TypeError('Expected an observation list')
   if (observations && !scope) throw new TypeError('Observations require an explicit target scope')
   const selected: Partial<Record<typeof keys[number], string>> = {}
   for (const key of fields) {
@@ -149,7 +151,8 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
     path: pathOf(target.path, selected, vocabulary),
     role, overlap, formatter: Object.freeze(transforms),
     env: environment,
-    observations: Object.freeze((observations ?? []).map(item => copyObservation(item, vocabulary)))
+    observations: Object.freeze(Array.from({length: observations?.length ?? 0}, (_, index) =>
+      copyObservation(observations![index]!, vocabulary)))
   })
 }
 export type WriterFacts = ReturnType<typeof captureWriter>
@@ -163,12 +166,12 @@ export function capture(target: Target) {
   if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
     throw new TypeError('Invalid presentation intent')
   }
-  const {links, activation = 'unknown', build} = target
+  const {links, activation = 'unknown', build, terminfo} = target
   if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
   if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
   return Object.freeze({...writer, inputs: inputs === undefined ? undefined : selectInput(inputs), depth, motion, glyph, activation, links, build: build && copyBuild(build),
     colour: preferences(writer.env, target.colour, target.resolveColour),
-    terminfo: target.terminfo && describeTerminfo(target.terminfo)})
+    terminfo: terminfo && describeTerminfo(terminfo)})
 }
 export type Capture = ReturnType<typeof capture>
 

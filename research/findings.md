@@ -464,3 +464,9 @@ In [E82](evidence/E82.json), the [installed CLI](implementation/D1.1.md) kept al
 ## F84
 
 In [E83](evidence/E83.json) an [installed caller](implementation/D1.2.md) with piped stdin read a line on its controlling terminal, took one key under a grant or inherited mode, and left the pipe intact in all eight cases. Denial, absence, polling and a two-byte read threshold produced no callback. The next reader received the whole NEXT line even when the first key callback threw. [M28.3](comparisons.md#q281--m283) covers a foreground macOS PTY, one ordinary key and a host that applies and restores its own changes.
+
+## F85
+
+The installed 0.18.0 caller in [E84](evidence/E84.json) retained the single-line declaration that [E80](evidence/E80.json) discarded. Withdrawing it changed curly's fallback from single underline to plain while curly support stayed unknown. Withdrawing the [E81](evidence/E81.json) text claim rerouted the plain URL and stopped in-band progress and preview. With raw permission denied, withdrawing the added line support changed cooked input to unavailable. A separately constructed picker agreed.
+
+All three reports retained the original advice and rejected an unrelated claim, a stale generation and a past effect. Direct curly and raw success excluded the skipped alternatives. [M28.4](comparisons.md#q281--m284) tests attribution and caller decisions on supplied declarations. The [installed comparison](implementation/D1.3.md) makes no claim about displayed pixels or key delivery.

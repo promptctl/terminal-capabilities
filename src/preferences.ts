@@ -29,12 +29,13 @@ export function preferences(env: Parameters<Resolver>[0], explicit?: ColourInten
   // [LAW:single-enforcer] Explicit auto wins here too. The host resolver runs once per capture.
   const custom = explicit ? undefined : resolve?.(env)
   const value = explicit ? explicit.value : custom
-  if (explicit && !['call', 'flag', 'config', 'host'].includes(explicit.source)) throw new TypeError('Invalid colour source')
+  const supplied = explicit?.source
+  if (explicit && (!supplied || !['call', 'flag', 'config', 'host'].includes(supplied))) throw new TypeError('Invalid colour source')
   if ((explicit || value !== undefined) && !['auto', 'never', 'basic', 'indexed', 'rgb', 'minimum'].includes(value!)) {
     throw new TypeError('Invalid colour preference')
   }
   let requested = value
-  let source: ColourIntent['source'] | Convention | 'automatic' = explicit?.source ?? (value ? 'host' : 'automatic')
+  let source: ColourIntent['source'] | Convention | 'automatic' = supplied ?? (value ? 'host' : 'automatic')
   const suppressed: Convention[] = []
   let malformed = false
   for (const key of sources) {

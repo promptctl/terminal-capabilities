@@ -6,15 +6,15 @@ import {textDecision} from './decision.js'
 import {linkDecision} from './links.js'
 import {attributeDecision} from './underline.js'
 import {colourDecision, independent} from './presentation.js'
-import {amend, details, type Correction, type Replacement} from './diagnostics.js'
+import {amend, applicable, retain, details, type Correction, type Replacement} from './diagnostics.js'
 import {attributes, type Attribute} from './operations.js'
 
 type Catalogue = ReturnType<typeof catalogue>
 function decisions(input: Capture, rules: Catalogue) {
   const text = textDecision(input)
   const result = {
-    text, hyperlink: linkDecision(input, rules, text.advice),
-    colour: colourDecision(input, text.advice),
+    text, hyperlink: linkDecision(input, rules, text),
+    colour: colourDecision(input, text),
     motion: independent(input, 'motion'),
     glyph: independent(input, 'glyph'),
     ...keyboardDecisions(input)
@@ -22,7 +22,7 @@ function decisions(input: Capture, rules: Catalogue) {
   for (const operation of attributes) {
     let cached: ReturnType<typeof attributeDecision> | undefined
     Object.defineProperty(result, operation, {enumerable: true, get() {
-      return cached ??= attributeDecision(input, operation, text.advice)
+      return cached ??= attributeDecision(input, operation, text)
     }})
   }
   return result as typeof result & {[K in Attribute]: ReturnType<typeof attributeDecision<K>>}
@@ -48,6 +48,7 @@ export type Snapshot = Readonly<{
   input: Capture
   check<K extends keyof Advice>(operation: K): Advice[K]
   explain<K extends keyof Advice>(operation: K): Explanation<K>
+  correctFor(operation: keyof Advice, index: number, replacement: Replacement): Snapshot
   correct(index: number, replacement: Replacement): Snapshot
 }>
 
@@ -63,15 +64,21 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
   function explain<K extends keyof Advice>(operation: K): Explanation<K> {
     const advice = check(operation)
     const parser = operation === 'hyperlink' ? current.hyperlink.parser : undefined
-    return Object.freeze({...details(input, current[operation].facts, parser, history),
+    return Object.freeze({...details(input, current[operation], parser, history),
       delivery: current[operation].delivery, advice, original: original[operation]})
+  }
+  function correctFor(operation: keyof Advice, index: number, replacement: Replacement) {
+    check(operation)
+    if (!applicable(current[operation]).has(index)) throw new TypeError('Expected an applicable observation for this decision')
+    return correct(index, replacement)
   }
   function correct(index: number, replacement: Replacement) {
     const change = amend(input, index, replacement)
-    return evaluate(change.capture, rules, [...history, change.change], original)
+    const edits = retain(Object.values(current), history, change.change)
+    return evaluate(change.capture, rules, edits, original)
   }
   // [LAW:effects-at-boundaries] The local input contains private data. Only explicit reports are for sharing.
-  const view = {input, check, explain, correct}
+  const view = {input, check, explain, correct, correctFor}
   Object.defineProperty(view, 'input', {enumerable: false})
   return Object.freeze(view)
 }

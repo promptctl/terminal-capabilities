@@ -19,16 +19,21 @@ function assessment(input: Capture, operation: Attribute) {
 
 // [LAW:single-enforcer] Each text attribute uses its own scoped support and delivery evidence.
 export function attributeDecision<K extends Attribute>(input: Capture, operation: K,
-  text: ReturnType<typeof textDecision>['advice']) {
+  text: ReturnType<typeof textDecision>) {
   const {facts, delivery, usable, reasons} = assessment(input, operation)
   const cause = reasons[0].rule
 
-  const action = carriesText(operation) && text.action.kind === 'reroute'
-    ? Object.freeze({kind: 'fallback', text: 'reroute', cause: text.action.cause} as const)
+  // [LAW:one-source-of-truth] A label may fail before trying any simpler line. Keep even a rejected attempt.
+  const label = carriesText(operation) ? text.advice.action : undefined
+  const single = !usable && label?.kind === 'write' && fancyUnderlines.includes(operation)
+    ? assessment(input, 'underline.single') : undefined
+  const related = single ? [text, single] : label ? [text] : []
+  const action = label?.kind === 'reroute'
+    ? Object.freeze({kind: 'fallback', text: 'reroute', cause: label.cause} as const)
     : usable
     ? Object.freeze({kind: 'use', encoding: operation} as const)
-    : fancyUnderlines.includes(operation) && assessment(input, 'underline.single').usable
+    : single?.usable
       ? Object.freeze({kind: 'fallback', text: 'underline.single', cause} as const)
       : Object.freeze({kind: 'fallback', text: 'plain', cause} as const)
-  return {facts, delivery, advice: Object.freeze({operation, support: facts.support, reasons, action} as const)}
+  return {facts, delivery, related, advice: Object.freeze({operation, support: facts.support, reasons, action} as const)}
 }

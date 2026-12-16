@@ -1,8 +1,9 @@
-import {copyObservation, sameScope, type assess, type Capture, type Observation, type Scope} from './evidence.js'
+import {copyObservation, sameScope, type assess, type Capture, type Observation, type Operation, type Reason, type Scope} from './evidence.js'
 import type {linkDecision} from './links.js'
 
 export type Replacement = Extract<Observation, {when: 'before'}>
-export type Correction = Readonly<{index: number; previous: Observation; replacement: Replacement}>
+type Change = Readonly<{index: number; previous: Observation; replacement: Replacement}>
+export type Correction = Change & Readonly<{affected: readonly Operation[]}>
 
 // [LAW:single-enforcer] Corrections can amend a current claim, never its identity or a witnessed event.
 export function amend(input: Capture, index: number, replacement: Replacement) {
@@ -47,12 +48,40 @@ function token(value: string | undefined) {
   return 'other'
 }
 
-function discarded(scope: Scope | undefined, item: Observation, op: string) {
+type Facts = ReturnType<typeof assess>
+type Decision = {facts: Facts; related?: readonly {facts: Facts; reasons: readonly Reason<string>[]; usable: boolean}[]}
+
+// [LAW:single-enforcer] Share exactly the observations consulted by the decision with its correction path.
+function assessments({facts, related = []}: Decision) {
+  return [facts, ...related.map(item => item.facts)]
+}
+
+export function applicable(decision: Decision) {
+  return new Set(assessments(decision).flatMap(item => item.before))
+}
+
+// [LAW:no-ambient-temporal-coupling] An edit may first affect an alternative several decisions later.
+// Preserve that connection when leaving each snapshot, even if nobody opened the explanation.
+export function retain(decisions: Decision[], history: readonly Correction[], change: Change) {
+  const uses = decisions.map(item => ({operation: item.facts.operation, before: applicable(item)}))
+  return [...history, {...change, affected: []}].map(edit => {
+    const affected = new Set<Operation>(edit.affected)
+    for (const {operation, before} of uses) if (before.has(edit.index)) affected.add(operation)
+    return {...edit, affected: [...affected]}
+  })
+}
+
+function consulted(decision: Decision) {
+  return {before: applicable(decision), after: new Set(assessments(decision).flatMap(item => item.after))}
+}
+
+function disposition(scope: Scope | undefined, item: Observation, index: number, used: ReturnType<typeof consulted>) {
+  if (used.before.has(index)) return 'applicable'
+  if (used.after.has(index)) return 'post-action'
   if (scope?.target !== item.scope.target) return 'other-target'
   if (scope.generation !== item.scope.generation) return 'other-generation'
   if (scope.recipient !== item.scope.recipient) return 'other-recipient'
-  if (item.operation !== op && !(op === 'colour' && item.operation.startsWith('colour.'))) return 'other-operation'
-  return item.when === 'after' ? 'post-action' : 'applicable'
+  return 'other-operation'
 }
 
 type Parser = ReturnType<typeof linkDecision>['parser']
@@ -72,17 +101,21 @@ function describeParser(parser: Parser, input: Capture, facts: ReturnType<typeof
   })
 }
 
-export function details(input: Capture, facts: ReturnType<typeof assess>, parser: Parser, history: readonly Correction[]) {
+export function details(input: Capture, decision: Decision, parser: Parser, history: readonly Correction[]) {
+  const {facts, related = []} = decision
+  const used = consulted(decision)
   const name = aliases()
   const scope = input.scope && name(input.scope)
   const op = facts.operation
-  const observation = (item: Observation, index: number) => Object.freeze({
+  const observation = (item: Observation, index: number, status: ReturnType<typeof disposition>) => Object.freeze({
     index, scope: name(item.scope), operation: item.operation, source: item.source,
-    kind: item.kind, when: item.when, value: item.value, disposition: discarded(input.scope, item, op)
+    kind: item.kind, when: item.when, value: item.value, disposition: status
   })
-  const evidence = Object.freeze(input.observations.map(observation))
-  const corrections = history.filter(c => discarded(input.scope, c.previous, op) === 'applicable').map(c => Object.freeze({
-    previous: observation(c.previous, c.index), replacement: observation(c.replacement, c.index)
+  const evidence = Object.freeze(input.observations.map((item, i) =>
+    observation(item, i, disposition(input.scope, item, i, used))))
+  // [LAW:no-ambient-temporal-coupling] A later edit can bypass a previously consulted alternative.
+  const corrections = history.filter(c => used.before.has(c.index) || c.affected.includes(op)).map(c => Object.freeze({
+    previous: observation(c.previous, c.index, 'applicable'), replacement: observation(c.replacement, c.index, 'applicable')
   }))
   const {env} = input
   const conventions = op === 'colour' ? Object.freeze({
@@ -95,6 +128,10 @@ export function details(input: Capture, facts: ReturnType<typeof assess>, parser
     evidence, before: Object.freeze(evidence.filter(e => e.disposition === 'applicable').map(e => e.index)),
     after: Object.freeze(evidence.filter(e => e.disposition === 'post-action').map(e => e.index)),
     discarded: Object.freeze(evidence.filter(e => e.disposition.startsWith('other-')).map(e => e.index)),
+    // [LAW:effects-at-boundaries] A full assessment carries a private scope. Report only safe fields.
+    related: Object.freeze(related.map(({facts, reasons, usable}) => Object.freeze({
+      operation: facts.operation, support: facts.support, before: facts.before, after: facts.after, reasons, usable
+    }))),
     observedSupport: facts.support, parser: describeParser(parser, input, facts),
     terminfo: input.terminfo?.summary(input.env.TERM),
     conventions, corrections: Object.freeze(corrections)

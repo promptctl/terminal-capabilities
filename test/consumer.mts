@@ -192,3 +192,12 @@ if (fallback.kind !== 'available' || fallback.binding.kind === 'declared') throw
 const keyMode: 'inherited' | 'acquire' = fallback.binding.mode
 if (keyMode !== 'acquire' || cooked !== 'line') throw Error('Unexpected mode')
 owner.close()
+
+const simple = {scope, operation: 'underline.single', source: 'host', kind: 'support', when: 'before', value: true} as const
+const span = snapshot({scope, output: {kind: 'tty'}, observations: [simple]})
+const retry = span.correctFor('underline.curly', 0, {...simple, value: false}).explain('underline.curly')
+if (retry.original.action.kind !== 'fallback' || retry.original.action.text !== 'underline.single' ||
+    retry.advice.action.kind !== 'fallback' || retry.advice.action.text !== 'plain' ||
+    !retry.related.some(item => item.operation === simple.operation && !item.usable && item.before[0] === 0)) {
+  throw Error('Missing fallback correction')
+}

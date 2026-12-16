@@ -33,7 +33,8 @@ function identity(input: Capture): Build | undefined {
 }
 
 export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>,
-  plain: ReturnType<typeof textDecision>['advice']) {
+  text: ReturnType<typeof textDecision>) {
+  const plain = text.advice
   const {facts, active, blocks, delivery} = context(input, 'hyperlink')
   const build = identity(input)
   const parser = build && rules.lookup(build, 'osc8.parser')
@@ -72,5 +73,5 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
     if (support === 'unknown' || forced) return {...base, support, action: Object.freeze({...action, forced: true})}
     return {...base, support, action}
   }
-  return {advice: Object.freeze(decide()), parser, facts, delivery}
+  return {advice: Object.freeze(decide()), parser, facts, delivery, related: [text]}
 }
