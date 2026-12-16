@@ -23,7 +23,7 @@ test('A mouse pair needs a current reset report and delivered evidence for each 
   assert.equal(plan.action.kind, 'pair')
   assert.deepEqual(plan.action.operations, ['mouse.mode.1002.enable', 'mouse.mode.1006.enable'])
   assert.deepEqual(plan.action.finally, ['mouse.mode.1006.restore', 'mouse.mode.1002.restore'])
-  assert.equal(plan.keyboardFallback.kind, 'available')
+  assert.equal(plan.keyboardFallback.kind, 'unknown')
 })
 
 test('Unknown, inherited and stale tracking remains read-only', () => {
@@ -45,7 +45,7 @@ test('Missing or conflicting delivery evidence blocks only the mouse action and 
   assert.equal(plan.action.kind, 'preserve')
   assert.equal(plan.action.cause, 'operation.mouse.drag')
   assert.equal(plan.operations['mouse.drag'].support, 'conflict')
-  assert.equal(plan.keyboardFallback.kind, 'available')
+  assert.equal(plan.keyboardFallback.kind, 'unknown')
 })
 
 test('Encoding, coordinate units, mode state and key fallback have independent evidence', () => {

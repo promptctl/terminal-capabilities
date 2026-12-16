@@ -1,3 +1,4 @@
+import {selectInput, type InputHandle} from './input.js'
 import {operations} from './operations.js'
 import {copyPath, type Path} from './routes.js'
 import {preferences, type ColourIntent, type Depth, type Resolver} from './preferences.js'
@@ -37,6 +38,7 @@ const overlaps = ['unknown', 'separate', 'machine'] as const
 export type Target = Readonly<{
   output: {readonly isTTY?: boolean | undefined; readonly kind?: typeof endpoints[number]}
   env?: Readonly<Record<string, string | undefined>>
+  inputs?: readonly InputHandle[]
   role?: typeof roles[number]
   overlap?: typeof overlaps[number]
   formatter?: Readonly<Formatter>
@@ -155,6 +157,7 @@ export type WriterFacts = ReturnType<typeof captureWriter>
 // [LAW:decomposition] Routing can be decided before consulting any presentation policy or terminal database.
 export function capture(target: Target) {
   const writer = captureWriter(target, keys)
+  const inputs = target.inputs
   const {depth, motion = 'auto', glyph = 'auto'} = target
   if (depth !== undefined && !['none', 'unknown', 'basic', 'indexed', 'rgb'].includes(depth)) throw new TypeError('Invalid depth')
   if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
@@ -163,7 +166,7 @@ export function capture(target: Target) {
   const {links, activation = 'unknown', build} = target
   if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
   if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
-  return Object.freeze({...writer, depth, motion, glyph, activation, links, build: build && copyBuild(build),
+  return Object.freeze({...writer, inputs: inputs === undefined ? undefined : selectInput(inputs), depth, motion, glyph, activation, links, build: build && copyBuild(build),
     colour: preferences(writer.env, target.colour, target.resolveColour),
     terminfo: target.terminfo && describeTerminfo(target.terminfo)})
 }

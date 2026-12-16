@@ -67,12 +67,11 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   return {facts, delivery, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, encodings, reasons, action})}
 }
 
-type Independent = 'motion' | 'input.raw' | 'glyph'
+type Independent = 'motion' | 'glyph'
 
 // [LAW:single-enforcer] Each permission, preference and support claim belongs to just one operation.
 export function independent<K extends Independent>(input: Capture, operation: K) {
   const {facts, active, blocks, delivery} = context(input, operation)
-  const allow = active.some(item => item.kind === 'permission' && item.value === 'allow')
   const off = active.some(item => item.kind === 'preference' && item.value === 'never')
   // [LAW:domain-language] Locale suggests a usable encoding. Only a scoped observation speaks for glyph coverage.
   const support = facts.support
@@ -86,13 +85,9 @@ export function independent<K extends Independent>(input: Capture, operation: K)
   } else {
     if (!display(input) || input.role === 'pager') blocks.push(reason('sink.noninteractive'))
     if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
-    if (operation === 'input.raw') {
-      if (!allow || support !== 'supported') blocks.push(reason('input.grant-required'))
-    } else {
-      if (input.motion === 'never') blocks.push(reason('motion.disabled'))
-      if (input.motion === 'auto' && (continuousIntegration(input) || input.env.TERM === 'dumb' || support !== 'supported')) {
-        blocks.push(reason('motion.unconfirmed'))
-      }
+    if (input.motion === 'never') blocks.push(reason('motion.disabled'))
+    if (input.motion === 'auto' && (continuousIntegration(input) || input.env.TERM === 'dumb' || support !== 'supported')) {
+      blocks.push(reason('motion.unconfirmed'))
     }
   }
   const tentative = operation === 'glyph' && support === 'unknown'
@@ -100,7 +95,7 @@ export function independent<K extends Independent>(input: Capture, operation: K)
     ? input.glyph === 'unicode' ? 'glyph.requested' : 'glyph.utf8-locale'
     : operation + '.available')
   const reasons: Reasons<string> = Object.freeze([lead, ...blocks.slice(1), ...facts.reasons] as const)
-  const fallback = operation === 'glyph' ? 'ascii' : operation === 'motion' ? 'static' : 'cooked'
+  const fallback = operation === 'glyph' ? 'ascii' : 'static'
   const action = blocks.length ? Object.freeze({kind: 'fallback', text: fallback, cause: lead.rule} as const)
     : operation === 'glyph'
       ? Object.freeze({kind: 'use', encoding: 'unicode', fallback: 'ascii'} as const)

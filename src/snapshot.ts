@@ -1,5 +1,7 @@
 import {capture, type Capture, type Target} from './evidence.js'
 import {catalogue} from './catalogue.js'
+import {keyboardDecisions} from './access.js'
+import {selectInput} from './input.js'
 import {textDecision} from './decision.js'
 import {linkDecision} from './links.js'
 import {attributeDecision} from './underline.js'
@@ -15,7 +17,7 @@ function decisions(input: Capture, rules: Catalogue) {
     colour: colourDecision(input, text.advice),
     motion: independent(input, 'motion'),
     glyph: independent(input, 'glyph'),
-    'input.raw': independent(input, 'input.raw')
+    ...keyboardDecisions(input)
   }
   for (const operation of attributes) {
     let cached: ReturnType<typeof attributeDecision> | undefined
@@ -30,7 +32,8 @@ type Decisions = ReturnType<typeof decisions>
 export type Advice = {[K in keyof Decisions]: Decisions[K]['advice']}
 function adviceOf(results: Decisions): Advice {
   const advice = {text: results.text.advice, hyperlink: results.hyperlink.advice, colour: results.colour.advice,
-    motion: results.motion.advice, glyph: results.glyph.advice, 'input.raw': results['input.raw'].advice}
+    motion: results.motion.advice, glyph: results.glyph.advice, 'input.line': results['input.line'].advice,
+    'input.raw': results['input.raw'].advice}
   for (const operation of attributes) Object.defineProperty(advice, operation, {enumerable: true,
     get: () => results[operation].advice})
   return advice as Advice
@@ -71,6 +74,11 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
   const view = {input, check, explain, correct}
   Object.defineProperty(view, 'input', {enumerable: false})
   return Object.freeze(view)
+}
+
+// [LAW:no-ambient-temporal-coupling] Suspension ends the reader lease even if the same renderer resumes.
+export function releaseInput(view: Snapshot) {
+  return evaluate(Object.freeze({...view.input, inputs: selectInput([])}), catalogue(), [])
 }
 
 export function snapshot(target: Target, rules = catalogue()): Snapshot {

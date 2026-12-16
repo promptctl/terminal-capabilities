@@ -1,5 +1,5 @@
 import type {Target} from './evidence.js'
-import {snapshot, type Snapshot} from './snapshot.js'
+import {snapshot, releaseInput, type Snapshot} from './snapshot.js'
 import {statuses, copyCapability, copyWindow, replyKey, type Reply, type Query} from './replies.js'
 import {copySizes, type GeometrySample} from './geometry.js'
 import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
@@ -168,7 +168,7 @@ export function createSession(target: Target, owner?: InputOwner) {
     status = next
     readings.clear()
     sizes.clear()
-    if (next !== 'suspended') base = snapshot({output: {}})
+    base = next === 'suspended' ? releaseInput(base) : snapshot({output: {}, inputs: []})
     retireWhere(() => true)
   }
 

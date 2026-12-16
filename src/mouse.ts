@@ -34,9 +34,11 @@ export function planMouse(view: SessionSnapshot, {mode, encoding, coordinates}: 
   needed.push(...enable, ...restore)
   const checks: MouseOperation[] = [...needed, 'mouse.wheel', 'mouse.modifier', 'mouse.reserved']
   const operations = Object.freeze(Object.fromEntries(checks.map(op => [op, effect(view.input, op)])))
-  const keyboard = effect(view.input, 'input.raw')
-  const keyboardFallback = Object.freeze({kind: keyboard.usable ? 'available' : keyboard.blocked ? 'blocked' : 'unknown',
-    capability: keyboard})
+  // [LAW:one-source-of-truth] A picker uses the same binding as a direct keyboard caller.
+  const keyboard = view.check('input.raw')
+  const keyboardFallback = Object.freeze({kind: keyboard.action.kind === 'use' ? 'available'
+    : keyboard.action.text === 'cooked' ? 'line'
+    : keyboard.action.cause === 'input.grant-required' ? 'unknown' : 'blocked', capability: keyboard} as const)
   function choose() {
     const preserve = (cause: string) => Object.freeze({kind: 'preserve', cause} as const)
     if (view.status !== 'attached') return preserve(view.status)
