@@ -4,7 +4,7 @@ import {mkdtempSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import test from 'node:test'
-import {checkRelease, nextVersion} from '../scripts/release.mjs'
+import {checkRelease, nextVersion, publication} from '../scripts/release.mjs'
 
 test('a result-changing fix advances the minor even during 0.x', () => {
   assert.equal(nextVersion('0.0.0', 'behaviour'), '0.1.0')
@@ -55,4 +55,17 @@ test('only the clean commit behind the matching origin tag may ship', t => {
   assert.throws(() => checkRelease(cwd), /owner authorisation/)
   writeFileSync(join(cwd, 'package.json'), '{}')
   assert.throws(() => checkRelease(cwd), /dirty/)
+})
+
+test('registry propagation never authorises a duplicate upload or rolling latest backwards', () => {
+  const current = {dist: {integrity: 'sha512-reviewed'}}
+  const state = (latest, versions = {}) => publication({'dist-tags': {latest}, versions}, '0.10.0', current.dist.integrity)
+  const uploaded = {'0.10.0': current}
+  assert.equal(state('0.9.9'), 'unpublished')
+  assert.equal(state('0.9.9', uploaded), 'waiting')
+  assert.equal(state('0.10.0'), 'waiting')
+  assert.equal(state('0.10.0', uploaded), 'ready')
+  assert.throws(() => state('0.10.0', {'0.10.0': {dist: {integrity: 'changed'}}}), /differs/)
+  for (const newer of ['0.10.1', '0.11.0']) assert.throws(() => state(newer), /newer/)
+  assert.throws(() => publication({'dist-tags': {latest: '0.9.9'}, versions: {}}, '1.0.0', 'hash'), /0.x/)
 })
