@@ -214,6 +214,7 @@ test('past corrections remain auditable when a later change bypasses the alterna
   assert.equal(report.advice.action.kind, 'use')
   assert.deepEqual(report.corrections.map(c => c.previous.index), [1, 0])
   assert.deepEqual(report.discarded, [1])
+  assert.equal(report.corrections[0].previous.disposition, 'applicable')
   assert.throws(() => direct.correctFor(op, 1, single), /applicable/)
   assert.deepEqual(direct.explain('hyperlink').corrections, [])
   assert.deepEqual(direct.correctFor(op, 0, curly).explain(op).corrections.map(c => c.previous.index), [1, 0, 0])
@@ -237,9 +238,24 @@ test('an explanation reports the same bounded values it captured before correcti
   const path = Object.defineProperty({hops: [{kind: 'layer', handles: {}, forward}]}, 'end', {get: once('display')})
   const colour = Object.defineProperty({value: 'auto'}, 'source', {get: once('call')})
   const blocked = Object.defineProperty({}, 'blockedAt', {get: once(1)})
-  const target = {...widget, observations: [support]}
+  const colors = Object.defineProperty({}, 'status', {get: once('absent')})
+  const terminfo = Object.defineProperty({term: 'xterm', origin: 'private-source', values: {colors}},
+    'status', {get: once('found')})
+  const target = {...widget, observations: [support], terminfo}
   const corrected = snapshot({...target, path, colour}).correctFor(link, 0, {...support, value: false})
-  const reports = [corrected.explain('colour'), corrected.explain(link), snapshot({...target, path: blocked}).explain(link)]
+  const reports = [corrected.explain('colour'), corrected.explain(link), snapshot({...widget, path: blocked}).explain(link)]
+  assert.equal(reports[0].terminfo.colors.original.status, 'absent')
   assert.doesNotMatch(JSON.stringify(reports), /private-/)
   assert.throws(() => snapshot({...widget, observations: [, support]}), TypeError)
+})
+
+test('corrections can become relevant after a later edit, then remain in history', () => {
+  const curly = {...support, operation: 'underline.curly'}
+  const single = {...support, operation: 'underline.single'}
+  const view = snapshot({...widget, observations: [curly, single]})
+  const first = view.correct(1, {...single, value: false})
+  assert.deepEqual(first.explain(curly.operation).corrections, [])
+  const second = first.correctFor(curly.operation, 0, {...curly, value: false})
+  const latest = second.correctFor(curly.operation, 0, curly)
+  assert.deepEqual(latest.explain(curly.operation).corrections.map(c => c.previous.index), [1, 0, 0])
 })

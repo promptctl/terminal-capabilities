@@ -166,12 +166,12 @@ export function capture(target: Target) {
   if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
     throw new TypeError('Invalid presentation intent')
   }
-  const {links, activation = 'unknown', build} = target
+  const {links, activation = 'unknown', build, terminfo} = target
   if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
   if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
   return Object.freeze({...writer, inputs: inputs === undefined ? undefined : selectInput(inputs), depth, motion, glyph, activation, links, build: build && copyBuild(build),
     colour: preferences(writer.env, target.colour, target.resolveColour),
-    terminfo: target.terminfo && describeTerminfo(target.terminfo)})
+    terminfo: terminfo && describeTerminfo(terminfo)})
 }
 export type Capture = ReturnType<typeof capture>
 

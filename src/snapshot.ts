@@ -6,7 +6,7 @@ import {textDecision} from './decision.js'
 import {linkDecision} from './links.js'
 import {attributeDecision} from './underline.js'
 import {colourDecision, independent} from './presentation.js'
-import {amend, consulted, details, type Correction, type Replacement} from './diagnostics.js'
+import {amend, applies, retain, details, type Correction, type Replacement} from './diagnostics.js'
 import {attributes, type Attribute} from './operations.js'
 
 type Catalogue = ReturnType<typeof catalogue>
@@ -69,14 +69,13 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
   }
   function correctFor(operation: keyof Advice, index: number, replacement: Replacement) {
     check(operation)
-    if (!consulted(current[operation]).before.has(index)) throw new TypeError('Expected an applicable observation for this decision')
+    if (!applies(current[operation], index)) throw new TypeError('Expected an applicable observation for this decision')
     return correct(index, replacement)
   }
   function correct(index: number, replacement: Replacement) {
     const change = amend(input, index, replacement)
-    const affected = Object.values(current).filter(decision => consulted(decision).before.has(index))
-      .map(decision => decision.facts.operation)
-    return evaluate(change.capture, rules, [...history, {...change.change, affected}], original)
+    const edits = retain(Object.values(current), history, change.change)
+    return evaluate(change.capture, rules, edits, original)
   }
   // [LAW:effects-at-boundaries] The local input contains private data. Only explicit reports are for sharing.
   const view = {input, check, explain, correct, correctFor}

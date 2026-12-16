@@ -32,14 +32,16 @@ function observe(view, target, op, alternative) {
   return result
 }
 
-function trial({target, op, index, skip}) {
+function trial({target, op, index, skip, challenges}) {
   const {observations} = target
   const claim = observations[index]
   const first = snapshot(target)
   const before = observe(first, target, op, claim.operation)
   const saved = JSON.stringify(before.report)
-  const refused = observations.slice(-3).map((other, i) =>
-    rejects(() => first.correctFor(op, observations.length - 3 + i, {...other, when: 'before', kind: 'support', value: false})))
+  const refused = Object.fromEntries(Object.entries(challenges).map(([name, i]) => {
+    const other = {...observations[i], when: 'before', kind: 'support', value: false}
+    return [name, {index: i, rejected: rejects(() => first.correctFor(op, i, other))}]
+  }))
   const replacement = {...claim, value: false}
   const revised = first.correctFor(op, index, replacement)
   const updated = {...target, observations: observations.with(index, replacement)}

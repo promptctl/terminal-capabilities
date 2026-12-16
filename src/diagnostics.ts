@@ -2,8 +2,8 @@ import {copyObservation, sameScope, type assess, type Capture, type Observation,
 import type {linkDecision} from './links.js'
 
 export type Replacement = Extract<Observation, {when: 'before'}>
-export type Correction = Readonly<{index: number; previous: Observation; replacement: Replacement
-  affected: readonly Operation[]}>
+type Change = Readonly<{index: number; previous: Observation; replacement: Replacement}>
+export type Correction = Change & Readonly<{affected: readonly Operation[]}>
 
 // [LAW:single-enforcer] Corrections can amend a current claim, never its identity or a witnessed event.
 export function amend(input: Capture, index: number, replacement: Replacement) {
@@ -52,8 +52,28 @@ type Facts = ReturnType<typeof assess>
 type Decision = {facts: Facts; related?: readonly {facts: Facts; reasons: readonly Reason<string>[]; usable: boolean}[]}
 
 // [LAW:single-enforcer] Share exactly the observations consulted by the decision with its correction path.
-export function consulted({facts, related = []}: Decision) {
-  const all = [facts, ...related.map(item => item.facts)]
+function assessments({facts, related = []}: Decision) {
+  return [facts, ...related.map(item => item.facts)]
+}
+
+export function applies(decision: Decision, index: number) {
+  return assessments(decision).some(item => item.before.includes(index))
+}
+
+// [LAW:no-ambient-temporal-coupling] An edit may first affect an alternative several decisions later.
+// Preserve that connection when leaving each snapshot, even if nobody opened the explanation.
+export function retain(decisions: Decision[], history: readonly Correction[], change: Change) {
+  return [...history, {...change, affected: []}].map(edit => {
+    const affected = new Set<Operation>(edit.affected)
+    for (const decision of decisions) {
+      if (applies(decision, edit.index)) affected.add(decision.facts.operation)
+    }
+    return {...edit, affected: [...affected]}
+  })
+}
+
+function consulted(decision: Decision) {
+  const all = assessments(decision)
   return {before: new Set(all.flatMap(item => item.before)), after: new Set(all.flatMap(item => item.after))}
 }
 
@@ -89,14 +109,15 @@ export function details(input: Capture, decision: Decision, parser: Parser, hist
   const name = aliases()
   const scope = input.scope && name(input.scope)
   const op = facts.operation
-  const observation = (item: Observation, index: number) => Object.freeze({
+  const observation = (item: Observation, index: number, status: ReturnType<typeof disposition>) => Object.freeze({
     index, scope: name(item.scope), operation: item.operation, source: item.source,
-    kind: item.kind, when: item.when, value: item.value, disposition: disposition(input.scope, item, index, used)
+    kind: item.kind, when: item.when, value: item.value, disposition: status
   })
-  const evidence = Object.freeze(input.observations.map(observation))
+  const evidence = Object.freeze(input.observations.map((item, i) =>
+    observation(item, i, disposition(input.scope, item, i, used))))
   // [LAW:no-ambient-temporal-coupling] A later edit can bypass a previously consulted alternative.
   const corrections = history.filter(c => used.before.has(c.index) || c.affected.includes(op)).map(c => Object.freeze({
-    previous: observation(c.previous, c.index), replacement: observation(c.replacement, c.index)
+    previous: observation(c.previous, c.index, 'applicable'), replacement: observation(c.replacement, c.index, 'applicable')
   }))
   const {env} = input
   const conventions = op === 'colour' ? Object.freeze({

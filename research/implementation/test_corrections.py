@@ -22,12 +22,27 @@ class CorrectionStudy(unittest.TestCase):
         text['after']['report']['corrections'] = []
         text['before']['report']['scope']['target'] = 'private-writer'
         keys['after']['picker']['kind'] = 'line'
-        keys['refused'][1] = False
+        keys['refused']['stale']['rejected'] = False
         rows = read(sample)
         for name, checks in [('span', ('corrected', 'skipped')), ('text', ('history', 'private')),
                              ('keyboard', ('picker', 'rejected'))]:
             for check in checks:
                 self.assertFalse(rows[name][check])
+
+    def test_direct_and_related_can_agree_on_the_wrong_grant(self):
+        sample = record()
+        span, text, keys = [row['result'] for row in sample['rows']]
+        span['before']['direct']['action']['encoding'] = 'underline.curly'
+        span['skipped']['report']['discarded'] = [True]
+        text['after']['report']['evidence'][-1]['disposition'] = 'applicable'
+        keys['before']['direct']['reasons'][0]['evidence'] = [5]
+        keys['before']['report']['related'][0]['reasons'][0]['evidence'] = [5]
+        keys['after']['report']['evidence'].pop()
+        keys['skipped']['report']['advice']['action']['encoding'] = 'input.line'
+        rows = read(sample)
+        self.assertFalse(rows['span']['initial'] or rows['span']['skipped'])
+        self.assertFalse(rows['text']['corrected'])
+        self.assertFalse(rows['keyboard']['initial'] or rows['keyboard']['corrected'] or rows['keyboard']['skipped'])
 
     def test_withdraw_on_changed_generation(self):
         sample = record()

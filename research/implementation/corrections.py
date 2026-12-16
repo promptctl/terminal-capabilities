@@ -25,10 +25,11 @@ def cases():
             facts.extend([dict(facts[0], operation='input.line'),
                           dict(facts[1], operation='input.line', value='allow')])
         claim = facts[index]
+        challenges = dict(unrelated=len(facts), stale=len(facts)+1, witnessed=len(facts)+2)
         facts.extend([dict(claim, operation='glyph'),
                       dict(claim, scope=dict(claim['scope'], generation=0)),
                       dict(claim, when='after', kind='effect', value='succeeded')])
-        row = dict(target=target, op=op, index=index)
+        row = dict(target=target, op=op, index=index, challenges=challenges)
         if name == 'span':
             row['skip'] = facts + [dict(claim, operation=op)]
         elif name == 'keyboard':

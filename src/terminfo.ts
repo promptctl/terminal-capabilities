@@ -20,8 +20,10 @@ function entries(values: Values) {
     if (typeof item === 'string' || typeof item === 'boolean' ||
         (typeof item === 'number' && Number.isSafeInteger(item) && item >= 0)) {
       table.set(name, Object.freeze({status: 'value', value: item}))
-    } else if (item && typeof item === 'object' && states.includes(item.status)) {
-      table.set(name, Object.freeze({status: item.status}))
+    } else if (item && typeof item === 'object') {
+      const {status} = item
+      if (!states.includes(status)) throw new TypeError('Invalid capability result')
+      table.set(name, Object.freeze({status}))
     } else throw new TypeError('Invalid capability result')
   }
   return table
@@ -39,8 +41,8 @@ export function describeTerminfo(source: Terminfo) {
       !['found', 'missing', 'failed', 'unavailable'].includes(status)) {
     throw new TypeError('Invalid terminal description')
   }
-  const original = source.status === 'found' ? entries(source.values) : new Map<string, Result>()
-  const changes = source.status === 'found' ? entries(source.corrections ?? {}) : new Map<string, Result>()
+  const original = status === 'found' ? entries(source.values) : new Map<string, Result>()
+  const changes = status === 'found' ? entries(source.corrections ?? {}) : new Map<string, Result>()
   const missing: Result = Object.freeze({status: status === 'found' ? 'unqueried' : status})
   // [LAW:single-enforcer] Only lookup resolves corrections. Preserve the provider value even on a type mismatch.
   function lookup(name: string, expected?: Expected) {

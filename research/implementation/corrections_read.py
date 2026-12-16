@@ -19,6 +19,8 @@ def control(request, source, op, index):
     if op == 'input.raw':
         require(same_json(facts[2:4], [dict(base[0], operation='input.line'),
                                       dict(base[1], operation='input.line', value='allow')]), 'line access')
+    require(same_json(request['challenges'], dict(unrelated=len(facts)-3, stale=len(facts)-2,
+                                                  witnessed=len(facts)-1)), 'challenge indices')
     claim = facts[index]
     require(len(facts) == (7 if op == 'input.raw' else len(base) + 3) and same_json(facts[-3:], [
         dict(claim, operation='glyph'), dict(claim, scope=dict(source['scope'], generation=0)),
@@ -30,6 +32,18 @@ def control(request, source, op, index):
     return facts
 
 
+def evidence(report, facts, before, after):
+    rows = []
+    discarded = [i for i in range(len(facts)) if i not in before + after]
+    for i, fact in enumerate(facts):
+        scope = dict(target='local-1', recipient='local-2', generation=fact['scope']['generation'])
+        status = ('applicable' if i in before else 'post-action' if i in after else
+                  'other-generation' if scope['generation'] != 1 else 'other-operation')
+        rows.append(dict(fact, index=i, scope=scope, disposition=status))
+    return (same_json(report['evidence'], rows) and same_json(report['before'], before)
+            and same_json(report['after'], after) and same_json(report['discarded'], discarded))
+
+
 def decision(side, op, facts, index, text, action, positive):
     report, direct = side['report'], side['direct']
     alternative = facts[index]['operation']
@@ -38,22 +52,28 @@ def decision(side, op, facts, index, text, action, positive):
     enabled = [index, 3] if op == 'input.raw' else [index]
     before = [0, 1, *enabled] if op == 'input.raw' else enabled
     after = [len(facts) - 1]
-    discarded = [i for i in range(len(facts)) if i not in before + after]
+    observations = list(facts)
+    observations[index] = dict(facts[index], value=positive)
     matches = [item for item in report['related'] if item['operation'] == alternative]
     reason = dict(rule='support.present' if positive else 'support.absent', evidence=[index])
-    observed = report['evidence'][index]
+    reasons = [reason]
+    expected_action = dict(kind=action)
+    if op == 'input.raw' and positive:
+        reasons.insert(0, dict(rule='input.declared', evidence=[3]))
+        expected_action.update(encoding='input.line', binding=dict(kind='declared'))
+    if op == 'underline.curly':
+        expected_action.update(dict(encoding=alternative) if positive else dict(text='plain'))
+    if not positive:
+        expected_action['cause'] = 'support.absent'
     advice = report['advice']
     return (side['same'] is True and advice['operation'] == op and advice['support'] == primary
             and report['observedSupport'] == primary and advice['action']['kind'] == 'fallback'
             and advice['action']['text'] == text and direct['operation'] == alternative
-            and direct['action']['kind'] == action and direct['support'] == expected
-            and same_json(report['before'], before) and same_json(report['after'], after)
-            and same_json(report['discarded'], discarded) and len(matches) == 1
-            and observed['operation'] == alternative and observed['value'] is positive
-            and observed['disposition'] == 'applicable' and same_json(observed['index'], index)
-            and any(same_json(r, reason) for r in direct['reasons'])
+            and same_json(direct['action'], expected_action) and direct['support'] == expected
+            and evidence(report, observations, before, after) and len(matches) == 1
+            and same_json(direct['reasons'], reasons)
             and same_json(matches[0], dict(operation=alternative, support=expected, before=enabled,
-                         after=after, reasons=direct['reasons'], usable=positive)))
+                         after=after, reasons=reasons, usable=positive)))
 
 
 def read(record):
@@ -85,15 +105,18 @@ def read(record):
                       and same_json(new['original'], old['advice']) and same_json(old['original'], old['advice'])
                       and all(result[k] is True for k in ('stable', 'immutable', 'original')),
                       private='private-' not in json.dumps(result),
-                      rejected=same_json(result['refused'], [True] * 3))
+                      rejected=same_json(result['refused'], {name: dict(index=i, rejected=True)
+                          for name, i in row['request']['challenges'].items()}))
         if job == 'text':
             checks['delivery'] = [[side[k]['kind'] for k in ('progress', 'preview')] for side in (first, last)] == [
                 ['in-band', 'text'], ['skip', 'skip']]
         else:
             skip = result['skipped']
             report = skip['report']
-            checks['skipped'] = (skip['refused'] is True and index in report['discarded']
+            checks['skipped'] = (skip['refused'] is True
+                                 and evidence(report, row['request']['skip'], [6] if job == 'span' else [0, 1], [])
                                  and report['advice']['action']['kind'] == 'use'
+                                 and report['advice']['action']['encoding'] == op
                                  and not any(item['operation'] == facts[index]['operation'] for item in report['related']))
         if job == 'keyboard':
             checks['picker'] = all(side['picker']['kind'] == kind and
