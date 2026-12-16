@@ -28,7 +28,8 @@ async function load(guarded) {
     const {check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
-      keyEventStrategy, planMouse, selectWriter} = await import('/index.js')
+      keyEventStrategy, planMouse, selectWriter, selectInput} = await import('/index.js')
+    if (selectInput([]).line.kind !== 'decline') throw Error('Unowned input')
     const destination = selectWriter([{output: {kind: 'browser'}}])
     if (destination.action.index !== 0) throw Error('Browser writer')
     const panel = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',

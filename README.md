@@ -105,7 +105,35 @@ const input = view.check('input.raw')
 
 Supply your winning `call`, `flag`, `config` or `host` colour choice, or pass a pure `resolveColour(env)` returning a choice or `undefined` to defer. Explicit `auto` skips environment preferences. The [default order](design-docs/06-policy.md#a-deterministic-starting-policy) treats nonempty NO_COLOR as an opt-out, checks FORCE_COLOR, CLICOLOR_FORCE and CLICOLOR, then detects. Choices are `auto`, `never`, `minimum`, `basic`, `indexed` and `rgb`. A declared `depth` describes capability. A `pager` role declares an ANSI consumer. Ordinary pipes and CI default to plain output. A forced human pipe may carry colour. Machine output remains plain.
 
-Use `motion: 'never'` for static output. Automatic motion needs positive evidence. Raw input requires both scoped support and a grant. No modes are changed. Glyph selection uses its own preference, observations and UTF-8 locale hint. Colour depth says nothing about font coverage or legibility. See [the caller comparison](research/implementation/A5.md).
+Use `motion: 'never'` for static output. Automatic motion needs positive evidence. The input decision uses the supplied reader and its grant. The library changes no modes. Glyph selection uses its own preference, observations and UTF-8 locale hint. Colour depth says nothing about font coverage or legibility. See [the caller comparison](research/implementation/A5.md).
+
+## Choose a keyboard binding
+
+A command with piped stdin can prompt through a foreground controlling terminal. Describe each input by its own name and observed mode, in preference order. The host opens the handles and owns the reader. A name is a local identifier and stays out of the returned choices.
+
+```js
+import {selectInput, createSession, planMouse} from 'terminal-capabilities'
+
+const inputs = [
+  {platform: 'posix', direction: 'input', handle: 'stdin', transport: 'pipe',
+    foreground: false, reader: 'other'},
+  {platform: 'posix', direction: 'input', handle: 'tty', isTTY: true,
+    foreground: true, reader: 'caller', change: 'deny',
+    termios: {canonical: true, echo: true, signals: true}}
+]
+const {line, raw} = selectInput(inputs)
+// line selects index 1. raw declines.
+const session = createSession({output: {kind: 'pipe'}, role: 'machine', inputs})
+const view = session.snapshot()
+const prompt = view.check('input.line')
+const picker = planMouse(view, {mode: 1000, encoding: 'sgr', coordinates: 'cell'})
+// picker.keyboardFallback.kind is 'line'. Dispatch a complete line to the prompt.
+session.close()
+```
+
+`reader: 'caller'` means the host has granted this dispatcher the read. Require foreground access. On Windows supply the actual input console mode lookup using `mode: {status: 'read', flags}`. Read the input mode on the controlling device separately. For a raw-key binding, `inherited` leaves the existing mode untouched. For `acquire`, the host has explicitly granted a change. Save the actual settings, dispatch only after successful acquisition and restore in a finally block. For inherited POSIX input supply the observed `termios.vmin` and `termios.vtime`. A blocking one-key read requires 1 and 0 respectively. Read only the bytes the callback owns so queued input stays available to the next reader. Raw here describes ordinary key delivery with line buffering, local echo and signal processing disabled. It says nothing about a particular escape protocol.
+
+Pass `inputs: []` when there is no reader. Omitting the list also supports an existing host dispatcher that explicitly supplies scoped permission and support. The snapshot checks additionally respect scoped refusals. A picker can report `available` for raw keys, `line` for a cooked binding, `unknown` for missing evidence or `blocked` for a refusal. Suspension expires access. Use `attach` with fresh facts and a new generation after a reader change. See the [installed comparison](research/implementation/D1.2.md).
 
 ## Diagnose and correct an answer
 

@@ -172,3 +172,23 @@ const writers: Writer[] = [{role: 'machine', output: {kind: 'pipe'}, sink: 'repo
 const destination = selectWriter(writers)
 if (destination.action.kind !== 'write' || destination.action.index !== 2 ||
     destination.checks[1]?.action.kind !== 'reroute') throw Error('Aliased diagnostic')
+
+import {selectInput, type InputHandle} from 'terminal-capabilities'
+const handles: InputHandle[] = [
+  {platform: 'posix', direction: 'input', handle: 'stdin', transport: 'pipe', foreground: false, reader: 'other'},
+  {platform: 'posix', direction: 'input', handle: 'tty', foreground: true, reader: 'caller',
+    termios: {canonical: true, echo: false, signals: true}, change: 'allow'}
+]
+const modes = selectInput(handles)
+if (modes.raw.kind !== 'use' || modes.raw.index !== 1 || modes.raw.mode !== 'acquire' ||
+    modes.line.kind !== 'use' || modes.line.index !== 1) throw Error('Keyboard binding')
+const owner = createSession({output: {}, inputs: handles})
+const observed = owner.snapshot()
+const prompt = observed.check('input.line').action
+if (prompt.kind !== 'use' || prompt.binding.kind === 'declared') throw Error('No prompt')
+const cooked: 'line' = prompt.binding.mode
+const fallback = planMouse(observed, {mode: 1000, encoding: 'sgr', coordinates: 'cell'}).keyboardFallback
+if (fallback.kind !== 'available' || fallback.binding.kind === 'declared') throw Error('No key')
+const keyMode: 'inherited' | 'acquire' = fallback.binding.mode
+if (keyMode !== 'acquire' || cooked !== 'line') throw Error('Unexpected mode')
+owner.close()

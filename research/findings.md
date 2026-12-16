@@ -460,3 +460,7 @@ With raw support declared but no grant, the standalone check chose cooked input.
 ## F83
 
 In [E82](evidence/E82.json), the [installed CLI](implementation/D1.1.md) kept all six JSON reports intact. One diagnosis reached the separate PTY or redirected less process. The shared pipe and both unidentified layouts sent it to the other PTY. The unidentified split pipe was physically usable but indistinguishable from a shared one at decision time. Without a separate writer the caller declined. This tests the supplied launcher identities and final bytes under [M28.2](comparisons.md#q281--m282). It cannot discover an alias hidden by an incorrect launcher declaration.
+
+## F84
+
+In [E83](evidence/E83.json) an [installed caller](implementation/D1.2.md) with piped stdin read a line on its controlling terminal, took one key under a grant or inherited mode, and left the pipe intact in all eight cases. Denial, absence, polling and a two-byte read threshold produced no callback. The next reader received the whole NEXT line even when the first key callback threw. [M28.3](comparisons.md#q281--m283) covers a foreground macOS PTY, one ordinary key and a host that applies and restores its own changes.

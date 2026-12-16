@@ -100,7 +100,7 @@ test('F36 • identical key hooks can precede different successor lines on the s
       assert.equal(outcome.possibleLateReply, delayed)
       assert.equal(view.read(keyboard)?.reply.flags, delayed ? undefined : 0)
       const raw = explain(target, 'input.raw', view)
-      assert.equal(raw.advice.action.text, 'cooked')
+      assert.equal(raw.advice.action.text, 'unavailable')
       assert.ok(raw.advice.reasons.some(r => r.rule === 'input.grant-required'))
       const keys = Buffer.concat([bytes('send-ctrl+a'), bytes('send-x')])
       host.send(keys)

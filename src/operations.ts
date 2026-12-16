@@ -28,7 +28,7 @@ const selections = ['clipboard.52.clipboard.write', 'clipboard.52.primary.write'
   'clipboard.52.clipboard.read', 'clipboard.52.primary.read', 'clipboard.5522.clipboard.write',
   'clipboard.5522.primary.write', 'clipboard.5522.clipboard.read', 'clipboard.5522.primary.read'] as const
 export function operations() {
-  return ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw',
+  return ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw', 'input.line',
     'text', 'cursor.query', 'prompt.mark', 'image', ...attributes, ...previews, ...selections, ...kittyFeatures,
     'image.kitty.place', 'image.iterm.cells', 'image.iterm.pixels', 'image.sixel.scroll',
     ...palette, ...screen, ...mouse,
