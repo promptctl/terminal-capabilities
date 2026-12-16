@@ -74,7 +74,9 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
   }
   function correct(index: number, replacement: Replacement) {
     const change = amend(input, index, replacement)
-    return evaluate(change.capture, rules, [...history, change.change], original)
+    const affected = Object.values(current).filter(decision => consulted(decision).before.has(index))
+      .map(decision => decision.facts.operation)
+    return evaluate(change.capture, rules, [...history, {...change.change, affected}], original)
   }
   // [LAW:effects-at-boundaries] The local input contains private data. Only explicit reports are for sharing.
   const view = {input, check, explain, correct, correctFor}

@@ -1,8 +1,9 @@
-import {copyObservation, sameScope, type assess, type Capture, type Observation, type Reason, type Scope} from './evidence.js'
+import {copyObservation, sameScope, type assess, type Capture, type Observation, type Operation, type Reason, type Scope} from './evidence.js'
 import type {linkDecision} from './links.js'
 
 export type Replacement = Extract<Observation, {when: 'before'}>
-export type Correction = Readonly<{index: number; previous: Observation; replacement: Replacement}>
+export type Correction = Readonly<{index: number; previous: Observation; replacement: Replacement
+  affected: readonly Operation[]}>
 
 // [LAW:single-enforcer] Corrections can amend a current claim, never its identity or a witnessed event.
 export function amend(input: Capture, index: number, replacement: Replacement) {
@@ -93,7 +94,8 @@ export function details(input: Capture, decision: Decision, parser: Parser, hist
     kind: item.kind, when: item.when, value: item.value, disposition: disposition(input.scope, item, index, used)
   })
   const evidence = Object.freeze(input.observations.map(observation))
-  const corrections = history.filter(c => used.before.has(c.index)).map(c => Object.freeze({
+  // [LAW:no-ambient-temporal-coupling] A later edit can bypass a previously consulted alternative.
+  const corrections = history.filter(c => used.before.has(c.index) || c.affected.includes(op)).map(c => Object.freeze({
     previous: observation(c.previous, c.index), replacement: observation(c.replacement, c.index)
   }))
   const {env} = input

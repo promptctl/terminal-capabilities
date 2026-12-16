@@ -1,0 +1,110 @@
+"""Reconstruct M28.4 from the historical targets without the recorder or npm package."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from diagnostics_read import require, same_json
+
+
+def control(request, source, op, index):
+    target = request['target']
+    facts = target['observations']
+    base = source['observations']
+    require(same_json(dict(target, observations=facts[:len(base)]), source) and
+            same_json(request['index'], index) and request['op'] == op, 'historical input')
+    if op == 'input.raw':
+        require(same_json(facts[2:4], [dict(base[0], operation='input.line'),
+                                      dict(base[1], operation='input.line', value='allow')]), 'line access')
+    claim = facts[index]
+    require(len(facts) == (7 if op == 'input.raw' else len(base) + 3) and same_json(facts[-3:], [
+        dict(claim, operation='glyph'), dict(claim, scope=dict(source['scope'], generation=0)),
+        dict(claim, when='after', kind='effect', value='succeeded')]), 'challenge inputs')
+    if op == 'input.raw':
+        require(same_json(request['skip'], [base[0], dict(base[1], value='allow'), *facts[2:]]), 'raw grant')
+    if op == 'underline.curly':
+        require(same_json(request['skip'], [*facts, dict(claim, operation=op)]), 'direct style')
+    return facts
+
+
+def decision(side, op, facts, index, text, action, positive):
+    report, direct = side['report'], side['direct']
+    alternative = facts[index]['operation']
+    primary = 'supported' if op == 'input.raw' else 'unknown'
+    expected = 'supported' if positive else 'unsupported'
+    enabled = [index, 3] if op == 'input.raw' else [index]
+    before = [0, 1, *enabled] if op == 'input.raw' else enabled
+    after = [len(facts) - 1]
+    discarded = [i for i in range(len(facts)) if i not in before + after]
+    matches = [item for item in report['related'] if item['operation'] == alternative]
+    reason = dict(rule='support.present' if positive else 'support.absent', evidence=[index])
+    observed = report['evidence'][index]
+    advice = report['advice']
+    return (side['same'] is True and advice['operation'] == op and advice['support'] == primary
+            and report['observedSupport'] == primary and advice['action']['kind'] == 'fallback'
+            and advice['action']['text'] == text and direct['operation'] == alternative
+            and direct['action']['kind'] == action and direct['support'] == expected
+            and same_json(report['before'], before) and same_json(report['after'], after)
+            and same_json(report['discarded'], discarded) and len(matches) == 1
+            and observed['operation'] == alternative and observed['value'] is positive
+            and observed['disposition'] == 'applicable' and same_json(observed['index'], index)
+            and any(same_json(r, reason) for r in direct['reasons'])
+            and same_json(matches[0], dict(operation=alternative, support=expected, before=enabled,
+                         after=after, reasons=direct['reasons'], usable=positive)))
+
+
+def read(record):
+    require((record['question'], record['method'], record['package']) == ('Q28.1', 'M28.4', '0.18.0'), 'registration')
+    require(record['node'].startswith('v26.') and re.fullmatch('[0-9a-f]{64}', record['sha256'])
+            and record['utc'] and record['system'] and record['python'] and record['diagnostics'] == ''
+            and same_json(record['exit'], 0), 'run')
+    for key, path in [('caller', 'corrections.mjs'), ('recorder', 'corrections.py')]:
+        require(record[key] == sha256((HERE/path).read_bytes()).hexdigest(), path)
+    sources = {}
+    for key in ('E80', 'E81'):
+        data = (HERE.parent/'evidence'/f'{key}.json').read_bytes()
+        require(record['controls'][key] == sha256(data).hexdigest(), key)
+        for row in json.loads(data)['rows']:
+            sources[row['job'], row['name']] = row['target']
+    cases = [('span', 'control', 'underline.curly', 1, ('underline.single', 'use'), ('plain', 'fallback')),
+             ('text', 'yes', 'hyperlink', 0, ('plain-url', 'write'), ('reroute', 'reroute')),
+             ('keyboard', 'deny', 'input.raw', 2, ('cooked', 'use'), ('unavailable', 'decline'))]
+    results = {}
+    for row, (job, name, op, index, start, end) in zip(record['rows'], cases, strict=True):
+        facts = control(row['request'], sources[job, name], op, index)
+        result = row['result']
+        first, last = result['before'], result['after']
+        old, new = first['report'], last['report']
+        change = dict(previous=old['evidence'][index], replacement=new['evidence'][index])
+        checks = dict(initial=decision(first, op, facts, index, *start, True),
+                      corrected=decision(last, op, facts, index, *end, False),
+                      history=old['corrections'] == [] and same_json(new['corrections'], [change])
+                      and same_json(new['original'], old['advice']) and same_json(old['original'], old['advice'])
+                      and all(result[k] is True for k in ('stable', 'immutable', 'original')),
+                      private='private-' not in json.dumps(result),
+                      rejected=same_json(result['refused'], [True] * 3))
+        if job == 'text':
+            checks['delivery'] = [[side[k]['kind'] for k in ('progress', 'preview')] for side in (first, last)] == [
+                ['in-band', 'text'], ['skip', 'skip']]
+        else:
+            skip = result['skipped']
+            report = skip['report']
+            checks['skipped'] = (skip['refused'] is True and index in report['discarded']
+                                 and report['advice']['action']['kind'] == 'use'
+                                 and not any(item['operation'] == facts[index]['operation'] for item in report['related']))
+        if job == 'keyboard':
+            checks['picker'] = all(side['picker']['kind'] == kind and
+                                   same_json(side['picker']['capability'], side['report']['advice'])
+                                   for side, kind in [(first, 'line'), (last, 'blocked')])
+        results[job] = checks
+    return results
+
+
+if __name__ == '__main__':
+    results = read(json.loads(Path(sys.argv[1]).read_bytes()))
+    for name, checks in results.items():
+        print(name, checks)
+    sys.exit(0 if all(all(row.values()) for row in results.values()) else 1)

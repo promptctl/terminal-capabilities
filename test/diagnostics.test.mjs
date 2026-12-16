@@ -176,7 +176,7 @@ test('skipped alternatives are unrelated even when the separate decision succeed
   const blocked = view.correctFor(curly, 0, {...text, value: false})
   assert.equal(blocked.check(curly).action.text, 'reroute')
   assert.throws(() => blocked.correctFor(curly, 1, single), /applicable/)
-  const fallback = snapshot({...widget, preferences: {colour: 'never'}, depth: 'none', observations: [text]})
+  const fallback = snapshot({...widget, colour: {source: 'call', value: 'never'}, depth: 'rgb', observations: [text]})
   assert.equal(fallback.correctFor('colour', 0, {...text, value: false}).check('colour').action.text, 'reroute')
 })
 
@@ -200,4 +200,46 @@ test('a rejected raw request includes line access only while considering a cooke
   assert.equal(available.check(op).action.kind, 'use')
   assert.deepEqual(available.explain(op).related, [])
   assert.throws(() => available.correctFor(op, 1, line), /applicable/)
+})
+
+test('past corrections remain auditable when a later change bypasses the alternative', () => {
+  const curly = {...support, operation: 'underline.curly', value: false}
+  const single = {...support, operation: 'underline.single'}
+  const op = curly.operation
+  const view = snapshot({...widget, observations: [curly, single]})
+  const plain = view.correctFor(op, 1, {...single, value: false})
+  const direct = plain.correctFor(op, 0, {...curly, value: true})
+  const report = direct.explain(op)
+  assert.equal(report.original.action.text, 'underline.single')
+  assert.equal(report.advice.action.kind, 'use')
+  assert.deepEqual(report.corrections.map(c => c.previous.index), [1, 0])
+  assert.deepEqual(report.discarded, [1])
+  assert.throws(() => direct.correctFor(op, 1, single), /applicable/)
+  assert.deepEqual(direct.explain('hyperlink').corrections, [])
+  assert.deepEqual(direct.correctFor(op, 0, curly).explain(op).corrections.map(c => c.previous.index), [1, 0, 0])
+})
+
+test('a supported higher depth stays outside a basic request', () => {
+  const view = snapshot({...widget, colour: {source: 'call', value: 'basic'}, observations: [
+    {...support, operation: 'colour.rgb'}, {...support, operation: 'colour.basic', value: false}
+  ]})
+  const report = view.explain('colour')
+  assert.equal(report.advice.action.text, 'plain')
+  assert.equal(report.related.find(item => item.operation === 'colour.rgb').usable, false)
+})
+
+test('an explanation reports the same bounded values it captured before correction', () => {
+  const once = first => {
+    let read = false
+    return () => { if (read) return 'private-second-read'; read = true; return first }
+  }
+  const forward = Object.defineProperty({kind: 'screen', limit: 12}, 'enabled', {get: once(true)})
+  const path = Object.defineProperty({hops: [{kind: 'layer', handles: {}, forward}]}, 'end', {get: once('display')})
+  const colour = Object.defineProperty({value: 'auto'}, 'source', {get: once('call')})
+  const blocked = Object.defineProperty({}, 'blockedAt', {get: once(1)})
+  const target = {...widget, observations: [support]}
+  const corrected = snapshot({...target, path, colour}).correctFor(link, 0, {...support, value: false})
+  const reports = [corrected.explain('colour'), corrected.explain(link), snapshot({...target, path: blocked}).explain(link)]
+  assert.doesNotMatch(JSON.stringify(reports), /private-/)
+  assert.throws(() => snapshot({...widget, observations: [, support]}), TypeError)
 })

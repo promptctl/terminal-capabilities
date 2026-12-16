@@ -43,8 +43,10 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   const explicit = requested === 'basic' || requested === 'indexed' || requested === 'rgb'
   const preferred = explicit ? requested : confirmed?.depth ??
     (inferred === 'unknown' || inferred === 'none' ? 'basic' : inferred)
-  const eligible = (e: typeof encodings[number]) => !e.blocked && (e.depth === preferred || e.support === 'supported')
-  const choice = encodings.slice(depths.indexOf(preferred)).find(eligible)
+  const first = depths.indexOf(preferred)
+  const eligible = (e: typeof encodings[number], index: number) =>
+    index >= first && !e.blocked && (e.depth === preferred || e.support === 'supported')
+  const choice = encodings.find(eligible)
   const support: Support = facts.support !== 'unknown' ? facts.support
     : inferred === 'none' ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
   const forced = requested !== 'never' && requested !== 'auto'
@@ -65,7 +67,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   const action = blocks.length || !choice
     ? Object.freeze({kind: 'fallback', text: text.advice.action.kind === 'write' ? 'plain' : 'reroute', cause: lead.rule} as const)
     : Object.freeze({kind: 'use', encoding: choice.depth, forced} as const)
-  const related = assessed.map(({facts, encoding}) => ({facts, reasons: encoding.reasons, usable: eligible(encoding)}))
+  const related = assessed.map(({facts, encoding}, i) => ({facts, reasons: encoding.reasons, usable: eligible(encoding, i)}))
   if (action.kind === 'fallback') related.push(text)
   return {facts, delivery, related, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, encodings, reasons, action})}
 }
