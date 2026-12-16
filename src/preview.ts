@@ -1,4 +1,4 @@
-import {context, effect} from './decision.js'
+import {textDecision, effect} from './decision.js'
 import type {Capture, Operation} from './evidence.js'
 import {kittyFeatures, previews} from './operations.js'
 
@@ -47,9 +47,9 @@ export function planPreview(input: Capture, candidates: readonly Preview[]) {
     return Object.freeze({index, operation, transfer, required, failure: failed?.reasons[0].rule})
   }))
   const best = choices.find(choice => !choice.failure)
-  const text = context(input, 'text')
+  const text = textDecision(input).advice.action
   const action = best ? Object.freeze({kind: 'preview', operation: best.operation, index: best.index} as const) :
-    text.blocks.length ? Object.freeze({kind: 'skip', cause: text.blocks[0]!.rule} as const) :
+    text.kind === 'reroute' ? Object.freeze({kind: 'skip', cause: text.cause} as const) :
     Object.freeze({kind: 'text', cause: choices[0]?.failure ?? 'image.no-candidate'} as const)
   return Object.freeze({choices, action})
 }

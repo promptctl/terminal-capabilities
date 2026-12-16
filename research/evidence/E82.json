@@ -1,0 +1,423 @@
+{
+  "question": "Q28.1",
+  "method": "M28.2",
+  "utc": "2026-12-16T17:06:04.634908+00:00",
+  "package": "0.16.0",
+  "sha256": "307368597386135274ee819bedf766b4e33a80872278aeeb40a83986e4b2ec87",
+  "node": "v26.15.0",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "pager": "less 668 (POSIX regular expressions)",
+  "recorder": "d347348f1d752d68aa222237a5d3179e6d0d1c9f6071b4965cbde78f9cf5f3b0",
+  "caller": "5dfec903864ea52627daa45633b0b74bda8986330106ffe1b2d564b315b37c2d",
+  "helper": "00fcf4b06ab59089ee7a24593dd33828ffbb9e7c277289c00055b78ce3580156",
+  "trials": [
+    {
+      "name": "terminal",
+      "sinks": {
+        "report": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              77937916,
+              24
+            ]
+          ],
+          "eof": true,
+          "end_ns": 80698375,
+          "utf8": "{\"missing\":[\"example\"]}\n",
+          "bytes": 24,
+          "replacements": 0
+        },
+        "diagnostic": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              77965750,
+              20
+            ]
+          ],
+          "eof": true,
+          "end_ns": 80706291,
+          "utf8": "missing dependency\r\n",
+          "bytes": 20,
+          "replacements": 0
+        },
+        "alternate": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [],
+          "eof": true,
+          "end_ns": 80708541,
+          "utf8": "",
+          "bytes": 0,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "writers": [
+        {
+          "role": "machine",
+          "sink": "report",
+          "output": {
+            "isTTY": false
+          }
+        },
+        {
+          "role": "human",
+          "sink": "diagnostic",
+          "output": {
+            "isTTY": true
+          }
+        },
+        {
+          "role": "human",
+          "sink": "alternate",
+          "output": {
+            "isTTY": true
+          }
+        }
+      ],
+      "action": {
+        "kind": "write",
+        "index": 1
+      },
+      "cleaned": true
+    },
+    {
+      "name": "pager",
+      "sinks": {
+        "report": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              79423167,
+              24
+            ]
+          ],
+          "eof": true,
+          "end_ns": 82072000,
+          "utf8": "{\"missing\":[\"example\"]}\n",
+          "bytes": 24,
+          "replacements": 0
+        },
+        "diagnostic": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              79434084,
+              19
+            ]
+          ],
+          "eof": true,
+          "end_ns": 82075459,
+          "utf8": "missing dependency\n",
+          "bytes": 19,
+          "replacements": 0
+        },
+        "alternate": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [],
+          "eof": true,
+          "end_ns": 82077625,
+          "utf8": "",
+          "bytes": 0,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "writers": [
+        {
+          "role": "machine",
+          "sink": "report",
+          "output": {
+            "isTTY": false
+          }
+        },
+        {
+          "role": "pager",
+          "sink": "diagnostic",
+          "output": {
+            "isTTY": false
+          }
+        },
+        {
+          "role": "human",
+          "sink": "alternate",
+          "output": {
+            "isTTY": true
+          }
+        }
+      ],
+      "action": {
+        "kind": "write",
+        "index": 1
+      },
+      "received": "missing dependency\n",
+      "cleaned": true
+    },
+    {
+      "name": "alias",
+      "sinks": {
+        "report": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              76747125,
+              24
+            ]
+          ],
+          "eof": true,
+          "end_ns": 79458583,
+          "utf8": "{\"missing\":[\"example\"]}\n",
+          "bytes": 24,
+          "replacements": 0
+        },
+        "alternate": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              76769125,
+              20
+            ]
+          ],
+          "eof": true,
+          "end_ns": 79465917,
+          "utf8": "missing dependency\r\n",
+          "bytes": 20,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "writers": [
+        {
+          "role": "machine",
+          "sink": "report",
+          "output": {
+            "isTTY": false
+          }
+        },
+        {
+          "role": "human",
+          "sink": "report",
+          "output": {
+            "isTTY": false
+          }
+        },
+        {
+          "role": "human",
+          "sink": "alternate",
+          "output": {
+            "isTTY": true
+          }
+        }
+      ],
+      "action": {
+        "kind": "write",
+        "index": 2
+      },
+      "cleaned": true
+    },
+    {
+      "name": "hidden split",
+      "sinks": {
+        "report": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              77062833,
+              24
+            ]
+          ],
+          "eof": true,
+          "end_ns": 79750791,
+          "utf8": "{\"missing\":[\"example\"]}\n",
+          "bytes": 24,
+          "replacements": 0
+        },
+        "diagnostic": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [],
+          "eof": true,
+          "end_ns": 79756875,
+          "utf8": "",
+          "bytes": 0,
+          "replacements": 0
+        },
+        "alternate": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              77080166,
+              20
+            ]
+          ],
+          "eof": true,
+          "end_ns": 79759208,
+          "utf8": "missing dependency\r\n",
+          "bytes": 20,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "writers": [
+        {
+          "role": "machine",
+          "sink": "report",
+          "output": {
+            "isTTY": false
+          }
+        },
+        {
+          "role": "human",
+          "output": {
+            "isTTY": false
+          }
+        },
+        {
+          "role": "human",
+          "sink": "alternate",
+          "output": {
+            "isTTY": true
+          }
+        }
+      ],
+      "action": {
+        "kind": "write",
+        "index": 2
+      },
+      "cleaned": true
+    },
+    {
+      "name": "hidden shared",
+      "sinks": {
+        "report": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              78574417,
+              24
+            ]
+          ],
+          "eof": true,
+          "end_ns": 81279375,
+          "utf8": "{\"missing\":[\"example\"]}\n",
+          "bytes": 24,
+          "replacements": 0
+        },
+        "alternate": {
+          "kind": "pty",
+          "grid": [
+            80,
+            24
+          ],
+          "reads": [
+            [
+              78595500,
+              20
+            ]
+          ],
+          "eof": true,
+          "end_ns": 81284875,
+          "utf8": "missing dependency\r\n",
+          "bytes": 20,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "writers": [
+        {
+          "role": "machine",
+          "sink": "report",
+          "output": {
+            "isTTY": false
+          }
+        },
+        {
+          "role": "human",
+          "output": {
+            "isTTY": false
+          }
+        },
+        {
+          "role": "human",
+          "sink": "alternate",
+          "output": {
+            "isTTY": true
+          }
+        }
+      ],
+      "action": {
+        "kind": "write",
+        "index": 2
+      },
+      "cleaned": true
+    },
+    {
+      "name": "decline",
+      "sinks": {
+        "report": {
+          "kind": "pipe",
+          "grid": null,
+          "reads": [
+            [
+              77568667,
+              24
+            ]
+          ],
+          "eof": true,
+          "end_ns": 80169042,
+          "utf8": "{\"missing\":[\"example\"]}\n",
+          "bytes": 24,
+          "replacements": 0
+        }
+      },
+      "exit": 0,
+      "writers": [
+        {
+          "role": "machine",
+          "sink": "report",
+          "output": {
+            "isTTY": false
+          }
+        },
+        {
+          "role": "human",
+          "output": {
+            "isTTY": false
+          }
+        }
+      ],
+      "action": {
+        "kind": "decline"
+      },
+      "cleaned": true
+    }
+  ]
+}

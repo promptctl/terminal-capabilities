@@ -1,4 +1,4 @@
-import {context} from './decision.js'
+import {context, textDecision} from './decision.js'
 import type {Capture, Operation} from './evidence.js'
 
 // [LAW:domain-language] F61 allows a successful copy with uncertain visual order and glyphs.
@@ -13,13 +13,11 @@ export function planText(input: Capture, sample: string, critical?: {ascii: stri
       usable: !blocks.length && facts.support === 'supported' && delivery.outcome === 'delivered'})
   }
   const decode = inspect('text.decode'), glyph = inspect('text.glyph')
-  const text = context(input, 'text')
+  const text = textDecision(input).advice
   const general = context(input, 'glyph')
   // [LAW:effects-at-boundaries] The caller explicitly identifies a replaceable symbol. Preserve prose.
   function choose() {
-    if (text.blocks.length || ['unsupported', 'conflict'].includes(text.facts.support)) {
-      return Object.freeze({kind: 'reroute', cause: text.blocks[0]?.rule ?? text.facts.reasons[0].rule} as const)
-    }
+    if (text.action.kind === 'reroute') return text.action
     if (critical) {
       const disabled = general.active.some(item => item.kind === 'preference' && item.value === 'never')
       const cause = input.glyph === 'ascii' || disabled ? 'glyph.ascii'

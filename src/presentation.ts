@@ -1,4 +1,4 @@
-import {context, display} from './decision.js'
+import {context, display, type textDecision} from './decision.js'
 import {reason, type Capture, type Reasons, type Support} from './evidence.js'
 import type {Depth} from './preferences.js'
 import {terminfoDepth} from './terminfo.js'
@@ -25,15 +25,14 @@ function profile(input: Capture): Depth | 'none' | 'unknown' {
 // [LAW:domain-language] F58. Support here means the requested fidelity survives this path.
 const depths: readonly Depth[] = ['rgb', 'indexed', 'basic']
 function fidelity(input: Capture, depth: Depth) {
-  const {facts, delivery, blocks, active} = context(input, `colour.${depth}`)
-  if (active.some(item => (item.kind === 'preference' && item.value === 'never') ||
-    (item.kind === 'state' && item.value === 'disabled'))) blocks.push(reason('operation.disabled'))
+  const {facts, delivery, blocks, checkEnabled} = context(input, `colour.${depth}`)
+  checkEnabled()
   const blocked = blocks.length > 0 || facts.support === 'unsupported' || facts.support === 'conflict'
   return Object.freeze({depth, support: facts.support, delivery, blocked,
     reasons: Object.freeze([...blocks, ...facts.reasons])})
 }
 
-export function colourDecision(input: Capture) {
+export function colourDecision(input: Capture, text: ReturnType<typeof textDecision>['advice']) {
   const {facts, blocks, delivery} = context(input, 'colour')
   const {requested, source, malformed, suppressed} = input.colour
   const inferred = profile(input)
@@ -63,7 +62,7 @@ export function colourDecision(input: Capture) {
     ...suppressed.map(s => reason('suppressed.' + s)),
     ...facts.reasons] as const)
   const action = blocks.length || !choice
-    ? Object.freeze({kind: 'fallback', text: 'plain', cause: lead.rule} as const)
+    ? Object.freeze({kind: 'fallback', text: text.action.kind === 'write' ? 'plain' : 'reroute', cause: lead.rule} as const)
     : Object.freeze({kind: 'use', encoding: choice.depth, forced} as const)
   return {facts, delivery, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, encodings, reasons, action})}
 }

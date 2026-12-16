@@ -1,4 +1,4 @@
-import type {Capture, Operation} from './evidence.js'
+import type {WriterFacts, Operation} from './evidence.js'
 
 const handling = ['native', 'blocked', 'unknown', 'consumed', 'answered', 'wrapped'] as const
 type Handling = typeof handling[number]
@@ -68,7 +68,7 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
     }
     throw new TypeError('Invalid hop')
   }
-  return Object.freeze({hops: Object.freeze(Array.from(path.hops, copy)), end: path.end})
+  return Object.freeze({hops: Object.freeze(Array.from({length: path.hops.length}, (_, i) => copy(path.hops[i]!))), end: path.end})
 }
 
 // [LAW:one-source-of-truth] These are the F02/F03 first-frame effects, independent of intent.
@@ -96,7 +96,7 @@ function step(hop: Hop, at: number, operation: Operation): RouteStep {
 type Outcome = 'delivered' | 'unknown' | 'blocked' | 'transformed' | 'answered' | 'consumed'
 type Delivery = Readonly<{outcome: Outcome; at: number | 'formatter'; steps: readonly RouteStep[]}>
 // [LAW:single-enforcer] An unknown span prevents attribution. A later known barrier still rules out delivery.
-function walk(input: Capture, operation: Operation): Delivery {
+function walk(input: WriterFacts, operation: Operation): Delivery {
   const {path} = input
   const steps: RouteStep[] = []
   const finish = (outcome: Outcome, at: number | 'formatter') =>
@@ -120,6 +120,9 @@ function walk(input: Capture, operation: Operation): Delivery {
       case 'unknown': gap ??= at; break
       case 'blocked': return finish('blocked', at)
       case 'consumed':
+        // [LAW:domain-language] An earlier gap obscures attribution, but the text cannot reach the far side.
+        if (gap !== undefined) return finish('blocked', at)
+        return finish('consumed', at)
       case 'answered':
       case 'transformed': return gap === undefined ? finish(next.kind, at) : finish('unknown', gap)
     }
@@ -134,7 +137,7 @@ function walk(input: Capture, operation: Operation): Delivery {
 }
 
 // [LAW:domain-language] Delivery ends at the parser boundary. It cannot attest to activation or paint.
-export function tracePath(input: Capture, operation: Operation) {
+export function tracePath(input: WriterFacts, operation: Operation) {
   const alternatives: Operation[] = operation === 'underline.curly' ? ['underline.single', 'text']
     : operation === 'hyperlink' || operation === 'underline.single' ? ['text'] : []
   const candidates = alternatives.map(op => Object.freeze({operation: op, ...walk(input, op)}))

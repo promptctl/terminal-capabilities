@@ -82,6 +82,7 @@ INDEX = {
     "F80": (["Q11.1"], ["E76"], "Do not infer a read grant from a copy or empty response"),
     "F81": (["Q27.1"], ["E80"], "Renderer · separate inferred choices from supplied support"),
     "F82": (["Q28.1"], ["E81"], "Check the fallback on the same recipient"),
+    "F83": (["Q28.1"], ["E82", "E82b"], "Diagnostic writer · preserve the report and deliver one human line"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}

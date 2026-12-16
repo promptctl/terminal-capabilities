@@ -60,33 +60,35 @@ export function copyScope({target, generation, recipient}: Scope): Scope {
   return Object.freeze({target, generation, recipient})
 }
 
-function copySubject(item: Subject): Subject {
-  if (item.sample !== undefined && typeof item.sample === 'string' && item.operation.startsWith('text.')) {
-    return {operation: item.operation, sample: item.sample}
+function copySubject({operation, sample}: Subject): Subject {
+  if (typeof operation !== 'string') throw new TypeError('Invalid operation')
+  if (typeof sample === 'string' && operation.startsWith('text.')) {
+    return {operation, sample}
   }
-  if (item.sample === undefined && !item.operation.startsWith('text.')) return {operation: item.operation}
+  if (sample === undefined && !operation.startsWith('text.')) return {operation}
   throw new TypeError('Only text properties require an exact sample')
 }
 
 export function copyObservation(item: Observation, vocabulary = operations()): Observation {
-  const {scope, source, operation, kind, when, value} = item
-  if (!sources.includes(source) || !vocabulary.includes(operation)) throw new TypeError('Observation needs an operation and source')
-  const subject = {scope: copyScope(scope), source, ...copySubject(item)}
+  const {scope, source, kind, when, value} = item
+  const subject = copySubject(item)
+  if (!sources.includes(source) || !vocabulary.includes(subject.operation)) throw new TypeError('Observation needs an operation and source')
+  const claim = {scope: copyScope(scope), source, ...subject}
   switch (kind) {
     case 'support':
-      if (when === 'before' && typeof value === 'boolean') return Object.freeze({...subject, kind, when, value})
+      if (when === 'before' && typeof value === 'boolean') return Object.freeze({...claim, kind, when, value})
       break
     case 'permission':
-      if (when === 'before' && (value === 'allow' || value === 'deny')) return Object.freeze({...subject, kind, when, value})
+      if (when === 'before' && (value === 'allow' || value === 'deny')) return Object.freeze({...claim, kind, when, value})
       break
     case 'state':
-      if (when === 'before' && (value === 'enabled' || value === 'disabled')) return Object.freeze({...subject, kind, when, value})
+      if (when === 'before' && (value === 'enabled' || value === 'disabled')) return Object.freeze({...claim, kind, when, value})
       break
     case 'preference':
-      if (when === 'before' && (value === 'always' || value === 'never' || value === 'auto')) return Object.freeze({...subject, kind, when, value})
+      if (when === 'before' && (value === 'always' || value === 'never' || value === 'auto')) return Object.freeze({...claim, kind, when, value})
       break
     case 'effect':
-      if (when === 'after' && (value === 'succeeded' || value === 'failed' || value === 'unobserved')) return Object.freeze({...subject, kind, when, value})
+      if (when === 'after' && (value === 'succeeded' || value === 'failed' || value === 'unobserved')) return Object.freeze({...claim, kind, when, value})
   }
   throw new TypeError('Invalid observation value or phase')
 }
@@ -114,23 +116,16 @@ function pathOf(path: Target['path'], env: Environment, vocabulary: readonly Ope
 }
 
 // [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
-export function capture(target: Target) {
+export function captureWriter(target: Target, fields: readonly (typeof keys[number])[] = ['TERM', 'TMUX', 'STY']) {
   const {output, env, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
+  if (!output || typeof output !== 'object' || Array.isArray(output)) throw new TypeError('Invalid output descriptor')
   const {kind, isTTY} = output
-  const {depth, motion = 'auto', glyph = 'auto'} = target
-  if (depth !== undefined && !['none', 'unknown', 'basic', 'indexed', 'rgb'].includes(depth)) throw new TypeError('Invalid depth')
-  if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
-    throw new TypeError('Invalid presentation intent')
-  }
-  const {links, activation = 'unknown', build} = target
-  if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
-  if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
   if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
   if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
   if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
   if (observations && !scope) throw new TypeError('Observations require an explicit target scope')
   const selected: Partial<Record<typeof keys[number], string>> = {}
-  for (const key of keys) {
+  for (const key of fields) {
     const value = env?.[key]
     if (value !== undefined) {
       if (typeof value !== 'string') throw new TypeError('Expected string for ' + key)
@@ -138,7 +133,6 @@ export function capture(target: Target) {
     }
   }
   const environment: Environment = Object.freeze(selected)
-  const colour = preferences(environment, target.colour, target.resolveColour)
   const transforms: Formatter = {}
   const vocabulary = operations()
   for (const op of vocabulary) {
@@ -150,12 +144,28 @@ export function capture(target: Target) {
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,
     output: Object.freeze({kind, isTTY}),
-    build: build && copyBuild(build), activation, links, path: pathOf(target.path, selected, vocabulary),
+    path: pathOf(target.path, selected, vocabulary),
     role, overlap, formatter: Object.freeze(transforms),
-    env: environment, colour, depth, motion, glyph,
-    terminfo: target.terminfo && describeTerminfo(target.terminfo),
+    env: environment,
     observations: Object.freeze((observations ?? []).map(item => copyObservation(item, vocabulary)))
   })
+}
+export type WriterFacts = ReturnType<typeof captureWriter>
+
+// [LAW:decomposition] Routing can be decided before consulting any presentation policy or terminal database.
+export function capture(target: Target) {
+  const writer = captureWriter(target, keys)
+  const {depth, motion = 'auto', glyph = 'auto'} = target
+  if (depth !== undefined && !['none', 'unknown', 'basic', 'indexed', 'rgb'].includes(depth)) throw new TypeError('Invalid depth')
+  if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
+    throw new TypeError('Invalid presentation intent')
+  }
+  const {links, activation = 'unknown', build} = target
+  if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
+  if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
+  return Object.freeze({...writer, depth, motion, glyph, activation, links, build: build && copyBuild(build),
+    colour: preferences(writer.env, target.colour, target.resolveColour),
+    terminfo: target.terminfo && describeTerminfo(target.terminfo)})
 }
 export type Capture = ReturnType<typeof capture>
 
@@ -178,7 +188,7 @@ export function supportOf(positive: boolean, negative: boolean): Support {
 
 // [LAW:single-enforcer] Exact sample matching prevents reusing a copy result for another string.
 // All indexes refer to the unfiltered capture, including later events.
-export function assess(input: Capture, operation: Operation, sample?: string) {
+export function assess(input: WriterFacts, operation: Operation, sample?: string) {
   const before: number[] = [], after: number[] = [], discarded: number[] = [], claims: number[] = []
   let positive = false, negative = false
   input.observations.forEach((item, i) => {

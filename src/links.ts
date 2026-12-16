@@ -1,5 +1,5 @@
 import {catalogue} from './catalogue.js'
-import {context, display} from './decision.js'
+import {context, display, type textDecision} from './decision.js'
 import {reason, type Capture, type Reasons, type Support} from './evidence.js'
 import type {Build} from './versions.js'
 
@@ -32,7 +32,8 @@ function identity(input: Capture): Build | undefined {
   return undefined
 }
 
-export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>) {
+export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>,
+  plain: ReturnType<typeof textDecision>['advice']) {
   const {facts, active, blocks, delivery} = context(input, 'hyperlink')
   const build = identity(input)
   const parser = build && rules.lookup(build, 'osc8.parser')
@@ -50,6 +51,8 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
     if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
     if (support === 'unknown') blocks.push(reason('links.unknown'))
   }
+  // [LAW:composability] Even OSC 8 requires a printable label.
+  if (plain.action.kind === 'reroute' && !blocks.length) blocks.push(plain.reasons[0])
   const lead = blocks[0] ?? reason(forced ? 'links.forced' : 'links.available')
   const reasons: Reasons<string> = Object.freeze([lead, ...blocks.slice(1), ...facts.reasons,
     ...(parser ? [reason(input.build ? 'identity.declared' : 'identity.environment-hint'),
@@ -59,11 +62,8 @@ export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>
   const base = {operation: 'hyperlink', preference, reasons} as const
   function decide(): LinkAdvice {
     if (blocks.length || support === 'unsupported' || support === 'conflict') {
-      const plain = delivery.alternatives.find(candidate => candidate.operation === 'text')
-      const textLost = plain?.outcome === 'blocked' || plain?.outcome === 'consumed'
-      const reroute = input.role === 'machine' || input.overlap === 'machine' || textLost
       return {...base, support, action: Object.freeze({kind: 'fallback', cause: lead.rule,
-        text: reroute ? 'reroute' : 'plain-url'} as const)}
+        text: plain.action.kind === 'reroute' ? 'reroute' : 'plain-url'} as const)}
     }
     const route = Object.freeze(delivery.steps.map(({kind, at}) =>
       Object.freeze({kind: kind === 'native' ? 'native' : 'unknown', at} as const)))
