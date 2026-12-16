@@ -63,7 +63,8 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
       }
       case 'tmux':
       case 'screen': {
-        if ('client' in hop) {
+        if (kind === 'tmux' && 'client' in hop) {
+          if ('profile' in hop) throw new TypeError('Choose a client or a profile')
           const {client, limit} = hop
           if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 0)) throw new TypeError('Invalid envelope limit')
           return Object.freeze({kind: 'tmux', client: copyClient(client), ...(limit !== undefined && {limit})})
@@ -101,12 +102,12 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
     return {at, kind: hop.handles[operation] ?? 'unknown', source: 'declaration'}
   }
   if ('client' in hop) {
-    if (operation === 'text') return {at, kind: 'native', source: 'tmux'}
+    if (operation === 'text' && hop.client.visible === true) return {at, kind: 'native', source: 'tmux'}
     if (operation !== 'hyperlink') return {at, kind: 'unknown', source: 'unknown'}
     const tmux = tmuxLink(hop.client, rules)
     // [LAW:composability] A native repaint cannot construct an enclosing DCS for another layer.
     const kind = tmux.route === 'unavailable' ? 'blocked' :
-      tmux.route === 'wrapped' && !single ? 'unknown' : tmux.route
+      tmux.route === 'wrapped' && (!single || hop.limit !== undefined) ? 'unknown' : tmux.route
     return {at, kind, source: 'tmux', tmux, ...(kind === 'native' && {effect: 'rewritten-id' as const})}
   }
   if (hop.kind !== 'unknown' && hop.version !== 'unknown') {

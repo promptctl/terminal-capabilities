@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {tmuxLink, catalogue, createSession, snapshot, planAudience} from 'terminal-capabilities'
 import {record} from './records.mjs'
 
-const grid = record('evidence/E86.json')
+const grid = record('evidence/E86b.json')
 const build = id => record('foundations/builds/' + id + '.json').cases
 const link = 'hyperlink'
 const target = client => ({output: {kind: 'tty'}, path: {hops: [{kind: 'tmux', client}], end: 'display'}})
@@ -15,7 +15,7 @@ const measured = grid.rows.map(row => ({
 const raw = row => ({version: row.version, binary: row.binary_sha256,
   term: row.client_report.split('|')[0], visible: true})
 
-test('E86 • each client gets an encoding only for a verified route and parser', () => {
+test('E86b • each client gets an encoding only for a verified route and parser', () => {
   for (const [i, client] of measured.entries()) {
     const expected = ['unavailable', 'wrapped', 'native', 'native'][i]
     const choice = tmuxLink(client)
@@ -89,4 +89,21 @@ test('one shared wrapper can serve two different clients, subject to size and ca
   assert.equal(planAudience(request, peers(500), true).action, 'wrapped')
   assert.equal(planAudience(request, peers(1), true).action, 'text')
   assert.equal(planAudience(request, peers(500), true, catalogue(undefined, ['F33'])).action, 'text')
+})
+
+test('a Screen hop stays Screen with extra client metadata. Mixed tmux declarations are rejected', () => {
+  const entry = target(measured[1])
+  const hop = entry.path.hops[0]
+  Object.assign(hop, {profile: 'E04', version: '4.00.03'})
+  assert.throws(() => snapshot(entry), /client or a profile/)
+  hop.kind = 'screen'
+  assert.equal(snapshot(entry).explain(link).delivery.outcome, 'blocked')
+})
+
+test('a size-constrained wrapper needs a measured payload and a hidden pane cannot promise text', () => {
+  const limited = target(measured[1])
+  limited.path.hops[0].limit = 0
+  assert.equal(snapshot(limited).explain(link).delivery.outcome, 'unknown')
+  const hidden = target({...measured[2], visible: false})
+  assert.equal(snapshot(hidden).explain('text').delivery.outcome, 'unknown')
 })

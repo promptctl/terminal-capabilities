@@ -46,13 +46,15 @@ def run(binary, request, setting):
         listener.settimeout(5)
         tmux('new-session', '-d', '-x', '80', '-y', '24', '-s', 'lab',
              sys.executable, '-IB', str(PANE), '--pane', str(root/'p'))
-        server = int(tmux('display-message', '-p', '#{pid}'))
+        server = None
 
         def cleanup():
-            if running(server):
+            if server is None or running(server):
                 tmux('kill-session', '-t', 'lab')
-                wait_for_exit(server)
+                if server is not None:
+                    wait_for_exit(server)
         stack.callback(cleanup)
+        server = int(tmux('display-message', '-p', '#{pid}'))
         flags = ['-T', request] if request else []
         client = Client(stack, [*base, *flags, 'attach-session', '-t', 'lab'], env)
         channel = stack.enter_context(listener.accept()[0])

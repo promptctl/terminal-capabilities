@@ -1,6 +1,6 @@
 import {published, type Citation, type Rule, type Feature, type Conditions} from './facts.js'
 import {parseVersion, type Build} from './versions.js'
-import {copyScope, sameScope, supportOf, type Scope, type Support} from './evidence.js'
+import {copyScope, sameScope, supportOf, type Scope, type Support} from './scope.js'
 
 export type Subject = Build & Conditions & {readonly scope?: Scope}
 export type Measurement = Readonly<{

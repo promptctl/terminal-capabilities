@@ -9,7 +9,7 @@ import sys
 
 HERE = Path(__file__).resolve()
 ROOT = HERE.parents[1]
-FILES = ['evidence/E86.json', 'foundations/builds/E28.json', 'foundations/builds/E28c.json',
+FILES = ['evidence/E86b.json', 'foundations/builds/E28.json', 'foundations/builds/E28c.json',
          'foundations/builds/E28b.json']
 
 

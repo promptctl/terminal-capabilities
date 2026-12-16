@@ -35,7 +35,7 @@ def read(data):
         require(row['writer']['restored'] is True and row['teardown']['restored'] is True and
                 same_json(row['teardown']['exit'], 0) and row['server_exited'] is True, 'cleanup')
         raw = bytes.fromhex(row['observed']['hex'])
-        require(b'READY' in raw and raw.endswith(b'FINISH'), 'plain controls')
+        require(b'READY\x1b[7;1HFINISH' in raw, 'plain controls')
         grid = row['parser']['grid']
         require(grid['size'] == [80, 24] and grid['cursor'] == [6, 6], 'final position')
         labels = {label['row']: label for label in grid['labels']}

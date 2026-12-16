@@ -66,7 +66,7 @@ export function published(): Rule[] {
     ['3.8a', '39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0']
   ] as const) {
     if (version === '3.8a') {
-      const grid = {question: 'Q02.1', method: 'M02.3', finding: 'F87', evidence: 'E86'}
+      const grid = {question: 'Q02.1', method: 'M02.3', finding: 'F87', evidence: 'E86b'}
       for (const setting of ['off', 'on'] as const) for (const featureActive of [false, true]) {
         add('tmux', version, 'native.delivery', featureActive, grid,
           {profile: 'M02.3', binary, setting, featureActive}, setting + '/' + featureActive)

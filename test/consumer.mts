@@ -227,11 +227,11 @@ if (tmuxLink(clientFacts).route !== 'wrapped' ||
     tmuxLink({...clientFacts, allowPassthrough: 'off'}).route !== 'unavailable' ||
     tmuxLink({...clientFacts, features: 'hyperlinks', request: 'hyperlinks'}).route !== 'native' ||
     tmuxLink({version: '3.8a'}).route !== 'unknown') throw Error('Per-client link routes')
-const layered = createSession({output: {kind: 'tty'},
+const tmuxSession = createSession({output: {kind: 'tty'},
   path: {hops: [{kind: 'tmux', client: clientFacts}], end: 'display'}})
-layered.declare({kind: 'version', identity: 'alacritty 0.11.0 (8dbaa0b)'}, {responder: 1})
-const routed = layered.snapshot().check('hyperlink').action
+tmuxSession.declare({kind: 'version', identity: 'alacritty 0.11.0 (8dbaa0b)'}, {responder: 1})
+const routed = tmuxSession.snapshot().check('hyperlink').action
 if (routed.kind !== 'use' || routed.route[0].kind !== 'wrapped' || routed.text !== 'include-url') {
   throw Error('Wrapped link and visible destination')
 }
-layered.close()
+tmuxSession.close()

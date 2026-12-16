@@ -49,10 +49,10 @@ export function tmuxLink(client: TmuxClient, rules = catalogue()) {
     const featureActive = features.includes('hyperlinks')
     if (!featureActive && request === 'hyperlinks') return candidate('features.unconfirmed')
     // [LAW:domain-language] The E28c negative arm required a default request. E86 held the option fixed per pair.
-    const conditions = version === '3.8a'
-      ? {profile: 'M02.3', ...(setting === 'off' || setting === 'on' ? {setting} : {})}
-      : {profile: 'M07.4', ...(request !== undefined && {request})}
-    const match = rules.lookup({...subject, ...conditions, featureActive}, 'native.delivery')
+    const profile = version === '3.8a' ? 'M02.3' : 'M07.4'
+    const match = rules.lookup({...subject, profile, featureActive,
+      ...(request !== undefined && {request}),
+      ...(setting && setting !== 'all' && {setting})}, 'native.delivery')
     return candidate(match.matches.length ? 'features.measured' : 'native.unmeasured', match)
   }
 
