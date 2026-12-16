@@ -129,11 +129,12 @@ export function createCoordinator(host: ProbeHost) {
       settle(exchange, {kind: 'skipped', reason: 'preexisting-reply'})
       return false
     }
-    const current = host.inspect()
-    if (!current.owned || !current.paired || current.paste || !live(exchange)) return false
+    // [LAW:effects-at-boundaries] Finish reading host properties before committing an offer.
+    const {owned, paired, paste, cursor, history} = host.inspect()
+    if (!owned || !paired || paste || !live(exchange)) return false
     // [LAW:domain-language] A modified function key can look exactly like a position report.
-    if (reply.kind === 'cursor' && current.cursor === 'ambiguous') return false
-    exchange.ordered &&= current.history === 'ordered'
+    if (reply.kind === 'cursor' && cursor === 'ambiguous') return false
+    exchange.ordered &&= history === 'ordered'
     const timing = Object.freeze({sentAt: exchange.sentAt, receivedAt})
     settle(exchange, {kind: 'reply', reply, timing, origin: exchange.ordered ? 'ordered' : 'uncertain'})
     return true
@@ -143,13 +144,14 @@ export function createCoordinator(host: ProbeHost) {
     // [LAW:effects-at-boundaries] The host calls begin immediately before committing bytes, after queueing.
     function begin() {
       if (!live(exchange) || exchange.sentAt !== undefined) return false
-      const current = host.inspect()
       const sentAt = expire(exchange)
       if (!live(exchange)) return false
+      const current = host.inspect()
       const reason = obstacle(current, query)
+      const ordered = current.history === 'ordered'
       if (reason) settle(exchange, {kind: 'skipped', reason})
       if (!live(exchange)) return false
-      exchange.ordered = current.history === 'ordered'
+      exchange.ordered = ordered
       exchange.sentAt = sentAt
       return true
     }
@@ -217,6 +219,10 @@ export function createCoordinator(host: ProbeHost) {
         }
         if (signal) {
           signal.addEventListener('abort', abort)
+          if (!exchange.subscribers.has(user)) {
+            signal.removeEventListener('abort', abort)
+            return
+          }
           user.cleanup.push(() => signal.removeEventListener('abort', abort))
         }
         const stop = host.schedule(deadline, () => settle(exchange, {kind: 'timeout'}, user))

@@ -197,3 +197,17 @@ test('a nested probe can complete before its caller reserves a wire exchange', a
   assert.equal(session.snapshot().explain(link).parser.version, '0.84.0')
   h.clean()
 })
+
+test('retirement during the last host property read prevents committing a stale probe', async () => {
+  const h = fixture(false)
+  const session = createSession(target, h.coordinator)
+  const inspect = h.host.inspect
+  let count = 0
+  h.host.inspect = () => ++count === 2
+    ? {...inspect(), get history() { session.attach(target); return 'ordered' }}
+    : inspect()
+  const {outcome} = await session.probe(version, direct)
+  assert.equal(outcome.kind, 'retired')
+  assert.deepEqual(h.writes, [])
+  h.clean()
+})
