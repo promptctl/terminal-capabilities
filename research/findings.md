@@ -478,3 +478,7 @@ All three reports retained the original advice and rejected an unrelated claim, 
 ## F87
 
 [Two four-way tmux runs](implementation/D2.2.md) kept the URI on exactly the intended label cells with effective hyperlinks for native output or an open passthrough gate for wrapped output. Blocking the envelope removed its label too. Only the native path rewrote the ID. [E87c](evidence/E87c.json) reproduced the four route choices and the narrower claims from the older build pairs. These observations support one visible client's initial presentation. They establish neither later repaint survival nor activation.
+
+## F88
+
+[The rule replay](implementation/D2.3.md) recovered 28 exact claims from the registered comparisons. Four substitutions with matching method labels failed. A changed destination with intact controls challenged delivery. A broken adjacent control invalidated the comparison. Withdrawing only the newer Alacritty parser or the sole tmux wrapper left a plain URL. Withdrawing one native rule preserved wrapping and an adjacent native case. All three trials kept the earlier interpretation inspectable in [E89](evidence/E89.json). [E90](evidence/E90.json) records the bindings and separate interventions.

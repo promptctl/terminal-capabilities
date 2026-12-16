@@ -139,9 +139,14 @@ test('the catalogue and client resolver agree when a requested feature failed re
 test('a generic caller rule cannot open a gate the client has disabled', () => {
   const rules = catalogue({findings: [{question: 'q', finding: 'f', method: 'm', evidence: 'e'}],
     rules: [{id: 'unconditional', finding: 'f', feature: 'passthrough.delivery',
-      version: '3.4', product: 'tmux', supported: true}]})
+      version: '3.4', product: 'tmux', supported: true},
+      {id: 'other', finding: 'f', feature: 'passthrough.delivery', version: '3.4', product: 'tmux', supported: true}]
+  }, [{rule: 'other'}])
   const client = {...raw(build('E28c')[2]), allowPassthrough: 'off'}
-  assert.equal(tmuxLink(client, rules).route, 'unknown')
+  const result = tmuxLink(client, rules)
+  assert.equal(result.route, 'unknown')
+  assert.deepEqual(result.wrapped.withdrawn, [{origin: 'caller', index: 1}])
+  assert.deepEqual(result.wrapped.rules, [{origin: 'caller', index: 0}])
 })
 
 test('a broadcast uses the attributed endpoint even when passive hints disagree', () => {
@@ -153,4 +158,17 @@ test('a broadcast uses the attributed endpoint even when passive hints disagree'
   const request = {operation: link, payload: Buffer.from('label'), reply: 'none'}
   const client = {input: view.input, endpoint: view.check(link).support, channel: 'paired'}
   assert.equal(planAudience(request, [client], true).action, 'wrapped')
+})
+
+test('M29.1 • losing a native route preserves the wrapper and the earlier route', () => {
+  const client = measured[3]
+  const prior = tmuxLink(client)
+  const rules = catalogue(undefined, [{rule: prior.native.rules[0].id}])
+  const current = tmuxLink(client, rules)
+  assert.equal(current.route, 'wrapped')
+  assert.equal(current.native.reason, 'rule.withdrawn')
+  assert.deepEqual(current.native.withdrawn, prior.native.rules)
+  assert.deepEqual(current.wrapped, prior.wrapped)
+  assert.deepEqual(tmuxLink(measured[2], rules), tmuxLink(measured[2]))
+  assert.deepEqual(tmuxLink(client), prior)
 })

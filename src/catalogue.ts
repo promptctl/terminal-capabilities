@@ -42,7 +42,8 @@ function compile(rule: Rule, extensionIndex?: number) {
 
 // [LAW:single-enforcer] Caller rules resolve only through their own explicit finding register.
 function extensions({rules, findings}: Extension): Rule[] {
-  const byId = new Map(findings.map(c => [c.finding, c]))
+  const byId = new Map(findings.map(({finding, question, method, evidence}) =>
+    [finding, {finding, question, method, evidence}] as const))
   if (byId.size !== findings.length) throw new TypeError('Duplicate finding')
   return rules.map(({finding, ...rule}) => {
     const citation = byId.get(finding)
@@ -51,19 +52,29 @@ function extensions({rules, findings}: Extension): Rule[] {
   })
 }
 
-function measured(subject: Subject, feature: Feature, observation: Measurement) {
-  const other = observation.subject
-  if (!subject.scope || !other?.scope || !sameScope(subject.scope, other.scope) ||
-    observation.feature !== feature || subject.product !== other.product ||
-    (subject.variant ?? 'upstream') !== (other.variant ?? 'upstream') ||
-    subject.version !== other.version || !conditions.every(k => subject[k] === other[k]) ||
-    !observation.source?.trim() || !['supported', 'unsupported', 'conflict', 'unknown'].includes(observation.support)) {
-    throw new TypeError('Expected a scoped observation of the same feature and build')
-  }
-  return Object.freeze({scope: copyScope(other.scope), support: observation.support, source: observation.source})
+// [LAW:no-ambient-temporal-coupling] An adapter may read live settings. All candidates see one sample.
+function sample(input: Subject) {
+  const {product, variant = 'upstream', version, scope} = input
+  const filters = new Map(conditions.map(key => [key, input[key]] as const))
+  return {product, variant, version, scope: scope && copyScope(scope), filters}
 }
 
-export function catalogue(extension?: Extension, withdrawn: readonly string[] = []) {
+function measured(input: Subject, subject: ReturnType<typeof sample>, feature: Feature, observation: Measurement) {
+  const {subject: point, support, source} = observation
+  const other = input === point ? subject : sample(point)
+  if (!subject.scope || !other.scope || !sameScope(subject.scope, other.scope) ||
+    observation.feature !== feature || subject.product !== other.product ||
+    subject.variant !== other.variant || subject.version !== other.version ||
+    !conditions.every(k => subject.filters.get(k) === other.filters.get(k)) ||
+    !source?.trim() || !['supported', 'unsupported', 'conflict', 'unknown'].includes(support)) {
+    throw new TypeError('Expected a scoped observation of the same feature and build')
+  }
+  return Object.freeze({scope: other.scope, support, source})
+}
+
+export type Withdrawal = string | Readonly<{rule: string}>
+
+export function catalogue(extension?: Extension, withdrawn: readonly Withdrawal[] = []) {
   const additions = extension ? extensions(extension) : []
   const rules: ReturnType<typeof compile>[] = []
   const builtins = published().map(rule => compile(rule))
@@ -76,24 +87,41 @@ export function catalogue(extension?: Extension, withdrawn: readonly string[] = 
     }
     rules.push(rule)
   }
-  const active = rules.filter(rule => !withdrawn.includes(rule.citation.finding))
+  // [LAW:parse-dont-validate] Resolve selectors once. Preserve the original register for audit.
+  const excluded = new Set<string>()
+  if (!Array.isArray(withdrawn)) throw new TypeError('Expected an array of withdrawals')
+  for (let i = 0; i < withdrawn.length; i++) {
+    const selector: Withdrawal = withdrawn[i]
+    if (typeof selector === 'string') {
+      const group = rules.filter(rule => rule.citation.finding === selector)
+      if (!group.length) throw new TypeError('Unknown finding for withdrawal')
+      for (const rule of group) excluded.add(rule.id)
+    } else {
+      const id = selector?.rule
+      if (!rules.some(rule => rule.id === id)) throw new TypeError('Unknown rule for withdrawal')
+      excluded.add(id)
+    }
+  }
   return Object.freeze({
     rulesFor(finding: string) {
       return Object.freeze(rules.filter(r => r.citation.finding === finding))
     },
-    lookup(subject: Subject, feature: Feature, observation?: Measurement) {
-      const measurement = observation && measured(subject, feature, observation)
+    lookup(input: Subject, feature: Feature, observation?: Measurement) {
+      const subject = sample(input)
+      const measurement = observation && measured(input, subject, feature, observation)
       const direct = measurement?.support ?? 'unknown'
       const version = parseVersion(subject.product, subject.version)
-      const matches = active.filter(rule => rule.product === subject.product && rule.version === version.exact &&
-        (subject.variant ?? 'upstream') === 'upstream' && rule.feature === feature &&
-        conditions.every(key => rule.conditions[key] === undefined || rule.conditions[key] === subject[key]))
+      const applicable = rules.filter(rule => rule.product === subject.product && rule.version === version.exact &&
+        subject.variant === 'upstream' && rule.feature === feature &&
+        conditions.every(key => rule.conditions[key] === undefined || rule.conditions[key] === subject.filters.get(key)))
+      const matches = applicable.filter(rule => !excluded.has(rule.id))
+      const withdrawn = references(applicable.filter(rule => excluded.has(rule.id)))
       const inferred = supportOf(matches.some(r => r.supported), matches.some(r => !r.supported))
       // [LAW:one-source-of-truth] A measurement governs its own claim. Keep the losing inference visible.
       return Object.freeze({feature, version, inferred, direct, measurement,
         support: direct === 'unknown' ? inferred : direct,
         disagreement: direct !== 'unknown' && inferred !== 'unknown' && direct !== inferred,
-        matches: Object.freeze(matches)})
+        withdrawn, matches: Object.freeze(matches)})
     }
   })
 }

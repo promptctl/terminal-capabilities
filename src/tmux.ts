@@ -49,8 +49,10 @@ type Rules = ReturnType<typeof catalogue>
 type Lookup = ReturnType<Rules['lookup']>
 
 // [LAW:one-source-of-truth] Keep both candidates. Another client may need the less preferred one.
-function candidate(reason: string, match?: Lookup) {
-  return Object.freeze({reason, support: match?.support ?? 'unknown', rules: references(match?.matches ?? [])})
+function candidate(reason: string, match?: Lookup, support = match?.support ?? 'unknown') {
+  const withdrawn = match?.withdrawn ?? references([])
+  return Object.freeze({reason: withdrawn.length && !match?.matches.length ? 'rule.withdrawn' : reason,
+    support, rules: references(match?.matches ?? []), withdrawn})
 }
 
 export function tmuxLink(client: TmuxClient, rules = catalogue()) {
@@ -68,7 +70,7 @@ export function tmuxLink(client: TmuxClient, rules = catalogue()) {
     const match = rules.lookup({...subject, profile, featureActive,
       ...(request !== undefined && {request}),
       ...(setting && setting !== 'all' && {setting})}, 'native.delivery')
-    if (!match.matches.length && !featureActive && request === 'hyperlinks') return candidate('features.unconfirmed')
+    if (!match.matches.length && !featureActive && request === 'hyperlinks') return candidate('features.unconfirmed', match)
     return candidate(match.matches.length ? 'features.measured' : 'native.unmeasured', match)
   }
 
@@ -77,7 +79,7 @@ export function tmuxLink(client: TmuxClient, rules = catalogue()) {
     const match = rules.lookup({...subject, profile: 'M07.2', setting}, 'passthrough.delivery')
     // [LAW:domain-language] 3.2a has no option. Only its measured implicit forwarding is usable.
     if (setting !== 'unsupported' && tmuxGate(setting, visible ?? 'unknown') !== 'open' && match.support === 'supported') {
-      return candidate('gate.off')
+      return candidate('gate.off', match, 'unknown')
     }
     return candidate(match.matches.length ? 'gate.' + setting : 'wrapped.unmeasured', match)
   }

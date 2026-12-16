@@ -25,7 +25,7 @@ async function load(guarded) {
         }
       }
     }
-    const {tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
+    const {catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
       keyEventStrategy, planMouse, selectWriter, selectInput} = await import('/index.js')
@@ -33,6 +33,12 @@ async function load(guarded) {
     display.inject({kind: 'version', identity: 'VTE(7600)'}, {responder: 0})
     if (display.snapshot().check('hyperlink').action.text !== 'include-url') throw Error('Display identity')
     display.close()
+    const corrected = catalogue(undefined, [{rule: 'vte/0.76.0/osc8.parser'}])
+    const audit = createSession({output: {kind: 'browser'}}, undefined, corrected)
+    audit.inject({kind: 'version', identity: 'VTE(7600)'}, {responder: 0})
+    if (audit.snapshot().explain('hyperlink').parser.disposition !== 'withdrawn' ||
+        audit.snapshot().check('hyperlink').action.text !== 'plain-url') throw Error('Withdrawn parser')
+    audit.close()
     if (tmuxLink({version: 'tmux 3.8a'}).route !== 'unknown') throw Error('Missing tmux facts')
     if (selectInput([]).line.kind !== 'decline') throw Error('Unowned input')
     const destination = selectWriter([{output: {kind: 'browser'}}])

@@ -1,0 +1,19 @@
+{
+  "question": "Q29.1",
+  "method": "M29.1",
+  "utc": "2026-12-16T19:25:46.486150+00:00",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "url": "https://raw.githubusercontent.com/tmux/tmux/9ae69c3795ab5ef6b4d760f6398cd9281151f632/tty-features.c",
+  "recorder": "8b13ffd0eb0eb038690d9eccb1594d855d0d8a96f7a04c9f41258b0ffe774efb",
+  "blob": "9bd0d843deb0f9c90e2a8ebe4eb5aedaec1da3ab",
+  "sha256": "ca17cfc59f2dadc63d7e18be4b8ec28543b403f741b8cddd282d5d287e760c61",
+  "first": 98,
+  "lines": [
+    "#if defined (__OpenBSD__) || (defined(NCURSES_VERSION_MAJOR) && \\",
+    "\t(NCURSES_VERSION_MAJOR > 5 || \\",
+    "\t(NCURSES_VERSION_MAJOR == 5 && NCURSES_VERSION_MINOR > 8)))",
+    "\t\"*:Hls=\\\\E]8;%?%p1%l%tid=%p1%s%;;%p2%s\\\\E\\\\\\\\\",",
+    "#endif"
+  ]
+}

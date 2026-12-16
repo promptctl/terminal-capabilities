@@ -87,6 +87,7 @@ INDEX = {
     "F85": (["Q28.1"], ["E84"], "Fallback corrections · preserve the reason and the original report"),
     "F86": (["Q07.1"], ["E85", "E85b", "E85c", "E85d", "E85e", "E85f"], "Link identity · bind the actual display before inferring parsing"),
     "F87": (["Q02.1"], ["E86", "E86b", "E87", "E87b", "E87c"], "tmux · check native and wrapped labels per client"),
+    "F88": (["Q29.1"], ["E88", "E88b", "E89", "E89b", "E90"], "Correction · replay one hyperlink rule and trace its withdrawal"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}

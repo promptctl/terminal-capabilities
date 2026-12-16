@@ -11,7 +11,7 @@ export type {Capture, Environment, Observation, Operation, Reason, Reasons, Scop
 export {parseVersion} from './versions.js'
 export type {Build, Product} from './versions.js'
 export {catalogue} from './catalogue.js'
-export type {Subject, Measurement, Extension} from './catalogue.js'
+export type {Subject, Measurement, Extension, Withdrawal} from './catalogue.js'
 export type {Rule, Feature, Citation, Conditions} from './facts.js'
 export {check, snapshot} from './snapshot.js'
 export type {LinkAdvice} from './links.js'
