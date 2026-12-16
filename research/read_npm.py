@@ -52,6 +52,7 @@ def require(ok, why):
 
 
 def read_sink(sink, kind, deadline, prefix_bytes):
+    require(all(type(sink[key]) is int for key in ("bytes", "replacements", "end_ns")), "Expected integer counters")
     expected = [80, 24] if kind == "pty" else None
     require(sink["kind"] == kind and sink["grid"] == expected, "Wrong descriptor")
     payload = sink["utf8"]

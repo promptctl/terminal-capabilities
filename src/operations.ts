@@ -3,6 +3,12 @@ export const attributes = ['bold', 'faint', 'italic', 'inverse', 'strike', 'over
   'underline.single', 'underline.double', 'underline.curly', 'underline.dotted', 'underline.dashed',
   'underline.colour', 'underline.colour.reset', 'underline.reset'] as const
 export type Attribute = typeof attributes[number]
+// [LAW:domain-language] A visible span needs text delivery. Its independent cleanup sequences do not.
+export function carriesText(operation: ReturnType<typeof operations>[number]) {
+  return operation === 'text' || operation === 'glyph' || operation === 'hyperlink' ||
+    attributes.some(op => op === operation && !op.endsWith('.reset'))
+}
+
 export const palette = ['palette.query', 'palette.set', 'palette.reset', 'palette.push', 'palette.pop'] as const
 export const screen = ['cursor.absolute', 'cursor.relative', 'cursor.hide', 'cursor.save',
   'erase.line', 'erase.display', 'margins.set', 'scroll.up', 'scroll.down', 'wrap.disable', 'screen.alternate'] as const

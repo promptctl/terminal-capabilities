@@ -68,7 +68,7 @@ test('a broadcast cannot send rejected text directly or through a wrapper', () =
   const layer = {kind: 'layer', handles: {}, forward}
   for (const hops of [[], [layer]]) {
     const input = snapshot({...terminal, path: {end: 'display', hops}, scope, observations: [refusal]}).input
-    for (const operation of ['text', 'hyperlink', 'italic']) {
+    for (const operation of ['text', 'hyperlink', 'italic', 'glyph']) {
       const request = {operation, payload: Uint8Array.of(65), reply: 'none'}
       const client = {input, channel: 'unpaired', endpoint: 'supported'}
       const result = planAudience(request, [client], true)
@@ -105,4 +105,24 @@ test('only writer facts participate in selection', () => {
   assert.throws(() => selectWriter(pipe), /array/)
   assert.throws(() => selectWriter([{output: false}]), /descriptor/)
   assert.equal(selectWriter([{...terminal, get terminfo() { throw Error('unexpected lookup') }}]).action.index, 0)
+})
+
+test('a rejected span can still release the previous underline', () => {
+  const facts = {source: 'host', scope, when: 'before', kind: 'support'}
+  const view = snapshot({...terminal, scope, observations: [
+    {...facts, operation: 'text', value: false}, {...facts, operation: 'underline.reset', value: true}]})
+  assert.equal(view.check('underline.reset').action.kind, 'use')
+  const clear = {operation: 'underline.reset', payload: Buffer.from('\x1b[24m'), reply: 'none'}
+  assert.equal(planAudience(clear, [{input: view.input, channel: 'unpaired', endpoint: 'supported'}], true).action, 'native')
+})
+
+test('writer facts use the captured subject and indexed path', () => {
+  let reads = 0
+  const observed = {scope, source: 'host', kind: 'support', when: 'before', value: false,
+    get operation() { return ++reads === 1 ? 'text' : 'glyph' }}
+  const env = {get FORCE_COLOR() { throw Error('Unexpected colour convention') }}
+  assert.equal(selectWriter([{...terminal, env, scope, observations: [observed]}]).action.kind, 'decline')
+  const hops = [{kind: 'layer', handles: {text: 'blocked'}}]
+  hops[Symbol.iterator] = function* () {}
+  assert.equal(selectWriter([{...terminal, path: {end: 'display', hops}}]).action.kind, 'decline')
 })

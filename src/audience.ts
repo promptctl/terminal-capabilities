@@ -1,6 +1,6 @@
 import type {Capture, Operation, Support} from './evidence.js'
 import {textDecision} from './decision.js'
-import {attributes} from './operations.js'
+import {carriesText} from './operations.js'
 import {tracePath, type Forwarder} from './routes.js'
 
 export type Client = Readonly<{
@@ -86,7 +86,7 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
   const shape = measure(payload)
   const query = operation === 'cursor.query' || reply === 'required'
   // [LAW:single-enforcer] Neither a wrapper nor a native route overrides a refusal of visible text.
-  const needsText = operation === 'text' || operation === 'hyperlink' || attributes.some(op => op === operation)
+  const needsText = carriesText(operation)
   const routes = clients.map(({input, endpoint, channel}, index) => {
     const decision = needsText ? textDecision(input) : undefined
     const native = operation === 'text' ? decision!.delivery : tracePath(input, operation)

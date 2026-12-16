@@ -1,6 +1,6 @@
 import {context, display, type textDecision} from './decision.js'
 import {reason, type Capture, type Reasons} from './evidence.js'
-import type {Attribute} from './operations.js'
+import {carriesText, type Attribute} from './operations.js'
 
 const fancyUnderlines: readonly Attribute[] = [
   'underline.double', 'underline.curly', 'underline.dotted', 'underline.dashed'
@@ -23,7 +23,7 @@ export function attributeDecision<K extends Attribute>(input: Capture, operation
   const {facts, delivery, usable, reasons} = assessment(input, operation)
   const cause = reasons[0].rule
 
-  const action = text.action.kind === 'reroute'
+  const action = carriesText(operation) && text.action.kind === 'reroute'
     ? Object.freeze({kind: 'fallback', text: 'reroute', cause: text.action.cause} as const)
     : usable
     ? Object.freeze({kind: 'use', encoding: operation} as const)

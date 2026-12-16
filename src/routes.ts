@@ -68,7 +68,7 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
     }
     throw new TypeError('Invalid hop')
   }
-  return Object.freeze({hops: Object.freeze(Array.from(path.hops, copy)), end: path.end})
+  return Object.freeze({hops: Object.freeze(Array.from({length: path.hops.length}, (_, i) => copy(path.hops[i]!))), end: path.end})
 }
 
 // [LAW:one-source-of-truth] These are the F02/F03 first-frame effects, independent of intent.

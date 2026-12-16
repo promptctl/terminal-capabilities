@@ -7,12 +7,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from read_npm import read_sink
-
-
-def require(condition, field):
-    if not condition:
-        raise ValueError(field)
+from read_npm import read_sink, require
 
 
 # [LAW:parse-dont-validate] A JSON boolean cannot address the caller's array by integer index.
