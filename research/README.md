@@ -279,3 +279,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [Display identity](implementation/D2.1.md) joins two executable observations to the source and cell comparisons and two actual XTVERSION replies to independent widget controls.
 
 [tmux client delivery](implementation/D2.2.md) compares direct repaint and DCS passthrough at two positions on the same client and checks the installed caller separately.
+
+[Replay one rule or audit the full catalogue](implementation/D2.3.md) with Python. Try `python3 -IB research/implementation/claims.py tmux/3.8a/native.delivery/on/true` for the installed switch from native delivery to wrapping.
