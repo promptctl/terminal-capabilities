@@ -94,8 +94,9 @@ function describeParser(parser: Parser, input: Capture, facts: ReturnType<typeof
   return Object.freeze({
     product: version.product, version: version.exact ?? 'unknown',
     source: parser.source, ...(parser.at !== undefined && {at: parser.at}),
-    variant: input.build?.variant ?? (parser.source === 'environment-hint' ? 'environment-hint' : 'upstream'), inferred, rules: references(matches),
-    disposition: inferred === 'unknown' ? 'no-match' : facts.support === 'unknown' ? 'applied'
+    variant: input.build?.variant ?? (parser.source === 'environment-hint' ? 'environment-hint' : 'upstream'), inferred,
+    rules: references(matches), withdrawn: parser.withdrawn,
+    disposition: inferred === 'unknown' ? parser.withdrawn.length ? 'withdrawn' : 'no-match' : facts.support === 'unknown' ? 'applied'
       : facts.support === inferred ? 'corroborated' : 'superseded'
   })
 }

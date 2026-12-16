@@ -77,6 +77,21 @@ With a protected report, omit an unknown identity and the selector looks for ano
 
 Register caller findings separately from rules with `catalogue({findings, rules})`. Each rule references a registered finding. The caller vouches for the cited evidence. Inspect `rulesFor('F33')` before excluding a finding with `catalogue(undefined, ['F33'])`. A direct assessment supplied as the third lookup argument includes the same subject, scope, feature, source and observed support. A definite or conflicting direct answer takes precedence. An unknown observation leaves the inference available. Both remain visible.
 
+To set aside a single result, use the rule ID from a published reference. For example, to check how a proposed correction would affect one display:
+
+```js
+import {catalogue, createSession} from 'terminal-capabilities'
+
+const rules = catalogue(undefined, [{rule: 'alacritty/0.11.0/osc8.parser'}])
+const session = createSession({output: {kind: 'tty'}}, undefined, rules)
+session.declare({kind: 'version', identity: 'alacritty 0.11.0 (8dbaa0b)'}, {responder: 0})
+const report = session.snapshot().explain('hyperlink')
+console.log(report.advice.action.text, report.parser.withdrawn) // plain-url and the excluded reference
+session.close()
+```
+
+An unknown rule ID throws. The original catalogue, earlier snapshots and `rulesFor('F07')` retain the published interpretation. Only matching exclusions appear in `lookup().withdrawn`, the parser report and the native or wrapped candidate from `tmuxLink(client, rules)`. Supply the same catalogue to `planAudience(request, clients, complete, rules)` and use endpoint support from the corrected sessions. [Replay a rule offline](research/implementation/D2.3.md) from a source checkout.
+
 ## Identify the display before sending a link
 
 ```js

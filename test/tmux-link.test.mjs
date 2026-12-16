@@ -154,3 +154,16 @@ test('a broadcast uses the attributed endpoint even when passive hints disagree'
   const client = {input: view.input, endpoint: view.check(link).support, channel: 'paired'}
   assert.equal(planAudience(request, [client], true).action, 'wrapped')
 })
+
+test('M29.1 • losing a native route preserves the wrapper and the earlier route', () => {
+  const client = measured[3]
+  const prior = tmuxLink(client)
+  const rules = catalogue(undefined, [{rule: prior.native.rules[0].id}])
+  const current = tmuxLink(client, rules)
+  assert.equal(current.route, 'wrapped')
+  assert.equal(current.native.reason, 'rule.withdrawn')
+  assert.deepEqual(current.native.withdrawn, prior.native.rules)
+  assert.deepEqual(current.wrapped, prior.wrapped)
+  assert.deepEqual(tmuxLink(measured[2], rules), tmuxLink(measured[2]))
+  assert.deepEqual(tmuxLink(client), prior)
+})

@@ -125,3 +125,40 @@ test('reject ambiguous extensions and trace withdrawal without rewriting the mea
     assert.equal(builds(entry.citation.evidence).method, entry.citation.method)
   }
 })
+
+test('M29.1 • every point can be withdrawn independently without erasing the original reading', () => {
+  const published = ['F07', 'F33', 'F86', 'F87'].flatMap(facts.rulesFor)
+  for (const point of published) {
+    const selector = {rule: point.id}
+    const updated = catalogue(undefined, [selector])
+    selector.rule = 'changed'
+    assert.deepEqual(updated.rulesFor(point.citation.finding), facts.rulesFor(point.citation.finding))
+    for (const candidate of published) {
+      const subject = {...candidate, ...candidate.conditions, scope}
+      const actual = updated.lookup(subject, candidate.feature)
+      const original = facts.lookup(subject, candidate.feature)
+      if (candidate !== point) {
+        assert.deepEqual(actual, original)
+        continue
+      }
+      assert.equal(original.support, verdict(candidate.supported))
+      assert.equal(actual.support, 'unknown')
+      assert.deepEqual(actual.withdrawn, [{origin: 'published', id: point.id, citation: point.citation}])
+      assert.throws(() => { actual.withdrawn[0].id = 'changed' }, TypeError)
+      const direct = updated.lookup(subject, candidate.feature,
+        {subject, feature: candidate.feature, source: 'direct', support: 'supported'})
+      assert.equal(direct.support, 'supported')
+      assert.deepEqual(direct.withdrawn, actual.withdrawn)
+    }
+  }
+})
+
+test('M29.1 • caller IDs remain private and a corroborating rule still counts', () => {
+  const extension = {findings: [citation], rules: [rule, {...rule, id: 'other'}]}
+  const corrected = catalogue(extension, ['F07', {rule: rule.id}])
+  const result = corrected.lookup(rule, rule.feature)
+  assert.deepEqual(result.withdrawn, [{origin: 'caller', index: 0}])
+  assert.equal(result.support, 'supported')
+  assert.equal(result.matches[0].id, 'other')
+  assert.throws(() => catalogue(extension, [{rule: 'missing'}]), /Unknown rule/)
+})

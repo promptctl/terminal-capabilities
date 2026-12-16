@@ -19,6 +19,11 @@ if (parser.inferred !== 'supported' || parser.matches[0]?.citation.finding !== '
   throw new Error('Expected a sourced parser claim')
 }
 
+const correction = catalogue(undefined, [{rule: parser.matches[0].id}])
+const correctedParser = correction.lookup({product: 'alacritty', version: '0.11.0'}, 'osc8.parser')
+if (correctedParser.support !== 'unknown' || correctedParser.withdrawn[0]?.origin !== 'published' ||
+    correctedParser.withdrawn[0].id !== parser.matches[0].id) throw Error('Targeted withdrawal')
+
 import {check, snapshot} from 'terminal-capabilities'
 const provided = snapshot({output: {isTTY: true}, terminfo: {origin: 'ssh', term: 'study',
   status: 'found', values: {colors: 8, Sync: {status: 'unavailable'}}, corrections: {colors: 256}}})

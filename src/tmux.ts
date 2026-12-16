@@ -50,7 +50,9 @@ type Lookup = ReturnType<Rules['lookup']>
 
 // [LAW:one-source-of-truth] Keep both candidates. Another client may need the less preferred one.
 function candidate(reason: string, match?: Lookup) {
-  return Object.freeze({reason, support: match?.support ?? 'unknown', rules: references(match?.matches ?? [])})
+  const withdrawn = match?.withdrawn ?? references([])
+  return Object.freeze({reason: withdrawn.length && !match?.matches.length ? 'rule.withdrawn' : reason,
+    support: match?.support ?? 'unknown', rules: references(match?.matches ?? []), withdrawn})
 }
 
 export function tmuxLink(client: TmuxClient, rules = catalogue()) {
@@ -68,7 +70,7 @@ export function tmuxLink(client: TmuxClient, rules = catalogue()) {
     const match = rules.lookup({...subject, profile, featureActive,
       ...(request !== undefined && {request}),
       ...(setting && setting !== 'all' && {setting})}, 'native.delivery')
-    if (!match.matches.length && !featureActive && request === 'hyperlinks') return candidate('features.unconfirmed')
+    if (!match.matches.length && !featureActive && request === 'hyperlinks') return candidate('features.unconfirmed', match)
     return candidate(match.matches.length ? 'features.measured' : 'native.unmeasured', match)
   }
 

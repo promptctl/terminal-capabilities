@@ -63,7 +63,9 @@ function measured(subject: Subject, feature: Feature, observation: Measurement) 
   return Object.freeze({scope: copyScope(other.scope), support: observation.support, source: observation.source})
 }
 
-export function catalogue(extension?: Extension, withdrawn: readonly string[] = []) {
+export type Withdrawal = string | Readonly<{rule: string}>
+
+export function catalogue(extension?: Extension, withdrawn: readonly Withdrawal[] = []) {
   const additions = extension ? extensions(extension) : []
   const rules: ReturnType<typeof compile>[] = []
   const builtins = published().map(rule => compile(rule))
@@ -76,7 +78,17 @@ export function catalogue(extension?: Extension, withdrawn: readonly string[] = 
     }
     rules.push(rule)
   }
-  const active = rules.filter(rule => !withdrawn.includes(rule.citation.finding))
+  // [LAW:parse-dont-validate] Resolve selectors once. Preserve the original register for audit.
+  const excluded = new Set<string>()
+  for (const selector of withdrawn) {
+    if (typeof selector === 'string') {
+      for (const rule of rules) if (rule.citation.finding === selector) excluded.add(rule.id)
+    } else {
+      const id = selector?.rule
+      if (!rules.some(rule => rule.id === id)) throw new TypeError('Unknown rule for withdrawal')
+      excluded.add(id)
+    }
+  }
   return Object.freeze({
     rulesFor(finding: string) {
       return Object.freeze(rules.filter(r => r.citation.finding === finding))
@@ -85,15 +97,17 @@ export function catalogue(extension?: Extension, withdrawn: readonly string[] = 
       const measurement = observation && measured(subject, feature, observation)
       const direct = measurement?.support ?? 'unknown'
       const version = parseVersion(subject.product, subject.version)
-      const matches = active.filter(rule => rule.product === subject.product && rule.version === version.exact &&
+      const applicable = rules.filter(rule => rule.product === subject.product && rule.version === version.exact &&
         (subject.variant ?? 'upstream') === 'upstream' && rule.feature === feature &&
         conditions.every(key => rule.conditions[key] === undefined || rule.conditions[key] === subject[key]))
+      const matches = applicable.filter(rule => !excluded.has(rule.id))
+      const withdrawn = references(applicable.filter(rule => excluded.has(rule.id)))
       const inferred = supportOf(matches.some(r => r.supported), matches.some(r => !r.supported))
       // [LAW:one-source-of-truth] A measurement governs its own claim. Keep the losing inference visible.
       return Object.freeze({feature, version, inferred, direct, measurement,
         support: direct === 'unknown' ? inferred : direct,
         disagreement: direct !== 'unknown' && inferred !== 'unknown' && direct !== inferred,
-        matches: Object.freeze(matches)})
+        withdrawn, matches: Object.freeze(matches)})
     }
   })
 }
