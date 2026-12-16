@@ -37,7 +37,7 @@ class TmuxComparison(unittest.TestCase):
         self.assertEqual(list(grid(data))[2]['native'], 'different')
 
     def test_failed_adjacent_control_readback_and_position(self):
-        for i, old, new in [(0, b'[there]', b'Xthere]'), (0, b'READY', b'[thereREADY'),
+        for i, old, new in [(0, b'[there]', b'Xthere]'), (0, b'[there]', b'[\x1b[1;1Hthere]'), (0, b'READY', b'[thereREADY'),
                             (1, b'\x1b[3;1H[', b'\x1b[1;1H[')]:
             data = live()
             observed = data['rows'][i]['observed']

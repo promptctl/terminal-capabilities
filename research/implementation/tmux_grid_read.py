@@ -19,21 +19,26 @@ TOKEN = re.compile(rb'\x1b\]8;([^;\x1b]*);([^\x1b]*)\x1b\\|\x1b\[(\d+);1H|'
 
 def spans(raw):
     '''Derive OSC scope, independently of the widget and the expected label boundaries.'''
-    line, offset, target = 0, 0, None
+    line, column, offset, target = 0, 0, 0, None
     text, links, ids = {}, {}, []
     while offset < len(raw):
         match = TOKEN.match(raw, offset)
         require(match is not None, 'unexpected operation')
         params, uri, position, char = match.groups()
         if position is not None:
-            line = int(position)-1
+            line, column = int(position)-1, 0
         elif uri is not None:
             target = uri.decode() if uri else None
             if target:
                 ids.extend(token[3:] for token in params.decode().split(':') if token.startswith('id='))
         elif char:
+            # [LAW:verifiable-goals] The comparison relies on separate rows. Reject overwriting a control.
+            require(column == len(text.get(line, b'')), 'overwritten label')
             text[line] = text.get(line, b'')+char
+            column += 1
             links.setdefault(line, []).append(target)
+        elif match.group() == b'\x1b[1;24r':
+            line, column = 0, 0
         offset = match.end()
     require(text.pop(4, None) == b'READY' and text.pop(6, None) == b'FINISH', 'plain controls')
     require(set(text) <= {0, 2} and all(label in (b'[there]END', b'[]END') for label in text.values()),
