@@ -1,0 +1,2419 @@
+{
+  "question": "Q28.1",
+  "method": "M28.4",
+  "utc": "2026-12-16T17:43:55.269988+00:00",
+  "package": "0.18.0",
+  "sha256": "f08a13775c3e3d86747ea920b51515dc66b033c767d61e19794f932ea69728ee",
+  "node": "v26.15.0",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "recorder": "b3929df94ae1a3369f8b0e9cbf68c247dcac420965997b3dc31f6ea5c1e1fea9",
+  "caller": "7990f3789913ab56271884b3472373a44e84303711bbc8e6d9948b3902f7ce9e",
+  "controls": {
+    "E80": "ef01d63e6713d0dc1d8bfb102ddbb0b43357e03750315b7daf75d06fe4717ae1",
+    "E81": "a7d65c6e083a75ebfc24a7abec6f15172ff6047ff4ef85f8ed41d425baac136d"
+  },
+  "rows": [
+    {
+      "request": {
+        "target": {
+          "output": {
+            "kind": "tty"
+          },
+          "path": "direct",
+          "scope": {
+            "target": "private-writer",
+            "recipient": "private-display",
+            "generation": 1
+          },
+          "observations": [
+            {
+              "operation": "hyperlink",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "underline.single",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "underline.colour",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "glyph",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "underline.single",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 0
+              }
+            },
+            {
+              "operation": "underline.single",
+              "kind": "effect",
+              "value": "succeeded",
+              "when": "after",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            }
+          ],
+          "env": {
+            "COLORTERM": "truecolor"
+          },
+          "build": {
+            "product": "alacritty",
+            "version": "0.11.0"
+          }
+        },
+        "op": "underline.curly",
+        "index": 1,
+        "challenges": {
+          "unrelated": 3,
+          "stale": 4,
+          "witnessed": 5
+        },
+        "skip": [
+          {
+            "operation": "hyperlink",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "underline.single",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "underline.colour",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "glyph",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "underline.single",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 0
+            }
+          },
+          {
+            "operation": "underline.single",
+            "kind": "effect",
+            "value": "succeeded",
+            "when": "after",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "underline.curly",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ]
+      },
+      "result": {
+        "before": {
+          "report": {
+            "scope": {
+              "target": "local-1",
+              "recipient": "local-2",
+              "generation": 1
+            },
+            "output": {
+              "kind": "tty"
+            },
+            "role": "human",
+            "overlap": "unknown",
+            "path": "direct",
+            "formatter": "preserve",
+            "evidence": [
+              {
+                "index": 0,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "hyperlink",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 1,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "underline.single",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "applicable"
+              },
+              {
+                "index": 2,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "underline.colour",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 3,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "glyph",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 4,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 0
+                },
+                "operation": "underline.single",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-generation"
+              },
+              {
+                "index": 5,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "underline.single",
+                "source": "host",
+                "kind": "effect",
+                "when": "after",
+                "value": "succeeded",
+                "disposition": "post-action"
+              }
+            ],
+            "before": [
+              1
+            ],
+            "after": [
+              5
+            ],
+            "discarded": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "related": [
+              {
+                "operation": "text",
+                "support": "unknown",
+                "before": [],
+                "after": [],
+                "reasons": [
+                  {
+                    "rule": "support.missing",
+                    "evidence": []
+                  }
+                ],
+                "usable": true
+              },
+              {
+                "operation": "underline.single",
+                "support": "supported",
+                "before": [
+                  1
+                ],
+                "after": [
+                  5
+                ],
+                "reasons": [
+                  {
+                    "rule": "support.present",
+                    "evidence": [
+                      1
+                    ]
+                  }
+                ],
+                "usable": true
+              }
+            ],
+            "observedSupport": "unknown",
+            "corrections": [],
+            "delivery": {
+              "operation": "underline.curly",
+              "outcome": "delivered",
+              "at": 0,
+              "steps": [
+                {
+                  "at": 0,
+                  "kind": "native",
+                  "source": "endpoint"
+                }
+              ],
+              "alternatives": [
+                {
+                  "operation": "underline.single",
+                  "outcome": "delivered",
+                  "at": 0,
+                  "steps": [
+                    {
+                      "at": 0,
+                      "kind": "native",
+                      "source": "endpoint"
+                    }
+                  ]
+                },
+                {
+                  "operation": "text",
+                  "outcome": "delivered",
+                  "at": 0,
+                  "steps": [
+                    {
+                      "at": 0,
+                      "kind": "native",
+                      "source": "endpoint"
+                    }
+                  ]
+                }
+              ]
+            },
+            "advice": {
+              "operation": "underline.curly",
+              "support": "unknown",
+              "reasons": [
+                {
+                  "rule": "support.missing",
+                  "evidence": []
+                }
+              ],
+              "action": {
+                "kind": "fallback",
+                "text": "underline.single",
+                "cause": "support.missing"
+              }
+            },
+            "original": {
+              "operation": "underline.curly",
+              "support": "unknown",
+              "reasons": [
+                {
+                  "rule": "support.missing",
+                  "evidence": []
+                }
+              ],
+              "action": {
+                "kind": "fallback",
+                "text": "underline.single",
+                "cause": "support.missing"
+              }
+            }
+          },
+          "direct": {
+            "operation": "underline.single",
+            "support": "supported",
+            "reasons": [
+              {
+                "rule": "support.present",
+                "evidence": [
+                  1
+                ]
+              }
+            ],
+            "action": {
+              "kind": "use",
+              "encoding": "underline.single"
+            }
+          },
+          "same": true
+        },
+        "after": {
+          "report": {
+            "scope": {
+              "target": "local-1",
+              "recipient": "local-2",
+              "generation": 1
+            },
+            "output": {
+              "kind": "tty"
+            },
+            "role": "human",
+            "overlap": "unknown",
+            "path": "direct",
+            "formatter": "preserve",
+            "evidence": [
+              {
+                "index": 0,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "hyperlink",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 1,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "underline.single",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": false,
+                "disposition": "applicable"
+              },
+              {
+                "index": 2,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "underline.colour",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 3,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "glyph",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 4,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 0
+                },
+                "operation": "underline.single",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-generation"
+              },
+              {
+                "index": 5,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "underline.single",
+                "source": "host",
+                "kind": "effect",
+                "when": "after",
+                "value": "succeeded",
+                "disposition": "post-action"
+              }
+            ],
+            "before": [
+              1
+            ],
+            "after": [
+              5
+            ],
+            "discarded": [
+              0,
+              2,
+              3,
+              4
+            ],
+            "related": [
+              {
+                "operation": "text",
+                "support": "unknown",
+                "before": [],
+                "after": [],
+                "reasons": [
+                  {
+                    "rule": "support.missing",
+                    "evidence": []
+                  }
+                ],
+                "usable": true
+              },
+              {
+                "operation": "underline.single",
+                "support": "unsupported",
+                "before": [
+                  1
+                ],
+                "after": [
+                  5
+                ],
+                "reasons": [
+                  {
+                    "rule": "support.absent",
+                    "evidence": [
+                      1
+                    ]
+                  }
+                ],
+                "usable": false
+              }
+            ],
+            "observedSupport": "unknown",
+            "corrections": [
+              {
+                "previous": {
+                  "index": 1,
+                  "scope": {
+                    "target": "local-1",
+                    "recipient": "local-2",
+                    "generation": 1
+                  },
+                  "operation": "underline.single",
+                  "source": "host",
+                  "kind": "support",
+                  "when": "before",
+                  "value": true,
+                  "disposition": "applicable"
+                },
+                "replacement": {
+                  "index": 1,
+                  "scope": {
+                    "target": "local-1",
+                    "recipient": "local-2",
+                    "generation": 1
+                  },
+                  "operation": "underline.single",
+                  "source": "host",
+                  "kind": "support",
+                  "when": "before",
+                  "value": false,
+                  "disposition": "applicable"
+                }
+              }
+            ],
+            "delivery": {
+              "operation": "underline.curly",
+              "outcome": "delivered",
+              "at": 0,
+              "steps": [
+                {
+                  "at": 0,
+                  "kind": "native",
+                  "source": "endpoint"
+                }
+              ],
+              "alternatives": [
+                {
+                  "operation": "underline.single",
+                  "outcome": "delivered",
+                  "at": 0,
+                  "steps": [
+                    {
+                      "at": 0,
+                      "kind": "native",
+                      "source": "endpoint"
+                    }
+                  ]
+                },
+                {
+                  "operation": "text",
+                  "outcome": "delivered",
+                  "at": 0,
+                  "steps": [
+                    {
+                      "at": 0,
+                      "kind": "native",
+                      "source": "endpoint"
+                    }
+                  ]
+                }
+              ]
+            },
+            "advice": {
+              "operation": "underline.curly",
+              "support": "unknown",
+              "reasons": [
+                {
+                  "rule": "support.missing",
+                  "evidence": []
+                }
+              ],
+              "action": {
+                "kind": "fallback",
+                "text": "plain",
+                "cause": "support.missing"
+              }
+            },
+            "original": {
+              "operation": "underline.curly",
+              "support": "unknown",
+              "reasons": [
+                {
+                  "rule": "support.missing",
+                  "evidence": []
+                }
+              ],
+              "action": {
+                "kind": "fallback",
+                "text": "underline.single",
+                "cause": "support.missing"
+              }
+            }
+          },
+          "direct": {
+            "operation": "underline.single",
+            "support": "unsupported",
+            "reasons": [
+              {
+                "rule": "support.absent",
+                "evidence": [
+                  1
+                ]
+              }
+            ],
+            "action": {
+              "kind": "fallback",
+              "text": "plain",
+              "cause": "support.absent"
+            }
+          },
+          "same": true
+        },
+        "refused": {
+          "unrelated": {
+            "index": 3,
+            "rejected": true
+          },
+          "stale": {
+            "index": 4,
+            "rejected": true
+          },
+          "witnessed": {
+            "index": 5,
+            "rejected": true
+          }
+        },
+        "stable": true,
+        "original": true,
+        "immutable": true,
+        "skipped": {
+          "report": {
+            "scope": {
+              "target": "local-1",
+              "recipient": "local-2",
+              "generation": 1
+            },
+            "output": {
+              "kind": "tty"
+            },
+            "role": "human",
+            "overlap": "unknown",
+            "path": "direct",
+            "formatter": "preserve",
+            "evidence": [
+              {
+                "index": 0,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "hyperlink",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 1,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "underline.single",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 2,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "underline.colour",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 3,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "glyph",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 4,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 0
+                },
+                "operation": "underline.single",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-generation"
+              },
+              {
+                "index": 5,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "underline.single",
+                "source": "host",
+                "kind": "effect",
+                "when": "after",
+                "value": "succeeded",
+                "disposition": "other-operation"
+              },
+              {
+                "index": 6,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "underline.curly",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "applicable"
+              }
+            ],
+            "before": [
+              6
+            ],
+            "after": [],
+            "discarded": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "related": [
+              {
+                "operation": "text",
+                "support": "unknown",
+                "before": [],
+                "after": [],
+                "reasons": [
+                  {
+                    "rule": "support.missing",
+                    "evidence": []
+                  }
+                ],
+                "usable": true
+              }
+            ],
+            "observedSupport": "supported",
+            "corrections": [],
+            "delivery": {
+              "operation": "underline.curly",
+              "outcome": "delivered",
+              "at": 0,
+              "steps": [
+                {
+                  "at": 0,
+                  "kind": "native",
+                  "source": "endpoint"
+                }
+              ],
+              "alternatives": [
+                {
+                  "operation": "underline.single",
+                  "outcome": "delivered",
+                  "at": 0,
+                  "steps": [
+                    {
+                      "at": 0,
+                      "kind": "native",
+                      "source": "endpoint"
+                    }
+                  ]
+                },
+                {
+                  "operation": "text",
+                  "outcome": "delivered",
+                  "at": 0,
+                  "steps": [
+                    {
+                      "at": 0,
+                      "kind": "native",
+                      "source": "endpoint"
+                    }
+                  ]
+                }
+              ]
+            },
+            "advice": {
+              "operation": "underline.curly",
+              "support": "supported",
+              "reasons": [
+                {
+                  "rule": "support.present",
+                  "evidence": [
+                    6
+                  ]
+                }
+              ],
+              "action": {
+                "kind": "use",
+                "encoding": "underline.curly"
+              }
+            },
+            "original": {
+              "operation": "underline.curly",
+              "support": "supported",
+              "reasons": [
+                {
+                  "rule": "support.present",
+                  "evidence": [
+                    6
+                  ]
+                }
+              ],
+              "action": {
+                "kind": "use",
+                "encoding": "underline.curly"
+              }
+            }
+          },
+          "refused": true
+        }
+      }
+    },
+    {
+      "request": {
+        "target": {
+          "output": {
+            "kind": "tty"
+          },
+          "path": "direct",
+          "scope": {
+            "target": "private-writer",
+            "recipient": "private-display",
+            "generation": 1
+          },
+          "observations": [
+            {
+              "operation": "text",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "glyph",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "text",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 0
+              }
+            },
+            {
+              "operation": "text",
+              "kind": "effect",
+              "value": "succeeded",
+              "when": "after",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            }
+          ]
+        },
+        "op": "hyperlink",
+        "index": 0,
+        "challenges": {
+          "unrelated": 1,
+          "stale": 2,
+          "witnessed": 3
+        }
+      },
+      "result": {
+        "before": {
+          "report": {
+            "scope": {
+              "target": "local-1",
+              "recipient": "local-2",
+              "generation": 1
+            },
+            "output": {
+              "kind": "tty"
+            },
+            "role": "human",
+            "overlap": "unknown",
+            "path": "direct",
+            "formatter": "preserve",
+            "evidence": [
+              {
+                "index": 0,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "text",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "applicable"
+              },
+              {
+                "index": 1,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "glyph",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 2,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 0
+                },
+                "operation": "text",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-generation"
+              },
+              {
+                "index": 3,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "text",
+                "source": "host",
+                "kind": "effect",
+                "when": "after",
+                "value": "succeeded",
+                "disposition": "post-action"
+              }
+            ],
+            "before": [
+              0
+            ],
+            "after": [
+              3
+            ],
+            "discarded": [
+              1,
+              2
+            ],
+            "related": [
+              {
+                "operation": "text",
+                "support": "supported",
+                "before": [
+                  0
+                ],
+                "after": [
+                  3
+                ],
+                "reasons": [
+                  {
+                    "rule": "support.present",
+                    "evidence": [
+                      0
+                    ]
+                  }
+                ],
+                "usable": true
+              }
+            ],
+            "observedSupport": "unknown",
+            "corrections": [],
+            "delivery": {
+              "operation": "hyperlink",
+              "outcome": "delivered",
+              "at": 0,
+              "steps": [
+                {
+                  "at": 0,
+                  "kind": "native",
+                  "source": "endpoint"
+                }
+              ],
+              "alternatives": [
+                {
+                  "operation": "text",
+                  "outcome": "delivered",
+                  "at": 0,
+                  "steps": [
+                    {
+                      "at": 0,
+                      "kind": "native",
+                      "source": "endpoint"
+                    }
+                  ]
+                }
+              ]
+            },
+            "advice": {
+              "operation": "hyperlink",
+              "preference": "auto",
+              "reasons": [
+                {
+                  "rule": "links.unknown",
+                  "evidence": []
+                },
+                {
+                  "rule": "support.missing",
+                  "evidence": []
+                },
+                {
+                  "rule": "activation.unknown",
+                  "evidence": []
+                }
+              ],
+              "support": "unknown",
+              "action": {
+                "kind": "fallback",
+                "cause": "links.unknown",
+                "text": "plain-url"
+              }
+            },
+            "original": {
+              "operation": "hyperlink",
+              "preference": "auto",
+              "reasons": [
+                {
+                  "rule": "links.unknown",
+                  "evidence": []
+                },
+                {
+                  "rule": "support.missing",
+                  "evidence": []
+                },
+                {
+                  "rule": "activation.unknown",
+                  "evidence": []
+                }
+              ],
+              "support": "unknown",
+              "action": {
+                "kind": "fallback",
+                "cause": "links.unknown",
+                "text": "plain-url"
+              }
+            }
+          },
+          "direct": {
+            "operation": "text",
+            "reasons": [
+              {
+                "rule": "support.present",
+                "evidence": [
+                  0
+                ]
+              }
+            ],
+            "support": "supported",
+            "action": {
+              "kind": "write"
+            }
+          },
+          "same": true,
+          "progress": {
+            "kind": "in-band",
+            "cause": "progress.handler-unknown"
+          },
+          "preview": {
+            "kind": "text",
+            "cause": "image.no-candidate"
+          }
+        },
+        "after": {
+          "report": {
+            "scope": {
+              "target": "local-1",
+              "recipient": "local-2",
+              "generation": 1
+            },
+            "output": {
+              "kind": "tty"
+            },
+            "role": "human",
+            "overlap": "unknown",
+            "path": "direct",
+            "formatter": "preserve",
+            "evidence": [
+              {
+                "index": 0,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "text",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": false,
+                "disposition": "applicable"
+              },
+              {
+                "index": 1,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "glyph",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 2,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 0
+                },
+                "operation": "text",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-generation"
+              },
+              {
+                "index": 3,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "text",
+                "source": "host",
+                "kind": "effect",
+                "when": "after",
+                "value": "succeeded",
+                "disposition": "post-action"
+              }
+            ],
+            "before": [
+              0
+            ],
+            "after": [
+              3
+            ],
+            "discarded": [
+              1,
+              2
+            ],
+            "related": [
+              {
+                "operation": "text",
+                "support": "unsupported",
+                "before": [
+                  0
+                ],
+                "after": [
+                  3
+                ],
+                "reasons": [
+                  {
+                    "rule": "support.absent",
+                    "evidence": [
+                      0
+                    ]
+                  }
+                ],
+                "usable": false
+              }
+            ],
+            "observedSupport": "unknown",
+            "corrections": [
+              {
+                "previous": {
+                  "index": 0,
+                  "scope": {
+                    "target": "local-1",
+                    "recipient": "local-2",
+                    "generation": 1
+                  },
+                  "operation": "text",
+                  "source": "host",
+                  "kind": "support",
+                  "when": "before",
+                  "value": true,
+                  "disposition": "applicable"
+                },
+                "replacement": {
+                  "index": 0,
+                  "scope": {
+                    "target": "local-1",
+                    "recipient": "local-2",
+                    "generation": 1
+                  },
+                  "operation": "text",
+                  "source": "host",
+                  "kind": "support",
+                  "when": "before",
+                  "value": false,
+                  "disposition": "applicable"
+                }
+              }
+            ],
+            "delivery": {
+              "operation": "hyperlink",
+              "outcome": "delivered",
+              "at": 0,
+              "steps": [
+                {
+                  "at": 0,
+                  "kind": "native",
+                  "source": "endpoint"
+                }
+              ],
+              "alternatives": [
+                {
+                  "operation": "text",
+                  "outcome": "delivered",
+                  "at": 0,
+                  "steps": [
+                    {
+                      "at": 0,
+                      "kind": "native",
+                      "source": "endpoint"
+                    }
+                  ]
+                }
+              ]
+            },
+            "advice": {
+              "operation": "hyperlink",
+              "preference": "auto",
+              "reasons": [
+                {
+                  "rule": "links.unknown",
+                  "evidence": []
+                },
+                {
+                  "rule": "support.missing",
+                  "evidence": []
+                },
+                {
+                  "rule": "activation.unknown",
+                  "evidence": []
+                }
+              ],
+              "support": "unknown",
+              "action": {
+                "kind": "fallback",
+                "cause": "links.unknown",
+                "text": "reroute"
+              }
+            },
+            "original": {
+              "operation": "hyperlink",
+              "preference": "auto",
+              "reasons": [
+                {
+                  "rule": "links.unknown",
+                  "evidence": []
+                },
+                {
+                  "rule": "support.missing",
+                  "evidence": []
+                },
+                {
+                  "rule": "activation.unknown",
+                  "evidence": []
+                }
+              ],
+              "support": "unknown",
+              "action": {
+                "kind": "fallback",
+                "cause": "links.unknown",
+                "text": "plain-url"
+              }
+            }
+          },
+          "direct": {
+            "operation": "text",
+            "reasons": [
+              {
+                "rule": "support.absent",
+                "evidence": [
+                  0
+                ]
+              }
+            ],
+            "support": "unsupported",
+            "action": {
+              "kind": "reroute",
+              "cause": "support.absent"
+            }
+          },
+          "same": true,
+          "progress": {
+            "kind": "skip",
+            "cause": "support.absent"
+          },
+          "preview": {
+            "kind": "skip",
+            "cause": "support.absent"
+          }
+        },
+        "refused": {
+          "unrelated": {
+            "index": 1,
+            "rejected": true
+          },
+          "stale": {
+            "index": 2,
+            "rejected": true
+          },
+          "witnessed": {
+            "index": 3,
+            "rejected": true
+          }
+        },
+        "stable": true,
+        "original": true,
+        "immutable": true
+      }
+    },
+    {
+      "request": {
+        "target": {
+          "output": {
+            "kind": "tty"
+          },
+          "path": "direct",
+          "scope": {
+            "target": "private-writer",
+            "recipient": "private-display",
+            "generation": 1
+          },
+          "observations": [
+            {
+              "operation": "input.raw",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "input.raw",
+              "kind": "permission",
+              "value": "deny",
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "input.line",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "input.line",
+              "kind": "permission",
+              "value": "allow",
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "glyph",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            },
+            {
+              "operation": "input.line",
+              "kind": "support",
+              "value": true,
+              "when": "before",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 0
+              }
+            },
+            {
+              "operation": "input.line",
+              "kind": "effect",
+              "value": "succeeded",
+              "when": "after",
+              "source": "host",
+              "scope": {
+                "target": "private-writer",
+                "recipient": "private-display",
+                "generation": 1
+              }
+            }
+          ]
+        },
+        "op": "input.raw",
+        "index": 2,
+        "challenges": {
+          "unrelated": 4,
+          "stale": 5,
+          "witnessed": 6
+        },
+        "skip": [
+          {
+            "operation": "input.raw",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "input.raw",
+            "kind": "permission",
+            "value": "allow",
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "input.line",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "input.line",
+            "kind": "permission",
+            "value": "allow",
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "glyph",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "input.line",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 0
+            }
+          },
+          {
+            "operation": "input.line",
+            "kind": "effect",
+            "value": "succeeded",
+            "when": "after",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ]
+      },
+      "result": {
+        "before": {
+          "report": {
+            "scope": {
+              "target": "local-1",
+              "recipient": "local-2",
+              "generation": 1
+            },
+            "output": {
+              "kind": "tty"
+            },
+            "role": "human",
+            "overlap": "unknown",
+            "path": "direct",
+            "formatter": "preserve",
+            "evidence": [
+              {
+                "index": 0,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.raw",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "applicable"
+              },
+              {
+                "index": 1,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.raw",
+                "source": "host",
+                "kind": "permission",
+                "when": "before",
+                "value": "deny",
+                "disposition": "applicable"
+              },
+              {
+                "index": 2,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "applicable"
+              },
+              {
+                "index": 3,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "permission",
+                "when": "before",
+                "value": "allow",
+                "disposition": "applicable"
+              },
+              {
+                "index": 4,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "glyph",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 5,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 0
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-generation"
+              },
+              {
+                "index": 6,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "effect",
+                "when": "after",
+                "value": "succeeded",
+                "disposition": "post-action"
+              }
+            ],
+            "before": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "after": [
+              6
+            ],
+            "discarded": [
+              4,
+              5
+            ],
+            "related": [
+              {
+                "operation": "input.line",
+                "support": "supported",
+                "before": [
+                  2,
+                  3
+                ],
+                "after": [
+                  6
+                ],
+                "reasons": [
+                  {
+                    "rule": "input.declared",
+                    "evidence": [
+                      3
+                    ]
+                  },
+                  {
+                    "rule": "support.present",
+                    "evidence": [
+                      2
+                    ]
+                  }
+                ],
+                "usable": true
+              }
+            ],
+            "observedSupport": "supported",
+            "corrections": [],
+            "advice": {
+              "operation": "input.raw",
+              "support": "supported",
+              "reasons": [
+                {
+                  "rule": "input.denied",
+                  "evidence": [
+                    1
+                  ]
+                },
+                {
+                  "rule": "support.present",
+                  "evidence": [
+                    0
+                  ]
+                }
+              ],
+              "action": {
+                "kind": "fallback",
+                "text": "cooked",
+                "binding": {
+                  "kind": "declared"
+                },
+                "cause": "input.denied"
+              }
+            },
+            "original": {
+              "operation": "input.raw",
+              "support": "supported",
+              "reasons": [
+                {
+                  "rule": "input.denied",
+                  "evidence": [
+                    1
+                  ]
+                },
+                {
+                  "rule": "support.present",
+                  "evidence": [
+                    0
+                  ]
+                }
+              ],
+              "action": {
+                "kind": "fallback",
+                "text": "cooked",
+                "binding": {
+                  "kind": "declared"
+                },
+                "cause": "input.denied"
+              }
+            }
+          },
+          "direct": {
+            "operation": "input.line",
+            "support": "supported",
+            "reasons": [
+              {
+                "rule": "input.declared",
+                "evidence": [
+                  3
+                ]
+              },
+              {
+                "rule": "support.present",
+                "evidence": [
+                  2
+                ]
+              }
+            ],
+            "action": {
+              "kind": "use",
+              "encoding": "input.line",
+              "binding": {
+                "kind": "declared"
+              }
+            }
+          },
+          "same": true,
+          "picker": {
+            "kind": "line",
+            "capability": {
+              "operation": "input.raw",
+              "support": "supported",
+              "reasons": [
+                {
+                  "rule": "input.denied",
+                  "evidence": [
+                    1
+                  ]
+                },
+                {
+                  "rule": "support.present",
+                  "evidence": [
+                    0
+                  ]
+                }
+              ],
+              "action": {
+                "kind": "fallback",
+                "text": "cooked",
+                "binding": {
+                  "kind": "declared"
+                },
+                "cause": "input.denied"
+              }
+            },
+            "binding": {
+              "kind": "declared"
+            }
+          }
+        },
+        "after": {
+          "report": {
+            "scope": {
+              "target": "local-1",
+              "recipient": "local-2",
+              "generation": 1
+            },
+            "output": {
+              "kind": "tty"
+            },
+            "role": "human",
+            "overlap": "unknown",
+            "path": "direct",
+            "formatter": "preserve",
+            "evidence": [
+              {
+                "index": 0,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.raw",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "applicable"
+              },
+              {
+                "index": 1,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.raw",
+                "source": "host",
+                "kind": "permission",
+                "when": "before",
+                "value": "deny",
+                "disposition": "applicable"
+              },
+              {
+                "index": 2,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": false,
+                "disposition": "applicable"
+              },
+              {
+                "index": 3,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "permission",
+                "when": "before",
+                "value": "allow",
+                "disposition": "applicable"
+              },
+              {
+                "index": 4,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "glyph",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 5,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 0
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-generation"
+              },
+              {
+                "index": 6,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "effect",
+                "when": "after",
+                "value": "succeeded",
+                "disposition": "post-action"
+              }
+            ],
+            "before": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "after": [
+              6
+            ],
+            "discarded": [
+              4,
+              5
+            ],
+            "related": [
+              {
+                "operation": "input.line",
+                "support": "unsupported",
+                "before": [
+                  2,
+                  3
+                ],
+                "after": [
+                  6
+                ],
+                "reasons": [
+                  {
+                    "rule": "support.absent",
+                    "evidence": [
+                      2
+                    ]
+                  }
+                ],
+                "usable": false
+              }
+            ],
+            "observedSupport": "supported",
+            "corrections": [
+              {
+                "previous": {
+                  "index": 2,
+                  "scope": {
+                    "target": "local-1",
+                    "recipient": "local-2",
+                    "generation": 1
+                  },
+                  "operation": "input.line",
+                  "source": "host",
+                  "kind": "support",
+                  "when": "before",
+                  "value": true,
+                  "disposition": "applicable"
+                },
+                "replacement": {
+                  "index": 2,
+                  "scope": {
+                    "target": "local-1",
+                    "recipient": "local-2",
+                    "generation": 1
+                  },
+                  "operation": "input.line",
+                  "source": "host",
+                  "kind": "support",
+                  "when": "before",
+                  "value": false,
+                  "disposition": "applicable"
+                }
+              }
+            ],
+            "advice": {
+              "operation": "input.raw",
+              "support": "supported",
+              "reasons": [
+                {
+                  "rule": "input.denied",
+                  "evidence": [
+                    1
+                  ]
+                },
+                {
+                  "rule": "support.present",
+                  "evidence": [
+                    0
+                  ]
+                }
+              ],
+              "action": {
+                "kind": "fallback",
+                "text": "unavailable",
+                "cause": "input.denied"
+              }
+            },
+            "original": {
+              "operation": "input.raw",
+              "support": "supported",
+              "reasons": [
+                {
+                  "rule": "input.denied",
+                  "evidence": [
+                    1
+                  ]
+                },
+                {
+                  "rule": "support.present",
+                  "evidence": [
+                    0
+                  ]
+                }
+              ],
+              "action": {
+                "kind": "fallback",
+                "text": "cooked",
+                "binding": {
+                  "kind": "declared"
+                },
+                "cause": "input.denied"
+              }
+            }
+          },
+          "direct": {
+            "operation": "input.line",
+            "support": "unsupported",
+            "reasons": [
+              {
+                "rule": "support.absent",
+                "evidence": [
+                  2
+                ]
+              }
+            ],
+            "action": {
+              "kind": "decline",
+              "cause": "support.absent"
+            }
+          },
+          "same": true,
+          "picker": {
+            "kind": "blocked",
+            "capability": {
+              "operation": "input.raw",
+              "support": "supported",
+              "reasons": [
+                {
+                  "rule": "input.denied",
+                  "evidence": [
+                    1
+                  ]
+                },
+                {
+                  "rule": "support.present",
+                  "evidence": [
+                    0
+                  ]
+                }
+              ],
+              "action": {
+                "kind": "fallback",
+                "text": "unavailable",
+                "cause": "input.denied"
+              }
+            }
+          }
+        },
+        "refused": {
+          "unrelated": {
+            "index": 4,
+            "rejected": true
+          },
+          "stale": {
+            "index": 5,
+            "rejected": true
+          },
+          "witnessed": {
+            "index": 6,
+            "rejected": true
+          }
+        },
+        "stable": true,
+        "original": true,
+        "immutable": true,
+        "skipped": {
+          "report": {
+            "scope": {
+              "target": "local-1",
+              "recipient": "local-2",
+              "generation": 1
+            },
+            "output": {
+              "kind": "tty"
+            },
+            "role": "human",
+            "overlap": "unknown",
+            "path": "direct",
+            "formatter": "preserve",
+            "evidence": [
+              {
+                "index": 0,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.raw",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "applicable"
+              },
+              {
+                "index": 1,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.raw",
+                "source": "host",
+                "kind": "permission",
+                "when": "before",
+                "value": "allow",
+                "disposition": "applicable"
+              },
+              {
+                "index": 2,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 3,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "permission",
+                "when": "before",
+                "value": "allow",
+                "disposition": "other-operation"
+              },
+              {
+                "index": 4,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "glyph",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-operation"
+              },
+              {
+                "index": 5,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 0
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "support",
+                "when": "before",
+                "value": true,
+                "disposition": "other-generation"
+              },
+              {
+                "index": 6,
+                "scope": {
+                  "target": "local-1",
+                  "recipient": "local-2",
+                  "generation": 1
+                },
+                "operation": "input.line",
+                "source": "host",
+                "kind": "effect",
+                "when": "after",
+                "value": "succeeded",
+                "disposition": "other-operation"
+              }
+            ],
+            "before": [
+              0,
+              1
+            ],
+            "after": [],
+            "discarded": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "related": [],
+            "observedSupport": "supported",
+            "corrections": [],
+            "advice": {
+              "operation": "input.raw",
+              "support": "supported",
+              "reasons": [
+                {
+                  "rule": "input.declared",
+                  "evidence": [
+                    1
+                  ]
+                },
+                {
+                  "rule": "support.present",
+                  "evidence": [
+                    0
+                  ]
+                }
+              ],
+              "action": {
+                "kind": "use",
+                "encoding": "input.raw",
+                "binding": {
+                  "kind": "declared"
+                }
+              }
+            },
+            "original": {
+              "operation": "input.raw",
+              "support": "supported",
+              "reasons": [
+                {
+                  "rule": "input.declared",
+                  "evidence": [
+                    1
+                  ]
+                },
+                {
+                  "rule": "support.present",
+                  "evidence": [
+                    0
+                  ]
+                }
+              ],
+              "action": {
+                "kind": "use",
+                "encoding": "input.raw",
+                "binding": {
+                  "kind": "declared"
+                }
+              }
+            }
+          },
+          "refused": true
+        }
+      }
+    }
+  ],
+  "exit": 0,
+  "diagnostics": ""
+}
