@@ -444,3 +444,15 @@ In [E62d](evidence/E62d.json) tmux converted one SGR stream to legacy bytes. Dir
 ## F80
 
 [E76](evidence/E76.json) collided on empty OSC 52 replies and distinguished explicit errors in an isolated 5522 model. [Cancellation and directional policy](implementation/C7.md) were exercised without desktop clipboard access.
+
+## F81
+
+In [E80](evidence/E80.json) the installed 0.15.0 package kept two of four presentation choices when we removed all three positive support declarations from a reconstruction of [C8's first frame](implementation/C8.md). The exact Alacritty 0.11.0 parser rule still proposed a link with a visible URL. The truecolour hint still proposed RGB. Both underline choices became plain. Adding only single-underline support recovered the simpler line. Adding only underline-colour support recovered the colour choice independently.
+
+With neither build nor colour hint the same writer got plain output for all four. The earlier 0.10.1 build and an absent build led to the same plain URL for different reasons, unsupported and unknown. In the control, the curly decision chose single underline while its explanation listed that observation among the discarded indices. The [nine comparisons](comparisons.md#q271--m271) measure public advice on supplied facts. They cannot establish which facts a real host exposes, a successful click, correct paint or a general detection rate.
+
+## F82
+
+In [E81](evidence/E81.json), negative or contradictory text support made the prose and italic decisions reroute. With the same facts the link advised a plain URL, the empty preview list advised text and progress with an unknown handler advised in-band output. Positive or absent text evidence let prose stay on the original writer. A caller following the different fallbacks can get conflicting instructions for one diagnosis.
+
+With raw support declared but no grant, the standalone check chose cooked input. The mouse plan preserved the unknown mode and called the keyboard fallback available. A grant enabled the raw recommendation. Denial blocked the keyboard alternative. The [seven cases](comparisons.md#q281--m281) do not show a permission bypass. They expose an ambiguity about which keyboard path is available. No terminal bytes were sent.

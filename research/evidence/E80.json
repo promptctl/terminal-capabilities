@@ -1,0 +1,1255 @@
+{
+  "utc": "2026-12-15T22:52:48.744334+00:00",
+  "package": "0.15.0",
+  "sha256": "6682c10d63f838a4c5d2493c1e43385ad4df14b89887c4df0ba70f21b9bbd94c",
+  "node": "v26.15.0",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "caller": "632a1adaeb38685e4b64fe03d2b157ea8d736ba2560bea6e5c0d78e28f081108",
+  "recorder": "3f7dfee9d874bc9a41b1d2d2c7b7a3405d03bf21dc6631c633457da5e14857e6",
+  "exit": 0,
+  "diagnostics": "",
+  "cleaned": true,
+  "question": "Q27.1",
+  "method": "M27.1",
+  "rows": [
+    {
+      "job": "span",
+      "name": "control",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [
+          {
+            "operation": "hyperlink",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "underline.single",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "underline.colour",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ],
+        "env": {
+          "COLORTERM": "truecolor"
+        },
+        "build": {
+          "product": "alacritty",
+          "version": "0.11.0"
+        }
+      },
+      "result": {
+        "hyperlink": {
+          "action": {
+            "kind": "use",
+            "encoding": "osc8",
+            "route": [
+              {
+                "kind": "native",
+                "at": 0
+              }
+            ],
+            "text": "include-url"
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "links.available",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "identity.declared",
+              "evidence": []
+            },
+            {
+              "rule": "parser.supported",
+              "evidence": []
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "corroborated"
+          },
+          "discarded": [
+            1,
+            2
+          ]
+        },
+        "colour": {
+          "action": {
+            "kind": "use",
+            "encoding": "rgb",
+            "forced": false
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "colour.auto",
+              "evidence": []
+            },
+            {
+              "rule": "intent.automatic",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": [
+            0,
+            1,
+            2
+          ]
+        },
+        "underline.curly": {
+          "action": {
+            "kind": "fallback",
+            "text": "underline.single",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": [
+            0,
+            1,
+            2
+          ]
+        },
+        "underline.colour": {
+          "action": {
+            "kind": "use",
+            "encoding": "underline.colour"
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "support.present",
+              "evidence": [
+                2
+              ]
+            }
+          ],
+          "discarded": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "job": "span",
+      "name": "unseeded",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [],
+        "env": {
+          "COLORTERM": "truecolor"
+        },
+        "build": {
+          "product": "alacritty",
+          "version": "0.11.0"
+        }
+      },
+      "result": {
+        "hyperlink": {
+          "action": {
+            "kind": "use",
+            "encoding": "osc8",
+            "route": [
+              {
+                "kind": "native",
+                "at": 0
+              }
+            ],
+            "text": "include-url"
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "links.available",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            },
+            {
+              "rule": "identity.declared",
+              "evidence": []
+            },
+            {
+              "rule": "parser.supported",
+              "evidence": []
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "discarded": []
+        },
+        "colour": {
+          "action": {
+            "kind": "use",
+            "encoding": "rgb",
+            "forced": false
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "colour.auto",
+              "evidence": []
+            },
+            {
+              "rule": "intent.automatic",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "underline.curly": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "underline.colour": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        }
+      }
+    },
+    {
+      "job": "span",
+      "name": "hyperlink",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [
+          {
+            "operation": "hyperlink",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ],
+        "env": {
+          "COLORTERM": "truecolor"
+        },
+        "build": {
+          "product": "alacritty",
+          "version": "0.11.0"
+        }
+      },
+      "result": {
+        "hyperlink": {
+          "action": {
+            "kind": "use",
+            "encoding": "osc8",
+            "route": [
+              {
+                "kind": "native",
+                "at": 0
+              }
+            ],
+            "text": "include-url"
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "links.available",
+              "evidence": []
+            },
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            },
+            {
+              "rule": "identity.declared",
+              "evidence": []
+            },
+            {
+              "rule": "parser.supported",
+              "evidence": []
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "corroborated"
+          },
+          "discarded": []
+        },
+        "colour": {
+          "action": {
+            "kind": "use",
+            "encoding": "rgb",
+            "forced": false
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "colour.auto",
+              "evidence": []
+            },
+            {
+              "rule": "intent.automatic",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": [
+            0
+          ]
+        },
+        "underline.curly": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": [
+            0
+          ]
+        },
+        "underline.colour": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "job": "span",
+      "name": "underline.single",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [
+          {
+            "operation": "underline.single",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ],
+        "env": {
+          "COLORTERM": "truecolor"
+        },
+        "build": {
+          "product": "alacritty",
+          "version": "0.11.0"
+        }
+      },
+      "result": {
+        "hyperlink": {
+          "action": {
+            "kind": "use",
+            "encoding": "osc8",
+            "route": [
+              {
+                "kind": "native",
+                "at": 0
+              }
+            ],
+            "text": "include-url"
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "links.available",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            },
+            {
+              "rule": "identity.declared",
+              "evidence": []
+            },
+            {
+              "rule": "parser.supported",
+              "evidence": []
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "discarded": [
+            0
+          ]
+        },
+        "colour": {
+          "action": {
+            "kind": "use",
+            "encoding": "rgb",
+            "forced": false
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "colour.auto",
+              "evidence": []
+            },
+            {
+              "rule": "intent.automatic",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": [
+            0
+          ]
+        },
+        "underline.curly": {
+          "action": {
+            "kind": "fallback",
+            "text": "underline.single",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": [
+            0
+          ]
+        },
+        "underline.colour": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "job": "span",
+      "name": "underline.colour",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [
+          {
+            "operation": "underline.colour",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ],
+        "env": {
+          "COLORTERM": "truecolor"
+        },
+        "build": {
+          "product": "alacritty",
+          "version": "0.11.0"
+        }
+      },
+      "result": {
+        "hyperlink": {
+          "action": {
+            "kind": "use",
+            "encoding": "osc8",
+            "route": [
+              {
+                "kind": "native",
+                "at": 0
+              }
+            ],
+            "text": "include-url"
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "links.available",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            },
+            {
+              "rule": "identity.declared",
+              "evidence": []
+            },
+            {
+              "rule": "parser.supported",
+              "evidence": []
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "discarded": [
+            0
+          ]
+        },
+        "colour": {
+          "action": {
+            "kind": "use",
+            "encoding": "rgb",
+            "forced": false
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "colour.auto",
+              "evidence": []
+            },
+            {
+              "rule": "intent.automatic",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": [
+            0
+          ]
+        },
+        "underline.curly": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": [
+            0
+          ]
+        },
+        "underline.colour": {
+          "action": {
+            "kind": "use",
+            "encoding": "underline.colour"
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "support.present",
+              "evidence": [
+                0
+              ]
+            }
+          ],
+          "discarded": []
+        }
+      }
+    },
+    {
+      "job": "span",
+      "name": "no-build",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [],
+        "env": {
+          "COLORTERM": "truecolor"
+        }
+      },
+      "result": {
+        "hyperlink": {
+          "action": {
+            "kind": "fallback",
+            "cause": "links.unknown",
+            "text": "plain-url"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "links.unknown",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "colour": {
+          "action": {
+            "kind": "use",
+            "encoding": "rgb",
+            "forced": false
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "colour.auto",
+              "evidence": []
+            },
+            {
+              "rule": "intent.automatic",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "underline.curly": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "underline.colour": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        }
+      }
+    },
+    {
+      "job": "span",
+      "name": "no-hint",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [],
+        "env": {},
+        "build": {
+          "product": "alacritty",
+          "version": "0.11.0"
+        }
+      },
+      "result": {
+        "hyperlink": {
+          "action": {
+            "kind": "use",
+            "encoding": "osc8",
+            "route": [
+              {
+                "kind": "native",
+                "at": 0
+              }
+            ],
+            "text": "include-url"
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "links.available",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            },
+            {
+              "rule": "identity.declared",
+              "evidence": []
+            },
+            {
+              "rule": "parser.supported",
+              "evidence": []
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "parser": {
+            "product": "alacritty",
+            "version": "0.11.0",
+            "variant": "upstream",
+            "inferred": "supported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.11.0/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "discarded": []
+        },
+        "colour": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "colour.unknown"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "colour.unknown",
+              "evidence": []
+            },
+            {
+              "rule": "intent.automatic",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "underline.curly": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "underline.colour": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        }
+      }
+    },
+    {
+      "job": "span",
+      "name": "neither",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [],
+        "env": {}
+      },
+      "result": {
+        "hyperlink": {
+          "action": {
+            "kind": "fallback",
+            "cause": "links.unknown",
+            "text": "plain-url"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "links.unknown",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "colour": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "colour.unknown"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "colour.unknown",
+              "evidence": []
+            },
+            {
+              "rule": "intent.automatic",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "underline.curly": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "underline.colour": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        }
+      }
+    },
+    {
+      "job": "span",
+      "name": "older",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [],
+        "env": {
+          "COLORTERM": "truecolor"
+        },
+        "build": {
+          "product": "alacritty",
+          "version": "0.10.1"
+        }
+      },
+      "result": {
+        "hyperlink": {
+          "action": {
+            "kind": "fallback",
+            "cause": "links.unsupported",
+            "text": "plain-url"
+          },
+          "support": "unsupported",
+          "reasons": [
+            {
+              "rule": "links.unsupported",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            },
+            {
+              "rule": "identity.declared",
+              "evidence": []
+            },
+            {
+              "rule": "parser.unsupported",
+              "evidence": []
+            },
+            {
+              "rule": "activation.unknown",
+              "evidence": []
+            }
+          ],
+          "parser": {
+            "product": "alacritty",
+            "version": "0.10.1",
+            "variant": "upstream",
+            "inferred": "unsupported",
+            "rules": [
+              {
+                "origin": "published",
+                "id": "alacritty/0.10.1/osc8.parser",
+                "citation": {
+                  "finding": "F07",
+                  "question": "Q07.1",
+                  "method": "M07.1",
+                  "evidence": "E09"
+                }
+              }
+            ],
+            "disposition": "applied"
+          },
+          "discarded": []
+        },
+        "colour": {
+          "action": {
+            "kind": "use",
+            "encoding": "rgb",
+            "forced": false
+          },
+          "support": "supported",
+          "reasons": [
+            {
+              "rule": "colour.auto",
+              "evidence": []
+            },
+            {
+              "rule": "intent.automatic",
+              "evidence": []
+            },
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "underline.curly": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        },
+        "underline.colour": {
+          "action": {
+            "kind": "fallback",
+            "text": "plain",
+            "cause": "support.missing"
+          },
+          "support": "unknown",
+          "reasons": [
+            {
+              "rule": "support.missing",
+              "evidence": []
+            }
+          ],
+          "discarded": []
+        }
+      }
+    }
+  ]
+}

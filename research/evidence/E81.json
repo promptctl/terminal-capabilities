@@ -1,0 +1,374 @@
+{
+  "utc": "2026-12-15T22:52:48.744334+00:00",
+  "package": "0.15.0",
+  "sha256": "6682c10d63f838a4c5d2493c1e43385ad4df14b89887c4df0ba70f21b9bbd94c",
+  "node": "v26.15.0",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "caller": "632a1adaeb38685e4b64fe03d2b157ea8d736ba2560bea6e5c0d78e28f081108",
+  "recorder": "3f7dfee9d874bc9a41b1d2d2c7b7a3405d03bf21dc6631c633457da5e14857e6",
+  "exit": 0,
+  "diagnostics": "",
+  "cleaned": true,
+  "question": "Q28.1",
+  "method": "M28.1",
+  "rows": [
+    {
+      "job": "text",
+      "name": "unknown",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": []
+      },
+      "result": {
+        "prose": {
+          "kind": "preserve",
+          "text": "diagnosis"
+        },
+        "italic": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "support.missing"
+        },
+        "link": {
+          "kind": "fallback",
+          "cause": "links.unknown",
+          "text": "plain-url"
+        },
+        "preview": {
+          "kind": "text",
+          "cause": "image.no-candidate"
+        },
+        "progress": {
+          "kind": "in-band",
+          "cause": "progress.handler-unknown"
+        }
+      }
+    },
+    {
+      "job": "text",
+      "name": "yes",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [
+          {
+            "operation": "text",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ]
+      },
+      "result": {
+        "prose": {
+          "kind": "preserve",
+          "text": "diagnosis"
+        },
+        "italic": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "support.missing"
+        },
+        "link": {
+          "kind": "fallback",
+          "cause": "links.unknown",
+          "text": "plain-url"
+        },
+        "preview": {
+          "kind": "text",
+          "cause": "image.no-candidate"
+        },
+        "progress": {
+          "kind": "in-band",
+          "cause": "progress.handler-unknown"
+        }
+      }
+    },
+    {
+      "job": "text",
+      "name": "no",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [
+          {
+            "operation": "text",
+            "kind": "support",
+            "value": false,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ]
+      },
+      "result": {
+        "prose": {
+          "kind": "reroute",
+          "cause": "support.absent"
+        },
+        "italic": {
+          "kind": "fallback",
+          "text": "reroute",
+          "cause": "support.missing"
+        },
+        "link": {
+          "kind": "fallback",
+          "cause": "links.unknown",
+          "text": "plain-url"
+        },
+        "preview": {
+          "kind": "text",
+          "cause": "image.no-candidate"
+        },
+        "progress": {
+          "kind": "in-band",
+          "cause": "progress.handler-unknown"
+        }
+      }
+    },
+    {
+      "job": "text",
+      "name": "conflict",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [
+          {
+            "operation": "text",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "text",
+            "kind": "support",
+            "value": false,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ]
+      },
+      "result": {
+        "prose": {
+          "kind": "reroute",
+          "cause": "support.conflict"
+        },
+        "italic": {
+          "kind": "fallback",
+          "text": "reroute",
+          "cause": "support.missing"
+        },
+        "link": {
+          "kind": "fallback",
+          "cause": "links.unknown",
+          "text": "plain-url"
+        },
+        "preview": {
+          "kind": "text",
+          "cause": "image.no-candidate"
+        },
+        "progress": {
+          "kind": "in-band",
+          "cause": "progress.handler-unknown"
+        }
+      }
+    },
+    {
+      "job": "keyboard",
+      "name": "absent",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [
+          {
+            "operation": "input.raw",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ]
+      },
+      "result": {
+        "raw": {
+          "kind": "fallback",
+          "text": "cooked",
+          "cause": "input.grant-required"
+        },
+        "mouse": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "keyboard": "available"
+      }
+    },
+    {
+      "job": "keyboard",
+      "name": "allow",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [
+          {
+            "operation": "input.raw",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "input.raw",
+            "kind": "permission",
+            "value": "allow",
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ]
+      },
+      "result": {
+        "raw": {
+          "kind": "use",
+          "encoding": "input.raw"
+        },
+        "mouse": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "keyboard": "available"
+      }
+    },
+    {
+      "job": "keyboard",
+      "name": "deny",
+      "target": {
+        "output": {
+          "kind": "tty"
+        },
+        "path": "direct",
+        "scope": {
+          "target": "private-writer",
+          "recipient": "private-display",
+          "generation": 1
+        },
+        "observations": [
+          {
+            "operation": "input.raw",
+            "kind": "support",
+            "value": true,
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          },
+          {
+            "operation": "input.raw",
+            "kind": "permission",
+            "value": "deny",
+            "when": "before",
+            "source": "host",
+            "scope": {
+              "target": "private-writer",
+              "recipient": "private-display",
+              "generation": 1
+            }
+          }
+        ]
+      },
+      "result": {
+        "raw": {
+          "kind": "fallback",
+          "text": "cooked",
+          "cause": "permission.denied"
+        },
+        "mouse": {
+          "kind": "preserve",
+          "cause": "mode.unknown"
+        },
+        "keyboard": "blocked"
+      }
+    }
+  ]
+}

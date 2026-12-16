@@ -255,3 +255,21 @@ The [package boundary](implementation/A1.md), [scoped observations](implementati
 [C3 interaction](implementation/C3.md) separates the grid, screen, synchronized paint and input handoff. [C6 host effects](implementation/C6.md) checks recovery, notifications and shell navigation. [C8 adoption](implementation/C8.md) follows each installed caller to the next reader.
 
 [C5 previews](implementation/C5.md) compares Sixel, Kitty and inline transport with independent pixels. [C7 selections](implementation/C7.md) checks tmux policy and isolated clipboard grants without using desktop data.
+
+## Replay the 0.15.0 delegation assessment
+
+[Q27 and Q28](questions.md#delegating-a-decision) compare first-frame choices and the eligibility of alternatives against the [release control](implementation/C8.md). [F81 and F82](findings.md#f81) describe the limits. Replay and challenge the records offline with Python alone.
+
+```sh
+python3 -IB research/implementation/delegation_read.py research/evidence/E78.json research/evidence/E80.json research/evidence/E81.json
+python3 -B -m unittest discover -s research/implementation -p test_delegation.py
+```
+
+For fresh collection use Node 26.15.0 and the published archive. The [recorder](implementation/delegation.py) installs the archive offline in a temporary project and runs the [caller](implementation/delegation.mjs) there. Supply two unused output paths. The reader checks the archive against E78. A new version needs its own control.
+
+```sh
+trial=$(mktemp -d)
+npm pack terminal-capabilities@0.15.0 --pack-destination "$trial" --ignore-scripts
+python3 -IB research/implementation/delegation.py "$trial/terminal-capabilities-0.15.0.tgz" "$trial/span.json" "$trial/fallback.json"
+python3 -IB research/implementation/delegation_read.py research/evidence/E78.json "$trial/span.json" "$trial/fallback.json"
+```

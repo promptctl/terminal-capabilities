@@ -100,3 +100,29 @@ See [F20–F25](findings.md#f20) for the first observations. Q21.1 and Q23.1 nar
 ## Q26.1
 
 **Which real outcomes collapse to one prediction when a caller uses only the proposed observations?** A recommendation can look correct in retrospect if its inputs include effects the caller could learn only afterward. For each pair hold the caller’s evidence fixed and identify who could supply the smallest distinguishing fact before dispatch. Where both histories are indistinguishable, retain the alternatives. Begin with the [retained contrasts](foundations/model/study.md) and challenge the result on an endpoint without a PTY. A failure here changes the design of every operation that relies on that distinction.
+
+## Delegating a decision
+
+### Q27.1
+
+**Which first-frame choices survive when a renderer stops supplying the answers?** A renderer author deciding whether to remove a detector needs to separate what the package infers from decisions the integration already made. Start with the [C8 renderer](implementation/C8.md). Withdraw scoped link and style support while retaining the build and environment, then vary those inputs independently. Inspect the selected encoding or fallback and its explanation. A label that remains clickable in a display would need a separate observer. [M27.1](comparisons.md#q271--m271) is first because later adoption trials depend on this distinction.
+
+### Q28.1
+
+**Can a caller obey the recommended fallback on this same destination?** A build tool may replace a failed preview or progress display with text. A picker may offer keyboard access after losing mouse tracking. Compare each alternative with asking about that action directly. Keep the preferred feature unavailable while varying only support, permission or conflict for the alternative. A difference matters when the caller sends text to a rejected sink or relies on raw input it cannot own. Start with the [text and keyboard contrasts](comparisons.md#q281--m281) before testing recipient effects.
+
+### Q29.1
+
+**Can a maintainer locate and challenge one claim without replaying unrelated work?** A shared method number can identify distinct comparisons. Start with [tmux delivery](foundations/builds/study.md#m072) and the [local description](implementation/C1.1.md). Swap a reference while keeping Q07.1 and M07.2 intact. Then change a valid outcome or withdraw one control. Compare what another reader can still reproduce and which downstream decisions it can identify as affected. Resolve this before expanding automatic rules.
+
+### Q30.1
+
+**Which detector work can an adopter actually delete?** Compare an incumbent caller, an installed package given pre-write facts, and the same package with the host's additional evidence. A decision may need a host fact, a local heuristic or neither. Record which branches disappear and whether the recipient still gets the intended effect and recovery. Challenge the distinction with the smallest omitted, stale or conflicting input. Start with [the twelve caller jobs](../design-docs/12-next-stage.md#twelve-workflows).
+
+### Q31.1
+
+**When does a once-correct action point at the wrong recipient without a resize or reconnect?** In a [widget](findings.md#f52), replace the activation provider or destination under the same stationary pointer. Vary pointer motion and redraw separately. An integration needs to know whether the current label still opens the intended destination. Compare actual intercepted callbacks on the span and both neighbours with fresh-widget controls. A registration list alone cannot distinguish a cached old target.
+
+### Q32.1
+
+**When would a successful restore overwrite a newer choice?** A preview can save the right original and remain attached while a second owner changes the same palette entry, title or cursor. Compare interruption with and without the other write. Observe original, preview, later choice and final result independently. Replay what the owner could know just before cleanup. This extends [the single-owner recovery comparison](findings.md#f59) to an embedded renderer returning to its parent.

@@ -368,3 +368,21 @@ Observe [Ink's actual slave PTY](implementation/key-events.md) through suspensio
 ## Q17.1 · M17.3b
 
 [Interrupt tracking acquisition](implementation/mouse.md) and inspect the next click and keyboard byte.
+
+## Q27.1 · M27.1
+
+Reconstruct the direct writer in [the C8 application](implementation/adopters.mjs) before its first probe. Use the exact 0.15.0 npm archive identified in [E78](evidence/E78.json), Node 26.15.0 and a fresh offline install. Keep a single synthetic TTY, direct path, recipient and generation. Compare hyperlink, colour, curly underline and underline colour. Record the public choices and decisive reasons, the supporting parser citation and the observation positions the explanation sets aside.
+
+1. Control with Alacritty 0.11.0, COLORTERM=truecolor and positive host support for links, single underline and underline colour. Check the three overlapping presentation choices against E78. E78 reported parser identity in place of a link action.
+2. Remove the three support declarations. Independently restore each one. Compare the resulting choices with the control and with no declarations.
+3. Starting without declarations, remove the build, remove the colour hint, then remove both. Holding everything else fixed, substitute 0.10.1 for 0.11.0 to challenge the parser explanation.
+
+Predict that the exact parser and colour hint can sustain the link and RGB choices, while the fallback underline and its independent colour depend on supplied verdicts. An unchanged style without those inputs would challenge that interpretation. Compare action and support separately. A plain URL on unknown support and one on rejection can look identical. This isolates public advice. No timing, actual display, rendering or activation claim follows.
+
+## Q28.1 · M28.1
+
+Use the [same installation](#q271--m271), scope, writer and no build or colour hints. Supply no preview candidate and no known progress handler. Compare plain prose with the preview, progress, hyperlink and italic fallbacks for absent, positive, negative and conflicting text support. Then request cell-based SGR drag tracking in a fresh session with no known mouse state. Hold raw support positive and compare absent, granted and denied raw permission against the direct raw input decision. Close each session.
+
+Predict disagreement on negative text support and absent raw permission. If all the alternatives decline the same unavailable action, the predicted mismatch is absent. Compare the actual words of the actions before interpreting them. Keyboard availability might describe a cooked binding. This experiment cannot establish an attempted mode change.
+
+For both methods, run the [public caller](implementation/delegation.mjs) synchronously in a disposable directory via the [recorder](implementation/delegation.py). Retain the exact inputs and decisions. No terminal I/O or state mutation is needed. Discard a comparison on a changed fixture, mismatched archive or caller, failed process, stderr, incomplete rows or failed directory cleanup. Challenge a changed answer and a broken input separately in the offline reader. Use a new evidence file for each collection.
