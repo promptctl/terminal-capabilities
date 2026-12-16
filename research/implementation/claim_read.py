@@ -48,13 +48,23 @@ def compiled(tags, guard):
                     platform in ('openbsd', 'ncurses>5.8'), platform, platform=platform)
 
 
+def link_result(value, *, linked, plain):
+    # [LAW:domain-language] A partial or misdirected link contradicts both exact observations.
+    if value == linked:
+        return True
+    if value == plain:
+        return False
+    return 'contrary'
+
+
 def cells(data):
     spans = link_cells(data)
     expected = {col: ('sample', URI.decode()) for col in range(2, 7)}
     for run in data['runs']:
         _, revision = run['version'].split(' ', 1)
         yield point('E28b', 'M07.3', 'alacritty', revision.split()[0], 'osc8.cells',
-                    spans[revision] == expected, binary=run['binary_sha256'], profile='M07.3')
+                    link_result(spans[revision], linked=expected, plain={}),
+                    binary=run['binary_sha256'], profile='M07.3')
 
 
 # [LAW:behavior-not-structure] Read the received URI independently from the recorded verdict.
@@ -84,7 +94,8 @@ def passthrough(data):
         facts = dict(binary=row['binary_sha256'], profile='M07.2')
         signature = row['terminfo_sha256'], row['terminfo_extensions']['Hls']
         require(descriptions.setdefault(version, signature) == signature, 'description disagreement')
-        delivered = destination(bytes.fromhex(row['output_hex'])) == URI
+        uri = destination(bytes.fromhex(row['output_hex']))
+        delivered = link_result(uri, linked=URI, plain=None)
         yield point('E28', 'M07.2', 'tmux', version, 'passthrough.delivery', delivered,
                     row['setting'], setting=row['setting'], **facts)
     for version, (_, present) in descriptions.items():
@@ -101,8 +112,9 @@ def native(data):
         if (version, request) in excluded:
             continue
         active = 'hyperlinks' in row['observed_client_features']
-        result = destination(bytes.fromhex(row['output_hex']), native=True) == URI
-        require((version, request, result) in accepted, 'scope disagrees with native reader')
+        uri = destination(bytes.fromhex(row['output_hex']), native=True)
+        result = link_result(uri, linked=URI, plain=None)
+        require((version, request, uri == URI) in accepted, 'scope disagrees with native reader')
         yield point('E28c', 'M07.4', 'tmux', version, 'native.delivery', result, str(active).lower(),
                     binary=row['binary_sha256'], profile='M07.4', featureActive=active, request=request)
 
@@ -113,7 +125,8 @@ def per_client(data):
         require(observation['scope_intact'], 'grid control outside label')
         active = 'hyperlinks' in row['before']['client'].split('|')[3].split(',')
         yield point('E86b', 'M02.3', 'tmux', data['version'].removeprefix('tmux '), 'native.delivery',
-                    observation['native'] == 'linked', row['setting']+'/'+str(active).lower(),
+                    link_result(observation['native'], linked='linked', plain='plain'),
+                    row['setting']+'/'+str(active).lower(),
                     setting=row['setting'], binary=data['binary'], profile='M02.3',
                     featureActive=active, request=row['request'] or 'default')
 

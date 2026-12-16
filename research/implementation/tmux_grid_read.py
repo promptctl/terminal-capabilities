@@ -44,9 +44,10 @@ def spans(raw):
     require(set(text) <= {0, 2} and all(label in (b'[there]END', b'[]END') for label in text.values()),
             'broken adjacent label')
     painted = {i: links[i][:7] for i in text if text[i] == b'[there]END'}
-    exact = (target is None and len(painted) == len(text) and
-             all(uri is None for i, cells in links.items() for uri in cells[7 if i in painted else 0:]))
-    return painted, ids, exact
+    # [LAW:domain-language] A missing label can leave both brackets and the plain controls intact.
+    scope = target is None and all(uri is None for i, cells in links.items()
+                                   for uri in cells[7 if i in painted else 0:])
+    return painted, ids, scope, len(painted) == len(text)
 
 
 def read(data):
@@ -90,10 +91,10 @@ def read(data):
             require(labels[index]['col'] == 0 and len(cells) == 7, 'cell window')
             targets.append('plain' if cells == [None]*7 else
                            'linked' if cells == [None]+[URI]*5+[None] else 'different')
-        painted, ids, exact = spans(raw)
+        painted, ids, scope, complete = spans(raw)
         require(painted == {n: label['links'] for n, label in labels.items()}, 'byte and cell disagreement')
         yield dict(native=targets[0], wrapped=targets[1], ids=ids,
-                   scope_intact=exact, exact_bytes=exact and 'different' not in targets)
+                   scope_intact=scope, exact_bytes=scope and complete and 'different' not in targets)
 
 
 if __name__ == '__main__':

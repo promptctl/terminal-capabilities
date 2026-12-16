@@ -13,7 +13,8 @@ TRIALS = [(PARSER, '0.11.0', None, 'native', 'links.unknown'),
           (NATIVE, '0.11.0', 3, 'native', 'wrapped'), (NATIVE, '0.11.0', 2, 'native', 'native')]
 
 
-def register(record, package, study):
+def register(record, sample):
+    package = '0.20.0' if sample == 'E88b' else '0.21.0'
     require(record['package'] == package and record['node'].startswith('v26.') and
             record['system'] and record['python'] and record['utc'].endswith('+00:00'), 'package provenance')
     require(record['recorder'] == digest(HERE/'withdrawals.py') and
@@ -25,8 +26,11 @@ def register(record, package, study):
                 'public 0.20.0 archive')
     else:
         receipt = f"The {package} archive SHA-256 was `{record['sha256']}`"
+        heading = {'E89': 'First installed comparison', 'E89b': 'Package checks'}[sample]
+        sections = (HERE/'D2.3.md').read_text().split('\n## ')
+        section, = [part for part in sections if part.startswith(heading+'\n')]
         require(any(line.startswith("Node "+record['node']+" passed ") and receipt in line
-                    for line in (HERE/study).read_text().splitlines()), 'package archive')
+                    for line in section.splitlines()), 'package archive')
     rules = {rule['id']: rule for rule in record['rules']}
     require(len(rules) == len(record['rules']), 'duplicate package rules')
     return rules

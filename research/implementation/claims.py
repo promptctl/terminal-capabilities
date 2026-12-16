@@ -64,12 +64,12 @@ def challenge(index):
 def replay(index, selected=None):
     require(all(same_json(index[k], v) for k, v in identity().items()), 'method or reader changed')
     previous, caller = [resolve(index, path) for path in PACKAGES]
-    old = register(previous, '0.20.0', 'D2.2.md')
-    new = register(caller, '0.21.0', 'D2.3.md')
+    old = register(previous, 'E88b')
+    new = register(caller, 'E89b')
     require(selected is None or selected in old, 'unknown rule')
     if not selected:
         earlier = resolve(index, evidence('E89'))
-        first = register(earlier, '0.21.0', 'D2.3.md')
+        first = register(earlier, 'E89')
         require(same_json(first, new) and same_json(earlier['inputs'], caller['inputs']) and
                 same_json(earlier['trials'], caller['trials']), 'installed repeat')
     claims = {}
@@ -82,6 +82,7 @@ def replay(index, selected=None):
             key = rule['id']
             if selected and selected != key:
                 continue
+            require(rule['supported'] != 'contrary', 'contrary link observation '+key)
             require(key not in claims and same_json(old[key], rule) and same_json(new[key], rule),
                     'catalogue disagreement '+key)
             claims[key] = dict(sources=paths, rule=rule)

@@ -81,7 +81,25 @@ class ClaimReplay(unittest.TestCase):
         baseline = resolve(index, evidence('E88b'))
         baseline['sha256'] = '0f16dffb88c607526de64c026c43027cc19716c2485fb3d0d521c663900277fa'
         with self.assertRaisesRegex(ValueError, 'public'):
-            register(baseline, '0.20.0', 'D2.2.md')
+            register(baseline, 'E88b')
+        with self.assertRaisesRegex(ValueError, 'package archive'):
+            register(resolve(index, evidence('E89')), 'E89b')
+
+    def test_partial_and_misdirected_links_cannot_confirm_a_negative(self):
+        index = saved()
+        grids = [resolve(index, build(name)) for name in ('E28b', 'E28e')]
+        for old, new in (data['runs'] for data in grids):
+            old['rows'][0][1]['extra'] = new['rows'][0][1]['extra']
+        self.assertEqual(repeated(cells, *grids)[0]['supported'], 'contrary')
+
+        data = resolve(index, evidence('E86b'))
+        row = data['rows'][0]
+        wire = bytes.fromhex(row['observed']['hex'])
+        changed = b'https://synthetic.invalid/no'
+        label = b'\x1b]8;;'+changed+b'\x1b\\there\x1b]8;;\x1b\\'
+        row['observed']['hex'] = wire.replace(b'there', label).hex()
+        row['parser']['grid']['labels'][0]['links'][1:6] = [changed.decode()]*5
+        self.assertEqual(list(per_client(data))[0]['supported'], 'contrary')
 
     def test_reopened_link_outside_grid_window_challenges_native_delivery(self):
         data = resolve(saved(), evidence('E86b'))
@@ -91,6 +109,15 @@ class ClaimReplay(unittest.TestCase):
         observed['hex'] = raw.replace(b']END', spill).hex()
         with self.assertRaisesRegex(ValueError, 'grid control'):
             list(per_client(data))
+
+    def test_missing_label_does_not_remove_the_adjacent_controls(self):
+        for arm, line, native in [(2, 0, 'contrary'), (3, 2, True)]:
+            data = resolve(saved(), evidence('E86b'))
+            row = data['rows'][arm]
+            row['observed']['hex'] = bytes.fromhex(row['observed']['hex']).replace(b'there', b'', 1).hex()
+            labels = row['parser']['grid']['labels']
+            labels[:] = [item for item in labels if item['row'] != line]
+            self.assertEqual(list(per_client(data))[arm]['supported'], native)
 
     def test_changed_wrapper_target_leaves_the_native_observation_intact(self):
         data = resolve(saved(), evidence('E86b'))
