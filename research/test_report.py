@@ -116,7 +116,7 @@ class ReportTest(unittest.TestCase):
         findings = re.findall(r'^## (F\d+)$', (ROOT / 'findings.md').read_text(), re.M)
         self.assertCountEqual(findings, re.findall(r'→ (F\d+) →', output))
         self.assertIn('Control E78/M06.5 · E80/M27.1 → Q27.1 → F81', output)
-        self.assertIn('E82/M28.2 → Q28.1 → F83', output)
+        self.assertIn('E82/M28.2, E82b/M28.2 → Q28.1 → F83', output)
         self.assertIn('Control E78/M06.5 · E81/M28.1 → Q28.1 → F82', output)
         self.assertIn('E35a/M10.1, E35b/M10.1 → Q10.1 → F40', output)
         model = next(line for line in lines if 'E21/M26.1 → Q26.1 → F26' in line)

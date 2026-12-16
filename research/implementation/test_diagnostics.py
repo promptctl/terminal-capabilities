@@ -5,13 +5,14 @@ import unittest
 from diagnostics_read import read
 
 
-def record():
-    return json.loads((Path(__file__).resolve().parents[1]/'evidence/E82.json').read_bytes())
+def record(key='E82b'):
+    return json.loads((Path(__file__).resolve().parents[1]/f'evidence/{key}.json').read_bytes())
 
 
 class Diagnostics(unittest.TestCase):
     def test_outcomes(self):
         rows = read(record())
+        self.assertEqual(rows, read(record('E82')))
         self.assertEqual(len(rows), 6)
         for result in rows.values():
             self.assertEqual(result, dict(report=True, human=True, decision=True))
