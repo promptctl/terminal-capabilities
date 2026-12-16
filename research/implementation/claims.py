@@ -11,11 +11,11 @@ from claim_sources import LINUX_PATHS, LOCATIONS, build, evidence, freeze, resol
 from claim_read import comparisons, destination, URI
 from description_read import read as description
 from link_records import HERE, ROOT, digest, require, same_json
-from withdrawals_read import impacts, register, PARSER, WRAPPER
+from withdrawals_read import impacts, register, trial_controls, WRAPPER
 
 INDEX = ROOT/evidence('E90')
-READERS = ['claims.py', 'claim_sources.py', 'claim_read.py', 'link_records.py', 'diagnostics_read.py']
-PACKAGES = [evidence('E88b'), evidence('E89')]
+READERS = ['claims.py', 'claim_sources.py', 'claim_read.py', 'link_records.py', 'diagnostics_read.py', '../read_npm.py']
+PACKAGES = [evidence('E88b'), evidence('E89b')]
 
 
 def identity():
@@ -23,12 +23,12 @@ def identity():
                 readers={file: digest(HERE/file) for file in READERS})
 
 
-def challenges(index):
+def swaps(index):
     # [LAW:verifiable-goals] Require both originals to verify before challenging either binding.
     local = evidence('E49c')
     wrapped = build('E28')
     require(description(resolve(index, local))['frames'] == 2, 'description control')
-    original = resolve(index, wrapped)
+    resolve(index, wrapped)
     blocked = []
     for a, b in [(wrapped, local), tuple(LINUX_PATHS.values())]:
         for expected, replacement in ((a, b), (b, a)):
@@ -39,6 +39,11 @@ def challenges(index):
                 blocked.append(dict(expected=expected, rejected=replacement))
             else:
                 raise ValueError('swapped record accepted')
+    return blocked
+
+
+def challenge(index):
+    original = resolve(index, build('E28'))
     arm, = [r for r in original['cases'] if r['version'] == 'tmux 3.8a' and r['setting'] == 'on']
     raw = bytes.fromhex(arm['output_hex'])
     specimens = [raw, raw.replace(URI, b'https://synthetic.invalid/no'), raw.replace(b'SAFE_CONTROL', b'LOST_CONTROL')]
@@ -52,7 +57,7 @@ def challenges(index):
             readings.append(dict(output_hex=sample.hex(), verdict='agrees' if uri == URI else 'contrary',
                                  destination=uri.decode() if uri else None))
     require([r['verdict'] for r in readings] == ['agrees', 'contrary', 'invalid'], 'challenge misclassified')
-    return dict(swaps=blocked, rule=WRAPPER, original=readings[0], changed_target=readings[1],
+    return dict(rule=WRAPPER, original=readings[0], changed_target=readings[1],
                 failed_control=readings[2])
 
 
@@ -62,6 +67,11 @@ def replay(index, selected=None):
     old = register(previous, '0.20.0', 'D2.2.md')
     new = register(caller, '0.21.0', 'D2.3.md')
     require(selected is None or selected in old, 'unknown rule')
+    if not selected:
+        earlier = resolve(index, evidence('E89'))
+        first = register(earlier, '0.21.0', 'D2.3.md')
+        require(same_json(first, new) and same_json(earlier['inputs'], caller['inputs']) and
+                same_json(earlier['trials'], caller['trials']), 'installed repeat')
     claims = {}
     # [LAW:single-enforcer] Use the recorded address to locate the comparison, then derive the
     # whole point independently. A changed address cannot substitute another arm's result.
@@ -90,7 +100,9 @@ def check(index, selected=None):
         require(same_json(saved, actual['trials']), 'retained trial changed')
     else:
         require(all(same_json(index[k], v) for k, v in actual.items()), 'retained replay changed')
-        require(same_json(index['challenges'], challenges(index)), 'retained challenges changed')
+        require(same_json(index['swaps'], swaps(index)), 'retained swaps changed')
+    if selected in (None, WRAPPER):
+        require(same_json(index['challenge'], challenge(index)), 'retained challenges changed')
     return actual
 
 
@@ -98,7 +110,8 @@ def collect():
     index = dict(**identity(), utc=datetime.now(timezone.utc).isoformat(), python=platform.python_version(),
                  system=platform.platform(), sources={path: freeze(path) for path in LOCATIONS})
     index.update(replay(index))
-    index['challenges'] = challenges(index)
+    index['challenge'] = challenge(index)
+    index['swaps'] = swaps(index)
     return index
 
 
@@ -122,20 +135,16 @@ def main():
     elif args.rule:
         result = check(index, args.rule)
         claim = result['claims'][args.rule]
-        paths = claim['sources']+PACKAGES
-        if result['trials']:
-            paths.append(build('E28b'))
-            if args.rule != PARSER:
-                paths.append(evidence('E86b'))
+        paths = claim['sources']+PACKAGES+trial_controls(args.rule)
         print(json.dumps(dict(rule=claim['rule'], sources={p: index['sources'][p] for p in paths},
                               installed_trials=result['trials']), indent=2))
     else:
-        result = check(index)
+        result = check(index, WRAPPER if args.challenge else None)
         if args.challenge:
-            print(json.dumps(index['challenges'], indent=2))
+            print(json.dumps(index['challenge'], indent=2))
         else:
             print(len(result['claims']), 'rules,', len(result['trials']), 'installed trials,',
-                  len(index['challenges']['swaps']), 'rejected swaps. Original agrees, changed URI contrary, lost control invalid.')
+                  len(index['swaps']), 'rejected swaps. Original agrees, changed URI contrary, lost control invalid.')
 
 
 if __name__ == '__main__':

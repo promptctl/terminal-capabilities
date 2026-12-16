@@ -4,6 +4,7 @@ import re
 from claim_sources import build, evidence, LINUX_PATHS
 from foundations.builds import read as envelopes, read_native
 from guard import source
+from identity_read import compare_row
 from link_records import HERE, ROOT, digest, link_cells, require, vte
 from sources import PAIRS
 from tmux_grid_read import read as grid
@@ -59,7 +60,8 @@ def cells(data):
 # [LAW:behavior-not-structure] Read the received URI independently from the recorded verdict.
 # Only the recorded reset, cursor and mode changes may intervene before the plain control.
 MODES = rb'(?:\x1b\(B|\x1b\[\??[0-9;]*[hlmHr])*'
-LABEL = rb'\x1b\]8;([^;\x1b]*);([^\x1b]+)\x1b\\LINK\x1b\]8;;\x1b\\'
+# [LAW:parse-dont-validate] The ASCII fixture uses ST. BEL would end the OSC before the label.
+LABEL = rb'\x1b\]8;([!-:<-~]*);([!-~]+)\x1b\\LINK\x1b\]8;;\x1b\\'
 
 
 def destination(raw, native=False):
@@ -107,6 +109,8 @@ def native(data):
 
 def per_client(data):
     for row, observation in zip(data['rows'], grid(data), strict=True):
+        # [LAW:domain-language] A linked plain control spoils the comparison. Each row has its own destination.
+        require(observation['scope_intact'], 'grid control outside label')
         active = 'hyperlinks' in row['before']['client'].split('|')[3].split(',')
         yield point('E86b', 'M02.3', 'tmux', data['version'].removeprefix('tmux '), 'native.delivery',
                     observation['native'] == 'linked', row['setting']+'/'+str(active).lower(),
@@ -118,11 +122,10 @@ def widget(installed, host, version):
     path = LINUX_PATHS[version]
     require(installed['controls'][path] == digest(ROOT/path), 'VTE source')
     frame, retained = vte(host, ROOT/path, version)
-    sample, = [row for row in installed['rows'] if row['request'] == dict(frame=frame, responder=0)]
-    parser = sample['result']['current']['parser']
-    require(parser['product'] == 'vte' and parser['version'] == version and
-            parser['at'] == 0 and parser['source'] == 'injected' and
-            parser['inferred'] == ('supported' if retained else 'unsupported'), 'VTE responder')
+    treatment = dict(frame=frame, responder=0)
+    sample, = [row for row in installed['rows'] if row['request'] == treatment]
+    require(compare_row(sample, version, treatment, 'supported', ('vte', version, 'injected', 'F86')),
+            'VTE responder')
     yield point('E85c', 'M07.5b', 'vte', version, 'osc8.parser', retained)
 
 
@@ -139,6 +142,16 @@ def comparisons():
 
 
 def repeated(reader, original, repeat):
+    # [LAW:verifiable-goals] A3 holds the release archives and description fixed across repeats.
+    if reader is cells:
+        def controls(data):
+            return data['config'], [(r['image_sha256'], r['child']) for r in data['runs']]
+    else:
+        def controls(data):
+            sources = data['provenance']
+            return ([sources['tmux_'+v+'_tar_sha256'] for v in ('3.2a', '3.3')],
+                    {r['version']: r['terminfo_sha256'] for r in data['cases']})
+    require(controls(original) == controls(repeat), 'replication controls')
     first = list(reader(original))
     require(first == list(reader(repeat)), 'replication disagrees')
     return first

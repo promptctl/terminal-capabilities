@@ -38,11 +38,12 @@ def addresses():
                                  'implementation/description_read.py']
     for path in LINUX:
         yield path, [('foundations/linux/study.md', '## M13.2')], ['foundations/linux/read.py']
-    yield evidence('E85c'), [(REGISTER, '## Q07.1 · M07.5b')], ['implementation/identity_read.py']
+    yield evidence('E85c'), [(REGISTER, '## Q07.1 · M07.5'), (REGISTER, '## Q07.1 · M07.5b')], ['implementation/identity_read.py']
     yield evidence('E86b'), [(REGISTER, '## Q02.1 · M02.3')], ['implementation/tmux_grid_read.py']
     yield evidence('E88'), CORRECTION, ['implementation/guard.py']
-    for name in ('E88b', 'E89'):
-        yield evidence(name), CORRECTION, ['implementation/withdrawals.py', 'implementation/withdrawals.mjs',
+    for name in ('E88b', 'E89', 'E89b'):
+        yield evidence(name), CORRECTION, ['implementation/tmux_links.py', 'implementation/withdrawals.py',
+                                           'implementation/withdrawals.mjs',
                                            'implementation/withdrawals_read.py']
 
 

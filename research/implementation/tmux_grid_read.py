@@ -93,7 +93,7 @@ def read(data):
         painted, ids, exact = spans(raw)
         require(painted == {n: label['links'] for n, label in labels.items()}, 'byte and cell disagreement')
         yield dict(native=targets[0], wrapped=targets[1], ids=ids,
-                   exact_bytes=exact and 'different' not in targets)
+                   scope_intact=exact, exact_bytes=exact and 'different' not in targets)
 
 
 if __name__ == '__main__':

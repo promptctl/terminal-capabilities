@@ -2,10 +2,10 @@ import json
 import unittest
 
 import claims
-from claim_read import destination, URI
+from claim_read import cells, destination, passthrough, per_client, repeated, widget, URI
 from claim_sources import build, evidence, LINUX_PATHS, resolve
 from link_records import ROOT
-from withdrawals_read import impacts, NATIVE, PARSER, WRAPPER
+from withdrawals_read import register, impacts, NATIVE, PARSER, WRAPPER
 
 
 def saved():
@@ -49,15 +49,61 @@ class ClaimReplay(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing comparison'):
             claims.check(index, arm)
 
+    def test_vte_must_have_an_attributed_reading(self):
+        index = saved()
+        version = '0.76.0'
+        host = resolve(index, LINUX_PATHS[version])
+        caller = resolve(index, evidence('E85c'))
+        for row in caller['rows']:
+            if 'reading' in row['result']:
+                row['result']['reading'] = None
+        with self.assertRaisesRegex(ValueError, 'emitter'):
+            list(widget(caller, host, version))
+
     def test_ubuntu_paths_are_independent(self):
         index = saved()
         del index['sources'][LINUX_PATHS['0.76.0']]
         other = 'vte/0.84.0/osc8.parser'
         self.assertTrue(claims.check(index, other)['claims'][other]['rule']['supported'])
+        del index['sources'][evidence('E86b')]
+        self.assertEqual(len(claims.check(index, PARSER)['trials']), 2)
+
+    def test_repeat_requires_the_same_archives(self):
+        index = saved()
+        repeat = resolve(index, build('E28e'))
+        repeat['runs'][0]['image_sha256'] = '0'*64
+        with self.assertRaisesRegex(ValueError, 'replication controls'):
+            repeated(cells, resolve(index, build('E28b')), repeat)
+        repeat = resolve(index, build('E28d'))
+        repeat['provenance']['tmux_3.3_tar_sha256'] = '0'*64
+        with self.assertRaisesRegex(ValueError, 'replication controls'):
+            repeated(passthrough, resolve(index, build('E28')), repeat)
+        baseline = resolve(index, evidence('E88b'))
+        baseline['sha256'] = '0f16dffb88c607526de64c026c43027cc19716c2485fb3d0d521c663900277fa'
+        with self.assertRaisesRegex(ValueError, 'public'):
+            register(baseline, '0.20.0', 'D2.2.md')
+
+    def test_reopened_link_outside_grid_window_challenges_native_delivery(self):
+        data = resolve(saved(), evidence('E86b'))
+        observed = data['rows'][2]['observed']
+        raw = bytes.fromhex(observed['hex'])
+        spill = b']\x1b]8;;'+URI+b'\x1b\\END\x1b]8;;\x1b\\'
+        observed['hex'] = raw.replace(b']END', spill).hex()
+        with self.assertRaisesRegex(ValueError, 'grid control'):
+            list(per_client(data))
+
+    def test_changed_wrapper_target_leaves_the_native_observation_intact(self):
+        data = resolve(saved(), evidence('E86b'))
+        row = data['rows'][3]
+        wire = bytes.fromhex(row['observed']['hex'])
+        changed = URI.replace(b'/id', b'/no')
+        row['observed']['hex'] = wire.replace(b'id=sample;'+URI, b'id=sample;'+changed).hex()
+        row['parser']['grid']['labels'][1]['links'][1:6] = [changed.decode()]*5
+        self.assertTrue(list(per_client(data))[3]['supported'])
 
     def test_different_uri_preserves_label_controls(self):
         index = saved()
-        challenge = claims.challenges(index)
+        challenge = claims.challenge(index)
         raw = bytes.fromhex(challenge['original']['output_hex'])
         self.assertEqual(destination(raw), URI)
         changed = bytes.fromhex(challenge['changed_target']['output_hex'])
@@ -65,7 +111,7 @@ class ClaimReplay(unittest.TestCase):
         self.assertEqual(changed.replace(destination(changed), URI), raw)
         lost = bytes.fromhex(challenge['failed_control']['output_hex'])
         self.assertIn(URI, lost)
-        for broken in (lost, raw.replace(b'LINK', b'LOST'), raw.replace(b'\x1b]8;;\x1b\\', b'')):
+        for broken in (lost, raw.replace(b'LINK', b'LOST'), raw.replace(URI, URI+b'\x07extra'), raw.replace(b'\x1b]8;;\x1b\\', b'')):
             with self.assertRaises(ValueError):
                 destination(broken)
         self.assertEqual(claims.check(index, WRAPPER)['trials'][0]['after'], 'path.unknown')
@@ -73,6 +119,8 @@ class ClaimReplay(unittest.TestCase):
     def test_installed_attribution_and_retirement(self):
         index = saved()
         for mutate in (
+            lambda trial: trial['before']['parser'].update(disposition='withdrawn'),
+            lambda trial: trial['after']['transport']['wrapped'].update(reason='rule.withdrawn'),
             lambda trial: trial.update(retained=False),
             lambda trial: trial.update(register=False),
             lambda trial: trial['after']['parser'].update(at=0),
@@ -80,7 +128,7 @@ class ClaimReplay(unittest.TestCase):
             lambda trial: trial['after']['audience'].update(action='native'),
             lambda trial: trial['after']['action'].update(text='plain-url'),
         ):
-            caller = resolve(index, evidence('E89'))
+            caller = resolve(index, evidence('E89b'))
             mutate(caller['trials'][4])
             with self.assertRaises(ValueError):
                 impacts(index, caller, {r['id']: r for r in caller['rules']}, NATIVE)
