@@ -90,7 +90,7 @@ console.log(report.advice.action.text, report.parser.withdrawn) // plain-url and
 session.close()
 ```
 
-An unknown rule ID throws. The original catalogue, earlier snapshots and `rulesFor('F07')` retain the published interpretation. Only matching exclusions appear in `lookup().withdrawn`, the parser report and the native or wrapped candidate from `tmuxLink(client, rules)`. Supply the same catalogue to `planAudience(request, clients, complete, rules)` and use endpoint support from the corrected sessions. [Replay a rule offline](research/implementation/D2.3.md) from a source checkout.
+An unknown rule or finding ID throws. Pass a finding ID as a string and a rule ID in a `{rule}` object. The original catalogue, earlier snapshots and `rulesFor('F07')` retain the published interpretation. Only matching exclusions appear in `lookup().withdrawn`, the parser report and the native or wrapped candidate from `tmuxLink(client, rules)`. Supply the same catalogue to `planAudience(request, clients, complete, rules)` and use endpoint support from the corrected sessions. [Replay a rule offline](research/implementation/D2.3.md) from a source checkout.
 
 ## Identify the display before sending a link
 

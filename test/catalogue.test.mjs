@@ -161,4 +161,18 @@ test('M29.1 • caller IDs remain private and a corroborating rule still counts'
   assert.equal(result.support, 'supported')
   assert.equal(result.matches[0].id, 'other')
   assert.throws(() => catalogue(extension, [{rule: 'missing'}]), /Unknown rule/)
+  assert.throws(() => catalogue(undefined, 'F07'), /array/)
+  assert.throws(() => catalogue(undefined, ['alacritty/0.11.0/osc8.parser']), /Unknown finding/)
+})
+
+test('a changing option readback cannot mix active and withdrawn settings', () => {
+  const id = 'tmux/3.8a/passthrough.delivery/on'
+  const point = facts.rulesFor('F33').find(p => p.id === id)
+  let reads = 0
+  const subject = {...point, ...point.conditions, scope, get setting() { return reads++ ? 'off' : 'on' }}
+  const result = catalogue(undefined, [{rule: id}]).lookup(subject, point.feature,
+    {subject, feature: point.feature, source: 'host', support: 'unknown'})
+  assert.equal(reads, 1)
+  assert.equal(result.withdrawn[0].id, id)
+  assert.equal(result.support, 'unknown')
 })
