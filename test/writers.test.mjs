@@ -100,3 +100,9 @@ test('selection indexes the array and the known report alias takes priority over
   assert.equal(view.check('underline.curly').action.text, 'reroute')
   assert.equal(view.check('colour').action.text, 'reroute')
 })
+
+test('only writer facts participate in selection', () => {
+  assert.throws(() => selectWriter(pipe), /array/)
+  assert.throws(() => selectWriter([{output: false}]), /descriptor/)
+  assert.equal(selectWriter([{...terminal, get terminfo() { throw Error('unexpected lookup') }}]).action.index, 0)
+})

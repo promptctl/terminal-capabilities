@@ -1,4 +1,4 @@
-import type {Capture, Operation} from './evidence.js'
+import type {WriterFacts, Operation} from './evidence.js'
 
 const handling = ['native', 'blocked', 'unknown', 'consumed', 'answered', 'wrapped'] as const
 type Handling = typeof handling[number]
@@ -96,7 +96,7 @@ function step(hop: Hop, at: number, operation: Operation): RouteStep {
 type Outcome = 'delivered' | 'unknown' | 'blocked' | 'transformed' | 'answered' | 'consumed'
 type Delivery = Readonly<{outcome: Outcome; at: number | 'formatter'; steps: readonly RouteStep[]}>
 // [LAW:single-enforcer] An unknown span prevents attribution. A later known barrier still rules out delivery.
-function walk(input: Capture, operation: Operation): Delivery {
+function walk(input: WriterFacts, operation: Operation): Delivery {
   const {path} = input
   const steps: RouteStep[] = []
   const finish = (outcome: Outcome, at: number | 'formatter') =>
@@ -137,7 +137,7 @@ function walk(input: Capture, operation: Operation): Delivery {
 }
 
 // [LAW:domain-language] Delivery ends at the parser boundary. It cannot attest to activation or paint.
-export function tracePath(input: Capture, operation: Operation) {
+export function tracePath(input: WriterFacts, operation: Operation) {
   const alternatives: Operation[] = operation === 'underline.curly' ? ['underline.single', 'text']
     : operation === 'hyperlink' || operation === 'underline.single' ? ['text'] : []
   const candidates = alternatives.map(op => Object.freeze({operation: op, ...walk(input, op)}))

@@ -6,6 +6,8 @@ import re
 import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from read_npm import read_sink
 
 
 def require(condition, field):
@@ -47,14 +49,9 @@ def read(record):
         if 'alternate' in wanted:
             inputs.append(dict(role='human', sink='alternate', output=dict(isTTY=True)))
         require(same_json(row['writers'], inputs) and row['cleaned'] is True and same_json(row['exit'], 0), 'caller')
-        for sink in sinks.values():
-            previous = 0
-            for elapsed, count in sink['reads']:
-                require(previous <= elapsed <= sink['end_ns'] and count > 0, 'read order')
-                previous = elapsed
-            require(0 <= sink['end_ns'] <= 10_000_000_000, 'deadline')
-            require(sink['eof'] is True and sink['replacements'] == 0 and
-                    sum(size for _, size in sink['reads']) == sink['bytes'] == len(sink['utf8'].encode()), 'capture')
+        for key, sink in sinks.items():
+            require(sink['replacements'] == 0, 'redaction')
+            read_sink(sink, wanted[key], 10_000_000_000, 0)
         raw = sinks['report']['utf8']
         # [LAW:verifiable-goals] Malformed output after complete capture refutes delivery.
         try:

@@ -25,9 +25,8 @@ function profile(input: Capture): Depth | 'none' | 'unknown' {
 // [LAW:domain-language] F58. Support here means the requested fidelity survives this path.
 const depths: readonly Depth[] = ['rgb', 'indexed', 'basic']
 function fidelity(input: Capture, depth: Depth) {
-  const {facts, delivery, blocks, active} = context(input, `colour.${depth}`)
-  if (active.some(item => (item.kind === 'preference' && item.value === 'never') ||
-    (item.kind === 'state' && item.value === 'disabled'))) blocks.push(reason('operation.disabled'))
+  const {facts, delivery, blocks, checkEnabled} = context(input, `colour.${depth}`)
+  checkEnabled()
   const blocked = blocks.length > 0 || facts.support === 'unsupported' || facts.support === 'conflict'
   return Object.freeze({depth, support: facts.support, delivery, blocked,
     reasons: Object.freeze([...blocks, ...facts.reasons])})

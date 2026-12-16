@@ -1,5 +1,5 @@
 import {tracePath} from './routes.js'
-import {assess, reason, type Capture, type Operation, type Reason, type Reasons} from './evidence.js'
+import {assess, reason, type Capture, type WriterFacts, type Operation, type Reason, type Reasons} from './evidence.js'
 
 // [LAW:one-source-of-truth] A declared writer kind is more specific than its TTY hint.
 export function display(input: Capture) {
@@ -7,14 +7,19 @@ export function display(input: Capture) {
   return kind === 'browser' || kind === 'tty' || (!kind && isTTY === true)
 }
 
-export function context(input: Capture, operation: Operation, sample?: string) {
+export function machineReason(input: WriterFacts) {
+  return input.overlap === 'machine' ? reason('sink.shared-machine')
+    : input.role === 'machine' ? reason('sink.machine') : undefined
+}
+
+export function context(input: WriterFacts, operation: Operation, sample?: string) {
   const facts = assess(input, operation, sample)
   const active = facts.before.map(i => input.observations[i]!)
   const transform = input.formatter[operation] ?? 'preserve'
   // [LAW:single-enforcer] A shared machine recipient constrains plain text too, before styling.
   const blocks: Reason<string>[] = []
-  if (input.overlap === 'machine') blocks.push(reason('sink.shared-machine'))
-  if (input.role === 'machine') blocks.push(reason('sink.machine'))
+  const machine = machineReason(input)
+  if (machine) blocks.push(machine)
   if (transform !== 'preserve') blocks.push(reason('formatter.' + transform))
   // [LAW:single-enforcer] Only uncertainty can be crossed by an operation's explicit force policy.
   const delivery = tracePath(input, operation)
@@ -26,17 +31,25 @@ export function context(input: Capture, operation: Operation, sample?: string) {
       blocks.push(reason('permission.denied', [facts.before[position]!]))
     }
   }
-  return {facts, active, blocks, delivery}
+  // [LAW:single-enforcer] Mode acquisition can use initially disabled state. A preference still applies.
+  function checkEnabled(initialState = false) {
+    const disabled = facts.before.filter(i => {
+      const item = input.observations[i]!
+      return item.kind === 'preference' && item.value === 'never' ||
+        !initialState && item.kind === 'state' && item.value === 'disabled'
+    })
+    if (disabled.length) blocks.push(reason('operation.disabled', disabled))
+  }
+  return {facts, active, blocks, delivery, checkEnabled}
 }
 
 // [LAW:single-enforcer] Scoped support, an interactive destination and a usable path precede a host effect.
 export function effect(input: Capture, operation: Operation, options: {block?: string | undefined; grant?: string | undefined; initialState?: boolean} = {}) {
-  const {facts, active, delivery, blocks} = context(input, operation)
+  const {facts, delivery, blocks, checkEnabled} = context(input, operation)
   if (options.block) blocks.push(reason(options.block))
   if (!display(input) || input.role === 'pager') blocks.push(reason('sink.noninteractive'))
   if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
-  if (active.some(item => item.kind === 'preference' && item.value === 'never' ||
-      !options.initialState && item.kind === 'state' && item.value === 'disabled')) blocks.push(reason('operation.disabled'))
+  checkEnabled(options.initialState)
   const grants = facts.before.filter(i => {
     const item = input.observations[i]!
     return item.kind === 'permission' && item.value === 'allow'
@@ -51,15 +64,10 @@ export function effect(input: Capture, operation: Operation, options: {block?: s
 }
 
 // [LAW:single-enforcer] F82. Plain text needs no feature advertisement. A known refusal still applies.
-export function textDecision(input: Capture, isolation?: Reason<string>) {
-  const {facts, delivery, blocks} = context(input, 'text')
+export function textDecision(input: WriterFacts, isolation?: Reason<string>) {
+  const {facts, delivery, blocks, checkEnabled} = context(input, 'text')
   if (isolation) blocks.unshift(isolation)
-  const disabled = facts.before.filter(i => {
-    const item = input.observations[i]!
-    return item.kind === 'state' && item.value === 'disabled' ||
-      item.kind === 'preference' && item.value === 'never'
-  })
-  if (disabled.length) blocks.push(reason('operation.disabled', disabled))
+  checkEnabled()
   const reasons: Reasons<string> = blocks.length
     ? Object.freeze([blocks[0]!, ...blocks.slice(1), ...facts.reasons] as const) : facts.reasons
   // [LAW:types-are-the-program] A rejected writer cannot supply a write action, even after narrowing.

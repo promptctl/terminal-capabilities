@@ -31,7 +31,7 @@ class Diagnostics(unittest.TestCase):
     def test_incomplete_run(self):
         sample = record()
         sample['trials'][2]['sinks']['report']['eof'] = False
-        with self.assertRaisesRegex(ValueError, 'capture'):
+        with self.assertRaisesRegex(ValueError, 'Truncated sink'):
             read(sample)
 
     def test_false_control_and_wrong_json_type(self):
@@ -39,7 +39,7 @@ class Diagnostics(unittest.TestCase):
         sample['trials'][0]['action']['index'] = True
         self.assertFalse(read(sample)['terminal']['decision'])
         sample['trials'][1]['sinks']['report']['reads'] = [[0, 25], [1, -1]]
-        with self.assertRaisesRegex(ValueError, 'read order'):
+        with self.assertRaisesRegex(ValueError, 'Unordered reads'):
             read(sample)
         sample['sha256'] = ''
         with self.assertRaisesRegex(ValueError, 'provenance'):

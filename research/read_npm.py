@@ -51,6 +51,23 @@ def require(ok, why):
         raise ValueError(why)
 
 
+def read_sink(sink, kind, deadline, prefix_bytes):
+    expected = [80, 24] if kind == "pty" else None
+    require(sink["kind"] == kind and sink["grid"] == expected, "Wrong descriptor")
+    payload = sink["utf8"]
+    require(sink["eof"] is True and len(payload.encode()) == sink["bytes"], "Truncated sink")
+    previous = total = 0
+    for relative, size in sink["reads"]:
+        require(type(relative) is int and type(size) is int and previous <= relative and size > 0, "Unordered reads")
+        previous = relative
+        total += size
+    require(previous <= sink["end_ns"] <= deadline, "Incomplete read")
+    require(payload.count("<fixture>") == sink["replacements"] and
+            total == sink["bytes"] + sink["replacements"] * (prefix_bytes - len("<fixture>")),
+            "Inconsistent raw lengths")
+    return payload
+
+
 def receive(case, request):
     # [LAW:parse-dont-validate] The shared pipe has one transcript, never a guessed partition.
     route = request["route"]
@@ -61,20 +78,7 @@ def receive(case, request):
     result = {}
     for name, kind in sinks[route].items():
         sink = case["sinks"][name]
-        expected = [80, 24] if kind == "pty" else None
-        require(sink["kind"] == kind and sink["grid"] == expected, "Wrong descriptor")
-        payload = sink["utf8"]
-        require(sink["eof"] is True and len(payload.encode()) == sink["bytes"], "Truncated sink")
-        previous = total = 0
-        for relative, size in sink["reads"]:
-            require(previous <= relative and size > 0, "Unordered reads")
-            previous = relative
-            total += size
-        require(previous <= sink["end_ns"] <= case["elapsed_ns"], "Incomplete read")
-        require(payload.count("<fixture>") == sink["replacements"] and
-                total == sink["bytes"] + sink["replacements"] * (case["prefix_bytes"] - len("<fixture>")),
-                "Inconsistent raw lengths")
-        result[name] = payload
+        result[name] = read_sink(sink, kind, case["elapsed_ns"], case["prefix_bytes"])
     return result
 
 

@@ -114,22 +114,10 @@ function pathOf(path: Target['path'], env: Environment, vocabulary: readonly Ope
 }
 
 // [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
-export function capture(target: Target) {
-  return captureTarget(target, target.resolveColour)
-}
-
-// [LAW:effects-at-boundaries] Plain writer selection has no colour policy to resolve.
-export function captureTarget(target: Target, resolveColour: Resolver | undefined) {
+export function captureWriter(target: Target) {
   const {output, env, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
+  if (!output || typeof output !== 'object' || Array.isArray(output)) throw new TypeError('Invalid output descriptor')
   const {kind, isTTY} = output
-  const {depth, motion = 'auto', glyph = 'auto'} = target
-  if (depth !== undefined && !['none', 'unknown', 'basic', 'indexed', 'rgb'].includes(depth)) throw new TypeError('Invalid depth')
-  if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
-    throw new TypeError('Invalid presentation intent')
-  }
-  const {links, activation = 'unknown', build} = target
-  if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
-  if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
   if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
   if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
   if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
@@ -143,7 +131,6 @@ export function captureTarget(target: Target, resolveColour: Resolver | undefine
     }
   }
   const environment: Environment = Object.freeze(selected)
-  const colour = preferences(environment, target.colour, resolveColour)
   const transforms: Formatter = {}
   const vocabulary = operations()
   for (const op of vocabulary) {
@@ -155,12 +142,28 @@ export function captureTarget(target: Target, resolveColour: Resolver | undefine
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,
     output: Object.freeze({kind, isTTY}),
-    build: build && copyBuild(build), activation, links, path: pathOf(target.path, selected, vocabulary),
+    path: pathOf(target.path, selected, vocabulary),
     role, overlap, formatter: Object.freeze(transforms),
-    env: environment, colour, depth, motion, glyph,
-    terminfo: target.terminfo && describeTerminfo(target.terminfo),
+    env: environment,
     observations: Object.freeze((observations ?? []).map(item => copyObservation(item, vocabulary)))
   })
+}
+export type WriterFacts = ReturnType<typeof captureWriter>
+
+// [LAW:decomposition] Routing can be decided before consulting any presentation policy or terminal database.
+export function capture(target: Target) {
+  const writer = captureWriter(target)
+  const {depth, motion = 'auto', glyph = 'auto'} = target
+  if (depth !== undefined && !['none', 'unknown', 'basic', 'indexed', 'rgb'].includes(depth)) throw new TypeError('Invalid depth')
+  if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
+    throw new TypeError('Invalid presentation intent')
+  }
+  const {links, activation = 'unknown', build} = target
+  if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
+  if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
+  return Object.freeze({...writer, depth, motion, glyph, activation, links, build: build && copyBuild(build),
+    colour: preferences(writer.env, target.colour, target.resolveColour),
+    terminfo: target.terminfo && describeTerminfo(target.terminfo)})
 }
 export type Capture = ReturnType<typeof capture>
 
@@ -183,7 +186,7 @@ export function supportOf(positive: boolean, negative: boolean): Support {
 
 // [LAW:single-enforcer] Exact sample matching prevents reusing a copy result for another string.
 // All indexes refer to the unfiltered capture, including later events.
-export function assess(input: Capture, operation: Operation, sample?: string) {
+export function assess(input: WriterFacts, operation: Operation, sample?: string) {
   const before: number[] = [], after: number[] = [], discarded: number[] = [], claims: number[] = []
   let positive = false, negative = false
   input.observations.forEach((item, i) => {

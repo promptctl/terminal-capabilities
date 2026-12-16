@@ -88,11 +88,12 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
   // [LAW:single-enforcer] Neither a wrapper nor a native route overrides a refusal of visible text.
   const needsText = operation === 'text' || operation === 'hyperlink' || attributes.some(op => op === operation)
   const routes = clients.map(({input, endpoint, channel}, index) => {
-    const native = tracePath(input, operation)
+    const decision = needsText ? textDecision(input) : undefined
+    const native = operation === 'text' ? decision!.delivery : tracePath(input, operation)
     const opaque = forwarding(input, shape, operation)
     const direct = native.outcome === 'delivered' && native.steps.every(s => s.kind === 'native')
     const paired = channel === 'paired'
-    const text = needsText ? textDecision(input).advice.action : undefined
+    const text = decision?.advice.action
     const reason = text?.kind === 'reroute' ? text.cause : endpoint !== 'supported' ? 'endpoint.' + endpoint
       : query && !paired ? 'return.unpaired'
       : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable'

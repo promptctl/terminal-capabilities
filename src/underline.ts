@@ -8,12 +8,9 @@ const fancyUnderlines: readonly Attribute[] = [
 
 function assessment(input: Capture, operation: Attribute) {
   const result = context(input, operation)
-  const {facts, active, delivery, blocks} = result
+  const {facts, checkEnabled, delivery, blocks} = result
   if (!display(input)) blocks.push(reason('sink.redirected'))
-  if (active.some(item => item.kind === 'preference' && item.value === 'never' ||
-      item.kind === 'state' && item.value === 'disabled')) {
-    blocks.push(reason('operation.disabled'))
-  }
+  checkEnabled()
   if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
   const reasons: Reasons<string> = blocks.length
     ? Object.freeze([blocks[0]!, ...blocks.slice(1), ...facts.reasons] as const) : facts.reasons
