@@ -493,4 +493,4 @@ All three reports retained the original advice and rejected an unrelated claim, 
 
 ## F91
 
-In [the initial replay](evidence/E93.json) and [the reviewed comparison](evidence/E93b.json), the [installed CLI](implementation/D4.1.md) selected plain, RGB and plain as the ConEmu output mask changed from 3 to 7 and back. The prior release chose RGB throughout. A failed lookup left processing unknown on a ConPTY standard handle while explicit pipe evidence indicated redirection. The separate console device had its own answer. The receiver verified emitted bytes under supplied Windows facts.
+In [the initial replay](evidence/E93.json) and [the release comparison](evidence/E93c.json), the [installed CLI](implementation/D4.1.md) selected plain, RGB and plain as the ConEmu output mask changed from 3 to 7 and back. The prior release chose RGB throughout. A failed lookup left processing unknown on a ConPTY standard handle while explicit pipe evidence indicated redirection. The separate console device had its own answer. The receiver verified emitted bytes under supplied Windows facts.

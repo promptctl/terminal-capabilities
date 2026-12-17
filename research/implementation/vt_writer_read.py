@@ -5,7 +5,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from colour_records import ROOT, receipt, require, same_json
+from colour_records import ROOT, digest, receipt, require, same_json
 from foundations.windows.read import validate
 from windows_read import read as windows
 
@@ -53,11 +53,15 @@ def read(data, heading='Package checks'):
     require(data['env'] == dict(TERM='xterm-256color', COLORTERM='truecolor') and
             same_json(data['pipes'], [True, True]), 'setup')
     # [LAW:verifiable-goals] Retain the original negative controls, including native restoration.
+    require(digest(ROOT/'foundations/windows/E24.json') ==
+            'f2adc6979a849dd91805a703ff117773eb81394beae5f8c5c8047dfe12d67847' and
+            digest(ROOT/'evidence/E48b.json') ==
+            'ae517616ba5528c92ad5c1753a0a9d39af3053fa261e35a02c4391a76c799c47', 'reference controls')
     reference = json.loads((ROOT/'foundations/windows/E24.json').read_bytes())
     validate(reference, ROOT/'foundations/windows')
     require(reference['cleanup']['collector_owned_children_closed'] is True, 'console cleanup')
     comparison = json.loads((ROOT/'evidence/E48b.json').read_bytes())
-    require('conemu-native' in windows(comparison), 'foreground comparison')
+    require('incomplete' not in windows(comparison)['conemu-native'], 'foreground comparison')
     streams = [bytes.fromhex(raw).split(b'\n') for raw in data['streams']]
     require(len(streams) == 2 and all(len(s) == len(CASES)*3+1 and s.pop() == b'' for s in streams), 'boundaries')
     require(len(data['rows']) == len(CASES)*6, 'row count')
@@ -75,6 +79,13 @@ def read(data, heading='Package checks'):
                         row['ns'] > 0, 'writer identity or clock')
                 require(re.fullmatch(rb'(X|\x1b\[[0-9;]+mX\x1b\[0m)\.', payload), 'frame or reset')
                 vt, cause = predict(expected[index], arm)
+                # [LAW:parse-dont-validate] Missing evidence invalidates even an already contrary answer.
+                fields = {'kind', 'encoding', 'forced'} if row['action']['kind'] == 'use' else {'kind', 'cause', 'text'}
+                require(fields <= row['action'].keys(), 'partial action')
+                mode = row.get('vt', {}).get('mode')
+                if mode is not None:
+                    require('status' in mode and (mode['status'] != 'read' or 'flags' in mode) and
+                            (mode['status'] != 'failed' or 'error' in mode), 'partial mode')
                 require(('vt' in row) == (vt is not None) and (not vt or vt.keys() <= row['vt'].keys()) and
                         'kind' in row['action'] and 'input' in row, 'partial report')
                 action = dict(kind='fallback', text='plain', cause=cause) if cause else dict(

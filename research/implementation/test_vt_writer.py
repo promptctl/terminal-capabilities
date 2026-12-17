@@ -5,13 +5,13 @@ from colour_records import ROOT
 from vt_writer_read import read
 
 
-def sample(name='E93b'):
+def sample(name='E93c'):
     return json.loads((ROOT/'evidence'/f'{name}.json').read_bytes())
 
 
 class WriterVT(unittest.TestCase):
     def test_replay(self):
-        for record, heading in [('E93', 'Initial comparison'), ('E93b', 'Package checks')]:
+        for record, heading in [('E93', 'Initial comparison'), ('E93b', 'Query comparison'), ('E93c', 'Package checks')]:
             outcomes = read(sample(record), heading)
             self.assertEqual(len(outcomes), 66)
             self.assertTrue(all(outcomes.values()))
@@ -24,6 +24,16 @@ class WriterVT(unittest.TestCase):
         data['rows'][0]['input'] = True
         data['streams'][0] = stream.replace(b'\x1b[0m', b'', 1).hex()
         with self.assertRaisesRegex(ValueError, 'reset'):
+            read(data)
+
+    def test_incomplete_action_or_mode_invalidates(self):
+        data = sample()
+        del data['rows'][4]['action']['cause']
+        with self.assertRaisesRegex(ValueError, 'partial action'):
+            read(data)
+        data = sample()
+        del data['rows'][4]['vt']['mode']['flags']
+        with self.assertRaisesRegex(ValueError, 'partial mode'):
             read(data)
 
     def test_scope_and_evidence(self):

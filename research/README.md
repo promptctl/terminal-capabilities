@@ -288,4 +288,4 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 
 [Following a diagnostic](implementation/D3.2.md) compares an incumbent CLI, bare pipe and installed stage-aware caller using the same converter. Run `python3 -IB research/implementation/colour_path_read.py research/evidence/E92d.json` to check both sides of each transformation and the receiving cells.
 
-[Windows writer processing](implementation/D4.1.md) replays the foreground masks and handle controls. Run `python3 -IB research/implementation/vt_writer_read.py research/evidence/E93b.json`.
+[Windows writer processing](implementation/D4.1.md) replays the foreground masks and handle controls. Run `python3 -IB research/implementation/vt_writer_read.py research/evidence/E93c.json`.
