@@ -120,7 +120,7 @@ def read(data, pilot=False, heading='Package checks'):
 
 
 if __name__ == '__main__':
-    for key in ('E95', 'E95b', 'E95c'):
-        outcomes = read(json.loads((ROOT/'evidence'/f'{key}.json').read_bytes()), key == 'E95', 'Viewport checks' if key == 'E95b' else 'Package checks')
+    for key in ('E95', 'E95b', 'E95c', 'E95d'):
+        outcomes = read(json.loads((ROOT/'evidence'/f'{key}.json').read_bytes()), key == 'E95', {'E95b': 'Viewport checks', 'E95c': 'Shared environment checks'}.get(key, 'Package checks'))
         require(all(outcomes), str(outcomes))
         print(key, 'two calibration controls and 19 complete invocations matched')

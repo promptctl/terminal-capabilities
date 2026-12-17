@@ -3,7 +3,7 @@ import unittest
 from logger_read import ROOT, read
 
 
-def sample(key='E95c'):
+def sample(key='E95d'):
     return json.loads((ROOT/'evidence'/f'{key}.json').read_bytes())
 
 
@@ -11,6 +11,7 @@ class LoggerComparison(unittest.TestCase):
     def test_replay(self):
         self.assertTrue(all(read(sample('E95'), True)))
         self.assertTrue(all(read(sample('E95b'), heading='Viewport checks')))
+        self.assertTrue(all(read(sample('E95c'), heading='Shared environment checks')))
         self.assertEqual(read(sample()), [True]*19)
 
     def test_corrupted_machine_or_destination(self):
