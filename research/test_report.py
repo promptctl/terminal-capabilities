@@ -133,7 +133,7 @@ class ReportTest(unittest.TestCase):
         wsl = next(line for line in lines if '→ F30' in line)
         self.assertIn('linux/evidence/ubuntu-24.04/E23/M13.2 (Q13.1)', wsl)
         host_findings = [line.split('→ Q13.1 → ')[1].split()[0] for line in lines if '→ Q13.1 → ' in line]
-        self.assertCountEqual(host_findings, ['F27', 'F28', 'F29', 'F30', 'F31', 'F50', 'F51', 'F52', 'F53'])
+        self.assertCountEqual(host_findings, ['F27', 'F28', 'F29', 'F30', 'F31', 'F50', 'F51', 'F52', 'F53', 'F91'])
         self.assertIn('E11/M06.1, E12/M06.1 → Q06.1 → F06', output)
         self.assertIn('Control E04/M02.1 · E13/M08.1, E14/M08.2 → Q08.1 → F08', output)
         self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', output)
