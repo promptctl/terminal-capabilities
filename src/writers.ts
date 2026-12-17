@@ -1,7 +1,7 @@
 import {catalogue} from './catalogue.js'
 import {colourDecision} from './presentation.js'
 import {linkDecision} from './links.js'
-import {prepareWriter, reason, sameScope, type Scope, type Environment, type Target} from './evidence.js'
+import {prepareWriter, reason, sameScope, type Scope, writerBatch, type Target} from './evidence.js'
 import {machineReason, textDecision} from './decision.js'
 
 // [LAW:domain-language] A sink names the final recipient after redirection, independently of descriptor number.
@@ -15,7 +15,7 @@ function writable(text: Text): text is Text & {advice: Extract<Text['advice'], {
 
 function rank(writers: readonly Writer[]) {
   if (!Array.isArray(writers)) throw new TypeError('Expected an array of writers')
-  const environments = new Map<Target['env'], Environment>()
+  const batch = writerBatch()
   const protectedSinks = new Set<string | undefined>()
   const scopes: Scope[] = []
   // [LAW:one-source-of-truth] The result indexes the caller's array, regardless of custom iteration order.
@@ -23,7 +23,7 @@ function rank(writers: readonly Writer[]) {
     const writer = writers[index]!
     const {sink} = writer
     if (sink !== undefined && (typeof sink !== 'string' || !sink.length)) throw new TypeError('Invalid sink identity')
-    const {input, complete} = prepareWriter(writer, environments)
+    const {input, complete} = prepareWriter(writer, batch)
     // [LAW:parse-dont-validate] A single scoped writer cannot present two independent sets of facts.
     const {scope} = input
     if (scope) {

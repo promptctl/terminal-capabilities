@@ -1,6 +1,6 @@
 import {copyScope, sameScope, supportOf, type Scope} from './scope.js'
 export {copyScope, sameScope, supportOf, type Scope, type Support} from './scope.js'
-import {captureOutput, type Output} from './endpoint.js'
+import {captureOutput, observeOutput, type Output} from './endpoint.js'
 import {selectInput, type InputHandle} from './input.js'
 import {colourEncoding, operations} from './operations.js'
 import {copyPath, type Path} from './routes.js'
@@ -136,8 +136,8 @@ function readEnvironment(env: Target['env'], fields: readonly EnvironmentKey[]) 
 }
 
 // [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
-function routing(target: Target, environment: Environment) {
-  const {output, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
+function routing(target: Target, environment: Environment, output: ReturnType<typeof observeOutput>) {
+  const {role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
   if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
   if (observations !== undefined && !Array.isArray(observations)) throw new TypeError('Expected an observation list')
   if (observations && !scope) throw new TypeError('Observations require an explicit target scope')
@@ -174,12 +174,18 @@ function routing(target: Target, environment: Environment) {
 export type WriterFacts = ReturnType<typeof routing>
 
 // [LAW:decomposition] Resolve presentation policy only after all aliases have been reconciled.
-export function prepareWriter(target: Target, shared?: Map<Target['env'], Environment>) {
-  const env = target.env
-  // [LAW:no-ambient-temporal-coupling] One launch environment may describe several handles in this selection.
-  const environment = shared?.get(env) ?? Object.freeze(readEnvironment(env, routingKeys))
-  shared?.set(env, environment)
-  const input = routing(target, environment)
+export function writerBatch() {
+  return {environments: new Map<Target['env'], Environment>(), outputs: new Map<Output, ReturnType<typeof observeOutput>>()}
+}
+
+// [LAW:no-ambient-temporal-coupling] Resolve shared sources once within a selection, never across calls.
+export function prepareWriter(target: Target, batch?: ReturnType<typeof writerBatch>) {
+  const {env, output} = target
+  const environment = batch?.environments.get(env) ?? Object.freeze(readEnvironment(env, routingKeys))
+  batch?.environments.set(env, environment)
+  const descriptor = batch?.outputs.get(output) ?? observeOutput(output)
+  batch?.outputs.set(output, descriptor)
+  const input = routing(target, environment, descriptor)
   return {input, complete: () => presentation(target, input, env)}
 }
 

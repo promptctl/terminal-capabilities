@@ -90,9 +90,14 @@ def check(row, grid, logger, tty, ci, paged, raw=False, alias=False, spare=False
     if paged:
         # [LAW:verifiable-goals] Follow the actual message through less as well as the grid.
         visible = bytes.fromhex(stage['output'])
-        matches &= visible.count(expected.encode()) == 1 and b'^[' not in visible
+        end_link = b'\x1b]8;;\x1b\\' if linked else b''
+        frame = b'\x1b[?1h\x1b=\r'+expected.encode()+b'\x1b[m'+end_link+b'\r\n\r\x1b[K\x1b[?1l\x1b>'
+        matches &= visible == frame
+        for index, before, after in stage['changes']:
+            require(index == 3 and int(before) ^ int(after) == 0x20000000, 'unexpected terminal change')
     if raw and quote:
-        require('^[]8;;' in ''.join(grid['rows']) and grid['labels'] == [], 'logger quote')
+        quoted = expected.replace('\x1b[38;5;67m', '').replace('\x1b[0m', '')
+        require(grid['rows'] == [quoted[:80], quoted[80:]] and grid['labels'] == [], 'logger quote')
         return True
     boundary = [None, None]
     cell = [67 if ink else None, URL if linked else None]

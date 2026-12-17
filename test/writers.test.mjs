@@ -177,3 +177,19 @@ test('text eligibility survives independent restrictions on decoration', () => {
   assert.equal(spare.action.colour.action.text, 'plain')
   assert.equal(spare.action.hyperlink.action.kind, 'use')
 })
+
+test('a logger and a direct fallback on one descriptor share facts within one call only', () => {
+  let n = 0
+  const output = {get isTTY() { return ++n > 1 }}
+  const writer = {output, env: {TERM: 'xterm-256color'}}
+  const logger = {...writer, formatter: {text: 'escape'}}
+  const first = planDiagnostic([logger, writer]).action
+  assert.equal(first.index, 1)
+  assert.equal(first.colour.action.text, 'plain')
+  assert.equal(n, 1)
+  assert.equal(planDiagnostic([logger, writer]).action.colour.action.encoding, 'indexed')
+  assert.equal(n, 2)
+  const pipe = {endpoint: {direction: 'output', platform: 'posix', handle: 'fd', transport: 'pipe'}}
+  const staged = planDiagnostic([{output: pipe, formatter: logger.formatter}, {output: pipe, role: 'pager'}])
+  assert.equal(staged.action.vtOutput.status, 'replay')
+})

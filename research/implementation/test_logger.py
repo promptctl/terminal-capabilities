@@ -15,10 +15,11 @@ class LoggerComparison(unittest.TestCase):
 
     def test_corrupted_machine_or_destination(self):
         data = sample()
+        data['rows'][5]['pager']['output'] += '1b5b324a'
         data['grids'][3]['labels'][0][1][1] += '/wrong'
         machine = data['rows'][18]['sinks']['report']
         machine['utf8'] = machine['utf8'].replace('missing', 'MISSING')
-        self.assertEqual([i for i, result in enumerate(read(data)) if not result], [1, 16])
+        self.assertEqual([i for i, result in enumerate(read(data)) if not result], [1, 3, 16])
 
     def test_invalidate_failed_controls(self):
         data = sample()
