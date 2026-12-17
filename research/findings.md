@@ -502,3 +502,7 @@ In [the installed comparison](implementation/D4.2.md), the same pipe carried pla
 ## F93
 
 In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8 but preserved the indexed foreground. Using the formatter facts kept its diagnosis readable. A direct writer retained the URL on the intended cells through less 668 -FRX. The complete JSON stream survived even the shared sink.
+
+## F94
+
+[The foreground comparison](implementation/D4.4.md) paired Windows Terminal on native Windows and WSL2 with kitty on Ubuntu and macOS. Eight observed grids agreed with the marker spacing before and after resize. With the measured writer facts the installed caller sent the fixed VT marker eight times. All 16 changed or withheld trials sent only READY in replay. The marker tests transport. It cannot establish the appropriate colour depth. The [failed Mac restoration](failed/E97.json) and an unmatched console window supply no negative capability evidence.

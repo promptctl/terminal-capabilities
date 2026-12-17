@@ -1,0 +1,257 @@
+{
+ "question": "Q13.1",
+ "method": "M13.11b",
+ "utc": "2026-12-17T12:24:41.957913+00:00",
+ "system": "ProductName:\t\tmacOS\nProductVersion:\t\t27.3\nBuildVersion:\t\t26C60",
+ "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+ "python": "3.13.15",
+ "pillow": "13.0.0",
+ "kitty": "kitty 0.51.1 created by Kovid Goyal",
+ "profile": [
+  "remember_window_size=no",
+  "initial_window_width=80c",
+  "initial_window_height=24c",
+  "background=#112233",
+  "foreground=#e8d8c8",
+  "macos_quit_when_last_window_closed=yes",
+  "allow_remote_control=socket-only",
+  "shell_integration=disabled",
+  "confirm_os_window_close=0",
+  "font_size=15",
+  "window_padding_width=0",
+  "cursor_blink_interval=0"
+ ],
+ "build": "26C60",
+ "run": null,
+ "commit": "d455a7d31966458a0ea89a4b7343a31d3622fba1",
+ "executable": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+ "remote": "95fe880a10bb79a35598fd1bf85f00cc939d81f434f93ea1b25fe809e0620ca8",
+ "source": "22d45a4b6cf76fb4e0ef2410881cf176fd00aeca40d85604c01c963ca1064c40",
+ "host": "ab02d73c8fafad1158e7fae5d69e3a19779de29671fc78a471efa66f53979ea0",
+ "harness": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+ "stage": "completed",
+ "blank": {
+  "size": [
+   1522,
+   906
+  ],
+  "patches": [],
+  "green": 545,
+  "id": 1,
+  "grid": [
+   80,
+   24
+  ],
+  "focused": true
+ },
+ "first": {
+  "size": [
+   1522,
+   906
+  ],
+  "patches": [
+   [
+    20,
+    100,
+    134,
+    170
+   ],
+   [
+    1388,
+    100,
+    1502,
+    170
+   ],
+   [
+    20,
+    800,
+    134,
+    870
+   ]
+  ],
+  "green": 24485,
+  "id": 1,
+  "grid": [
+   80,
+   24
+  ],
+  "focused": true
+ },
+ "second": {
+  "size": [
+   1748,
+   1044
+  ],
+  "patches": [
+   [
+    19,
+    99,
+    133,
+    169
+   ],
+   [
+    1615,
+    99,
+    1729,
+    169
+   ],
+   [
+    19,
+    939,
+    133,
+    1009
+   ]
+  ],
+  "green": 24485,
+  "id": 1,
+  "grid": [
+   92,
+   28
+  ],
+  "focused": true
+ },
+ "sent": "78",
+ "exit": 0,
+ "child": {
+  "case": "kitty-mac",
+  "tty": [
+   true,
+   true,
+   true
+  ],
+  "samples": [
+   {
+    "grid": [
+     80,
+     24
+    ],
+    "mapping": null,
+    "probes": {
+     "cursor": {
+      "request": "1b5b333b37481b5b366e",
+      "sent": 10,
+      "response": "1b5b333b3752",
+      "elapsed_ns": 255784375
+     },
+     "attributes": {
+      "request": "1b5b63",
+      "sent": 3,
+      "response": "1b5b3f36323b35323b63",
+      "elapsed_ns": 253685209
+     },
+     "size": {
+      "request": "1b5b313874",
+      "sent": 5,
+      "response": "1b5b383b32343b383074",
+      "elapsed_ns": 253973500
+     },
+     "unknown": {
+      "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+      "sent": 18,
+      "response": "",
+      "elapsed_ns": 251983417
+     }
+    },
+    "foreground": true,
+    "writer": {
+     "grid": [
+      80,
+      24
+     ],
+     "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3734482020202020201b5b333b3734482020202020201b5b32323b32482020202020201b5b32333b32482020202020201b5b306d1b5b48",
+     "sent": 109
+    },
+    "final": [
+     80,
+     24
+    ]
+   },
+   {
+    "grid": [
+     92,
+     28
+    ],
+    "mapping": null,
+    "probes": {
+     "cursor": {
+      "request": "1b5b333b37481b5b366e",
+      "sent": 10,
+      "response": "1b5b333b3752",
+      "elapsed_ns": 255207625
+     },
+     "attributes": {
+      "request": "1b5b63",
+      "sent": 3,
+      "response": "1b5b3f36323b35323b63",
+      "elapsed_ns": 250170333
+     },
+     "size": {
+      "request": "1b5b313874",
+      "sent": 5,
+      "response": "1b5b383b32383b393274",
+      "elapsed_ns": 254255458
+     },
+     "unknown": {
+      "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+      "sent": 18,
+      "response": "",
+      "elapsed_ns": 254961250
+     }
+    },
+    "foreground": true,
+    "writer": {
+     "grid": [
+      92,
+      28
+     ],
+     "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3836482020202020201b5b333b3836482020202020201b5b32363b32482020202020201b5b32373b32482020202020201b5b306d1b5b48",
+     "sent": 109
+    },
+    "final": [
+     92,
+     28
+    ]
+   }
+  ],
+  "before": {
+   "iflag": 27394,
+   "oflag": 3,
+   "cflag": 19200,
+   "lflag": 1483,
+   "vmin": 1,
+   "vtime": 0
+  },
+  "system": "Darwin",
+  "kernel": "27.3.0",
+  "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+  "size": [
+   80,
+   24
+  ],
+  "term": "xterm-kitty",
+  "foreground": true,
+  "active": {
+   "iflag": 24576,
+   "oflag": 2,
+   "cflag": 19200,
+   "lflag": 65,
+   "vmin": 1,
+   "vtime": 0
+  },
+  "key": "78",
+  "pending": 0,
+  "restored": true,
+  "after": {
+   "iflag": 27394,
+   "oflag": 3,
+   "cflag": 19200,
+   "lflag": 1483,
+   "vmin": 1,
+   "vtime": 0
+  },
+  "completed": true
+ },
+ "closed": true,
+ "removed": true,
+ "elapsed_ns": 4420994666
+}

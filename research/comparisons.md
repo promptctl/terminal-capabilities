@@ -506,3 +506,19 @@ Cross both writers with CI absent or 1, a PTY or pipe and no pager or less 668 -
 ## Q20.1 · M20.3b
 
 E95 sampled absolute buffer rows. A diagnostic that scrolls away could still satisfy that reader. Start each observation at the actual viewport origin. Challenge the instrument with a labelled frame followed by 24 line feeds. Require a positive scroll offset and no remaining visible label. Keep all M20.3 arms and controls.
+
+## Q13.1 · M13.11
+
+D4.4 tests the actual foreground writer around a resize. Predict that a Windows output with both processed and VT flags set, or a foreground POSIX TTY, can carry the C1.2 marker. A complete controlled frame without those patches challenges the prediction. Verify the actual process, output and receiver before interpreting a failure.
+
+* Repeat M13.8b unchanged via windows-ui on windows-2025. Compare Windows Terminal 1.25.3131.0 with native and WSL2 Ubuntu 24.04 processes using the pinned downloads. Keep independent before, active and restored handle modes, console or tty receipt, new foreground window and serving build, input and output records. Scope this comparison to the matched pair and retain the other launches.
+* On macOS 27.3 build 26C60 with kitty 0.51.1 and separately the Ubuntu 24.04 runner with distribution kitty, record exact packages, system, effective profile, tool digests and private window identity. Use a private socket, 80×24 request and 92×28 resize request. Check the effective sizes. Read only that session. Require a blank baseline, window focus, complete independent fd 1 writes at each size, and separate green rectangles at the indexed corners. Measure patch geometry independently of the writer grid. Keep the 250 ms cursor, attributes, size and unknown controls from M13.8b. Send x to the fixture, require 78, clean termios or mode restoration and normal exit. Allow ten seconds for each setup or resize barrier. No unrelated window data. Retain counts and positions only.
+* On macOS with Node 26.15.0 feed each newly measured writer and phase to the packed release, holding TERM=xterm-256color. Compare measured, VT bit cleared or negative isatty, and separately withheld observation. The adapter should select controls only for measured writers. Have the caller emit the corresponding observed frame or a literal label. Inspect the complete stream and independent xterm headless 6.0.0 grid. Those two control arms are replays. They make no additional live paint claims. Record archive, hashes, clocks, exits and cleanup. Lost source pairing, incomplete writes, broken control, stale size or failed cleanup withdraw the comparison. Distinguish failed launch, explicit refusal, unattempted arm and silence.
+
+## Q13.1 · M13.11b
+
+The [macOS pilot](failed/E97.json) reported a failed child restore even with kitty exit zero. It does not identify the changed termios field. Use the same marker, queries and foreground controls under the existing surface.owner on the dedicated PTY, which checks that fd 0 and fd 1 name the same device. Record pending bytes after the single key and before its TCSAFLUSH restoration. Require zero pending, exact attribute equality and child success independently of terminal exit. Only the private fixture owns this queue. Keep the other controls of M13.11.
+
+## Q13.1 · M13.11c
+
+The [first replay](evidence/E99.json) checked both a positive colour decision and VT controls before emitting the fixed RGB marker. A positive indexed colour action cannot establish truecolour. Isolate transport by checking only the VT action for this fixed experimental stimulus. Keep the three writer arms, complete streams, independent parser and live records of M13.11. This checks transport only.

@@ -21,7 +21,7 @@ def surface(image):
     # [LAW:parse-dont-validate] Reject measurements outside the sampled foreground window.
     width, height = image["size"]
     boxes = image["patches"]
-    check(image["focused"] and width > 0 and height > 0 and 0 <= image["green"] <= width * height,
+    check(image["focused"] is True and width > 0 and height > 0 and 0 <= image["green"] <= width * height,
           "uncontrolled surface")
     area = 0
     for x, y, right, bottom in boxes:
@@ -88,7 +88,7 @@ def observe(row, record):
     if child and host:
         check(all(host[k] == row[k] for k in ("app", "target", "case", "version")) and child["case"] == case
               and child["sha256"] == record["digests"]["child.py"], "unpaired record")
-    if not host.get("done") or "failure" in child or "failure" in row:
+    if host.get("done") is not True or "failure" in child or "failure" in row:
         result = dict(incomplete=host.get("stage") or row["stage"], child_failure=child.get("failure"),
                       ready=host.get("ready", False), error=host.get("error") or row.get("failure"))
         if (app == "console" and not linux and result["ready"] and host.get("child_launched") and
@@ -97,16 +97,16 @@ def observe(row, record):
             result.update(mapping=child.get("initial_mapping"), servers=host.get("console_children"))
         return result
     win = host["window"]
-    check(host["ready"] and win["match"] and win["candidates"] == 1 and
-          (app == "console" or win["launcher_owner"]) and
+    check(host["ready"] is True and win["match"] is True and win["candidates"] == 1 and
+          (app == "console" or win["launcher_owner"] is True) and
           (win["marker"] if app == "console" else win["owner"].lower() == WINDOWS[app]), "wrong serving window")
     if linux:
         wsl = record["wsl"]
-        check(wsl["stage"] == "verified" and wsl["v2"] and wsl["release"] == "24.04"
-              and wsl["sha256"] == BASE["wsl"]["install_digest_sha256"] and record["cleanup"]["unregistered"],
+        check(wsl["stage"] == "verified" and wsl["v2"] is True and wsl["release"] == "24.04"
+              and wsl["sha256"] == BASE["wsl"]["install_digest_sha256"] and record["cleanup"]["unregistered"] is True,
               "unverified distribution")
     check(child["tty"] == [True]*3 and child["system"] == ("Linux" if linux else "Windows") and
-          child["wsl"] == linux and (child["foreground"] if linux else host.get("child_launched")), "wrong child")
+          child["wsl"] is linux and (child["foreground"] if linux else host.get("child_launched")) is True, "wrong child")
     if linux:
         check(all(item["foreground"] is True for item in child["samples"]), "foreground changed")
     if app == "vscode":
@@ -118,14 +118,14 @@ def observe(row, record):
         if linux:
             check(row["extension"]["stage"] == "installed" and row["extension"]["id"] == "ms-vscode-remote.remote-wsl",
                   "unverified editor extension")
-    if not (child["restored"] and child["after"] == child["before"] and host["closed"] and not host["forced"]
+    if not (child["restored"] is True and child["after"] == child["before"] and host["closed"] is True and host["forced"] is False
             and host["exit"] == 0 and row["observer_exit"] == 0):
         return dict(incomplete="cleanup")
     if host.get("sent") != "78" or child.get("key") != "78":
         return dict(incomplete="key control", received=child.get("key"))
     first, second = child["samples"]
     visits = [sample(first, host["first"]), sample(second, host["second"])]
-    check(host["resize"]["applied"], "missing resize")
+    check(host["resize"]["applied"] is True, "missing resize")
     # [LAW:verifiable-goals] Failed paint controls leave the writer's measurements available.
     baseline = host["blank"]
     if not baseline["focused"] or baseline["patches"] or baseline["size"] != visits[0]["window"]:
