@@ -126,6 +126,7 @@ export function details(input: Capture, decision: Decision, parser: Parser, hist
   return Object.freeze({
     // [LAW:effects-at-boundaries] Exclude device names and private widget providers from shared reports.
     scope, output: Object.freeze({kind: input.output.kind, isTTY: input.output.isTTY}),
+    registration: input.receiver && (Object.hasOwn(input.receiver.handlers ?? {}, op) ? 'registered' : 'unreported'),
     vtOutput: input.vtOutput, role: input.role, overlap: input.overlap,
     path: publicPath(input.path), formatter: input.formatter[op] ?? 'preserve',
     evidence, before: Object.freeze(evidence.filter(e => e.disposition === 'applicable').map(e => e.index)),

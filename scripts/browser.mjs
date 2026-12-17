@@ -55,6 +55,16 @@ async function load(guarded) {
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}, handlers: {hyperlink: 'v2'}})
     if (panel.widget.columns !== 80 || panel.backend.columns !== 64 ||
         panel.handlers.hyperlink !== 'v2' || panel.vt !== undefined) throw Error('Widget evidence')
+    const standalone = snapshot(panel)
+    const via = provider => snapshot(inspectEndpoint({platform: 'posix', direction: 'output', handle: 'fd1',
+      transport: 'pipe', destination: {platform: 'browser', handle: 'remote', handlers: {hyperlink: provider}}}))
+    const originalPanel = via('first')
+    const secondPanel = via('second')
+    if (originalPanel.input.receiver.handlers.hyperlink !== 'first' ||
+        secondPanel.input.receiver.handlers.hyperlink !== 'second' ||
+        standalone.input.receiver.handlers.hyperlink !== 'v2' || standalone.vtOutput.rule !== 'vt.widget' ||
+        secondPanel.explain('hyperlink').registration !== 'registered' ||
+        secondPanel.check('hyperlink').support !== 'unknown') throw Error('Widget registration')
     const described = snapshot({output: panel.output, terminfo: {
       term: 'widget', origin: 'adapter', status: 'found', values: {colors: 256}}})
     if (described.check('colour').inferred !== 'indexed') throw Error('Browser description')

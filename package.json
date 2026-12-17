@@ -1,6 +1,6 @@
 {
   "name": "terminal-capabilities",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "description": "Which terminal a program is running in, what sits between it and the program, and what it can be sent — with the evidence for each answer.",
   "license": "MIT",
   "type": "module",

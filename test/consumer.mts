@@ -259,3 +259,12 @@ const disabledColour = snapshot({output: disabledConsole.output, env: {FORCE_COL
 if (disabledColour.vtOutput?.rule !== 'vt.disabled' || disabledColour.advice.action.kind !== 'fallback') {
   throw Error('Inactive console')
 }
+
+const pane = {platform: 'browser', handle: 'display', handlers: {hyperlink: 'current'}} as const
+for (const destination of [undefined, pane]) {
+  const writer = inspectEndpoint({platform: 'posix', direction: 'output', handle: 'fd1',
+    transport: 'pipe', isTTY: false, destination})
+  const result = snapshot(writer)
+  if (result.vtOutput?.action !== (destination ? 'controls' : 'literal') ||
+      result.input.receiver?.handlers?.hyperlink !== destination?.handlers.hyperlink) throw Error('Widget relay')
+}

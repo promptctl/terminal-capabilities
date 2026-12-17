@@ -14,10 +14,12 @@ export type ConsoleMode = Readonly<
 type Grid = Readonly<{columns: number; rows: number}>
 type Handlers = Readonly<Partial<Record<string, string>>>
 const transports = ['file', 'pipe', 'pty', 'conpty', 'wsl'] as const
+type Widget = Readonly<{platform: 'browser'; handlers?: Handlers | undefined; widget?: Grid | undefined; backend?: Grid | undefined}>
+type Receiver = Widget & Readonly<{handle: string}>
 type Platform =
   | {platform: 'windows'; mode?: ConsoleMode | undefined}
   | {platform: 'posix'; isTTY?: boolean | undefined}
-  | {platform: 'browser'; handlers?: Handlers | undefined; widget?: Grid | undefined; backend?: Grid | undefined}
+  | Widget
 
 export type Endpoint = Readonly<{
   handle: string
@@ -26,7 +28,7 @@ export type Endpoint = Readonly<{
   display?: string | undefined
 } & Platform & (
   | {direction: 'input'}
-  | {direction: 'output'; destination?: 'replay' | undefined}
+  | {direction: 'output'; destination?: 'replay' | Receiver | undefined}
 )>
 
 // [LAW:parse-dont-validate] Keep an unattempted lookup distinct from an unavailable API.
@@ -59,6 +61,17 @@ function name(value: unknown) {
   return value
 }
 
+function copyWidget(source: Widget): Widget {
+  const platform = 'browser'
+  const {handlers, widget, backend} = source
+  if (handlers !== undefined && (typeof handlers !== 'object' || Array.isArray(handlers))) {
+    throw new TypeError('Expected named widget handlers')
+  }
+  const copy = handlers === undefined ? undefined : Object.freeze(Object.fromEntries(
+    Object.entries(handlers).map(([operation, provider]) => [name(operation), name(provider)])))
+  return {platform, handlers: copy, widget: copyGrid(widget), backend: copyGrid(backend)}
+}
+
 function copyPlatform(source: Endpoint): Platform {
   const {platform} = source
   switch (platform) {
@@ -68,15 +81,7 @@ function copyPlatform(source: Endpoint): Platform {
       if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid descriptor TTY result')
       return {platform, isTTY}
     }
-    case 'browser': {
-      const {handlers, widget, backend} = source
-      if (handlers !== undefined && (typeof handlers !== 'object' || Array.isArray(handlers))) {
-        throw new TypeError('Expected named widget handlers')
-      }
-      const copy = handlers === undefined ? undefined : Object.freeze(Object.fromEntries(
-        Object.entries(handlers).map(([operation, provider]) => [name(operation), name(provider)])))
-      return {platform, handlers: copy, widget: copyGrid(widget), backend: copyGrid(backend)}
-    }
+    case 'browser': return copyWidget(source)
     default: throw new TypeError('Unknown endpoint platform')
   }
 }
@@ -86,6 +91,7 @@ function writer(host: Platform, transport: Endpoint['transport']): Output {
   const isTTY = host.platform === 'posix' ? host.isTTY : undefined
   if (transport === 'pipe' || transport === 'file') return {kind: transport, isTTY}
   if (host.platform === 'browser') return {kind: 'browser'}
+  if (host.platform === 'posix' && transport === 'pty') return {kind: 'tty', isTTY}
   if (host.platform === 'windows' && host.mode?.status === 'read') return {kind: 'tty'}
   return {isTTY}
 }
@@ -110,10 +116,12 @@ export function inspectEndpoint(source: Endpoint): Inspection {
     process: process === undefined ? undefined : name(process),
     display: display === undefined ? undefined : name(display)}
   if (direction === 'input') return Object.freeze({...facts, direction})
-  const {destination} = source
-  if (direction !== 'output' || (destination !== undefined && destination !== 'replay')) {
-    throw new TypeError('Invalid output endpoint')
-  }
+  if (direction !== 'output') throw new TypeError('Invalid output endpoint')
+  const receiver = source.destination
+  if (receiver !== undefined && receiver !== 'replay' &&
+      (host.platform !== 'posix' || receiver?.platform !== 'browser')) throw new TypeError('Invalid output destination')
+  const destination = typeof receiver === 'object'
+    ? Object.freeze({...copyWidget(receiver), handle: name(receiver.handle)}) : receiver
   const processedOutput = flags === undefined ? undefined : (flags & 0x0001) !== 0
   const endpoint = Object.freeze({...host, direction, handle: facts.handle, transport, destination})
   const output = Object.freeze({...writer(host, transport), endpoint})
@@ -136,7 +144,13 @@ function replay() {
 
 function processing(host: Extract<Inspection, {direction: 'output'}>, output: Output, outputOnly: boolean) {
   if (host.platform !== 'windows') {
-    return outputOnly ? Object.freeze({platform: host.platform, transport: host.transport, ...replay()}) : undefined
+    // [LAW:domain-language] F30–32. Only an explicit recipient connects a remote stream to a widget.
+    const result = outputOnly ? replay()
+      : typeof host.destination === 'object' || output.kind === 'browser' ? controls('vt.widget')
+      : output.kind === 'tty' || output.isTTY === true ? controls('vt.terminal')
+      : output.kind || output.isTTY === false ? literal('vt.redirected', 'disabled')
+      : literal('vt.unmeasured', 'unknown')
+    return Object.freeze({platform: host.platform, transport: host.transport, ...result})
   }
   const {mode, transport, processedOutput, vt} = host
   const evidence = {platform: host.platform, transport, mode, processedOutput, vt}
@@ -158,12 +172,21 @@ export function captureOutput(value: Output, pager: boolean) {
   const {endpoint, kind, isTTY} = value
   if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
   if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
-  if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output, outputOnly: false, vtOutput: undefined}
+  if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output, outputOnly: false, vtOutput: undefined, receiver: undefined}
   const host = inspectEndpoint(endpoint)
   if (host.direction !== 'output' || kind !== undefined && host.output.kind !== undefined && kind !== host.output.kind ||
       isTTY !== undefined && host.output.isTTY !== undefined && isTTY !== host.output.isTTY) throw new TypeError('Contradictory output endpoint')
   // [LAW:one-source-of-truth] Resolve the descriptor once. Replay stays output-only even if VT is disabled.
   const output = Object.freeze({...host.output, kind: host.output.kind ?? kind, isTTY: host.output.isTTY ?? isTTY})
+  if (host.platform === 'posix') {
+    const {kind, isTTY} = output
+    if (kind === 'browser' || kind && isTTY !== undefined && (kind === 'tty') !== isTTY ||
+        kind === 'file' && typeof host.destination === 'object') throw new TypeError('Contradictory POSIX descriptor')
+  }
   const outputOnly = host.destination === 'replay' || pager && output.kind !== 'file'
-  return {output, outputOnly, vtOutput: processing(host, output, outputOnly)}
+  const vtOutput = processing(host, output, outputOnly)
+  const widget = vtOutput.rule === 'vt.widget'
+    ? host.platform === 'browser' ? host.output.endpoint : host.destination : undefined
+  const receiver = typeof widget === 'object' && widget.platform === 'browser' ? widget : undefined
+  return {output, outputOnly, vtOutput, receiver}
 }
