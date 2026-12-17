@@ -125,7 +125,7 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
     if (operation === 'text') return {at, kind: 'native', source}
     if (operation !== 'colour' && !colourEncoding(operation)) return {at, kind: 'unknown', source}
     if (hop.kind === 'less') {
-      if (hop.version !== '668' || hop.output !== 'tty' || hop.options === 'unknown') return {at, kind: 'unknown', source}
+      if (hop.version === 'unknown' || hop.output !== 'tty' || hop.options === 'unknown') return {at, kind: 'unknown', source}
       return {at, kind: hop.options.some(s => s.includes('R')) ? 'native' : 'blocked', source}
     }
     return operation === 'colour.rgb' ? {at, kind: 'transformed', effect: 'rgb-to-indexed', source}
@@ -177,14 +177,13 @@ function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery
     Object.freeze({outcome, at, steps: Object.freeze(steps)})
   const formatter = input.formatter[operation]
   if (formatter === 'escape' || formatter === 'strip') return finish('blocked', 'formatter')
-  if (formatter === 'unknown') return finish('unknown', 'formatter')
   // Legacy blockedAt identifies a failed control sequence. It supplies no evidence about ordinary text.
   if (typeof path === 'object' && 'blockedAt' in path) {
     return finish(operation === 'text' ? 'unknown' : 'blocked', path.blockedAt)
   }
   const hops = typeof path === 'object' ? path.hops : []
   const end = typeof path === 'object' ? path.end : path === 'direct' ? 'display' : 'unknown'
-  let gap: number | undefined
+  let gap: number | 'formatter' | undefined = formatter === 'unknown' ? 'formatter' : undefined
   for (const [at, hop] of hops.entries()) {
     const next = step(hop, at, operation, hops.length === 1 && end === 'display', rules)
     steps.push(Object.freeze(next))

@@ -109,3 +109,27 @@ test('a measured RGB source can be converted without an environment hint', () =>
     'colour.rgb': 'blocked', 'colour.indexed': 'blocked'}}
   assert.equal(decide([closed, pager]).action.cause, 'colour.no-encoding')
 })
+
+test('measurement precedes conversion under force, without inventing a source on refusal', () => {
+  const scope = {target: 'tty', recipient: 'panel', generation: 2}
+  const rgb = {operation: 'colour.rgb', kind: 'support', value: true, scope, when: 'before', source: 'measurement'}
+  const writer = {output: {kind: 'tty'}, scope}
+  for (const value of [1, 4]) {
+    const observations = [rgb, {operation: 'colour', kind: 'depth', basis: 'unforced', value,
+      scope, source: 'host', when: 'before'}]
+    for (const env of [{}, {FORCE_COLOR: '3'}, {FORCE_COLOR: '2'}]) {
+      assert.equal(decide([cube], {...writer, observations, env}).action.encoding, 'indexed')
+    }
+  }
+  assert.equal(decide([cube], {...writer, observations: [{...rgb, value: false}]}).action.text, 'plain')
+})
+
+test('unknown spans preserve later barriers and report only relevant missing paths', () => {
+  const direct = {...writer, output: {kind: 'tty'}}
+  assert.deepEqual(check('colour', {...direct, path: 'unknown'}).action,
+    check('colour', {...direct, path: {hops: [], end: 'unknown'}}).action)
+  const blocked = snapshot(target([{...pager, options: ['-FX']}], {formatter: {colour: 'unknown'}}))
+  assert.equal(blocked.explain('colour').delivery.outcome, 'blocked')
+  const layer = {kind: 'layer', handles: {colour: 'native', text: 'native', 'colour.basic': 'blocked'}}
+  assert.equal(decide([layer, pager], {colour: {source: 'flag', value: 'basic'}}).action.cause, 'colour.no-encoding')
+})

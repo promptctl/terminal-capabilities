@@ -67,8 +67,10 @@ function fidelity(input: Capture, depth: Depth, staged: boolean) {
   if (staged && delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
   const blocked = blocks.length > 0 || facts.support === 'unsupported' || facts.support === 'conflict'
   const reasons = Object.freeze([...blocks, ...facts.reasons])
-  const converted = delivery.outcome === 'transformed' && delivery.steps.some(s => s.effect === 'rgb-to-indexed')
-  const measured = facts.support === 'supported' && (!blocked || converted && blocks.length === 1 && blocks[0] === pathBlock)
+  // [LAW:single-enforcer] Only the converter's own transformation can be overcome by choosing its output.
+  const converted = delivery.outcome === 'transformed' && delivery.steps.some(s => s.effect === 'rgb-to-indexed') &&
+    blocks.every(block => block === pathBlock) && facts.support !== 'unsupported' && facts.support !== 'conflict'
+  const measured = facts.support === 'supported' && (!blocked || converted)
   return {facts, measured, converted, encoding: Object.freeze({depth, support: facts.support, delivery, blocked, reasons})}
 }
 
@@ -78,7 +80,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   if (text.advice.action.kind === 'reroute' && !blocks.length) blocks.push(reason('text.unavailable'))
   const {requested, source, malformed, suppressed} = input.colour
   const hops = typeof input.path === 'object' && 'hops' in input.path ? input.path.hops : []
-  const staged = typeof input.path === 'object' && 'hops' in input.path
+  const staged = hops.length > 0
   const pager = input.role === 'pager' || (input.output.kind === 'pipe' || !input.output.kind) &&
     hops.some(h => h.kind === 'less' && h.output === 'tty')
   const assessed = depths.map(depth => fidelity(input, depth, staged))
@@ -99,17 +101,18 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   // [LAW:single-enforcer] F90. Rank the source before conversion, then require an intact indexed path.
   const measured = assessed.find(item => item.measured)
   const preferred = explicit ? depths[Math.max(first, ceiling)] : measured?.encoding.depth ?? estimate
-  const translated = preferred === 'rgb' && assessed.some(item => item.converted)
+  const conversion = assessed.find(item => item.converted)
+  const translated = !!conversion && (conversion.measured || preferred === 'rgb' && inferred !== 'none')
   const eligible = (e: typeof encodings[number], index: number) =>
     !unavailable && index >= first && !e.blocked &&
-    (e.support === 'supported' || inferred !== 'none' && (e.depth === preferred || translated && e.depth === 'indexed'))
+    (e.support === 'supported' || inferred !== 'none' && e.depth === preferred || translated && e.depth === 'indexed')
   const choice = encodings.find(eligible)
   const support: Support = facts.support !== 'unknown' ? facts.support
     : unavailable ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
   const forced = requested !== 'never' && requested !== 'auto'
   if (support === 'conflict' || support === 'unsupported' || unavailable) blocks.push(reason('colour.unavailable'))
   if (!choice) {
-    if (staged && encodings.some(e => e.delivery.outcome === 'unknown')) blocks.push(reason('path.unknown'))
+    if (staged && encodings.some((e, i) => i >= first && e.delivery.outcome === 'unknown')) blocks.push(reason('path.unknown'))
     blocks.push(reason('colour.no-encoding'))
   }
   if (requested === 'never') blocks.push(reason('colour.disabled'))

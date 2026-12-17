@@ -1,4 +1,4 @@
-"""M30.3. Collect caller, intermediary and recipient observations separately."""
+"""M30.4. Collect caller, intermediary and recipient observations separately."""
 from contextlib import ExitStack
 from datetime import datetime, timezone
 import fcntl
@@ -76,12 +76,14 @@ def display(raw, options, home):
             while True:
                 if time.monotonic_ns()-start > 10_000_000_000 or len(data) > 8192:
                     raise ValueError('pager timeout or overflow')
-                if select.select([master], [], [], 0.05)[0]:
+                # After the last writer exits, one final readiness check includes its final write.
+                exited = owner.poll() is not None
+                if select.select([master], [], [], 0 if exited else 0.05)[0]:
                     part = os.read(master, 4096)
                     if not part:
                         break
                     data.extend(part)
-                elif owner.poll() is not None:
+                elif exited:
                     break
             if owner.wait(timeout=1):
                 raise RuntimeError(owner.stderr.read().decode())
@@ -128,7 +130,7 @@ def run(node, home, name, mode):
 
 def collect(node, version, archive, package):
     start = time.monotonic_ns()
-    record = dict(question='Q30.1', method='M30.3', package=package, sha256=archive,
+    record = dict(question='Q30.1', method='M30.4', package=package, sha256=archive,
                   utc=datetime.now(timezone.utc).isoformat(), system=platform.platform(),
                   node=version, python=platform.python_version(), recorder=digest(HERE),
                   caller=digest('colour_path.mjs'), observer=digest(OBSERVER),

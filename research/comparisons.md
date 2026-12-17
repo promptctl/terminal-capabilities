@@ -474,3 +474,7 @@ Retain M30.1's predictions, treatments, builds and rejection rules. The [first c
 ## Q30.1 · M30.3
 
 Retain M30.2. The paired [setup controls](evidence/E92b.json) using [the second collector](https://github.com/promptctl/terminal-capabilities/blob/7f59857/research/implementation/colour_path.py) each left a local flag delta of 0x20000000. Darwin's [termios header](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/termios.h) identifies this as PENDIN, the state for reprocessing pending input. Check the immediate difference, then query the readable input count on the controlling terminal with FIONREAD. Retain the count and the settings after this observation. Reject any queued bytes, any immediate change except PENDIN, or any remaining setting change. No flushing, mode changes or synthetic input between the samples. Capture while the session owner is still alive.
+
+## Q30.1 · M30.4
+
+Repeat M30.3 for the release after correcting how a measured source, a lower host estimate and an explicit request compose. Check the final readable bytes after the session owner exits. Checking exit only after an empty read window could miss a last write. Keep the same time bound. Decode literal ESC notation from the received payload independently of the prediction. An intact quoted RGB payload where plain was expected is contrary. Use this interpretation to recheck M30.3 as well.
