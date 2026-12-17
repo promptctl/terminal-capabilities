@@ -285,3 +285,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 ## Replay colour decisions
 
 [Colour per writer](implementation/D3.1.md) compares the same environment at two PTYs, typed descriptions, raw bit counts and user preferences. Run `python3 -IB research/implementation/depth_read.py research/evidence/E91e.json` to compare the public advice with each stream.
+
+[Following a diagnostic](implementation/D3.2.md) compares an incumbent CLI, bare pipe and installed stage-aware caller using the same converter. Run `python3 -IB research/implementation/colour_path_read.py research/evidence/E92d.json` to check both sides of each transformation and the receiving cells.

@@ -32,6 +32,8 @@ async function load(guarded) {
     const colourWriter = {output: {kind: 'browser'}, env: {TERM: 'widget'},
       terminfo: {term: 'widget', origin: 'fixture', status: 'found', values: {RGB: '8/8/8'}}}
     if (check('colour', colourWriter).action.encoding !== 'rgb') throw Error('Direct colour')
+    if (check('colour', {...colourWriter, path: {hops: [{kind: 'quantize', palette: 'xterm-256'}],
+      end: 'display'}}).action.encoding !== 'indexed') throw Error('Indexed foreground')
     const display = createSession({output: {kind: 'browser'}})
     display.inject({kind: 'version', identity: 'VTE(7600)'}, {responder: 0})
     if (display.snapshot().check('hyperlink').action.text !== 'include-url') throw Error('Display identity')

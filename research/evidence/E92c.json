@@ -1,0 +1,2635 @@
+{
+  "question": "Q30.1",
+  "method": "M30.3",
+  "package": "0.23.0",
+  "sha256": "b43d1c9ecdad54b4dbb7fd04fe0400e695487a49b4c6c7f308c05a3c8dd0347f",
+  "utc": "2026-12-17T04:29:01.246085+00:00",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "node": "v26.15.0",
+  "python": "3.15.3",
+  "recorder": "ed5300c5f44d635cc9e22916f7b93b5ac407971f8d490e6080fedd0a3e0d6764",
+  "caller": "19de3323b327a2f583efeaf1110c9255c1fc9fb1cf0cb026b92d092fed2566b9",
+  "observer": "c8fc3d2c1c8b1422e24423c6d7e32e64837ea5c885e3bc1e2e40076b5e9ae51f",
+  "lock": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1",
+  "less": "less 668 (POSIX regular expressions)",
+  "rows": [
+    {
+      "name": "preserve",
+      "mode": "control",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "control",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "producer": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "formatted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "converted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44305666,
+        "output": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "preserve",
+      "mode": "incumbent",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "incumbent",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "use",
+          "encoding": "rgb"
+        },
+        "ns": 28541,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "formatted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "converted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44344709,
+        "output": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "preserve",
+      "mode": "bare",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "bare",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "sink.redirected"
+        },
+        "inferred": "unknown",
+        "requested": "auto",
+        "reason": "sink.redirected",
+        "ns": 1809625,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 42890292,
+        "output": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "preserve",
+      "mode": "complete",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "complete",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "inferred": "rgb",
+        "requested": "auto",
+        "reason": "colour.pager",
+        "ns": 2284042,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "formatted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "converted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44440792,
+        "output": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "quoted",
+      "mode": "control",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "control",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "producer": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "formatted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "converted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "pager": {
+        "options": [
+          "-FX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 43647583,
+        "output": "1b5b3f31681b3d0d501b5b376d4553431b5b32376d5b33383b323b39343b3133353b3137356d521b5b376d4553431b5b32376d5b33383b323b39363b3133353b3137356d541b5b376d4553431b5b32376d5b306d2e454e440d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "quoted",
+      "mode": "incumbent",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "incumbent",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain"
+        },
+        "ns": 26958,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 45490125,
+        "output": "1b5b3f31681b3d0d5052542e454e440d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "quoted",
+      "mode": "bare",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "bare",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "sink.redirected"
+        },
+        "inferred": "unknown",
+        "requested": "auto",
+        "reason": "sink.redirected",
+        "ns": 2193500,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 45790792,
+        "output": "1b5b3f31681b3d0d5052542e454e440d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "quoted",
+      "mode": "complete",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "complete",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "path.blocked"
+        },
+        "inferred": "rgb",
+        "requested": "auto",
+        "reason": "path.blocked",
+        "ns": 2463125,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 45438958,
+        "output": "1b5b3f31681b3d0d5052542e454e440d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "strip",
+      "mode": "control",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "control",
+        "formatter": {
+          "colour": "strip"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "producer": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44223417,
+        "output": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "strip",
+      "mode": "incumbent",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "incumbent",
+        "formatter": {
+          "colour": "strip"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain"
+        },
+        "ns": 18417,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44186958,
+        "output": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "strip",
+      "mode": "bare",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "bare",
+        "formatter": {
+          "colour": "strip"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "sink.redirected"
+        },
+        "inferred": "unknown",
+        "requested": "auto",
+        "reason": "sink.redirected",
+        "ns": 1687083,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 43566125,
+        "output": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "strip",
+      "mode": "complete",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "complete",
+        "formatter": {
+          "colour": "strip"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "formatter.strip"
+        },
+        "inferred": "rgb",
+        "requested": "auto",
+        "reason": "formatter.strip",
+        "ns": 1835583,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44072375,
+        "output": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "cube",
+      "mode": "control",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "control",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "quantize",
+            "palette": "xterm-256"
+          },
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "producer": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "formatted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "converted": "501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 43061791,
+        "output": "1b5b3f31681b3d0d501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "cube",
+      "mode": "incumbent",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "incumbent",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "quantize",
+            "palette": "xterm-256"
+          },
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "use",
+          "encoding": "indexed"
+        },
+        "ns": 28791,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e440a",
+      "formatted": "501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e440a",
+      "converted": "501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44132958,
+        "output": "1b5b3f31681b3d0d501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "cube",
+      "mode": "bare",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "bare",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "quantize",
+            "palette": "xterm-256"
+          },
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "sink.redirected"
+        },
+        "inferred": "unknown",
+        "requested": "auto",
+        "reason": "sink.redirected",
+        "ns": 1942834,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 43517417,
+        "output": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "cube",
+      "mode": "complete",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "complete",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "quantize",
+            "palette": "xterm-256"
+          },
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "use",
+          "encoding": "indexed",
+          "forced": false
+        },
+        "inferred": "rgb",
+        "requested": "auto",
+        "reason": "colour.pager",
+        "ns": 1987625,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e440a",
+      "formatted": "501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e440a",
+      "converted": "501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44485166,
+        "output": "1b5b3f31681b3d0d501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "missing",
+      "mode": "incumbent",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "incumbent",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": "unknown"
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain"
+        },
+        "ns": 16542,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 42704083,
+        "output": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "missing",
+      "mode": "bare",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "bare",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": "unknown"
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "sink.redirected"
+        },
+        "inferred": "unknown",
+        "requested": "auto",
+        "reason": "sink.redirected",
+        "ns": 1689667,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44402167,
+        "output": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "missing",
+      "mode": "complete",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor"
+      },
+      "stimulus": {
+        "mode": "complete",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": "unknown"
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "path.unknown"
+        },
+        "inferred": "rgb",
+        "requested": "auto",
+        "reason": "path.unknown",
+        "ns": 1859542,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "5052542e454e440a",
+      "formatted": "5052542e454e440a",
+      "converted": "5052542e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 45691792,
+        "output": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "split",
+      "mode": "incumbent",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor",
+        "FORCE_COLOR": "3"
+      },
+      "stimulus": {
+        "mode": "incumbent",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "use",
+          "encoding": "rgb"
+        },
+        "ns": 22791,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "formatted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "converted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44655125,
+        "output": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "split",
+      "mode": "bare",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor",
+        "FORCE_COLOR": "3"
+      },
+      "stimulus": {
+        "mode": "bare",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": true
+        },
+        "inferred": "unknown",
+        "requested": "rgb",
+        "reason": "colour.forced",
+        "ns": 2094958,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "formatted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "converted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 44370459,
+        "output": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "split",
+      "mode": "complete",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor",
+        "FORCE_COLOR": "3"
+      },
+      "stimulus": {
+        "mode": "complete",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "separate"
+      },
+      "report": {
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": true
+        },
+        "inferred": "rgb",
+        "requested": "rgb",
+        "reason": "colour.forced",
+        "ns": 1938709,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": false,
+      "producer": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "formatted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "converted": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+      "pager": {
+        "options": [
+          "-FRX"
+        ],
+        "grid": [
+          24,
+          80
+        ],
+        "restored": true,
+        "pending": 0,
+        "changes": [
+          [
+            3,
+            "1483",
+            "536872395"
+          ]
+        ],
+        "exit": 0,
+        "errors": "",
+        "ns": 43664208,
+        "output": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+      }
+    },
+    {
+      "name": "shared",
+      "mode": "incumbent",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor",
+        "FORCE_COLOR": "3"
+      },
+      "stimulus": {
+        "mode": "incumbent",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "machine"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "reroute"
+        },
+        "ns": 401459,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": true,
+      "producer": ""
+    },
+    {
+      "name": "shared",
+      "mode": "bare",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor",
+        "FORCE_COLOR": "3"
+      },
+      "stimulus": {
+        "mode": "bare",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "machine"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "reroute",
+          "cause": "sink.shared-machine"
+        },
+        "inferred": "unknown",
+        "requested": "rgb",
+        "reason": "sink.shared-machine",
+        "ns": 1722917,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": true,
+      "producer": ""
+    },
+    {
+      "name": "shared",
+      "mode": "complete",
+      "env": {
+        "TERM": "xterm-256color",
+        "COLORTERM": "truecolor",
+        "FORCE_COLOR": "3"
+      },
+      "stimulus": {
+        "mode": "complete",
+        "formatter": {
+          "colour": "preserve"
+        },
+        "hops": [
+          {
+            "kind": "less",
+            "version": "668",
+            "output": "tty",
+            "options": [
+              "-FRX"
+            ]
+          }
+        ],
+        "overlap": "machine"
+      },
+      "report": {
+        "action": {
+          "kind": "fallback",
+          "text": "reroute",
+          "cause": "sink.shared-machine"
+        },
+        "inferred": "rgb",
+        "requested": "rgb",
+        "reason": "sink.shared-machine",
+        "ns": 2108250,
+        "pipes": [
+          true,
+          true
+        ]
+      },
+      "exit": 0,
+      "machine": "7b226f6b223a747275657d0a",
+      "merged": true,
+      "producer": ""
+    }
+  ],
+  "display": {
+    "version": "6.0.0",
+    "engine": "17a90b650cf6b77cce2b98c4063884d43545e4ce177a54b76ccfc906f1aacaed",
+    "results": [
+      {
+        "hex": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                50331648,
+                6195119
+              ],
+              [
+                50331648,
+                6326191
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 2393000
+      },
+      {
+        "hex": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                50331648,
+                6195119
+              ],
+              [
+                50331648,
+                6326191
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1305083
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1284375
+      },
+      {
+        "hex": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                50331648,
+                6195119
+              ],
+              [
+                50331648,
+                6326191
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1255583
+      },
+      {
+        "hex": "1b5b3f31681b3d0d501b5b376d4553431b5b32376d5b33383b323b39343b3133353b3137356d521b5b376d4553431b5b32376d5b33383b323b39363b3133353b3137356d541b5b376d4553431b5b32376d5b306d2e454e440d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PESC[38;2;94;135;175mRESC[38;2;96;135;175mTESC[0m.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1546125
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e440d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1243958
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e440d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1320917
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e440d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1210042
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1248750
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 295750
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1283667
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1213417
+      },
+      {
+        "hex": "1b5b3f31681b3d0d501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                33554432,
+                67
+              ],
+              [
+                33554432,
+                67
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1219417
+      },
+      {
+        "hex": "1b5b3f31681b3d0d501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                33554432,
+                67
+              ],
+              [
+                33554432,
+                67
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1217542
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1184958
+      },
+      {
+        "hex": "1b5b3f31681b3d0d501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                33554432,
+                67
+              ],
+              [
+                33554432,
+                67
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1294250
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1195459
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1197292
+      },
+      {
+        "hex": "1b5b3f31681b3d0d5052542e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1259666
+      },
+      {
+        "hex": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                50331648,
+                6195119
+              ],
+              [
+                50331648,
+                6326191
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1223208
+      },
+      {
+        "hex": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                50331648,
+                6195119
+              ],
+              [
+                50331648,
+                6326191
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1209416
+      },
+      {
+        "hex": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e",
+        "rows": [
+          {
+            "y": 0,
+            "text": "PRT.END",
+            "foreground": [
+              [
+                0,
+                -1
+              ],
+              [
+                50331648,
+                6195119
+              ],
+              [
+                50331648,
+                6326191
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0,
+                -1
+              ]
+            ]
+          }
+        ],
+        "ns": 1197375
+      }
+    ],
+    "disposed": true
+  },
+  "exit": 0,
+  "removed": true,
+  "elapsed_ns": 2577655458
+}

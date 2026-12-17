@@ -1,7 +1,7 @@
 import {copyScope, sameScope, supportOf, type Scope} from './scope.js'
 export {copyScope, sameScope, supportOf, type Scope, type Support} from './scope.js'
 import {selectInput, type InputHandle} from './input.js'
-import {operations} from './operations.js'
+import {colourEncoding, operations} from './operations.js'
 import {copyPath, type Path} from './routes.js'
 import {preferences, type ColourIntent, type Depth, type Resolver} from './preferences.js'
 import type {Build} from './versions.js'
@@ -34,7 +34,7 @@ const keys = [
   'NO_COLOR', 'FORCE_COLOR', 'CLICOLOR', 'CLICOLOR_FORCE', 'CI', 'LANG', 'LC_ALL', 'LC_CTYPE'
 ] as const
 export type Environment = Readonly<Partial<Record<typeof keys[number], string>>>
-type Formatter = Partial<Record<Operation, 'preserve' | 'escape' | 'unknown'>>
+type Formatter = Partial<Record<Operation, 'preserve' | 'escape' | 'strip' | 'unknown'>>
 const endpoints = ['file', 'pipe', 'tty', 'browser'] as const
 const roles = ['human', 'machine', 'pager'] as const
 const overlaps = ['unknown', 'separate', 'machine'] as const
@@ -145,8 +145,16 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
   for (const op of vocabulary) {
     const value = formatter[op]
     if (value === undefined) continue
-    if (value !== 'escape' && value !== 'preserve' && value !== 'unknown') throw new TypeError('Invalid formatter')
+    if (value !== 'strip' && value !== 'escape' && value !== 'preserve' && value !== 'unknown') throw new TypeError('Invalid formatter')
     transforms[op] = value
+  }
+  // [LAW:single-enforcer] A whole-colour filter applies even to separately routed SGR encodings.
+  const filter = transforms.colour
+  if (filter && filter !== 'preserve') {
+    for (const op of vocabulary) {
+      const specific = transforms[op]
+      if (colourEncoding(op) && specific !== 'strip' && specific !== 'escape') transforms[op] = filter
+    }
   }
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,

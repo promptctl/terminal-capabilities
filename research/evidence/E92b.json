@@ -1,0 +1,55 @@
+{
+  "question": "Q30.1",
+  "method": "M30.2",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "utc": "2026-12-17T04:27:44.682857+00:00",
+  "recorder": "4d53a4b184f68d64a1b7e53cf5f2b5ef57d3c1fedc48a3fd5155293bb31b33ee",
+  "outcome": "setup control only",
+  "input": "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+  "less": "668",
+  "controls": [
+    {
+      "options": [
+        "-FRX"
+      ],
+      "grid": [
+        24,
+        80
+      ],
+      "restored": false,
+      "changes": [
+        [
+          3,
+          "1483",
+          "536872395"
+        ]
+      ],
+      "exit": 0,
+      "errors": "",
+      "ns": 45455500,
+      "output": "1b5b3f31681b3d0d501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e441b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+    },
+    {
+      "options": [
+        "-FX"
+      ],
+      "grid": [
+        24,
+        80
+      ],
+      "restored": false,
+      "changes": [
+        [
+          3,
+          "1483",
+          "536872395"
+        ]
+      ],
+      "exit": 0,
+      "errors": "",
+      "ns": 45406250,
+      "output": "1b5b3f31681b3d0d501b5b376d4553431b5b32376d5b33383b323b39343b3133353b3137356d521b5b376d4553431b5b32376d5b33383b323b39363b3133353b3137356d541b5b376d4553431b5b32376d5b306d2e454e440d0a0d1b5b4b1b5b3f316c1b3e"
+    }
+  ]
+}
