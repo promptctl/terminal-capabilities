@@ -111,6 +111,24 @@ const {action, checks} = selectWriter([
 // checks[1].action.cause is 'sink.shared-machine'.
 ```
 
+Use `planDiagnostic` for the same selection plus VT processing, colour and hyperlink decisions. Only the selected writer resolves presentation preferences. The logger still owns formatting and writes. A decline leaves the diagnosis in the caller's report.
+
+```js
+import {planDiagnostic} from 'terminal-capabilities'
+
+const {action} = planDiagnostic([
+  {role: 'machine', output: {kind: 'pipe'}, sink: 'json'},
+  {output: writer.output, env, sink: 'console', formatter: {hyperlink: 'escape'}}
+])
+if (action.kind === 'write') {
+  const {index, vtOutput, colour, hyperlink} = action
+  // Format for writers[index] using colour.action and hyperlink.action.
+  // Here the formatter quotes OSC 8, so include the URL as text.
+}
+```
+
+See [the installed command](research/implementation/logger.mjs) for a complete example with npm Display and a direct writer. The [recipient checks](research/implementation/D4.3.md) include a real pager, merged stderr and CI.
+
 With a protected report, omit an unknown identity and the selector looks for another writer. A launcher that knows a writer is independent of every report can also declare `overlap: 'separate'`. A known alias wins over that assertion. If none qualifies, `action.kind` is `'decline'`. With no machine sink, ordinary text needs no terminal feature claim. Pipes and pagers can carry text. Use `snapshot(target).explain('text')` to inspect an individual writer. [Installed comparison](research/implementation/D1.1.md).
 
 ## Inspect version evidence

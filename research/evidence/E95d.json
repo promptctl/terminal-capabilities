@@ -1,0 +1,2710 @@
+{
+ "question": "Q20.1",
+ "method": "M20.3b",
+ "utc": "2026-12-17T12:19:08.742528+00:00",
+ "package": "0.26.0",
+ "sha256": "fdb1846eded24c2315180c59680d66a7337d5812c51e34528a730fd18f423b73",
+ "node": "v26.15.0",
+ "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+ "python": "3.15.3",
+ "npm": "11.21.3",
+ "tools": {
+  "lib/utils/display.js": "ec7af29eebcb43c362818ad2386518758a31692155f6363d8285182320972d8c",
+  "lib/utils/format.js": "ac0fa4fd962101ff38db72bd5d67d5e5d8361630cd158f7d39178ad3a5a06df6",
+  "node_modules/proc-log/lib/index.js": "2251aa02ae472e0174b94f37bcbf433f7f2decc77edb5c7b6c56a4a3d90f7c72"
+ },
+ "recorder": "07a13203539085ba013396e5c6bb67f20ded3b138aac8bc457420f9bdd82adcb",
+ "caller": "77e85836192580688608c1b4da67e94598ac283557759dd58ab7dbec111050e3",
+ "helper": "00fcf4b06ab59089ee7a24593dd33828ffbb9e7c277289c00055b78ce3580156",
+ "observer": "407190e41f5c1bf458d11bfbfedc3f0a4a65617934f5e8d699cfc6a15016cd42",
+ "stage": "9137fb48ea07826eb19b4c75f90324fe4a05c5c9d7acaa6ad646947a5bdaca13",
+ "engine": "6.0.0",
+ "less": "less 668 (POSIX regular expressions)",
+ "rows": [
+  {
+   "ns": 2875,
+   "tty": [
+    false,
+    true
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "colour": {
+     "kind": "use",
+     "encoding": "indexed"
+    },
+    "link": {
+     "kind": "use"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       62657042,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 64585625,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       62679000,
+       107
+      ]
+     ],
+     "eof": true,
+     "end_ns": 64589583,
+     "utf8": "missing tc-absent [\u001b]8;;https://example.org/help\u001b\\\u001b[38;5;67mthere\u001b[0m\u001b]8;;\u001b\\]END https://example.org/help\r\n",
+     "bytes": 107,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": false,
+    "pager": null,
+    "raw": true,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 64860125,
+   "cleaned": true
+  },
+  {
+   "ns": 4250,
+   "tty": [
+    false,
+    true
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "colour": {
+     "kind": "use",
+     "encoding": "indexed"
+    },
+    "link": {
+     "kind": "use"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       63706875,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66556125,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       64267375,
+       121
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66562500,
+     "utf8": "npm error missing tc-absent [^[]8;;https://example.org/help^[\\\u001b[38;5;67mthere\u001b[0m^[]8;;^[\\]END https://example.org/help\r\n",
+     "bytes": 121,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": true,
+    "pager": null,
+    "raw": true,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 66962459,
+   "cleaned": true
+  },
+  {
+   "ns": 1644292,
+   "tty": [
+    false,
+    false
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pipe",
+     "status": "disabled",
+     "action": "literal",
+     "rule": "vt.redirected"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "vt.redirected"
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "vt.redirected",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64810792,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66757542,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64824167,
+       54
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66762042,
+     "utf8": "missing tc-absent [there]END https://example.org/help\n",
+     "bytes": 54,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": false,
+    "pager": null,
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 67070167,
+   "cleaned": true
+  },
+  {
+   "ns": 1716875,
+   "tty": [
+    false,
+    false
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pipe",
+     "status": "replay",
+     "action": "controls",
+     "rule": "vt.replay"
+    },
+    "colour": {
+     "kind": "use",
+     "encoding": "indexed",
+     "forced": false
+    },
+    "link": {
+     "kind": "use",
+     "encoding": "osc8",
+     "route": [
+      {
+       "kind": "unknown",
+       "at": 0
+      }
+     ],
+     "text": "include-url",
+     "forced": true
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       65365333,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 67261458,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       65383541,
+       106
+      ]
+     ],
+     "eof": true,
+     "end_ns": 67265541,
+     "utf8": "missing tc-absent [\u001b]8;;https://example.org/help\u001b\\\u001b[38;5;67mthere\u001b[0m\u001b]8;;\u001b\\]END https://example.org/help\n",
+     "bytes": 106,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": false,
+    "pager": {
+     "kind": "less",
+     "output": "tty",
+     "options": [
+      "-FRX"
+     ],
+     "version": "668"
+    },
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": {
+    "options": [
+     "-FRX"
+    ],
+    "grid": [
+     24,
+     80
+    ],
+    "restored": true,
+    "pending": 0,
+    "changes": [
+     [
+      3,
+      "1483",
+      "536872395"
+     ]
+    ],
+    "exit": 0,
+    "errors": "",
+    "ns": 43248250,
+    "output": "1b5b3f31681b3d0d6d697373696e672074632d616273656e74205b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f68656c701b5c1b5b33383b353b36376d74686572651b5b306d1b5d383b3b1b5c5d454e442068747470733a2f2f6578616d706c652e6f72672f68656c701b5b6d1b5d383b3b1b5c0d0a0d1b5b4b1b5b3f316c1b3e"
+   },
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 111365583,
+   "cleaned": true
+  },
+  {
+   "ns": 1776667,
+   "tty": [
+    false,
+    false
+   ],
+   "ci": true,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pipe",
+     "status": "disabled",
+     "action": "literal",
+     "rule": "vt.redirected"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "vt.redirected"
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "vt.redirected",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       63100000,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 65437209,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       63118417,
+       54
+      ]
+     ],
+     "eof": true,
+     "end_ns": 65442000,
+     "utf8": "missing tc-absent [there]END https://example.org/help\n",
+     "bytes": 54,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color",
+    "CI": "1"
+   },
+   "launch": {
+    "logger": false,
+    "pager": null,
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 65847125,
+   "cleaned": true
+  },
+  {
+   "ns": 1799375,
+   "tty": [
+    false,
+    false
+   ],
+   "ci": true,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pipe",
+     "status": "replay",
+     "action": "controls",
+     "rule": "vt.replay"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "sink.ci"
+    },
+    "link": {
+     "kind": "use",
+     "encoding": "osc8",
+     "route": [
+      {
+       "kind": "unknown",
+       "at": 0
+      }
+     ],
+     "text": "include-url",
+     "forced": true
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64150417,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66239375,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64165083,
+       92
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66243458,
+     "utf8": "missing tc-absent [\u001b]8;;https://example.org/help\u001b\\there\u001b]8;;\u001b\\]END https://example.org/help\n",
+     "bytes": 92,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color",
+    "CI": "1"
+   },
+   "launch": {
+    "logger": false,
+    "pager": {
+     "kind": "less",
+     "output": "tty",
+     "options": [
+      "-FRX"
+     ],
+     "version": "668"
+    },
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": {
+    "options": [
+     "-FRX"
+    ],
+    "grid": [
+     24,
+     80
+    ],
+    "restored": true,
+    "pending": 0,
+    "changes": [
+     [
+      3,
+      "1483",
+      "536872395"
+     ]
+    ],
+    "exit": 0,
+    "errors": "",
+    "ns": 43708833,
+    "output": "1b5b3f31681b3d0d6d697373696e672074632d616273656e74205b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f68656c701b5c74686572651b5d383b3b1b5c5d454e442068747470733a2f2f6578616d706c652e6f72672f68656c701b5b6d1b5d383b3b1b5c0d0a0d1b5b4b1b5b3f316c1b3e"
+   },
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 110816958,
+   "cleaned": true
+  },
+  {
+   "ns": 1653958,
+   "tty": [
+    false,
+    true
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pty",
+     "status": "enabled",
+     "action": "controls",
+     "rule": "vt.terminal"
+    },
+    "colour": {
+     "kind": "use",
+     "encoding": "indexed",
+     "forced": false
+    },
+    "link": {
+     "kind": "use",
+     "encoding": "osc8",
+     "route": [
+      {
+       "kind": "native",
+       "at": 0
+      }
+     ],
+     "text": "include-url",
+     "forced": true
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64351667,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66353958,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       64370958,
+       107
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66358208,
+     "utf8": "missing tc-absent [\u001b]8;;https://example.org/help\u001b\\\u001b[38;5;67mthere\u001b[0m\u001b]8;;\u001b\\]END https://example.org/help\r\n",
+     "bytes": 107,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": false,
+    "pager": null,
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 66662292,
+   "cleaned": true
+  },
+  {
+   "ns": 1789500,
+   "tty": [
+    false,
+    true
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pty",
+     "status": "replay",
+     "action": "controls",
+     "rule": "vt.replay"
+    },
+    "colour": {
+     "kind": "use",
+     "encoding": "indexed",
+     "forced": false
+    },
+    "link": {
+     "kind": "use",
+     "encoding": "osc8",
+     "route": [
+      {
+       "kind": "unknown",
+       "at": 0
+      }
+     ],
+     "text": "include-url",
+     "forced": true
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64824125,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 67031542,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       64843375,
+       107
+      ]
+     ],
+     "eof": true,
+     "end_ns": 67036334,
+     "utf8": "missing tc-absent [\u001b]8;;https://example.org/help\u001b\\\u001b[38;5;67mthere\u001b[0m\u001b]8;;\u001b\\]END https://example.org/help\r\n",
+     "bytes": 107,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": false,
+    "pager": {
+     "kind": "less",
+     "output": "tty",
+     "options": [
+      "-FRX"
+     ],
+     "version": "668"
+    },
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": {
+    "options": [
+     "-FRX"
+    ],
+    "grid": [
+     24,
+     80
+    ],
+    "restored": true,
+    "pending": 0,
+    "changes": [
+     [
+      3,
+      "1483",
+      "536872395"
+     ]
+    ],
+    "exit": 0,
+    "errors": "",
+    "ns": 46234000,
+    "output": "1b5b3f31681b3d0d6d697373696e672074632d616273656e74205b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f68656c701b5c1b5b33383b353b36376d74686572651b5b306d1b5d383b3b1b5c5d454e442068747470733a2f2f6578616d706c652e6f72672f68656c701b5b6d1b5d383b3b1b5c0d0a0d1b5b4b1b5b3f316c1b3e"
+   },
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 114049500,
+   "cleaned": true
+  },
+  {
+   "ns": 1597333,
+   "tty": [
+    false,
+    true
+   ],
+   "ci": true,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pty",
+     "status": "enabled",
+     "action": "controls",
+     "rule": "vt.terminal"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "sink.ci"
+    },
+    "link": {
+     "kind": "use",
+     "encoding": "osc8",
+     "route": [
+      {
+       "kind": "native",
+       "at": 0
+      }
+     ],
+     "text": "include-url",
+     "forced": true
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64755458,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66816083,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       64771917,
+       93
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66823917,
+     "utf8": "missing tc-absent [\u001b]8;;https://example.org/help\u001b\\there\u001b]8;;\u001b\\]END https://example.org/help\r\n",
+     "bytes": 93,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color",
+    "CI": "1"
+   },
+   "launch": {
+    "logger": false,
+    "pager": null,
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 67168542,
+   "cleaned": true
+  },
+  {
+   "ns": 1929125,
+   "tty": [
+    false,
+    true
+   ],
+   "ci": true,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pty",
+     "status": "replay",
+     "action": "controls",
+     "rule": "vt.replay"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "sink.ci"
+    },
+    "link": {
+     "kind": "use",
+     "encoding": "osc8",
+     "route": [
+      {
+       "kind": "unknown",
+       "at": 0
+      }
+     ],
+     "text": "include-url",
+     "forced": true
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64969500,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 67066542,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       64984875,
+       93
+      ]
+     ],
+     "eof": true,
+     "end_ns": 67071584,
+     "utf8": "missing tc-absent [\u001b]8;;https://example.org/help\u001b\\there\u001b]8;;\u001b\\]END https://example.org/help\r\n",
+     "bytes": 93,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color",
+    "CI": "1"
+   },
+   "launch": {
+    "logger": false,
+    "pager": {
+     "kind": "less",
+     "output": "tty",
+     "options": [
+      "-FRX"
+     ],
+     "version": "668"
+    },
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": {
+    "options": [
+     "-FRX"
+    ],
+    "grid": [
+     24,
+     80
+    ],
+    "restored": true,
+    "pending": 0,
+    "changes": [
+     [
+      3,
+      "1483",
+      "536872395"
+     ]
+    ],
+    "exit": 0,
+    "errors": "",
+    "ns": 48456250,
+    "output": "1b5b3f31681b3d0d6d697373696e672074632d616273656e74205b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f68656c701b5c74686572651b5d383b3b1b5c5d454e442068747470733a2f2f6578616d706c652e6f72672f68656c701b5b6d1b5d383b3b1b5c0d0a0d1b5b4b1b5b3f316c1b3e"
+   },
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 116280375,
+   "cleaned": true
+  },
+  {
+   "ns": 1651917,
+   "tty": [
+    false,
+    false
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pipe",
+     "status": "disabled",
+     "action": "literal",
+     "rule": "vt.redirected"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "vt.redirected"
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "formatter.escape",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       63944209,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66627125,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64439834,
+       64
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66632834,
+     "utf8": "npm error missing tc-absent [there]END https://example.org/help\n",
+     "bytes": 64,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": true,
+    "pager": null,
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 66977542,
+   "cleaned": true
+  },
+  {
+   "ns": 1807042,
+   "tty": [
+    false,
+    false
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pipe",
+     "status": "replay",
+     "action": "controls",
+     "rule": "vt.replay"
+    },
+    "colour": {
+     "kind": "use",
+     "encoding": "indexed",
+     "forced": false
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "formatter.escape",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       65539000,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 68066709,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       66069584,
+       78
+      ]
+     ],
+     "eof": true,
+     "end_ns": 68070459,
+     "utf8": "npm error missing tc-absent [\u001b[38;5;67mthere\u001b[0m]END https://example.org/help\n",
+     "bytes": 78,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": true,
+    "pager": {
+     "kind": "less",
+     "output": "tty",
+     "options": [
+      "-FRX"
+     ],
+     "version": "668"
+    },
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": {
+    "options": [
+     "-FRX"
+    ],
+    "grid": [
+     24,
+     80
+    ],
+    "restored": true,
+    "pending": 0,
+    "changes": [
+     [
+      3,
+      "1483",
+      "536872395"
+     ]
+    ],
+    "exit": 0,
+    "errors": "",
+    "ns": 45050541,
+    "output": "1b5b3f31681b3d0d6e706d206572726f72206d697373696e672074632d616273656e74205b1b5b33383b353b36376d74686572651b5b306d5d454e442068747470733a2f2f6578616d706c652e6f72672f68656c701b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+   },
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 113975959,
+   "cleaned": true
+  },
+  {
+   "ns": 1597542,
+   "tty": [
+    false,
+    false
+   ],
+   "ci": true,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pipe",
+     "status": "disabled",
+     "action": "literal",
+     "rule": "vt.redirected"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "vt.redirected"
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "formatter.escape",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       62705292,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 65665125,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       63211458,
+       64
+      ]
+     ],
+     "eof": true,
+     "end_ns": 65670208,
+     "utf8": "npm error missing tc-absent [there]END https://example.org/help\n",
+     "bytes": 64,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color",
+    "CI": "1"
+   },
+   "launch": {
+    "logger": true,
+    "pager": null,
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 66083292,
+   "cleaned": true
+  },
+  {
+   "ns": 1935833,
+   "tty": [
+    false,
+    false
+   ],
+   "ci": true,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pipe",
+     "status": "replay",
+     "action": "controls",
+     "rule": "vt.replay"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "sink.ci"
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "formatter.escape",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       63206125,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 65651333,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       63706041,
+       64
+      ]
+     ],
+     "eof": true,
+     "end_ns": 65655583,
+     "utf8": "npm error missing tc-absent [there]END https://example.org/help\n",
+     "bytes": 64,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color",
+    "CI": "1"
+   },
+   "launch": {
+    "logger": true,
+    "pager": {
+     "kind": "less",
+     "output": "tty",
+     "options": [
+      "-FRX"
+     ],
+     "version": "668"
+    },
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": {
+    "options": [
+     "-FRX"
+    ],
+    "grid": [
+     24,
+     80
+    ],
+    "restored": true,
+    "pending": 0,
+    "changes": [
+     [
+      3,
+      "1483",
+      "536872395"
+     ]
+    ],
+    "exit": 0,
+    "errors": "",
+    "ns": 44312250,
+    "output": "1b5b3f31681b3d0d6e706d206572726f72206d697373696e672074632d616273656e74205b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f68656c701b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+   },
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 110813500,
+   "cleaned": true
+  },
+  {
+   "ns": 1796292,
+   "tty": [
+    false,
+    true
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pty",
+     "status": "enabled",
+     "action": "controls",
+     "rule": "vt.terminal"
+    },
+    "colour": {
+     "kind": "use",
+     "encoding": "indexed",
+     "forced": false
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "formatter.escape",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       67146000,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 69913750,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       67670625,
+       79
+      ]
+     ],
+     "eof": true,
+     "end_ns": 69920125,
+     "utf8": "npm error missing tc-absent [\u001b[38;5;67mthere\u001b[0m]END https://example.org/help\r\n",
+     "bytes": 79,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": true,
+    "pager": null,
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 70372917,
+   "cleaned": true
+  },
+  {
+   "ns": 1917584,
+   "tty": [
+    false,
+    true
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pty",
+     "status": "replay",
+     "action": "controls",
+     "rule": "vt.replay"
+    },
+    "colour": {
+     "kind": "use",
+     "encoding": "indexed",
+     "forced": false
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "formatter.escape",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       66781000,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 69394166,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       67326416,
+       79
+      ]
+     ],
+     "eof": true,
+     "end_ns": 69399708,
+     "utf8": "npm error missing tc-absent [\u001b[38;5;67mthere\u001b[0m]END https://example.org/help\r\n",
+     "bytes": 79,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": true,
+    "pager": {
+     "kind": "less",
+     "output": "tty",
+     "options": [
+      "-FRX"
+     ],
+     "version": "668"
+    },
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": {
+    "options": [
+     "-FRX"
+    ],
+    "grid": [
+     24,
+     80
+    ],
+    "restored": true,
+    "pending": 0,
+    "changes": [
+     [
+      3,
+      "1483",
+      "536872395"
+     ]
+    ],
+    "exit": 0,
+    "errors": "",
+    "ns": 44245625,
+    "output": "1b5b3f31681b3d0d6e706d206572726f72206d697373696e672074632d616273656e74205b1b5b33383b353b36376d74686572651b5b306d5d454e442068747470733a2f2f6578616d706c652e6f72672f68656c701b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+   },
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 114383958,
+   "cleaned": true
+  },
+  {
+   "ns": 1572708,
+   "tty": [
+    false,
+    true
+   ],
+   "ci": true,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pty",
+     "status": "enabled",
+     "action": "controls",
+     "rule": "vt.terminal"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "sink.ci"
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "formatter.escape",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64299792,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66723500,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       64785875,
+       65
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66728292,
+     "utf8": "npm error missing tc-absent [there]END https://example.org/help\r\n",
+     "bytes": 65,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color",
+    "CI": "1"
+   },
+   "launch": {
+    "logger": true,
+    "pager": null,
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 67018834,
+   "cleaned": true
+  },
+  {
+   "ns": 1735750,
+   "tty": [
+    false,
+    true
+   ],
+   "ci": true,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pty",
+     "status": "replay",
+     "action": "controls",
+     "rule": "vt.replay"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "sink.ci"
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "formatter.escape",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       63822750,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66621250,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       64294667,
+       65
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66625750,
+     "utf8": "npm error missing tc-absent [there]END https://example.org/help\r\n",
+     "bytes": 65,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color",
+    "CI": "1"
+   },
+   "launch": {
+    "logger": true,
+    "pager": {
+     "kind": "less",
+     "output": "tty",
+     "options": [
+      "-FRX"
+     ],
+     "version": "668"
+    },
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": {
+    "options": [
+     "-FRX"
+    ],
+    "grid": [
+     24,
+     80
+    ],
+    "restored": true,
+    "pending": 0,
+    "changes": [
+     [
+      3,
+      "1483",
+      "536872395"
+     ]
+    ],
+    "exit": 0,
+    "errors": "",
+    "ns": 42494500,
+    "output": "1b5b3f31681b3d0d6e706d206572726f72206d697373696e672074632d616273656e74205b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f68656c701b5b6d0d0a0d1b5b4b1b5b3f316c1b3e"
+   },
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 109847875,
+   "cleaned": true
+  },
+  {
+   "ns": 552458,
+   "tty": [
+    false,
+    false
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "decline"
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       62475250,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 64382333,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": true,
+    "pager": null,
+    "raw": false,
+    "alias": true,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 64687708,
+   "cleaned": true
+  },
+  {
+   "ns": 1663167,
+   "tty": [
+    false,
+    false,
+    true
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 2,
+    "vt": {
+     "platform": "posix",
+     "transport": "pty",
+     "status": "enabled",
+     "action": "controls",
+     "rule": "vt.terminal"
+    },
+    "colour": {
+     "kind": "use",
+     "encoding": "indexed",
+     "forced": false
+    },
+    "link": {
+     "kind": "use",
+     "encoding": "osc8",
+     "route": [
+      {
+       "kind": "native",
+       "at": 0
+      }
+     ],
+     "text": "include-url",
+     "forced": true
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       64883291,
+       91
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66922625,
+     "utf8": "{\"diagnosis\":\"missing tc-absent\",\"missing\":[\"tc-absent\"],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 91,
+     "replacements": 0
+    },
+    "spare": {
+     "kind": "pty",
+     "grid": [
+      80,
+      24
+     ],
+     "reads": [
+      [
+       64901416,
+       107
+      ]
+     ],
+     "eof": true,
+     "end_ns": 66926791,
+     "utf8": "missing tc-absent [\u001b]8;;https://example.org/help\u001b\\\u001b[38;5;67mthere\u001b[0m\u001b]8;;\u001b\\]END https://example.org/help\r\n",
+     "bytes": 107,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": true,
+    "pager": null,
+    "raw": false,
+    "alias": true,
+    "spare": 6
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {
+     "tc-absent": "2.0.0"
+    }
+   },
+   "exit": 1,
+   "elapsed": 67267916,
+   "cleaned": true
+  },
+  {
+   "ns": 1706500,
+   "tty": [
+    false,
+    false
+   ],
+   "ci": false,
+   "decision": {
+    "kind": "write",
+    "index": 1,
+    "vt": {
+     "platform": "posix",
+     "transport": "pipe",
+     "status": "disabled",
+     "action": "literal",
+     "rule": "vt.redirected"
+    },
+    "colour": {
+     "kind": "fallback",
+     "text": "plain",
+     "cause": "vt.redirected"
+    },
+    "link": {
+     "kind": "fallback",
+     "cause": "vt.redirected",
+     "text": "plain-url"
+    }
+   },
+   "sinks": {
+    "report": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       65080792,
+       65
+      ]
+     ],
+     "eof": true,
+     "end_ns": 67106958,
+     "utf8": "{\"diagnosis\":\"ok\",\"missing\":[],\"url\":\"https://example.org/help\"}\n",
+     "bytes": 65,
+     "replacements": 0
+    },
+    "human": {
+     "kind": "pipe",
+     "grid": null,
+     "reads": [
+      [
+       65096792,
+       39
+      ]
+     ],
+     "eof": true,
+     "end_ns": 67111292,
+     "utf8": "ok [there]END https://example.org/help\n",
+     "bytes": 39,
+     "replacements": 0
+    }
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "launch": {
+    "logger": false,
+    "pager": null,
+    "raw": false,
+    "alias": false,
+    "spare": null
+   },
+   "pager": null,
+   "manifest": {
+    "dependencies": {}
+   },
+   "exit": 0,
+   "elapsed": 67432458,
+   "cleaned": true
+  }
+ ],
+ "grids": [
+  {
+   "rows": [
+    "missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "npm error missing tc-absent [^[]8;;https://example.org/help^[\\there^[]8;;^[\\]END",
+    " https://example.org/help"
+   ],
+   "labels": [],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "npm error missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "npm error missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "npm error missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "npm error missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "npm error missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "npm error missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      67,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "npm error missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "npm error missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [],
+   "labels": [],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "missing tc-absent [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      67,
+      "https://example.org/help"
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [
+    "ok [there]END https://example.org/help"
+   ],
+   "labels": [
+    [
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ],
+     [
+      null,
+      null
+     ]
+    ]
+   ],
+   "viewportY": 0
+  },
+  {
+   "rows": [],
+   "labels": [],
+   "viewportY": 1
+  }
+ ],
+ "removed": true,
+ "exit": 0,
+ "elapsed_ns": 1887838084
+}

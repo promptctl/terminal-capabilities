@@ -498,3 +498,7 @@ In [the initial replay](evidence/E93.json) and [the release comparison](evidence
 ## F92
 
 In [the installed comparison](implementation/D4.2.md), the same pipe carried plain text without a destination and a working link with an explicit widget. Removing controls at the formatter preserved the readable URL. Registration alone cannot establish click delivery. E25 replay separates the WSL writer from unrelated TTY descriptors.
+
+## F93
+
+In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8 but preserved the indexed foreground. Using the formatter facts kept its diagnosis readable. A direct writer retained the URL on the intended cells through less 668 -FRX. The complete JSON stream survived even the shared sink.

@@ -178,9 +178,12 @@ if (keyPlan.choose('escape', 'press').outcome !== 'unmeasured' ||
   throw Error('Unexpected host action')
 }
 
-import {selectWriter, type Writer} from 'terminal-capabilities'
+import {planDiagnostic, selectWriter, type Writer} from 'terminal-capabilities'
 const writers: Writer[] = [{role: 'machine', output: {kind: 'pipe'}, sink: 'report'},
   {output: {kind: 'pipe'}, sink: 'report'}, {output: {kind: 'tty'}, sink: 'tty'}]
+const profile = planDiagnostic(writers).action
+if (profile.kind !== 'write' || profile.index !== 2 || profile.hyperlink.action.text !== 'plain-url' ||
+    profile.colour.action.kind !== 'fallback' || (profile.text.action.kind satisfies 'write') !== 'write') throw Error('Diagnostic')
 const destination = selectWriter(writers)
 if (destination.action.kind !== 'write' || destination.action.index !== 2 ||
     destination.checks[1]?.action.kind !== 'reroute') throw Error('Aliased diagnostic')

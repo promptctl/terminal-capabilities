@@ -291,3 +291,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [Windows writer processing](implementation/D4.1.md) replays the foreground masks and handle controls. Run `python3 -IB research/implementation/vt_writer_read.py research/evidence/E93f.json`.
 
 [Writer adapters](implementation/D4.2.md) compare descriptors and widget frames. Run `python3 -IB research/implementation/adapters_read.py`.
+
+[Logger beside JSON](implementation/D4.3.md) crosses CI, real paging, logger and descriptor. Replay with `python3 -IB research/implementation/logger_read.py`.

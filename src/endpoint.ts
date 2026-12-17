@@ -171,15 +171,12 @@ function processing(host: Extract<Inspection, {direction: 'output'}>, output: Ou
 export type VTOutput = NonNullable<ReturnType<typeof processing>>
 
 // [LAW:parse-dont-validate] Reconstruct the decision from the supplied writer facts, never a cached verdict.
-export function captureOutput(value: Output, pager: boolean) {
+export function observeOutput(value: Output) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('Invalid output descriptor')
   const {endpoint, kind, isTTY} = value
   if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
   if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
-  // [LAW:single-enforcer] A saved file cannot forward bytes to a live pager.
-  const toPager = (output: Output) => pager && output.kind !== 'file'
-  if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output,
-    pager: toPager({kind}), outputOnly: false, vtOutput: undefined, receiver: undefined}
+  if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output}
   const host = inspectEndpoint(endpoint)
   if (host.direction !== 'output' || kind !== undefined && host.output.kind !== undefined && kind !== host.output.kind ||
       isTTY !== undefined && host.output.isTTY !== undefined && isTTY !== host.output.isTTY) throw new TypeError('Contradictory output endpoint')
@@ -190,13 +187,17 @@ export function captureOutput(value: Output, pager: boolean) {
     if (kind === 'browser' || kind && isTTY !== undefined && (kind === 'tty') !== isTTY ||
         kind === 'file' && typeof host.destination === 'object') throw new TypeError('Contradictory POSIX descriptor')
   }
-  const paged = toPager(output)
-  const outputOnly = host.destination === 'replay' || paged
-  const vtOutput = processing(host, output, outputOnly)
   // [LAW:one-source-of-truth] A pager changes the route, not the configured binding at its end.
   const receiver = typeof host.destination === 'object' ? host.destination
     : host.platform === 'browser' && output.kind === 'browser' && !host.destination
       ? Object.freeze({kind: 'widget' as const, handle: host.handle, handlers: host.handlers, widget: host.widget, backend: host.backend})
       : undefined
-  return {output, pager: paged, outputOnly, vtOutput, receiver}
+  return {output, host, receiver}
+}
+
+// [LAW:single-enforcer] The descriptor is shared. Each path supplies its own pager.
+export function captureOutput({output, host, receiver}: ReturnType<typeof observeOutput>, viaPager: boolean) {
+  const pager = viaPager && output.kind !== 'file'
+  const outputOnly = !!host && (host.destination === 'replay' || pager)
+  return {output, pager, outputOnly, receiver, vtOutput: host && processing(host, output, outputOnly)}
 }
