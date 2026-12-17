@@ -81,7 +81,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   const {requested, source, malformed, suppressed} = input.colour
   const hops = typeof input.path === 'object' && 'hops' in input.path ? input.path.hops : []
   const staged = hops.length > 0
-  const pager = input.pager && input.output.kind !== 'file'
+  const {pager} = input
   const assessed = depths.map(depth => fidelity(input, depth, staged))
   const encodings = Object.freeze(assessed.map(item => item.encoding))
   // [LAW:single-enforcer] Determine support before applying the requested upper bound.

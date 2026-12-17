@@ -124,7 +124,7 @@ export function inspectEndpoint(source: Endpoint): Inspection {
       (host.platform !== 'posix' || destination?.kind !== 'widget')) throw new TypeError('Invalid output destination')
   const binding = host.platform === 'posix'
     ? {...host, destination: typeof destination === 'object'
-      ? Object.freeze({...copyWidget(destination), kind: destination.kind, handle: name(destination.handle)}) : destination}
+      ? Object.freeze({...copyWidget(destination), kind: 'widget' as const, handle: name(destination.handle)}) : destination}
     : {...host, destination: destination === 'replay' ? destination : undefined}
   const processedOutput = flags === undefined ? undefined : (flags & 0x0001) !== 0
   const endpoint = Object.freeze({...binding, direction, handle: facts.handle, transport})
@@ -176,7 +176,10 @@ export function captureOutput(value: Output, pager: boolean) {
   const {endpoint, kind, isTTY} = value
   if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
   if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
-  if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output, outputOnly: false, vtOutput: undefined, receiver: undefined}
+  // [LAW:single-enforcer] A saved file cannot forward bytes to a live pager.
+  const toPager = (output: Output) => pager && output.kind !== 'file'
+  if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output,
+    pager: toPager({kind}), outputOnly: false, vtOutput: undefined, receiver: undefined}
   const host = inspectEndpoint(endpoint)
   if (host.direction !== 'output' || kind !== undefined && host.output.kind !== undefined && kind !== host.output.kind ||
       isTTY !== undefined && host.output.isTTY !== undefined && isTTY !== host.output.isTTY) throw new TypeError('Contradictory output endpoint')
@@ -187,12 +190,13 @@ export function captureOutput(value: Output, pager: boolean) {
     if (kind === 'browser' || kind && isTTY !== undefined && (kind === 'tty') !== isTTY ||
         kind === 'file' && typeof host.destination === 'object') throw new TypeError('Contradictory POSIX descriptor')
   }
-  const outputOnly = host.destination === 'replay' || pager && output.kind !== 'file'
+  const paged = toPager(output)
+  const outputOnly = host.destination === 'replay' || paged
   const vtOutput = processing(host, output, outputOnly)
   // [LAW:one-source-of-truth] A pager changes the route, not the configured binding at its end.
   const receiver = typeof host.destination === 'object' ? host.destination
     : host.platform === 'browser' && output.kind === 'browser' && !host.destination
       ? Object.freeze({kind: 'widget' as const, handle: host.handle, handlers: host.handlers, widget: host.widget, backend: host.backend})
       : undefined
-  return {output, outputOnly, vtOutput, receiver}
+  return {output, pager: paged, outputOnly, vtOutput, receiver}
 }

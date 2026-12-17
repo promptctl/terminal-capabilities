@@ -159,7 +159,7 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,
     ...descriptor,
-    path, pager,
+    path,
     role, overlap, formatter: Object.freeze(transforms),
     env: environment,
     observations: Object.freeze(Array.from({length: observations?.length ?? 0}, (_, index) =>
