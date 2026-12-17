@@ -145,7 +145,8 @@ function processing(host: Extract<Inspection, {direction: 'output'}>, pager: boo
     : mode?.status !== 'read' ? literal('vt.unmeasured', 'unknown')
     : !processedOutput ? literal('vt.unprocessed', 'disabled')
     : !vt ? literal('vt.disabled', 'disabled') : controls('vt.console')
-  return Object.freeze({...evidence, ...result})
+  const delivery = result.status === 'enabled' && (host.destination === 'replay' || pager) ? redirected(true) : result
+  return Object.freeze({...evidence, ...delivery})
 }
 
 export type VTOutput = NonNullable<ReturnType<typeof processing>>

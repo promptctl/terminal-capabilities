@@ -3,7 +3,7 @@ import {linkPolicy} from './links.js'
 import {catalogue} from './catalogue.js'
 import type {Capture, Operation, Support} from './evidence.js'
 import {machineReason, probeRefusal, textDecision} from './decision.js'
-import {carriesText} from './operations.js'
+import {asksForReply, carriesText} from './operations.js'
 import {tracePath, type Forwarder} from './routes.js'
 
 export type Client = Readonly<{
@@ -89,7 +89,7 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
     throw new TypeError('Expected nonempty bytes and reply requirement')
   }
   const shape = measure(payload)
-  const query = operation === 'cursor.query' || reply === 'required'
+  const query = asksForReply(operation) || reply === 'required'
   // [LAW:single-enforcer] Neither a wrapper nor a native route overrides a refusal of visible text.
   const needsText = carriesText(operation)
   const linkRules = operation === 'hyperlink' ? rules ?? catalogue() : undefined

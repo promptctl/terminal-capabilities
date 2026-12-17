@@ -1,4 +1,4 @@
-import {colourEncoding} from './operations.js'
+import {asksForReply, colourEncoding} from './operations.js'
 import type {catalogue} from './catalogue.js'
 import {copyClient, tmuxLink, type TmuxClient} from './tmux.js'
 import type {WriterFacts, Operation} from './evidence.js'
@@ -171,7 +171,7 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
 // A Windows bell needs processed output alone. Its OSC counterparts need both bits.
 function writerBarrier(input: WriterFacts, operation: Operation) {
   const writer = input.vtOutput
-  if (operation === 'cursor.query' && writer?.status === 'replay') return writer
+  if (asksForReply(operation) && writer?.status === 'replay') return writer
   if (writer?.action !== 'literal') return
   if (operation === 'text' || operation.startsWith('text.') || operation === 'glyph' ||
       operation.startsWith('input.') || operation.endsWith('.event') || operation === 'notice.action' ||

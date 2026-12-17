@@ -116,3 +116,13 @@ test('replay carries requested styles but cannot answer or alter a saved respond
   assert.deepEqual(host.writes, [])
   host.clean()
 })
+
+test('declared replay rejects every query family even on a processing console', () => {
+  const input = capture(windows(7, {destination: 'replay'}))
+  for (const operation of ['cursor.query', 'palette.query', 'clipboard.52.clipboard.read']) {
+    assert.equal(tracePath(input, operation).writer, 'vt.replay')
+    const plan = planAudience({operation, payload: Uint8Array.of(27), reply: 'none'},
+      [{input, endpoint: 'supported', channel: 'paired'}], true)
+    assert.equal(plan.action, 'decline')
+  }
+})
