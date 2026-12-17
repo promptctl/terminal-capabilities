@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import headless from '@xterm/headless'
 
 // [LAW:verifiable-goals] The recipient sees only bytes taken from the master side of the PTY.
@@ -28,4 +29,5 @@ async function observe(hex) {
 const version = JSON.parse(readFileSync(new URL('node_modules/@xterm/headless/package.json', import.meta.url))).version
 const results = []
 for (const bytes of JSON.parse(readFileSync(0, 'utf8'))) results.push(await observe(bytes))
-console.log(JSON.stringify({version, results, disposed: true}))
+const engine = createHash('sha256').update(readFileSync(new URL(import.meta.resolve('@xterm/headless')))).digest('hex')
+console.log(JSON.stringify({version, engine, results, disposed: true}))

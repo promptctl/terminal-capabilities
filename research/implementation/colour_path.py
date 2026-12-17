@@ -1,4 +1,4 @@
-"""M30.1. Collect caller, intermediary and recipient observations separately."""
+"""M30.2. Collect caller, intermediary and recipient observations separately."""
 from contextlib import ExitStack
 from datetime import datetime, timezone
 import fcntl
@@ -43,29 +43,52 @@ def quantize(raw):
     return re.sub(rb'\x1b\[38;2;(\d+);(\d+);(\d+)m', index, raw)
 
 
+def own_session(options):
+    fcntl.ioctl(1, termios.TIOCSCTTY, 0)
+    before = termios.tcgetattr(1)
+    child = subprocess.run([LESS, *options], stderr=subprocess.PIPE, timeout=5)
+    after = termios.tcgetattr(1)
+    report = dict(options=options, grid=termios.tcgetwinsize(1), restored=before == after,
+                  changes=[[i, str(x), str(y)] for i,(x,y) in enumerate(zip(before,after)) if x != y],
+                  exit=child.returncode, errors=child.stderr.hex())
+    print(json.dumps(report), file=sys.stderr)
+
+
 def display(raw, options, home):
     with ExitStack() as stack:
         master, slave = pty.openpty()
         stack.callback(os.close, master)
         stack.callback(os.close, slave)
         termios.tcsetwinsize(slave, (24, 80))
-        before = termios.tcgetattr(slave)
-
-        def attach():
-            fcntl.ioctl(slave, termios.TIOCSCTTY, 0)
-
         start = time.monotonic_ns()
-        child = subprocess.run([LESS, *options], input=raw, stdout=slave, stderr=subprocess.PIPE,
-                               env=dict(HOME=home, TERM='xterm-256color', LESSHISTFILE='-', LC_ALL='C'),
-                               timeout=5, pass_fds=(slave,), preexec_fn=attach, start_new_session=True)
-        # A single line fits the PTY. Drain only after exit with the slave still open.
+        # [LAW:no-ambient-temporal-coupling] Drain before waiting for terminal teardown.
+        owner = subprocess.Popen([sys.executable, '-IB', HERE, '--pager', *options],
+                                 stdin=subprocess.PIPE, stdout=slave, stderr=subprocess.PIPE,
+                                 env=dict(HOME=home, TERM='xterm-256color', LESSHISTFILE='-', LC_ALL='C'),
+                                 start_new_session=True)
         data = bytearray()
-        while select.select([master], [], [], 0.05)[0]:
-            data.extend(os.read(master, 4096))
-            if len(data) > 8192:
-                raise ValueError('unexpected pager output')
-        return dict(options=options, grid=termios.tcgetwinsize(slave), restored=before == termios.tcgetattr(slave),
-                    exit=child.returncode, errors=child.stderr.hex(), ns=time.monotonic_ns()-start, output=data.hex())
+        try:
+            owner.stdin.write(raw)
+            owner.stdin.close()
+            while True:
+                if time.monotonic_ns()-start > 10_000_000_000 or len(data) > 8192:
+                    raise ValueError('pager timeout or overflow')
+                if select.select([master], [], [], 0.05)[0]:
+                    part = os.read(master, 4096)
+                    if not part:
+                        break
+                    data.extend(part)
+                elif owner.poll() is not None:
+                    break
+            if owner.wait(timeout=1):
+                raise RuntimeError(owner.stderr.read().decode())
+            return dict(json.loads(owner.stderr.read()), ns=time.monotonic_ns()-start, output=data.hex())
+        finally:
+            if owner.poll() is None:
+                owner.kill()
+            owner.wait(timeout=2)
+            owner.stderr.close()
+            owner.stdin.close()
 
 
 def run(node, home, name, mode):
@@ -91,10 +114,10 @@ def run(node, home, name, mode):
         raw = result.stderr or b''
     row['producer'] = raw.hex()
     if not shared:
-        if name == 'strip':
+        if stimulus['formatter']['colour'] == 'strip':
             raw = subprocess.check_output([node, '--input-type=module', '-e', STRIP], input=raw, timeout=5)
         row['formatted'] = raw.hex()
-        if name == 'cube':
+        if hops:
             raw = quantize(raw)
         row.update(converted=raw.hex(), pager=display(raw, options, home))
     return row
@@ -102,7 +125,7 @@ def run(node, home, name, mode):
 
 def collect(node, version, archive, package):
     start = time.monotonic_ns()
-    record = dict(question='Q30.1', method='M30.1', package=package, sha256=archive,
+    record = dict(question='Q30.1', method='M30.2', package=package, sha256=archive,
                   utc=datetime.now(timezone.utc).isoformat(), system=platform.platform(),
                   node=version, python=platform.python_version(), recorder=digest(HERE),
                   caller=digest('colour_path.mjs'), observer=digest(OBSERVER),
@@ -124,6 +147,9 @@ def collect(node, version, archive, package):
 
 
 if __name__ == '__main__':
+    if sys.argv[1] == '--pager':
+        own_session(sys.argv[2:])
+        sys.exit(0)
     payload = collect(*sys.argv[1:-1])
     with open(sys.argv[-1], 'x') as out:
         print(json.dumps(payload, indent=2), file=out)
