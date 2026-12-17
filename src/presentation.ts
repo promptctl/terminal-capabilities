@@ -79,7 +79,6 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   const staged = hops.some(h => h.kind === 'less' || h.kind === 'quantize')
   const pager = input.role === 'pager' || (input.output.kind === 'pipe' || !input.output.kind) &&
     hops.some(h => h.kind === 'less' && h.output === 'tty')
-  if (staged && delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
   const assessed = depths.map(depth => fidelity(input, depth, staged))
   const encodings = Object.freeze(assessed.map(item => item.encoding))
   // [LAW:single-enforcer] Determine support before applying the requested upper bound.
@@ -108,7 +107,10 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
     : unavailable ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
   const forced = requested !== 'never' && requested !== 'auto'
   if (support === 'conflict' || support === 'unsupported' || unavailable) blocks.push(reason('colour.unavailable'))
-  if (!choice) blocks.push(reason('colour.no-encoding'))
+  if (!choice) {
+    if (staged && delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
+    blocks.push(reason('colour.no-encoding'))
+  }
   if (requested === 'never') blocks.push(reason('colour.disabled'))
   if (requested === 'auto') {
     if (!display(input) && !pager) blocks.push(reason('sink.redirected'))

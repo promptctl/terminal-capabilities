@@ -151,7 +151,10 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
   // [LAW:single-enforcer] A whole-colour filter applies even to separately routed SGR encodings.
   const filter = transforms.colour
   if (filter && filter !== 'preserve') {
-    for (const op of vocabulary) if (op.startsWith('colour.')) transforms[op] = filter
+    for (const op of vocabulary) {
+      const specific = transforms[op]
+      if (op.startsWith('colour.') && specific !== 'strip' && specific !== 'escape') transforms[op] = filter
+    }
   }
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,

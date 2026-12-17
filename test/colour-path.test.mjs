@@ -75,3 +75,23 @@ test('the converter gets the surviving encoding while the report keeps the initi
   assert.throws(() => decide([{...cube, palette: 'unknown'}]), TypeError)
   assert.throws(() => decide([{...pager, options: '-R'}]), TypeError)
 })
+
+test('stage capture uses each indexed argument and palette once and keeps definite refusals', () => {
+  let reads = 0
+  const one = {kind: 'quantize', get palette() { return ++reads === 1 ? 'xterm-256' : 'secret' }}
+  const options = ['-FX']
+  options[Symbol.iterator] = function * () { yield '-FRX' }
+  const view = snapshot(target([one, {...pager, options}]))
+  assert.equal(view.check('colour').action.text, 'plain')
+  assert.equal(reads, 1)
+  assert.doesNotMatch(JSON.stringify(view.explain('colour')), /secret/)
+  const mixed = snapshot(target([pager], {formatter: {colour: 'unknown', 'colour.rgb': 'strip'}}))
+  assert.equal(tracePath(mixed.input, 'colour.rgb').outcome, 'blocked')
+})
+
+test('each encoding can have a known route even when the layer omits an umbrella declaration', () => {
+  const hop = {kind: 'layer', handles: {text: 'native', 'colour.rgb': 'native', 'colour.indexed': 'native'}}
+  assert.equal(decide([hop, pager]).action.encoding, 'rgb')
+  assert.equal(decide([hop, cube, pager]).action.encoding, 'indexed')
+  assert.equal(decide([{...hop, overrides: {colour: 'blocked'}}, pager]).action.text, 'plain')
+})

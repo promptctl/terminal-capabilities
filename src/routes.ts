@@ -32,7 +32,7 @@ type Less = Readonly<{kind: 'less'; version: string; output: 'tty' | 'redirected
 function less({version, output, options}: Less): Less {
   if (typeof version !== 'string' || !['tty', 'redirected', 'unknown'].includes(output) ||
       options !== 'unknown' && !Array.isArray(options)) throw new TypeError('Invalid pager facts')
-  const flags = options === 'unknown' ? [] : Array.from(options)
+  const flags = options === 'unknown' ? [] : Array.from({length: options.length}, (_, i) => options[i]!)
   const known = options !== 'unknown' && flags.every(s => typeof s === 'string' && /^-[FRX]+$/.test(s))
   return Object.freeze({kind: 'less', version: version === '668' ? version : 'unknown', output,
     options: known ? Object.freeze(flags) : 'unknown'})
@@ -60,9 +60,11 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
     const {kind} = hop
     switch (kind) {
       case 'less': return less(hop)
-      case 'quantize':
-        if (hop.palette !== 'xterm-256') throw new TypeError('Invalid colour cube')
-        return Object.freeze({kind, palette: hop.palette})
+      case 'quantize': {
+        const {palette} = hop
+        if (palette !== 'xterm-256') throw new TypeError('Invalid colour cube')
+        return Object.freeze({kind, palette})
+      }
       case 'unknown': return Object.freeze({kind: 'unknown'})
       case 'layer': {
         function copyRules(rules: Declarations) {
