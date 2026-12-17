@@ -57,7 +57,7 @@ async function load(guarded) {
         panel.handlers.hyperlink !== 'v2' || panel.vt !== undefined) throw Error('Widget evidence')
     const standalone = snapshot(panel)
     const via = provider => snapshot(inspectEndpoint({platform: 'posix', direction: 'output', handle: 'fd1',
-      transport: 'pipe', destination: {platform: 'browser', handle: 'remote', handlers: {hyperlink: provider}}}))
+      transport: 'pipe', destination: {kind: 'widget', handle: 'remote', handlers: {hyperlink: provider}}}))
     const originalPanel = via('first')
     const secondPanel = via('second')
     if (originalPanel.input.receiver.handlers.hyperlink !== 'first' ||

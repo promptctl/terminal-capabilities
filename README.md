@@ -67,7 +67,7 @@ Pass the inspected output with its endpoint facts intact. On Windows `vtOutput` 
 For a POSIX process, supply the descriptor you will write to. A measured PTY or positive TTY observation allows controls. A pipe or file normally takes literal text. A launcher that forwards a stream to an actual widget can supply its destination.
 
 ```js
-const panel = {platform: 'browser', handle: 'preview', handlers: {hyperlink: 'viewer-2'},
+const panel = {kind: 'widget', handle: 'preview', handlers: {hyperlink: 'viewer-2'},
   widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}}
 const remote = inspectEndpoint({platform: 'posix', direction: 'output', handle: '1',
   transport: 'pipe', isTTY: false, destination: panel})
@@ -77,7 +77,7 @@ answer.input.receiver.handlers.hyperlink // 'viewer-2'
 answer.explain('hyperlink').registration // 'registered'
 ```
 
-For a standalone widget pass `inspectEndpoint({...panel, direction: 'output'})`. Capture again when a provider changes. Registration describes a local binding. Parser support and a verified click need separate evidence. [The installed comparison](research/implementation/D4.2.md) checks the bytes, cells and callback separately.
+For a standalone widget pass `inspectEndpoint({...panel, platform: 'browser', direction: 'output'})`. Capture again when a provider changes. Registration describes a local binding. Parser support and a verified click need separate evidence. [The installed comparison](research/implementation/D4.2.md) checks the bytes, cells and callback separately.
 
 Inspect input separately. A failed mode lookup alone leaves VT unknown. A host can still declare a pipe and identify its destination as `'replay'`. For WSL supply the POSIX descriptor with `transport: 'wsl'`. For a browser supply the widget and backend grids separately, plus the registered handlers. [The comparisons](research/implementation/C1.2.md) show how the visible grid can get ahead of the writer.
 

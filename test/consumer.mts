@@ -260,7 +260,7 @@ if (disabledColour.vtOutput?.rule !== 'vt.disabled' || disabledColour.advice.act
   throw Error('Inactive console')
 }
 
-const pane = {platform: 'browser', handle: 'display', handlers: {hyperlink: 'current'}} as const
+const pane = {kind: 'widget', handle: 'display', handlers: {hyperlink: 'current'}} as const
 for (const destination of [undefined, pane]) {
   const writer = inspectEndpoint({platform: 'posix', direction: 'output', handle: 'fd1',
     transport: 'pipe', isTTY: false, destination})

@@ -4,7 +4,7 @@ import {inspectEndpoint, snapshot} from 'terminal-capabilities'
 
 const {name, replay} = JSON.parse(readFileSync(0, 'utf8'))
 const actual = {isTTY: isatty(1), transport: fstatSync(1).isFIFO() ? 'pipe' : 'pty'}
-const receiver = {platform: 'browser', handle: 'panel', handlers: {hyperlink: 'viewer'},
+const receiver = {kind: 'widget', handle: 'panel', handlers: {hyperlink: 'viewer'},
   widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}}
 const destination = name === 'record' ? 'replay' : ['relay', 'strip'].includes(name) ? receiver : undefined
 const descriptor = replay ?? actual

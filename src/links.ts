@@ -45,6 +45,8 @@ function identify({source, identity}: DisplayIdentity): Build | undefined {
 function identity(input: Capture, display?: DisplayIdentity) {
   if (input.build) return {build: input.build, source: 'declared'} as const
   if (display) return {build: identify(display), source: display.source, at: display.at} as const
+  // [LAW:domain-language] A remote process environment cannot identify the receiving widget.
+  if (input.receiver) return
   const {TERM_PROGRAM: name, TERM_PROGRAM_VERSION: version} = input.env
   if (name?.toLowerCase() === 'alacritty') {
     const build: Build = version ? {product: 'alacritty', version} : {product: 'alacritty'}
