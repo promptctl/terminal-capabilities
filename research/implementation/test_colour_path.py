@@ -4,12 +4,13 @@ import unittest
 from colour_path_read import ROOT, read
 
 
-def sample():
-    return json.loads((ROOT/'evidence/E92c.json').read_bytes())
+def sample(name='E92d'):
+    return json.loads((ROOT/'evidence'/f'{name}.json').read_bytes())
 
 
 class ColourPath(unittest.TestCase):
     def test_installed(self):
+        self.assertTrue(all(read(sample('E92c')).values()))
         outcomes = read(sample())
         self.assertEqual(len(outcomes), 25)
         self.assertTrue(all(outcomes.values()))
@@ -21,6 +22,28 @@ class ColourPath(unittest.TestCase):
         data['rows'][24]['machine'] += b'PRT.END\n'.hex()
         self.assertEqual([k for k, ok in read(data).items() if not ok],
                          ['preserve complete', 'cube complete', 'shared complete'])
+
+    def test_intact_quoted_rgb_is_contrary_when_plain_was_predicted(self):
+        data = sample()
+        trial, control = data['rows'][7], data['rows'][4]
+        for key in ('producer', 'formatted', 'converted', 'pager'):
+            trial[key] = control[key]
+        frames = data['display']['results']
+        frames[7] = frames[4]
+        self.assertFalse(read(data)['quoted complete'])
+
+    def test_extra_or_malformed_observations_invalidate(self):
+        data = sample()
+        data['display']['results'].extend([None, {}])
+        with self.assertRaisesRegex(ValueError, 'extra frame'):
+            read(data)
+        data = sample()
+        data['display']['results'][3]['rows'][0]['foreground'][0][0] = False
+        with self.assertRaisesRegex(ValueError, 'neighbours'):
+            read(data)
+        data['display']['results'][3]['ns'] = True
+        with self.assertRaisesRegex(ValueError, 'observer input'):
+            read(data)
 
     def test_bad_configuration_or_control_invalidates(self):
         data = sample()

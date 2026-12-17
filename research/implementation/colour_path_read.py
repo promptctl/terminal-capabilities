@@ -1,4 +1,4 @@
-"""M30.3. Compare recorded decisions, independent streams and stored cells without the detector."""
+"""M30.3 and M30.4. Compare recorded decisions, independent streams and stored cells without the detector."""
 import json
 from pathlib import Path
 import sys
@@ -10,6 +10,10 @@ PLAIN = [0, -1]
 RGB = [[50331648, 0x5e87af], [50331648, 0x6087af]]
 INDEXED = [[33554432, 67]] * 2
 MACHINE = b'{"ok":true}\n'
+
+
+def duration(ns):
+    return type(ns) is int and ns > 0
 
 
 def treatments():
@@ -40,7 +44,7 @@ def decision(row, name, mode):
     shared = name == 'shared'
     forced = name in ('split', 'shared')
     report = row['report']
-    require(same_json(row['exit'], 0) and row['merged'] is shared and report['ns'] > 0 and
+    require(same_json(row['exit'], 0) and row['merged'] is shared and duration(report['ns']) and
             same_json(report['pipes'], [True, True]), 'caller setup')
     encoding = {'preserve': 'rgb', 'cube': 'indexed', 'split': 'rgb', 'shared': 'reroute'}.get(name, 'plain')
     cause = {'quoted': 'path.blocked', 'strip': 'formatter.strip', 'missing': 'path.unknown',
@@ -70,11 +74,11 @@ def frame(raw):
 
 def receive(pager, display, options, level):
     require(pager['options'] == options and same_json(pager['grid'], [24, 80]) and
-            same_json(pager['exit'], 0) and pager['errors'] == '' and pager['ns'] > 0, 'pager setup')
+            same_json(pager['exit'], 0) and pager['errors'] == '' and duration(pager['ns']), 'pager setup')
     require(pager['restored'] is True and same_json(pager['pending'], 0), 'terminal restoration')
     for index, before, after in pager['changes']:
         require(same_json(index, 3) and int(before) ^ int(after) == 0x20000000, 'unexpected terminal change')
-    require(display['hex'] == pager['output'] and display['ns'] > 0, 'observer input')
+    require(display['hex'] == pager['output'] and duration(display['ns']), 'observer input')
     data = bytes.fromhex(pager['output'])
     prefix = b'\x1b[?1h\x1b=\r'
     suffix = (b'\x1b[m' if options == ['-FRX'] else b'') + b'\r\n\r\x1b[K\x1b[?1l\x1b>'
@@ -83,18 +87,26 @@ def receive(pager, display, options, level):
     line, = display['rows']
     text, colours = line['text'], line['foreground']
     require(same_json(line['y'], 0) and text.startswith('P') and text.endswith('.END') and
-            len(text) == len(colours) and colours[0] == PLAIN and same_json(colours[-4:], [PLAIN]*4),
+            len(text) == len(colours) and same_json(colours[0], PLAIN) and same_json(colours[-4:], [PLAIN]*4),
             'neighbours or reset')
-    if level == 'quoted':
+    # [LAW:parse-dont-validate] Read the literal notation even on an unexpected arm.
+    if b'\x1b[7mESC\x1b[27m' in payload:
         escaped = b'PESC[38;2;94;135;175mRESC[38;2;96;135;175mTESC[0m.END'
-        return payload == escaped.replace(b'ESC', b'\x1b[7mESC\x1b[27m') and text == escaped.decode() and \
+        return level == 'quoted' and payload == escaped.replace(b'ESC', b'\x1b[7mESC\x1b[27m') and text == escaped.decode() and \
             same_json(colours, [PLAIN]*len(text))
+    if level == 'quoted':
+        return False
     stored = {'rgb': RGB, 'indexed': INDEXED, 'plain': [PLAIN, PLAIN]}[level]
     return swatches(payload) == level and text == 'PRT.END' and same_json(colours[1:3], stored)
 
 
-def read(data, heading='Package checks'):
-    receipt(data, ('Q30.1', 'M30.3'), 'D3.2.md', 'colour_path', '0.23.0', heading)
+def read(data):
+    initial = data['method'] == 'M30.3'
+    earlier = ('ed5300c5f44d635cc9e22916f7b93b5ac407971f8d490e6080fedd0a3e0d6764',
+               '19de3323b327a2f583efeaf1110c9255c1fc9fb1cf0cb026b92d092fed2566b9')
+    receipt(data, ('Q30.1', 'M30.3' if initial else 'M30.4'), 'D3.2.md', 'colour_path', '0.23.0',
+            'Initial checks' if initial else 'Package checks', earlier if initial else None)
+    require(duration(data['elapsed_ns']), 'elapsed time')
     display = data['display']
     require(data['less'].startswith('less 668 ') and data['system'].startswith('macOS-27.3-') and
             data['node'] == 'v26.15.0' and display['version'] == '6.0.0' and display['disposed'] is True and
@@ -122,12 +134,12 @@ def read(data, heading='Package checks'):
         if mode == 'control':
             require(matches, 'stage control '+name)
         results[key] = matches
-    require(next(frames, None) is None, 'extra frame')
+    require(not list(frames), 'extra frame')
     return results
 
 
 if __name__ == '__main__':
-    results = read(json.loads(Path(sys.argv[1]).read_bytes()), *sys.argv[2:])
+    results = read(json.loads(Path(sys.argv[1]).read_bytes()))
     failed = [key for key, passed in results.items() if not passed]
     if failed:
         raise SystemExit('Contrary: '+', '.join(failed))
