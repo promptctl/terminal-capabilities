@@ -90,7 +90,7 @@ INDEX = {
     "F88": (["Q29.1"], ["E88", "E88b", "E89", "E89b", "E90"], "Correction · replay one hyperlink rule and trace its withdrawal"),
     "F89": (["Q04.1"], ["E91", "E91b", "E91c", "E91d", "E91e"], "Colour · compare declared, measured and requested depth per writer"),
     "F90": (["Q30.1"], ["E92", "E92b", "E92c", "E92d"], "Colour · follow a diagnostic through formatter, conversion and pager"),
-    "F91": (["Q13.1"], ["E93", "E93b", "E93c", "E93d", "E93e"], "Writer · choose VT controls from the selected Windows output"),
+    "F91": (["Q13.1"], ["E93", "E93b", "E93c", "E93d", "E93e", "E93f"], "Writer · choose VT controls from the selected Windows output"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}
