@@ -1,0 +1,10 @@
+{
+  "question": "Q30.1",
+  "method": "M30.1",
+  "package": "0.23.0",
+  "node": "v26.15.0",
+  "revision": "f2357853176ecb8fc4c58e63e72d67721929ea94",
+  "outcome": "failed setup",
+  "observation": "On the first preserve control ps reported (less) in state ?Es after 56 seconds. The parent was still waiting. Terminated that collector with SIGTERM and checked both processes had exited. No frame, terminal restoration receipt or decision survived.",
+  "collection": "npm run test:packed -- --colour-path $PWD/research/evidence/E92.json"
+}
