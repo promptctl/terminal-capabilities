@@ -247,3 +247,8 @@ if (routed.kind !== 'use' || routed.route[0].kind !== 'wrapped' || routed.text !
   throw Error('Wrapped link and visible destination')
 }
 tmuxSession.close()
+
+const converted = snapshot({output: {kind: 'pipe'}, env: {COLORTERM: 'truecolor'}, formatter: {colour: 'preserve'},
+  path: {end: 'display', hops: [{kind: 'quantize', palette: 'xterm-256'},
+    {kind: 'less', version: '668', output: 'tty', options: ['-FRX']}]}}).check('colour')
+if (converted.action.kind !== 'use' || converted.action.encoding !== 'indexed') throw Error('Expected indexed foreground')

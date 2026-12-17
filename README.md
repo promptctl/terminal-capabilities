@@ -24,6 +24,29 @@ view.explain('colour').terminfo?.colors // original 8, corrected to 256
 
 Use `describeTerminfo(entry).lookup(name, type)` independently of a writer. An omitted name is unqueried. Supply the distinction your provider actually makes. A matching entry can refine the automatic colour profile after explicit depth and truecolour hints. A scoped rejection still blocks use. The local lookup preserves arbitrary names, origins and values. Shared explanations include the colour inputs without exporting database paths or control strings.
 
+## Send a diagnostic through a pager
+
+Pass the launcher's effective options and the stages in writer-to-reader order. The caller keeps its existing converter and owns the write.
+
+```ts
+import {check} from 'terminal-capabilities'
+
+const {action, encodings} = check('colour', {
+  output: {kind: 'pipe'}, env: {COLORTERM: 'truecolor'}, overlap: 'separate',
+  formatter: {colour: 'preserve'},
+  path: {end: 'display', hops: [
+    {kind: 'quantize', palette: 'xterm-256'},
+    {kind: 'less', version: '668', output: 'tty', options: ['-FRX']}
+  ]}
+})
+// Pass action.encoding to the converter when action.kind is 'use'.
+// On fallback, write plain text only for action.text === 'plain'.
+```
+
+This [installed example](research/implementation/D3.2.md) chooses indexed foreground. Remove the cube and the same pager can receive RGB. Set `formatter.colour` to `'strip'` or remove R and the caller sends plain text. A diagnostic sharing a machine sink needs `overlap: 'machine'` and gets `reroute` even under force. Inspect `encodings` for each delivery trace.
+
+Supply the **effective** less short options (including any inherited settings) for single-line SGR. Use `'unknown'` if unavailable. The model recognises F, R and X on less 668 with terminal output. Other flags, builds or destinations leave preservation unknown. The cube describes a stage that maps 24-bit foreground to the xterm 256-colour cube and preserves indexed and basic SGR. It does not identify arbitrary terminals by palette size. Refresh the facts when the recipient or configuration changes.
+
 ## Inspect one host endpoint
 
 Supply what the host measured on the handle that will receive the write. The library makes no platform calls.

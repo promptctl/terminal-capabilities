@@ -25,7 +25,22 @@ function copyForwarder(value: Forwarder): Forwarder {
   throw new TypeError('Invalid forwarding declaration')
 }
 // [LAW:domain-language] A profile names the whole recorded setup. A version alone never selects it.
+type Less = Readonly<{kind: 'less'; version: string; output: 'tty' | 'redirected' | 'unknown'
+  options: readonly string[] | 'unknown'}>
+
+// [LAW:parse-dont-validate] Only retain the effective short switches we understand, never filenames or prompts.
+function less({version, output, options}: Less): Less {
+  if (typeof version !== 'string' || !['tty', 'redirected', 'unknown'].includes(output) ||
+      options !== 'unknown' && !Array.isArray(options)) throw new TypeError('Invalid pager facts')
+  const flags = options === 'unknown' ? [] : Array.from(options)
+  const known = options !== 'unknown' && flags.every(s => typeof s === 'string' && /^-[FRX]+$/.test(s))
+  return Object.freeze({kind: 'less', version: version === '668' ? version : 'unknown', output,
+    options: known ? Object.freeze(flags) : 'unknown'})
+}
+
 export type Hop =
+  | Less
+  | Readonly<{kind: 'quantize'; palette: 'xterm-256'}>
   | Readonly<{kind: 'unknown'}>
   | Readonly<{kind: 'layer'; handles: Declarations; overrides?: Declarations; forward?: Forwarder}>
   | Readonly<{kind: 'tmux'; client: TmuxClient; limit?: number}>
@@ -35,8 +50,8 @@ export type Path = Readonly<{hops: readonly Hop[]; end: 'display' | 'unknown'}>
 export type RouteStep = Readonly<{at: number; kind: Handling | 'transformed'
   tmux?: ReturnType<typeof tmuxLink>
   needs?: 'payload-size' | 'composition'
-  source: 'tmux' | 'declaration' | 'override' | 'F02' | 'F03' | 'endpoint' | 'unknown'
-  effect?: 'single-underline-and-inverse' | 'rewritten-id'}>
+  source: 'less' | 'cube' | 'tmux' | 'declaration' | 'override' | 'F02' | 'F03' | 'endpoint' | 'unknown'
+  effect?: 'rgb-to-indexed' | 'single-underline-and-inverse' | 'rewritten-id'}>
 
 export function copyPath(path: Path, operations: readonly Operation[]): Path {
   const {hops, end} = path
@@ -44,6 +59,10 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
   function copy(hop: Hop): Hop {
     const {kind} = hop
     switch (kind) {
+      case 'less': return less(hop)
+      case 'quantize':
+        if (hop.palette !== 'xterm-256') throw new TypeError('Invalid colour cube')
+        return Object.freeze({kind, palette: hop.palette})
       case 'unknown': return Object.freeze({kind: 'unknown'})
       case 'layer': {
         function copyRules(rules: Declarations) {
@@ -97,6 +116,18 @@ type Rules = ReturnType<typeof catalogue>
 
 // [LAW:one-source-of-truth] These are the F02/F03 first-frame effects, independent of intent.
 function step(hop: Hop, at: number, operation: Operation, single: boolean, rules?: Rules): RouteStep {
+  // [LAW:domain-language] F90 concerns ordinary text and foreground SGR on a single line.
+  if (hop.kind === 'less' || hop.kind === 'quantize') {
+    const source = hop.kind === 'less' ? 'less' : 'cube'
+    if (operation === 'text') return {at, kind: 'native', source}
+    if (operation !== 'colour' && !operation.startsWith('colour.')) return {at, kind: 'unknown', source}
+    if (hop.kind === 'less') {
+      if (hop.version !== '668' || hop.output !== 'tty' || hop.options === 'unknown') return {at, kind: 'unknown', source}
+      return {at, kind: hop.options.some(s => s.includes('R')) ? 'native' : 'blocked', source}
+    }
+    return operation === 'colour.rgb' ? {at, kind: 'transformed', effect: 'rgb-to-indexed', source}
+      : {at, kind: 'native', source}
+  }
   if (hop.kind === 'layer') {
     const override = hop.overrides?.[operation]
     if (override) return {at, kind: override, source: 'override'}
@@ -137,7 +168,7 @@ function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery
   const finish = (outcome: Outcome, at: number | 'formatter') =>
     Object.freeze({outcome, at, steps: Object.freeze(steps)})
   const formatter = input.formatter[operation]
-  if (formatter === 'escape') return finish('blocked', 'formatter')
+  if (formatter === 'escape' || formatter === 'strip') return finish('blocked', 'formatter')
   if (formatter === 'unknown') return finish('unknown', 'formatter')
   // Legacy blockedAt identifies a failed control sequence. It supplies no evidence about ordinary text.
   if (typeof path === 'object' && 'blockedAt' in path) {

@@ -13,9 +13,9 @@ function continuousIntegration(input: Capture) {
 const depths: readonly Depth[] = ['rgb', 'indexed', 'basic']
 type Level = Depth | 'none' | 'unknown'
 
-function hint(input: Capture): {level: Level; source: string} {
+function hint(input: Capture, pager: boolean): {level: Level; source: string} {
   const {TERM, COLORTERM} = input.env
-  if (TERM === 'dumb' || (!display(input) && input.role !== 'pager')) return {level: 'unknown', source: 'unavailable'}
+  if (TERM === 'dumb' || (!display(input) && !pager)) return {level: 'unknown', source: 'unavailable'}
   const supplied = input.terminfo && terminfoDepth(input.terminfo, TERM)
   if (supplied?.level === 'rgb') return supplied
   if (COLORTERM === 'truecolor' || COLORTERM === '24bit') return {level: 'rgb', source: 'COLORTERM'}
@@ -23,13 +23,13 @@ function hint(input: Capture): {level: Level; source: string} {
   if (supplied) return supplied
   if (TERM?.endsWith('-256color')) return {level: 'indexed', source: 'TERM'}
   if (/^(ansi|xterm|screen|tmux|linux|vt100)(-|$)/.test(TERM ?? '')) return {level: 'basic', source: 'TERM'}
-  if (input.role === 'pager') return {level: 'basic', source: 'pager'}
+  if (pager) return {level: 'basic', source: 'pager'}
   return {level: 'unknown', source: 'unavailable'}
 }
 
 // [LAW:domain-language] E05. A policy-influenced host answer cannot establish unforced capability.
-function profile(input: Capture, before: readonly number[], assessed: readonly ReturnType<typeof fidelity>[]) {
-  const local = hint(input)
+function profile(input: Capture, pager: boolean, before: readonly number[], assessed: readonly ReturnType<typeof fidelity>[]) {
+  const local = hint(input, pager)
   const readings: number[] = [], effective: number[] = []
   let lowest: keyof typeof bits | undefined
   let disagreement = false
@@ -61,9 +61,10 @@ function profile(input: Capture, before: readonly number[], assessed: readonly R
   return {depth, conflicts}
 }
 
-function fidelity(input: Capture, depth: Depth) {
+function fidelity(input: Capture, depth: Depth, staged: boolean) {
   const {facts, delivery, blocks, checkEnabled} = context(input, `colour.${depth}`)
   checkEnabled()
+  if (staged && delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
   const blocked = blocks.length > 0 || facts.support === 'unsupported' || facts.support === 'conflict'
   const reasons = Object.freeze([...blocks, ...facts.reasons])
   return {facts, encoding: Object.freeze({depth, support: facts.support, delivery, blocked, reasons})}
@@ -74,11 +75,16 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   checkEnabled()
   if (text.advice.action.kind === 'reroute' && !blocks.length) blocks.push(reason('text.unavailable'))
   const {requested, source, malformed, suppressed} = input.colour
-  const assessed = depths.map(depth => fidelity(input, depth))
+  const hops = typeof input.path === 'object' && 'hops' in input.path ? input.path.hops : []
+  const staged = hops.some(h => h.kind === 'less' || h.kind === 'quantize')
+  const pager = input.role === 'pager' || (input.output.kind === 'pipe' || !input.output.kind) &&
+    hops.some(h => h.kind === 'less' && h.output === 'tty')
+  if (staged && delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
+  const assessed = depths.map(depth => fidelity(input, depth, staged))
   const encodings = Object.freeze(assessed.map(item => item.encoding))
   // [LAW:single-enforcer] Determine support before applying the requested upper bound.
   const confirmed = encodings.find(e => e.support === 'supported')
-  const {depth, conflicts} = profile(input, facts.before, assessed)
+  const {depth, conflicts} = profile(input, pager, facts.before, assessed)
   const inferred = depth.level
   const unavailable = input.depth === 'none' || inferred === 'none' && !confirmed
   const explicit = requested === 'basic' || requested === 'indexed' || requested === 'rgb'
@@ -91,9 +97,12 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
     ? 'basic' : inferred
   const preferred = explicit ? depths[Math.max(first, ceiling)] :
     encodings.find(e => !e.blocked && e.support === 'supported')?.depth ?? estimate
+  // [LAW:single-enforcer] F90. Conversion justifies indexed only if its own entire path survives.
+  const translated = preferred === 'rgb' && encodings.some(e => e.depth === 'rgb' &&
+    e.delivery.outcome === 'transformed' && e.delivery.steps.some(step => step.effect === 'rgb-to-indexed'))
   const eligible = (e: typeof encodings[number], index: number) =>
     !unavailable && index >= first && !e.blocked &&
-    (e.support === 'supported' || inferred !== 'none' && e.depth === preferred)
+    (e.support === 'supported' || inferred !== 'none' && (e.depth === preferred || translated && e.depth === 'indexed'))
   const choice = encodings.find(eligible)
   const support: Support = facts.support !== 'unknown' ? facts.support
     : unavailable ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
@@ -102,11 +111,11 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   if (!choice) blocks.push(reason('colour.no-encoding'))
   if (requested === 'never') blocks.push(reason('colour.disabled'))
   if (requested === 'auto') {
-    if (!display(input) && input.role !== 'pager') blocks.push(reason('sink.redirected'))
+    if (!display(input) && !pager) blocks.push(reason('sink.redirected'))
     if (continuousIntegration(input)) blocks.push(reason('sink.ci'))
     if (support === 'unknown') blocks.push(reason('colour.unknown'))
   }
-  const lead = blocks[0] ?? reason(forced ? 'colour.forced' : input.role === 'pager' ? 'colour.pager' : 'colour.auto')
+  const lead = blocks[0] ?? reason(forced ? 'colour.forced' : pager ? 'colour.pager' : 'colour.auto')
   const reasons: Reasons<string> = Object.freeze([lead, ...blocks.slice(1), reason('intent.' + source),
     ...(malformed ? [reason('intent.malformed-force')] : []),
     ...(input.colour.unrecognisedCli ? [reason('intent.malformed-clicolor')] : []),
@@ -114,6 +123,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
     reason('depth.' + depth.source, depth.source === 'host' ? depth.readings : []),
     ...(depth.disagreement ? [reason('depth.disagreement', [...depth.readings, ...conflicts])] : []),
     ...(depth.effective.length ? [reason('depth.effective', depth.effective)] : []),
+    ...(translated && choice?.depth === 'indexed' ? [reason('colour.quantized')] : []),
     ...facts.reasons] as const)
   const action = blocks.length || !choice
     ? Object.freeze({kind: 'fallback', text: text.advice.action.kind === 'write' ? 'plain' : 'reroute', cause: lead.rule} as const)

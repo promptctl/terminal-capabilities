@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {check, snapshot, tracePath} from 'terminal-capabilities'
+
+const writer = {output: {kind: 'pipe'}, env: {TERM: 'xterm-256color', COLORTERM: 'truecolor'}}
+const pager = {kind: 'less', version: '668', options: ['-FRX'], output: 'tty'}
+const cube = {kind: 'quantize', palette: 'xterm-256'}
+const target = (hops, extra) => ({...writer, path: {hops, end: 'display'}, ...extra})
+const decide = (hops, extra) => check('colour', target(hops, extra))
+const force = {colour: {value: 'rgb', source: 'call'}}
+
+test('F90 • launch facts distinguish two human pipes with the same environment', () => {
+  assert.equal(check('colour', writer).action.text, 'plain')
+  assert.equal(decide([pager]).action.encoding, 'rgb')
+  const options = ['-F', '-R', '-X']
+  const view = snapshot(target([{...pager, options}]))
+  options.pop()
+  options.pop()
+  assert.equal(view.check('colour').action.encoding, 'rgb')
+  const report = snapshot(target([{...pager, options}])).explain('colour')
+  assert.equal(report.advice.action.text, 'plain')
+  assert.equal(report.delivery.steps[0].kind, 'blocked')
+  assert.equal(report.delivery.steps[0].source, 'less')
+  for (const facts of [{version: '667'}, {output: 'redirected'}, {options: 'unknown'},
+    {options: ['-PsecretR']}, {options: ['-r']}, {options: ['-R', '+R']}]) {
+    const result = snapshot(target([{...pager, ...facts}], force)).explain('colour')
+    assert.equal(result.advice.action.cause, 'path.unknown')
+    assert.doesNotMatch(JSON.stringify(result), /secret/)
+  }
+  assert.equal(decide([pager], {env: {...writer.env, CI: '1'}}).action.cause, 'sink.ci')
+  assert.equal(decide([pager], {output: {kind: 'file'}}).action.text, 'plain')
+})
+
+test('whole-colour stripping wins over a finer preserve while plain text still arrives', () => {
+  const view = snapshot(target([pager], {...force, formatter: {colour: 'strip', 'colour.rgb': 'preserve'}}))
+  assert.deepEqual(view.check('colour').action, {kind: 'fallback', text: 'plain', cause: 'formatter.strip'})
+  assert.equal(view.check('text').action.kind, 'write')
+  for (const {blocked, delivery, depth} of view.check('colour').encodings) {
+    assert.ok(blocked)
+    assert.equal(delivery.at, 'formatter')
+    assert.equal(tracePath(view.input, 'colour.' + depth).outcome, 'blocked')
+  }
+  for (const isolation of [{role: 'machine'}, {overlap: 'machine'}, {formatter: {text: 'strip'}}]) {
+    assert.equal(decide([pager], {...force, ...isolation}).action.text, 'reroute')
+  }
+})
+
+test('the converter gets the surviving encoding while the report keeps the initial estimate', () => {
+  const scope = {target: 'stderr', recipient: 'less', generation: 1}
+  const indexed = {kind: 'support', operation: 'colour.indexed', scope, value: false, source: 'host', when: 'before'}
+  for (const hops of [[cube, pager], [pager, cube]]) {
+    const result = decide(hops)
+    assert.equal(result.inferred, 'rgb')
+    assert.equal(result.requested, 'auto')
+    assert.equal(result.action.encoding, 'indexed')
+    assert.equal(result.encodings[0].delivery.outcome, 'transformed')
+    assert.equal(result.encodings[1].delivery.outcome, 'delivered')
+    assert.equal(result.encodings[1].support, 'unknown')
+    assert.ok(result.reasons.some(r => r.rule === 'colour.quantized'))
+    assert.equal(decide(hops, force).action.encoding, 'indexed')
+    assert.equal(decide(hops, {depth: 'basic'}).action.encoding, 'basic')
+    assert.equal(decide(hops, {depth: 'none', ...force}).action.text, 'plain')
+    assert.equal(decide(hops, {colour: {source: 'call', value: 'basic'}}).action.encoding, 'basic')
+    const view = snapshot(target(hops, {scope, observations: [indexed]}))
+    const amended = view.correctFor('colour', 0, {...indexed, value: true}).explain('colour')
+    assert.equal(amended.original.action.text, 'plain')
+    assert.equal(amended.advice.action.encoding, 'indexed')
+    assert.equal(decide(hops, {scope, observations: [{...indexed, scope: {...scope, generation: 0}}]}).action.encoding, 'indexed')
+  }
+  for (const gap of [{kind: 'unknown'}, {...pager, options: ['-FX']},
+    {kind: 'layer', handles: {colour: 'native', text: 'native', 'colour.indexed': 'blocked'}}]) {
+    for (const hops of [[gap, cube, pager], [cube, gap, pager]]) assert.equal(decide(hops, force).action.text, 'plain')
+  }
+  assert.equal(decide([pager]).action.encoding, 'rgb')
+  assert.throws(() => decide([{...cube, palette: 'unknown'}]), TypeError)
+  assert.throws(() => decide([{...pager, options: '-R'}]), TypeError)
+})
