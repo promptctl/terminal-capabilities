@@ -77,7 +77,8 @@ def read(data, heading='Package checks', pilot=False):
         linked = row['name'] == 'relay'
         require(case['frame'] == row['frame'] and case['disposed'] is True and cells['grid'] == [80, 21] and
                 cells['w'] > 0 and cells['h'] > 0 and cells['text'].startswith('[') and ']' in cells['text'] and
-                len(clicks) == 3 and not clicks[0] and not clicks[2] and (not linked or clicks[1]), 'click control')
+                len(clicks) == 3 and clicks[0] == clicks[2] == [] and
+                isinstance(clicks[1], list) and (not linked or clicks[1]), 'click control')
         target = [dict(provider='viewer', uri=URL)] if linked else []
         answers['cells.'+row['name']] = (cells['text'] == TEXT and clicks[1] == target and
                                          cells['colours'] == [None]+[67 if linked else None]*5+[None])

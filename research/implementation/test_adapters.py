@@ -17,9 +17,10 @@ class AdapterComparisons(unittest.TestCase):
         clicks = data['browser']['cases'][1]['clicks']
         clicks[1][0]['uri'] += '/wrong'
         self.assertFalse(read(data)['cells.relay'])
-        clicks[0] = clicks[1]
-        with self.assertRaisesRegex(ValueError, 'click control'):
-            read(data)
+        for broken in [clicks[1], None]:
+            clicks[0] = broken
+            with self.assertRaisesRegex(ValueError, 'click control'):
+                read(data)
 
     def test_withheld_input_and_plain_bytes(self):
         data = sample()
