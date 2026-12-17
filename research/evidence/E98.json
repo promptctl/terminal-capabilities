@@ -1,0 +1,255 @@
+{
+ "question": "Q13.1",
+ "method": "M13.11",
+ "utc": "2026-12-17T12:24:22.111919+00:00",
+ "system": "Ubuntu 24.04.5 LTS",
+ "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+ "python": "3.12.3",
+ "pillow": "10.2.0",
+ "kitty": "kitty 0.32.2 created by Kovid Goyal",
+ "profile": [
+  "remember_window_size=no",
+  "initial_window_width=80c",
+  "initial_window_height=24c",
+  "background=#112233",
+  "foreground=#e8d8c8",
+  "allow_remote_control=socket-only",
+  "shell_integration=disabled",
+  "confirm_os_window_close=0",
+  "font_size=15",
+  "window_padding_width=0",
+  "cursor_blink_interval=0"
+ ],
+ "build": "kitty\t0.32.2-1ubuntu0.4",
+ "run": "50052031046",
+ "commit": "8bf5ff3598332884024ba13ebe383060217b753c",
+ "executable": "b7b45cea21aa33137a1952931d7dfbd4b05eb48647de519b46d17955db2ea2dd",
+ "remote": "b7b45cea21aa33137a1952931d7dfbd4b05eb48647de519b46d17955db2ea2dd",
+ "source": "1db2b23c1e61a04112801d110ab85addcfa40617958b849d478b6e58021c1c10",
+ "host": "ab02d73c8fafad1158e7fae5d69e3a19779de29671fc78a471efa66f53979ea0",
+ "harness": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+ "stage": "completed",
+ "blank": {
+  "size": [
+   961,
+   577
+  ],
+  "patches": [],
+  "green": 0,
+  "id": 1,
+  "grid": [
+   80,
+   24
+  ],
+  "focused": true
+ },
+ "first": {
+  "size": [
+   961,
+   577
+  ],
+  "patches": [
+   [
+    12,
+    24,
+    84,
+    72
+   ],
+   [
+    876,
+    24,
+    948,
+    72
+   ],
+   [
+    12,
+    504,
+    84,
+    552
+   ]
+  ],
+  "green": 10368,
+  "id": 1,
+  "grid": [
+   80,
+   24
+  ],
+  "focused": true
+ },
+ "second": {
+  "size": [
+   1104,
+   672
+  ],
+  "patches": [
+   [
+    12,
+    24,
+    84,
+    72
+   ],
+   [
+    1020,
+    24,
+    1092,
+    72
+   ],
+   [
+    12,
+    600,
+    84,
+    648
+   ]
+  ],
+  "green": 10368,
+  "id": 1,
+  "grid": [
+   92,
+   28
+  ],
+  "focused": true
+ },
+ "sent": "78",
+ "exit": 0,
+ "child": {
+  "case": "kitty-ubuntu",
+  "python": "3.12.3",
+  "system": "Linux",
+  "kernel": "7.0.0-1020-azure",
+  "sha256": "3b2f7e63fdd7a12c103b74111a9b34da3b5353d9ae2fc77b16ff6f87b1779bac",
+  "tty": [
+   true,
+   true,
+   true
+  ],
+  "wsl": false,
+  "remote_server_ancestor": false,
+  "samples": [
+   {
+    "grid": [
+     80,
+     24
+    ],
+    "mapping": null,
+    "probes": {
+     "cursor": {
+      "request": "1b5b333b37481b5b366e",
+      "sent": 10,
+      "response": "1b5b333b3752",
+      "elapsed_ns": 254519909
+     },
+     "attributes": {
+      "request": "1b5b63",
+      "sent": 3,
+      "response": "1b5b3f36323b63",
+      "elapsed_ns": 253676954
+     },
+     "size": {
+      "request": "1b5b313874",
+      "sent": 5,
+      "response": "1b5b383b32343b383074",
+      "elapsed_ns": 253738377
+     },
+     "unknown": {
+      "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+      "sent": 18,
+      "response": "",
+      "elapsed_ns": 253940867
+     }
+    },
+    "foreground": true,
+    "writer": {
+     "grid": [
+      80,
+      24
+     ],
+     "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3734482020202020201b5b333b3734482020202020201b5b32323b32482020202020201b5b32333b32482020202020201b5b306d1b5b48",
+     "sent": 109
+    },
+    "final": [
+     80,
+     24
+    ]
+   },
+   {
+    "grid": [
+     92,
+     28
+    ],
+    "mapping": null,
+    "probes": {
+     "cursor": {
+      "request": "1b5b333b37481b5b366e",
+      "sent": 10,
+      "response": "1b5b333b3752",
+      "elapsed_ns": 253608791
+     },
+     "attributes": {
+      "request": "1b5b63",
+      "sent": 3,
+      "response": "1b5b3f36323b63",
+      "elapsed_ns": 253676090
+     },
+     "size": {
+      "request": "1b5b313874",
+      "sent": 5,
+      "response": "1b5b383b32383b393274",
+      "elapsed_ns": 253684658
+     },
+     "unknown": {
+      "request": "1b5d3939393b43382d636f6e74726f6c1b5c",
+      "sent": 18,
+      "response": "",
+      "elapsed_ns": 253863066
+     }
+    },
+    "foreground": true,
+    "writer": {
+     "grid": [
+      92,
+      28
+     ],
+     "bytes": "1b5b306d1b5b324a1b5b481b5b34383b323b303b3235353b306d1b5b323b32482020202020201b5b333b32482020202020201b5b323b3836482020202020201b5b333b3836482020202020201b5b32363b32482020202020201b5b32373b32482020202020201b5b306d1b5b48",
+     "sent": 109
+    },
+    "final": [
+     92,
+     28
+    ]
+   }
+  ],
+  "restored": true,
+  "before": {
+   "iflag": 17664,
+   "oflag": 5,
+   "cflag": 191,
+   "lflag": 35387,
+   "vmin": 1,
+   "vtime": 0
+  },
+  "foreground": true,
+  "initial_mapping": null,
+  "active": {
+   "iflag": 16384,
+   "oflag": 4,
+   "cflag": 191,
+   "lflag": 2560,
+   "vmin": 1,
+   "vtime": 0
+  },
+  "key": "78",
+  "key_ns": 172023642,
+  "after": {
+   "iflag": 17664,
+   "oflag": 5,
+   "cflag": 191,
+   "lflag": 35387,
+   "vmin": 1,
+   "vtime": 0
+  },
+  "elapsed_ns": 3728777104
+ },
+ "closed": true,
+ "removed": true,
+ "elapsed_ns": 5504667078
+}
