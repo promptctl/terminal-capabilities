@@ -57,22 +57,43 @@ export function describeTerminfo(source: Terminfo) {
     return Object.freeze({original: typed(original, expected), corrected, result})
   }
   const colors = describe('colors', 'number')
+  const Tc = describe('Tc', 'boolean')
+  // [LAW:effects-at-boundaries] Report the meaning of a channel tuple or template, never its contents.
+  function indicator(item: Result) {
+    if (item.status !== 'value') return item.status
+    const value = item.value
+    if (typeof value === 'boolean') return value ? 'flag' : 'off'
+    const channels = typeof value === 'number' ? [value] :
+      /^[0-9]{1,2}\/[0-9]{1,2}\/[0-9]{1,2}$/.test(value) ? value.split('/').map(Number) : []
+    if (!channels.length || channels.some(n => n < 1)) return 'invalid'
+    return channels.every(n => n >= 8) ? 'full' : 'reduced'
+  }
+  const rgb = lookup('RGB')
   const RGB = describe('RGB', 'boolean')
+  const channels = Object.freeze({original: indicator(rgb.original), corrected: rgb.corrected, result: indicator(rgb.result)})
+  function template(name: string) {
+    const item = lookup(name, 'string').result
+    return item.status === 'value' && !!item.value
+  }
+  const direct = template('setrgbf') && template('setrgbb')
   function summary(selected?: string) {
-    return Object.freeze({status, matches: selected === undefined || term === selected, colors, RGB})
+    return Object.freeze({status, matches: selected === undefined || term === selected, colors, RGB, channels, Tc, direct})
   }
   return Object.freeze({term, origin, status, lookup, summary})
 }
 
-// [LAW:domain-language] A local profile describes the writer. It cannot grant delivery (F32, F33).
+// [LAW:domain-language] A matched local description advertises an encoder, not its delivery (F54).
 export function terminfoDepth(entry: ReturnType<typeof describeTerminfo>, term?: string) {
-  const profile = entry.summary(term)
-  if (!profile.matches) return undefined
-  const rgb = profile.RGB.result
-  if (rgb.status === 'value' && rgb.value === true) return 'rgb'
-  const colors = profile.colors.result
-  if (colors.status !== 'value' || typeof colors.value !== 'number') return undefined
-  if (colors.value >= 256) return 'indexed'
-  if (colors.value >= 8) return 'basic'
+  const {matches, channels, colors, Tc, direct} = entry.summary(term)
+  if (!matches) return undefined
+  const count = colors.result.status === 'value' && typeof colors.result.value === 'number'
+    ? colors.result.value : undefined
+  if (Tc.result.status === 'value' && Tc.result.value === true) return 'Tc'
+  if (direct) return 'setrgb'
+  if (channels.result === 'flag' || channels.result === 'full') return 'RGB'
+  if (count === undefined) return undefined
+  if (count >= 16777216 && channels.result !== 'reduced' && channels.result !== 'invalid') return 'direct'
+  if (count >= 256) return 'indexed'
+  if (count >= 8) return 'basic'
   return undefined
 }

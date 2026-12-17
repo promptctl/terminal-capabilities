@@ -109,7 +109,8 @@ export function details(input: Capture, decision: Decision, parser: Parser, hist
   const op = facts.operation
   const observation = (item: Observation, index: number, status: ReturnType<typeof disposition>) => Object.freeze({
     index, scope: name(item.scope), operation: item.operation, source: item.source,
-    kind: item.kind, when: item.when, value: item.value, disposition: status
+    kind: item.kind, when: item.when, value: item.value, disposition: status,
+    ...(item.kind === 'depth' && {basis: item.basis})
   })
   const evidence = Object.freeze(input.observations.map((item, i) =>
     observation(item, i, disposition(input.scope, item, i, used))))

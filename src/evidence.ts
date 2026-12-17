@@ -19,6 +19,7 @@ export type Observation = Readonly<{
   scope: Scope
   source: Source
 } & Subject & (
+  | {when: 'before'; operation: 'colour'; kind: 'depth'; value: 1 | 4 | 8 | 24; basis: 'unforced' | 'effective'}
   | {when: 'before'; kind: 'support'; value: boolean}
   | {when: 'before'; kind: 'permission'; value: 'allow' | 'deny'}
   | {when: 'before'; kind: 'state'; value: 'enabled' | 'disabled'}
@@ -69,6 +70,14 @@ export function copyObservation(item: Observation, vocabulary = operations()): O
   if (!sources.includes(source) || !vocabulary.includes(subject.operation)) throw new TypeError('Observation needs an operation and source')
   const claim = {scope: copyScope(scope), source, ...subject}
   switch (kind) {
+    case 'depth': {
+      const {basis} = item
+      if (when === 'before' && subject.operation === 'colour' && (basis === 'unforced' || basis === 'effective') &&
+          [1, 4, 8, 24].includes(value)) {
+        return Object.freeze({scope: claim.scope, operation: subject.operation, source, kind, when, value, basis})
+      }
+      break
+    }
     case 'support':
       if (when === 'before' && typeof value === 'boolean') return Object.freeze({...claim, kind, when, value})
       break

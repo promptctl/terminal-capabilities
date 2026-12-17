@@ -172,7 +172,7 @@ test('skipped alternatives are unrelated even when the separate decision succeed
   assert.deepEqual(view.explain(curly).before, [0, 2])
   assert.throws(() => view.correctFor(curly, 1, single), /applicable/)
   assert.throws(() => view.correctFor('underline.reset', 0, text), /applicable/)
-  assert.throws(() => view.correctFor('colour', 0, text), /applicable/)
+  assert.equal(view.correctFor('colour', 0, {...text, value: false}).check('colour').action.text, 'reroute')
   const blocked = view.correctFor(curly, 0, {...text, value: false})
   assert.equal(blocked.check(curly).action.text, 'reroute')
   assert.throws(() => blocked.correctFor(curly, 1, single), /applicable/)
