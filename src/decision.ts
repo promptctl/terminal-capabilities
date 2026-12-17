@@ -4,6 +4,8 @@ import {assess, reason, type Capture, type WriterFacts, type Operation, type Rea
 
 // [LAW:one-source-of-truth] A declared writer kind is more specific than its TTY hint.
 export function display(input: Capture) {
+  // [LAW:single-enforcer] An output-only recording can carry SGR without being an interactive display.
+  if (input.outputOnly) return false
   const {kind, isTTY} = input.output
   return kind === 'browser' || kind === 'tty' || (!kind && isTTY === true)
 }
@@ -11,6 +13,12 @@ export function display(input: Capture) {
 export function machineReason(input: WriterFacts) {
   return input.overlap === 'machine' ? reason('sink.shared-machine')
     : input.role === 'machine' ? reason('sink.machine') : undefined
+}
+
+// [LAW:single-enforcer] Neither an output-only replay destination nor a machine record is a query channel.
+export function probeRefusal(input: WriterFacts) {
+  const writer = input.vtOutput
+  return machineReason(input)?.rule ?? (writer && writer.status !== 'enabled' ? writer.rule : undefined)
 }
 
 export function context(input: WriterFacts, operation: Operation, sample?: string, rules?: ReturnType<typeof catalogue>) {
@@ -24,7 +32,8 @@ export function context(input: WriterFacts, operation: Operation, sample?: strin
   if (transform !== 'preserve') blocks.push(reason('formatter.' + transform))
   // [LAW:single-enforcer] Only uncertainty can be crossed by an operation's explicit force policy.
   const delivery = tracePath(input, operation, rules)
-  const pathBlock = delivery.at !== 'formatter' && delivery.outcome !== 'delivered' && delivery.outcome !== 'unknown'
+  if (delivery.writer) blocks.push(reason(delivery.writer))
+  const pathBlock = typeof delivery.at === 'number' && delivery.outcome !== 'delivered' && delivery.outcome !== 'unknown'
     ? reason('path.' + delivery.outcome) : undefined
   if (pathBlock) blocks.push(pathBlock)
   for (const [position, item] of active.entries()) {

@@ -1,0 +1,1278 @@
+{
+ "question": "Q13.1",
+ "method": "M13.9",
+ "node": "v26.15.0",
+ "package": "0.24.0",
+ "sha256": "826c153865b55fa45d25f4de334d703b55b47875805afeda012a2c81ae546020",
+ "recorder": "b34721bc666f9046d820eb636633673b27eda4730c942038dfc1984d510526a2",
+ "caller": "cd0bb19411ba7de43a2bfe13399e29e4fbd5b19b2074e47d4803fc132c181a79",
+ "previous": "a67a3607df49fe5f992c2f52bbb4f50ed4f1eca8caedfda893fa3839c403a094",
+ "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+ "python": "3.15.3",
+ "utc": "2026-12-17T11:42:40.181317+00:00",
+ "env": {
+  "TERM": "xterm-256color",
+  "COLORTERM": "truecolor"
+ },
+ "trials": [
+  {
+   "name": "before",
+   "input": 439,
+   "outputs": [
+    {
+     "mode": {
+      "status": "read",
+      "flags": 3
+     }
+    },
+    {
+     "mode": {
+      "status": "read",
+      "flags": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "active",
+   "input": 945,
+   "outputs": [
+    {
+     "mode": {
+      "status": "read",
+      "flags": 7
+     }
+    },
+    {
+     "mode": {
+      "status": "read",
+      "flags": 7
+     }
+    }
+   ]
+  },
+  {
+   "name": "after",
+   "input": 439,
+   "outputs": [
+    {
+     "mode": {
+      "status": "read",
+      "flags": 3
+     }
+    },
+    {
+     "mode": {
+      "status": "read",
+      "flags": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "error",
+   "input": 503,
+   "outputs": [
+    {
+     "transport": "pipe",
+     "mode": {
+      "status": "failed",
+      "error": 6
+     }
+    },
+    {
+     "transport": "conpty",
+     "mode": {
+      "status": "failed",
+      "error": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "device",
+   "input": 503,
+   "outputs": [
+    {
+     "transport": "conpty",
+     "mode": {
+      "status": "read",
+      "flags": 7
+     }
+    },
+    {}
+   ]
+  },
+  {
+   "name": "split",
+   "input": 512,
+   "outputs": [
+    {
+     "mode": {
+      "status": "read",
+      "flags": 7
+     }
+    },
+    {
+     "mode": {
+      "status": "read",
+      "flags": 3
+     }
+    }
+   ]
+  },
+  {
+   "name": "swap",
+   "input": 512,
+   "outputs": [
+    {
+     "mode": {
+      "status": "read",
+      "flags": 3
+     }
+    },
+    {
+     "mode": {
+      "status": "read",
+      "flags": 7
+     }
+    }
+   ]
+  },
+  {
+   "name": "echo",
+   "input": 4,
+   "outputs": [
+    {
+     "mode": {
+      "status": "read",
+      "flags": 4
+     }
+    },
+    {
+     "mode": {
+      "status": "read",
+      "flags": 5
+     }
+    }
+   ]
+  },
+  {
+   "name": "direction",
+   "input": 512,
+   "outputs": [
+    {
+     "mode": {
+      "status": "read",
+      "flags": 513
+     }
+    },
+    {
+     "mode": {
+      "status": "read",
+      "flags": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "missing",
+   "input": 4,
+   "outputs": [
+    {
+     "mode": {
+      "status": "invalid"
+     }
+    },
+    {
+     "mode": {
+      "status": "unavailable"
+     }
+    }
+   ]
+  },
+  {
+   "name": "redirect",
+   "input": 0,
+   "outputs": [
+    {
+     "transport": "pipe",
+     "mode": {
+      "status": "read",
+      "flags": 7
+     }
+    },
+    {
+     "transport": "file",
+     "mode": {
+      "status": "read",
+      "flags": 7
+     }
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "label": "before/previous/stdout",
+   "input": false,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 2214125
+  },
+  {
+   "label": "before/previous/stderr",
+   "input": false,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 301417
+  },
+  {
+   "label": "before/withheld/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 1646000
+  },
+  {
+   "label": "before/withheld/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 272500
+  },
+  {
+   "label": "before/current/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 3
+    },
+    "processedOutput": true,
+    "vt": false,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.disabled"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.disabled"
+   },
+   "ns": 232708
+  },
+  {
+   "label": "before/current/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 3
+    },
+    "processedOutput": true,
+    "vt": false,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.disabled"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.disabled"
+   },
+   "ns": 207125
+  },
+  {
+   "label": "active/previous/stdout",
+   "input": true,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 221000
+  },
+  {
+   "label": "active/previous/stderr",
+   "input": true,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 190125
+  },
+  {
+   "label": "active/withheld/stdout",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 204708
+  },
+  {
+   "label": "active/withheld/stderr",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 156709
+  },
+  {
+   "label": "active/current/stdout",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 7
+    },
+    "processedOutput": true,
+    "vt": true,
+    "status": "enabled",
+    "action": "controls",
+    "rule": "vt.console"
+   },
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 165125
+  },
+  {
+   "label": "active/current/stderr",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 7
+    },
+    "processedOutput": true,
+    "vt": true,
+    "status": "enabled",
+    "action": "controls",
+    "rule": "vt.console"
+   },
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 478125
+  },
+  {
+   "label": "after/previous/stdout",
+   "input": false,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 199250
+  },
+  {
+   "label": "after/previous/stderr",
+   "input": false,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 146083
+  },
+  {
+   "label": "after/withheld/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 183750
+  },
+  {
+   "label": "after/withheld/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 140875
+  },
+  {
+   "label": "after/current/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 3
+    },
+    "processedOutput": true,
+    "vt": false,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.disabled"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.disabled"
+   },
+   "ns": 131875
+  },
+  {
+   "label": "after/current/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 3
+    },
+    "processedOutput": true,
+    "vt": false,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.disabled"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.disabled"
+   },
+   "ns": 101958
+  },
+  {
+   "label": "error/previous/stdout",
+   "input": false,
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "sink.redirected"
+   },
+   "ns": 185500
+  },
+  {
+   "label": "error/previous/stderr",
+   "input": false,
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "sink.redirected"
+   },
+   "ns": 133083
+  },
+  {
+   "label": "error/withheld/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "transport": "pipe",
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.redirected"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.redirected"
+   },
+   "ns": 118458
+  },
+  {
+   "label": "error/withheld/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "transport": "conpty",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 120875
+  },
+  {
+   "label": "error/current/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "transport": "pipe",
+    "mode": {
+     "status": "failed",
+     "error": 6
+    },
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.redirected"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.redirected"
+   },
+   "ns": 150208
+  },
+  {
+   "label": "error/current/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "transport": "conpty",
+    "mode": {
+     "status": "failed",
+     "error": 6
+    },
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 84875
+  },
+  {
+   "label": "device/previous/stdout",
+   "input": false,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 440709
+  },
+  {
+   "label": "device/previous/stderr",
+   "input": false,
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "sink.redirected"
+   },
+   "ns": 141834
+  },
+  {
+   "label": "device/withheld/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "transport": "conpty",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 78958
+  },
+  {
+   "label": "device/withheld/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 68167
+  },
+  {
+   "label": "device/current/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "transport": "conpty",
+    "mode": {
+     "status": "read",
+     "flags": 7
+    },
+    "processedOutput": true,
+    "vt": true,
+    "status": "enabled",
+    "action": "controls",
+    "rule": "vt.console"
+   },
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 75917
+  },
+  {
+   "label": "device/current/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 64666
+  },
+  {
+   "label": "split/previous/stdout",
+   "input": true,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 108708
+  },
+  {
+   "label": "split/previous/stderr",
+   "input": true,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 97584
+  },
+  {
+   "label": "split/withheld/stdout",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 67708
+  },
+  {
+   "label": "split/withheld/stderr",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 63291
+  },
+  {
+   "label": "split/current/stdout",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 7
+    },
+    "processedOutput": true,
+    "vt": true,
+    "status": "enabled",
+    "action": "controls",
+    "rule": "vt.console"
+   },
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 64583
+  },
+  {
+   "label": "split/current/stderr",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 3
+    },
+    "processedOutput": true,
+    "vt": false,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.disabled"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.disabled"
+   },
+   "ns": 64625
+  },
+  {
+   "label": "swap/previous/stdout",
+   "input": true,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 78666
+  },
+  {
+   "label": "swap/previous/stderr",
+   "input": true,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 82833
+  },
+  {
+   "label": "swap/withheld/stdout",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 265542
+  },
+  {
+   "label": "swap/withheld/stderr",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 65625
+  },
+  {
+   "label": "swap/current/stdout",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 3
+    },
+    "processedOutput": true,
+    "vt": false,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.disabled"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.disabled"
+   },
+   "ns": 59583
+  },
+  {
+   "label": "swap/current/stderr",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 7
+    },
+    "processedOutput": true,
+    "vt": true,
+    "status": "enabled",
+    "action": "controls",
+    "rule": "vt.console"
+   },
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 60958
+  },
+  {
+   "label": "echo/previous/stdout",
+   "input": false,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 86875
+  },
+  {
+   "label": "echo/previous/stderr",
+   "input": false,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 72417
+  },
+  {
+   "label": "echo/withheld/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 78458
+  },
+  {
+   "label": "echo/withheld/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 59417
+  },
+  {
+   "label": "echo/current/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 4
+    },
+    "processedOutput": false,
+    "vt": true,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.unprocessed"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unprocessed"
+   },
+   "ns": 63209
+  },
+  {
+   "label": "echo/current/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 5
+    },
+    "processedOutput": true,
+    "vt": true,
+    "status": "enabled",
+    "action": "controls",
+    "rule": "vt.console"
+   },
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 59459
+  },
+  {
+   "label": "direction/previous/stdout",
+   "input": true,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 67333
+  },
+  {
+   "label": "direction/previous/stderr",
+   "input": true,
+   "action": {
+    "kind": "use",
+    "encoding": "rgb",
+    "forced": false
+   },
+   "ns": 62708
+  },
+  {
+   "label": "direction/withheld/stdout",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 58959
+  },
+  {
+   "label": "direction/withheld/stderr",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 63583
+  },
+  {
+   "label": "direction/current/stdout",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 513
+    },
+    "processedOutput": true,
+    "vt": false,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.disabled"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.disabled"
+   },
+   "ns": 364666
+  },
+  {
+   "label": "direction/current/stderr",
+   "input": true,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "read",
+     "flags": 1
+    },
+    "processedOutput": true,
+    "vt": false,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.disabled"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.disabled"
+   },
+   "ns": 121834
+  },
+  {
+   "label": "missing/previous/stdout",
+   "input": false,
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "sink.redirected"
+   },
+   "ns": 121291
+  },
+  {
+   "label": "missing/previous/stderr",
+   "input": false,
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "sink.redirected"
+   },
+   "ns": 100958
+  },
+  {
+   "label": "missing/withheld/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 83416
+  },
+  {
+   "label": "missing/withheld/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 66125
+  },
+  {
+   "label": "missing/current/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "invalid"
+    },
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 65750
+  },
+  {
+   "label": "missing/current/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "mode": {
+     "status": "unavailable"
+    },
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "ns": 60292
+  },
+  {
+   "label": "redirect/previous/stdout",
+   "input": false,
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "sink.redirected"
+   },
+   "ns": 81750
+  },
+  {
+   "label": "redirect/previous/stderr",
+   "input": false,
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "sink.redirected"
+   },
+   "ns": 71958
+  },
+  {
+   "label": "redirect/withheld/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "transport": "pipe",
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.redirected"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.redirected"
+   },
+   "ns": 67667
+  },
+  {
+   "label": "redirect/withheld/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "transport": "file",
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.redirected"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.redirected"
+   },
+   "ns": 77375
+  },
+  {
+   "label": "redirect/current/stdout",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "transport": "pipe",
+    "mode": {
+     "status": "read",
+     "flags": 7
+    },
+    "processedOutput": true,
+    "vt": true,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.redirected"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.redirected"
+   },
+   "ns": 63834
+  },
+  {
+   "label": "redirect/current/stderr",
+   "input": false,
+   "vt": {
+    "platform": "windows",
+    "transport": "file",
+    "mode": {
+     "status": "read",
+     "flags": 7
+    },
+    "processedOutput": true,
+    "vt": true,
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.redirected"
+   },
+   "action": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.redirected"
+   },
+   "ns": 59750
+  }
+ ],
+ "pipes": [
+  true,
+  true
+ ],
+ "exit": 0,
+ "streams": [
+  "6265666f72652f70726576696f75732f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a6265666f72652f7769746868656c642f7374646f75747c582e0a6265666f72652f63757272656e742f7374646f75747c582e0a6163746976652f70726576696f75732f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a6163746976652f7769746868656c642f7374646f75747c582e0a6163746976652f63757272656e742f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a61667465722f70726576696f75732f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a61667465722f7769746868656c642f7374646f75747c582e0a61667465722f63757272656e742f7374646f75747c582e0a6572726f722f70726576696f75732f7374646f75747c582e0a6572726f722f7769746868656c642f7374646f75747c582e0a6572726f722f63757272656e742f7374646f75747c582e0a6465766963652f70726576696f75732f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a6465766963652f7769746868656c642f7374646f75747c582e0a6465766963652f63757272656e742f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a73706c69742f70726576696f75732f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a73706c69742f7769746868656c642f7374646f75747c582e0a73706c69742f63757272656e742f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a737761702f70726576696f75732f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a737761702f7769746868656c642f7374646f75747c582e0a737761702f63757272656e742f7374646f75747c582e0a6563686f2f70726576696f75732f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a6563686f2f7769746868656c642f7374646f75747c582e0a6563686f2f63757272656e742f7374646f75747c582e0a646972656374696f6e2f70726576696f75732f7374646f75747c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a646972656374696f6e2f7769746868656c642f7374646f75747c582e0a646972656374696f6e2f63757272656e742f7374646f75747c582e0a6d697373696e672f70726576696f75732f7374646f75747c582e0a6d697373696e672f7769746868656c642f7374646f75747c582e0a6d697373696e672f63757272656e742f7374646f75747c582e0a72656469726563742f70726576696f75732f7374646f75747c582e0a72656469726563742f7769746868656c642f7374646f75747c582e0a72656469726563742f63757272656e742f7374646f75747c582e0a",
+  "6265666f72652f70726576696f75732f7374646572727c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a6265666f72652f7769746868656c642f7374646572727c582e0a6265666f72652f63757272656e742f7374646572727c582e0a6163746976652f70726576696f75732f7374646572727c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a6163746976652f7769746868656c642f7374646572727c582e0a6163746976652f63757272656e742f7374646572727c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a61667465722f70726576696f75732f7374646572727c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a61667465722f7769746868656c642f7374646572727c582e0a61667465722f63757272656e742f7374646572727c582e0a6572726f722f70726576696f75732f7374646572727c582e0a6572726f722f7769746868656c642f7374646572727c582e0a6572726f722f63757272656e742f7374646572727c582e0a6465766963652f70726576696f75732f7374646572727c582e0a6465766963652f7769746868656c642f7374646572727c582e0a6465766963652f63757272656e742f7374646572727c582e0a73706c69742f70726576696f75732f7374646572727c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a73706c69742f7769746868656c642f7374646572727c582e0a73706c69742f63757272656e742f7374646572727c582e0a737761702f70726576696f75732f7374646572727c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a737761702f7769746868656c642f7374646572727c582e0a737761702f63757272656e742f7374646572727c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a6563686f2f70726576696f75732f7374646572727c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a6563686f2f7769746868656c642f7374646572727c582e0a6563686f2f63757272656e742f7374646572727c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a646972656374696f6e2f70726576696f75732f7374646572727c1b5b33383b323b39343b3133353b3137356d581b5b306d2e0a646972656374696f6e2f7769746868656c642f7374646572727c582e0a646972656374696f6e2f63757272656e742f7374646572727c582e0a6d697373696e672f70726576696f75732f7374646572727c582e0a6d697373696e672f7769746868656c642f7374646572727c582e0a6d697373696e672f63757272656e742f7374646572727c582e0a72656469726563742f70726576696f75732f7374646572727c582e0a72656469726563742f7769746868656c642f7374646572727c582e0a72656469726563742f63757272656e742f7374646572727c582e0a"
+ ],
+ "removed": true,
+ "elapsed_ns": 188356083
+}

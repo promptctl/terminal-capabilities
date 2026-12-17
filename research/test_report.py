@@ -120,6 +120,7 @@ class ReportTest(unittest.TestCase):
         self.assertIn('E83/M28.3 → Q28.1 → F84', output)
         self.assertIn('E84/M28.4 → Q28.1 → F85', output)
         self.assertIn('E92/M30.1, E92b/M30.2, E92c/M30.3, E92d/M30.4 → Q30.1 → F90', output)
+        self.assertIn('E93/M13.9, E93b/M13.9, E93c/M13.9, E93d/M13.9, E93e/M13.9, E93f/M13.9 → Q13.1 → F91', output)
         self.assertIn('E91e/M04.4 → Q04.1 → F89', output)
         self.assertIn('E90/M29.1 → Q29.1 → F88', output)
         self.assertIn('E86b/M02.3, E87/M02.3, E87b/M02.3, E87c/M02.3 → Q02.1 → F87', output)
@@ -132,7 +133,7 @@ class ReportTest(unittest.TestCase):
         wsl = next(line for line in lines if '→ F30' in line)
         self.assertIn('linux/evidence/ubuntu-24.04/E23/M13.2 (Q13.1)', wsl)
         host_findings = [line.split('→ Q13.1 → ')[1].split()[0] for line in lines if '→ Q13.1 → ' in line]
-        self.assertCountEqual(host_findings, ['F27', 'F28', 'F29', 'F30', 'F31', 'F50', 'F51', 'F52', 'F53'])
+        self.assertCountEqual(host_findings, ['F27', 'F28', 'F29', 'F30', 'F31', 'F50', 'F51', 'F52', 'F53', 'F91'])
         self.assertIn('E11/M06.1, E12/M06.1 → Q06.1 → F06', output)
         self.assertIn('Control E04/M02.1 · E13/M08.1, E14/M08.2 → Q08.1 → F08', output)
         self.assertIn('E04/M02.1, E08/M02.1 → Q02.1 → F02', output)

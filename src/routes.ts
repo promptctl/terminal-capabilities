@@ -1,4 +1,4 @@
-import {colourEncoding} from './operations.js'
+import {asksForReply, colourEncoding} from './operations.js'
 import type {catalogue} from './catalogue.js'
 import {copyClient, tmuxLink, type TmuxClient} from './tmux.js'
 import type {WriterFacts, Operation} from './evidence.js'
@@ -167,14 +167,28 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
   return {at, kind: 'unknown', source: 'unknown'}
 }
 
+// [LAW:domain-language] Input events and printable bytes do not require an output VT parser.
+// A Windows bell needs processed output alone. Its OSC counterparts need both bits.
+function writerBarrier(input: WriterFacts, operation: Operation) {
+  const writer = input.vtOutput
+  if (asksForReply(operation) && writer?.status === 'replay') return writer
+  if (writer?.action !== 'literal') return
+  if (operation === 'text' || operation.startsWith('text.') || operation === 'glyph' ||
+      operation.startsWith('input.') || operation.endsWith('.event') || operation === 'notice.action' ||
+      operation.startsWith('mouse.') && !operation.startsWith('mouse.mode.')) return
+  if (operation === 'notice.bell' && writer.rule === 'vt.disabled') return
+  return writer
+}
+
 type Outcome = 'delivered' | 'unknown' | 'blocked' | 'transformed' | 'answered' | 'consumed'
-type Delivery = Readonly<{outcome: Outcome; at: number | 'formatter'; steps: readonly RouteStep[]}>
+type Delivery = Readonly<{writer?: NonNullable<ReturnType<typeof writerBarrier>>['rule']; outcome: Outcome; at: number | 'formatter' | 'writer'; steps: readonly RouteStep[]}>
 // [LAW:single-enforcer] An unknown span prevents attribution. A later known barrier still rules out delivery.
-function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery {
+function walk(input: WriterFacts, operation: Operation, writer: ReturnType<typeof writerBarrier>, rules?: Rules): Delivery {
   const {path} = input
   const steps: RouteStep[] = []
-  const finish = (outcome: Outcome, at: number | 'formatter') =>
-    Object.freeze({outcome, at, steps: Object.freeze(steps)})
+  const finish = (outcome: Outcome, at: Delivery['at']) =>
+    Object.freeze({outcome, at, steps: Object.freeze(steps), ...(writer && {writer: writer.rule})})
+  if (writer && writer.status !== 'unknown') return finish('blocked', 'writer')
   const formatter = input.formatter[operation]
   if (formatter === 'escape' || formatter === 'strip') return finish('blocked', 'formatter')
   // Legacy blockedAt identifies a failed control sequence. It supplies no evidence about ordinary text.
@@ -183,7 +197,7 @@ function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery
   }
   const hops = typeof path === 'object' ? path.hops : []
   const end = typeof path === 'object' ? path.end : path === 'direct' ? 'display' : 'unknown'
-  let gap: number | 'formatter' | undefined = formatter === 'unknown' ? 'formatter' : undefined
+  let gap: Delivery['at'] | undefined = writer ? 'writer' : formatter === 'unknown' ? 'formatter' : undefined
   for (const [at, hop] of hops.entries()) {
     const next = step(hop, at, operation, hops.length === 1 && end === 'display', rules)
     steps.push(Object.freeze(next))
@@ -213,6 +227,12 @@ function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery
 export function tracePath(input: WriterFacts, operation: Operation, rules?: Rules) {
   const alternatives: Operation[] = operation === 'underline.curly' ? ['underline.single', 'text']
     : operation === 'hyperlink' || operation === 'underline.single' ? ['text'] : []
-  const candidates = alternatives.map(op => Object.freeze({operation: op, ...walk(input, op)}))
-  return Object.freeze({operation, ...walk(input, operation, rules), alternatives: Object.freeze(candidates)})
+  const candidates = alternatives.map(op => Object.freeze({operation: op, ...walk(input, op, writerBarrier(input, op))}))
+  return Object.freeze({operation, ...walk(input, operation, writerBarrier(input, operation), rules), alternatives: Object.freeze(candidates)})
+}
+
+// [LAW:domain-language] A saved reply still belongs to the layer that answered the query.
+export function cursorResponder(input: WriterFacts) {
+  const route = walk({...input, formatter: {}}, 'cursor.query', undefined)
+  return route.outcome === 'answered' && typeof route.at === 'number' ? route.at : undefined
 }

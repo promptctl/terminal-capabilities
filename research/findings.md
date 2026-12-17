@@ -490,3 +490,7 @@ All three reports retained the original advice and rejected an unrelated claim, 
 ## F90
 
 [The installed diagnostic](implementation/D3.2.md) distinguished preserving less 668 from its quoted-control configuration. With the launch facts the CLI removed pager, formatter and cube selection branches. Its two RGB foregrounds survived the first path. Stripping and quoting called for plain text. Only the cube path chose indexed, producing 67 twice. The shared machine pipe got JSON alone even under force. [E92](evidence/E92.json) failed at collection. [E92b](evidence/E92b.json) exposed a changed terminal state on return. [E92c](evidence/E92c.json) checks the pending count, terminal restoration, bytes and stored cells independently. The replay distinguishes a changed swatch from a broken control. The [release repeat](evidence/E92d.json) confirmed all 21 decisions and four controls. No physical display or general less configuration is inferred.
+
+## F91
+
+In [the initial replay](evidence/E93.json) and [the release comparison](evidence/E93f.json), the [installed CLI](implementation/D4.1.md) selected plain, RGB and plain as the ConEmu output mask changed from 3 to 7 and back. The prior release chose RGB throughout. A failed lookup left processing unknown on a ConPTY standard handle while explicit pipe evidence indicated redirection. The separate console device had its own answer. The receiver verified emitted bytes under supplied Windows facts.

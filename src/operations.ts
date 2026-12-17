@@ -31,6 +31,11 @@ export const kittyFeatures = ['image.kitty.delete', 'image.kitty.animation', 'im
 const selections = ['clipboard.52.clipboard.write', 'clipboard.52.primary.write',
   'clipboard.52.clipboard.read', 'clipboard.52.primary.read', 'clipboard.5522.clipboard.write',
   'clipboard.5522.primary.write', 'clipboard.5522.clipboard.read', 'clipboard.5522.primary.read'] as const
+// [LAW:one-source-of-truth] A required reply is inherent to a read even if the caller omits it.
+export function asksForReply(operation: ReturnType<typeof operations>[number]) {
+  return operation.endsWith('.query') || operation.endsWith('.read')
+}
+
 export function operations() {
   return ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw', 'input.line',
     'text', 'cursor.query', 'prompt.mark', 'image', ...attributes, ...previews, ...selections, ...kittyFeatures,

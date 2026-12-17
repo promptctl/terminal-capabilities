@@ -48,6 +48,9 @@ async function load(guarded) {
     if (selectInput([]).line.kind !== 'decline') throw Error('Unowned input')
     const destination = selectWriter([{output: {kind: 'browser'}}])
     if (destination.action.index !== 0) throw Error('Browser writer')
+    const consoleWriter = inspectEndpoint({platform: 'windows', direction: 'output', handle: 'stderr',
+      mode: {status: 'read', flags: 4}})
+    if (snapshot(consoleWriter).vtOutput?.rule !== 'vt.unprocessed') throw Error('Unprocessed console')
     const panel = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}, handlers: {hyperlink: 'v2'}})
     if (panel.widget.columns !== 80 || panel.backend.columns !== 64 ||

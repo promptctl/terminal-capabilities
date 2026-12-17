@@ -2,8 +2,8 @@ import {tmuxGate} from './tmux.js'
 import {linkPolicy} from './links.js'
 import {catalogue} from './catalogue.js'
 import type {Capture, Operation, Support} from './evidence.js'
-import {textDecision} from './decision.js'
-import {carriesText} from './operations.js'
+import {machineReason, probeRefusal, textDecision} from './decision.js'
+import {asksForReply, carriesText} from './operations.js'
 import {tracePath, type Forwarder} from './routes.js'
 
 export type Client = Readonly<{
@@ -49,6 +49,8 @@ function forwarding(input: Capture, shape: ReturnType<typeof measure>, delivery:
     const failed = reason === 'open' ? ordered.find(s => s.reason !== 'open') : undefined
     return Object.freeze({reason: failed?.reason ?? reason, at: failed?.at ?? at, steps: ordered})
   }
+  // [LAW:domain-language] A DCS envelope itself requires a VT writer even when the payload does not.
+  if (input.vtOutput?.action === 'literal') return result(input.vtOutput.rule)
   const formatter = input.formatter[operation]
   if (formatter && formatter !== 'preserve') return result('formatter.' + formatter)
   if (typeof path !== 'object' || !('hops' in path) || !path.hops.length) return result('no-wrapper')
@@ -87,7 +89,7 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
     throw new TypeError('Expected nonempty bytes and reply requirement')
   }
   const shape = measure(payload)
-  const query = operation === 'cursor.query' || reply === 'required'
+  const query = asksForReply(operation) || reply === 'required'
   // [LAW:single-enforcer] Neither a wrapper nor a native route overrides a refusal of visible text.
   const needsText = carriesText(operation)
   const linkRules = operation === 'hyperlink' ? rules ?? catalogue() : undefined
@@ -99,9 +101,9 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
     const direct = native.outcome === 'delivered' && native.steps.every(s => s.kind === 'native')
     const paired = channel === 'paired'
     const text = decision?.advice.action
-    const reason = text?.kind === 'reroute' ? text.cause : endpoint !== 'supported' ? 'endpoint.' + endpoint
-      : link?.restriction ?? (query && !paired ? 'return.unpaired'
-      : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable')
+    const refusal = (query ? probeRefusal(input) : machineReason(input)?.rule) ?? native.writer ?? link?.restriction
+    const reason = text?.kind === 'reroute' ? text.cause : refusal ?? (endpoint !== 'supported' ? 'endpoint.' + endpoint
+      : query && !paired ? 'return.unpaired' : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable')
     return Object.freeze({index, text, generation: input.scope?.generation, native, opaque, direct, paired, reason})
   })
   const audience = Object.freeze(routes)

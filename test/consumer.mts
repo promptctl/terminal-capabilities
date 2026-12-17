@@ -252,3 +252,10 @@ const converted = snapshot({output: {kind: 'pipe'}, env: {COLORTERM: 'truecolor'
   path: {end: 'display', hops: [{kind: 'quantize', palette: 'xterm-256'},
     {kind: 'less', version: '668', output: 'tty', options: ['-FRX']}]}}).check('colour')
 if (converted.action.kind !== 'use' || converted.action.encoding !== 'indexed') throw Error('Expected indexed foreground')
+
+if (snapshot(stdout).vtOutput?.action !== 'controls') throw Error('Console processing')
+const disabledConsole = inspectEndpoint({...stdout, mode: {status: 'read', flags: 3}})
+const disabledColour = snapshot({output: disabledConsole.output, env: {FORCE_COLOR: '3'}}).explain('colour')
+if (disabledColour.vtOutput?.rule !== 'vt.disabled' || disabledColour.advice.action.kind !== 'fallback') {
+  throw Error('Inactive console')
+}
