@@ -1,0 +1,159 @@
+"""M13.11. Drive one private kitty window on macOS or a disposable Ubuntu X server."""
+from datetime import datetime, timezone
+from importlib.metadata import version
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+from PIL import Image
+
+HERE = Path(__file__).resolve()
+ROOT = HERE.parents[1]
+sys.path[:0] = [str(ROOT/'foundations'), str(HERE.parent/'windows')]
+from surface import PROFILE, capture, digest
+from host import patches
+
+MAC = sys.platform == 'darwin'
+EXE = Path('/Applications/kitty.app/Contents/MacOS/kitty') if MAC else Path(shutil.which('kitty'))
+REMOTE = EXE.with_name('kitten') if MAC else EXE
+CHILD = HERE.parent/'windows/child.py'
+
+
+def run(*args):
+    return subprocess.check_output(args, timeout=4, stdin=subprocess.DEVNULL).decode().strip()
+
+
+def wait(test, proc, seconds=10):
+    end = time.monotonic()+seconds
+    while proc.poll() is None and time.monotonic() < end:
+        result = test()
+        if result:
+            return result
+        time.sleep(.08)
+    raise TimeoutError('child or desktop barrier')
+
+
+def raster(root, pid, display):
+    if MAC:
+        from AppKit import NSRunningApplication
+        app = NSRunningApplication.runningApplicationWithProcessIdentifier_(pid)
+        if not app or not app.isActive():
+            raise RuntimeError('inactive application')
+        return capture(root)
+    if run('xdotool', 'getactivewindow') != display or run('xdotool', 'getwindowpid', display) != str(pid):
+        raise RuntimeError('unpaired X window')
+    data = subprocess.check_output(['import', '-window', display, 'png:-'], timeout=4)
+    return Image.open(BytesIO(data)).convert('RGB')
+
+
+def observe(root, proc, result):
+    def remote(*args):
+        return run(REMOTE, '@', '--to', 'unix:'+str(root/'rc'), *args)
+
+    def window():
+        expected = int((root/'child.pid').read_text())
+        desktop, = json.loads(remote('ls'))
+        tab, = desktop['tabs']
+        pane, = tab['windows']
+        if expected != pane['pid'] or not pane['is_focused']:
+            raise RuntimeError('unpaired terminal')
+        return dict(id=pane['id'], grid=[pane['columns'], pane['lines']])
+
+    result['stage'] = 'launch'
+    wait((root/'ready').exists, proc)
+    if MAC:
+        display = None
+        from AppKit import NSRunningApplication, NSApplicationActivateIgnoringOtherApps
+        NSRunningApplication.runningApplicationWithProcessIdentifier_(proc.pid).activateWithOptions_(
+            NSApplicationActivateIgnoringOtherApps)
+    else:
+        display, = run('xdotool', 'search', '--onlyvisible', '--pid', str(proc.pid)).splitlines()
+        run('xdotool', 'windowactivate', '--sync', display)
+    result['stage'] = 'pair'
+    time.sleep(.4)
+    first = window()
+    match = 'id:'+str(first['id'])
+
+    def measure():
+        before = window()
+        image = raster(root, proc.pid, display)
+        if window() != before or before['id'] != first['id']:
+            raise RuntimeError('changed recipient')
+        return dict(**patches(image), **before, focused=True)
+
+    result['blank'] = measure()
+    for i, phase in enumerate(('first', 'second'), 1):
+        if i == 2:
+            result['stage'] = 'resize'
+            remote('resize-os-window', '--match', match, '--unit', 'cells', '--width', '92', '--height', '28')
+            wait(lambda: window()['grid'] != first['grid'], proc)
+            time.sleep(.4)
+        result['stage'] = phase
+        (root/f'draw{i}').touch()
+        wait((root/phase).exists, proc)
+        result[phase] = measure()
+    result['stage'] = 'key'
+    remote('send-text', '--match', match, 'x')
+    result['sent'] = '78'
+    result['exit'] = proc.wait(timeout=10)
+    result['stage'] = 'completed'
+
+
+def collect():
+    start = time.monotonic_ns()
+    system = run('sw_vers') if MAC else run('lsb_release', '-ds')
+    profile = [x for x in PROFILE if MAC or not x.startswith('macos_')]
+    result = dict(question='Q13.1', method='M13.11', utc=datetime.now(timezone.utc).isoformat(),
+                  system=system, platform=platform.platform(), python=platform.python_version(),
+                  pillow=version('pillow'), kitty=run(EXE, '--version'), profile=profile,
+                  build=run('sw_vers', '-buildVersion') if MAC else run('dpkg-query', '-W', 'kitty'),
+                  run=os.getenv('GITHUB_RUN_ID'), commit=run('git', 'rev-parse', 'HEAD'),
+                  executable=digest(EXE), remote=digest(REMOTE), source=digest(HERE),
+                  host=digest(CHILD.with_name('host.py')), harness=digest(ROOT/'foundations/surface.py'))
+    with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
+        root = Path(tmp)
+        env = dict(HOME=tmp, XDG_CONFIG_HOME=tmp, XDG_CACHE_HOME=tmp, PATH='/opt/homebrew/bin:/usr/bin:/bin',
+                   LANG='en_US.UTF-8' if MAC else 'C.UTF-8', SHELL='/bin/sh')
+        if not MAC:
+            env.update({k: os.environ[k] for k in ('DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS') if k in os.environ})
+            env.update(LIBGL_ALWAYS_SOFTWARE='1')
+        cmd = [EXE, '--config', 'NONE', '--listen-on', 'unix:'+str(root/'rc')]
+        for setting in profile:
+            cmd.extend(['-o', setting])
+        cmd.extend(['--', sys.executable, '-IB', CHILD, root, 'kitty-mac' if MAC else 'kitty-ubuntu'])
+        proc = subprocess.Popen(cmd, env=env, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+        (root/'owner').write_text(str(proc.pid))
+        try:
+            observe(root, proc, result)
+        except Exception as error:
+            result['failure'] = type(error).__name__
+            print(result['stage'], repr(error), file=sys.stderr)
+        finally:
+            # [LAW:effects-at-boundaries] The child restores its own termios before the private window closes.
+            if proc.poll() is None:
+                (root/'abort').touch()
+                try:
+                    proc.wait(timeout=4)
+                except subprocess.TimeoutExpired:
+                    proc.terminate()
+                    result['forced'] = True
+                    proc.wait(timeout=4)
+            if (root/'child.json').exists():
+                result['child'] = json.loads((root/'child.json').read_bytes())
+            result['closed'] = proc.poll() is not None
+    return dict(result, removed=not root.exists(), elapsed_ns=time.monotonic_ns()-start)
+
+
+if __name__ == '__main__':
+    data = collect()
+    with open(sys.argv[1], 'x') as out:
+        print(json.dumps(data, indent=1), file=out)
+    print(data['stage'], data.get('exit'), data.get('child', {}).get('key'))
+    raise SystemExit(int(data['stage'] != 'completed' or data['exit'] != 0))
