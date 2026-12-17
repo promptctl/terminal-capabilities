@@ -1,0 +1,66 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {capture, check, createSession, inspectEndpoint, planAudience, snapshot, tracePath} from 'terminal-capabilities'
+import {fixture} from './probe-host.mjs'
+
+const facts = {platform: 'windows', direction: 'output', handle: 'private-device',
+  display: 'private-display', process: 'private-process'}
+const env = {TERM: 'xterm-256color', FORCE_COLOR: '3'}
+const windows = (flags, extra) => inspectEndpoint({...facts, mode: {status: 'read', flags}, ...extra})
+
+test('only two output bits on this writer can enable console VT processing', () => {
+  for (const [flags, rule] of [[1, 'vt.disabled'], [3, 'vt.disabled'], [4, 'vt.unprocessed'],
+    [5, 'vt.console'], [7, 'vt.console'], [512, 'vt.unprocessed'], [513, 'vt.disabled']]) {
+    const host = windows(flags)
+    const view = snapshot({output: host.output, env, links: 'always'})
+    assert.deepEqual(view.vtOutput, capture(host).vtOutput)
+    assert.equal(view.vtOutput.rule, rule)
+    assert.equal(view.check('colour').action.kind, rule === 'vt.console' ? 'use' : 'fallback')
+    assert.equal(view.check('hyperlink').action.kind, rule === 'vt.console' ? 'use' : 'fallback')
+    assert.equal(view.check('hyperlink').support, 'unknown')
+    assert.equal(view.check('text').action.kind, 'write')
+    assert.doesNotMatch(JSON.stringify(view.explain('colour')), /private-/)
+  }
+  const input = windows(512, {direction: 'input'})
+  assert.equal(input.vt, true)
+  assert.throws(() => capture({output: {endpoint: input}}), TypeError)
+  assert.throws(() => capture({output: {...windows(5).output, kind: 'pipe'}}), TypeError)
+})
+
+test('the mode belongs to the selected handle and cannot be recovered from an error code', () => {
+  const mode = {status: 'failed', error: 6}
+  const first = snapshot({...windows(0, {mode, transport: 'conpty'}), env})
+  const pipe = snapshot({...windows(0, {mode, transport: 'pipe'}), env})
+  assert.equal(first.vtOutput.status, 'unknown')
+  assert.equal(pipe.vtOutput.status, 'disabled')
+  assert.equal(first.check('colour').action.text, 'plain')
+  assert.equal(pipe.check('colour').action.cause, 'vt.redirected')
+  assert.equal(capture(windows(7, {transport: 'file'})).vtOutput.action, 'literal')
+  mode.error = 7
+  assert.equal(first.vtOutput.mode.error, 6)
+  assert.equal(check('colour', {...windows(7), overlap: 'machine', env}).action.text, 'reroute')
+})
+
+test('no envelope or queued query bypasses a writer refusal', async () => {
+  const input = capture({...windows(3), path: {hops: [{kind: 'layer', handles: {text: 'native'},
+    forward: {kind: 'tmux', setting: 'on', visible: true, limit: 2048}}], end: 'display'}})
+  assert.equal(tracePath(input, 'cursor.query').at, 'writer')
+  for (const operation of ['colour', 'hyperlink', 'image', 'cursor.query']) {
+    const plan = planAudience({operation, payload: Uint8Array.of(65), reply: 'none'},
+      [{input, endpoint: 'supported', channel: 'paired'}], true)
+    assert.ok(['text', 'decline'].includes(plan.action))
+    assert.equal(plan.audience[0].reason, 'vt.disabled')
+  }
+  const host = fixture(true, true)
+  const session = createSession(windows(7), host.coordinator)
+  const old = session.snapshot()
+  const pending = session.probe({kind: 'cursor'})
+  session.attach(windows(3))
+  host.release()
+  assert.equal((await pending).applied, false)
+  assert.equal((await session.probe({kind: 'version'})).outcome.reason, 'vt.disabled')
+  assert.equal(old.vtOutput.action, 'controls')
+  assert.deepEqual(host.writes, [])
+  session.close()
+  host.clean()
+})

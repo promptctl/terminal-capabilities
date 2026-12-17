@@ -52,7 +52,7 @@ test('Only a measured mask on this handle describes its VT state', () => {
     assert.equal(host.display, undefined)
     const {advice} = snapshot({output: host.output, env}).explain('colour')
     assert.equal(advice.action.text, 'plain')
-    assert.equal(advice.action.cause, 'sink.redirected')
+    assert.equal(advice.action.cause, 'vt.unmeasured')
   }
   const mode = {status: 'read', flags: 512}
   const input = inspectEndpoint({...stdout, direction: 'input', handle: 'stdin', mode})

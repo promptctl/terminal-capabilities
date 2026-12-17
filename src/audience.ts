@@ -49,6 +49,7 @@ function forwarding(input: Capture, shape: ReturnType<typeof measure>, delivery:
     const failed = reason === 'open' ? ordered.find(s => s.reason !== 'open') : undefined
     return Object.freeze({reason: failed?.reason ?? reason, at: failed?.at ?? at, steps: ordered})
   }
+  if (input.vtOutput?.action === 'literal') return result(input.vtOutput.rule)
   const formatter = input.formatter[operation]
   if (formatter && formatter !== 'preserve') return result('formatter.' + formatter)
   if (typeof path !== 'object' || !('hops' in path) || !path.hops.length) return result('no-wrapper')
@@ -99,7 +100,8 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
     const direct = native.outcome === 'delivered' && native.steps.every(s => s.kind === 'native')
     const paired = channel === 'paired'
     const text = decision?.advice.action
-    const reason = text?.kind === 'reroute' ? text.cause : endpoint !== 'supported' ? 'endpoint.' + endpoint
+    const reason = text?.kind === 'reroute' ? text.cause : native.at === 'writer' ? input.vtOutput!.rule
+      : endpoint !== 'supported' ? 'endpoint.' + endpoint
       : link?.restriction ?? (query && !paired ? 'return.unpaired'
       : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable')
     return Object.freeze({index, text, generation: input.scope?.generation, native, opaque, direct, paired, reason})

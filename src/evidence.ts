@@ -1,5 +1,6 @@
 import {copyScope, sameScope, supportOf, type Scope} from './scope.js'
 export {copyScope, sameScope, supportOf, type Scope, type Support} from './scope.js'
+import {captureOutput, type Output} from './endpoint.js'
 import {selectInput, type InputHandle} from './input.js'
 import {colourEncoding, operations} from './operations.js'
 import {copyPath, type Path} from './routes.js'
@@ -35,11 +36,10 @@ const keys = [
 ] as const
 export type Environment = Readonly<Partial<Record<typeof keys[number], string>>>
 type Formatter = Partial<Record<Operation, 'preserve' | 'escape' | 'strip' | 'unknown'>>
-const endpoints = ['file', 'pipe', 'tty', 'browser'] as const
 const roles = ['human', 'machine', 'pager'] as const
 const overlaps = ['unknown', 'separate', 'machine'] as const
 export type Target = Readonly<{
-  output: {readonly isTTY?: boolean | undefined; readonly kind?: typeof endpoints[number]}
+  output: Output
   env?: Readonly<Record<string, string | undefined>>
   inputs?: readonly InputHandle[]
   role?: typeof roles[number]
@@ -124,10 +124,7 @@ function pathOf(path: Target['path'], env: Environment, vocabulary: readonly Ope
 // [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
 export function captureWriter(target: Target, fields: readonly (typeof keys[number])[] = ['TERM', 'TMUX', 'STY']) {
   const {output, env, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
-  if (!output || typeof output !== 'object' || Array.isArray(output)) throw new TypeError('Invalid output descriptor')
-  const {kind, isTTY} = output
-  if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
-  if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
+  const descriptor = captureOutput(output)
   if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
   if (observations !== undefined && !Array.isArray(observations)) throw new TypeError('Expected an observation list')
   if (observations && !scope) throw new TypeError('Observations require an explicit target scope')
@@ -158,7 +155,7 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
   }
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,
-    output: Object.freeze({kind, isTTY}),
+    ...descriptor,
     path: pathOf(target.path, selected, vocabulary),
     role, overlap, formatter: Object.freeze(transforms),
     env: environment,

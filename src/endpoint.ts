@@ -1,4 +1,9 @@
-import type {Target} from './evidence.js'
+const endpoints = ['file', 'pipe', 'tty', 'browser'] as const
+export type Output = Readonly<{
+  kind?: typeof endpoints[number] | undefined
+  isTTY?: boolean | undefined
+  endpoint?: Extract<Endpoint, {direction: 'output'}>
+}>
 
 // [LAW:types-are-the-program] Error 6 is a failed lookup on both pipes and ConPTY (F29).
 export type ConsoleMode = Readonly<
@@ -77,7 +82,7 @@ function copyPlatform(source: Endpoint): Platform {
 }
 
 // [LAW:one-source-of-truth] A bridge can carry several streams. Only classify this writer.
-function writer(host: Platform, transport: Endpoint['transport']): Target['output'] {
+function writer(host: Platform, transport: Endpoint['transport']): Output {
   const isTTY = host.platform === 'posix' ? host.isTTY : undefined
   if (transport === 'pipe' || transport === 'file') return Object.freeze({kind: transport, isTTY})
   if (host.platform === 'browser') return Object.freeze({kind: 'browser'})
@@ -87,7 +92,7 @@ function writer(host: Platform, transport: Endpoint['transport']): Target['outpu
 
 type Inspection = Endpoint & Readonly<{vt: boolean | undefined}> & (
   | {readonly direction: 'input'}
-  | Readonly<{direction: 'output'; output: Target['output']; processedOutput: boolean | undefined}>
+  | Readonly<{direction: 'output'; output: Output; processedOutput: boolean | undefined}>
 )
 
 // [LAW:effects-at-boundaries] The host owns OS calls, handlers, input grants and restoration.
@@ -110,5 +115,43 @@ export function inspectEndpoint(source: Endpoint): Inspection {
     throw new TypeError('Invalid output endpoint')
   }
   const processedOutput = flags === undefined ? undefined : (flags & 0x0001) !== 0
-  return Object.freeze({...facts, direction, destination, processedOutput, output: writer(host, transport)})
+  const endpoint = Object.freeze({...host, direction, handle: facts.handle, transport, destination})
+  const output = Object.freeze({...writer(host, transport), endpoint})
+  return Object.freeze({...facts, direction, destination, processedOutput, output})
+}
+
+// [LAW:domain-language] The writer can process or carry controls without establishing any display feature.
+function controls<R extends string>(rule: R) {
+  return Object.freeze({status: 'enabled', action: 'controls', rule} as const)
+}
+
+function literal<R extends string>(rule: R, status: 'unknown' | 'disabled') {
+  return Object.freeze({status, action: 'literal', rule} as const)
+}
+
+function processing(host: Extract<Inspection, {direction: 'output'}>) {
+  if (host.platform !== 'windows') return undefined
+  const {mode, transport, processedOutput, vt} = host
+  const evidence = {platform: host.platform, transport, mode, processedOutput, vt}
+  // [LAW:single-enforcer] F29. A failed lookup cannot tell a verified pipe from a ConPTY bridge.
+  const result = transport === 'pipe' || transport === 'file' ? literal('vt.redirected', 'disabled')
+    : mode?.status !== 'read' ? literal('vt.unmeasured', 'unknown')
+    : !processedOutput ? literal('vt.unprocessed', 'disabled')
+    : !vt ? literal('vt.disabled', 'disabled') : controls('vt.console')
+  return Object.freeze({...evidence, ...result})
+}
+
+export type VTOutput = NonNullable<ReturnType<typeof processing>>
+
+// [LAW:parse-dont-validate] Reconstruct the decision from the supplied writer facts, never a cached verdict.
+export function captureOutput(value: Output) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('Invalid output descriptor')
+  const {endpoint, kind, isTTY} = value
+  if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
+  if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
+  if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output, vtOutput: undefined}
+  const host = inspectEndpoint(endpoint)
+  if (host.direction !== 'output' || kind !== undefined && kind !== host.output.kind ||
+      isTTY !== undefined && isTTY !== host.output.isTTY) throw new TypeError('Contradictory output endpoint')
+  return {output: host.output, vtOutput: processing(host)}
 }

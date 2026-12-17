@@ -56,11 +56,15 @@ import {inspectEndpoint, snapshot} from 'terminal-capabilities'
 
 const writer = inspectEndpoint({platform: 'windows', handle: 'stdout', direction: 'output',
   transport: 'conpty', mode: {status: 'read', flags: 7}})
-const view = snapshot({output: writer.output})
-// writer.vt and writer.processedOutput describe this handle's current bits.
+const view = snapshot({output: writer.output, env: {TERM: 'xterm-256color'}})
+const processing = view.vtOutput
+const colour = view.check('colour').action
+// processing?.action is 'controls' here. Let the colour action choose an encoding.
 ```
 
-Inspect input separately. A failed lookup leaves VT unknown. A host can still declare a pipe and identify its destination as `'replay'`. For WSL supply the POSIX descriptor with `transport: 'wsl'`. For a browser supply the widget and backend grids separately, plus the registered handlers. [The comparisons](research/implementation/C1.2.md) show how the visible grid can get ahead of the writer.
+Pass the inspected output with its endpoint facts intact. On Windows `vtOutput` distinguishes a console with processed output and VT processing from a disabled writer, a verified plain pipe or file, and an unknown handle. Its `action` concerns the writer. Each feature still needs its own permission, policy and delivery checks. A disabled or unmeasured console falls back to literal output even under force. Use the text decision to check whether any diagnostic may be written. Re-inspect a changed handle. See [the installed comparison](research/implementation/D4.1.md).
+
+Inspect input separately. A failed mode lookup alone leaves VT unknown. A host can still declare a pipe and identify its destination as `'replay'`. For WSL supply the POSIX descriptor with `transport: 'wsl'`. For a browser supply the widget and backend grids separately, plus the registered handlers. [The comparisons](research/implementation/C1.2.md) show how the visible grid can get ahead of the writer.
 
 ## Verify the package
 

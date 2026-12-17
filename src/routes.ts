@@ -167,14 +167,24 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
   return {at, kind: 'unknown', source: 'unknown'}
 }
 
+function needsVT(operation: Operation) {
+  return operation !== 'text' && !operation.startsWith('text.') && operation !== 'glyph' &&
+    !operation.startsWith('input.') && !operation.endsWith('.event') && operation !== 'notice.bell'
+}
+
 type Outcome = 'delivered' | 'unknown' | 'blocked' | 'transformed' | 'answered' | 'consumed'
-type Delivery = Readonly<{outcome: Outcome; at: number | 'formatter'; steps: readonly RouteStep[]}>
+type Delivery = Readonly<{outcome: Outcome; at: number | 'formatter' | 'writer'; steps: readonly RouteStep[]}>
 // [LAW:single-enforcer] An unknown span prevents attribution. A later known barrier still rules out delivery.
 function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery {
   const {path} = input
   const steps: RouteStep[] = []
-  const finish = (outcome: Outcome, at: number | 'formatter') =>
+  const finish = (outcome: Outcome, at: Delivery['at']) =>
     Object.freeze({outcome, at, steps: Object.freeze(steps)})
+  // [LAW:single-enforcer] Printable bytes and received events are independent of the VT output parser.
+  const writer = input.vtOutput
+  if (writer?.action === 'literal' && needsVT(operation)) {
+    return finish(writer.status === 'unknown' ? 'unknown' : 'blocked', 'writer')
+  }
   const formatter = input.formatter[operation]
   if (formatter === 'escape' || formatter === 'strip') return finish('blocked', 'formatter')
   // Legacy blockedAt identifies a failed control sequence. It supplies no evidence about ordinary text.

@@ -160,9 +160,10 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
   }
 
   async function probe(query: Query, options?: ProbeOptions & {readonly responder?: number}) {
-    if (status !== 'attached' || !owner) {
+    const writer = base.input.vtOutput
+    if (status !== 'attached' || !owner || writer?.action === 'literal') {
       const outcome: ProbeResult = Object.freeze({kind: 'skipped', key: replyKey(query),
-        reason: status === 'attached' ? 'no-owner' : status, possibleLateReply: false})
+        reason: status !== 'attached' ? status : !owner ? 'no-owner' : writer!.rule, possibleLateReply: false})
       return Object.freeze({outcome, applied: false, snapshot: view()})
     }
     // [LAW:no-ambient-temporal-coupling] Retirement can happen after acceptance but before this continuation.
