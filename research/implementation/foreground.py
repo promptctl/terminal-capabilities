@@ -17,7 +17,7 @@ from PIL import Image
 HERE = Path(__file__).resolve()
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT/'foundations'), str(HERE.parent/'windows')]
-from surface import PROFILE, capture, digest
+from surface import PROFILE, capture, digest, owner
 from host import patches
 
 MAC = sys.platform == 'darwin'
@@ -106,11 +106,39 @@ def observe(root, proc, result):
     result['stage'] = 'completed'
 
 
+def guest(root, case):
+    import fcntl
+    import struct
+    import termios
+    from child import Endpoint, await_host, publish, receive, sample
+
+    endpoint = Endpoint()
+    data = dict(case=case, tty=[os.isatty(i) for i in range(3)], samples=[], before=endpoint.modes(),
+                system=platform.system(), kernel=platform.release(), sha256=digest(CHILD))
+    try:
+        # [LAW:effects-at-boundaries] One isolated PTY, no shell or second input owner.
+        with owner(data):
+            data['active'] = endpoint.modes()
+            (root/'child.pid').write_text(str(os.getpid()))
+            (root/'ready').touch()
+            for index, phase in enumerate(('first', 'second'), 1):
+                await_host(root, f'draw{index}')
+                data['samples'].append(sample(root, endpoint, phase))
+                (root/phase).touch()
+            data['key'] = receive(endpoint, time.monotonic_ns()+15_000_000_000, root, key=True)
+            data['pending'], = struct.unpack('i', fcntl.ioctl(0, termios.FIONREAD, bytes(4)))
+        data['after'] = endpoint.modes()
+        data['completed'] = data['restored'] and data['pending'] == 0 and data['key'] == '78'
+    finally:
+        publish(root/'child.json', data)
+    return int(not data['completed'])
+
+
 def collect():
     start = time.monotonic_ns()
     system = run('sw_vers') if MAC else run('lsb_release', '-ds')
     profile = [x for x in PROFILE if MAC or not x.startswith('macos_')]
-    result = dict(question='Q13.1', method='M13.11', utc=datetime.now(timezone.utc).isoformat(),
+    result = dict(question='Q13.1', method='M13.11b', utc=datetime.now(timezone.utc).isoformat(),
                   system=system, platform=platform.platform(), python=platform.python_version(),
                   pillow=version('pillow'), kitty=run(EXE, '--version'), profile=profile,
                   build=run('sw_vers', '-buildVersion') if MAC else run('dpkg-query', '-W', 'kitty'),
@@ -127,7 +155,7 @@ def collect():
         cmd = [EXE, '--config', 'NONE', '--listen-on', 'unix:'+str(root/'rc')]
         for setting in profile:
             cmd.extend(['-o', setting])
-        cmd.extend(['--', sys.executable, '-IB', CHILD, root, 'kitty-mac' if MAC else 'kitty-ubuntu'])
+        cmd.extend(['--', sys.executable, '-IB', HERE, '--guest', root, 'kitty-mac' if MAC else 'kitty-ubuntu'])
         proc = subprocess.Popen(cmd, env=env, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
         (root/'owner').write_text(str(proc.pid))
         try:
@@ -152,8 +180,11 @@ def collect():
 
 
 if __name__ == '__main__':
+    if sys.argv[1] == '--guest':
+        raise SystemExit(guest(Path(sys.argv[2]), sys.argv[3]))
     data = collect()
     with open(sys.argv[1], 'x') as out:
         print(json.dumps(data, indent=1), file=out)
     print(data['stage'], data.get('exit'), data.get('child', {}).get('key'))
-    raise SystemExit(int(data['stage'] != 'completed' or data['exit'] != 0))
+    raise SystemExit(int(data['stage'] != 'completed' or data['exit'] != 0 or
+                         not data.get('child', {}).get('completed')))
