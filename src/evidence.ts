@@ -30,11 +30,13 @@ export type Observation = Readonly<{
   | {when: 'after'; kind: 'effect'; value: 'succeeded' | 'failed' | 'unobserved'}
 )>
 
-const keys = [
-  'TERM', 'TERM_PROGRAM', 'TERM_PROGRAM_VERSION', 'VTE_VERSION', 'COLORTERM', 'TMUX', 'STY',
+const routingKeys = ['TERM', 'TMUX', 'STY'] as const
+const presentationKeys = [
+  'TERM_PROGRAM', 'TERM_PROGRAM_VERSION', 'VTE_VERSION', 'COLORTERM',
   'NO_COLOR', 'FORCE_COLOR', 'CLICOLOR', 'CLICOLOR_FORCE', 'CI', 'LANG', 'LC_ALL', 'LC_CTYPE'
 ] as const
-export type Environment = Readonly<Partial<Record<typeof keys[number], string>>>
+type EnvironmentKey = typeof routingKeys[number] | typeof presentationKeys[number]
+export type Environment = Readonly<Partial<Record<EnvironmentKey, string>>>
 type Formatter = Partial<Record<Operation, 'preserve' | 'escape' | 'strip' | 'unknown'>>
 const roles = ['human', 'machine', 'pager'] as const
 const overlaps = ['unknown', 'separate', 'machine'] as const
@@ -121,13 +123,8 @@ function pathOf(path: Target['path'], env: Environment, vocabulary: readonly Ope
   return Object.freeze({blockedAt})
 }
 
-// [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
-export function captureWriter(target: Target, fields: readonly (typeof keys[number])[] = ['TERM', 'TMUX', 'STY']) {
-  const {output, env, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
-  if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
-  if (observations !== undefined && !Array.isArray(observations)) throw new TypeError('Expected an observation list')
-  if (observations && !scope) throw new TypeError('Observations require an explicit target scope')
-  const selected: Partial<Record<typeof keys[number], string>> = {}
+function readEnvironment(env: Target['env'], fields: readonly EnvironmentKey[]) {
+  const selected: Partial<Record<EnvironmentKey, string>> = {}
   for (const key of fields) {
     const value = env?.[key]
     if (value !== undefined) {
@@ -135,10 +132,19 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
       selected[key] = value
     }
   }
-  const environment: Environment = Object.freeze(selected)
+  return selected
+}
+
+// [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
+function routing(target: Target, env: Target['env']) {
+  const {output, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
+  if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
+  if (observations !== undefined && !Array.isArray(observations)) throw new TypeError('Expected an observation list')
+  if (observations && !scope) throw new TypeError('Observations require an explicit target scope')
+  const environment = Object.freeze(readEnvironment(env, routingKeys))
   const transforms: Formatter = {}
   const vocabulary = operations()
-  const path = pathOf(target.path, selected, vocabulary)
+  const path = pathOf(target.path, environment, vocabulary)
   const pager = role === 'pager' || typeof path === 'object' && 'hops' in path &&
     path.hops.some(h => h.kind === 'less' && h.output === 'tty')
   const descriptor = captureOutput(output, pager)
@@ -166,22 +172,32 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
       copyObservation(observations![index]!, vocabulary)))
   })
 }
-export type WriterFacts = ReturnType<typeof captureWriter>
+export type WriterFacts = ReturnType<typeof routing>
 
-// [LAW:decomposition] Routing can be decided before consulting any presentation policy or terminal database.
+// [LAW:decomposition] Resolve presentation policy only after all aliases have been reconciled.
+export function prepareWriter(target: Target) {
+  const env = target.env
+  const input = routing(target, env)
+  return {input, complete: () => presentation(target, input, env)}
+}
+
 export function capture(target: Target) {
-  const writer = captureWriter(target, keys)
+  return prepareWriter(target).complete()
+}
+
+function presentation(target: Target, input: WriterFacts, source: Target['env']) {
+  const env = Object.freeze({...input.env, ...readEnvironment(source, presentationKeys)})
   const inputs = target.inputs
   const {depth, motion = 'auto', glyph = 'auto'} = target
   if (depth !== undefined && !['none', 'unknown', 'basic', 'indexed', 'rgb'].includes(depth)) throw new TypeError('Invalid depth')
   if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
     throw new TypeError('Invalid presentation intent')
   }
-  const {links, activation = 'unknown', build, terminfo} = target
+  const {links, activation = 'unknown', build, terminfo, colour} = target
   if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
   if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
-  return Object.freeze({...writer, inputs: inputs === undefined ? undefined : selectInput(inputs), depth, motion, glyph, activation, links, build: build && copyBuild(build),
-    colour: preferences(writer.env, target.colour, target.resolveColour),
+  return Object.freeze({...input, env, inputs: inputs === undefined ? undefined : selectInput(inputs), depth, motion, glyph, activation, links, build: build && copyBuild(build),
+    colour: preferences(env, colour, colour ? undefined : target.resolveColour),
     terminfo: terminfo && describeTerminfo(terminfo)})
 }
 export type Capture = ReturnType<typeof capture>

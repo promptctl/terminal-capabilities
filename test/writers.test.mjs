@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {selectWriter, snapshot, planText, planProgress, planPreview, planAudience} from 'terminal-capabilities'
+import {planDiagnostic, selectWriter, snapshot, planText, planProgress, planPreview, planAudience} from 'terminal-capabilities'
 import {record} from './records.mjs'
 
 const pipe = {output: {kind: 'pipe'}}
@@ -125,4 +125,52 @@ test('writer facts use the captured subject and indexed path', () => {
   const hops = [{kind: 'layer', handles: {text: 'blocked'}}]
   hops[Symbol.iterator] = function* () {}
   assert.equal(selectWriter([{...terminal, path: {end: 'display', hops}}]).action.kind, 'decline')
+})
+
+test('the selected diagnostic is evaluated on one capture after reconciling later aliases', () => {
+  const reads = new Set()
+  function once(key, value) {
+    assert.ok(!reads.has(key), key)
+    reads.add(key)
+    return value
+  }
+  const rejected = {sink: machine.sink, output: {kind: 'tty'}, overlap: 'separate',
+    env: {get FORCE_COLOR() { throw Error('unused convention') }},
+    get resolveColour() { throw Error('unused resolver') },
+    get terminfo() { throw Error('unused database') }}
+  const env = {get TERM() { return once('term', 'xterm-256color') }}
+  const chosen = {sink: 'private-spare', get output() { return once('output', {endpoint: {
+    platform: 'posix', direction: 'output', handle: 'private-fd', transport: 'pty'}}) },
+    get env() { return once('env', env) },
+    resolveColour(env) { return once('resolver', env.TERM === 'xterm-256color' ? 'indexed' : 'never') },
+    links: 'always', formatter: {hyperlink: 'escape'}}
+  const inputs = [rejected, chosen, machine]
+  inputs[Symbol.iterator] = function* () {}
+  const {action, checks} = planDiagnostic(inputs)
+  assert.equal(checks[0].action.cause, 'sink.shared-machine')
+  assert.equal(action.index, 1)
+  assert.equal(action.text, checks[1])
+  assert.equal(action.vtOutput.rule, 'vt.terminal')
+  assert.equal(action.colour.action.encoding, 'indexed')
+  assert.equal(action.hyperlink.action.text, 'plain-url')
+  assert.equal(action.hyperlink.action.cause, 'formatter.escape')
+  assert.equal(reads.size, 4)
+  assert.ok(Object.isFrozen(action))
+  assert.doesNotMatch(JSON.stringify({action, checks}), /private-/)
+  assert.deepEqual(planDiagnostic([rejected, machine]).action, {kind: 'decline'})
+})
+
+test('text eligibility survives independent restrictions on decoration', () => {
+  const output = {endpoint: {platform: 'windows', handle: 'err', direction: 'output', mode: {status: 'read', flags: 3}}}
+  const intent = {links: 'always', colour: {source: 'flag', value: 'indexed'},
+    get resolveColour() { throw Error('explicit preference') }}
+  const result = planDiagnostic([Object.assign(Object.create(intent), {output})]).action
+  assert.equal(result.text.action.kind, 'write')
+  assert.equal(result.hyperlink.action.cause, 'vt.disabled')
+  assert.equal(result.colour.action.cause, 'vt.disabled')
+  const target = Object.assign(Object.create(intent), terminal, {formatter: {colour: 'strip'}})
+  const spare = planDiagnostic([{...terminal, path: {end: 'display', hops: [{kind: 'layer', handles: {text: 'blocked'}}]}}, target])
+  assert.equal(spare.action.index, 1)
+  assert.equal(spare.action.colour.action.text, 'plain')
+  assert.equal(spare.action.hyperlink.action.kind, 'use')
 })

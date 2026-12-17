@@ -1,10 +1,13 @@
-import {captureWriter, reason, sameScope, type Scope, type Target} from './evidence.js'
+import {catalogue} from './catalogue.js'
+import {colourDecision} from './presentation.js'
+import {linkDecision} from './links.js'
+import {prepareWriter, reason, sameScope, type Scope, type Target} from './evidence.js'
 import {machineReason, textDecision} from './decision.js'
 
 // [LAW:domain-language] A sink names the final recipient after redirection, independently of descriptor number.
 export type Writer = Target & Readonly<{sink?: string}>
 
-export function selectWriter(writers: readonly Writer[]) {
+function rank(writers: readonly Writer[]) {
   if (!Array.isArray(writers)) throw new TypeError('Expected an array of writers')
   const protectedSinks = new Set<string | undefined>()
   const scopes: Scope[] = []
@@ -13,7 +16,7 @@ export function selectWriter(writers: readonly Writer[]) {
     const writer = writers[index]!
     const {sink} = writer
     if (sink !== undefined && (typeof sink !== 'string' || !sink.length)) throw new TypeError('Invalid sink identity')
-    const input = captureWriter(writer)
+    const {input, complete} = prepareWriter(writer)
     // [LAW:parse-dont-validate] A single scoped writer cannot present two independent sets of facts.
     const {scope} = input
     if (scope) {
@@ -23,18 +26,35 @@ export function selectWriter(writers: readonly Writer[]) {
     // [LAW:one-source-of-truth] Reconcile later report aliases before ranking.
     const machine = machineReason(input)
     if (machine) protectedSinks.add(sink)
-    return {sink, input, machine}
+    return {sink, input, machine, complete}
   })
-  const checks = Object.freeze(candidates.map(({sink, input, machine}) => {
-    if (machine) return textDecision(input).advice
+  const decisions = candidates.map(({sink, input, machine}) => {
+    if (machine) return textDecision(input)
     const shared = sink !== undefined && protectedSinks.has(sink)
     const uncertain = protectedSinks.size && input.overlap === 'unknown' &&
       (sink === undefined || protectedSinks.has(undefined))
     const isolation = shared ? reason('sink.shared-machine') : uncertain ? reason('sink.unknown-overlap') : undefined
-    return textDecision(input, isolation).advice
-  }))
+    return textDecision(input, isolation)
+  })
+  const checks = Object.freeze(decisions.map(result => result.advice))
   // [LAW:effects-at-boundaries] Only the caller holds descriptors and private sink identities.
   const index = checks.findIndex(check => check.action.kind === 'write')
   const action = index < 0 ? Object.freeze({kind: 'decline'} as const) : Object.freeze({kind: 'write', index} as const)
+  return {action, checks, candidates, decisions}
+}
+
+export function selectWriter(writers: readonly Writer[]) {
+  const {action, checks} = rank(writers)
   return Object.freeze({action, checks})
+}
+
+// [LAW:composability] Use the winning text decision and the same captured writer for both decorations.
+export function planDiagnostic(writers: readonly Writer[], rules = catalogue()) {
+  const {action, checks, candidates, decisions} = rank(writers)
+  if (action.kind === 'decline') return Object.freeze({action, checks})
+  const input = candidates[action.index]!.complete()
+  const text = decisions[action.index]!
+  return Object.freeze({checks, action: Object.freeze({...action, text: text.advice,
+    vtOutput: input.vtOutput, colour: colourDecision(input, text).advice,
+    hyperlink: linkDecision(input, rules, text).advice})})
 }

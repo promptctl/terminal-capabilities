@@ -28,7 +28,7 @@ async function load(guarded) {
     const {catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
-      keyEventStrategy, planMouse, selectWriter, selectInput} = await import('/index.js')
+      keyEventStrategy, planMouse, planDiagnostic, selectWriter, selectInput} = await import('/index.js')
     const colourWriter = {output: {kind: 'browser'}, env: {TERM: 'widget'},
       terminfo: {term: 'widget', origin: 'fixture', status: 'found', values: {RGB: '8/8/8'}}}
     if (check('colour', colourWriter).action.encoding !== 'rgb') throw Error('Direct colour')
@@ -48,6 +48,8 @@ async function load(guarded) {
     if (selectInput([]).line.kind !== 'decline') throw Error('Unowned input')
     const destination = selectWriter([{output: {kind: 'browser'}}])
     if (destination.action.index !== 0) throw Error('Browser writer')
+    const diagnostic = planDiagnostic([{output: {kind: 'browser'}, links: 'always', formatter: {hyperlink: 'escape'}}])
+    if (diagnostic.action.hyperlink.action.text !== 'plain-url') throw Error('Quoted widget link')
     const consoleWriter = inspectEndpoint({platform: 'windows', direction: 'output', handle: 'stderr',
       mode: {status: 'read', flags: 4}})
     if (snapshot(consoleWriter).vtOutput?.rule !== 'vt.unprocessed') throw Error('Unprocessed console')
