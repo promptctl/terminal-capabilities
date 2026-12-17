@@ -1,3 +1,4 @@
+import {colourEncoding} from './operations.js'
 import type {catalogue} from './catalogue.js'
 import {copyClient, tmuxLink, type TmuxClient} from './tmux.js'
 import type {WriterFacts, Operation} from './evidence.js'
@@ -122,7 +123,7 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
   if (hop.kind === 'less' || hop.kind === 'quantize') {
     const source = hop.kind === 'less' ? 'less' : 'cube'
     if (operation === 'text') return {at, kind: 'native', source}
-    if (operation !== 'colour' && !operation.startsWith('colour.')) return {at, kind: 'unknown', source}
+    if (operation !== 'colour' && !colourEncoding(operation)) return {at, kind: 'unknown', source}
     if (hop.kind === 'less') {
       if (hop.version !== '668' || hop.output !== 'tty' || hop.options === 'unknown') return {at, kind: 'unknown', source}
       return {at, kind: hop.options.some(s => s.includes('R')) ? 'native' : 'blocked', source}
@@ -131,6 +132,11 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
       : {at, kind: 'native', source}
   }
   if (hop.kind === 'layer') {
+    // [LAW:single-enforcer] A layer removing all SGR cannot pass one particular colour encoding.
+    const common = hop.overrides?.colour ?? hop.handles.colour
+    if (colourEncoding(operation) && (common === 'blocked' || common === 'consumed')) {
+      return {at, kind: common, source: hop.overrides?.colour ? 'override' : 'declaration'}
+    }
     const override = hop.overrides?.[operation]
     if (override) return {at, kind: override, source: 'override'}
     return {at, kind: hop.handles[operation] ?? 'unknown', source: 'declaration'}

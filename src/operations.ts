@@ -3,9 +3,13 @@ export const attributes = ['bold', 'faint', 'italic', 'inverse', 'strike', 'over
   'underline.single', 'underline.double', 'underline.curly', 'underline.dotted', 'underline.dashed',
   'underline.colour', 'underline.colour.reset', 'underline.reset'] as const
 export type Attribute = typeof attributes[number]
+export function colourEncoding(operation: ReturnType<typeof operations>[number]) {
+  return operation.startsWith('colour.')
+}
+
 // [LAW:domain-language] A visible span needs text delivery. Its independent cleanup sequences do not.
 export function carriesText(operation: ReturnType<typeof operations>[number]) {
-  return operation === 'text' || operation === 'colour' || operation.startsWith('colour.') || operation === 'glyph' || operation === 'hyperlink' ||
+  return operation === 'text' || operation === 'colour' || colourEncoding(operation) || operation === 'glyph' || operation === 'hyperlink' ||
     attributes.some(op => op === operation && !op.endsWith('.reset'))
 }
 

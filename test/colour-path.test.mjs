@@ -95,3 +95,17 @@ test('each encoding can have a known route even when the layer omits an umbrella
   assert.equal(decide([hop, cube, pager]).action.encoding, 'indexed')
   assert.equal(decide([{...hop, overrides: {colour: 'blocked'}}, pager]).action.text, 'plain')
 })
+
+test('a measured RGB source can be converted without an environment hint', () => {
+  const scope = {target: 'stderr', recipient: 'terminal', generation: 1}
+  const rgb = {kind: 'support', operation: 'colour.rgb', scope, value: true, source: 'host', when: 'before'}
+  const input = {output: {kind: 'tty'}, env: {}, scope, observations: [rgb]}
+  assert.equal(decide([cube], input).action.encoding, 'indexed')
+  const layer = {kind: 'layer', handles: {text: 'native', 'colour.rgb': 'native'}, overrides: {colour: 'blocked'}}
+  const blocked = snapshot(target([layer, pager]))
+  assert.equal(tracePath(blocked.input, 'colour.rgb').outcome, 'blocked')
+  assert.equal(blocked.check('colour').encodings[0].blocked, true)
+  const closed = {kind: 'layer', handles: {text: 'native', 'colour.basic': 'blocked',
+    'colour.rgb': 'blocked', 'colour.indexed': 'blocked'}}
+  assert.equal(decide([closed, pager]).action.cause, 'colour.no-encoding')
+})

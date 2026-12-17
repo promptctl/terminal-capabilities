@@ -62,12 +62,14 @@ function profile(input: Capture, pager: boolean, before: readonly number[], asse
 }
 
 function fidelity(input: Capture, depth: Depth, staged: boolean) {
-  const {facts, delivery, blocks, checkEnabled} = context(input, `colour.${depth}`)
+  const {facts, delivery, blocks, checkEnabled, pathBlock} = context(input, `colour.${depth}`)
   checkEnabled()
   if (staged && delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
   const blocked = blocks.length > 0 || facts.support === 'unsupported' || facts.support === 'conflict'
   const reasons = Object.freeze([...blocks, ...facts.reasons])
-  return {facts, encoding: Object.freeze({depth, support: facts.support, delivery, blocked, reasons})}
+  const converted = delivery.outcome === 'transformed' && delivery.steps.some(s => s.effect === 'rgb-to-indexed')
+  const measured = facts.support === 'supported' && (!blocked || converted && blocks.length === 1 && blocks[0] === pathBlock)
+  return {facts, measured, converted, encoding: Object.freeze({depth, support: facts.support, delivery, blocked, reasons})}
 }
 
 export function colourDecision(input: Capture, text: ReturnType<typeof textDecision>) {
@@ -76,7 +78,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   if (text.advice.action.kind === 'reroute' && !blocks.length) blocks.push(reason('text.unavailable'))
   const {requested, source, malformed, suppressed} = input.colour
   const hops = typeof input.path === 'object' && 'hops' in input.path ? input.path.hops : []
-  const staged = hops.some(h => h.kind === 'less' || h.kind === 'quantize')
+  const staged = typeof input.path === 'object' && 'hops' in input.path
   const pager = input.role === 'pager' || (input.output.kind === 'pipe' || !input.output.kind) &&
     hops.some(h => h.kind === 'less' && h.output === 'tty')
   const assessed = depths.map(depth => fidelity(input, depth, staged))
@@ -94,11 +96,10 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   // A measurement of one disabled encoding supplies no evidence for another.
   const estimate = inferred === 'unknown' && (!confirmed || facts.support === 'supported' || requested === 'minimum')
     ? 'basic' : inferred
-  const preferred = explicit ? depths[Math.max(first, ceiling)] :
-    encodings.find(e => !e.blocked && e.support === 'supported')?.depth ?? estimate
-  // [LAW:single-enforcer] F90. Conversion justifies indexed only if its own entire path survives.
-  const translated = preferred === 'rgb' && encodings.some(e => e.depth === 'rgb' &&
-    e.delivery.outcome === 'transformed' && e.delivery.steps.some(step => step.effect === 'rgb-to-indexed'))
+  // [LAW:single-enforcer] F90. Rank the source before conversion, then require an intact indexed path.
+  const measured = assessed.find(item => item.measured)
+  const preferred = explicit ? depths[Math.max(first, ceiling)] : measured?.encoding.depth ?? estimate
+  const translated = preferred === 'rgb' && assessed.some(item => item.converted)
   const eligible = (e: typeof encodings[number], index: number) =>
     !unavailable && index >= first && !e.blocked &&
     (e.support === 'supported' || inferred !== 'none' && (e.depth === preferred || translated && e.depth === 'indexed'))
@@ -108,7 +109,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   const forced = requested !== 'never' && requested !== 'auto'
   if (support === 'conflict' || support === 'unsupported' || unavailable) blocks.push(reason('colour.unavailable'))
   if (!choice) {
-    if (staged && delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
+    if (staged && encodings.some(e => e.delivery.outcome === 'unknown')) blocks.push(reason('path.unknown'))
     blocks.push(reason('colour.no-encoding'))
   }
   if (requested === 'never') blocks.push(reason('colour.disabled'))

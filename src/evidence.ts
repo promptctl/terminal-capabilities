@@ -1,7 +1,7 @@
 import {copyScope, sameScope, supportOf, type Scope} from './scope.js'
 export {copyScope, sameScope, supportOf, type Scope, type Support} from './scope.js'
 import {selectInput, type InputHandle} from './input.js'
-import {operations} from './operations.js'
+import {colourEncoding, operations} from './operations.js'
 import {copyPath, type Path} from './routes.js'
 import {preferences, type ColourIntent, type Depth, type Resolver} from './preferences.js'
 import type {Build} from './versions.js'
@@ -153,7 +153,7 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
   if (filter && filter !== 'preserve') {
     for (const op of vocabulary) {
       const specific = transforms[op]
-      if (op.startsWith('colour.') && specific !== 'strip' && specific !== 'escape') transforms[op] = filter
+      if (colourEncoding(op) && specific !== 'strip' && specific !== 'escape') transforms[op] = filter
     }
   }
   return Object.freeze({

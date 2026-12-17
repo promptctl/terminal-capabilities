@@ -1,4 +1,4 @@
-"""M30.2. Collect caller, intermediary and recipient observations separately."""
+"""M30.3. Collect caller, intermediary and recipient observations separately."""
 from contextlib import ExitStack
 from datetime import datetime, timezone
 import fcntl
@@ -10,6 +10,7 @@ import platform
 import pty
 import re
 import select
+import struct
 import subprocess
 import sys
 import tempfile
@@ -48,7 +49,9 @@ def own_session(options):
     before = termios.tcgetattr(1)
     child = subprocess.run([LESS, *options], stderr=subprocess.PIPE, timeout=5)
     after = termios.tcgetattr(1)
-    report = dict(options=options, grid=termios.tcgetwinsize(1), restored=before == after,
+    pending, = struct.unpack('i', fcntl.ioctl(1, termios.FIONREAD, bytes(4)))
+    report = dict(options=options, grid=termios.tcgetwinsize(1), restored=before == termios.tcgetattr(1),
+                  pending=pending,
                   changes=[[i, str(x), str(y)] for i,(x,y) in enumerate(zip(before,after)) if x != y],
                   exit=child.returncode, errors=child.stderr.hex())
     print(json.dumps(report), file=sys.stderr)
@@ -125,7 +128,7 @@ def run(node, home, name, mode):
 
 def collect(node, version, archive, package):
     start = time.monotonic_ns()
-    record = dict(question='Q30.1', method='M30.2', package=package, sha256=archive,
+    record = dict(question='Q30.1', method='M30.3', package=package, sha256=archive,
                   utc=datetime.now(timezone.utc).isoformat(), system=platform.platform(),
                   node=version, python=platform.python_version(), recorder=digest(HERE),
                   caller=digest('colour_path.mjs'), observer=digest(OBSERVER),
