@@ -71,15 +71,15 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   const assessed = depths.map(depth => fidelity(input, depth))
   const encodings = Object.freeze(assessed.map(item => item.encoding))
   // [LAW:single-enforcer] Determine support before applying the requested upper bound.
-  const confirmed = encodings.find(e => !e.blocked && e.support === 'supported')
+  const confirmed = encodings.find(e => e.support === 'supported')
   const depth = profile(input, facts.before, confirmed?.depth)
   const inferred = depth.level
   const unavailable = input.depth === 'none' || inferred === 'none' && !confirmed
   const explicit = requested === 'basic' || requested === 'indexed' || requested === 'rgb'
   const first = explicit ? depths.indexOf(requested) : 0
   // [LAW:single-enforcer] A measured encoding outranks a bit-depth estimate. A request sets an upper bound.
-  const ceiling = (depth.source === 'host' || depth.source === 'declared') &&
-    inferred !== 'none' && inferred !== 'unknown' ? depths.indexOf(inferred) : 0
+  const limit = input.depth ?? depth.reported
+  const ceiling = limit && limit !== 'none' && limit !== 'unknown' ? depths.indexOf(limit) : 0
   const preferred = explicit ? depths[Math.max(first, ceiling)] : confirmed?.depth ??
     (inferred === 'unknown' ? 'basic' : inferred)
   const eligible = (e: typeof encodings[number], index: number) =>

@@ -105,3 +105,12 @@ test('a raw estimate can be disproven and the request cannot rewrite support', (
     }
   }
 })
+
+test('declining a measured encoding changes eligibility alone', () => {
+  const rgb = {scope, operation: 'colour.rgb', when: 'before', source: 'host', kind: 'support', value: true}
+  const observations = [bits(1), rgb, {...rgb, kind: 'preference', value: 'never'}]
+  const result = check('colour', {...writer, observations})
+  assert.equal(result.depth.disagreement, true)
+  assert.equal(result.support, 'supported')
+  assert.equal(result.action.text, 'plain')
+})
