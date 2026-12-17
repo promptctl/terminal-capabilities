@@ -494,3 +494,7 @@ All three reports retained the original advice and rejected an unrelated claim, 
 ## F91
 
 In [the initial replay](evidence/E93.json) and [the release comparison](evidence/E93f.json), the [installed CLI](implementation/D4.1.md) selected plain, RGB and plain as the ConEmu output mask changed from 3 to 7 and back. The prior release chose RGB throughout. A failed lookup left processing unknown on a ConPTY standard handle while explicit pipe evidence indicated redirection. The separate console device had its own answer. The receiver verified emitted bytes under supplied Windows facts.
+
+## F92
+
+In [the installed comparison](implementation/D4.2.md), the same pipe carried plain text without a destination and a working link with an explicit widget. Removing controls at the formatter preserved the readable URL. Registration alone cannot establish click delivery. E25 replay separates the WSL writer from unrelated TTY descriptors.
