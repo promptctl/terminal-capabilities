@@ -5,14 +5,14 @@ from colour_records import ROOT
 from depth_read import read
 
 
-def sample(name='E91c'):
+def sample(name='E91d'):
     return json.loads((ROOT/'evidence'/f'{name}.json').read_bytes())
 
 
 class DepthComparison(unittest.TestCase):
     def test_before_and_after_review(self):
-        for name, count in [('E91', 32), ('E91b', 36), ('E91c', 36)]:
-            results = read(sample(name), name == 'E91', name == 'E91b')
+        for name, count in [('E91', 32), ('E91b', 36), ('E91c', 36), ('E91d', 36)]:
+            results = read(sample(name), name == 'E91', name == 'E91b', name == 'E91c')
             self.assertEqual(len(results), count+1)
             self.assertTrue(all(results.values()), results)
 
@@ -32,6 +32,14 @@ class DepthComparison(unittest.TestCase):
         self.assertFalse(read(data)['stale stdout'])
         data['trials'][10]['writers'][0]['detached'] = False
         with self.assertRaisesRegex(ValueError, 'treatment'):
+            read(data)
+
+    def test_missing_reports_invalidate_even_contrary_advice(self):
+        data = sample()
+        result = data['rows'][9][1]
+        result['inferred'] = 'rgb'
+        del result['depth']['hint']['source']
+        with self.assertRaisesRegex(ValueError, 'partial report'):
             read(data)
 
     def test_swapped_streams_cannot_confirm_the_choices(self):

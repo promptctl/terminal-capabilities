@@ -284,4 +284,4 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 
 ## Replay colour decisions
 
-[Colour per writer](implementation/D3.1.md) compares the same environment at two PTYs, typed descriptions, raw bit counts and user preferences. Run `python3 -IB research/implementation/depth_read.py research/evidence/E91c.json` to compare the public advice with each stream.
+[Colour per writer](implementation/D3.1.md) compares the same environment at two PTYs, typed descriptions, raw bit counts and user preferences. Run `python3 -IB research/implementation/depth_read.py research/evidence/E91d.json` to compare the public advice with each stream.

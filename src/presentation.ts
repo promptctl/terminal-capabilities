@@ -28,7 +28,7 @@ function hint(input: Capture): {level: Level; source: string} {
 }
 
 // [LAW:domain-language] E05. A policy-influenced host answer cannot establish unforced capability.
-function profile(input: Capture, before: readonly number[], measured?: Depth) {
+function profile(input: Capture, before: readonly number[], assessed: readonly ReturnType<typeof fidelity>[]) {
   const local = hint(input)
   const readings: number[] = [], effective: number[] = []
   let lowest: keyof typeof bits | undefined
@@ -49,10 +49,16 @@ function profile(input: Capture, before: readonly number[], measured?: Depth) {
   const {level, source} = input.depth !== undefined ? {level: input.depth, source: 'declared'} :
     reported ? {level: reported, source: 'host'} : local
   const differs = (value: Level | undefined) => value !== undefined && value !== 'unknown' && value !== level
-  return Object.freeze({level, source, hint: Object.freeze(local), reported,
-    disagreement: disagreement || differs(local.level) || differs(reported) ||
-      (measured !== undefined && (level === 'none' || level !== 'unknown' && depths.indexOf(measured) < depths.indexOf(level))),
+  const conflicts = assessed.flatMap(({facts, encoding}) => facts.before.filter(index => {
+    const item = input.observations[index]!
+    if (item.kind !== 'support' || level === 'unknown') return false
+    return item.value ? level === 'none' || depths.indexOf(encoding.depth) < depths.indexOf(level)
+      : encoding.depth === level
+  }))
+  const depth = Object.freeze({level, source, hint: Object.freeze(local), reported,
+    disagreement: disagreement || differs(local.level) || differs(reported) || conflicts.length > 0,
     readings: Object.freeze(readings), effective: Object.freeze(effective)})
+  return {depth, conflicts}
 }
 
 function fidelity(input: Capture, depth: Depth) {
@@ -72,7 +78,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   const encodings = Object.freeze(assessed.map(item => item.encoding))
   // [LAW:single-enforcer] Determine support before applying the requested upper bound.
   const confirmed = encodings.find(e => e.support === 'supported')
-  const depth = profile(input, facts.before, confirmed?.depth)
+  const {depth, conflicts} = profile(input, facts.before, assessed)
   const inferred = depth.level
   const unavailable = input.depth === 'none' || inferred === 'none' && !confirmed
   const explicit = requested === 'basic' || requested === 'indexed' || requested === 'rgb'
@@ -80,7 +86,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   // [LAW:single-enforcer] A measured encoding outranks a bit-depth estimate. A request sets an upper bound.
   const limit = input.depth ?? depth.reported
   const ceiling = limit && limit !== 'none' && limit !== 'unknown' ? depths.indexOf(limit) : 0
-  const preferred = explicit ? depths[Math.max(first, ceiling)] : confirmed?.depth ??
+  const preferred = explicit ? depths[Math.max(first, ceiling)] : encodings.find(e => !e.blocked && e.support === 'supported')?.depth ??
     (inferred === 'unknown' ? 'basic' : inferred)
   const eligible = (e: typeof encodings[number], index: number) =>
     !unavailable && index >= first && !e.blocked &&
@@ -103,7 +109,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
     ...(input.colour.unrecognisedCli ? [reason('intent.malformed-clicolor')] : []),
     ...suppressed.map(s => reason('suppressed.' + s)),
     reason('depth.' + depth.source, depth.source === 'host' ? depth.readings : []),
-    ...(depth.disagreement ? [reason('depth.disagreement', depth.readings)] : []),
+    ...(depth.disagreement ? [reason('depth.disagreement', [...depth.readings, ...conflicts])] : []),
     ...(depth.effective.length ? [reason('depth.effective', depth.effective)] : []),
     ...facts.reasons] as const)
   const action = blocks.length || !choice

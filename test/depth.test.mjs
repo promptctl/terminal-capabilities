@@ -114,3 +114,18 @@ test('declining a measured encoding changes eligibility alone', () => {
   assert.equal(result.support, 'supported')
   assert.equal(result.action.text, 'plain')
 })
+
+test('a disabled measurement cannot displace an independent usable depth', () => {
+  const rgb = {scope, operation: 'colour.rgb', when: 'before', source: 'host', kind: 'support', value: true}
+  const policy = {...rgb, kind: 'preference', value: 'never'}
+  for (const value of [false, true]) {
+    const result = check('colour', {...writer, observations: [bits(8), policy, {...rgb, value}]})
+    assert.equal(result.action.encoding, 'indexed')
+    assert.equal(result.depth.disagreement, value)
+  }
+  for (const inputs of [{depth: 'basic', observations: [rgb]}, {observations: [bits(24), {...rgb, value: false}]}]) {
+    const report = check('colour', {...writer, ...inputs})
+    assert.deepEqual(report.reasons.find(r => r.rule === 'depth.disagreement').evidence,
+      inputs.depth ? [0] : [0, 1])
+  }
+})

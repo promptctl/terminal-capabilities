@@ -41,9 +41,9 @@ def treatments(pilot):
         yield name, high, low
 
 
-def read(data, pilot=False, reviewed=False):
+def read(data, pilot=False, reviewed=False, interim=False):
     receipt(data, ('Q04.1', 'M04.4'), 'D3.1.md', 'depth', '0.22.0',
-            'First comparison' if pilot else 'Expanded comparison' if reviewed else 'Package checks',
+            'First comparison' if pilot else 'Expanded comparison' if reviewed else 'Policy comparison' if interim else 'Package checks',
             PILOT if pilot else None)
     require(data['baseline'] == '1a58b87fd8eb45a643647242403869d6895a10bad0b99969af927d8559b8d9f7', 'baseline')
     require(data['source'] == 'pctlcolour|controlled colour comparison,\n\tcolors#256,\n\tTc,\n' and
@@ -81,13 +81,20 @@ def read(data, pilot=False, reviewed=False):
             }.get(name, 'RGB') if level == 'rgb' else 'colors'
             if source not in ('host', 'unavailable'):
                 source = 'terminfo.'+source
+            require({'action', 'inferred', 'requested', 'reason', 'effective'} <= result.keys() and
+                    {'level', 'source', 'hint', 'readings', 'effective', 'disagreement'} <= depth.keys() and
+                    {'level', 'source'} <= depth['hint'].keys() and ('reported' in depth) == bool(indices),
+                    'partial report')
+            origin = 'terminfo.Tc' if indices and hint == 'rgb' else 'unavailable' if indices else source
+            fields = {'kind', 'text', 'cause'} if result['action']['kind'] == 'fallback' else {'kind', 'encoding', 'forced'}
+            require(fields <= result['action'].keys(), 'partial action')
             results[name+' '+target] = (result['inferred'] == depth['level'] == level and
                 result['requested'] == request and same_json(result['action'], action) and
                 result['reason'] == (expected or ('colour.auto' if request == 'auto' else 'colour.forced')) and
                 same_json(depth['readings'], indices) and same_json(depth['effective'], [len(raw_bits)]) and
                 depth['disagreement'] is (name == 'conflict') and
                 same_json(result['effective'], {'FORCE_COLOR=': 4, 'FORCE_COLOR=3': 24}.get(name, 1)) and
-                depth['source'] == source and depth['hint']['level'] == hint and
+                depth['source'] == source and same_json(depth['hint'], dict(level=hint, source=origin)) and
                 depth.get('reported') == (level if indices else None) and
                 observed == (level if expected is None else 'plain'))
     return results
@@ -95,7 +102,7 @@ def read(data, pilot=False, reviewed=False):
 
 if __name__ == '__main__':
     path = Path(sys.argv[1])
-    results = read(json.loads(path.read_bytes()), '--pilot' in sys.argv[2:], '--expanded' in sys.argv[2:])
+    results = read(json.loads(path.read_bytes()), '--pilot' in sys.argv[2:], '--expanded' in sys.argv[2:], '--interim' in sys.argv[2:])
     failed = [key for key, passed in results.items() if not passed]
     if failed:
         raise SystemExit('Contrary: '+', '.join(failed))
