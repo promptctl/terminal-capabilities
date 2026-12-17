@@ -23,8 +23,8 @@ test('local direct hints use typed, current entries and keep templates private',
   }
   const terminfo = {...describe({RGB: 'secret', colors: 16}), corrections: {RGB: '8/8/8'}}
   const result = snapshot({...writer, terminfo}).explain('colour')
-  assert.equal(result.terminfo.channels.original, 'invalid')
-  assert.equal(result.terminfo.channels.result, 'full')
+  assert.equal(result.terminfo.RGB.original, 'invalid')
+  assert.equal(result.terminfo.RGB.result, 'full')
   assert.equal(result.advice.inferred, 'rgb')
   assert.doesNotMatch(JSON.stringify(result), /secret/)
   assert.equal(level({Tc: true}, {env: {TERM: 'other'}}).inferred, 'unknown')
@@ -65,4 +65,19 @@ test('a writer refusal and a disabled colour operation survive forcing and corre
     const observations = [{...text, operation: 'colour', kind, value}]
     assert.equal(check('colour', {...writer, observations, env: {FORCE_COLOR: '3'}}).action.text, 'plain')
   }
+})
+
+test('per-encoding evidence outranks the estimate within the requested bound', () => {
+  const support = (operation, value) => ({operation, value, kind: 'support', when: 'before', source: 'measurement', scope})
+  for (const value of ['auto', 'minimum', 'rgb', 'basic']) {
+    const observations = [bits(8), support('colour.rgb', true), support('colour.indexed', false)]
+    const result = check('colour', {...writer, observations, colour: {source: 'call', value}})
+    assert.equal(result.action.encoding, value === 'basic' ? 'basic' : 'rgb')
+  }
+  const terminfo = {...describe({colors: 256, setrgbf: 'secret', setrgbb: 'secret'}),
+    corrections: {setrgbf: {status: 'cancelled'}}}
+  const report = snapshot({...writer, terminfo}).explain('colour')
+  assert.equal(report.advice.inferred, 'indexed')
+  assert.deepEqual(report.terminfo.setrgbf, {original: 'template', corrected: true, result: 'cancelled'})
+  assert.doesNotMatch(JSON.stringify(report), /secret/)
 })

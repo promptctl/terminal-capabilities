@@ -72,15 +72,16 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   const assessed = depths.map(depth => fidelity(input, depth))
   const encodings = Object.freeze(assessed.map(item => item.encoding))
   // [LAW:single-enforcer] A hint can guide the first choice. Require positive evidence to substitute another encoding.
-  const confirmed = encodings.find(e => !e.blocked && e.support === 'supported')
   const explicit = requested === 'basic' || requested === 'indexed' || requested === 'rgb'
-  const capped = explicit && depth.source === 'host' && inferred !== 'unknown' && inferred !== 'none' &&
-    depths.indexOf(requested) < depths.indexOf(inferred)
-  const preferred = explicit ? (capped ? inferred : requested) : confirmed?.depth ??
-    (inferred === 'unknown' || inferred === 'none' ? 'basic' : inferred)
-  const first = depths.indexOf(preferred)
+  const first = explicit ? depths.indexOf(requested) : 0
+  const confirmed = encodings.find((e, i) => i >= first && !e.blocked && e.support === 'supported')
+  // [LAW:single-enforcer] A measured encoding outranks a bit-depth estimate. A request sets an upper bound.
+  const ceiling = (depth.source === 'host' || depth.source === 'declared') &&
+    inferred !== 'none' && inferred !== 'unknown' ? depths.indexOf(inferred) : 0
+  const preferred = explicit ? depths[Math.max(first, ceiling)] : confirmed?.depth ??
+    (inferred === 'unknown' ? 'basic' : inferred)
   const eligible = (e: typeof encodings[number], index: number) =>
-    index >= first && !e.blocked && (e.depth === preferred || e.support === 'supported')
+    inferred !== 'none' && index >= first && !e.blocked && (e.depth === preferred || e.support === 'supported')
   const choice = encodings.find(eligible)
   const support: Support = facts.support !== 'unknown' ? facts.support
     : inferred === 'none' ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
@@ -105,7 +106,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   const action = blocks.length || !choice
     ? Object.freeze({kind: 'fallback', text: text.advice.action.kind === 'write' ? 'plain' : 'reroute', cause: lead.rule} as const)
     : Object.freeze({kind: 'use', encoding: choice.depth, forced} as const)
-  const related = assessed.map(({facts, encoding}, i) => ({facts, reasons: encoding.reasons, usable: eligible(encoding, i)}))
+  const related = assessed.map(({facts, encoding}, i) => ({facts, reasons: encoding.reasons, usable: !blocks.length && eligible(encoding, i)}))
   related.push(text)
   return {facts, delivery, related, advice: Object.freeze({operation: 'colour' as const, support, inferred, depth, requested, source, encodings, reasons, action})}
 }

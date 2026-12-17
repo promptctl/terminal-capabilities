@@ -5,7 +5,7 @@ export const attributes = ['bold', 'faint', 'italic', 'inverse', 'strike', 'over
 export type Attribute = typeof attributes[number]
 // [LAW:domain-language] A visible span needs text delivery. Its independent cleanup sequences do not.
 export function carriesText(operation: ReturnType<typeof operations>[number]) {
-  return operation === 'text' || operation === 'glyph' || operation === 'hyperlink' ||
+  return operation === 'text' || operation === 'colour' || operation.startsWith('colour.') || operation === 'glyph' || operation === 'hyperlink' ||
     attributes.some(op => op === operation && !op.endsWith('.reset'))
 }
 

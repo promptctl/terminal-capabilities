@@ -69,30 +69,32 @@ export function describeTerminfo(source: Terminfo) {
     return channels.every(n => n >= 8) ? 'full' : 'reduced'
   }
   const rgb = lookup('RGB')
-  const RGB = describe('RGB', 'boolean')
-  const channels = Object.freeze({original: indicator(rgb.original), corrected: rgb.corrected, result: indicator(rgb.result)})
+  const RGB = Object.freeze({original: indicator(rgb.original), corrected: rgb.corrected, result: indicator(rgb.result)})
   function template(name: string) {
-    const item = lookup(name, 'string').result
-    return item.status === 'value' && !!item.value
+    const {original, corrected, result} = lookup(name, 'string')
+    const status = (item: Result) => item.status !== 'value' ? item.status :
+      typeof item.value !== 'string' ? 'wrong-type' : item.value ? 'template' : 'empty'
+    return Object.freeze({original: status(original), corrected, result: status(result)})
   }
-  const direct = template('setrgbf') && template('setrgbb')
+  const setrgbf = template('setrgbf')
+  const setrgbb = template('setrgbb')
   function summary(selected?: string) {
-    return Object.freeze({status, matches: selected === undefined || term === selected, colors, RGB, channels, Tc, direct})
+    return Object.freeze({status, matches: selected === undefined || term === selected, colors, RGB, Tc, setrgbf, setrgbb})
   }
   return Object.freeze({term, origin, status, lookup, summary})
 }
 
 // [LAW:domain-language] A matched local description advertises an encoder, not its delivery (F54).
 export function terminfoDepth(entry: ReturnType<typeof describeTerminfo>, term?: string) {
-  const {matches, channels, colors, Tc, direct} = entry.summary(term)
+  const {matches, RGB, colors, Tc, setrgbf, setrgbb} = entry.summary(term)
   if (!matches) return undefined
   const count = colors.result.status === 'value' && typeof colors.result.value === 'number'
     ? colors.result.value : undefined
   if (Tc.result.status === 'value' && Tc.result.value === true) return 'Tc'
-  if (direct) return 'setrgb'
-  if (channels.result === 'flag' || channels.result === 'full') return 'RGB'
+  if (setrgbf.result === 'template' && setrgbb.result === 'template') return 'setrgb'
+  if (RGB.result === 'flag' || RGB.result === 'full') return 'RGB'
   if (count === undefined) return undefined
-  if (count >= 16777216 && channels.result !== 'reduced' && channels.result !== 'invalid') return 'direct'
+  if (count >= 16777216 && RGB.result !== 'reduced' && RGB.result !== 'invalid') return 'direct'
   if (count >= 256) return 'indexed'
   if (count >= 8) return 'basic'
   return undefined
