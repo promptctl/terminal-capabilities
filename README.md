@@ -149,6 +149,25 @@ The caller renders the text. A `use` action proposes OSC 8. Keep the visible URL
 
 For a browser, supply a scoped support observation from the widget. Automatic links currently use explicit support and exact Alacritty and VTE parser evidence. Unknown versions stay unknown. A caller can pass its catalogue to `snapshot(target, rules)` or `check('hyperlink', target, rules)`. Explicit `links: 'always'` can request encoding despite uncertainty. It cannot remove a known denial or unsafe hit area. See [the installed writer comparison](research/implementation/A4.md).
 
+## Detect colour per writer
+
+```ts
+import {snapshot} from 'terminal-capabilities'
+
+const scope = {target: 'stderr', generation: 1, recipient: 'console'}
+const view = snapshot({
+  output: process.stderr, env: process.env, scope,
+  terminfo: {term: 'xterm-256color', origin: 'local', status: 'found', values: {colors: 256, Tc: true}},
+  observations: [{scope, operation: 'colour', source: 'host', when: 'before',
+    kind: 'depth', basis: 'unforced', value: 8}]
+})
+const {inferred, depth, action} = view.check('colour')
+```
+
+Supply actual host data for each writer. Here the current eight-bit report narrows a matching RGB hint to indexed colour. The library reads no database or stream. The host can supply a count of 16,777,216 colours, a boolean `Tc` or `RGB` flag, full-width `RGB` channels (8 or `8/8/8`) or a nonempty `setrgbf` and `setrgbb` pair. Strings stay inert. Use the terminfo correction table for a stale value under the same name. A mismatched TERM is ignored.
+
+Use `basis: 'unforced'` only for a reading independent of preferences. A reading like Node's `getColorDepth()` can reflect CI or force flags. Mark it `'effective'` to retain it for explanation only. The accepted bit depths are 1 (plain), 4 (basic), 8 (indexed) and 24 (RGB). Supply no reading when unavailable. An explicit `depth` takes precedence, followed by the lowest current unforced reading, then local hints. Inspect `depth.disagreement` and `view.explain('colour')`. An observation of a particular encoding can still establish its actual fidelity. Update the generation when the recipient changes.
+
 ## Resolve presentation preferences
 
 ```ts

@@ -281,3 +281,7 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [tmux client delivery](implementation/D2.2.md) compares direct repaint and DCS passthrough at two positions on the same client and checks the installed caller separately.
 
 [Replay one rule or audit the full catalogue](implementation/D2.3.md) with Python. Try `python3 -IB research/implementation/claims.py tmux/3.8a/native.delivery/on/true` for the installed switch from native delivery to wrapping.
+
+## Replay colour decisions
+
+[Colour per writer](implementation/D3.1.md) compares the same environment at two PTYs, typed descriptions, raw bit counts and user preferences. Run `python3 -IB research/implementation/depth_read.py research/evidence/E91e.json` to compare the public advice with each stream.

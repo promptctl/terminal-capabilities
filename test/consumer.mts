@@ -30,6 +30,13 @@ const provided = snapshot({output: {isTTY: true}, terminfo: {origin: 'ssh', term
 if (provided.check('colour').inferred !== 'indexed' ||
     provided.input.terminfo?.lookup('Sync').result.status !== 'unavailable' ||
     !provided.explain('colour').terminfo?.colors.corrected) throw Error('Lost description evidence')
+const depthScope = {target: 'stderr', generation: 1, recipient: 'display'}
+const depthView = snapshot({output: {isTTY: true}, scope: depthScope, observations: [
+  {kind: 'depth', operation: 'colour', when: 'before', source: 'host', basis: 'unforced', value: 8, scope: depthScope}
+]})
+const depthAction = depthView.check('colour').action
+if (depthAction.kind !== 'use' || depthAction.encoding !== 'indexed') throw Error('Scoped depth')
+
 const target = {output: {isTTY: true}, env: {TERM_PROGRAM: 'Alacritty', TERM_PROGRAM_VERSION: '0.11.0'}}
 const link = check('hyperlink', target)
 if (link.action.kind !== 'use' || link.action.encoding !== 'osc8' ||

@@ -15,10 +15,13 @@ export type Source = typeof sources[number]
 type SampleOperation = Extract<Operation, `text.${string}`>
 type Subject = {operation: SampleOperation; sample: string} |
   {operation: Exclude<Operation, SampleOperation>; sample?: never}
+// [LAW:one-source-of-truth] Host bit counts are distinct from FORCE_COLOR levels.
+export const hostDepths = {1: 'none', 4: 'basic', 8: 'indexed', 24: 'rgb'} as const
 export type Observation = Readonly<{
   scope: Scope
   source: Source
 } & Subject & (
+  | {when: 'before'; operation: 'colour'; kind: 'depth'; value: keyof typeof hostDepths; basis: 'unforced' | 'effective'}
   | {when: 'before'; kind: 'support'; value: boolean}
   | {when: 'before'; kind: 'permission'; value: 'allow' | 'deny'}
   | {when: 'before'; kind: 'state'; value: 'enabled' | 'disabled'}
@@ -69,6 +72,14 @@ export function copyObservation(item: Observation, vocabulary = operations()): O
   if (!sources.includes(source) || !vocabulary.includes(subject.operation)) throw new TypeError('Observation needs an operation and source')
   const claim = {scope: copyScope(scope), source, ...subject}
   switch (kind) {
+    case 'depth': {
+      const {basis} = item
+      if (when === 'before' && subject.operation === 'colour' && (basis === 'unforced' || basis === 'effective') &&
+          typeof value === 'number' && Object.hasOwn(hostDepths, value)) {
+        return Object.freeze({scope: claim.scope, operation: subject.operation, source, kind, when, value, basis})
+      }
+      break
+    }
     case 'support':
       if (when === 'before' && typeof value === 'boolean') return Object.freeze({...claim, kind, when, value})
       break

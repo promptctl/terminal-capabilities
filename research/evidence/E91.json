@@ -1,0 +1,1346 @@
+{
+  "question": "Q04.1",
+  "method": "M04.4",
+  "utc": "2026-12-17T04:03:44.212118+00:00",
+  "package": "0.22.0",
+  "sha256": "8fd558e858913e05169297265de4ff07dba32ea4b5ebc78c1e492a3efd2892c2",
+  "baseline": "1a58b87fd8eb45a643647242403869d6895a10bad0b99969af927d8559b8d9f7",
+  "node": "v26.15.0",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "recorder": "7551089e1099078385dd67db3f9b7b1d74cee4f7ba5269dbe9503678827cb3d5",
+  "caller": "0d8ab4fe02ef8de266fcf51788d526b5664ceb865fd26eb42467601c4c3f0586",
+  "source": "pctlcolour|controlled colour comparison,\n\tcolors#256,\n\tTc,\n",
+  "tools": {
+    "tic": "ncurses 6.0.20150808",
+    "infocmp": "ncurses 6.0.20150808"
+  },
+  "description": [
+    "pctlcolour|controlled colour comparison,",
+    "Tc,",
+    "colors#256,"
+  ],
+  "trials": [
+    {
+      "name": "database",
+      "env": {
+        "TERM": "pctlcolour"
+      },
+      "writers": [
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "colors": 256,
+              "Tc": true
+            }
+          }
+        },
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "colors": 256
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "unmatched",
+      "env": {
+        "TERM": "pctlcolour"
+      },
+      "writers": [
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "old",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "colors": 256,
+              "Tc": true
+            }
+          }
+        },
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "missing",
+            "origin": "fixture"
+          }
+        }
+      ]
+    },
+    {
+      "name": "counts",
+      "env": {
+        "TERM": "pctlcolour"
+      },
+      "writers": [
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "colors": 16777216
+            }
+          }
+        },
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "colors": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "corrected",
+      "env": {
+        "TERM": "pctlcolour"
+      },
+      "writers": [
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "colors": 256,
+              "Tc": true
+            },
+            "corrections": {
+              "Tc": false
+            }
+          }
+        },
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "RGB": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "channels",
+      "env": {
+        "TERM": "pctlcolour"
+      },
+      "writers": [
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "RGB": "8/8/8"
+            }
+          }
+        },
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "RGB": "5/6/5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "templates",
+      "env": {
+        "TERM": "pctlcolour"
+      },
+      "writers": [
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "setrgbf": "fg",
+              "setrgbb": "bg"
+            }
+          }
+        },
+        {
+          "bits": [],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "setrgbf": "fg"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "reports",
+      "env": {
+        "TERM": "pctlcolour"
+      },
+      "writers": [
+        {
+          "bits": [
+            24
+          ]
+        },
+        {
+          "bits": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reverse",
+      "env": {
+        "TERM": "pctlcolour"
+      },
+      "writers": [
+        {
+          "bits": [
+            4
+          ]
+        },
+        {
+          "bits": [
+            24
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stale",
+      "env": {
+        "TERM": "pctlcolour"
+      },
+      "writers": [
+        {
+          "bits": [
+            -24
+          ]
+        },
+        {
+          "bits": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "conflict",
+      "env": {
+        "TERM": "pctlcolour"
+      },
+      "writers": [
+        {
+          "bits": [
+            24,
+            8
+          ]
+        },
+        {
+          "bits": [
+            4
+          ],
+          "terminfo": {
+            "term": "pctlcolour",
+            "status": "found",
+            "origin": "private",
+            "values": {
+              "colors": 256,
+              "Tc": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CI=1",
+      "env": {
+        "TERM": "pctlcolour",
+        "CI": "1"
+      },
+      "writers": [
+        {
+          "bits": [
+            24
+          ]
+        },
+        {
+          "bits": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CI=0",
+      "env": {
+        "TERM": "pctlcolour",
+        "CI": "0"
+      },
+      "writers": [
+        {
+          "bits": [
+            24
+          ]
+        },
+        {
+          "bits": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NO_COLOR=0",
+      "env": {
+        "TERM": "pctlcolour",
+        "NO_COLOR": "0"
+      },
+      "writers": [
+        {
+          "bits": [
+            24
+          ]
+        },
+        {
+          "bits": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FORCE_COLOR=0",
+      "env": {
+        "TERM": "pctlcolour",
+        "FORCE_COLOR": "0"
+      },
+      "writers": [
+        {
+          "bits": [
+            24
+          ]
+        },
+        {
+          "bits": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FORCE_COLOR=",
+      "env": {
+        "TERM": "pctlcolour",
+        "FORCE_COLOR": ""
+      },
+      "writers": [
+        {
+          "bits": [
+            24
+          ]
+        },
+        {
+          "bits": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FORCE_COLOR=3",
+      "env": {
+        "TERM": "pctlcolour",
+        "FORCE_COLOR": "3"
+      },
+      "writers": [
+        {
+          "bits": [
+            24
+          ]
+        },
+        {
+          "bits": [
+            4
+          ]
+        }
+      ]
+    }
+  ],
+  "cost": {
+    "previous": {
+      "ns": 2516833,
+      "encoding": "indexed"
+    },
+    "current": {
+      "ns": 1964875,
+      "encoding": "rgb"
+    }
+  },
+  "rows": [
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "auto",
+        "depth": {
+          "level": "rgb",
+          "source": "terminfo.Tc",
+          "hint": {
+            "level": "rgb",
+            "source": "terminfo.Tc"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "indexed",
+        "requested": "auto",
+        "depth": {
+          "level": "indexed",
+          "source": "terminfo.colors",
+          "hint": {
+            "level": "indexed",
+            "source": "terminfo.colors"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "indexed",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "unknown",
+        "requested": "auto",
+        "depth": {
+          "level": "unknown",
+          "source": "unavailable",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "colour.unknown"
+        },
+        "reason": "colour.unknown"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "unknown",
+        "requested": "auto",
+        "depth": {
+          "level": "unknown",
+          "source": "unavailable",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "colour.unknown"
+        },
+        "reason": "colour.unknown"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "auto",
+        "depth": {
+          "level": "rgb",
+          "source": "terminfo.direct",
+          "hint": {
+            "level": "rgb",
+            "source": "terminfo.direct"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "basic",
+        "requested": "auto",
+        "depth": {
+          "level": "basic",
+          "source": "terminfo.colors",
+          "hint": {
+            "level": "basic",
+            "source": "terminfo.colors"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "basic",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "indexed",
+        "requested": "auto",
+        "depth": {
+          "level": "indexed",
+          "source": "terminfo.colors",
+          "hint": {
+            "level": "indexed",
+            "source": "terminfo.colors"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "indexed",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "auto",
+        "depth": {
+          "level": "rgb",
+          "source": "terminfo.RGB",
+          "hint": {
+            "level": "rgb",
+            "source": "terminfo.RGB"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "auto",
+        "depth": {
+          "level": "rgb",
+          "source": "terminfo.RGB",
+          "hint": {
+            "level": "rgb",
+            "source": "terminfo.RGB"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "unknown",
+        "requested": "auto",
+        "depth": {
+          "level": "unknown",
+          "source": "unavailable",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "colour.unknown"
+        },
+        "reason": "colour.unknown"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "auto",
+        "depth": {
+          "level": "rgb",
+          "source": "terminfo.setrgb",
+          "hint": {
+            "level": "rgb",
+            "source": "terminfo.setrgb"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "unknown",
+        "requested": "auto",
+        "depth": {
+          "level": "unknown",
+          "source": "unavailable",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            0
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "colour.unknown"
+        },
+        "reason": "colour.unknown"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "auto",
+        "depth": {
+          "level": "rgb",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "rgb",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "basic",
+        "requested": "auto",
+        "depth": {
+          "level": "basic",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "basic",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "basic",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "basic",
+        "requested": "auto",
+        "depth": {
+          "level": "basic",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "basic",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "basic",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "auto",
+        "depth": {
+          "level": "rgb",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "rgb",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "unknown",
+        "requested": "auto",
+        "depth": {
+          "level": "unknown",
+          "source": "unavailable",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "disagreement": false,
+          "readings": [],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "colour.unknown"
+        },
+        "reason": "colour.unknown"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "none",
+        "requested": "auto",
+        "depth": {
+          "level": "none",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "none",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "colour.unavailable"
+        },
+        "reason": "colour.unavailable"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "indexed",
+        "requested": "auto",
+        "depth": {
+          "level": "indexed",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "indexed",
+          "disagreement": true,
+          "readings": [
+            0,
+            1
+          ],
+          "effective": [
+            2
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "indexed",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "basic",
+        "requested": "auto",
+        "depth": {
+          "level": "basic",
+          "source": "host",
+          "hint": {
+            "level": "rgb",
+            "source": "terminfo.Tc"
+          },
+          "reported": "basic",
+          "disagreement": true,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "basic",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "auto",
+        "depth": {
+          "level": "rgb",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "rgb",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "sink.ci"
+        },
+        "reason": "sink.ci"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "basic",
+        "requested": "auto",
+        "depth": {
+          "level": "basic",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "basic",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "sink.ci"
+        },
+        "reason": "sink.ci"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "auto",
+        "depth": {
+          "level": "rgb",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "rgb",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "basic",
+        "requested": "auto",
+        "depth": {
+          "level": "basic",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "basic",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "basic",
+          "forced": false
+        },
+        "reason": "colour.auto"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "never",
+        "depth": {
+          "level": "rgb",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "rgb",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "colour.disabled"
+        },
+        "reason": "colour.disabled"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "basic",
+        "requested": "never",
+        "depth": {
+          "level": "basic",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "basic",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "colour.disabled"
+        },
+        "reason": "colour.disabled"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 1,
+        "inferred": "rgb",
+        "requested": "never",
+        "depth": {
+          "level": "rgb",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "rgb",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "colour.disabled"
+        },
+        "reason": "colour.disabled"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 1,
+        "inferred": "basic",
+        "requested": "never",
+        "depth": {
+          "level": "basic",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "basic",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "fallback",
+          "text": "plain",
+          "cause": "colour.disabled"
+        },
+        "reason": "colour.disabled"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 4,
+        "inferred": "rgb",
+        "requested": "minimum",
+        "depth": {
+          "level": "rgb",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "rgb",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": true
+        },
+        "reason": "colour.forced"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 4,
+        "inferred": "basic",
+        "requested": "minimum",
+        "depth": {
+          "level": "basic",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "basic",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "basic",
+          "forced": true
+        },
+        "reason": "colour.forced"
+      }
+    ],
+    [
+      {
+        "tty": true,
+        "target": "stdout",
+        "effective": 24,
+        "inferred": "rgb",
+        "requested": "rgb",
+        "depth": {
+          "level": "rgb",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "rgb",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "rgb",
+          "forced": true
+        },
+        "reason": "colour.forced"
+      },
+      {
+        "tty": true,
+        "target": "stderr",
+        "effective": 24,
+        "inferred": "basic",
+        "requested": "rgb",
+        "depth": {
+          "level": "basic",
+          "source": "host",
+          "hint": {
+            "level": "unknown",
+            "source": "unavailable"
+          },
+          "reported": "basic",
+          "disagreement": false,
+          "readings": [
+            0
+          ],
+          "effective": [
+            1
+          ]
+        },
+        "action": {
+          "kind": "use",
+          "encoding": "basic",
+          "forced": true
+        },
+        "reason": "colour.forced"
+      }
+    ]
+  ],
+  "exit": 0,
+  "streams": [
+    "501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a5052542e454e440a501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e440a501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a501b5b33346d521b5b33346d541b5b306d2e454e440a5052542e454e440a501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e440a5052542e454e440a501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a5052542e454e440a5052542e454e440a501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a",
+    "501b5b33383b353b36376d521b5b33383b353b36376d541b5b306d2e454e440a5052542e454e440a501b5b33346d521b5b33346d541b5b306d2e454e440a501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a5052542e454e440a5052542e454e440a501b5b33346d521b5b33346d541b5b306d2e454e440a501b5b33383b323b39343b3133353b3137356d521b5b33383b323b39363b3133353b3137356d541b5b306d2e454e440a5052542e454e440a501b5b33346d521b5b33346d541b5b306d2e454e440a5052542e454e440a501b5b33346d521b5b33346d541b5b306d2e454e440a5052542e454e440a5052542e454e440a501b5b33346d521b5b33346d541b5b306d2e454e440a501b5b33346d521b5b33346d541b5b306d2e454e440a"
+  ],
+  "removed": true,
+  "elapsed_ns": 416187041
+}

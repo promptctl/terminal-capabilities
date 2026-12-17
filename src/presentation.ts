@@ -1,5 +1,5 @@
 import {context, display, type textDecision} from './decision.js'
-import {reason, type Capture, type Reasons, type Support} from './evidence.js'
+import {hostDepths as bits, reason, type Capture, type Reasons, type Support} from './evidence.js'
 import type {Depth} from './preferences.js'
 import {terminfoDepth} from './terminfo.js'
 
@@ -9,21 +9,58 @@ function continuousIntegration(input: Capture) {
   return !!value && value !== 'false' && value !== '0'
 }
 
-// [LAW:domain-language] Infer a presentation profile, never the pixels or contrast of a span (F41).
-function profile(input: Capture): Depth | 'none' | 'unknown' {
-  if (input.depth !== undefined) return input.depth
+// [LAW:one-source-of-truth] One ordering for comparing reports and selecting a usable encoding.
+const depths: readonly Depth[] = ['rgb', 'indexed', 'basic']
+type Level = Depth | 'none' | 'unknown'
+
+function hint(input: Capture): {level: Level; source: string} {
   const {TERM, COLORTERM} = input.env
-  if (TERM === 'dumb' || (!display(input) && input.role !== 'pager')) return 'unknown'
-  if (COLORTERM === 'truecolor' || COLORTERM === '24bit' || TERM?.endsWith('-direct')) return 'rgb'
+  if (TERM === 'dumb' || (!display(input) && input.role !== 'pager')) return {level: 'unknown', source: 'unavailable'}
   const supplied = input.terminfo && terminfoDepth(input.terminfo, TERM)
+  if (supplied?.level === 'rgb') return supplied
+  if (COLORTERM === 'truecolor' || COLORTERM === '24bit') return {level: 'rgb', source: 'COLORTERM'}
+  if (TERM?.endsWith('-direct')) return {level: 'rgb', source: 'TERM'}
   if (supplied) return supplied
-  if (TERM?.endsWith('-256color')) return 'indexed'
-  if (input.role === 'pager' || /^(ansi|xterm|screen|tmux|linux|vt100)(-|$)/.test(TERM ?? '')) return 'basic'
-  return 'unknown'
+  if (TERM?.endsWith('-256color')) return {level: 'indexed', source: 'TERM'}
+  if (/^(ansi|xterm|screen|tmux|linux|vt100)(-|$)/.test(TERM ?? '')) return {level: 'basic', source: 'TERM'}
+  if (input.role === 'pager') return {level: 'basic', source: 'pager'}
+  return {level: 'unknown', source: 'unavailable'}
 }
 
-// [LAW:domain-language] F58. Support here means the requested fidelity survives this path.
-const depths: readonly Depth[] = ['rgb', 'indexed', 'basic']
+// [LAW:domain-language] E05. A policy-influenced host answer cannot establish unforced capability.
+function profile(input: Capture, before: readonly number[], assessed: readonly ReturnType<typeof fidelity>[]) {
+  const local = hint(input)
+  const readings: number[] = [], effective: number[] = []
+  let lowest: keyof typeof bits | undefined
+  let disagreement = false
+  for (const index of before) {
+    const item = input.observations[index]!
+    if (item.kind !== 'depth') continue
+    if (item.basis === 'effective') {
+      effective.push(index)
+      continue
+    }
+    readings.push(index)
+    if (lowest !== undefined && lowest !== item.value) disagreement = true
+    if (lowest === undefined || lowest > item.value) lowest = item.value
+  }
+  const reported = lowest === undefined ? undefined : bits[lowest]
+  // [LAW:one-source-of-truth] Preserve the source of the winning depth and the competing readings.
+  const {level, source} = input.depth !== undefined ? {level: input.depth, source: 'declared'} :
+    reported ? {level: reported, source: 'host'} : local
+  const differs = (value: Level | undefined) => value !== undefined && value !== 'unknown' && value !== level
+  const conflicts = assessed.flatMap(({facts, encoding}) => facts.before.filter(index => {
+    const item = input.observations[index]!
+    if (item.kind !== 'support' || level === 'unknown') return false
+    return item.value ? level === 'none' || depths.indexOf(encoding.depth) < depths.indexOf(level)
+      : encoding.depth === level
+  }))
+  const depth = Object.freeze({level, source, hint: Object.freeze(local), reported,
+    disagreement: disagreement || differs(local.level) || differs(reported) || conflicts.length > 0,
+    readings: Object.freeze(readings), effective: Object.freeze(effective)})
+  return {depth, conflicts}
+}
+
 function fidelity(input: Capture, depth: Depth) {
   const {facts, delivery, blocks, checkEnabled} = context(input, `colour.${depth}`)
   checkEnabled()
@@ -33,24 +70,35 @@ function fidelity(input: Capture, depth: Depth) {
 }
 
 export function colourDecision(input: Capture, text: ReturnType<typeof textDecision>) {
-  const {facts, blocks, delivery} = context(input, 'colour')
+  const {facts, blocks, delivery, checkEnabled} = context(input, 'colour')
+  checkEnabled()
+  if (text.advice.action.kind === 'reroute' && !blocks.length) blocks.push(reason('text.unavailable'))
   const {requested, source, malformed, suppressed} = input.colour
-  const inferred = profile(input)
   const assessed = depths.map(depth => fidelity(input, depth))
   const encodings = Object.freeze(assessed.map(item => item.encoding))
-  // [LAW:single-enforcer] A hint can guide the first choice. Require positive evidence to substitute another encoding.
-  const confirmed = encodings.find(e => !e.blocked && e.support === 'supported')
+  // [LAW:single-enforcer] Determine support before applying the requested upper bound.
+  const confirmed = encodings.find(e => e.support === 'supported')
+  const {depth, conflicts} = profile(input, facts.before, assessed)
+  const inferred = depth.level
+  const unavailable = input.depth === 'none' || inferred === 'none' && !confirmed
   const explicit = requested === 'basic' || requested === 'indexed' || requested === 'rgb'
-  const preferred = explicit ? requested : confirmed?.depth ??
-    (inferred === 'unknown' || inferred === 'none' ? 'basic' : inferred)
-  const first = depths.indexOf(preferred)
+  const first = explicit ? depths.indexOf(requested) : 0
+  // [LAW:single-enforcer] A measured encoding outranks a bit-depth estimate. A request sets an upper bound.
+  const limit = input.depth ?? depth.reported
+  const ceiling = limit && limit !== 'none' && limit !== 'unknown' ? depths.indexOf(limit) : 0
+  // A measurement of one disabled encoding supplies no evidence for another.
+  const estimate = inferred === 'unknown' && (!confirmed || facts.support === 'supported' || requested === 'minimum')
+    ? 'basic' : inferred
+  const preferred = explicit ? depths[Math.max(first, ceiling)] :
+    encodings.find(e => !e.blocked && e.support === 'supported')?.depth ?? estimate
   const eligible = (e: typeof encodings[number], index: number) =>
-    index >= first && !e.blocked && (e.depth === preferred || e.support === 'supported')
+    !unavailable && index >= first && !e.blocked &&
+    (e.support === 'supported' || inferred !== 'none' && e.depth === preferred)
   const choice = encodings.find(eligible)
   const support: Support = facts.support !== 'unknown' ? facts.support
-    : inferred === 'none' ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
+    : unavailable ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
   const forced = requested !== 'never' && requested !== 'auto'
-  if (support === 'conflict' || support === 'unsupported' || inferred === 'none') blocks.push(reason('colour.unavailable'))
+  if (support === 'conflict' || support === 'unsupported' || unavailable) blocks.push(reason('colour.unavailable'))
   if (!choice) blocks.push(reason('colour.no-encoding'))
   if (requested === 'never') blocks.push(reason('colour.disabled'))
   if (requested === 'auto') {
@@ -63,13 +111,16 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
     ...(malformed ? [reason('intent.malformed-force')] : []),
     ...(input.colour.unrecognisedCli ? [reason('intent.malformed-clicolor')] : []),
     ...suppressed.map(s => reason('suppressed.' + s)),
+    reason('depth.' + depth.source, depth.source === 'host' ? depth.readings : []),
+    ...(depth.disagreement ? [reason('depth.disagreement', [...depth.readings, ...conflicts])] : []),
+    ...(depth.effective.length ? [reason('depth.effective', depth.effective)] : []),
     ...facts.reasons] as const)
   const action = blocks.length || !choice
     ? Object.freeze({kind: 'fallback', text: text.advice.action.kind === 'write' ? 'plain' : 'reroute', cause: lead.rule} as const)
     : Object.freeze({kind: 'use', encoding: choice.depth, forced} as const)
-  const related = assessed.map(({facts, encoding}, i) => ({facts, reasons: encoding.reasons, usable: eligible(encoding, i)}))
-  if (action.kind === 'fallback') related.push(text)
-  return {facts, delivery, related, advice: Object.freeze({operation: 'colour' as const, support, inferred, requested, source, encodings, reasons, action})}
+  const related = assessed.map(({facts, encoding}, i) => ({facts, reasons: encoding.reasons, usable: !blocks.length && eligible(encoding, i)}))
+  related.push(text)
+  return {facts, delivery, related, advice: Object.freeze({operation: 'colour' as const, support, inferred, depth, requested, source, encodings, reasons, action})}
 }
 
 type Independent = 'motion' | 'glyph'
