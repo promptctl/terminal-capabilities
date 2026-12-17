@@ -44,6 +44,8 @@ def treatments(entry):
     yield pair('reverse', writer(4), writer(24))
     yield pair('stale', writer(-24), writer(1))
     yield pair('conflict', writer(24, 8), writer(4, terminfo=entry))
+    yield pair('recipient', writer(24, detached=True), writer(24))
+    yield pair('malformed', writer(values={'RGB': '8/8/8x'}), writer(values={'RGB': 8}))
     for key, value in [('CI', '1'), ('CI', '0'), ('NO_COLOR', '0'), ('FORCE_COLOR', '0'),
                        ('FORCE_COLOR', ''), ('FORCE_COLOR', '3')]:
         yield pair(key+'='+value, writer(24), writer(4), **{key: value})
@@ -79,14 +81,16 @@ def collect(node, version, package_hash, package):
         stimulus = dict(trials=record['trials'], entry=entry, previous=(root/'package/dist/index.js').as_uri())
         result = subprocess.run([node, caller], input=json.dumps(stimulus).encode(),
                                 stdout=pairs[0][1], stderr=pairs[1][1], env={'TERM': TERM},
-                                timeout=10, check=True)
-        record.update(json.loads(Path('result.json').read_bytes()), exit=result.returncode)
+                                timeout=10)
         record['streams'] = []
         for master, _ in pairs:
             raw = bytearray()
             while select.select([master], [], [], 0.1)[0] and len(raw) < 8192:
                 raw.extend(os.read(master, 8192-len(raw)))
             record['streams'].append(raw.hex())
+        if result.returncode:
+            raise RuntimeError(bytes.fromhex(record['streams'][1]).decode(errors='replace'))
+        record.update(json.loads(Path('result.json').read_bytes()), exit=result.returncode)
     record.update(removed=not root.exists(), elapsed_ns=time.monotonic_ns()-start)
     return record
 

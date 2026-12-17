@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {check, snapshot} from 'terminal-capabilities'
+import {check, snapshot, planAudience} from 'terminal-capabilities'
 
 const scope = {target: 'stdout', generation: 2, recipient: 'screen'}
 const writer = {output: {kind: 'tty'}, scope, env: {TERM: 'lab'}}
@@ -80,4 +80,16 @@ test('per-encoding evidence outranks the estimate within the requested bound', (
   assert.equal(report.advice.inferred, 'indexed')
   assert.deepEqual(report.terminfo.setrgbf, {original: 'template', corrected: true, result: 'cancelled'})
   assert.doesNotMatch(JSON.stringify(report), /secret/)
+})
+
+test('a declared level owns its reason and a machine sink refuses coloured broadcasts', () => {
+  const view = snapshot({...writer, observations: [bits(4)], depth: 'rgb', overlap: 'machine'})
+  const reason = name => view.check('colour').reasons.find(r => r.rule === name)
+  assert.deepEqual(reason('depth.declared').evidence, [])
+  assert.deepEqual(reason('depth.disagreement').evidence, [0])
+  for (const operation of ['colour', 'colour.rgb', 'colour.indexed', 'colour.basic']) {
+    const result = planAudience({operation, reply: 'none', payload: Buffer.from('styled')},
+      [{input: view.input, endpoint: 'supported', channel: 'paired'}], true)
+    assert.equal(result.action, 'decline')
+  }
 })

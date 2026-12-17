@@ -21,12 +21,12 @@ function first(decide) {
 }
 
 const cost = {previous: first(old.check), current: first(check)}
-const rows = trials.map(({env, writers}) => writers.map(({bits, terminfo, ...options}, i) => {
+const rows = trials.map(({env, writers}) => writers.map(({bits, terminfo, detached, ...options}, i) => {
   const output = i ? process.stderr : process.stdout
   const scope = {target: i ? 'stderr' : 'stdout', recipient: 'fixture', generation: 1}
   const observations = bits.map(value => ({
     operation: 'colour', source: 'host', when: 'before', kind: 'depth', value: Math.abs(value),
-    basis: 'unforced', scope: value < 0 ? {...scope, generation: 0} : scope
+    basis: 'unforced', scope: value < 0 ? {...scope, generation: 0} : detached ? {...scope, recipient: 'old'} : scope
   }))
   const effective = output.getColorDepth(env)
   observations.push({operation: 'colour', source: 'host', when: 'before', kind: 'depth',

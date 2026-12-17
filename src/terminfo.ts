@@ -90,12 +90,12 @@ export function terminfoDepth(entry: ReturnType<typeof describeTerminfo>, term?:
   if (!matches) return undefined
   const count = colors.result.status === 'value' && typeof colors.result.value === 'number'
     ? colors.result.value : undefined
-  if (Tc.result.status === 'value' && Tc.result.value === true) return 'Tc'
-  if (setrgbf.result === 'template' && setrgbb.result === 'template') return 'setrgb'
-  if (RGB.result === 'flag' || RGB.result === 'full') return 'RGB'
+  if (Tc.result.status === 'value' && Tc.result.value === true) return {level: 'rgb', source: 'terminfo.Tc'} as const
+  if (setrgbf.result === 'template' && setrgbb.result === 'template') return {level: 'rgb', source: 'terminfo.setrgb'} as const
+  if (RGB.result === 'flag' || RGB.result === 'full') return {level: 'rgb', source: 'terminfo.RGB'} as const
   if (count === undefined) return undefined
-  if (count >= 16777216 && RGB.result !== 'reduced' && RGB.result !== 'invalid') return 'direct'
-  if (count >= 256) return 'indexed'
-  if (count >= 8) return 'basic'
+  if (count >= 16777216 && RGB.result !== 'reduced' && RGB.result !== 'invalid') return {level: 'rgb', source: 'terminfo.direct'} as const
+  if (count >= 256) return {level: 'indexed', source: 'terminfo.colors'} as const
+  if (count >= 8) return {level: 'basic', source: 'terminfo.colors'} as const
   return undefined
 }

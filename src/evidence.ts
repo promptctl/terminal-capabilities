@@ -15,11 +15,13 @@ export type Source = typeof sources[number]
 type SampleOperation = Extract<Operation, `text.${string}`>
 type Subject = {operation: SampleOperation; sample: string} |
   {operation: Exclude<Operation, SampleOperation>; sample?: never}
+// [LAW:one-source-of-truth] Host bit counts are distinct from FORCE_COLOR levels.
+export const hostDepths = Object.freeze({1: 'none', 4: 'basic', 8: 'indexed', 24: 'rgb'} as const)
 export type Observation = Readonly<{
   scope: Scope
   source: Source
 } & Subject & (
-  | {when: 'before'; operation: 'colour'; kind: 'depth'; value: 1 | 4 | 8 | 24; basis: 'unforced' | 'effective'}
+  | {when: 'before'; operation: 'colour'; kind: 'depth'; value: keyof typeof hostDepths; basis: 'unforced' | 'effective'}
   | {when: 'before'; kind: 'support'; value: boolean}
   | {when: 'before'; kind: 'permission'; value: 'allow' | 'deny'}
   | {when: 'before'; kind: 'state'; value: 'enabled' | 'disabled'}
@@ -73,7 +75,7 @@ export function copyObservation(item: Observation, vocabulary = operations()): O
     case 'depth': {
       const {basis} = item
       if (when === 'before' && subject.operation === 'colour' && (basis === 'unforced' || basis === 'effective') &&
-          [1, 4, 8, 24].includes(value)) {
+          typeof value === 'number' && Object.hasOwn(hostDepths, value)) {
         return Object.freeze({scope: claim.scope, operation: subject.operation, source, kind, when, value, basis})
       }
       break

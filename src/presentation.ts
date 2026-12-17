@@ -1,5 +1,5 @@
 import {context, display, type textDecision} from './decision.js'
-import {reason, type Capture, type Reasons, type Support} from './evidence.js'
+import {hostDepths as bits, reason, type Capture, type Reasons, type Support} from './evidence.js'
 import type {Depth} from './preferences.js'
 import {terminfoDepth} from './terminfo.js'
 
@@ -12,16 +12,15 @@ function continuousIntegration(input: Capture) {
 // [LAW:one-source-of-truth] One ordering for comparing reports and selecting a usable encoding.
 const depths: readonly Depth[] = ['rgb', 'indexed', 'basic']
 type Level = Depth | 'none' | 'unknown'
-const bits = {1: 'none', 4: 'basic', 8: 'indexed', 24: 'rgb'} as const
 
 function hint(input: Capture): {level: Level; source: string} {
   const {TERM, COLORTERM} = input.env
   if (TERM === 'dumb' || (!display(input) && input.role !== 'pager')) return {level: 'unknown', source: 'unavailable'}
   const supplied = input.terminfo && terminfoDepth(input.terminfo, TERM)
-  if (supplied && supplied !== 'indexed' && supplied !== 'basic') return {level: 'rgb', source: 'terminfo.' + supplied}
+  if (supplied?.level === 'rgb') return supplied
   if (COLORTERM === 'truecolor' || COLORTERM === '24bit') return {level: 'rgb', source: 'COLORTERM'}
   if (TERM?.endsWith('-direct')) return {level: 'rgb', source: 'TERM'}
-  if (supplied) return {level: supplied, source: 'terminfo.colors'}
+  if (supplied) return supplied
   if (TERM?.endsWith('-256color')) return {level: 'indexed', source: 'TERM'}
   if (/^(ansi|xterm|screen|tmux|linux|vt100)(-|$)/.test(TERM ?? '')) return {level: 'basic', source: 'TERM'}
   if (input.role === 'pager') return {level: 'basic', source: 'pager'}
@@ -99,7 +98,7 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
     ...(malformed ? [reason('intent.malformed-force')] : []),
     ...(input.colour.unrecognisedCli ? [reason('intent.malformed-clicolor')] : []),
     ...suppressed.map(s => reason('suppressed.' + s)),
-    reason('depth.' + depth.source, depth.readings),
+    reason('depth.' + depth.source, depth.source === 'host' ? depth.readings : []),
     ...(depth.disagreement ? [reason('depth.disagreement', depth.readings)] : []),
     ...(depth.effective.length ? [reason('depth.effective', depth.effective)] : []),
     ...facts.reasons] as const)
