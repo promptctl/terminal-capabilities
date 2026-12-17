@@ -16,7 +16,7 @@ type SampleOperation = Extract<Operation, `text.${string}`>
 type Subject = {operation: SampleOperation; sample: string} |
   {operation: Exclude<Operation, SampleOperation>; sample?: never}
 // [LAW:one-source-of-truth] Host bit counts are distinct from FORCE_COLOR levels.
-export const hostDepths = Object.freeze({1: 'none', 4: 'basic', 8: 'indexed', 24: 'rgb'} as const)
+export const hostDepths = {1: 'none', 4: 'basic', 8: 'indexed', 24: 'rgb'} as const
 export type Observation = Readonly<{
   scope: Scope
   source: Source

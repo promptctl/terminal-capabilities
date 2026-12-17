@@ -93,3 +93,15 @@ test('a declared level owns its reason and a machine sink refuses coloured broad
     assert.equal(result.action, 'decline')
   }
 })
+
+test('a raw estimate can be disproven and the request cannot rewrite support', () => {
+  const measured = {operation: 'colour.rgb', value: true, kind: 'support', source: 'measurement', scope, when: 'before'}
+  for (const observations of [[measured], [bits(1), measured], [bits(8), measured]]) {
+    for (const value of ['auto', 'minimum', 'rgb', 'basic']) {
+      const answer = check('colour', {...writer, observations, colour: {source: 'flag', value}})
+      assert.equal(answer.support, 'supported')
+      if (value !== 'basic') assert.equal(answer.action.encoding, 'rgb')
+      if (observations.length > 1) assert.equal(answer.depth.disagreement, true)
+    }
+  }
+})
