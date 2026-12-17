@@ -45,6 +45,7 @@ try {
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
+    ['--vt-writer', ['vt_writer.mjs', 'vt_writer.py']],
     ['--depth', ['depth.mjs', 'depth.py']],
     ['--withdrawals', ['withdrawals.mjs', 'withdrawals.py']],
     ['--tmux-links', ['tmux_links.mjs', 'tmux_links.py']],
