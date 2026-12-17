@@ -5,13 +5,14 @@ from colour_records import ROOT
 from vt_writer_read import read
 
 
-def sample(name='E93c'):
+def sample(name='E93e'):
     return json.loads((ROOT/'evidence'/f'{name}.json').read_bytes())
 
 
 class WriterVT(unittest.TestCase):
     def test_replay(self):
-        for record, heading in [('E93', 'Initial comparison'), ('E93b', 'Query comparison'), ('E93c', 'Package checks')]:
+        for record, heading in [('E93', 'Initial comparison'), ('E93b', 'Query comparison'), ('E93c', 'Replay checks'),
+                                ('E93d', 'Reply checks'), ('E93e', 'Package checks')]:
             outcomes = read(sample(record), heading)
             self.assertEqual(len(outcomes), 66)
             self.assertTrue(all(outcomes.values()))
