@@ -130,22 +130,24 @@ function literal<R extends string, S extends 'unknown' | 'disabled'>(rule: R, st
 }
 
 // [LAW:domain-language] An ANSI recording can carry escapes but cannot answer a probe.
-function redirected(replay: boolean) {
-  return replay ? {status: 'replay', action: 'controls', rule: 'vt.replay'} as const
-    : literal('vt.redirected', 'disabled')
+function replay() {
+  return {status: 'replay', action: 'controls', rule: 'vt.replay'} as const
 }
 
 function processing(host: Extract<Inspection, {direction: 'output'}>, pager: boolean) {
-  if (host.platform !== 'windows') return undefined
+  const outputOnly = host.destination === 'replay' || pager && host.output.kind !== 'file'
+  if (host.platform !== 'windows') {
+    return outputOnly ? Object.freeze({platform: host.platform, transport: host.transport, ...replay()}) : undefined
+  }
   const {mode, transport, processedOutput, vt} = host
   const evidence = {platform: host.platform, transport, mode, processedOutput, vt}
   // [LAW:single-enforcer] F29. A failed lookup cannot tell a verified pipe from a ConPTY bridge.
   const result = host.output.kind === 'pipe' || host.output.kind === 'file'
-    ? redirected(host.destination === 'replay' || host.output.kind === 'pipe' && pager)
+    ? outputOnly ? replay() : literal('vt.redirected', 'disabled')
     : mode?.status !== 'read' ? literal('vt.unmeasured', 'unknown')
     : !processedOutput ? literal('vt.unprocessed', 'disabled')
     : !vt ? literal('vt.disabled', 'disabled') : controls('vt.console')
-  const delivery = result.status === 'enabled' && (host.destination === 'replay' || pager) ? redirected(true) : result
+  const delivery = result.status === 'enabled' && outputOnly ? replay() : result
   return Object.freeze({...evidence, ...delivery})
 }
 
@@ -159,7 +161,8 @@ export function captureOutput(value: Output, pager: boolean) {
   if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
   if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output, vtOutput: undefined}
   const host = inspectEndpoint(endpoint)
-  if (host.direction !== 'output' || kind !== undefined && kind !== host.output.kind ||
+  if (host.direction !== 'output' || kind !== undefined && host.output.kind !== undefined && kind !== host.output.kind ||
       isTTY !== undefined && host.output.isTTY !== undefined && isTTY !== host.output.isTTY) throw new TypeError('Contradictory output endpoint')
-  return {output: host.output, vtOutput: processing(host, pager)}
+  return {output: Object.freeze({...host.output, kind: host.output.kind ?? kind, isTTY: host.output.isTTY ?? isTTY}),
+    vtOutput: processing(host, pager)}
 }

@@ -233,6 +233,6 @@ export function tracePath(input: WriterFacts, operation: Operation, rules?: Rule
 
 // [LAW:domain-language] A saved reply still belongs to the layer that answered the query.
 export function cursorResponder(input: WriterFacts) {
-  const route = walk(input, 'cursor.query', undefined)
+  const route = walk({...input, formatter: {}}, 'cursor.query', undefined)
   return route.outcome === 'answered' && typeof route.at === 'number' ? route.at : undefined
 }

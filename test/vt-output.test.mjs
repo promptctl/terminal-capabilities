@@ -108,7 +108,7 @@ test('replay carries requested styles but cannot answer or alter a saved respond
   assert.equal(snapshot({...output, env}).check('colour').action.encoding, 'rgb')
   const path = {hops: [{kind: 'layer', handles: {'cursor.query': 'answered'}}], end: 'display'}
   for (const writer of [output, windows(3), windows(7, {mode: undefined})]) {
-    const session = createSession({...writer, path}, host.coordinator)
+    const session = createSession({...writer, path, formatter: {'cursor.query': 'strip'}}, host.coordinator)
     assert.equal((await session.probe({kind: 'cursor'})).outcome.kind, 'skipped')
     assert.throws(() => session.inject({kind: 'cursor', row: 1, column: 1}, {responder: 1}), /Contradictory/)
     session.close()
@@ -124,5 +124,23 @@ test('declared replay rejects every query family even on a processing console', 
     const plan = planAudience({operation, payload: Uint8Array.of(27), reply: 'none'},
       [{input, endpoint: 'supported', channel: 'paired'}], true)
     assert.equal(plan.action, 'decline')
+  }
+})
+
+test('a replay sink has no interactive return path even with an enabled console underneath', () => {
+  const scope = {target: 'writer', recipient: 'user', generation: 1}
+  const common = {scope, source: 'host', when: 'before'}
+  const evidence = {scope, observations: [
+    {...common, kind: 'permission', operation: 'notice.99', value: 'allow'},
+    ...['notice.99', 'notice.action'].map(operation => ({...common, operation, kind: 'support', value: true}))]}
+  const request = {protocol: 99, recipients: 1, activate: true, returnPath: 'paired'}
+  assert.equal(planAttention(capture({...windows(7), ...evidence}), request).action.kind, 'use')
+  for (const writer of [windows(7, {destination: 'replay'}), inspectEndpoint({platform: 'posix',
+    direction: 'output', handle: 'fd', transport: 'pipe', destination: 'replay'})]) {
+    const view = {...writer, ...evidence, env: {TERM: 'xterm-256color'}}
+    assert.equal(planAttention(capture(view), request).action.kind, 'skip')
+    assert.equal(tracePath(capture(view), 'cursor.query').outcome, 'blocked')
+    assert.equal(snapshot(view).check('colour').action.text, 'plain')
+    assert.equal(snapshot({...view, env}).check('colour').action.encoding, 'rgb')
   }
 })
