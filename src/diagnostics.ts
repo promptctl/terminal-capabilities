@@ -124,6 +124,7 @@ export function details(input: Capture, decision: Decision, parser: Parser, hist
     CLICOLOR_FORCE: token(env.CLICOLOR_FORCE), CLICOLOR: token(env.CLICOLOR)
   }) : undefined
   return Object.freeze({
+    // [LAW:effects-at-boundaries] Exclude device names and private widget providers from shared reports.
     scope, output: Object.freeze({kind: input.output.kind, isTTY: input.output.isTTY}),
     vtOutput: input.vtOutput, role: input.role, overlap: input.overlap,
     path: publicPath(input.path), formatter: input.formatter[op] ?? 'preserve',

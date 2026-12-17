@@ -13,6 +13,12 @@ export function machineReason(input: WriterFacts) {
     : input.role === 'machine' ? reason('sink.machine') : undefined
 }
 
+// [LAW:single-enforcer] Neither an output-only replay destination nor a machine record is a query channel.
+export function probeRefusal(input: WriterFacts) {
+  const writer = input.vtOutput
+  return machineReason(input)?.rule ?? (writer && writer.status !== 'enabled' ? writer.rule : undefined)
+}
+
 export function context(input: WriterFacts, operation: Operation, sample?: string, rules?: ReturnType<typeof catalogue>) {
   const facts = assess(input, operation, sample)
   const active = facts.before.map(i => input.observations[i]!)

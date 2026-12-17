@@ -101,3 +101,18 @@ test('unknown processing leaves barriers visible and incoming events independent
     assert.equal(tracePath(input, 'mouse.mode.1000.enable').outcome, flags === 5 ? 'delivered' : 'blocked')
   }
 })
+
+test('replay carries requested styles but cannot answer or alter a saved responder', async () => {
+  const host = fixture(false)
+  const output = windows(0, {mode: {status: 'failed', error: 6}, transport: 'pipe', destination: 'replay'})
+  assert.equal(snapshot({...output, env}).check('colour').action.encoding, 'rgb')
+  const path = {hops: [{kind: 'layer', handles: {'cursor.query': 'answered'}}], end: 'display'}
+  for (const writer of [output, windows(3), windows(7, {mode: undefined})]) {
+    const session = createSession({...writer, path}, host.coordinator)
+    assert.equal((await session.probe({kind: 'cursor'})).outcome.kind, 'skipped')
+    assert.throws(() => session.inject({kind: 'cursor', row: 1, column: 1}, {responder: 1}), /Contradictory/)
+    session.close()
+  }
+  assert.deepEqual(host.writes, [])
+  host.clean()
+})

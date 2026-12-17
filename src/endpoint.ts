@@ -84,10 +84,10 @@ function copyPlatform(source: Endpoint): Platform {
 // [LAW:one-source-of-truth] A bridge can carry several streams. Only classify this writer.
 function writer(host: Platform, transport: Endpoint['transport']): Output {
   const isTTY = host.platform === 'posix' ? host.isTTY : undefined
-  if (transport === 'pipe' || transport === 'file') return Object.freeze({kind: transport, isTTY})
-  if (host.platform === 'browser') return Object.freeze({kind: 'browser'})
-  if (host.platform === 'windows' && host.mode?.status === 'read') return Object.freeze({kind: 'tty'})
-  return Object.freeze({isTTY})
+  if (transport === 'pipe' || transport === 'file') return {kind: transport, isTTY}
+  if (host.platform === 'browser') return {kind: 'browser'}
+  if (host.platform === 'windows' && host.mode?.status === 'read') return {kind: 'tty'}
+  return {isTTY}
 }
 
 type Inspection = Endpoint & Readonly<{vt: boolean | undefined}> & (
@@ -125,16 +125,23 @@ function controls<R extends string>(rule: R) {
   return Object.freeze({status: 'enabled', action: 'controls', rule} as const)
 }
 
-function literal<R extends string>(rule: R, status: 'unknown' | 'disabled') {
+function literal<R extends string, S extends 'unknown' | 'disabled'>(rule: R, status: S) {
   return Object.freeze({status, action: 'literal', rule} as const)
 }
 
-function processing(host: Extract<Inspection, {direction: 'output'}>) {
+// [LAW:domain-language] An ANSI recording can carry escapes but cannot answer a probe.
+function redirected(replay: boolean) {
+  return replay ? {status: 'replay', action: 'controls', rule: 'vt.replay'} as const
+    : literal('vt.redirected', 'disabled')
+}
+
+function processing(host: Extract<Inspection, {direction: 'output'}>, pager: boolean) {
   if (host.platform !== 'windows') return undefined
   const {mode, transport, processedOutput, vt} = host
   const evidence = {platform: host.platform, transport, mode, processedOutput, vt}
   // [LAW:single-enforcer] F29. A failed lookup cannot tell a verified pipe from a ConPTY bridge.
-  const result = transport === 'pipe' || transport === 'file' ? literal('vt.redirected', 'disabled')
+  const result = host.output.kind === 'pipe' || host.output.kind === 'file'
+    ? redirected(host.destination === 'replay' || host.output.kind === 'pipe' && pager)
     : mode?.status !== 'read' ? literal('vt.unmeasured', 'unknown')
     : !processedOutput ? literal('vt.unprocessed', 'disabled')
     : !vt ? literal('vt.disabled', 'disabled') : controls('vt.console')
@@ -144,7 +151,7 @@ function processing(host: Extract<Inspection, {direction: 'output'}>) {
 export type VTOutput = NonNullable<ReturnType<typeof processing>>
 
 // [LAW:parse-dont-validate] Reconstruct the decision from the supplied writer facts, never a cached verdict.
-export function captureOutput(value: Output) {
+export function captureOutput(value: Output, pager: boolean) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('Invalid output descriptor')
   const {endpoint, kind, isTTY} = value
   if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
@@ -153,5 +160,5 @@ export function captureOutput(value: Output) {
   const host = inspectEndpoint(endpoint)
   if (host.direction !== 'output' || kind !== undefined && kind !== host.output.kind ||
       isTTY !== undefined && host.output.isTTY !== undefined && isTTY !== host.output.isTTY) throw new TypeError('Contradictory output endpoint')
-  return {output: host.output, vtOutput: processing(host)}
+  return {output: host.output, vtOutput: processing(host, pager)}
 }

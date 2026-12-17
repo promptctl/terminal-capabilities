@@ -124,7 +124,6 @@ function pathOf(path: Target['path'], env: Environment, vocabulary: readonly Ope
 // [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
 export function captureWriter(target: Target, fields: readonly (typeof keys[number])[] = ['TERM', 'TMUX', 'STY']) {
   const {output, env, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
-  const descriptor = captureOutput(output)
   if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
   if (observations !== undefined && !Array.isArray(observations)) throw new TypeError('Expected an observation list')
   if (observations && !scope) throw new TypeError('Observations require an explicit target scope')
@@ -139,6 +138,10 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
   const environment: Environment = Object.freeze(selected)
   const transforms: Formatter = {}
   const vocabulary = operations()
+  const path = pathOf(target.path, selected, vocabulary)
+  const pager = role === 'pager' || typeof path === 'object' && 'hops' in path &&
+    path.hops.some(h => h.kind === 'less' && h.output === 'tty')
+  const descriptor = captureOutput(output, pager)
   for (const op of vocabulary) {
     const value = formatter[op]
     if (value === undefined) continue
@@ -156,7 +159,7 @@ export function captureWriter(target: Target, fields: readonly (typeof keys[numb
   return Object.freeze({
     scope: scope ? copyScope(scope) : undefined,
     ...descriptor,
-    path: pathOf(target.path, selected, vocabulary),
+    path, pager,
     role, overlap, formatter: Object.freeze(transforms),
     env: environment,
     observations: Object.freeze(Array.from({length: observations?.length ?? 0}, (_, index) =>

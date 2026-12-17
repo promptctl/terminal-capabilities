@@ -171,6 +171,7 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
 // A Windows bell needs processed output alone. Its OSC counterparts need both bits.
 function writerBarrier(input: WriterFacts, operation: Operation) {
   const writer = input.vtOutput
+  if (operation === 'cursor.query' && writer?.status === 'replay') return writer
   if (writer?.action !== 'literal') return
   if (operation === 'text' || operation.startsWith('text.') || operation === 'glyph' ||
       operation.startsWith('input.') || operation.endsWith('.event') || operation === 'notice.action' ||
@@ -180,15 +181,14 @@ function writerBarrier(input: WriterFacts, operation: Operation) {
 }
 
 type Outcome = 'delivered' | 'unknown' | 'blocked' | 'transformed' | 'answered' | 'consumed'
-type Delivery = Readonly<{writer?: string; outcome: Outcome; at: number | 'formatter' | 'writer'; steps: readonly RouteStep[]}>
+type Delivery = Readonly<{writer?: NonNullable<ReturnType<typeof writerBarrier>>['rule']; outcome: Outcome; at: number | 'formatter' | 'writer'; steps: readonly RouteStep[]}>
 // [LAW:single-enforcer] An unknown span prevents attribution. A later known barrier still rules out delivery.
-function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery {
+function walk(input: WriterFacts, operation: Operation, writer: ReturnType<typeof writerBarrier>, rules?: Rules): Delivery {
   const {path} = input
   const steps: RouteStep[] = []
-  const writer = writerBarrier(input, operation)
   const finish = (outcome: Outcome, at: Delivery['at']) =>
     Object.freeze({outcome, at, steps: Object.freeze(steps), ...(writer && {writer: writer.rule})})
-  if (writer?.status === 'disabled') return finish('blocked', 'writer')
+  if (writer && writer.status !== 'unknown') return finish('blocked', 'writer')
   const formatter = input.formatter[operation]
   if (formatter === 'escape' || formatter === 'strip') return finish('blocked', 'formatter')
   // Legacy blockedAt identifies a failed control sequence. It supplies no evidence about ordinary text.
@@ -227,6 +227,12 @@ function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery
 export function tracePath(input: WriterFacts, operation: Operation, rules?: Rules) {
   const alternatives: Operation[] = operation === 'underline.curly' ? ['underline.single', 'text']
     : operation === 'hyperlink' || operation === 'underline.single' ? ['text'] : []
-  const candidates = alternatives.map(op => Object.freeze({operation: op, ...walk(input, op)}))
-  return Object.freeze({operation, ...walk(input, operation, rules), alternatives: Object.freeze(candidates)})
+  const candidates = alternatives.map(op => Object.freeze({operation: op, ...walk(input, op, writerBarrier(input, op))}))
+  return Object.freeze({operation, ...walk(input, operation, writerBarrier(input, operation), rules), alternatives: Object.freeze(candidates)})
+}
+
+// [LAW:domain-language] A saved reply still belongs to the layer that answered the query.
+export function cursorResponder(input: WriterFacts) {
+  const route = walk(input, 'cursor.query', undefined)
+  return route.outcome === 'answered' && typeof route.at === 'number' ? route.at : undefined
 }
