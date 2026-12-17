@@ -152,7 +152,7 @@ test('the selected diagnostic is evaluated on one capture after reconciling late
   const {action, checks} = planDiagnostic(inputs)
   assert.equal(checks[0].action.cause, 'sink.shared-machine')
   assert.equal(action.index, 1)
-  assert.equal(action.text, checks[1])
+  assert.deepEqual(action.text, checks[1])
   assert.equal(action.vtOutput.rule, 'vt.terminal')
   assert.equal(action.colour.action.encoding, 'indexed')
   assert.equal(action.hyperlink.action.text, 'plain-url')

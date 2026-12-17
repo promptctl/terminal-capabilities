@@ -7,9 +7,10 @@ for (const hex of JSON.parse(readFileSync(0, 'utf8'))) {
   const term = new headless.Terminal({cols: 80, rows: 24, allowProposedApi: true})
   try {
     await new Promise(done => term.write(Buffer.from(hex, 'hex'), done))
+    const {viewportY} = term.buffer.active
     const rows = [], labels = []
     for (let i = 0; i < 24; i++) {
-      const line = term.buffer.active.getLine(i)
+      const line = term.buffer.active.getLine(viewportY + i)
       const text = line.translateToString(true)
       if (text) rows.push(text)
       const pos = text.indexOf('[there]END')
@@ -21,7 +22,7 @@ for (const hex of JSON.parse(readFileSync(0, 'utf8'))) {
           id ? term._core._oscLinkService.getLinkData(id).uri : null]
       }))
     }
-    grids.push({rows, labels})
+    grids.push({rows, labels, viewportY})
   } finally {
     term.dispose()
   }

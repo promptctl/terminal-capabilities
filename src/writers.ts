@@ -7,6 +7,12 @@ import {machineReason, textDecision} from './decision.js'
 // [LAW:domain-language] A sink names the final recipient after redirection, independently of descriptor number.
 export type Writer = Target & Readonly<{sink?: string}>
 
+// [LAW:types-are-the-program] A selected text action cannot ask its caller to reroute.
+type Text = ReturnType<typeof textDecision>['advice']
+function writable(advice: Text): advice is Extract<Text, {action: {kind: 'write'}}> {
+  return advice.action.kind === 'write'
+}
+
 function rank(writers: readonly Writer[]) {
   if (!Array.isArray(writers)) throw new TypeError('Expected an array of writers')
   const protectedSinks = new Set<string | undefined>()
@@ -38,9 +44,13 @@ function rank(writers: readonly Writer[]) {
   })
   const checks = Object.freeze(decisions.map(result => result.advice))
   // [LAW:effects-at-boundaries] Only the caller holds descriptors and private sink identities.
-  const index = checks.findIndex(check => check.action.kind === 'write')
-  const action = index < 0 ? Object.freeze({kind: 'decline'} as const) : Object.freeze({kind: 'write', index} as const)
-  return {action, checks, candidates, decisions}
+  for (const [index, text] of decisions.entries()) {
+    if (writable(text.advice)) {
+      const action = Object.freeze({kind: 'write', index} as const)
+      return {checks, action, winner: {complete: candidates[index]!.complete, text, advice: text.advice}}
+    }
+  }
+  return {checks, action: Object.freeze({kind: 'decline'} as const)}
 }
 
 export function selectWriter(writers: readonly Writer[]) {
@@ -50,11 +60,11 @@ export function selectWriter(writers: readonly Writer[]) {
 
 // [LAW:composability] Use the winning text decision and the same captured writer for both decorations.
 export function planDiagnostic(writers: readonly Writer[], rules = catalogue()) {
-  const {action, checks, candidates, decisions} = rank(writers)
-  if (action.kind === 'decline') return Object.freeze({action, checks})
-  const input = candidates[action.index]!.complete()
-  const text = decisions[action.index]!
-  return Object.freeze({checks, action: Object.freeze({...action, text: text.advice,
+  const {action, checks, winner} = rank(writers)
+  if (!winner) return Object.freeze({action, checks})
+  const input = winner.complete()
+  const {text, advice} = winner
+  return Object.freeze({checks, action: Object.freeze({...action, text: advice,
     vtOutput: input.vtOutput, colour: colourDecision(input, text).advice,
     hyperlink: linkDecision(input, rules, text).advice})})
 }

@@ -183,7 +183,7 @@ const writers: Writer[] = [{role: 'machine', output: {kind: 'pipe'}, sink: 'repo
   {output: {kind: 'pipe'}, sink: 'report'}, {output: {kind: 'tty'}, sink: 'tty'}]
 const profile = planDiagnostic(writers).action
 if (profile.kind !== 'write' || profile.index !== 2 || profile.hyperlink.action.text !== 'plain-url' ||
-    profile.colour.action.kind !== 'fallback' || profile.text.action.kind !== 'write') throw Error('Diagnostic')
+    profile.colour.action.kind !== 'fallback' || (profile.text.action.kind satisfies 'write') !== 'write') throw Error('Diagnostic')
 const destination = selectWriter(writers)
 if (destination.action.kind !== 'write' || destination.action.index !== 2 ||
     destination.checks[1]?.action.kind !== 'reroute') throw Error('Aliased diagnostic')

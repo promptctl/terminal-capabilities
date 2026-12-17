@@ -1,4 +1,4 @@
-"""M20.3. Cross producer TTY, CI, real pager and formatter independently."""
+"""M20.3b. Cross producer TTY, CI, real pager and formatter independently."""
 from contextlib import ExitStack
 from datetime import datetime, timezone
 import itertools
@@ -62,7 +62,7 @@ def collect(node, version, archive, package):
     cli = executable('npm')
     npm = cli.parent.parent
     tools = {key: digest(npm/key) for key in ('lib/utils/display.js', 'lib/utils/format.js', 'node_modules/proc-log/lib/index.js')}
-    record = dict(question='Q20.1', method='M20.3', utc=datetime.now(timezone.utc).isoformat(), package=package,
+    record = dict(question='Q20.1', method='M20.3b', utc=datetime.now(timezone.utc).isoformat(), package=package,
                   sha256=archive, node=version, system=platform.platform(), python=platform.python_version(),
                   npm=json.loads((npm/'package.json').read_bytes())['version'], tools=tools, recorder=digest(HERE),
                   caller=digest(Path('logger.mjs')), helper=digest(ROOT/'npm_field.py'), observer=digest(GRID),
@@ -75,6 +75,7 @@ def collect(node, version, archive, package):
     rows.append(trial(node, cli, ok=True))
     frames = [r['pager']['output'] if r['pager'] else
               r['sinks'].get('human', r['sinks'].get('spare', {})).get('utf8', '').encode().hex() for r in rows]
+    frames.append((b'[there]END' + b'\r\n'*24).hex())
     grids = subprocess.run([node, GRID], input=json.dumps(frames).encode(), stdout=subprocess.PIPE,
                            check=True, timeout=10)
     record.update(rows=rows, grids=json.loads(grids.stdout), removed=all(r['cleaned'] for r in rows),
