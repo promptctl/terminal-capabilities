@@ -486,3 +486,7 @@ All three reports retained the original advice and rejected an unrelated claim, 
 ## F89
 
 [The installed colour comparison](implementation/D3.1.md) moved a matching extended Tc description from indexed to RGB while the count-only peer stayed indexed. The two raw PTYs exchanged their encoding choices when only the supplied host readings swapped. Node's effective depth followed force flags. Only preference-free readings contributed to the inferred depth. [E91b](evidence/E91b.json) retained the changed-recipient and malformed-channel controls omitted in [E91](evidence/E91.json). The [release repeat](evidence/E91e.json) agreed on all 36 decisions. A different intact SGR challenges the result. A missing frame or reset invalidates the comparison.
+
+## F90
+
+[The installed diagnostic](implementation/D3.2.md) distinguished preserving less 668 from its quoted-control configuration. With the launch facts the CLI removed pager, formatter and cube selection branches. Its two RGB foregrounds survived the first path. Stripping and quoting called for plain text. Only the cube path chose indexed, producing 67 twice. The shared machine pipe got JSON alone even under force. [E92](evidence/E92.json) failed at collection. [E92b](evidence/E92b.json) exposed a changed terminal state on return. [E92c](evidence/E92c.json) checks the pending count, terminal restoration, bytes and stored cells independently. The replay distinguishes a changed swatch from a broken control. No physical display or general less configuration is inferred.
