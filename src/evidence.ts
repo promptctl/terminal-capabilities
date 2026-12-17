@@ -200,7 +200,7 @@ function presentation(target: Target, input: WriterFacts, source: Target['env'])
   if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
   if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
   return Object.freeze({...input, env, depth, activation, links, build: build && copyBuild(build),
-    colour: preferences(env, colour, colour ? undefined : target.resolveColour),
+    colour: preferences(env, colour, supplied => target.resolveColour?.(supplied)),
     terminfo: terminfo && describeTerminfo(terminfo)})
 }
 export type Capture = ReturnType<typeof capture>

@@ -22,8 +22,9 @@ try {
   const url = 'https://example.org/help'
   const diagnosis = missing.length ? 'missing ' + missing.join(', ') : 'ok'
   const handles = [1, 2, ...(spare ? [spare] : [])]
-  const outputs = handles.map(fd => inspectEndpoint({platform: 'posix', direction: 'output',
-    handle: String(fd), transport: isatty(fd) ? 'pty' : 'pipe', isTTY: isatty(fd)}).output)
+  const tty = handles.map(isatty)
+  const outputs = handles.map((fd, i) => inspectEndpoint({platform: 'posix', direction: 'output',
+    handle: String(fd), transport: tty[i] ? 'pty' : 'pipe', isTTY: tty[i]}).output)
   const writers = outputs.map((output, i) => ({
     output, env: process.env, links: 'always', role: i ? 'human' : 'machine',
     sink: i === 0 || i === 1 && alias ? 'report' : 'human-' + i,
@@ -45,7 +46,7 @@ try {
       ? '\x1b]8;;' + url + '\x1b\\' + label + '\x1b]8;;\x1b\\' : label
     send[action.index](diagnosis + ' [' + span + ']END ' + url)
   }
-  writeFileSync(result, JSON.stringify({ns, tty: handles.map(isatty), ci: process.env.CI === '1',
+  writeFileSync(result, JSON.stringify({ns, tty, ci: process.env.CI === '1',
     decision: {kind: action.kind, index: action.index, vt: action.vtOutput, colour: action.colour?.action,
       link: action.hyperlink?.action}}))
   process.exitCode = missing.length ? 1 : 0
