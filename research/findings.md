@@ -482,3 +482,7 @@ All three reports retained the original advice and rejected an unrelated claim, 
 ## F88
 
 [The rule replay](implementation/D2.3.md) recovered 28 exact claims from the registered comparisons. Four substitutions with matching method labels failed. A changed destination with intact controls challenged delivery. A broken adjacent control invalidated the comparison. Withdrawing only the newer Alacritty parser or the sole tmux wrapper left a plain URL. Withdrawing one native rule preserved wrapping and an adjacent native case. All three trials kept the earlier interpretation inspectable in [E89](evidence/E89.json). [E90](evidence/E90.json) records the bindings and separate interventions.
+
+## F89
+
+[The installed colour comparison](implementation/D3.1.md) moved a matching extended Tc description from indexed to RGB while the count-only peer stayed indexed. The two raw PTYs exchanged their encoding choices when only the supplied host readings swapped. Node's effective depth followed force flags. Only preference-free readings contributed to the inferred depth. [E91b](evidence/E91b.json) retained the changed-recipient and malformed-channel controls omitted in [E91](evidence/E91.json). A different intact SGR challenges the result. A missing frame or reset invalidates the comparison.
