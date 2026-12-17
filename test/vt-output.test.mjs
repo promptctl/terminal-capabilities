@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {capture, check, createSession, inspectEndpoint, planAudience, snapshot, tracePath} from 'terminal-capabilities'
+import {capture, check, createSession, inspectEndpoint, planAttention, planAudience, snapshot, tracePath} from 'terminal-capabilities'
 import {fixture} from './probe-host.mjs'
 
 const facts = {platform: 'windows', direction: 'output', handle: 'private-device',
@@ -63,4 +63,41 @@ test('no envelope or queued query bypasses a writer refusal', async () => {
   assert.deepEqual(host.writes, [])
   session.close()
   host.clean()
+})
+
+test('machine data stays query-free and a writer replacement cannot clear a possible late reply', async () => {
+  const host = fixture(false)
+  const session = createSession(windows(7), host.coordinator)
+  const sent = session.probe({kind: 'cursor'})
+  session.attach(windows(3))
+  assert.equal((await sent).outcome.possibleLateReply, true)
+  const skipped = await session.probe({kind: 'cursor'})
+  assert.equal(skipped.outcome.possibleLateReply, true)
+  for (const isolation of [{role: 'machine'}, {overlap: 'machine'}]) {
+    const target = {...windows(7), ...isolation}
+    session.attach(target)
+    assert.equal((await session.probe({kind: 'attributes'})).outcome.kind, 'skipped')
+    assert.equal(planAudience({operation: 'cursor.query', payload: Uint8Array.of(27), reply: 'required'},
+      [{input: capture(target), endpoint: 'supported', channel: 'paired'}], true).action, 'decline')
+  }
+  assert.equal(host.writes.length, 1)
+  session.close()
+  host.clean()
+})
+
+test('unknown processing leaves barriers visible and incoming events independent', () => {
+  const failed = capture({...windows(0, {mode: {status: 'failed', error: 6}}), formatter: {colour: 'strip'}})
+  assert.equal(tracePath(failed, 'colour').outcome, 'blocked')
+  assert.equal(capture({output: {...windows(7).output, isTTY: true}}).vtOutput.action, 'controls')
+  for (const flags of [1, 3, 4, 5]) {
+    const scope = {target: 'console', recipient: 'user', generation: 1}
+    const common = {operation: 'notice.bell', scope, source: 'host', when: 'before'}
+    const input = capture({...windows(flags), scope, observations: [{...common, kind: 'permission', value: 'allow'},
+      {...common, kind: 'support', value: true}]})
+    assert.equal(planAttention(input, {protocol: 'bell', recipients: 1}).action.kind, flags === 4 ? 'skip' : 'use')
+    for (const op of ['mouse.press', 'mouse.encoding.sgr', 'focus.event', 'notice.action']) {
+      assert.equal(tracePath(input, op).outcome, 'delivered')
+    }
+    assert.equal(tracePath(input, 'mouse.mode.1000.enable').outcome, flags === 5 ? 'delivered' : 'blocked')
+  }
 })

@@ -2,7 +2,7 @@ import {tmuxGate} from './tmux.js'
 import {linkPolicy} from './links.js'
 import {catalogue} from './catalogue.js'
 import type {Capture, Operation, Support} from './evidence.js'
-import {textDecision} from './decision.js'
+import {machineReason, textDecision} from './decision.js'
 import {carriesText} from './operations.js'
 import {tracePath, type Forwarder} from './routes.js'
 
@@ -100,10 +100,9 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
     const direct = native.outcome === 'delivered' && native.steps.every(s => s.kind === 'native')
     const paired = channel === 'paired'
     const text = decision?.advice.action
-    const reason = text?.kind === 'reroute' ? text.cause : native.at === 'writer' ? input.vtOutput!.rule
-      : endpoint !== 'supported' ? 'endpoint.' + endpoint
-      : link?.restriction ?? (query && !paired ? 'return.unpaired'
-      : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable')
+    const refusal = machineReason(input)?.rule ?? native.writer ?? link?.restriction
+    const reason = text?.kind === 'reroute' ? text.cause : refusal ?? (endpoint !== 'supported' ? 'endpoint.' + endpoint
+      : query && !paired ? 'return.unpaired' : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable')
     return Object.freeze({index, text, generation: input.scope?.generation, native, opaque, direct, paired, reason})
   })
   const audience = Object.freeze(routes)

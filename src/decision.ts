@@ -24,7 +24,7 @@ export function context(input: WriterFacts, operation: Operation, sample?: strin
   if (transform !== 'preserve') blocks.push(reason('formatter.' + transform))
   // [LAW:single-enforcer] Only uncertainty can be crossed by an operation's explicit force policy.
   const delivery = tracePath(input, operation, rules)
-  if (delivery.at === 'writer') blocks.push(reason(input.vtOutput!.rule))
+  if (delivery.writer) blocks.push(reason(delivery.writer))
   const pathBlock = typeof delivery.at === 'number' && delivery.outcome !== 'delivered' && delivery.outcome !== 'unknown'
     ? reason('path.' + delivery.outcome) : undefined
   if (pathBlock) blocks.push(pathBlock)

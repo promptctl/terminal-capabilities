@@ -152,6 +152,6 @@ export function captureOutput(value: Output) {
   if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output, vtOutput: undefined}
   const host = inspectEndpoint(endpoint)
   if (host.direction !== 'output' || kind !== undefined && kind !== host.output.kind ||
-      isTTY !== undefined && isTTY !== host.output.isTTY) throw new TypeError('Contradictory output endpoint')
+      isTTY !== undefined && host.output.isTTY !== undefined && isTTY !== host.output.isTTY) throw new TypeError('Contradictory output endpoint')
   return {output: host.output, vtOutput: processing(host)}
 }

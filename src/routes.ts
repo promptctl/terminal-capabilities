@@ -167,24 +167,28 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
   return {at, kind: 'unknown', source: 'unknown'}
 }
 
-function needsVT(operation: Operation) {
-  return operation !== 'text' && !operation.startsWith('text.') && operation !== 'glyph' &&
-    !operation.startsWith('input.') && !operation.endsWith('.event') && operation !== 'notice.bell'
+// [LAW:domain-language] Input events and printable bytes do not require an output VT parser.
+// A Windows bell needs processed output alone. Its OSC counterparts need both bits.
+function writerBarrier(input: WriterFacts, operation: Operation) {
+  const writer = input.vtOutput
+  if (writer?.action !== 'literal') return
+  if (operation === 'text' || operation.startsWith('text.') || operation === 'glyph' ||
+      operation.startsWith('input.') || operation.endsWith('.event') || operation === 'notice.action' ||
+      operation.startsWith('mouse.') && !operation.startsWith('mouse.mode.')) return
+  if (operation === 'notice.bell' && writer.rule === 'vt.disabled') return
+  return writer
 }
 
 type Outcome = 'delivered' | 'unknown' | 'blocked' | 'transformed' | 'answered' | 'consumed'
-type Delivery = Readonly<{outcome: Outcome; at: number | 'formatter' | 'writer'; steps: readonly RouteStep[]}>
+type Delivery = Readonly<{writer?: string; outcome: Outcome; at: number | 'formatter' | 'writer'; steps: readonly RouteStep[]}>
 // [LAW:single-enforcer] An unknown span prevents attribution. A later known barrier still rules out delivery.
 function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery {
   const {path} = input
   const steps: RouteStep[] = []
+  const writer = writerBarrier(input, operation)
   const finish = (outcome: Outcome, at: Delivery['at']) =>
-    Object.freeze({outcome, at, steps: Object.freeze(steps)})
-  // [LAW:single-enforcer] Printable bytes and received events are independent of the VT output parser.
-  const writer = input.vtOutput
-  if (writer?.action === 'literal' && needsVT(operation)) {
-    return finish(writer.status === 'unknown' ? 'unknown' : 'blocked', 'writer')
-  }
+    Object.freeze({outcome, at, steps: Object.freeze(steps), ...(writer && {writer: writer.rule})})
+  if (writer?.status === 'disabled') return finish('blocked', 'writer')
   const formatter = input.formatter[operation]
   if (formatter === 'escape' || formatter === 'strip') return finish('blocked', 'formatter')
   // Legacy blockedAt identifies a failed control sequence. It supplies no evidence about ordinary text.
@@ -193,7 +197,7 @@ function walk(input: WriterFacts, operation: Operation, rules?: Rules): Delivery
   }
   const hops = typeof path === 'object' ? path.hops : []
   const end = typeof path === 'object' ? path.end : path === 'direct' ? 'display' : 'unknown'
-  let gap: number | 'formatter' | undefined = formatter === 'unknown' ? 'formatter' : undefined
+  let gap: Delivery['at'] | undefined = writer ? 'writer' : formatter === 'unknown' ? 'formatter' : undefined
   for (const [at, hop] of hops.entries()) {
     const next = step(hop, at, operation, hops.length === 1 && end === 'display', rules)
     steps.push(Object.freeze(next))

@@ -4,6 +4,7 @@ import {snapshot, withIdentity, releaseInput, type Snapshot} from './snapshot.js
 import {statuses, copyCapability, copyWindow, replyKey, type Reply, type Query} from './replies.js'
 import {copySizes, type GeometrySample} from './geometry.js'
 import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
+import {machineReason} from './decision.js'
 import {tracePath} from './routes.js'
 
 type InputOwner = ReturnType<typeof createCoordinator>
@@ -161,9 +162,13 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
 
   async function probe(query: Query, options?: ProbeOptions & {readonly responder?: number}) {
     const writer = base.input.vtOutput
-    if (status !== 'attached' || !owner || writer?.action === 'literal') {
-      const outcome: ProbeResult = Object.freeze({kind: 'skipped', key: replyKey(query),
-        reason: status !== 'attached' ? status : !owner ? 'no-owner' : writer!.rule, possibleLateReply: false})
+    // [LAW:no-ambient-temporal-coupling] A new writer cannot discharge an earlier reader's unanswered query.
+    const refusal = status !== 'attached' ? status : machineReason(base.input)?.rule ??
+      (writer?.action === 'literal' ? writer.rule : undefined)
+    if (refusal || !owner) {
+      const key = replyKey(query)
+      const outcome: ProbeResult = Object.freeze({kind: 'skipped', key, reason: refusal ?? 'no-owner',
+        possibleLateReply: owner?.unresolved().includes(key) ?? false})
       return Object.freeze({outcome, applied: false, snapshot: view()})
     }
     // [LAW:no-ambient-temporal-coupling] Retirement can happen after acceptance but before this continuation.
