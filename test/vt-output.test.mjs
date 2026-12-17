@@ -95,6 +95,8 @@ test('unknown processing leaves barriers visible and incoming events independent
     const input = capture({...windows(flags), scope, observations: [{...common, kind: 'permission', value: 'allow'},
       {...common, kind: 'support', value: true}]})
     assert.equal(planAttention(input, {protocol: 'bell', recipients: 1}).action.kind, flags === 4 ? 'skip' : 'use')
+    const replay = capture({scope, observations: input.observations, ...windows(flags, {destination: 'replay'})})
+    assert.equal(planAttention(replay, {protocol: 'bell', recipients: 1}).action.kind, 'skip')
     for (const op of ['mouse.press', 'mouse.encoding.sgr', 'focus.event', 'notice.action']) {
       assert.equal(tracePath(input, op).outcome, 'delivered')
     }
@@ -142,5 +144,17 @@ test('a replay sink has no interactive return path even with an enabled console 
     assert.equal(tracePath(capture(view), 'cursor.query').outcome, 'blocked')
     assert.equal(snapshot(view).check('colour').action.text, 'plain')
     assert.equal(snapshot({...view, env}).check('colour').action.encoding, 'rgb')
+  }
+})
+
+test('redirected descriptors resolve the same way before and after endpoint inspection', () => {
+  for (const kind of ['pipe', 'file']) {
+    for (const destination of [undefined, 'replay']) {
+      const endpoint = {...facts, mode: {status: 'failed', error: 6}, destination}
+      const supplied = snapshot({output: {kind, endpoint}, env})
+      const inspected = snapshot({...inspectEndpoint({...endpoint, transport: kind}), env})
+      assert.equal(supplied.vtOutput.rule, destination ? 'vt.replay' : 'vt.redirected')
+      assert.deepEqual(supplied.check('colour').action, inspected.check('colour').action)
+    }
   }
 })

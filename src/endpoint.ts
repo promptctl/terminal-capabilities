@@ -134,15 +134,14 @@ function replay() {
   return {status: 'replay', action: 'controls', rule: 'vt.replay'} as const
 }
 
-function processing(host: Extract<Inspection, {direction: 'output'}>, pager: boolean) {
-  const outputOnly = host.destination === 'replay' || pager && host.output.kind !== 'file'
+function processing(host: Extract<Inspection, {direction: 'output'}>, output: Output, outputOnly: boolean) {
   if (host.platform !== 'windows') {
     return outputOnly ? Object.freeze({platform: host.platform, transport: host.transport, ...replay()}) : undefined
   }
   const {mode, transport, processedOutput, vt} = host
   const evidence = {platform: host.platform, transport, mode, processedOutput, vt}
   // [LAW:single-enforcer] F29. A failed lookup cannot tell a verified pipe from a ConPTY bridge.
-  const result = host.output.kind === 'pipe' || host.output.kind === 'file'
+  const result = output.kind === 'pipe' || output.kind === 'file'
     ? outputOnly ? replay() : literal('vt.redirected', 'disabled')
     : mode?.status !== 'read' ? literal('vt.unmeasured', 'unknown')
     : !processedOutput ? literal('vt.unprocessed', 'disabled')
@@ -159,10 +158,12 @@ export function captureOutput(value: Output, pager: boolean) {
   const {endpoint, kind, isTTY} = value
   if (kind !== undefined && !endpoints.includes(kind)) throw new TypeError('Invalid endpoint kind')
   if (isTTY !== undefined && typeof isTTY !== 'boolean') throw new TypeError('Invalid TTY hint')
-  if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output, vtOutput: undefined}
+  if (endpoint === undefined) return {output: Object.freeze({kind, isTTY}) as Output, outputOnly: false, vtOutput: undefined}
   const host = inspectEndpoint(endpoint)
   if (host.direction !== 'output' || kind !== undefined && host.output.kind !== undefined && kind !== host.output.kind ||
       isTTY !== undefined && host.output.isTTY !== undefined && isTTY !== host.output.isTTY) throw new TypeError('Contradictory output endpoint')
-  return {output: Object.freeze({...host.output, kind: host.output.kind ?? kind, isTTY: host.output.isTTY ?? isTTY}),
-    vtOutput: processing(host, pager)}
+  // [LAW:one-source-of-truth] Resolve the descriptor once. Replay stays output-only even if VT is disabled.
+  const output = Object.freeze({...host.output, kind: host.output.kind ?? kind, isTTY: host.output.isTTY ?? isTTY})
+  const outputOnly = host.destination === 'replay' || pager && output.kind !== 'file'
+  return {output, outputOnly, vtOutput: processing(host, output, outputOnly)}
 }

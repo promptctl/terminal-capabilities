@@ -5,7 +5,7 @@ import {assess, reason, type Capture, type WriterFacts, type Operation, type Rea
 // [LAW:one-source-of-truth] A declared writer kind is more specific than its TTY hint.
 export function display(input: Capture) {
   // [LAW:single-enforcer] An output-only recording can carry SGR without being an interactive display.
-  if (input.vtOutput?.status === 'replay') return false
+  if (input.outputOnly) return false
   const {kind, isTTY} = input.output
   return kind === 'browser' || kind === 'tty' || (!kind && isTTY === true)
 }
