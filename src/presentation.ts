@@ -86,8 +86,11 @@ export function colourDecision(input: Capture, text: ReturnType<typeof textDecis
   // [LAW:single-enforcer] A measured encoding outranks a bit-depth estimate. A request sets an upper bound.
   const limit = input.depth ?? depth.reported
   const ceiling = limit && limit !== 'none' && limit !== 'unknown' ? depths.indexOf(limit) : 0
-  const preferred = explicit ? depths[Math.max(first, ceiling)] : encodings.find(e => !e.blocked && e.support === 'supported')?.depth ??
-    (inferred === 'unknown' ? 'basic' : inferred)
+  // A measurement of one disabled encoding supplies no evidence for another.
+  const estimate = inferred === 'unknown' && (!confirmed || facts.support === 'supported' || requested === 'minimum')
+    ? 'basic' : inferred
+  const preferred = explicit ? depths[Math.max(first, ceiling)] :
+    encodings.find(e => !e.blocked && e.support === 'supported')?.depth ?? estimate
   const eligible = (e: typeof encodings[number], index: number) =>
     !unavailable && index >= first && !e.blocked &&
     (e.support === 'supported' || inferred !== 'none' && e.depth === preferred)

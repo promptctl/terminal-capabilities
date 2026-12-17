@@ -5,14 +5,16 @@ from colour_records import ROOT
 from depth_read import read
 
 
-def sample(name='E91d'):
+def sample(name='E91e'):
     return json.loads((ROOT/'evidence'/f'{name}.json').read_bytes())
 
 
 class DepthComparison(unittest.TestCase):
     def test_before_and_after_review(self):
-        for name, count in [('E91', 32), ('E91b', 36), ('E91c', 36), ('E91d', 36)]:
-            results = read(sample(name), name == 'E91', name == 'E91b', name == 'E91c')
+        for name, comparison in [('E91', 'pilot'), ('E91b', 'expanded'), ('E91c', 'interim'),
+                                 ('E91d', 'blocked'), ('E91e', 'release')]:
+            count = 32 if comparison == 'pilot' else 36
+            results = read(sample(name), comparison)
             self.assertEqual(len(results), count+1)
             self.assertTrue(all(results.values()), results)
 

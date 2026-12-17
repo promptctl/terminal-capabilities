@@ -41,9 +41,13 @@ def treatments(pilot):
         yield name, high, low
 
 
-def read(data, pilot=False, reviewed=False, interim=False):
+def read(data, comparison='release'):
+    pilot = comparison == 'pilot'
+    heading = {'pilot': 'First comparison', 'expanded': 'Expanded comparison',
+               'interim': 'Policy comparison', 'blocked': 'Blocked encoding comparison',
+               'release': 'Package checks'}[comparison]
     receipt(data, ('Q04.1', 'M04.4'), 'D3.1.md', 'depth', '0.22.0',
-            'First comparison' if pilot else 'Expanded comparison' if reviewed else 'Policy comparison' if interim else 'Package checks',
+            heading,
             PILOT if pilot else None)
     require(data['baseline'] == '1a58b87fd8eb45a643647242403869d6895a10bad0b99969af927d8559b8d9f7', 'baseline')
     require(data['source'] == 'pctlcolour|controlled colour comparison,\n\tcolors#256,\n\tTc,\n' and
@@ -102,7 +106,7 @@ def read(data, pilot=False, reviewed=False, interim=False):
 
 if __name__ == '__main__':
     path = Path(sys.argv[1])
-    results = read(json.loads(path.read_bytes()), '--pilot' in sys.argv[2:], '--expanded' in sys.argv[2:], '--interim' in sys.argv[2:])
+    results = read(json.loads(path.read_bytes()), sys.argv[2].removeprefix('--') if len(sys.argv) > 2 else 'release')
     failed = [key for key, passed in results.items() if not passed]
     if failed:
         raise SystemExit('Contrary: '+', '.join(failed))

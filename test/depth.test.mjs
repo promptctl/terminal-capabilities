@@ -123,6 +123,7 @@ test('a disabled measurement cannot displace an independent usable depth', () =>
     assert.equal(result.action.encoding, 'indexed')
     assert.equal(result.depth.disagreement, value)
   }
+  assert.equal(check('colour', {...writer, observations: [policy, rgb]}).action.text, 'plain')
   for (const inputs of [{depth: 'basic', observations: [rgb]}, {observations: [bits(24), {...rgb, value: false}]}]) {
     const report = check('colour', {...writer, ...inputs})
     assert.deepEqual(report.reasons.find(r => r.rule === 'depth.disagreement').evidence,
