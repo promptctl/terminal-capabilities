@@ -67,6 +67,7 @@ jobs:
               xprop -root _NET_SUPPORTING_WM_CHECK | grep -q "window id" && break
               sleep .1
             done
+            xprop -root _NET_SUPPORTING_WM_CHECK | grep -q "window id"
             /usr/bin/python3 -IB research/implementation/foreground.py "$RUNNER_TEMP/ubuntu.json"
           '
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

@@ -93,6 +93,7 @@ INDEX = {
     "F91": (["Q13.1"], ["E93", "E93b", "E93c", "E93d", "E93e", "E93f"], "Writer · choose VT controls from the selected Windows output"),
     "F92": (["Q13.1"], ["E94","E94b","E94c"], "Writer · separate the descriptor from the widget and callback"),
     "F93": (["Q20.1"], ["E95","E95b","E95c", "E95d"], "Diagnostic · select the actual writer before composing logger effects"),
+    "F94": (["Q13.1"], ["E96","E97b","E98","E99","E99b"], "Writer · foreground VT before and after resize"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}

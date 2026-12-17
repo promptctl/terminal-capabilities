@@ -5,7 +5,8 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from colour_records import HERE, ROOT, digest, receipt, require, same_json
-from windows_read import read as windows, sample
+from windows_read import observe, sample, surface
+from foundations.surface import PROFILE
 
 HOSTS = ('windows-terminal-native', 'windows-terminal-wsl', 'kitty-mac', 'kitty-ubuntu')
 EARLY = '1db2b23c1e61a04112801d110ab85addcfa40617958b849d478b6e58021c1c10'
@@ -15,8 +16,25 @@ def load(key):
     return json.loads((ROOT/'evidence'/f'{key}.json').read_bytes())
 
 
+# [LAW:parse-dont-validate] Equal empty mode records cannot establish restoration.
+def session(child, native=False):
+    require(child.get('restored') is True and 'failure' not in child, 'failed restoration')
+    fields = {'input', 'output', 'error'} if native else {'iflag', 'oflag', 'cflag', 'lflag', 'vmin', 'vtime'}
+    for stage in ('before', 'active', 'after'):
+        modes = child[stage]
+        require(set(modes) == fields and all(type(v) is int and v >= 0 for v in modes.values()), 'incomplete modes')
+    require(child['before'] == child['after'] and child['before'] != child['active'],
+            'failed restoration')
+    require(same_json(child['tty'], [True]*3) and len(child['samples']) == 2, 'child')
+    for visit in child['samples']:
+        require(visit['probes']['unknown']['response'] == '', 'unobserved silence')
+        attributes = bytes.fromhex(visit['probes']['attributes']['response'])
+        require(attributes.startswith(b'\x1b[?') and attributes.endswith(b'c'), 'missing attributes')
+
+
 def kitty(data, mac):
     child = data['child']
+    session(child)
     expected = ('kitty-mac', 'Darwin', '26C60', '0.51.1') if mac else (
         'kitty-ubuntu', 'Linux', 'kitty\t0.32.2-1ubuntu0.4', '0.32.2')
     require((data['question'], data['method']) == ('Q13.1', 'M13.11b' if mac else 'M13.11') and
@@ -25,19 +43,21 @@ def kitty(data, mac):
             data['harness'] == digest(ROOT/'foundations/surface.py') and
             data['host'] == digest(HERE/'windows/host.py') and child['sha256'] == digest(HERE/'windows/child.py'),
             'wrong collector or build')
-    require('allow_remote_control=socket-only' in data['profile'] and data['closed'] is True and
+    require(data['commit'] == ('d455a7d31966458a0ea89a4b7343a31d3622fba1' if mac else
+                               '8bf5ff3598332884024ba13ebe383060217b753c'), 'collector revision')
+    require(data['profile'] == [x for x in PROFILE if mac or not x.startswith('macos_')], 'profile')
+    require(data['closed'] is True and
             data['removed'] is True and data['stage'] == 'completed' and same_json(data['exit'], 0) and
-            not data.get('forced') and 'failure' not in data and 'failure' not in child and
-            child['restored'] is True and child['before'] == child['after'] and child['before'] != child['active'],
-            'failed restoration')
-    require(child['foreground'] is True and same_json(child['tty'], [True]*3) and data['sent'] == child['key'] == '78'
-            and len(child['samples']) == 2 and data['elapsed_ns'] > 0, 'wrong session')
-    if mac:
+            not data.get('forced') and 'failure' not in data, 'terminal exit')
+    require(child['foreground'] is True and data['sent'] == child['key'] == '78'
+            and type(data['elapsed_ns']) is int and data['elapsed_ns'] > 0, 'wrong session')
+    if data['method'] == 'M13.11b':
         require(child['completed'] is True and same_json(child['pending'], 0), 'pending input')
-    else:
+    if not mac:
         require(child['wsl'] is False and 'Ubuntu 24.04' in data['system'] and
                 data['run'] == '50052031046', 'Ubuntu pairing')
     blank = data['blank']
+    surface(blank)
     require(blank['focused'] is True and blank['patches'] == [] and blank['size'] == data['first']['size']
             and blank['grid'] == data['first']['grid'], 'blank')
     views = []
@@ -54,19 +74,25 @@ def foreground(win, mac, ubuntu):
     require(win['method'] == 'M13.8b' and win['run'] == '50051774008' and
             win['digests'] == load('E48b')['digests'] and win['commit'] == '3bd15c816f2e90aaa876f27c9df20745bfb2902a',
             'Windows pairing')
-    measured = windows(win)
+    require(win['cleanup']['removed'] is True and win['cleanup']['unregistered'] is True, 'Windows cleanup')
     observations = {}
+    images = dict(zip(HOSTS[2:], (mac, ubuntu)))
     builds = []
     for key in HOSTS[:2]:
-        item = measured[key]
-        require('incomplete' not in item and item['resized'] and item['key_received'], 'Windows launch or cleanup')
         row, = [r for r in win['cases'] if r['case'] == key]
+        item = observe(row, win)
+        require('incomplete' not in item and item['resized'] and item['key_received'], 'Windows launch or cleanup')
+        if key == HOSTS[0]:
+            require(same_json(item['modes']['output'], 7), 'native mask')
+        session(row['child'], key == HOSTS[0])
+        images[key] = row['host']
+        surface(row['host']['blank'])
         builds.append(row['host']['window']['version'])
         require(row['child']['sha256'] == win['digests']['child.py'] and row['host']['blank']['patches'] == []
                 and row['host']['blank']['focused'] is True and row['host']['blank']['size'] == item['samples'][0]['window'],
                 'Windows blank or child')
         observations[key] = item['samples']
-    require(builds == ['1.25.2611.9001']*2 and same_json(measured[HOSTS[0]]['modes']['output'], 7), 'paired builds and mask')
+    require(builds == ['1.25.2611.9001']*2, 'paired builds')
     observations[HOSTS[2]] = kitty(mac, True)
     observations[HOSTS[3]] = kitty(ubuntu, False)
     # [LAW:verifiable-goals] A complete, stable draw with missing or misplaced pixels challenges the prediction.
@@ -75,8 +101,16 @@ def foreground(win, mac, ubuntu):
         require(views[0]['grid'] != views[1]['grid'] and views[0]['window'] != views[1]['window'], 'no resize')
         for phase, visit in enumerate(views):
             require(visit['controlled'] and visit['writer'] == visit['grid'] == visit['report'], 'unpaired output')
-            results[f'{key}/{phase}'] = visit['pixels'] == visit['grid']
+            image = images[key][('first', 'second')[phase]]
+            results[f'{key}/{phase}'] = visit['pixels'] == visit['grid'] and margins(image)
     return results
+
+
+def margins(image):
+    # [LAW:verifiable-goals] The six-by-two markers leave at least one full cell on each side.
+    width, height = image['size']
+    return all(min(x, width-right) >= (right-x)/6 and min(y, height-bottom) >= (bottom-y)/2
+               for x, y, right, bottom in image['patches'])
 
 
 def prediction(key, arm):
@@ -128,24 +162,28 @@ def replay(data, pilot=False):
     children = {row['case']: row['child'] for row in win['cases'] if row['app'] == 'windows-terminal'}
     children.update({d['child']['case']: d['child'] for d in [mac, ubuntu]})
     stream = bytes.fromhex(data['received'])
-    require(len(data['decisions']) == len(data['grids']) == 24, 'partial trial')
-    i = offset = 0
-    for key in HOSTS:
-        for phase, visit in enumerate(children[key]['samples']):
-            for arm in ('measured', 'changed', 'withheld'):
-                label = f'{key}/{phase}/{arm}'
-                decision = data['decisions'][i]
-                facts, vt, colour = prediction(key, arm)
-                require(decision['name'] == label and same_json(decision['facts'], facts) and
-                        decision['ns'] > 0 and decision['length'] > 0, 'wrong treatment')
-                end = offset+decision['length']
-                writer = visit['writer']
-                expected = bytes.fromhex(writer['bytes']) if arm == 'measured' else b'READY'
-                results[label] = (same_json(decision['decision'], vt) and same_json(decision.get('colour'), colour if pilot else None)
-                                  and stream[offset:end] == expected and
-                                  same_json(data['grids'][i], marker(writer['grid'], arm == 'measured')))
-                offset = end
-                i += 1
+    treatments = ((key, phase, visit['writer'], arm) for key in HOSTS
+                  for phase, visit in enumerate(children[key]['samples'])
+                  for arm in ('measured', 'changed', 'withheld'))
+    offset = 0
+    for (key, phase, writer, arm), decision, grid in zip(treatments, data['decisions'], data['grids'], strict=True):
+        label = f'{key}/{phase}/{arm}'
+        facts, vt, colour = prediction(key, arm)
+        require(decision['name'] == label and same_json(decision['facts'], facts) and
+                type(decision['ns']) is int and decision['ns'] > 0, 'wrong treatment')
+        require(type(decision['length']) is int and 0 < decision['length'] <= len(stream)-offset, 'partial frame')
+        end = offset+decision['length']
+        expected = bytes.fromhex(writer['bytes']) if arm == 'measured' else b'READY'
+        # [LAW:verifiable-goals] A complete wrong alternative is contrary evidence. A split frame is invalid.
+        require(stream[offset:end] in (b'READY', bytes.fromhex(writer['bytes'])),
+                'partial frame')
+        observed = decision['decision']
+        require(set(observed) == set(vt) and ('mode' not in vt or observed['mode'] == facts['mode']),
+                'partial decision')
+        results[label] = (same_json(decision['decision'], vt) and same_json(decision.get('colour'), colour if pilot else None)
+                          and stream[offset:end] == expected and
+                          same_json(grid, marker(writer['grid'], arm == 'measured')))
+        offset = end
     require(offset == len(stream), 'unattributed bytes')
     return results
 

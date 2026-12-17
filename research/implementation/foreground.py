@@ -1,4 +1,5 @@
 """M13.11. Drive one private kitty window on macOS or a disposable Ubuntu X server."""
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from importlib.metadata import version
 from io import BytesIO
@@ -11,17 +12,15 @@ import subprocess
 import sys
 import tempfile
 import time
-
-from PIL import Image
+import termios
 
 HERE = Path(__file__).resolve()
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT/'foundations'), str(HERE.parent/'windows')]
-from surface import PROFILE, capture, digest, owner
-from host import patches
+from surface import PROFILE, capture, digest, emit
 
 MAC = sys.platform == 'darwin'
-EXE = Path('/Applications/kitty.app/Contents/MacOS/kitty') if MAC else Path(shutil.which('kitty'))
+EXE = Path('/Applications/kitty.app/Contents/MacOS/kitty') if MAC else Path(shutil.which('kitty') or 'kitty')
 REMOTE = EXE.with_name('kitten') if MAC else EXE
 CHILD = HERE.parent/'windows/child.py'
 
@@ -37,6 +36,8 @@ def wait(test, proc, seconds=10):
         if result:
             return result
         time.sleep(.08)
+    if proc.poll() is not None:
+        raise ChildProcessError('terminal exited before the barrier')
     raise TimeoutError('child or desktop barrier')
 
 
@@ -49,16 +50,18 @@ def raster(root, pid, display):
         return capture(root)
     if run('xdotool', 'getactivewindow') != display or run('xdotool', 'getwindowpid', display) != str(pid):
         raise RuntimeError('unpaired X window')
+    from PIL import Image
     data = subprocess.check_output(['import', '-window', display, 'png:-'], timeout=4)
     return Image.open(BytesIO(data)).convert('RGB')
 
 
 def observe(root, proc, result):
+    from host import patches
+
     def remote(*args):
         return run(REMOTE, '@', '--to', 'unix:'+str(root/'rc'), *args)
 
     def window():
-        expected = int((root/'child.pid').read_text())
         desktop, = json.loads(remote('ls'))
         tab, = desktop['tabs']
         pane, = tab['windows']
@@ -68,6 +71,7 @@ def observe(root, proc, result):
 
     result['stage'] = 'launch'
     wait((root/'ready').exists, proc)
+    expected = int((root/'child.pid').read_text())
     if MAC:
         display = None
         from AppKit import NSRunningApplication, NSApplicationActivateIgnoringOtherApps
@@ -102,22 +106,40 @@ def observe(root, proc, result):
     result['stage'] = 'key'
     remote('send-text', '--match', match, 'x')
     result['sent'] = '78'
-    result['exit'] = proc.wait(timeout=10)
+    proc.wait(timeout=10)
     result['stage'] = 'completed'
+
+
+@contextmanager
+def private_pty(endpoint, data):
+    # [LAW:single-enforcer] Only the paired foreground child can acquire and restore this disposable PTY.
+    data.update(size=list(endpoint.grid()), term=os.environ['TERM'], foreground=endpoint.foreground())
+    if not data['foreground'] or os.ttyname(0) != os.ttyname(1):
+        raise RuntimeError('expected foreground child')
+    try:
+        endpoint.enter(None)
+        emit(b'\x1b[?25l\x1b[2J')
+        yield
+    finally:
+        try:
+            emit(b'\x1b[0m\x1b[?25h')
+        finally:
+            termios.tcsetattr(0, termios.TCSAFLUSH, endpoint.initial)
+            data['restored'] = termios.tcgetattr(0) == endpoint.initial
 
 
 def guest(root, case):
     import fcntl
     import struct
-    import termios
     from child import Endpoint, await_host, publish, receive, sample
 
     endpoint = Endpoint()
     data = dict(case=case, tty=[os.isatty(i) for i in range(3)], samples=[], before=endpoint.modes(),
-                system=platform.system(), kernel=platform.release(), sha256=digest(CHILD))
+                system=platform.system(), kernel=platform.release(), sha256=digest(CHILD),
+                wsl='microsoft' in platform.release().lower())
     try:
         # [LAW:effects-at-boundaries] One isolated PTY, no shell or second input owner.
-        with owner(data):
+        with private_pty(endpoint, data):
             data['active'] = endpoint.modes()
             (root/'child.pid').write_text(str(os.getpid()))
             (root/'ready').touch()
@@ -179,6 +201,8 @@ def collect():
             if (root/'child.json').exists():
                 result['child'] = json.loads((root/'child.json').read_bytes())
             result['closed'] = proc is not None and proc.poll() is not None
+            if proc is not None:
+                result['exit'] = proc.returncode
     return dict(result, removed=not root.exists(), elapsed_ns=time.monotonic_ns()-start)
 
 
