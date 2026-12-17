@@ -156,16 +156,19 @@ def collect():
         for setting in profile:
             cmd.extend(['-o', setting])
         cmd.extend(['--', sys.executable, '-IB', HERE, '--guest', root, 'kitty-mac' if MAC else 'kitty-ubuntu'])
-        proc = subprocess.Popen(cmd, env=env, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
-        (root/'owner').write_text(str(proc.pid))
+        # [LAW:no-silent-failure] A failed launch is an observation about setup, never a terminal rejection.
+        result['stage'] = 'launch'
+        proc = None
         try:
+            proc = subprocess.Popen(cmd, env=env, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+            (root/'owner').write_text(str(proc.pid))
             observe(root, proc, result)
         except Exception as error:
             result['failure'] = type(error).__name__
             print(result['stage'], repr(error), file=sys.stderr)
         finally:
             # [LAW:effects-at-boundaries] The child restores its own termios before the private window closes.
-            if proc.poll() is None:
+            if proc is not None and proc.poll() is None:
                 (root/'abort').touch()
                 try:
                     proc.wait(timeout=4)
@@ -175,7 +178,7 @@ def collect():
                     proc.wait(timeout=4)
             if (root/'child.json').exists():
                 result['child'] = json.loads((root/'child.json').read_bytes())
-            result['closed'] = proc.poll() is not None
+            result['closed'] = proc is not None and proc.poll() is not None
     return dict(result, removed=not root.exists(), elapsed_ns=time.monotonic_ns()-start)
 
 

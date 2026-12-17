@@ -1,4 +1,4 @@
-"""M13.11. Vary one writer observation on fresh, independently measured frames."""
+"""M13.11c. Vary one writer observation on fresh, independently measured frames."""
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -47,7 +47,7 @@ def trials(data):
 def collect(node, version, archive, package):
     start = monotonic_ns()
     paths = {k: ROOT/'evidence'/f'{k}.json' for k in ('E96', 'E97b', 'E98')}
-    data = dict(utc=datetime.now(timezone.utc).isoformat(), node=version, question='Q13.1', method='M13.11',
+    data = dict(utc=datetime.now(timezone.utc).isoformat(), node=version, question='Q13.1', method='M13.11c',
                 python=platform.python_version(), system=platform.platform(), package=package, sha256=archive,
                 recorder=digest(HERE), caller=digest(Path('foreground.mjs')), sources={k: digest(p) for k,p in paths.items()},
                 env=dict(TERM='xterm-256color'), observer=digest(GRID),
