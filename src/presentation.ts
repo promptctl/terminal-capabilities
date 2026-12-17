@@ -45,8 +45,9 @@ function profile(input: Capture, before: readonly number[]) {
     if (lowest === undefined || lowest > item.value) lowest = item.value
   }
   const reported = lowest === undefined ? undefined : bits[lowest]
-  const level = input.depth ?? reported ?? local.level
-  const source = input.depth !== undefined ? 'declared' : reported ? 'host' : local.source
+  // [LAW:one-source-of-truth] Preserve the source of the winning depth and the competing readings.
+  const {level, source} = input.depth !== undefined ? {level: input.depth, source: 'declared'} :
+    reported ? {level: reported, source: 'host'} : local
   const differs = (value: Level | undefined) => value !== undefined && value !== 'unknown' && value !== level
   return Object.freeze({level, source, hint: Object.freeze(local), reported,
     disagreement: disagreement || differs(local.level) || differs(reported),

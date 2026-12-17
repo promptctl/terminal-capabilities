@@ -42,7 +42,7 @@ def treatments(entry):
     yield pair('templates', writer(values={'setrgbf': 'fg', 'setrgbb': 'bg'}), writer(values={'setrgbf': 'fg'}))
     yield pair('reports', writer(24), writer(4))
     yield pair('reverse', writer(4), writer(24))
-    yield pair('stale', writer(-24), writer(1))
+    yield pair('stale', writer(24, stale=True), writer(1))
     yield pair('conflict', writer(24, 8), writer(4, terminfo=entry))
     yield pair('recipient', writer(24, detached=True), writer(24))
     yield pair('malformed', writer(values={'RGB': '8/8/8x'}), writer(values={'RGB': 8}))
@@ -73,8 +73,11 @@ def collect(node, version, package_hash, package):
         entry = dict(term=TERM, status='found', origin='private', values=dict(
             colors=int(next(v for v in fields if v.startswith('colors#'))[7:-1], 0), Tc='Tc,' in fields))
         record['trials'] = list(treatments(entry))
-        pairs = [pty.openpty(), pty.openpty()]
-        for master, slave in pairs:
+        # [LAW:effects-at-boundaries] Acquire and register one disposable pair at a time.
+        pairs = []
+        for _ in range(2):
+            master, slave = pty.openpty()
+            pairs.append((master, slave))
             stack.callback(os.close, master)
             stack.callback(os.close, slave)
             tty.setraw(slave)
@@ -85,8 +88,11 @@ def collect(node, version, package_hash, package):
         record['streams'] = []
         for master, _ in pairs:
             raw = bytearray()
-            while select.select([master], [], [], 0.1)[0] and len(raw) < 8192:
-                raw.extend(os.read(master, 8192-len(raw)))
+            # [LAW:no-silent-failure] The child has exited. Reject overflow rather than retaining a prefix.
+            while select.select([master], [], [], 0.1)[0]:
+                raw.extend(os.read(master, 4096))
+                if len(raw) > 8192:
+                    raise ValueError('unexpected PTY volume')
             record['streams'].append(raw.hex())
         if result.returncode:
             raise RuntimeError(bytes.fromhex(record['streams'][1]).decode(errors='replace'))
