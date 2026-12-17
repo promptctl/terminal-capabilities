@@ -136,12 +136,11 @@ function readEnvironment(env: Target['env'], fields: readonly EnvironmentKey[]) 
 }
 
 // [LAW:effects-at-boundaries] Neither enumerate a process environment nor retain a live stream.
-function routing(target: Target, env: Target['env']) {
+function routing(target: Target, environment: Environment) {
   const {output, role = 'human', overlap = 'unknown', formatter = {}, scope, observations} = target
   if (!roles.includes(role) || !overlaps.includes(overlap)) throw new TypeError('Invalid role or overlap')
   if (observations !== undefined && !Array.isArray(observations)) throw new TypeError('Expected an observation list')
   if (observations && !scope) throw new TypeError('Observations require an explicit target scope')
-  const environment = Object.freeze(readEnvironment(env, routingKeys))
   const transforms: Formatter = {}
   const vocabulary = operations()
   const path = pathOf(target.path, environment, vocabulary)
@@ -175,9 +174,12 @@ function routing(target: Target, env: Target['env']) {
 export type WriterFacts = ReturnType<typeof routing>
 
 // [LAW:decomposition] Resolve presentation policy only after all aliases have been reconciled.
-export function prepareWriter(target: Target) {
+export function prepareWriter(target: Target, shared?: Map<Target['env'], Environment>) {
   const env = target.env
-  const input = routing(target, env)
+  // [LAW:no-ambient-temporal-coupling] One launch environment may describe several handles in this selection.
+  const environment = shared?.get(env) ?? Object.freeze(readEnvironment(env, routingKeys))
+  shared?.set(env, environment)
+  const input = routing(target, environment)
   return {input, complete: () => presentation(target, input, env)}
 }
 

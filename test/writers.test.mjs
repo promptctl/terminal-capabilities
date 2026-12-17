@@ -147,7 +147,7 @@ test('the selected diagnostic is evaluated on one capture after reconciling late
     get env() { return once('env', env) },
     resolveColour(env) { return once('resolver', env.TERM === 'xterm-256color' ? 'indexed' : 'never') },
     links: 'always', formatter: {hyperlink: 'escape'}}
-  const inputs = [rejected, chosen, machine]
+  const inputs = [rejected, chosen, {...machine, env}]
   inputs[Symbol.iterator] = function* () {}
   const {action, checks} = planDiagnostic(inputs)
   assert.equal(checks[0].action.cause, 'sink.shared-machine')
