@@ -182,21 +182,24 @@ export function prepareWriter(target: Target) {
 }
 
 export function capture(target: Target) {
-  return prepareWriter(target).complete()
-}
-
-function presentation(target: Target, input: WriterFacts, source: Target['env']) {
-  const env = Object.freeze({...input.env, ...readEnvironment(source, presentationKeys)})
-  const inputs = target.inputs
-  const {depth, motion = 'auto', glyph = 'auto'} = target
-  if (depth !== undefined && !['none', 'unknown', 'basic', 'indexed', 'rgb'].includes(depth)) throw new TypeError('Invalid depth')
+  const {inputs, motion = 'auto', glyph = 'auto'} = target
   if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
     throw new TypeError('Invalid presentation intent')
   }
+  return Object.freeze({...prepareWriter(target).complete(), motion, glyph,
+    inputs: inputs === undefined ? undefined : selectInput(inputs)})
+}
+
+export type DiagnosticFacts = ReturnType<typeof presentation>
+
+function presentation(target: Target, input: WriterFacts, source: Target['env']) {
+  const env = Object.freeze({...input.env, ...readEnvironment(source, presentationKeys)})
+  const {depth} = target
+  if (depth !== undefined && !['none', 'unknown', 'basic', 'indexed', 'rgb'].includes(depth)) throw new TypeError('Invalid depth')
   const {links, activation = 'unknown', build, terminfo, colour} = target
   if (links !== undefined && !['auto', 'never', 'always'].includes(links)) throw new TypeError('Invalid link intent')
   if (!['unknown', 'unsafe', 'exact'].includes(activation)) throw new TypeError('Invalid activation')
-  return Object.freeze({...input, env, inputs: inputs === undefined ? undefined : selectInput(inputs), depth, motion, glyph, activation, links, build: build && copyBuild(build),
+  return Object.freeze({...input, env, depth, activation, links, build: build && copyBuild(build),
     colour: preferences(env, colour, colour ? undefined : target.resolveColour),
     terminfo: terminfo && describeTerminfo(terminfo)})
 }

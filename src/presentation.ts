@@ -1,10 +1,10 @@
 import {context, display, type textDecision} from './decision.js'
-import {hostDepths as bits, reason, type Capture, type Reasons, type Support} from './evidence.js'
+import {hostDepths as bits, reason, type Capture, type DiagnosticFacts, type Reasons, type Support} from './evidence.js'
 import type {Depth} from './preferences.js'
 import {terminfoDepth} from './terminfo.js'
 
 // [LAW:single-enforcer] Colour and motion share the explicit false-like exceptions in the E05 comparison.
-function continuousIntegration(input: Capture) {
+function continuousIntegration(input: DiagnosticFacts) {
   const value = input.env.CI
   return !!value && value !== 'false' && value !== '0'
 }
@@ -13,7 +13,7 @@ function continuousIntegration(input: Capture) {
 const depths: readonly Depth[] = ['rgb', 'indexed', 'basic']
 type Level = Depth | 'none' | 'unknown'
 
-function hint(input: Capture, pager: boolean): {level: Level; source: string} {
+function hint(input: DiagnosticFacts, pager: boolean): {level: Level; source: string} {
   const {TERM, COLORTERM} = input.env
   if (TERM === 'dumb' || (!display(input) && !pager)) return {level: 'unknown', source: 'unavailable'}
   const supplied = input.terminfo && terminfoDepth(input.terminfo, TERM)
@@ -28,7 +28,7 @@ function hint(input: Capture, pager: boolean): {level: Level; source: string} {
 }
 
 // [LAW:domain-language] E05. A policy-influenced host answer cannot establish unforced capability.
-function profile(input: Capture, pager: boolean, before: readonly number[], assessed: readonly ReturnType<typeof fidelity>[]) {
+function profile(input: DiagnosticFacts, pager: boolean, before: readonly number[], assessed: readonly ReturnType<typeof fidelity>[]) {
   const local = hint(input, pager)
   const readings: number[] = [], effective: number[] = []
   let lowest: keyof typeof bits | undefined
@@ -61,7 +61,7 @@ function profile(input: Capture, pager: boolean, before: readonly number[], asse
   return {depth, conflicts}
 }
 
-function fidelity(input: Capture, depth: Depth, staged: boolean) {
+function fidelity(input: DiagnosticFacts, depth: Depth, staged: boolean) {
   const {facts, delivery, blocks, checkEnabled, pathBlock} = context(input, `colour.${depth}`)
   checkEnabled()
   if (staged && delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
@@ -74,7 +74,7 @@ function fidelity(input: Capture, depth: Depth, staged: boolean) {
   return {facts, measured, converted, encoding: Object.freeze({depth, support: facts.support, delivery, blocked, reasons})}
 }
 
-export function colourDecision(input: Capture, text: ReturnType<typeof textDecision>) {
+export function colourDecision(input: DiagnosticFacts, text: ReturnType<typeof textDecision>) {
   const {facts, blocks, delivery, checkEnabled} = context(input, 'colour')
   checkEnabled()
   if (text.advice.action.kind === 'reroute' && !blocks.length) blocks.push(reason('text.unavailable'))

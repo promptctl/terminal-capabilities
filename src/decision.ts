@@ -3,7 +3,7 @@ import {tracePath} from './routes.js'
 import {assess, reason, type Capture, type WriterFacts, type Operation, type Reason, type Reasons} from './evidence.js'
 
 // [LAW:one-source-of-truth] A declared writer kind is more specific than its TTY hint.
-export function display(input: Capture) {
+export function display(input: WriterFacts) {
   // [LAW:single-enforcer] An output-only recording can carry SGR without being an interactive display.
   if (input.outputOnly) return false
   if (input.vtOutput?.rule === 'vt.widget') return true

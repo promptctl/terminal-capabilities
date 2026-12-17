@@ -1,6 +1,6 @@
 import {catalogue} from './catalogue.js'
 import {context, display, type textDecision} from './decision.js'
-import {reason, type Capture, type Reasons, type Support} from './evidence.js'
+import {reason, type DiagnosticFacts, type Reasons, type Support} from './evidence.js'
 import {alacritty} from './facts.js'
 import type {Build} from './versions.js'
 
@@ -42,7 +42,7 @@ function identify({source, identity}: DisplayIdentity): Build | undefined {
 }
 
 // [LAW:one-source-of-truth] An unmatched display identity also displaces a weaker environment hint.
-function identity(input: Capture, display?: DisplayIdentity) {
+function identity(input: DiagnosticFacts, display?: DisplayIdentity) {
   if (input.build) return {build: input.build, source: 'declared'} as const
   if (display) return {build: identify(display), source: display.source, at: display.at} as const
   // [LAW:domain-language] A remote process environment cannot identify the receiving widget.
@@ -56,7 +56,7 @@ function identity(input: Capture, display?: DisplayIdentity) {
 }
 
 // [LAW:one-source-of-truth] A broadcast already has the effective endpoint, including any attributed reply.
-export function linkPolicy(input: Capture, rules: ReturnType<typeof catalogue>, endpoint: Support) {
+export function linkPolicy(input: DiagnosticFacts, rules: ReturnType<typeof catalogue>, endpoint: Support) {
   const {facts, active, blocks, delivery, checkEnabled, pathBlock} = context(input, 'hyperlink', undefined, rules)
   const support: Support = facts.support === 'unknown' ? endpoint : facts.support
   const preferences = active.filter(x => x.kind === 'preference')
@@ -75,7 +75,7 @@ export function linkPolicy(input: Capture, rules: ReturnType<typeof catalogue>, 
   return {support, facts, preference, blocks, delivery, restriction, forced}
 }
 
-export function linkDecision(input: Capture, rules: ReturnType<typeof catalogue>,
+export function linkDecision(input: DiagnosticFacts, rules: ReturnType<typeof catalogue>,
   text: ReturnType<typeof textDecision>, observed?: DisplayIdentity) {
   const plain = text.advice
   const selected = identity(input, observed)

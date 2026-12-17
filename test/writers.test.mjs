@@ -139,7 +139,10 @@ test('the selected diagnostic is evaluated on one capture after reconciling late
     get resolveColour() { throw Error('unused resolver') },
     get terminfo() { throw Error('unused database') }}
   const env = {get TERM() { return once('term', 'xterm-256color') }}
-  const chosen = {sink: 'private-spare', get output() { return once('output', {endpoint: {
+  const chosen = {sink: 'private-spare',
+    get inputs() { throw Error('unavailable input') },
+    get motion() { throw Error('unused motion') },
+    get output() { return once('output', {endpoint: {
     platform: 'posix', direction: 'output', handle: 'private-fd', transport: 'pty'}}) },
     get env() { return once('env', env) },
     resolveColour(env) { return once('resolver', env.TERM === 'xterm-256color' ? 'indexed' : 'never') },
