@@ -6,7 +6,6 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from colour_records import HERE, ROOT, digest, receipt, require, same_json
 from windows_read import observe, sample, surface
-from foundations.surface import PROFILE
 
 HOSTS = ('windows-terminal-native', 'windows-terminal-wsl', 'kitty-mac', 'kitty-ubuntu')
 EARLY = '1db2b23c1e61a04112801d110ab85addcfa40617958b849d478b6e58021c1c10'
@@ -45,7 +44,12 @@ def kitty(data, mac):
             'wrong collector or build')
     require(data['commit'] == ('d455a7d31966458a0ea89a4b7343a31d3622fba1' if mac else
                                '8bf5ff3598332884024ba13ebe383060217b753c'), 'collector revision')
-    require(data['profile'] == [x for x in PROFILE if mac or not x.startswith('macos_')], 'profile')
+    require({'initial_window_width=80c', 'initial_window_height=24c', 'window_padding_width=0',
+             'allow_remote_control=socket-only', 'shell_integration=disabled'}.issubset(data['profile']), 'profile')
+    binaries = (('5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b',
+                 '95fe880a10bb79a35598fd1bf85f00cc939d81f434f93ea1b25fe809e0620ca8') if mac else
+                ('b7b45cea21aa33137a1952931d7dfbd4b05eb48647de519b46d17955db2ea2dd',)*2)
+    require((data.get('executable'), data.get('remote')) == binaries, 'kitty binaries')
     require(data['closed'] is True and
             data['removed'] is True and data['stage'] == 'completed' and same_json(data['exit'], 0) and
             not data.get('forced') and 'failure' not in data, 'terminal exit')
@@ -58,13 +62,14 @@ def kitty(data, mac):
                 data['run'] == '50052031046', 'Ubuntu pairing')
     blank = data['blank']
     surface(blank)
+    require(type(blank['id']) is int and blank['id'] > 0, 'missing pane')
     require(blank['focused'] is True and blank['patches'] == [] and blank['size'] == data['first']['size']
             and blank['grid'] == data['first']['grid'], 'blank')
     views = []
     for i, key in enumerate(('first', 'second')):
         view = data[key]
         entry = child['samples'][i]
-        require(view['id'] == blank['id'] and view['grid'] == entry['grid'] and entry['foreground'] is True,
+        require(same_json(view['id'], blank['id']) and view['grid'] == entry['grid'] and entry['foreground'] is True,
                 'pane pairing')
         views.append(sample(entry, view))
     return views
@@ -103,6 +108,11 @@ def foreground(win, mac, ubuntu):
             require(visit['controlled'] and visit['writer'] == visit['grid'] == visit['report'], 'unpaired output')
             image = images[key][('first', 'second')[phase]]
             results[f'{key}/{phase}'] = visit['pixels'] == visit['grid'] and margins(image)
+        if results[f'{key}/0'] and results[f'{key}/1']:
+            # The top-left patch stays at row 2, column 2. Scaling and window rounding can move it one pixel.
+            a, b = (min(images[key][phase]['patches'], key=lambda box: (box[1], box[0]))
+                    for phase in ('first', 'second'))
+            results[f'{key}/1'] = all(abs(x-y) <= 1 for x, y in zip(a, b, strict=True))
     return results
 
 
@@ -180,7 +190,10 @@ def replay(data, pilot=False):
         observed = decision['decision']
         require(set(observed) == set(vt) and ('mode' not in vt or observed['mode'] == facts['mode']),
                 'partial decision')
-        results[label] = (same_json(decision['decision'], vt) and same_json(decision.get('colour'), colour if pilot else None)
+        require(isinstance(grid, dict) and same_json([grid.get('cols'), grid.get('rows')], writer['grid']) and
+                all(isinstance(grid.get(field), list) for field in ('lines', 'cursor', 'spans')) and
+                len(grid['cursor']) == 2, 'missing or stale observer grid')
+        results[label] = (same_json(observed, vt) and same_json(decision.get('colour'), colour if pilot else None)
                           and stream[offset:end] == expected and
                           same_json(grid, marker(writer['grid'], arm == 'measured')))
         offset = end

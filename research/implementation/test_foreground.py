@@ -1,13 +1,23 @@
 """Distinguish a challenged writer prediction from a failed control."""
 import json
-from unittest import TestCase
+import os
+from unittest import TestCase, skipUnless
 from unittest.mock import Mock, patch
 
-from foreground import private_pty
 from foreground_read import ROOT, foreground, kitty, load, replay
+if os.name == 'posix':
+    from foreground import collect, private_pty
 
 
+@skipUnless(os.name == 'posix', 'live PTY harness')
 class PrivateSession(TestCase):
+    def test_missing_executable_is_a_setup_receipt(self):
+        with patch('foreground.run', side_effect=FileNotFoundError), patch('sys.stderr'):
+            result = collect()
+        self.assertEqual((result['stage'], result['failure']), ('setup', 'FileNotFoundError'))
+        self.assertIs(result['removed'], True)
+        self.assertNotIn('child', result)
+
     def test_refusal_leaves_input_alone(self):
         for active, names in ((False, ('a', 'a')), (True, ('a', 'b'))):
             endpoint = Mock()
@@ -70,12 +80,35 @@ class Foreground(TestCase):
             with self.subTest(name=name), patch.dict(record, {name: change}), self.assertRaises(ValueError):
                 self.read()
 
+    def test_missing_pane_identity_or_executable(self):
+        for key in ('first', 'second', 'blank'):
+            self.ubuntu[key]['id'] = None
+        with self.assertRaisesRegex(ValueError, 'missing pane'):
+            self.read()
+        self.mac.pop('executable')
+        with self.assertRaisesRegex(ValueError, 'binaries'):
+            self.read()
+
+    def test_spacing_alone_misses_one_row_of_displacement(self):
+        row, = [row for row in self.win['cases'] if row['case'] == 'windows-terminal-native']
+        for box in row['host']['second']['patches']:
+            box[1] -= 19
+            box[3] -= 19
+        self.assertEqual([k for k, ok in self.read().items() if not ok], ['windows-terminal-native/1'])
+
     def test_missing_and_displaced_pixels_challenge_two_visits(self):
         self.ubuntu['first']['patches'].pop()
         for box in self.ubuntu['second']['patches']:
             box[0] += 12
             box[2] += 12
         self.assertEqual([k for k, ok in self.read().items() if not ok], ['kitty-ubuntu/0', 'kitty-ubuntu/1'])
+
+    def test_missing_or_stale_grids_invalidate_observation(self):
+        data = load('E99b')
+        for value in (None, {}, data['grids'][4]):
+            data['grids'][1] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'observer grid'):
+                replay(data)
 
     def test_complete_different_grid_challenges_one_visit(self):
         data = load('E99b')

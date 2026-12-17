@@ -158,15 +158,10 @@ def guest(root, case):
 
 def collect():
     start = time.monotonic_ns()
-    system = run('sw_vers') if MAC else run('lsb_release', '-ds')
     profile = [x for x in PROFILE if MAC or not x.startswith('macos_')]
     result = dict(question='Q13.1', method='M13.11b', utc=datetime.now(timezone.utc).isoformat(),
-                  system=system, platform=platform.platform(), python=platform.python_version(),
-                  pillow=version('pillow'), kitty=run(EXE, '--version'), profile=profile,
-                  build=run('sw_vers', '-buildVersion') if MAC else run('dpkg-query', '-W', 'kitty'),
-                  run=os.getenv('GITHUB_RUN_ID'), commit=run('git', 'rev-parse', 'HEAD'),
-                  executable=digest(EXE), remote=digest(REMOTE), source=digest(HERE),
-                  host=digest(CHILD.with_name('host.py')), harness=digest(ROOT/'foundations/surface.py'))
+                  stage='setup', profile=profile, platform=platform.platform(), python=platform.python_version(),
+                  run=os.getenv('GITHUB_RUN_ID'), source=digest(HERE))
     with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
         root = Path(tmp)
         env = dict(HOME=tmp, XDG_CONFIG_HOME=tmp, XDG_CACHE_HOME=tmp, PATH='/opt/homebrew/bin:/usr/bin:/bin',
@@ -179,9 +174,15 @@ def collect():
             cmd.extend(['-o', setting])
         cmd.extend(['--', sys.executable, '-IB', HERE, '--guest', root, 'kitty-mac' if MAC else 'kitty-ubuntu'])
         # [LAW:no-silent-failure] A failed launch is an observation about setup, never a terminal rejection.
-        result['stage'] = 'launch'
         proc = None
         try:
+            result['kitty'] = run(EXE, '--version')
+            result.update(system=run('sw_vers') if MAC else run('lsb_release', '-ds'),
+                          build=run('sw_vers', '-buildVersion') if MAC else run('dpkg-query', '-W', 'kitty'),
+                          commit=run('git', 'rev-parse', 'HEAD'), pillow=version('pillow'),
+                          executable=digest(EXE), remote=digest(REMOTE),
+                          host=digest(CHILD.with_name('host.py')), harness=digest(ROOT/'foundations/surface.py'))
+            result['stage'] = 'launch'
             proc = subprocess.Popen(cmd, env=env, cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
             (root/'owner').write_text(str(proc.pid))
             observe(root, proc, result)
