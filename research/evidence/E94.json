@@ -1,0 +1,465 @@
+{
+ "question": "Q13.1",
+ "method": "M13.10",
+ "node": "v26.15.0",
+ "package": "0.25.0",
+ "sha256": "734af09ad87519d608f71d3436471d7808958e2333a3cfa4c1523bcdbcbb25cd",
+ "recorder": "ecdd5185664f3e43a19b30e375619adfa5f32f814bb62876166577d9f7b54635",
+ "caller": "2d4ab666a84db99672daf986d6718edb58e8487235cc3bc02a39c2788006ccbe",
+ "wsl": "5eb8332de8086ca6dc085212a6151206b7d96f8f1c3546ecf4d6897448e6d9b9",
+ "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+ "python": "3.15.3",
+ "utc": "2026-12-17T12:03:59.301510+00:00",
+ "rows": [
+  {
+   "name": "pty",
+   "actual": {
+    "isTTY": true,
+    "transport": "pty"
+   },
+   "descriptor": {
+    "isTTY": true,
+    "transport": "pty"
+   },
+   "ns": 1929625,
+   "colour": {
+    "kind": "use",
+    "encoding": "indexed",
+    "forced": false
+   },
+   "link": {
+    "kind": "fallback",
+    "cause": "links.unknown",
+    "text": "plain-url"
+   },
+   "vt": {
+    "platform": "posix",
+    "transport": "pty",
+    "status": "enabled",
+    "action": "controls",
+    "rule": "vt.terminal"
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "tty": true,
+   "exit": 0,
+   "error": "",
+   "frame": "5b1b5b33383b353b36376d74686572651b5b306d5d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+   "closed": true
+  },
+  {
+   "name": "pipe",
+   "actual": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "descriptor": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "ns": 2133917,
+   "colour": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.redirected"
+   },
+   "link": {
+    "kind": "fallback",
+    "cause": "vt.redirected",
+    "text": "plain-url"
+   },
+   "vt": {
+    "platform": "posix",
+    "transport": "pipe",
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.redirected"
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "tty": false,
+   "exit": 0,
+   "error": "",
+   "frame": "5b74686572655d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+   "closed": true
+  },
+  {
+   "name": "relay",
+   "actual": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "descriptor": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "destination": {
+    "kind": "widget",
+    "handle": "panel",
+    "handlers": {
+     "hyperlink": "viewer"
+    },
+    "widget": {
+     "columns": 80,
+     "rows": 21
+    },
+    "backend": {
+     "columns": 64,
+     "rows": 16
+    }
+   },
+   "ns": 1951125,
+   "colour": {
+    "kind": "use",
+    "encoding": "indexed",
+    "forced": false
+   },
+   "link": {
+    "kind": "use",
+    "encoding": "osc8",
+    "route": [
+     {
+      "kind": "native",
+      "at": 0
+     }
+    ],
+    "text": "include-url",
+    "forced": true
+   },
+   "registration": "registered",
+   "vt": {
+    "platform": "posix",
+    "transport": "pipe",
+    "status": "enabled",
+    "action": "controls",
+    "rule": "vt.widget"
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "tty": false,
+   "exit": 0,
+   "error": "",
+   "frame": "5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c1b5b33383b353b36376d74686572651b5b306d1b5d383b3b1b5c5d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+   "closed": true
+  },
+  {
+   "name": "strip",
+   "actual": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "descriptor": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "destination": {
+    "kind": "widget",
+    "handle": "panel",
+    "handlers": {
+     "hyperlink": "viewer"
+    },
+    "widget": {
+     "columns": 80,
+     "rows": 21
+    },
+    "backend": {
+     "columns": 64,
+     "rows": 16
+    }
+   },
+   "ns": 2216334,
+   "colour": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "formatter.strip"
+   },
+   "link": {
+    "kind": "fallback",
+    "cause": "formatter.strip",
+    "text": "plain-url"
+   },
+   "registration": "registered",
+   "vt": {
+    "platform": "posix",
+    "transport": "pipe",
+    "status": "enabled",
+    "action": "controls",
+    "rule": "vt.widget"
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "tty": false,
+   "exit": 0,
+   "error": "",
+   "frame": "5b74686572655d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+   "closed": true
+  },
+  {
+   "name": "record",
+   "actual": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "descriptor": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "destination": "replay",
+   "ns": 1961166,
+   "colour": {
+    "kind": "use",
+    "encoding": "indexed",
+    "forced": true
+   },
+   "link": {
+    "kind": "fallback",
+    "cause": "sink.redirected",
+    "text": "plain-url"
+   },
+   "vt": {
+    "platform": "posix",
+    "transport": "pipe",
+    "status": "replay",
+    "action": "controls",
+    "rule": "vt.replay"
+   },
+   "env": {
+    "TERM": "xterm-256color",
+    "FORCE_COLOR": "2"
+   },
+   "tty": false,
+   "exit": 0,
+   "error": "",
+   "frame": "5b1b5b33383b353b36376d74686572651b5b306d5d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+   "closed": true
+  },
+  {
+   "name": "terminal",
+   "actual": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "descriptor": {
+    "transport": "wsl",
+    "isTTY": true
+   },
+   "ns": 2044333,
+   "colour": {
+    "kind": "use",
+    "encoding": "indexed",
+    "forced": false
+   },
+   "link": {
+    "kind": "fallback",
+    "cause": "links.unknown",
+    "text": "plain-url"
+   },
+   "vt": {
+    "platform": "posix",
+    "transport": "wsl",
+    "status": "enabled",
+    "action": "controls",
+    "rule": "vt.terminal"
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "tty": false,
+   "exit": 0,
+   "error": "",
+   "frame": "5b1b5b33383b353b36376d74686572651b5b306d5d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+   "closed": true
+  },
+  {
+   "name": "redirect",
+   "actual": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "descriptor": {
+    "transport": "wsl",
+    "isTTY": false
+   },
+   "ns": 1849334,
+   "colour": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.redirected"
+   },
+   "link": {
+    "kind": "fallback",
+    "cause": "vt.redirected",
+    "text": "plain-url"
+   },
+   "vt": {
+    "platform": "posix",
+    "transport": "wsl",
+    "status": "disabled",
+    "action": "literal",
+    "rule": "vt.redirected"
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "tty": false,
+   "exit": 0,
+   "error": "",
+   "frame": "5b74686572655d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+   "closed": true
+  },
+  {
+   "name": "withheld",
+   "actual": {
+    "isTTY": false,
+    "transport": "pipe"
+   },
+   "descriptor": {
+    "transport": "wsl"
+   },
+   "ns": 1884917,
+   "colour": {
+    "kind": "fallback",
+    "text": "plain",
+    "cause": "vt.unmeasured"
+   },
+   "link": {
+    "kind": "fallback",
+    "cause": "vt.unmeasured",
+    "text": "plain-url"
+   },
+   "vt": {
+    "platform": "posix",
+    "transport": "wsl",
+    "status": "unknown",
+    "action": "literal",
+    "rule": "vt.unmeasured"
+   },
+   "env": {
+    "TERM": "xterm-256color"
+   },
+   "tty": false,
+   "exit": 0,
+   "error": "",
+   "frame": "5b74686572655d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+   "closed": true
+  }
+ ],
+ "browser": {
+  "question": "Q13.1",
+  "method": "M13.10",
+  "utc": "2026-12-17T12:04:00.234Z",
+  "recorder_sha256": "76253a12a125a76e24da512679bf89855649b130002e9ffbb1017211e3112cfa",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.59",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "cases": [
+   {
+    "frame": "5b74686572655d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+    "cells": {
+     "x": 8,
+     "y": 8,
+     "w": 9.6,
+     "h": 18,
+     "text": "[there] https://example.org/study",
+     "grid": [
+      80,
+      21
+     ],
+     "colours": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "clicks": [
+     [],
+     [],
+     []
+    ],
+    "disposed": true
+   },
+   {
+    "frame": "5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564791b5c1b5b33383b353b36376d74686572651b5b306d1b5d383b3b1b5c5d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+    "cells": {
+     "x": 8,
+     "y": 8,
+     "w": 9.6,
+     "h": 18,
+     "text": "[there] https://example.org/study",
+     "grid": [
+      80,
+      21
+     ],
+     "colours": [
+      null,
+      67,
+      67,
+      67,
+      67,
+      67,
+      null
+     ]
+    },
+    "clicks": [
+     [],
+     [
+      {
+       "provider": "viewer",
+       "uri": "https://example.org/study"
+      }
+     ],
+     []
+    ],
+    "disposed": true
+   },
+   {
+    "frame": "5b74686572655d2068747470733a2f2f6578616d706c652e6f72672f7374756479",
+    "cells": {
+     "x": 8,
+     "y": 8,
+     "w": 9.6,
+     "h": 18,
+     "text": "[there] https://example.org/study",
+     "grid": [
+      80,
+      21
+     ],
+     "colours": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "clicks": [
+     [],
+     [],
+     []
+    ],
+    "disposed": true
+   }
+  ],
+  "errors": [],
+  "disconnected": true
+ },
+ "exit": 0,
+ "elapsed_ns": 1964203208,
+ "removed": true
+}

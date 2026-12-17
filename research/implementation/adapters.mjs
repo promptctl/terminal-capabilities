@@ -10,15 +10,17 @@ const destination = name === 'record' ? 'replay' : ['relay', 'strip'].includes(n
 const descriptor = replay ?? actual
 const start = process.hrtime.bigint()
 const host = inspectEndpoint({platform: 'posix', handle: '1', direction: 'output', ...descriptor, destination})
-const view = snapshot({...host, env: process.env, links: destination === receiver ? 'always' : 'auto',
+const links = ['pipe', 'relay', 'strip'].includes(name) ? 'always' : 'auto'
+const view = snapshot({...host, env: process.env, links,
   formatter: name === 'strip' ? {hyperlink: 'strip', colour: 'strip'} : {}})
 const colour = view.check('colour').action
 const link = view.check('hyperlink').action
 const ns = Number(process.hrtime.bigint() - start)
 const url = 'https://example.org/study'
 let text = 'there'
-if (colour.kind === 'use') text = '\x1b[38;5;67m' + text + '\x1b[0m'
+const ink = {indexed: '38;5;67', basic: '34', rgb: '38;2;94;135;175'}
+if (colour.kind === 'use') text = '\x1b[' + ink[colour.encoding] + 'm' + text + '\x1b[0m'
 if (link.kind === 'use') text = '\x1b]8;;' + url + '\x1b\\' + text + '\x1b]8;;\x1b\\'
 process.stdout.write('[' + text + '] ' + url)
-writeFileSync('result.json', JSON.stringify({name, actual, descriptor, destination, ns, colour, link,
+writeFileSync('result.json', JSON.stringify({name, actual, descriptor, destination, links, ns, colour, link,
   registration: view.explain('hyperlink').registration, vt: view.vtOutput}))

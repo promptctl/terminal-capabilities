@@ -3,7 +3,7 @@ import {capture} from '../foundations/chrome.mjs'
 
 // [LAW:verifiable-goals] Brackets, label and handler are observed on a fresh terminal for each frame.
 const frames = JSON.parse(readFileSync(0, 'utf8'))
-await capture(import.meta.url, 'Q13.1', 'M13.10', undefined, async page => {
+await capture(import.meta.url, 'Q13.1', 'M13.10b', undefined, async page => {
   const cases = []
   for (const frame of frames) {
     const cells = await page.evaluate(async frame => {

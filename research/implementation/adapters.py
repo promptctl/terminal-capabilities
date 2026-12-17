@@ -1,4 +1,4 @@
-"""M13.10. Attach an independent receiver to each installed writer."""
+"""M13.10b. Attach an independent receiver to each installed writer."""
 from datetime import datetime, timezone
 import json
 import os
@@ -35,7 +35,7 @@ def trial(node, name, replay=None):
 
 def collect(node, version, archive, package):
     start = time.monotonic_ns()
-    data = dict(question='Q13.1', method='M13.10', node=version, package=package, sha256=archive,
+    data = dict(question='Q13.1', method='M13.10b', node=version, package=package, sha256=archive,
                 recorder=digest(HERE), caller=digest(Path('adapters.mjs')), wsl=digest(WSL),
                 system=platform.platform(), python=platform.python_version(), utc=datetime.now(timezone.utc).isoformat())
     guest = json.loads(WSL.read_bytes())
