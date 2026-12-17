@@ -518,3 +518,7 @@ D4.4 tests the actual foreground writer around a resize. Predict that a Windows 
 ## Q13.1 · M13.11b
 
 The [macOS pilot](failed/E97.json) reported a failed child restore even with kitty exit zero. It does not identify the changed termios field. Use the same marker, queries and foreground controls under the existing surface.owner on the dedicated PTY, which checks that fd 0 and fd 1 name the same device. Record pending bytes after the single key and before its TCSAFLUSH restoration. Require zero pending, exact attribute equality and child success independently of terminal exit. Only the private fixture owns this queue. Keep the other controls of M13.11.
+
+## Q13.1 · M13.11c
+
+The [first replay](evidence/E99.json) checked both a positive colour decision and VT controls before emitting the fixed RGB marker. A positive indexed colour action cannot establish truecolour. Isolate transport by checking only the VT action for this fixed experimental stimulus. Keep the three writer arms, complete streams, independent parser and live records of M13.11. This checks transport only.
