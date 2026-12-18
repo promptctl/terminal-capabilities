@@ -65,3 +65,5 @@ export type {KeyEventEncoding, KeyEventPhase, KeyEventSource, KeyEventScope, Key
 export {planMouse} from './mouse.js'
 export type {MouseMode, MouseEncoding, MouseCoordinates, MouseRequest} from './mouse.js'
 export {planSpan} from './span.js'
+export {assessActivation} from './activation.js'
+export type {ActivationEvidence, DisplayedLink, LinkGesture} from './activation.js'

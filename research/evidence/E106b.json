@@ -1,0 +1,4054 @@
+{
+  "question": "Q31.1",
+  "method": "M31.1b",
+  "utc": "2026-12-18T10:46:00.808Z",
+  "recorder_sha256": "d13716a4428c4996021d3827a59a87250685d83e0cb1a2e4cd45d6cbeae0b296",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.108",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "visits": [
+    {
+      "name": "provider",
+      "state": {
+        "provider": "B",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/one",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 1,
+        "pointer": false,
+        "callbacks": []
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 1,
+        "pointer": false,
+        "callbacks": []
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 683.5999159999999
+    },
+    {
+      "name": "provider",
+      "state": {
+        "provider": "B",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/one",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 2,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 2,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "B",
+            "registration": 2,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 616.6924590000001
+    },
+    {
+      "name": "provider",
+      "state": {
+        "provider": "B",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/one",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 3,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 3,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "B",
+            "registration": 2,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 615.5546669999999
+    },
+    {
+      "name": "provider",
+      "state": {
+        "provider": "B",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/one",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 4,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 4,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "B",
+            "registration": 2,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 684.2433339999998
+    },
+    {
+      "name": "provider",
+      "state": {
+        "provider": "B",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/one",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 5,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 5,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "B",
+            "registration": 2,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 658.1388750000001
+    },
+    {
+      "name": "provider",
+      "state": {
+        "provider": "B",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/one",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 6,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 6,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "B",
+            "registration": 2,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 608.6970839999994
+    },
+    {
+      "name": "provider",
+      "state": {
+        "provider": "B",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/one",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 7,
+        "pointer": false,
+        "callbacks": []
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 7,
+        "pointer": false,
+        "callbacks": []
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 615.9582909999999
+    },
+    {
+      "name": "provider",
+      "state": {
+        "provider": "B",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/one",
+        "frame": 1
+      },
+      "before": null,
+      "prime": null,
+      "display": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": null,
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "B",
+              "registration": 2,
+              "uri": "https://example.org/one",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "B",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "B",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 516.6388340000003
+    },
+    {
+      "name": "target",
+      "state": {
+        "provider": "A",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/two",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 1,
+        "pointer": false,
+        "callbacks": []
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 1,
+        "pointer": false,
+        "callbacks": []
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 616.2474590000002
+    },
+    {
+      "name": "target",
+      "state": {
+        "provider": "A",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/two",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 2,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 2,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 2,
+            "uri": "https://example.org/two",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 633.9611669999995
+    },
+    {
+      "name": "target",
+      "state": {
+        "provider": "A",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/two",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 3,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 3,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 2,
+            "uri": "https://example.org/two",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 615.3272909999996
+    },
+    {
+      "name": "target",
+      "state": {
+        "provider": "A",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/two",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 4,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 4,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 2,
+            "uri": "https://example.org/two",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 684.5838750000012
+    },
+    {
+      "name": "target",
+      "state": {
+        "provider": "A",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/two",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 5,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 5,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 2,
+            "uri": "https://example.org/two",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 622.3814159999984
+    },
+    {
+      "name": "target",
+      "state": {
+        "provider": "A",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/two",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 6,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 6,
+        "pointer": true,
+        "callbacks": [
+          {
+            "provider": "A",
+            "registration": 1,
+            "uri": "https://example.org/one",
+            "accepted": true,
+            "row": 1,
+            "start": 2,
+            "end": 6,
+            "lastRow": 1
+          }
+        ]
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 627.2735420000008
+    },
+    {
+      "name": "target",
+      "state": {
+        "provider": "A",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/two",
+        "frame": 1
+      },
+      "before": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "prime": {
+        "column": 7,
+        "pointer": false,
+        "callbacks": []
+      },
+      "display": {
+        "sent": "",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": {
+        "column": 7,
+        "pointer": false,
+        "callbacks": []
+      },
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 1
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 616.3348750000005
+    },
+    {
+      "name": "target",
+      "state": {
+        "provider": "A",
+        "registration": 2,
+        "label": "there",
+        "uri": "https://example.org/two",
+        "frame": 1
+      },
+      "before": null,
+      "prime": null,
+      "display": {
+        "sent": "\u001b[H[there]",
+        "text": "[there]",
+        "rendered": "[there]",
+        "grid": [
+          80,
+          21
+        ],
+        "x": 8,
+        "y": 8,
+        "dx": 9.6,
+        "dy": 18,
+        "uris": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "stationary": null,
+      "moved": [
+        {
+          "column": 1,
+          "pointer": false,
+          "callbacks": []
+        },
+        {
+          "column": 2,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "pointer": true,
+          "callbacks": [
+            {
+              "provider": "A",
+              "registration": 2,
+              "uri": "https://example.org/two",
+              "accepted": true,
+              "row": 1,
+              "start": 2,
+              "end": 6,
+              "lastRow": 1
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "pointer": false,
+          "callbacks": []
+        }
+      ],
+      "offers": [
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 3,
+          "provider": "A",
+          "registration": 2
+        },
+        {
+          "row": 1,
+          "provider": "A",
+          "registration": 2
+        }
+      ],
+      "disposed": true,
+      "ms": 516.9748749999999
+    }
+  ],
+  "pages": [
+    "about:blank"
+  ],
+  "errors": [],
+  "disconnected": true
+}

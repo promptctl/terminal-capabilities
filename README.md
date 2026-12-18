@@ -500,3 +500,18 @@ const span = planSpan(view, {ownsStyle: true})
 Respect `reroute` before writing anything. For `write`, apply `begin` first if present. Your encoder can then set `foreground`, `underline` and an independent RGB line colour when `tint` is true. For `link.kind === 'use'`, apply its route to both OSC 8 markers around the label. Close the link and perform the indicated reset before the next character. Print the URL separately unless `link.text` is `linked-label`. Only pass `ownsStyle: true` when you own the SGR state. A full reset at entry prevents a previous hidden tint from reappearing. If only 24 is available, an owner starting from a known untreated line can also pass `startsAtDefault: true` to allow an uncoloured underline. Without that observation the planner omits SGR on that path. The default leaves SGR untouched.
 
 `style.reset` means SGR 0. `underline.reset` means SGR 24. On the measured widget the simplest linked line uses single underline and the widget reports `link.linkedUnderline` as dashed. Click activation requires separate observations. Inspect individual decisions with `view.explain`. A [working renderer](research/implementation/spans.mjs) and [receiver observations](research/implementation/D5.3.md) cover direct, tmux and Screen paths.
+
+## Verify the action behind a displayed link
+
+A host that intercepts link gestures can pass the observations to `planSpan` for each label. Give the snapshot a scope whose recipient identifies the widget handle. Advance the scope generation on reattachment or a route change. Use a new registration number each time a provider is installed and a new frame number on redraw.
+
+```js
+const current = {scope, provider: 'docs', registration: 2, frame: 8,
+  row: 1, start: 2, end: 6, encoding: 'osc8', label: 'there', uri}
+const observed = {subject: displayedAtMeasurement, gestures}
+const result = planSpan(view, {activation: {current, observed}})
+```
+
+Positions are one-based inclusive cells on one row. Save the subject as it was when observing the clicks. Each gesture records `{row, column, callbacks}`. Each intercepted callback supplies `{provider, registration, uri, accepted}` and, when available, its actual `region` with row, start and end. Record an empty callback array for each quiet neighbour. Keep the raw records private. The library performs no clicks.
+
+Use `assessActivation(view, {current, observed})` to check dispatch alone. Passing `current: null` reports a retired registration. A missing, incomplete or old sample keeps the address visible even with an earlier blanket assertion. A wrong callback on the current label suppresses OSC 8. A complete plain-text provider comparison cannot establish activation of a newly linked label. See [the installed widget](research/implementation/D5.4.md).

@@ -285,3 +285,10 @@ if (labelled.kind !== 'write' || labelled.link.kind !== 'use' || labelled.link.t
     labelled.link.linkedUnderline !== 'dashed' || !labelled.tint || labelled.reset !== 'style.reset') {
   throw Error('Diagnostic span')
 }
+
+import {assessActivation, type DisplayedLink} from 'terminal-capabilities'
+const displayed: DisplayedLink = {scope: {target: 'terminal', recipient: 'widget', generation: 1},
+  provider: 'links', registration: 2, frame: 4, row: 2, start: 4, end: 8,
+  encoding: 'osc8', label: 'there', uri: 'https://example.org'}
+if (assessActivation(shape, {current: displayed}).status !== 'unknown') throw Error('Unbound display')
+if (planSpan(shape, {activation: {current: null}}).kind !== 'write') throw Error('Missing provider')
