@@ -91,5 +91,20 @@ def replay(trial):
     return read(*raw,trial['cases'])
 
 
+def repair(trial):
+    raw, = inputs(trial,'Q32.1','M32.2','repair',['evidence/E70.json'],'0.34.0','D6.4.md',dispatcher=False)
+    require(cursors(raw)[0]['changed'], 'cursor contrast')
+    row = trial['cases']
+    require(row['initial'] == '#ff3030' and row['changed'] == '#3060ff','cursor baseline')
+    receipt = dict(scope=SCOPE,subject=dict(operation='cursor.colour'),reason='failed',
+                   outstanding='restore',savedValue='#ff3030')
+    return dict(instructions=row['set'] == 'set' and row['restore'] == 'restore' and row['expected'] == '#ff3030',
+                receipt=same_json(row['receipt'],receipt),
+                blocked=row['blocked'] == row['stillBlocked'] == 'appearance.unresolved' and row['copied'] is False,
+                repaired=row['repaired'] == '#ff3030' and row['resolved'] is True and row['again'] == 'change',
+                repeated=row['repeated'] is False and row['remaining'] == [])
+
+
 if __name__ == '__main__':
-    report(replay(load('E116')))
+    report({**{'first/'+k:v for k,v in replay(load('E116')).items()},
+            **replay(load('E116b')), **repair(load('E116c'))})

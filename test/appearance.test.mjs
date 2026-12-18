@@ -133,3 +133,34 @@ test('a reentrant getter cannot plan from an expired original', () => {
   const request = {...palette,get trial() { s.invalidate('theme') }}
   assert.equal(s.appearance.acquire(request).cause,'appearance.stale')
 })
+
+test('a successor can resolve a specific repair, including an empty saved title', () => {
+  const a = createSession(input).appearance
+  const request = {...title,saved:{scope,operation:'title.set',value:''}}
+  const first = a.acquire(request)
+  confirm(first,'set')
+  first.release()
+  assert.equal(confirm(first,'restore','not-written').savedValue,'')
+  const second = a.acquire(cursor)
+  confirm(second,'set','unknown')
+  const [failed,other] = a.handoff()
+  assert.equal(failed.savedValue,'')
+  assert.equal(a.resolved({...failed}),false)
+  assert.equal(a.acquire(request).cause,'appearance.unresolved')
+  assert.equal(a.resolved(failed),true)
+  assert.deepEqual(a.handoff(),[other])
+  const again = a.acquire(request)
+  confirm(again,'set','unknown')
+  assert.equal(a.resolved(failed),false)
+  assert.equal(a.acquire(request).cause,'appearance.unresolved')
+})
+
+test('resolving a palette save expires readings taken before the host repair', () => {
+  const s = createSession(input)
+  const change = s.appearance.acquire(palette)
+  confirm(change,'push')
+  change.changed('superseded')
+  s.declare({...q,index:68,rgb},{responder:0})
+  assert.equal(s.appearance.resolved(s.appearance.handoff()[0]),true)
+  assert.equal(s.snapshot().read({...q,index:68}),undefined)
+})

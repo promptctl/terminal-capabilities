@@ -47,6 +47,7 @@ try {
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
     ['--defaults', ['defaults.mjs', 'defaults.py', '../../test/probe-host.mjs']],
     ['--layered', ['layered.mjs', 'layered.py', '../../test/probe-host.mjs']],
+    ['--repair', ['repair.mjs', 'repair.py']],
     ['--ownership', ['ownership.mjs', 'ownership.py']],
     ['--entries', ['entries.mjs', 'entries.py', '../../test/probe-host.mjs']],
     ['--theme', ['theme.mjs', 'theme.py', '../../test/probe-host.mjs']],

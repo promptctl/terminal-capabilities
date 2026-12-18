@@ -335,7 +335,7 @@ const appearanceSession = createSession({scope:widget,output:{kind:'browser'},ob
   {scope:widget,operation:'title.set',source:'widget',when:'before',kind:'support',value:true}
 ]})
 const titlePreview = appearanceSession.appearance.acquire({scope:widget,operation:'title.set',
-  ownership:'exclusive',saved:{scope:widget,operation:'title.set'}})
+  ownership:'exclusive',saved:{scope:widget,operation:'title.set',value:'custom'}})
 if (titlePreview.kind !== 'change') throw Error('Expected a saved title')
 const titleWrite: AppearanceWrite | undefined = titlePreview.next()
 if (titleWrite?.kind !== 'set' || !titleWrite.report('written')) throw Error('Expected a set')
@@ -344,4 +344,5 @@ const titleRestore = titlePreview.next()
 if (titleRestore?.kind !== 'restore') throw Error('Expected restoration')
 titleRestore.report('not-written')
 const obligations: readonly AppearanceHandoff[] = appearanceSession.appearance.handoff()
-if (obligations[0]?.reason !== 'failed') throw Error('Lost handoff')
+if (obligations[0]?.reason !== 'failed' || obligations[0].savedValue !== 'custom') throw Error('Lost handoff')
+if (!appearanceSession.appearance.resolved(obligations[0])) throw Error('Could not acknowledge repair')

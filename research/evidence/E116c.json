@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-18T13:48:59.582334+00:00",
+  "question": "Q32.1",
+  "method": "M32.2",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.34.0",
+  "sha256": "e9c06737c9fd23422999852addcfe349ead19179c15ed122a925aaa52580a72f",
+  "node": "v26.15.0",
+  "controls": {
+    "evidence/E70.json": "4b3f31cbc3d0c98d699cbab2137a90f0c3ad3f2c193ddccc9aaabfab56f20c8e"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a"
+  },
+  "recorder": "9b32b7fb740d94a3928753891e183f5a90be98de05bbe8d4a7fadf49f72fb4cb",
+  "caller": "c288687801bf5549abf8100d8912cbbfc6b982c86419fd98503e7239ab8ea1c5",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 72454000,
+  "cases": {
+    "initial": "#ff3030",
+    "changed": "#3060ff",
+    "set": "set",
+    "restore": "restore",
+    "expected": "#ff3030",
+    "receipt": {
+      "scope": {
+        "target": "child",
+        "generation": 1,
+        "recipient": "direct"
+      },
+      "subject": {
+        "operation": "cursor.colour"
+      },
+      "reason": "failed",
+      "outstanding": "restore",
+      "savedValue": "#ff3030"
+    },
+    "blocked": "appearance.unresolved",
+    "copied": false,
+    "stillBlocked": "appearance.unresolved",
+    "repaired": "#ff3030",
+    "resolved": true,
+    "again": "change",
+    "repeated": false,
+    "remaining": []
+  }
+}

@@ -9,7 +9,7 @@ type Subject = Readonly<{operation: Decoration} | {operation: 'palette.set'; ind
 export type AppearanceRequest = Readonly<{
   scope: Scope
   ownership: 'exclusive' | 'inherited' | 'unknown'
-} & ({operation: Decoration; saved?: SavedAppearance} |
+} & ({operation: Decoration; saved?: SavedAppearance & {readonly value?: string}} |
   {operation: 'palette.set'; index: number; trial?: PaletteTrial})>
 
 type Step = 'push' | 'set' | 'restore' | 'pop'
@@ -19,6 +19,7 @@ export type AppearanceWrite = Readonly<{
   kind: Step
   subject: Subject
   original?: PaletteEntry
+  savedValue?: string
   report(result: 'written' | 'not-written' | 'unknown'): boolean
 }>
 export type AppearanceHandoff = Readonly<{
@@ -27,6 +28,7 @@ export type AppearanceHandoff = Readonly<{
   reason: 'superseded' | 'uncertain' | 'failed'
   outstanding: 'pop' | 'restore'
   original?: PaletteEntry
+  savedValue?: string
 }>
 
 type Claim = {
@@ -42,7 +44,12 @@ function strategy(view: SessionSnapshot, request: AppearanceRequest) {
     const {index, trial} = request
     return {subject: Object.freeze({operation, index}), action: readPalette(view, index, trial).action}
   }
-  return {subject: Object.freeze({operation}), action: planAppearance(view.input, operation, request.saved).action}
+  const {saved} = request
+  const action = planAppearance(view.input, operation, saved).action
+  // [LAW:effects-at-boundaries] A string may be the value itself or a key into the host's store.
+  const savedValue = action.kind === 'restore' ? saved?.value : undefined
+  if (savedValue !== undefined && typeof savedValue !== 'string') throw new TypeError('Invalid saved value')
+  return {subject: Object.freeze({operation}), action, savedValue}
 }
 
 // [LAW:single-enforcer] A palette stack saves all entries. An explicit restore touches just one.
@@ -53,7 +60,7 @@ function overlaps(left: Subject, right: Subject, whole: boolean) {
 
 export function appearance(view: () => SessionSnapshot, expire: (index?: number) => void) {
   const active = new Set<Claim>()
-  const unresolved: AppearanceHandoff[] = []
+  const unresolved = new Set<AppearanceHandoff>()
   let revision = 0
 
   function acquire(request: AppearanceRequest) {
@@ -64,7 +71,8 @@ export function appearance(view: () => SessionSnapshot, expire: (index?: number)
     const skip = (cause: string) => Object.freeze({kind: 'skip', cause} as const)
     if (before.status !== 'attached' || !scope || !sameScope(scope, request.scope)) return skip('appearance.scope')
     if (ownership !== 'exclusive') return skip(ownership === 'inherited' ? 'appearance.inherited' : 'appearance.ownership')
-    const {subject, action} = strategy(before, request)
+    const selection = strategy(before, request)
+    const {subject, action} = selection
     if (action.kind === 'skip') return skip(action.cause)
     const stack = action.kind === 'stack'
     const original = 'original' in action ? action.original : undefined
@@ -84,7 +92,8 @@ export function appearance(view: () => SessionSnapshot, expire: (index?: number)
     let releasing = false
     const cleanup = stack ? 'pop' : 'restore'
     const attachment = scope
-    const saved = original ? {original} : {}
+    const saved = original ? {original} : 'savedValue' in selection && selection.savedValue !== undefined
+      ? {savedValue: selection.savedValue} : {}
     const claim: Claim = {subject, stack, retire}
     active.add(claim)
 
@@ -99,7 +108,7 @@ export function appearance(view: () => SessionSnapshot, expire: (index?: number)
       const acquired = phase === 'held' || phase === cleanup || (stack && phase === 'set')
       // [LAW:no-silent-failure] An unconfirmed write may already be on the wire.
       if ((acquired || pending) && (reason !== 'superseded' || stack || pending)) {
-        unresolved.push(Object.freeze({scope: attachment, subject, reason, outstanding: cleanup, ...saved}))
+        unresolved.add(Object.freeze({scope: attachment, subject, reason, outstanding: cleanup, ...saved}))
       }
       end(reason)
     }
@@ -169,6 +178,17 @@ export function appearance(view: () => SessionSnapshot, expire: (index?: number)
     for (const item of active) item.retire('uncertain')
   }
 
+  // [LAW:no-ambient-temporal-coupling] Resolve only the receipt that the successor reconciled.
+  function resolved(item: AppearanceHandoff) {
+    if (!unresolved.delete(item)) return false
+    const scope = view().input.scope
+    if (scope && sameScope(scope, item.scope) && item.subject.operation === 'palette.set') {
+      revision++
+      expire(item.outstanding === 'pop' ? undefined : item.subject.index)
+    }
+    return true
+  }
+
   // A synchronous host getter may replace the sampled value while its strategy is being selected.
-  return {observed() { revision++ }, api: Object.freeze({acquire, handoff: () => Object.freeze([...unresolved])}), changed, leave}
+  return {observed() { revision++ }, api: Object.freeze({acquire, resolved, handoff: () => Object.freeze([...unresolved])}), changed, leave}
 }
