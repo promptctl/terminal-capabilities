@@ -522,3 +522,11 @@ The [macOS pilot](failed/E97.json) reported a failed child restore even with kit
 ## Q13.1 · M13.11c
 
 The [first replay](evidence/E99.json) checked both a positive colour decision and VT controls before emitting the fixed RGB marker. A positive indexed colour action cannot establish truecolour. Isolate transport by checking only the VT action for this fixed experimental stimulus. Keep the three writer arms, complete streams, independent parser and live records of M13.11. This checks transport only.
+
+## Q03.1 · M03.3
+
+D5.1. Compare raw SGR 4, 4:2 and 4:3 on three bracketed WW pairs, each followed by 24. Hold text and columns fixed in plain, all-single and requested frames. Predict single everywhere, both richer shapes on direct and usstyle paths, degradation on the other paths. Look for inverse video including after reset. Reuse M02.1's private 80×24 PTYs, END acknowledgement and six-second frame limit. Use xterm-256color with no discovery replies, local tmux 3.8a with hyperlinks then hyperlinks,usstyle, Screen 4.00.03 and direct. Read the active tmux client and visibility before and after each frame. Record exact tools, description, times, sent and received bytes and normal teardown.
+
+Feed each PTY stream to a fresh xterm.js 6.0.0 in headless Chrome (22 px monospace). After completion and two animation frames collect cell attributes, actual link target and lossless screenshot crop without hover, then clear and check the row. Compare each pair to its same-position plain and single controls. Check cell style separately from paint. A changed pixel count alone cannot identify a particular shape. Missing markers, changed client, stale wipe, broken direct controls or incomplete cleanup invalidate the comparison. A complete wrong shape or inverse is contrary evidence.
+
+Separately drive the installed 0.27.0 caller with these observed facts. Reuse the same PTY and widget controls. Expect double and curly only where observed intact, otherwise independently verified single, with clean neighbours. Compare matched and incompatible terminfo, attribution and silence against E50. Withhold the build or effective feature list separately. No user terminal input or external URL visits.
