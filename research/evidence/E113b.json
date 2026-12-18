@@ -1,0 +1,302 @@
+{
+  "utc": "2026-12-18T13:19:36.327140+00:00",
+  "question": "Q18.1",
+  "method": "M18.3",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.32.0",
+  "sha256": "703e2f966566eaf5031dd89fcdbd54f16261db7b06d8ba2f172ac17bc0b457c7",
+  "node": "v26.15.0",
+  "controls": {
+    "foundations/colour/E36.json": "15343a42e863c1c1471ae9d74d428fcccb6cc6cca505cd8490bb2de3fbbc452f",
+    "evidence/E60.json": "7fcc3df0123320bd32251c736b5368fc016a77a5a4221655a3d75450bdfedaaf",
+    "evidence/E111.json": "7bd43580e5409818da6697d7ad498962078423cbd5ffa3d87bd791022753d7b3"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a",
+    "probe-host.mjs": "6b16c2a87dddac34fd6c2a1607768f2e58f9e17ed4dc814bc142a81aefc10614"
+  },
+  "recorder": "08466e1d98ccc8e6db91177ea8c7cf8b25589ca4daeaf44b0e408f444e771999",
+  "caller": "13a0c7f8c92a61d2303ac17fabba85a2d801779ea1a700fb364ab81e7f308f61",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 77792625,
+  "cases": [
+    {
+      "change": "current",
+      "accepted": true,
+      "initial": [
+        "light",
+        "neutral"
+      ],
+      "frames": [
+        [
+          0,
+          "light"
+        ],
+        [
+          1,
+          "neutral"
+        ],
+        [
+          1,
+          "dark"
+        ]
+      ],
+      "next": [
+        "light",
+        "dark"
+      ],
+      "generation": 1,
+      "applied": true,
+      "outcome": "reply",
+      "denied": "open-frame",
+      "joined": "pending",
+      "references": [
+        {
+          "kind": "current",
+          "variant": "dark",
+          "reason": "background"
+        },
+        {
+          "kind": "probe",
+          "variant": "light",
+          "reason": "foreground"
+        },
+        {
+          "kind": "current",
+          "variant": "dark",
+          "reason": "background"
+        }
+      ],
+      "composite": "neutral",
+      "writes": [
+        {
+          "kind": "colour",
+          "selector": 11
+        },
+        {
+          "kind": "colour",
+          "selector": 10
+        }
+      ],
+      "returned": ""
+    },
+    {
+      "change": "theme",
+      "accepted": true,
+      "initial": [
+        "light",
+        "neutral"
+      ],
+      "frames": [
+        [
+          0,
+          "light"
+        ],
+        [
+          1,
+          "neutral"
+        ]
+      ],
+      "next": [
+        "light",
+        "neutral"
+      ],
+      "generation": 1,
+      "applied": false,
+      "outcome": "reply",
+      "denied": "open-frame",
+      "joined": "pending",
+      "references": [],
+      "composite": "neutral",
+      "writes": [
+        {
+          "kind": "colour",
+          "selector": 11
+        }
+      ],
+      "returned": ""
+    },
+    {
+      "change": "theme",
+      "accepted": false,
+      "initial": [
+        "light",
+        "neutral"
+      ],
+      "frames": [
+        [
+          0,
+          "light"
+        ],
+        [
+          1,
+          "neutral"
+        ]
+      ],
+      "next": [
+        "light",
+        "neutral"
+      ],
+      "generation": 1,
+      "applied": false,
+      "outcome": "retired",
+      "denied": "open-frame",
+      "joined": "pending",
+      "references": [],
+      "composite": "neutral",
+      "writes": [
+        {
+          "kind": "colour",
+          "selector": 11
+        }
+      ],
+      "returned": "1b5d31313b7267623a313131312f323232322f333333331b5c"
+    },
+    {
+      "change": "suspend",
+      "accepted": true,
+      "initial": [
+        "light",
+        "neutral"
+      ],
+      "frames": [
+        [
+          0,
+          "light"
+        ],
+        [
+          1,
+          "neutral"
+        ]
+      ],
+      "next": [
+        "neutral",
+        "neutral"
+      ],
+      "generation": 1,
+      "applied": false,
+      "outcome": "reply",
+      "denied": "open-frame",
+      "joined": "pending",
+      "references": [],
+      "composite": "neutral",
+      "writes": [
+        {
+          "kind": "colour",
+          "selector": 11
+        }
+      ],
+      "returned": ""
+    },
+    {
+      "change": "suspend",
+      "accepted": false,
+      "initial": [
+        "light",
+        "neutral"
+      ],
+      "frames": [
+        [
+          0,
+          "light"
+        ],
+        [
+          1,
+          "neutral"
+        ]
+      ],
+      "next": [
+        "neutral",
+        "neutral"
+      ],
+      "generation": 1,
+      "applied": false,
+      "outcome": "retired",
+      "denied": "open-frame",
+      "joined": "pending",
+      "references": [],
+      "composite": "neutral",
+      "writes": [
+        {
+          "kind": "colour",
+          "selector": 11
+        }
+      ],
+      "returned": "1b5d31313b7267623a313131312f323232322f333333331b5c"
+    },
+    {
+      "change": "replace",
+      "accepted": true,
+      "initial": [
+        "light",
+        "neutral"
+      ],
+      "frames": [
+        [
+          0,
+          "light"
+        ],
+        [
+          1,
+          "neutral"
+        ]
+      ],
+      "next": [
+        "neutral",
+        "neutral"
+      ],
+      "generation": 2,
+      "applied": false,
+      "outcome": "reply",
+      "denied": "open-frame",
+      "joined": "pending",
+      "references": [],
+      "composite": "neutral",
+      "writes": [
+        {
+          "kind": "colour",
+          "selector": 11
+        }
+      ],
+      "returned": ""
+    },
+    {
+      "change": "replace",
+      "accepted": false,
+      "initial": [
+        "light",
+        "neutral"
+      ],
+      "frames": [
+        [
+          0,
+          "light"
+        ],
+        [
+          1,
+          "neutral"
+        ]
+      ],
+      "next": [
+        "neutral",
+        "neutral"
+      ],
+      "generation": 2,
+      "applied": false,
+      "outcome": "retired",
+      "denied": "open-frame",
+      "joined": "pending",
+      "references": [],
+      "composite": "neutral",
+      "writes": [
+        {
+          "kind": "colour",
+          "selector": 11
+        }
+      ],
+      "returned": "1b5d31313b7267623a313131312f323232322f333333331b5c"
+    }
+  ]
+}

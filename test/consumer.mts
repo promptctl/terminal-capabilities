@@ -89,9 +89,11 @@ const coordinator = createCoordinator({
   inspect: () => ({paired: true, owned: true, paste: false, frameOpen: false, echo: false,
     buffered: 'empty', history: 'ordered'}),
   claim(accept) { claimFrame = accept; return () => { claimFrame = undefined } },
-  write(_query, begin, report) {
+  write(query, begin, report) {
     if (begin()) {
-      claimFrame?.(Uint8Array.of(27, 91, 63, 48, 117))
+      claimFrame?.(query.kind === 'colour'
+        ? Uint8Array.from('\x1b]11;rgb:0/0/0\x07', c => c.charCodeAt(0))
+        : Uint8Array.of(27, 91, 63, 48, 117))
       report('sent')
     }
     return () => {}
@@ -299,3 +301,23 @@ colours.declare({kind: 'colour', selector: 11, rgb: ['0','aB','ccD']}, {responde
 const defaults = readDefaults(colours.snapshot())
 if (defaults.background.status !== 'reported' || defaults.background.bits[2] !== 12 ||
     defaults.foreground.status !== 'unknown') throw Error('Missing channel or precision lost')
+
+import {readTheme, type ThemeSurface, type SessionSnapshot} from 'terminal-capabilities'
+const renderer = createSession({output: {kind: 'tty'}, path: {hops: [{kind: 'unknown'}], end: 'display'}}, coordinator)
+renderer.declare({kind: 'colour', selector: 11, rgb: ['f','f','f']}, {responder: 0})
+const firstFrame = renderer.snapshot()
+const display = {responder: 1}
+const frames: string[] = []
+function draw(view: SessionSnapshot, surface: ThemeSurface) {
+  frames.push(surface.responder + '/' + readTheme(view, surface).variant)
+}
+draw(firstFrame, {responder: 0})
+draw(firstFrame, display)
+const refinement = await renderer.refineTheme(display)
+const nextFrame = renderer.snapshot()
+if (refinement.kind === 'probe' && refinement.applied &&
+    readTheme(nextFrame, display).variant !== readTheme(firstFrame, display).variant) draw(nextFrame, display)
+if (frames.join() !== '0/light,1/neutral,1/dark' || readTheme(firstFrame, display).variant !== 'neutral') {
+  throw Error('Unexpected theme redraw')
+}
+renderer.close()
