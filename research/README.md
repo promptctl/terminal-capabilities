@@ -309,3 +309,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F100 · Independent defaults on each surface](implementation/D6.1.md) · Replay with `python3 -IB research/implementation/defaults_read.py`.
 
 [F101 · Theme selection on the current surface](implementation/D6.2.md) · Replay with `python3 -IB research/implementation/theme_read.py`.
+
+[F102 · Indexed palette readback and explicit recovery](implementation/D6.3.md) · Replay with `python3 -IB research/implementation/entries_read.py`.

@@ -390,7 +390,24 @@ widths.lookup({grid: 'panel', row: 5, column: 1, text: '中'})?.cells // 2
 
 Give each grid its own strategy. Measured cursor pairs are one-based [column, row]. An unknown sample returns null. `planText` keeps decoding, glyph coverage, shaping, bidirectional order, selection and copy independent for the exact sample. Its result contains your original text. Keep it local.
 
-For a preview, supply `palette.set` support and permission, plus an exact original `{scope, index, rgb}` as the third argument or known `palette.push` and `palette.pop` support. Keep the original RGB hex strings. For a stack action, save before changing. Apply the indicated restore or pop in your own `finally` on the same recipient. Reset can lose a custom value. These helpers perform no I/O.
+A live preview can obtain its original from the session. Use the same input owner as the rest of the renderer.
+
+```js
+import {readPalette} from 'terminal-capabilities'
+
+const result = await session.probe({kind: 'palette', index: 67}, {responder: 0, timeoutMs: 150})
+if (result.applied) {
+  const profile = readPalette(result.snapshot, 67)
+  // profile.original?.rgb preserves the exact reported digits
+  // profile.action.kind stays 'skip' without independent write and rollback evidence
+}
+```
+
+Name the responder only when you know the answering endpoint. The scope describes that recipient. A pane reply cannot stand in for an outer display. Call `session.invalidate({palette: 67})` when the entry changes, or invalidate `'theme'` for a whole palette. Save a needed original before invalidation.
+
+An optional third argument to `readPalette` accepts a controlled comparison for this scope, responder and index. Give `baseline`, `requested`, `changed` after push and set, `popped`, a second `preview` of the request and `recovered` after explicitly writing the baseline. Use RGB hex triples at the same reported precision. Only use measurements that still apply to this recipient. Inspect `measured` for mutation, paired stack and explicit recovery and `observations` for the facts behind the plan. A stack action still requires exclusive ownership of the palette stack. A read supplies no write grant.
+
+For a preview with `planPalette`, supply `palette.set` support and permission, plus an exact original `{scope, index, rgb}` as the third argument or known `palette.push` and `palette.pop` support. Keep the original RGB hex strings. For a stack action, save before changing. Apply the indicated restore or pop in your own `finally` on the same recipient. Reset can lose a custom value. These helpers perform no I/O.
 
 ## Resize a grid and plan a reversible change
 

@@ -8,11 +8,28 @@ export type WindowMeasure = keyof typeof windows
 type WindowQuery = Readonly<{kind: 'window'; measure: WindowMeasure}>
 type WindowReport = WindowQuery & Readonly<{width: number; height: number}>
 function windowMeasure(value: WindowMeasure) { return typeof value === 'string' && Object.hasOwn(windows, value) }
+export type RGB = readonly [string, string, string]
+
+// [LAW:single-enforcer] Queries, saved entries and host observations use the same index and channel domain.
+export function paletteIndex(index: number) {
+  return Number.isInteger(index) && index >= 0 && index <= 255
+}
+
+export function copyRGB(rgb: RGB): RGB {
+  if (!Array.isArray(rgb) || rgb.length !== 3) throw new TypeError('Expected three components')
+  const components = [rgb[0], rgb[1], rgb[2]] as const
+  if (components.some(c => typeof c !== 'string' || !/^[0-9a-f]{1,4}$/i.test(c))) {
+    throw new TypeError('Invalid hexadecimal component')
+  }
+  return Object.freeze(components)
+}
+
 export type Query =
   | Named
   | WindowQuery
   | Readonly<{kind: 'version' | 'attributes' | 'keyboard' | 'cursor'}>
   | Readonly<{kind: 'mode'; mode: number}>
+  | Readonly<{kind: 'palette'; index: number}>
   | Readonly<{kind: 'colour'; selector: 10 | 11}>
   | Readonly<{kind: 'image'; id: number}>
 
@@ -25,7 +42,8 @@ export type Reply =
   | Readonly<{kind: 'keyboard'; flags: number}>
   | Readonly<{kind: 'cursor'; row: number; column: number}>
   | Readonly<{kind: 'mode'; mode: number; status: typeof statuses[number]}>
-  | Readonly<{kind: 'colour'; selector: 10 | 11; rgb: readonly [string, string, string]}>
+  | Readonly<{kind: 'palette'; index: number; rgb: RGB}>
+  | Readonly<{kind: 'colour'; selector: 10 | 11; rgb: RGB}>
   | Readonly<{kind: 'image'; id: number; result: 'ok' | 'error'; code: string}>
 
 // [LAW:one-source-of-truth] Both input adapters use the same per-candidate budget registered in B3.
@@ -76,6 +94,9 @@ export function replyKey(query: Query): string {
     case 'mode':
       if (Number.isInteger(query.mode) && query.mode >= 1 && query.mode <= 65535) return 'mode/' + query.mode
       break
+    case 'palette':
+      if (paletteIndex(query.index)) return 'palette/' + query.index
+      break
     case 'colour':
       if (query.selector === 10 || query.selector === 11) return 'colour/' + query.selector
       break
@@ -119,9 +140,13 @@ export function parseReply(frame: Uint8Array): Reply | undefined {
   }
   const keyboard = /^\x1b\[\?(\d{1,5})u$/.exec(text)
   if (keyboard) return Object.freeze({kind: 'keyboard', flags: +keyboard[1]!})
-  const colour = /^\x1b\](10|11);rgb:([\da-f]{1,4})\/([\da-f]{1,4})\/([\da-f]{1,4})(?:\x07|\x1b\\)$/i.exec(text)
-  if (colour) return Object.freeze({kind: 'colour', selector: colour[1] === '10' ? 10 : 11,
-    rgb: Object.freeze([colour[2]!, colour[3]!, colour[4]!] as const)})
+  const colour = /^\x1b\](10|11|4;(0|[1-9]\d{0,2}));rgb:([\da-f]{1,4})\/([\da-f]{1,4})\/([\da-f]{1,4})(?:\x07|\x1b\\)$/i.exec(text)
+  if (colour) {
+    const rgb = Object.freeze([colour[3]!, colour[4]!, colour[5]!] as const)
+    if (colour[2] === undefined) return Object.freeze({kind: 'colour', selector: colour[1] === '10' ? 10 : 11, rgb})
+    const index = Number(colour[2])
+    if (paletteIndex(index)) return Object.freeze({kind: 'palette', index, rgb})
+  }
   const image = /^\x1b_Gi=(\d{1,10});(OK|E[A-Z0-9_]+:[ -~]+)\x1b\\$/.exec(text)
   if (image && +image[1]! > 0 && +image[1]! <= 0xffffffff) {
     const code = image[2]!.split(':')[0]!
@@ -150,6 +175,7 @@ export function queryBytes(query: Query): Uint8Array {
       case 'cursor': return '\x1b[6n'
       case 'keyboard': return '\x1b[?u'
       case 'mode': return '\x1b[?' + query.mode + '$p'
+      case 'palette': return '\x1b]4;' + query.index + ';?\x1b\\'
       case 'colour': return '\x1b]' + query.selector + ';?\x07'
       case 'image': return '\x1b_Gi=' + query.id + ',s=1,v=1,a=q,t=d,f=24;AAAA\x1b\\'
     }

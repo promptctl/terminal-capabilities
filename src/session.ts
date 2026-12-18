@@ -1,10 +1,10 @@
 import type {Target} from './evidence.js'
 import {catalogue} from './catalogue.js'
 import {snapshot, withDisplay, releaseInput, type Snapshot} from './snapshot.js'
-import {statuses, copyCapability, copyWindow, replyKey, type Reply, type Query} from './replies.js'
+import {statuses, copyRGB, copyCapability, copyWindow, replyKey, type Reply, type Query} from './replies.js'
 import {copySizes, type GeometrySample} from './geometry.js'
 import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
-import {probeRefusal} from './decision.js'
+import {effect, probeRefusal} from './decision.js'
 import {readTheme, type ThemeSurface} from './theme.js'
 import {cursorResponder} from './routes.js'
 
@@ -14,7 +14,7 @@ type Source = import('./links.js').DisplayIdentity['source']
 type Reading = Readonly<{at: number; generation: number; source: Source; reply: Reply
   responder?: number; timing?: ReplyTiming}>
 type Status = 'attached' | 'suspended' | 'detached' | 'closed'
-type Change = 'resize' | 'output' | 'theme' | Readonly<{mode: number}>
+type Change = 'resize' | 'output' | 'theme' | Readonly<{mode: number}> | Readonly<{palette: number}>
 export type SessionSnapshot = Snapshot & Readonly<{
   generation: number
   status: Status
@@ -65,13 +65,8 @@ function copy(reply: Reply): Reply {
       if (!positive(row) || !positive(column)) break
       return Object.freeze({kind, row, column})
     }
-    case 'colour': {
-      const {rgb, selector} = reply
-      if (!Array.isArray(rgb) || rgb.length !== 3) break
-      const values = [rgb[0], rgb[1], rgb[2]] as const
-      if (!values.every(c => typeof c === 'string' && /^[0-9a-f]{1,4}$/i.test(c))) break
-      return Object.freeze({kind, selector, rgb: Object.freeze(values)})
-    }
+    case 'colour': return Object.freeze({kind, selector: reply.selector, rgb: copyRGB(reply.rgb)})
+    case 'palette': return Object.freeze({kind, index: reply.index, rgb: copyRGB(reply.rgb)})
     case 'image': {
       const {code, id, result} = reply
       if (typeof code !== 'string' || !(result === 'ok' && code === 'OK' ||
@@ -84,11 +79,11 @@ function copy(reply: Reply): Reply {
 
 // [LAW:one-source-of-truth] A writer-only observation must neither replace nor cancel an attributed one.
 function slot(query: Query, at: number, responder?: number) {
-  const scope = (query.kind === 'version' || query.kind === 'capability' || query.kind === 'colour') && responder !== undefined ? 'responder:' : ''
+  const scope = (query.kind === 'version' || query.kind === 'capability' || query.kind === 'colour' || query.kind === 'palette') && responder !== undefined ? 'responder:' : ''
   return scope + at + ':' + replyKey(query)
 }
 
-type UnboundQuery = Extract<Query, {kind: 'capability' | 'colour'}> | {kind: 'version'}
+type UnboundQuery = Extract<Query, {kind: 'capability' | 'colour' | 'palette'}> | {kind: 'version'}
 
 type Position = number | Readonly<{responder: number}>
 
@@ -168,17 +163,19 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
 
   async function probe(query: Query, options?: ProbeOptions & {readonly responder?: number}) {
     // [LAW:no-ambient-temporal-coupling] A new writer cannot discharge an earlier reader's unanswered query.
-    const refusal = status !== 'attached' ? status : probeRefusal(base.input)
+    const initial = base
+    const request = Object.freeze({...query})
+    const permission = request.kind === 'palette' ? effect(initial.input, 'palette.query') : undefined
+    const refusal = status !== 'attached' ? status : probeRefusal(initial.input) ??
+      (permission?.blocked ? permission.reasons[0].rule : undefined)
     if (refusal || !owner) {
-      const key = replyKey(query)
+      const key = replyKey(request)
       const outcome: ProbeResult = Object.freeze({kind: 'skipped', key, reason: refusal ?? 'no-owner',
         possibleLateReply: owner?.unresolved().includes(key) ?? false})
       return Object.freeze({outcome, applied: false, snapshot: view()})
     }
     // [LAW:no-ambient-temporal-coupling] Retirement can happen after acceptance but before this continuation.
     // [LAW:domain-language] The observation point defaults to the writer. Only a declared path identifies a responder.
-    const initial = base
-    const request = Object.freeze({...query})
     const responder = boundResponder(request, options?.responder)
     if (initial !== base) throw new Error('Session changed during probe')
     const at = responder ?? 0
@@ -210,7 +207,9 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     const affects = (q: Query, hop: number) => (at === undefined || hop === at) &&
       (change === 'resize' ? q.kind === 'window' || q.kind === 'cursor'
         : change === 'output' ? q.kind === 'cursor'
-          : change === 'theme' ? q.kind === 'colour' : q.kind === 'mode' && q.mode === change.mode)
+          : change === 'theme' ? q.kind === 'colour' || q.kind === 'palette'
+            : 'palette' in change ? q.kind === 'palette' && q.index === change.palette
+              : q.kind === 'mode' && q.mode === change.mode)
     for (const [key, reading] of readings) if (affects(reading.reply, reading.at)) readings.delete(key)
     retireWhere(entry => affects(entry.query, entry.at))
   }
