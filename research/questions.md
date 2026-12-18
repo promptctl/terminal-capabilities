@@ -126,3 +126,7 @@ See [F20–F25](findings.md#f20) for the first observations. Q21.1 and Q23.1 nar
 ### Q32.1
 
 **When would a successful restore overwrite a newer choice?** A preview can save the right original and remain attached while a second owner changes the same palette entry, title or cursor. Compare interruption with and without the other write. Observe original, preview, later choice and final result independently. Replay what the owner could know just before cleanup. This extends [the single-owner recovery comparison](findings.md#f59) to an embedded renderer returning to its parent.
+
+### Q01.3
+
+**Whose foreground and background are known independently?** A renderer needs a pane theme even if only one channel is configured. Compare foreground-only, background-only, paired and silent detached panes. Keep the same reply bytes while varying the known responder, then check the outer display separately. E36's inversion distinguishes reported defaults from appearance.
