@@ -1,6 +1,6 @@
 import type {Target} from './evidence.js'
 import {catalogue} from './catalogue.js'
-import {snapshot, withIdentity, releaseInput, type Snapshot} from './snapshot.js'
+import {snapshot, withDisplay, releaseInput, type Snapshot} from './snapshot.js'
 import {statuses, copyCapability, copyWindow, replyKey, type Reply, type Query} from './replies.js'
 import {copySizes, type GeometrySample} from './geometry.js'
 import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
@@ -18,7 +18,7 @@ export type SessionSnapshot = Snapshot & Readonly<{
   generation: number
   status: Status
   read(query: Query, at?: number): Reading | undefined
-  readUnbound(query: {kind: 'version'}, at?: number): Reading | undefined
+  readUnbound(query: Extract<Query, {kind: 'capability'}> | {kind: 'version'}, at?: number): Reading | undefined
   sizes(at?: number): ReturnType<typeof copySizes>
 }>
 
@@ -81,9 +81,9 @@ function copy(reply: Reply): Reply {
   throw new TypeError('Invalid terminal observation')
 }
 
-// [LAW:one-source-of-truth] A writer-only version must neither replace nor cancel an attributed one.
+// [LAW:one-source-of-truth] A writer-only observation must neither replace nor cancel an attributed one.
 function slot(query: Query, at: number, responder?: number) {
-  const scope = query.kind === 'version' && responder !== undefined ? 'responder:' : ''
+  const scope = (query.kind === 'version' || query.kind === 'capability') && responder !== undefined ? 'responder:' : ''
   return scope + at + ':' + replyKey(query)
 }
 
@@ -119,9 +119,12 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     const end = path === 'direct' ? 0 : typeof path === 'object' && 'hops' in path && path.end === 'display'
       ? path.hops.length : undefined
     const version = end === undefined ? undefined : retained.get(slot({kind: 'version'}, end, end))
-    const current = version?.reply.kind === 'version' && version.responder !== undefined
-      ? withIdentity(input, rules, {at: version.at, source: version.source, identity: version.reply.identity})
-      : base
+    const identity = version?.reply.kind === 'version'
+      ? {at: version.at, source: version.source, identity: version.reply.identity} : undefined
+    const current = end === undefined || !retained.size ? base : withDisplay(input, rules, identity, name => {
+      const answer = retained.get(slot({kind: 'capability', name}, end, end))
+      return answer?.reply.kind === 'capability' ? answer.reply : undefined
+    })
     const result = {...current, ...attachment,
       sizes: (at = 0) => grids.get(at) ?? copySizes([]),
       readUnbound: (query: {kind: 'version'}, at = 0) => retained.get(slot(query, at)),

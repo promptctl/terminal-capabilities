@@ -4,13 +4,13 @@ import {keyboardDecisions} from './access.js'
 import {selectInput} from './input.js'
 import {textDecision} from './decision.js'
 import {linkDecision, type DisplayIdentity} from './links.js'
-import {attributeDecision} from './underline.js'
+import {attributeDecision, type NamedLookup} from './underline.js'
 import {colourDecision, independent} from './presentation.js'
 import {amend, applicable, retain, details, type Correction, type Replacement} from './diagnostics.js'
 import {attributes, type Attribute} from './operations.js'
 
 type Catalogue = ReturnType<typeof catalogue>
-function decisions(input: Capture, rules: Catalogue, display?: DisplayIdentity) {
+function decisions(input: Capture, rules: Catalogue, display?: DisplayIdentity, named?: NamedLookup) {
   const text = textDecision(input)
   const result = {
     text, hyperlink: linkDecision(input, rules, text, display),
@@ -19,10 +19,10 @@ function decisions(input: Capture, rules: Catalogue, display?: DisplayIdentity) 
     glyph: independent(input, 'glyph'),
     ...keyboardDecisions(input)
   }
-  for (const operation of attributes) {
+  for (const operation of attributes()) {
     let cached: ReturnType<typeof attributeDecision> | undefined
     Object.defineProperty(result, operation, {enumerable: true, get() {
-      return cached ??= attributeDecision(input, operation, text)
+      return cached ??= attributeDecision(input, operation, text, rules, named)
     }})
   }
   return result as typeof result & {[K in Attribute]: ReturnType<typeof attributeDecision<K>>}
@@ -34,7 +34,7 @@ function adviceOf(results: Decisions): Advice {
   const advice = {text: results.text.advice, hyperlink: results.hyperlink.advice, colour: results.colour.advice,
     motion: results.motion.advice, glyph: results.glyph.advice, 'input.line': results['input.line'].advice,
     'input.raw': results['input.raw'].advice}
-  for (const operation of attributes) Object.defineProperty(advice, operation, {enumerable: true,
+  for (const operation of attributes()) Object.defineProperty(advice, operation, {enumerable: true,
     get: () => results[operation].advice})
   return advice as Advice
 }
@@ -55,8 +55,8 @@ export type Snapshot = Readonly<{
 
 // [LAW:no-ambient-temporal-coupling] Correcting a claim never recaptures a stream or invokes the resolver.
 function evaluate(input: Capture, rules: Catalogue, history: readonly Correction[], first?: Advice,
-  display?: DisplayIdentity): Snapshot {
-  const current = decisions(input, rules, display)
+  display?: DisplayIdentity, named?: NamedLookup): Snapshot {
+  const current = decisions(input, rules, display, named)
   const advice = adviceOf(current)
   const original = first ?? advice
   function check<K extends keyof Advice>(operation: K): Advice[K] {
@@ -77,7 +77,7 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
   function correct(index: number, replacement: Replacement) {
     const change = amend(input, index, replacement)
     const edits = retain(Object.values(current), history, change.change)
-    return evaluate(change.capture, rules, edits, original, display)
+    return evaluate(change.capture, rules, edits, original, display, named)
   }
   // [LAW:effects-at-boundaries] The local input contains private data. Only explicit reports are for sharing.
   const view = {input, vtOutput: input.vtOutput, check, explain, correct, correctFor}
@@ -85,8 +85,8 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
   return Object.freeze(view)
 }
 
-export function withIdentity(input: Capture, rules: Catalogue, display: DisplayIdentity) {
-  return evaluate(input, rules, [], undefined, display)
+export function withDisplay(input: Capture, rules: Catalogue, display: DisplayIdentity | undefined, named: NamedLookup) {
+  return evaluate(input, rules, [], undefined, display, named)
 }
 
 // [LAW:no-ambient-temporal-coupling] Suspension ends the reader lease even if the same renderer resumes.

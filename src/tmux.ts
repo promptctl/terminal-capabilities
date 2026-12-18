@@ -1,3 +1,4 @@
+import type {Shape} from './operations.js'
 import {catalogue, references} from './catalogue.js'
 import {nativeProfile} from './facts.js'
 import {parseVersion} from './versions.js'
@@ -55,15 +56,30 @@ function candidate(reason: string, match?: Lookup, support = match?.support ?? '
     support, rules: references(match?.matches ?? []), withdrawn})
 }
 
-export function tmuxLink(client: TmuxClient, rules = catalogue()) {
+function measuredClient(client: TmuxClient) {
   const {version: raw, binary, term, visible, features, request, allowPassthrough: setting} = copyClient(client)
   const version = parseVersion('tmux', raw?.replace(/^tmux /, '')).exact
   const subject = {product: 'tmux', version: version ?? '', binary: binary ?? ''} as const
 
+  // [LAW:verifiable-goals] Only visible panes on the measured outer description were observed.
+  const missing = !version ? 'version.unknown' : !binary ? 'binary.missing' : term !== 'xterm-256color'
+    ? 'description.unmeasured' : visible !== true ? visible === false ? 'pane.hidden' : 'visibility.unknown' : undefined
+  const effective = Array.isArray(features) && features.length && features.every(f => /^[a-zA-Z0-9_-]+$/.test(f))
+    ? features : undefined
+  return {subject, version, request, setting, visible, features: effective, missing}
+}
+
+export function tmuxShape(client: TmuxClient, operation: Shape, rules = catalogue()) {
+  const {subject, features, missing} = measuredClient(client)
+  if (missing || !features) return candidate(missing ?? 'features.missing')
+  const match = rules.lookup({...subject, profile: 'M03.3', featureActive: features.includes('usstyle')}, operation)
+  return candidate(match.matches.length ? 'features.measured' : 'native.unmeasured', match)
+}
+
+export function tmuxLink(client: TmuxClient, rules = catalogue()) {
+  const {subject, version, features, request, setting, visible, missing} = measuredClient(client)
   function nativePath() {
-    if (!Array.isArray(features) || !features.length || features.some(f => !/^[a-zA-Z0-9_-]+$/.test(f))) {
-      return candidate('features.missing')
-    }
+    if (!features) return candidate('features.missing')
     const featureActive = features.includes('hyperlinks')
     // [LAW:domain-language] The E28c negative arm required a default request. E86 held the option fixed per pair.
     const profile = nativeProfile(version)
@@ -84,9 +100,6 @@ export function tmuxLink(client: TmuxClient, rules = catalogue()) {
     return candidate(match.matches.length ? 'gate.' + setting : 'wrapped.unmeasured', match)
   }
 
-  // [LAW:verifiable-goals] Only visible panes on the measured outer description were observed.
-  const missing = !version ? 'version.unknown' : !binary ? 'binary.missing' : term !== 'xterm-256color'
-    ? 'description.unmeasured' : visible !== true ? visible === false ? 'pane.hidden' : 'visibility.unknown' : undefined
   const native = missing ? candidate(missing) : nativePath()
   const wrapped = missing ? candidate(missing) : wrappedPath()
   const route = native.support === 'supported' ? 'native' : wrapped.support === 'supported' ? 'wrapped'

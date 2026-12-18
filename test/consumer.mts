@@ -271,3 +271,6 @@ for (const destination of [undefined, pane]) {
   if (result.vtOutput?.action !== (destination ? 'controls' : 'literal') ||
       result.input.receiver?.handlers?.hyperlink !== destination?.handlers.hyperlink) throw Error('Widget relay')
 }
+
+const shape = snapshot({output: {kind: 'browser'}, build: {product: 'xterm.js', version: '6.0.0'}})
+if (shape.check('underline.double').action.kind !== 'use') throw Error('Exact double underline encoding')
