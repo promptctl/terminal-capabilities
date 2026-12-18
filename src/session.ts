@@ -5,6 +5,7 @@ import {statuses, copyCapability, copyWindow, replyKey, type Reply, type Query} 
 import {copySizes, type GeometrySample} from './geometry.js'
 import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
 import {probeRefusal} from './decision.js'
+import {readTheme, type ThemeSurface} from './theme.js'
 import {cursorResponder} from './routes.js'
 
 type InputOwner = ReturnType<typeof createCoordinator>
@@ -214,7 +215,31 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     retireWhere(entry => affects(entry.query, entry.at))
   }
 
-  function invalidate(change: Change) {
+  // [LAW:no-ambient-temporal-coupling] A synchronous reply can leave the coordinator before probe commits it.
+  // The initiating renderer owns completion. Other renderers observe the existing interest.
+  async function refineTheme(surface: ThemeSurface, options?: ProbeOptions) {
+    const initial = base
+    const facts = {...surface}
+    const request = {...options, responder: facts.responder}
+    if (initial !== base) throw new Error('Session changed during theme selection')
+    const profile = readTheme(view(), facts)
+    if (!('query' in profile)) {
+      return Object.freeze({kind: profile.variant === 'neutral' ? 'unavailable' : 'current'} as const)
+    }
+    const key = slot(profile.query, facts.responder, facts.responder)
+    for (const entry of pending) {
+      if (entry.key === key) return Object.freeze({kind: 'pending'} as const)
+    }
+    const {outcome, applied} = await probe(profile.query, request)
+    return Object.freeze({kind: 'probe', outcome, applied} as const)
+  }
+
+  function invalidate(change: Change | Readonly<{theme: number}>) {
+    if (typeof change === 'object' && 'theme' in change) {
+      const at = change.theme
+      checkHop(at)
+      return expire('theme', at)
+    }
     if (change === 'resize') sizes.clear()
     expire(change)
   }
@@ -252,7 +277,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     status = 'attached'
     retireWhere(() => true)
   }
-  return Object.freeze({snapshot: view, probe, invalidate, resize, attach,
+  return Object.freeze({snapshot: view, probe, refineTheme, invalidate, resize, attach,
     declare(reply: Reply, position: Position = 0) { remember(reply, 'declared', position) },
     inject(reply: Reply, position: Position = 0) { remember(reply, 'injected', position) },
     suspend() { if (status === 'attached') leave('suspended') },

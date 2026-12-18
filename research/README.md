@@ -307,3 +307,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F99 · Competing actions under a stationary pointer](implementation/D5.5.md) · Replay with `python3 -IB research/implementation/overlap_read.py`.
 
 [F100 · Independent defaults on each surface](implementation/D6.1.md) · Replay with `python3 -IB research/implementation/defaults_read.py`.
+
+[F101 · Theme selection on the current surface](implementation/D6.2.md) · Replay with `python3 -IB research/implementation/theme_read.py`.

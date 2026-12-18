@@ -535,3 +535,23 @@ const display = readDefaults(session.snapshot(), 1)
 The host supplies the [coordinator](#share-a-probe) and owns input. Supply a responder only when you know which surface answers. Zero refers to the nearest surface. A reply without that attribution stays available via `readUnbound` and cannot establish a default. For a known host value use `session.declare({kind: 'colour', selector: 10, rgb: ['ff','ee','dd']}, {responder: 0})`.
 
 Foreground and background each report `status` of `reported` or `unknown`. A report retains the source, hexadecimal channels, bits per channel in the report and any probe timing. Silence can leave one channel unknown. A pane answer leaves an unseen outer display unknown. Call `session.invalidate('theme')` on a theme change. The [detached comparison](research/implementation/D6.1.md) checks both selectors independently.
+
+## Refine a renderer theme
+
+```js
+import {readTheme} from 'terminal-capabilities'
+
+const surface = {responder: 0, reverse: false, transparent: false}
+const first = readTheme(session.snapshot(), surface)
+draw(first.variant)  // close any synchronized frame here
+const update = await session.refineTheme(surface, {timeoutMs: 100})
+if (update.kind === 'probe' && update.applied) {
+  const next = readTheme(session.snapshot(), surface)
+  if (next.defaults.generation === first.defaults.generation &&
+      next.variant !== first.variant) draw(next.variant)
+}
+```
+
+Choose the responder and effective cell state for each frame. Normal opaque cells use the reported background. Reversed cells use the foreground. Omitted flags describe ordinary opaque cells. Pass `'unknown'` for unresolved effects. Transparency, unknown effects or a missing sample give `neutral`. A light or dark hint describes the background. It carries no legibility guarantee.
+
+Refinement asks only for a missing relevant channel. A concurrent caller gets `pending` and leaves completion to the initiating renderer. Known samples give `current` and an unresolvable background gives `unavailable`. Call `session.invalidate({theme: 0})` when only surface zero changes. Re-read the latest view and cell state before painting. See the [calibrated comparison](research/implementation/D6.2.md).

@@ -530,3 +530,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F100
 
 [D6.1](implementation/D6.1.md) · Detached tmux 3.8a answered each configured selector independently without an attached display. The installed session preserves precision and attributes only known responders. Silence leaves the missing channel unknown.
+
+## F101
+
+[D6.2](implementation/D6.2.md) · The installed renderer selected dark, light and dark against the E36 references without changing the original snapshot. A scoped invalidation preserved the other surface. A transparent background remained unresolved.
