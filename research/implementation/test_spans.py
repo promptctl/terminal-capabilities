@@ -4,7 +4,7 @@ from spans_read import read, load
 
 class Spans(TestCase):
     def setUp(self):
-        self.data = [load(id) for id in ('E104', 'E104b', 'E105')]
+        self.data = [load(id) for id in ('E104', 'E104b', 'E105b')]
 
     def test_independent_destination_and_neighbour(self):
         self.assertTrue(all(read(*self.data).values()))
@@ -15,7 +15,7 @@ class Spans(TestCase):
                          ['direct/red/installed', 'screen/yellow/installed'])
 
     def test_changing_a_second_decision(self):
-        self.data[-1]['rows'][-1]['plan']['foreground'] = 'basic'
+        self.data[-1]['rows'][4]['plan']['foreground'] = 'basic'
         self.assertFalse(read(*self.data)['withdrawal'])
 
     def test_uncontrolled_receipt(self):

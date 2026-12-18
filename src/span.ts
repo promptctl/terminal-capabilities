@@ -12,13 +12,12 @@ export function planSpan(view: Snapshot, {ownsStyle = false}: {ownsStyle?: boole
 
   // [LAW:domain-language] F97. When the widget supplies the same dashed shape, use the simpler encoding.
   const dashed = link.kind === 'use' && link.linkedUnderline === 'dashed'
-  const single = view.check('underline.single').action
-  const preferred = dashed && single.kind === 'use' ? single : view.check('underline.curly').action
-  const encoding = preferred.kind === 'use' ? preferred.encoding
-    : preferred.text === 'underline.single' ? preferred.text : undefined
-  const underline = full || hide ? encoding : undefined
-  // [LAW:single-enforcer] Hiding the shape cannot erase latent tint. Keep a usable line even without colour.
+  const ranked = dashed ? ['underline.single', 'underline.curly', 'underline.double'] as const
+    : ['underline.curly', 'underline.double', 'underline.single'] as const
+  const underline = full || hide ? ranked.find(op => view.check(op).action.kind === 'use') : undefined
   const tint = !!underline && full && view.check('underline.colour').action.kind === 'use'
-  const reset = foreground || tint ? 'style.reset' : underline ? hide ? 'underline.reset' : 'style.reset' : undefined
-  return Object.freeze({kind: 'write', link, foreground, underline, tint, reset} as const)
+  // [LAW:no-ambient-temporal-coupling] F96. A prior 24 can leave tint hidden until the next line.
+  const begin = full && (underline || foreground) ? 'style.reset' as const : undefined
+  const reset = begin ?? (underline ? 'underline.reset' : undefined)
+  return Object.freeze({kind: 'write', link, foreground, underline, tint, begin, reset} as const)
 }

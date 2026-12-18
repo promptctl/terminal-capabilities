@@ -48,7 +48,10 @@ def neighbours(pixels):
 
 def read(raw, overlay, trial, heading='Package checks'):
     require(overlay['source'] == digest(HERE/'spans.py'), 'original controls')
-    installed(trial, 'D5.3.md', '0.29.0', 'spans.mjs', 'spans.py', 'M03.5', heading=heading)
+    revised = heading == 'Package checks'
+    installed(trial, 'D5.3.md', '0.29.0', 'spans.mjs', 'span_trial.py' if revised else 'spans.py',
+              'M03.5c' if revised else 'M03.5', heading=heading, original_caller=None if revised else
+              '90f091dbc617ec53d0afbcb75a543d772d0d48577e569c0a8ef43e1f28adc2d0')
     checks, images = {}, {}
     for control, names, method, tool in [(raw, NAMES, 'M03.5', 'spans.py'), (overlay, EXTRA, 'M03.5b', 'overlay.py')]:
         require((control['question'], control['method'], control['recorder']) ==
@@ -73,8 +76,8 @@ def read(raw, overlay, trial, heading='Package checks'):
     checks['C8/discovery'] = all(v['initial']['style']['text'] == 'plain' and
         v['initial']['lineColour']['text'] == 'plain' and v['initial']['depth']['encoding'] == 'rgb' and
         v['initial']['span']['link']['text'] == 'include-url' for v in c8['trials'])
-    for (row, cells, pixels), name in zip(observations(trial, [*HOSTS,'direct'], TEXT),
-                                          ('red', 'linked', 'linked', 'yellow', 'linked'), strict=True):
+    rows = list(observations(trial, [*HOSTS]+['direct']*(4 if revised else 1), TEXT))
+    for (row, cells, pixels), name in zip(rows[:5], ('red', 'linked', 'linked', 'yellow', 'linked'), strict=True):
         h, plan = row['host'], row['plan']
         require(row['ns'] > 0, 'elapsed')
         link = plan['link']
@@ -83,15 +86,43 @@ def read(raw, overlay, trial, heading='Package checks'):
             link.get('linkedUnderline') == (None if h == 'screen' else 'dashed') and
             plan['foreground'] == ('basic' if h == 'screen' else 'indexed') and plan['underline'] == 'underline.single'
             and plan['tint'] is (name == 'red') and plan['reset'] == 'style.reset' and
-            row['emitted'] == stimulus(name) and cells == expect(h, name) and pixels == images[h, name])
-    first, last = trial['rows'][0], trial['rows'][-1]
+            plan.get('begin') == ('style.reset' if revised else None) and
+            row['emitted'] == prepared(name, revised) and cells == expect(h, name) and pixels == images[h, name])
+    first, last = trial['rows'][0], trial['rows'][4]
     checks['withdrawal'] = (last['withdrawn'] == 'xterm.js/6.0.0/underline.colour' and
                              last['plan'] == dict(first['plan'], tint=False))
+    if revised:
+        double, cells, pixels = rows[5]
+        prefix = 'xterm.js/6.0.0/underline.'
+        require(double['withdrawn'] == [dict(rule=prefix+k) for k in ('single', 'curly')], 'withdrawn shapes')
+        checks['double'] = (double['plan'] == dict(first['plan'], underline='underline.double') and
+            double['emitted'] == prepared('red', True).replace('1b5b346d', '1b5b343a326d', 1) and
+            cells == expect('direct', 'red') and pixels == images['direct', 'red'])
+        current = trial['inputs'][0]['target']
+        for prepare, (row, cells, pixels) in zip((False, True), rows[6:], strict=True):
+            require(row['input'] == dict(current, env=dict(current['env'], NO_COLOR='1')) and
+                    row['prepare'] is prepare, 'colour opt-out')
+            start = '\033[0m' if prepare else ''
+            marked = 'P[\033[58:2::255:0:0m\033[24m'+start+'\033[4m\033]8;;'+URI+'\033\\there\033]8;;\033\\\033[0m'
+            frame = marked+']('+URI+')[\033[36m\033[4mWW\033[0m]END'
+            require(row['emitted'] == frame.encode().hex(), 'prior tint stimulus')
+            expected = expect('direct', 'plain')
+            expected[2:7] = [[5, False, -1 if prepare else 0xff0000, not prepare, -1, URI]]*5
+            red = any(r > 100 and not g and not b for r,g,b in zip(pixels[::4], pixels[1::4], pixels[2::4]))
+            checks['armed/'+str(prepare)] = (cells == expected and red != prepare and
+                row['plan'] == dict(kind='write', link=first['plan']['link'], underline='underline.single',
+                                    tint=False, begin='style.reset', reset='style.reset'))
     return checks
 
 
+def prepared(name, revised):
+    return ('505b1b5b306d'+stimulus(name)[4:]) if revised else stimulus(name)
+
+
 if __name__ == '__main__':
-    result = read(load('E104'), load('E104b'), load('E105'))
+    result = read(load('E104'), load('E104b'), load('E105b'))
+    original = read(load('E104'), load('E104b'), load('E105'), 'First checks')
+    result.update({'first/'+k: v for k,v in original.items() if k.endswith('/installed')})
     failed = [k for k,v in result.items() if not v]
     print(len(result), 'comparisons. Challenged', failed)
     sys.exit(bool(failed))

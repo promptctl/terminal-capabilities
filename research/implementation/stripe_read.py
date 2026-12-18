@@ -56,11 +56,11 @@ def observations(data, hosts, text, *, original=False):
         yield row, view['cells'], pixels
 
 
-def installed(data, study, version, caller, recorder, method, question='Q03.1', heading='Package checks'):
+def installed(data, study, version, caller, recorder, method, question='Q03.1', heading='Package checks', original_caller=None):
     require((data['question'], data['method'], data['package']) == (question, method, version) and
             data['node'] == data['observer']['node'] and same_json(data['exit'], 0) and
             data['source'] == digest(ROOT/'evidence/E100.json') and data['adapter'] == digest(HERE/'stripes.py') and
-            data['caller'] == digest(HERE/caller) and data['recorder'] == digest(HERE/recorder), 'installed caller')
+            data['caller'] == (original_caller or digest(HERE/caller)) and data['recorder'] == digest(HERE/recorder), 'installed caller')
     section, = [s for s in (HERE/study).read_text().split('\n## ') if s.startswith(heading+'\n')]
     require(len(data['sha256']) == 64 and any(line.startswith('Node '+data['node']+' passed ') and
             'The '+version+' archive SHA-256 was '+chr(96)+data['sha256']+chr(96) in line

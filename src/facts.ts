@@ -46,15 +46,18 @@ export function nativeProfile(version: string | undefined) {
   return version === '3.8a' ? 'M02.3' : 'M07.4'
 }
 
+// [LAW:one-source-of-truth] Registration and client lookup use the same comparison identity.
+export const methods = {shape: 'M03.3', tint: 'M03.4', span: 'M03.5'} as const
+
 // [LAW:verifiable-goals] test/catalogue.test.mjs checks these points against E09 and the installed records.
 export function published(): Rule[] {
   const rules: Rule[] = []
   function source(evidence: string, method: string): Citation {
     return {finding: evidence === 'E09' ? 'F07' : 'F33', question: 'Q07.1', method, evidence}
   }
-  const lines = {question: 'Q03.1', method: 'M03.3', finding: 'F95', evidence: 'E100'}
+  const lines = {question: 'Q03.1', method: methods.shape, finding: 'F95', evidence: 'E100'}
   for (const shape of shapes) add('xterm.js', '6.0.0', shape, true, lines)
-  const tint = {question: 'Q03.1', method: 'M03.4', finding: 'F96', evidence: 'E102'}
+  const tint = {question: 'Q03.1', method: methods.tint, finding: 'F96', evidence: 'E102'}
   // [LAW:domain-language] Reset means resuming foreground inheritance. SGR 59 stored RGB white.
   add('xterm.js', '6.0.0', 'underline.colour', true, tint)
   effect('xterm.js', '6.0.0', 'stored-white', tint)
@@ -71,7 +74,7 @@ export function published(): Rule[] {
     add(product, version, feature, supported, citation, conditions, suffix, effect)
   }
   // [LAW:domain-language] A linked line's appearance is an independent property of the receiver.
-  const span = {question: 'Q03.1', method: 'M03.5', finding: 'F97', evidence: 'E104'}
+  const span = {question: 'Q03.1', method: methods.span, finding: 'F97', evidence: 'E104'}
   add('xterm.js', '6.0.0', 'osc8.parser', true, span)
   add('xterm.js', '6.0.0', 'osc8.dashed', true, span)
   add('xterm.js', '6.0.0', 'style.reset', true, span)

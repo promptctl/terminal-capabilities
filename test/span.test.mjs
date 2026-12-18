@@ -54,3 +54,15 @@ test('Omit style without ownership, omit unrestorable effects and respect rerout
   assert.equal(plan({...direct, role: 'machine'}).kind, 'reroute')
   assert.equal(plan({...direct, path: 'unknown'}).reset, undefined)
 })
+
+test('An owned span starts clean even with NO_COLOR, and a surviving double is usable alone', () => {
+  const clean = plan({...direct, env: {NO_COLOR: '1'}})
+  assert.equal(clean.begin, 'style.reset')
+  assert.equal(clean.reset, 'style.reset')
+  const scope = {target: 'editor', generation: 1, recipient: 'out'}
+  const observations = ['underline.curly', 'underline.single'].map(operation =>
+    ({operation, scope, source: 'host', kind: 'support', when: 'before', value: false}))
+  const double = plan({...direct, scope, observations})
+  assert.equal(double.underline, 'underline.double')
+  assert.equal(double.link.linkedUnderline, 'dashed')
+})
