@@ -45,6 +45,7 @@ try {
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
+    ['--overlap', ['overlap_trial.mjs', 'overlap_trial.py']],
     ['--dispatch', ['dispatches.mjs', 'dispatches.py']],
     ['--spans', ['spans.mjs', 'span_trial.py']],
     ['--tint', ['tint.mjs', 'tint.py']],

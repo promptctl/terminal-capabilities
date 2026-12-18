@@ -19,7 +19,7 @@ const write = (name, data = '') => writeFileSync(root + '/' + name, data)
 const host = () => JSON.parse(readFileSync(root+'/state'))
 const product = JSON.parse(readFileSync(app + '/Resources/app/product.json'))
 const result = {
-  question: 'Q31.1', method: 'M31.2', order, utc: new Date().toISOString(), node: process.version,
+  question: 'Q31.1', method: 'M31.2b', order, utc: new Date().toISOString(), node: process.version,
   os: execFileSync('sw_vers', ['-buildVersion'], {encoding:'utf8'}).trim(), arch: process.arch,
   build: product.commit, sweepHash, playwright: JSON.parse(readFileSync(local('../../../node_modules/playwright-core/package.json'))).version,
   collector: digest(local('desktop.mjs')), extension: digest(local('extension.cjs')), widgets: [], actions: []

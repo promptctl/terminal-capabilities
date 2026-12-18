@@ -573,6 +573,6 @@ Capture rendered text, screen geometry and pointer indication independently. In 
 
 Predict that OSC wins the overlap when available and that fresh provider-only letters activate the selected lifetime. Classify old, current, absent, duplicate or unintended callbacks against each row's intended destination. A valid disagreement challenges precedence or freshness. Preserve all outcomes, including absent returns and quiet neighbours. Exercise the shipped assessment on captured registration observations, independently of the offline reader. Close the profile, remove scratch files, dispose all registrations and widgets, and never navigate externally.
 
-### M31.2b · Q31.1 · Reverse desktop order with a startup allowance
+## Q31.1 · M31.2b
 
 E109b reached the workbench but produced no extension state in the 20 s readiness window. Keep that run as a failed setup, with no gestures. For E109c allow 90 s for the isolated development extension to initialize. Repeat BA once with M31.2's identical widget, movement, destination, timing after initialization and rejection criteria. Compare E108, E109 and this completed reverse arm in the installed M31.2 replay.
