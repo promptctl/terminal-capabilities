@@ -1,0 +1,211 @@
+{
+  "question": "Q01.3",
+  "method": "M01.3",
+  "utc": "2026-12-18T13:05:45.963643+00:00",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "recorder": "8b26d33e8a8c1fe859c8b6256d162775849653b0052412b7be8395a270ad6286",
+  "harness": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "rows": [
+    {
+      "style": "default",
+      "facts": [
+        "3.8a",
+        "0",
+        "default",
+        "default"
+      ],
+      "exit": "0",
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "tmux-256color",
+        "foreground": true,
+        "start": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 204608542
+        },
+        "10": {
+          "sent": "1b5d31303b3f07",
+          "reply": "",
+          "end_ns": 153223625
+        },
+        "11": {
+          "sent": "1b5d31313b3f07",
+          "reply": "",
+          "end_ns": 155089708
+        },
+        "end": {
+          "sent": "1b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 204539916
+        },
+        "restored": true
+      },
+      "removed": true
+    },
+    {
+      "style": "fg=#e8d8c8",
+      "facts": [
+        "3.8a",
+        "0",
+        "fg=#e8d8c8",
+        "fg=#e8d8c8"
+      ],
+      "exit": "0",
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "tmux-256color",
+        "foreground": true,
+        "start": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 202465208
+        },
+        "10": {
+          "sent": "1b5d31303b3f07",
+          "reply": "1b5d31303b7267623a653865382f643864382f6338633807",
+          "end_ns": 155183791
+        },
+        "11": {
+          "sent": "1b5d31313b3f07",
+          "reply": "",
+          "end_ns": 152188000
+        },
+        "end": {
+          "sent": "1b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 200071500
+        },
+        "restored": true
+      },
+      "removed": true
+    },
+    {
+      "style": "bg=#123456",
+      "facts": [
+        "3.8a",
+        "0",
+        "bg=#123456",
+        "bg=#123456"
+      ],
+      "exit": "0",
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "tmux-256color",
+        "foreground": true,
+        "start": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 200236583
+        },
+        "10": {
+          "sent": "1b5d31303b3f07",
+          "reply": "",
+          "end_ns": 152526416
+        },
+        "11": {
+          "sent": "1b5d31313b3f07",
+          "reply": "1b5d31313b7267623a313231322f333433342f3536353607",
+          "end_ns": 150418417
+        },
+        "end": {
+          "sent": "1b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 204001875
+        },
+        "restored": true
+      },
+      "removed": true
+    },
+    {
+      "style": "fg=#e8d8c8,bg=#123456",
+      "facts": [
+        "3.8a",
+        "0",
+        "fg=#e8d8c8,bg=#123456",
+        "fg=#e8d8c8,bg=#123456"
+      ],
+      "exit": "0",
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "tmux-256color",
+        "foreground": true,
+        "start": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 205145792
+        },
+        "10": {
+          "sent": "1b5d31303b3f07",
+          "reply": "1b5d31303b7267623a653865382f643864382f6338633807",
+          "end_ns": 155208917
+        },
+        "11": {
+          "sent": "1b5d31313b3f07",
+          "reply": "1b5d31313b7267623a313231322f333433342f3536353607",
+          "end_ns": 155055833
+        },
+        "end": {
+          "sent": "1b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 200185708
+        },
+        "restored": true
+      },
+      "removed": true
+    },
+    {
+      "style": "fg=#e8d8c8,bg=#abcdef",
+      "facts": [
+        "3.8a",
+        "0",
+        "fg=#e8d8c8,bg=#abcdef",
+        "fg=#e8d8c8,bg=#abcdef"
+      ],
+      "exit": "0",
+      "child": {
+        "size": [
+          80,
+          24
+        ],
+        "term": "tmux-256color",
+        "foreground": true,
+        "start": {
+          "sent": "1b5b333b37481b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 200375667
+        },
+        "10": {
+          "sent": "1b5d31303b3f07",
+          "reply": "1b5d31303b7267623a653865382f643864382f6338633807",
+          "end_ns": 152398666
+        },
+        "11": {
+          "sent": "1b5d31313b3f07",
+          "reply": "1b5d31313b7267623a616261622f636463642f6566656607",
+          "end_ns": 154577667
+        },
+        "end": {
+          "sent": "1b5b366e",
+          "reply": "1b5b333b3752",
+          "end_ns": 204733500
+        },
+        "restored": true
+      },
+      "removed": true
+    }
+  ]
+}

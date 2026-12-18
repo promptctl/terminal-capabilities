@@ -292,3 +292,10 @@ const displayed: DisplayedLink = {scope: {target: 'terminal', recipient: 'widget
   encoding: 'osc8', label: 'there', uri: 'https://example.org'}
 if (assessActivation(shape, {current: displayed}).status !== 'unknown') throw Error('Unbound display')
 if (planSpan(shape, {activation: {current: null}}).kind !== 'write') throw Error('Missing provider')
+
+import {readDefaults} from 'terminal-capabilities'
+const colours = createSession({output: {kind: 'browser'}, scope: widget})
+colours.declare({kind: 'colour', selector: 11, rgb: ['0','aB','ccD']}, {responder: 0})
+const defaults = readDefaults(colours.snapshot())
+if (defaults.background.status !== 'reported' || defaults.background.bits[2] !== 12 ||
+    defaults.foreground.status !== 'unknown') throw Error('Missing channel or precision lost')

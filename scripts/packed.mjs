@@ -45,6 +45,7 @@ try {
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
+    ['--defaults', ['defaults.mjs', 'defaults.py']],
     ['--overlap', ['overlap_trial.mjs', 'overlap_trial.py']],
     ['--dispatch', ['dispatches.mjs', 'dispatches.py']],
     ['--spans', ['spans.mjs', 'span_trial.py']],
@@ -66,6 +67,7 @@ try {
     const instrument = instruments.get(process.argv[i])
     if (!instrument || !process.argv[i + 1]) throw new Error('Expected one of ' + [...instruments.keys()].join(', ') + ' and a new output path')
     const [child, recorder] = instrument
+    if (child === 'defaults.mjs') writeFileSync(join(root, 'probe-host.mjs'), readFileSync('test/probe-host.mjs'))
     if (child === 'spans.mjs') writeFileSync(join(root, 'adopters.mjs'), readFileSync('research/implementation/adopters.mjs'))
     writeFileSync(join(root, basename(child)), readFileSync(join('research/implementation', child)))
     execFileSync('python3', ['-IB', resolve('research/implementation', recorder), process.execPath,

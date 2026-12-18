@@ -67,3 +67,4 @@ export type {MouseMode, MouseEncoding, MouseCoordinates, MouseRequest} from './m
 export {planSpan} from './span.js'
 export {assessActivation} from './activation.js'
 export type {ActivationEvidence, DisplayedLink, LinkGesture} from './activation.js'
+export {readDefaults} from './defaults.js'
