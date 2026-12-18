@@ -274,3 +274,7 @@ for (const destination of [undefined, pane]) {
 
 const shape = snapshot({output: {kind: 'browser'}, build: {product: 'xterm.js', version: '6.0.0'}})
 if (shape.check('underline.double').action.kind !== 'use') throw Error('Exact double underline encoding')
+
+if (shape.check('underline.colour').action.kind !== 'use' ||
+    shape.check('underline.reset').inference?.reset !== 'hidden-retains-colour' ||
+    shape.check('underline.colour.reset').inference?.reset !== 'stored-white') throw Error('Line reset')

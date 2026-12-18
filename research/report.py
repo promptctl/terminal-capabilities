@@ -95,6 +95,7 @@ INDEX = {
     "F93": (["Q20.1"], ["E95","E95b","E95c", "E95d"], "Diagnostic · select the actual writer before composing logger effects"),
     "F94": (["Q13.1"], ["E96","E97b","E98","E99","E99b"], "Writer · foreground VT before and after resize"),
     "F95": (["Q03.1"], ["E100","E100b","E101","E101b"], "Underline shapes on four paths"),
+    "F96": (["Q03.1"], ["E102","E103","E103b","E103c"], "Independent line colour and reset"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}

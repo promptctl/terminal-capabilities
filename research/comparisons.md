@@ -534,3 +534,9 @@ Separately drive the installed 0.27.0 caller with these observed facts. Reuse th
 ## Q03.1 · M03.3b
 
 E100 held hyperlinks enabled. E04 varied it independently but did not request double. Repeat the raw M03.3 controls with the same instruments and profile except omit -T for the baseline tmux launch and request only usstyle for the other. Verify both lack hyperlinks before and after. Predict the same styled cells, inverse and pixels as their E100 peers. A disagreement narrows the rule to the measured pair. Keep the E100 client inputs and original hyperlink setting for the release repeat of the installed caller.
+
+## Q03.1 · M03.4
+
+D5.2. Keep M03.3 builds, paths, paired readbacks, timing, receiver, cleanup and invalidation controls. Compare a fixed P[AWWXXWWZ]END row. Leave the neighbours plain. Set yellow at A, then start a single or curly line on WW. Compare no tint with SGR 58:2::255:0:0 before A and after starting the line. For XX separately keep styling, reset tint with 59, hide with 24, or reset all with 0 and reapply yellow. Change foreground to cyan, reapply the shape without 58 on the second WW, then hide it on Z. Include a line-free control.
+
+Predict stored red and red pixels where 58 survives. A valid selective colour restoration must keep the shape, match the untreated hue on XX and follow cyan on the next WW. Distinguish explicit white from inheritance. A successful 24 clears the shape on XX. Test latent tint by re-enabling. A lost shape cannot establish colour, and changed reset neighbours challenge the corresponding claim. Inspect foreground, inverse, line mode, hue and same-position crops separately. Compare the installed caller's actual choices against these observations for both an existing single line and a requested curly one. The fixture owns its row and may use a full reset. No inference about restoring an arbitrary inherited style.

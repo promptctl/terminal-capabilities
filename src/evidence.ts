@@ -5,7 +5,7 @@ import {selectInput, type InputHandle} from './input.js'
 import {colourEncoding, operations} from './operations.js'
 import {copyPath, type Path} from './routes.js'
 import {preferences, type ColourIntent, type Depth, type Resolver} from './preferences.js'
-import type {Build} from './versions.js'
+import {products, type Build} from './versions.js'
 import {describeTerminfo, type Terminfo} from './terminfo.js'
 
 export type Operation = ReturnType<typeof operations>[number]
@@ -102,7 +102,7 @@ export function copyObservation(item: Observation, vocabulary = operations()): O
 
 function copyBuild(build: Build) {
   const {product, version, binary, variant = 'upstream'} = build
-  if (!['alacritty', 'tmux', 'vte', 'wezterm', 'xterm.js'].includes(product) ||
+  if (!products.includes(product) ||
     !['upstream', 'fork', 'backport', 'unknown'].includes(variant) ||
     (version !== undefined && typeof version !== 'string') ||
     (binary !== undefined && typeof binary !== 'string')) throw new TypeError('Invalid build')
