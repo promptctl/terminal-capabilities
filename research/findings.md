@@ -542,3 +542,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F103
 
 [D6.4](implementation/D6.4.md) · The installed host preserved a newer parent title and reported the retained stack frame. Equal RGB under different ownership required opposite cleanup. A confirmed save survived an interrupted or refused set. Failed or uncertain restoration remained visible. The simulations use host events. See E69 for the earlier destructive pop.
+
+## F104
+
+[D6.5](implementation/D6.5.md) · E117 and E117b failed calibration or startup. E117c measured 104 frames directly and via tmux on kitty 0.51.1. A reported parent choice survived in 16 cases, including an identical preview colour. Both withheld events led to destructive recovery. E118 reproduced the commands and four refused recoveries. The host must identify ownership. These rasters cannot establish desktop compositing.

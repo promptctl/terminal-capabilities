@@ -313,3 +313,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F102 · Indexed palette readback and explicit recovery](implementation/D6.3.md) · Replay with `python3 -IB research/implementation/entries_read.py`.
 
 [F103 · Ownership and interrupted appearance changes](implementation/D6.4.md) · Replay with `python3 -IB research/implementation/ownership_read.py`.
+
+[F104 · Preview paint and a competing owner](implementation/D6.5.md) · Replay with `python3 -IB research/implementation/paint_read.py`.
