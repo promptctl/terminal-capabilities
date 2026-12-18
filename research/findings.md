@@ -534,3 +534,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F101
 
 [D6.2](implementation/D6.2.md) · The installed renderer selected dark, light and dark against the E36 references without changing the original snapshot. A scoped invalidation preserved the other surface. A transparent background remained unresolved.
+
+## F102
+
+[D6.3](implementation/D6.3.md) · On kitty 0.51.1 directly and through tmux 3.8a, writing the saved custom entry over a distinct preview recovered it at the child. Only the direct stack did so. E55 reset lost the custom entry on both paths. Installed lookup alone granted no write. The effective recipient and continued applicability of the calibration remain host facts.

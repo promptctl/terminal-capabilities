@@ -321,3 +321,11 @@ if (frames.join() !== '0/light,1/neutral,1/dark' || readTheme(firstFrame, displa
   throw Error('Unexpected theme redraw')
 }
 renderer.close()
+
+import {readPalette} from 'terminal-capabilities'
+const previewSession = createSession({scope: widget, output: {kind: 'browser'}})
+previewSession.declare({kind: 'palette', index: 67, rgb: ['f','Ab','1234']}, {responder: 0})
+const entry = readPalette(previewSession.snapshot(), 67)
+if (entry.original?.rgb[1] !== 'Ab' || entry.action.kind !== 'skip') throw Error('Read alone cannot grant set')
+previewSession.invalidate({palette: 67})
+if (readPalette(previewSession.snapshot(), 67).original) throw Error('Stale preview')

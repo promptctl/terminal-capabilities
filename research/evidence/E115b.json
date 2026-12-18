@@ -1,0 +1,374 @@
+{
+  "utc": "2026-12-18T13:36:50.826900+00:00",
+  "question": "Q18.2",
+  "method": "M18.4",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.33.0",
+  "sha256": "f5db46a3a59a0a008d65a4a520f4c0ca6c5aed119dd9460403bed465eba6c472",
+  "node": "v26.15.0",
+  "controls": {
+    "evidence/E55.json": "51e0bc1357bc73811af893561d25b6823de96fd3f4975d20f7a29ece10cbd1bc",
+    "evidence/E114.json": "ab98bd429b0c03ad21b7d3fe5d7b93873041ef45e95f15138e4ee094099a5017"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a",
+    "probe-host.mjs": "6b16c2a87dddac34fd6c2a1607768f2e58f9e17ed4dc814bc142a81aefc10614"
+  },
+  "recorder": "b8eaf6752fb2224d7d17cc42ddbdb6f1306eb417ec51bac65a3d82ea23df2a94",
+  "caller": "e020a036e856f6489bcd82f69cdf32da6b3e0443f247ca4c20b5b6ed4339a939",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 79581625,
+  "cases": [
+    {
+      "recipient": "direct",
+      "arm": "lookup",
+      "applied": true,
+      "outcome": "reply",
+      "late": false,
+      "sent": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "returned": "1b5d343b36383b7267623a312f322f3307",
+      "original": {
+        "scope": {
+          "target": "child",
+          "generation": 1,
+          "recipient": "direct"
+        },
+        "index": 67,
+        "rgb": [
+          "1212",
+          "3434",
+          "5656"
+        ]
+      },
+      "first": "skip",
+      "mutation": "unknown",
+      "action": {
+        "kind": "skip",
+        "cause": "support.missing"
+      }
+    },
+    {
+      "recipient": "direct",
+      "arm": "measured",
+      "applied": true,
+      "outcome": "reply",
+      "late": false,
+      "sent": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "returned": "1b5d343b36383b7267623a312f322f3307",
+      "original": {
+        "scope": {
+          "target": "child",
+          "generation": 1,
+          "recipient": "direct"
+        },
+        "index": 67,
+        "rgb": [
+          "1212",
+          "3434",
+          "5656"
+        ]
+      },
+      "first": "skip",
+      "measured": {
+        "mutation": true,
+        "stack": true,
+        "restore": true
+      },
+      "mutation": "supported",
+      "action": {
+        "kind": "restore",
+        "original": {
+          "scope": {
+            "target": "child",
+            "generation": 1,
+            "recipient": "direct"
+          },
+          "index": 67,
+          "rgb": [
+            "1212",
+            "3434",
+            "5656"
+          ]
+        }
+      }
+    },
+    {
+      "recipient": "direct",
+      "arm": "ungranted",
+      "applied": true,
+      "outcome": "reply",
+      "late": false,
+      "sent": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "returned": "1b5d343b36383b7267623a312f322f3307",
+      "original": {
+        "scope": {
+          "target": "child",
+          "generation": 1,
+          "recipient": "direct"
+        },
+        "index": 67,
+        "rgb": [
+          "1212",
+          "3434",
+          "5656"
+        ]
+      },
+      "first": "skip",
+      "measured": {
+        "mutation": true,
+        "stack": true,
+        "restore": true
+      },
+      "mutation": "supported",
+      "action": {
+        "kind": "skip",
+        "cause": "palette.grant-required"
+      }
+    },
+    {
+      "recipient": "direct",
+      "arm": "unbound",
+      "applied": true,
+      "outcome": "reply",
+      "late": false,
+      "sent": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "returned": "1b5d343b36383b7267623a312f322f3307",
+      "first": "skip",
+      "measured": {
+        "mutation": true,
+        "stack": true,
+        "restore": true
+      },
+      "mutation": "supported",
+      "action": {
+        "kind": "stack"
+      }
+    },
+    {
+      "recipient": "direct",
+      "arm": "late",
+      "applied": false,
+      "outcome": "timeout",
+      "late": true,
+      "sent": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "returned": "1b5d343b36383b7267623a312f322f33071b5d343b36373b7267623a313231322f333433342f353635361b5c",
+      "first": "skip",
+      "measured": {
+        "mutation": true,
+        "stack": true,
+        "restore": true
+      },
+      "mutation": "supported",
+      "action": {
+        "kind": "stack"
+      }
+    },
+    {
+      "recipient": "direct",
+      "arm": "deny",
+      "applied": false,
+      "outcome": "skipped",
+      "late": false,
+      "sent": [],
+      "returned": "",
+      "first": "skip",
+      "measured": {
+        "mutation": true,
+        "stack": true,
+        "restore": true
+      },
+      "mutation": "supported",
+      "action": {
+        "kind": "stack"
+      }
+    },
+    {
+      "recipient": "tmux",
+      "arm": "lookup",
+      "applied": true,
+      "outcome": "reply",
+      "late": false,
+      "sent": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "returned": "1b5d343b36383b7267623a312f322f3307",
+      "original": {
+        "scope": {
+          "target": "child",
+          "generation": 1,
+          "recipient": "tmux"
+        },
+        "index": 67,
+        "rgb": [
+          "1212",
+          "3434",
+          "5656"
+        ]
+      },
+      "first": "skip",
+      "mutation": "unknown",
+      "action": {
+        "kind": "skip",
+        "cause": "support.missing"
+      }
+    },
+    {
+      "recipient": "tmux",
+      "arm": "measured",
+      "applied": true,
+      "outcome": "reply",
+      "late": false,
+      "sent": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "returned": "1b5d343b36383b7267623a312f322f3307",
+      "original": {
+        "scope": {
+          "target": "child",
+          "generation": 1,
+          "recipient": "tmux"
+        },
+        "index": 67,
+        "rgb": [
+          "1212",
+          "3434",
+          "5656"
+        ]
+      },
+      "first": "skip",
+      "measured": {
+        "mutation": true,
+        "stack": false,
+        "restore": true
+      },
+      "mutation": "supported",
+      "action": {
+        "kind": "restore",
+        "original": {
+          "scope": {
+            "target": "child",
+            "generation": 1,
+            "recipient": "tmux"
+          },
+          "index": 67,
+          "rgb": [
+            "1212",
+            "3434",
+            "5656"
+          ]
+        }
+      }
+    },
+    {
+      "recipient": "tmux",
+      "arm": "ungranted",
+      "applied": true,
+      "outcome": "reply",
+      "late": false,
+      "sent": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "returned": "1b5d343b36383b7267623a312f322f3307",
+      "original": {
+        "scope": {
+          "target": "child",
+          "generation": 1,
+          "recipient": "tmux"
+        },
+        "index": 67,
+        "rgb": [
+          "1212",
+          "3434",
+          "5656"
+        ]
+      },
+      "first": "skip",
+      "measured": {
+        "mutation": true,
+        "stack": false,
+        "restore": true
+      },
+      "mutation": "supported",
+      "action": {
+        "kind": "skip",
+        "cause": "palette.grant-required"
+      }
+    },
+    {
+      "recipient": "tmux",
+      "arm": "unbound",
+      "applied": true,
+      "outcome": "reply",
+      "late": false,
+      "sent": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "returned": "1b5d343b36383b7267623a312f322f3307",
+      "first": "skip",
+      "measured": {
+        "mutation": true,
+        "stack": false,
+        "restore": true
+      },
+      "mutation": "supported",
+      "action": {
+        "kind": "skip",
+        "cause": "palette.stack-failed"
+      }
+    },
+    {
+      "recipient": "tmux",
+      "arm": "late",
+      "applied": false,
+      "outcome": "timeout",
+      "late": true,
+      "sent": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "returned": "1b5d343b36383b7267623a312f322f33071b5d343b36373b7267623a313231322f333433342f353635361b5c",
+      "first": "skip",
+      "measured": {
+        "mutation": true,
+        "stack": false,
+        "restore": true
+      },
+      "mutation": "supported",
+      "action": {
+        "kind": "skip",
+        "cause": "palette.stack-failed"
+      }
+    },
+    {
+      "recipient": "tmux",
+      "arm": "deny",
+      "applied": false,
+      "outcome": "skipped",
+      "late": false,
+      "sent": [],
+      "returned": "",
+      "first": "skip",
+      "measured": {
+        "mutation": true,
+        "stack": false,
+        "restore": true
+      },
+      "mutation": "supported",
+      "action": {
+        "kind": "skip",
+        "cause": "palette.stack-failed"
+      }
+    }
+  ]
+}

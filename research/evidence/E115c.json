@@ -1,0 +1,121 @@
+{
+  "utc": "2026-12-18T13:36:50.933369+00:00",
+  "question": "Q18.2",
+  "method": "M18.5",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.33.0",
+  "sha256": "f5db46a3a59a0a008d65a4a520f4c0ca6c5aed119dd9460403bed465eba6c472",
+  "node": "v26.15.0",
+  "controls": {
+    "evidence/E114.json": "ab98bd429b0c03ad21b7d3fe5d7b93873041ef45e95f15138e4ee094099a5017"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a",
+    "probe-host.mjs": "6b16c2a87dddac34fd6c2a1607768f2e58f9e17ed4dc814bc142a81aefc10614"
+  },
+  "recorder": "f245426cbeabd5aac2ca1dad462ce7af9423d7054aae36cf2aba8307bf006fee",
+  "caller": "d06de4546e208d8ca3ab85b605b237ab00e8614c64d7d1af83944266aa3056a6",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 71848750,
+  "cases": [
+    {
+      "handles": {
+        "palette.query": "answered",
+        "palette.set": "native"
+      },
+      "applied": true,
+      "current": {
+        "at": 0,
+        "generation": 1,
+        "source": "probe",
+        "reply": {
+          "kind": "palette",
+          "index": 67,
+          "rgb": [
+            "1212",
+            "3434",
+            "5656"
+          ]
+        },
+        "timing": {
+          "sentAt": 0,
+          "receivedAt": 4
+        },
+        "responder": 0
+      },
+      "action": {
+        "kind": "skip",
+        "cause": "support.missing"
+      },
+      "at": 1,
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ]
+    },
+    {
+      "handles": {
+        "palette.query": "native",
+        "palette.set": "native"
+      },
+      "responder": 1,
+      "applied": true,
+      "current": {
+        "at": 1,
+        "generation": 1,
+        "source": "probe",
+        "reply": {
+          "kind": "palette",
+          "index": 67,
+          "rgb": [
+            "1212",
+            "3434",
+            "5656"
+          ]
+        },
+        "timing": {
+          "sentAt": 0,
+          "receivedAt": 4
+        },
+        "responder": 1
+      },
+      "original": {
+        "scope": {
+          "target": "child",
+          "generation": 1,
+          "recipient": "display"
+        },
+        "index": 67,
+        "rgb": [
+          "1212",
+          "3434",
+          "5656"
+        ]
+      },
+      "action": {
+        "kind": "skip",
+        "cause": "support.missing"
+      },
+      "at": 1,
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ]
+    },
+    {
+      "handles": {
+        "palette.query": "native",
+        "palette.set": "native"
+      },
+      "applied": true,
+      "action": {
+        "kind": "skip",
+        "cause": "support.missing"
+      },
+      "at": 1,
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ]
+    }
+  ]
+}

@@ -108,3 +108,93 @@ test('rollback needs its own delivery path and an interactive recipient', () => 
     assert.deepEqual(planPalette(target(both, options), 67, original).action, {kind: 'skip', cause})
   }
 })
+
+import {createSession, parseReply, queryBytes, readPalette} from 'terminal-capabilities'
+import {fixture} from './probe-host.mjs'
+
+const q = {kind: 'palette', index: 67}
+const answer = Buffer.from('\x1b]4;67;rgb:f/A0/0123\x07')
+const preview = ['abab','cdcd','efef']
+const trial = {scope, responder: 0, index: 67, baseline: original.rgb, requested: preview,
+  changed: preview, popped: preview, preview, recovered: original.rgb}
+
+test('OSC 4 has one bounded selector and preserves reported precision', () => {
+  assert.deepEqual(parseReply(answer), {...q, rgb: ['f','A0','0123']})
+  for (const index of [0,255]) assert.equal(Buffer.from(queryBytes({...q,index})).toString(),
+    '\x1b]4;' + index + ';?\x1b\\')
+  for (const index of [-1,256,1.1,NaN]) assert.throws(() => queryBytes({...q,index}))
+  for (const bad of ['256;rgb:a/b/c','0;rgb:a/b','1;rgb:00000/b/c','0;rgb:a/b/c;1;rgb:a/b/c']) {
+    assert.equal(parseReply(Buffer.from('\x1b]4;' + bad + '\x07')), undefined)
+  }
+})
+
+test('palette permissions and path apply before dispatch, unknown support can be probed', async () => {
+  for (const facts of [{observations: [{...grant, operation:'palette.query', value:'deny'}]},
+    {path: 'unknown'}, {role:'machine'}, {output:{kind:'pipe'}}, {formatter:{'palette.query':'strip'}},
+    {observations: [support('palette.query', false)]}]) {
+    const h = fixture(true)
+    const s = createSession({scope,output,...facts}, h.coordinator)
+    assert.equal((await s.probe(q)).outcome.kind, 'skipped')
+    assert.equal(h.writes.length, 0)
+    h.clean()
+  }
+  const h = fixture(true)
+  const s = createSession({scope,output}, h.coordinator)
+  const p = s.probe(q, {responder:0})
+  h.send(answer)
+  s.invalidate({palette:67})
+  assert.equal((await p).applied, false)
+  h.clean()
+})
+
+test('only matched trials can establish a way back and negative evidence still wins', () => {
+  const s = createSession({scope,output, observations:[grant]})
+  s.declare({...q,rgb:original.rgb}, {responder:0})
+  const before = s.snapshot()
+  assert.equal(readPalette(before,67,trial).action.kind, 'restore')
+  for (const change of [{scope:{...scope,generation:2}}, {index:68}, {responder:1}, {baseline:preview},
+    {preview:original.rgb}, {changed:original.rgb}, {recovered:preview}]) {
+    assert.equal(readPalette(before,67,{...trial,...change}).action.kind,'skip')
+  }
+  const bad = createSession({scope,output, observations:[grant, support('palette.set',false)]})
+  bad.declare({...q,rgb:original.rgb}, {responder:0})
+  assert.equal(readPalette(bad.snapshot(),67,trial).set.support, 'conflict')
+  s.invalidate('theme')
+  assert.equal(readPalette(s.snapshot(),67,trial).original,undefined)
+  assert.equal(readPalette(s.snapshot(),67,{...trial,popped:original.rgb}).action.kind,'stack')
+  assert.equal(readPalette(before,67).original.rgb[1],'3434')
+})
+
+test('a responding pane cannot provide the outer original', () => {
+  const s = createSession({scope,output,path:{hops:[{kind:'layer',handles:{'palette.query':'native'}}],end:'display'}})
+  s.declare({...q,rgb:original.rgb},{responder:0})
+  s.declare({...q,rgb:original.rgb},1)
+  assert.equal(readPalette(s.snapshot(),67).original,undefined)
+  s.declare({...q,rgb:preview},{responder:1})
+  assert.deepEqual(readPalette(s.snapshot(),67).original.rgb,preview)
+})
+
+test('equivalent intensities and a suspended owner cannot authorize a preview', () => {
+  const s = createSession({scope,output,observations:[grant]})
+  const equal = {...trial,baseline:['ab','cd','ef'],popped:preview,recovered:preview}
+  assert.equal(readPalette(s.snapshot(),67,equal).action.kind,'skip')
+  s.suspend()
+  assert.equal(readPalette(s.snapshot(),67,{...trial,popped:original.rgb}).action.cause,'inactive')
+})
+
+test('declared pane readback never becomes a rollback for a forwarded write', async () => {
+  const h = fixture(true)
+  const handles = {'palette.query':'answered','palette.set':'native'}
+  const path = {end:'display',hops:[{kind:'layer',handles}]}
+  const s = createSession({scope,output,path,observations:write},h.coordinator)
+  await assert.rejects(s.probe(q,{responder:1}),/Contradictory/)
+  const p = s.probe(q)
+  h.send(answer)
+  const profile = readPalette((await p).snapshot,67,trial)
+  assert.equal(profile.current.responder,0)
+  assert.deepEqual(profile.current.reply.rgb,['f','A0','0123'])
+  assert.equal(profile.original,undefined)
+  assert.equal(profile.measured,undefined)
+  assert.equal(profile.action.kind,'skip')
+  h.clean()
+})
