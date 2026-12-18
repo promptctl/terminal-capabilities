@@ -1,4 +1,4 @@
-"""M32.4. Only the private window is photographed. Save calibrated patch measurements."""
+"""M32.5. Only the private window is photographed. Save calibrated patch measurements."""
 from itertools import product
 from pathlib import Path
 import re
@@ -29,14 +29,19 @@ def frame(ordinal):
     return content + b'\x1b[0mAFTER'
 
 
-def pixels(root):
-    start = time.monotonic_ns()
+def screenshot(root):
     from PIL import Image
     path = root / 'frame.png'
     surface.control(root, 'screenshot', str(path))
     with Image.open(path) as capture:
         image = capture.convert('RGB')
     path.unlink()
+    return image
+
+
+def pixels(root):
+    start = time.monotonic_ns()
+    image = screenshot(root)
     x,y,w,h = surface.locate(image)
 
     def area(start, width):
@@ -59,7 +64,12 @@ def defaults():
 def observe(root, route, row):
     with surface.owner(row):
         row['kitten_sha256'] = surface.digest((root/'kitten').read_text())
-        row['warmup'] = surface.ask(b'\x1b[3;7H\x1b[6n', rb'\x1b\[3;7R', 1)
+        surface.emit(surface.CALIBRATION)
+        ready = screenshot(root)
+        row['ready'] = dict(dimensions=ready.size,stripe=surface.locate(ready))
+        row['warmup'] = surface.ask(b'\x1b[3;7H\x1b[6n', rb'(?:\x1b\[\d+;\d+R)*', 1)
+        if row['warmup']['reply'] != b'\x1b[3;7R'.hex():
+            raise ValueError('cursor warmup')
         row['start'] = defaults()
 
         def sample(change=b''):
@@ -107,4 +117,4 @@ def observe(root, route, row):
 
 
 if __name__ == '__main__':
-    surface.run('Q32.1','M32.4',observe,timeout=150)
+    surface.run('Q32.1','M32.5',observe,timeout=150)

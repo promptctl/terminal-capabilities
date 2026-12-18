@@ -1,0 +1,729 @@
+{
+  "utc": "2026-12-18T14:00:52.797726+00:00",
+  "question": "Q32.1",
+  "method": "M32.5",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.34.1",
+  "sha256": "f1c4d53835b88d30caced12cdf451d46c67ae83a41d756794429141afe4ec9ea",
+  "node": "v26.15.0",
+  "controls": {
+    "evidence/E114.json": "ab98bd429b0c03ad21b7d3fe5d7b93873041ef45e95f15138e4ee094099a5017",
+    "evidence/E117c.json": "c226984127272bc37ceb7632e4c91e39c7994a5bd07a7c834dd198fbdf0c6bd5"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a",
+    "probe-host.mjs": "6b16c2a87dddac34fd6c2a1607768f2e58f9e17ed4dc814bc142a81aefc10614"
+  },
+  "recorder": "0f89041e465776b8be6cdac61773ea410204d0176d24fe6dd1ce81cd448cb98a",
+  "caller": "9c9a8ed0ee5943382b717811a5454bbac70e0159b2be7587b27d64b27f2382e3",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 97523208,
+  "cases": [
+    {
+      "route": "direct",
+      "interrupt": false,
+      "notified": false,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        },
+        {
+          "kind": "restore",
+          "attempt": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+          "delivered": "1b5d343b36373b7267623a313231322f333433342f353635361b5c"
+        }
+      ],
+      "status": "released",
+      "handoff": []
+    },
+    {
+      "route": "direct",
+      "interrupt": false,
+      "notified": false,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        },
+        {
+          "kind": "restore",
+          "attempt": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+          "delivered": ""
+        }
+      ],
+      "status": "failed",
+      "handoff": [
+        {
+          "scope": {
+            "target": "child",
+            "generation": 1,
+            "recipient": "direct"
+          },
+          "subject": {
+            "operation": "palette.set",
+            "index": 67
+          },
+          "reason": "failed",
+          "outstanding": "restore",
+          "original": {
+            "scope": {
+              "target": "child",
+              "generation": 1,
+              "recipient": "direct"
+            },
+            "index": 67,
+            "rgb": [
+              "1212",
+              "3434",
+              "5656"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "route": "direct",
+      "interrupt": false,
+      "notified": true,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "direct",
+      "interrupt": false,
+      "notified": true,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "direct",
+      "interrupt": false,
+      "notified": true,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "direct",
+      "interrupt": false,
+      "notified": true,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "direct",
+      "interrupt": true,
+      "notified": false,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        },
+        {
+          "kind": "restore",
+          "attempt": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+          "delivered": "1b5d343b36373b7267623a313231322f333433342f353635361b5c"
+        }
+      ],
+      "status": "released",
+      "handoff": []
+    },
+    {
+      "route": "direct",
+      "interrupt": true,
+      "notified": false,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        },
+        {
+          "kind": "restore",
+          "attempt": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+          "delivered": ""
+        }
+      ],
+      "status": "failed",
+      "handoff": [
+        {
+          "scope": {
+            "target": "child",
+            "generation": 1,
+            "recipient": "direct"
+          },
+          "subject": {
+            "operation": "palette.set",
+            "index": 67
+          },
+          "reason": "failed",
+          "outstanding": "restore",
+          "original": {
+            "scope": {
+              "target": "child",
+              "generation": 1,
+              "recipient": "direct"
+            },
+            "index": 67,
+            "rgb": [
+              "1212",
+              "3434",
+              "5656"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "route": "direct",
+      "interrupt": true,
+      "notified": true,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "direct",
+      "interrupt": true,
+      "notified": true,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "direct",
+      "interrupt": true,
+      "notified": true,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "direct",
+      "interrupt": true,
+      "notified": true,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "direct",
+      "interrupt": true,
+      "notified": false,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        },
+        {
+          "kind": "restore",
+          "attempt": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+          "delivered": "1b5d343b36373b7267623a313231322f333433342f353635361b5c"
+        }
+      ],
+      "status": "released",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": false,
+      "notified": false,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        },
+        {
+          "kind": "restore",
+          "attempt": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+          "delivered": "1b5d343b36373b7267623a313231322f333433342f353635361b5c"
+        }
+      ],
+      "status": "released",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": false,
+      "notified": false,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        },
+        {
+          "kind": "restore",
+          "attempt": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+          "delivered": ""
+        }
+      ],
+      "status": "failed",
+      "handoff": [
+        {
+          "scope": {
+            "target": "child",
+            "generation": 1,
+            "recipient": "tmux"
+          },
+          "subject": {
+            "operation": "palette.set",
+            "index": 67
+          },
+          "reason": "failed",
+          "outstanding": "restore",
+          "original": {
+            "scope": {
+              "target": "child",
+              "generation": 1,
+              "recipient": "tmux"
+            },
+            "index": 67,
+            "rgb": [
+              "1212",
+              "3434",
+              "5656"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "route": "tmux",
+      "interrupt": false,
+      "notified": true,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": false,
+      "notified": true,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": false,
+      "notified": true,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": false,
+      "notified": true,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": true,
+      "notified": false,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        },
+        {
+          "kind": "restore",
+          "attempt": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+          "delivered": "1b5d343b36373b7267623a313231322f333433342f353635361b5c"
+        }
+      ],
+      "status": "released",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": true,
+      "notified": false,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        },
+        {
+          "kind": "restore",
+          "attempt": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+          "delivered": ""
+        }
+      ],
+      "status": "failed",
+      "handoff": [
+        {
+          "scope": {
+            "target": "child",
+            "generation": 1,
+            "recipient": "tmux"
+          },
+          "subject": {
+            "operation": "palette.set",
+            "index": 67
+          },
+          "reason": "failed",
+          "outstanding": "restore",
+          "original": {
+            "scope": {
+              "target": "child",
+              "generation": 1,
+              "recipient": "tmux"
+            },
+            "index": 67,
+            "rgb": [
+              "1212",
+              "3434",
+              "5656"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "route": "tmux",
+      "interrupt": true,
+      "notified": true,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": true,
+      "notified": true,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": true,
+      "notified": true,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": true,
+      "notified": true,
+      "refuse": true,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        }
+      ],
+      "status": "superseded",
+      "handoff": []
+    },
+    {
+      "route": "tmux",
+      "interrupt": true,
+      "notified": false,
+      "refuse": false,
+      "first": "neutral",
+      "normal": "dark",
+      "reverse": "light",
+      "requests": [
+        "1b5d343b36373b3f1b5c"
+      ],
+      "commands": [
+        {
+          "kind": "set",
+          "attempt": "1b5d343b36373b236162636465661b5c",
+          "delivered": "1b5d343b36373b236162636465661b5c"
+        },
+        {
+          "kind": "restore",
+          "attempt": "1b5d343b36373b7267623a313231322f333433342f353635361b5c",
+          "delivered": "1b5d343b36373b7267623a313231322f333433342f353635361b5c"
+        }
+      ],
+      "status": "released",
+      "handoff": []
+    }
+  ]
+}
