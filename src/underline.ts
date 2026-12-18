@@ -1,12 +1,8 @@
 import {references, type catalogue} from './catalogue.js'
-import type {Reply} from './replies.js'
+import {decodeHex, type Reply} from './replies.js'
 import {context, display, type textDecision} from './decision.js'
 import {reason, type Capture, type Reasons} from './evidence.js'
-import {carriesText, isShape, type Attribute, type Shape} from './operations.js'
-
-const fancyUnderlines: readonly Attribute[] = [
-  'underline.double', 'underline.curly', 'underline.dotted', 'underline.dashed'
-]
+import {canSimplify, carriesText, isShape, type Attribute, type Shape} from './operations.js'
 
 type Rules = ReturnType<typeof catalogue>
 export type NamedLookup = (name: string) => Extract<Reply, {kind: 'capability'}> | undefined
@@ -21,6 +17,7 @@ function encoding(name: string, value: unknown) {
 function infer(input: Capture, operation: Shape, rules: Rules, named?: NamedLookup) {
   const names = operation === 'underline.single' ? ['smul', 'Smulx'] : ['Smulx']
   const entry = input.terminfo
+  // [LAW:domain-language] TERM binds the local database. A remote answer is bound by the session.
   const local = entry && input.env.TERM === entry.term ? names.find(name => {
     const item = entry.lookup(name, 'string').result
     return item.status === 'value' && encoding(name, item.value)
@@ -28,7 +25,7 @@ function infer(input: Capture, operation: Shape, rules: Rules, named?: NamedLook
   const remote = names.find(name => {
     const answer = named?.(name)
     if (answer?.status !== 'value') return false
-    const bytes = answer.valueHex.replace(/../g, pair => String.fromCharCode(parseInt(pair, 16)))
+    const bytes = decodeHex(answer.valueHex)
     return encoding(name, bytes)
   })
   const point = input.build && rules.lookup(input.build, operation)
@@ -43,6 +40,7 @@ function assessment(input: Capture, operation: Attribute, rules: Rules, named?: 
   const result = context(input, operation, undefined, rules)
   const {facts, checkEnabled, delivery, blocks} = result
   const inference = isShape(operation) ? infer(input, operation, rules, named) : undefined
+  // [LAW:single-enforcer] A scoped measurement or conflict outranks a general encoder hint.
   const support = facts.support === 'unknown' && inference ? inference.support : facts.support
   if (!display(input)) blocks.push(reason('sink.redirected'))
   checkEnabled()
@@ -63,7 +61,7 @@ export function attributeDecision<K extends Attribute>(input: Capture, operation
 
   // [LAW:one-source-of-truth] A label may fail before trying any simpler line. Keep even a rejected attempt.
   const label = carriesText(operation) ? text.advice.action : undefined
-  const single = !usable && label?.kind === 'write' && fancyUnderlines.includes(operation)
+  const single = !usable && label?.kind === 'write' && canSimplify(operation)
     ? assessment(input, 'underline.single', rules, named) : undefined
   const related = single ? [text, single] : label ? [text] : []
   const action = label?.kind === 'reroute'

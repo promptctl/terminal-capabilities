@@ -51,7 +51,7 @@ function token(value: string | undefined) {
 }
 
 type Facts = ReturnType<typeof assess>
-type Decision = {facts: Facts; related?: readonly {facts: Facts; reasons: readonly Reason<string>[]; usable: boolean; support?: Facts["support"]}[]}
+type Decision = {facts: Facts; related?: readonly {facts: Facts; reasons: readonly Reason<string>[]; usable: boolean; support?: Facts['support']}[]}
 
 // [LAW:single-enforcer] Share exactly the observations consulted by the decision with its correction path.
 function assessments({facts, related = []}: Decision) {

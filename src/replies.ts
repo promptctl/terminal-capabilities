@@ -86,6 +86,10 @@ export function replyKey(query: Query): string {
 }
 
 // [LAW:parse-dont-validate] Match entire seven-bit frames. Never decode the surrounding user input.
+export function decodeHex(encoded: string) {
+  return encoded.replace(/../g, pair => String.fromCharCode(parseInt(pair, 16)))
+}
+
 export function parseReply(frame: Uint8Array): Reply | undefined {
   if (frame.length > frameLimit || frame[0] !== 27) return
   const text = String.fromCharCode(...frame)
@@ -97,8 +101,7 @@ export function parseReply(frame: Uint8Array): Reply | undefined {
   const capability = /^\x1bP([01])\+r((?:[\da-fA-F]{2})+)(?:=(.*))?\x1b\\$/.exec(text)
   if (capability) {
     const echo = capability[2]!, valueHex = capability[3]
-    let name = ''
-    for (let i = 0; i < echo.length; i += 2) name += String.fromCharCode(parseInt(echo.slice(i, i + 2), 16))
+    const name = decodeHex(echo)
     const status = capability[1] === '0' ? 'refused' : valueHex === undefined ? 'present' : 'value'
     return copyCapability({name, status, valueHex})
   }

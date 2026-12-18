@@ -4,14 +4,14 @@ from shapes_read import load, read
 
 class Shapes(TestCase):
     def setUp(self):
-        self.raw, self.trial = load('E100'), load('E101')
+        self.raw, self.trial = load('E100'), load('E101b')
 
     def test_moved_shape_and_inverse(self):
         self.assertTrue(all(read(self.raw, self.trial).values()))
         self.trial['observer']['visits'][2]['cells'][6][0] = 1
         self.raw['observer']['visits'][11]['cells'][-1][1] = False
         outcome = read(self.raw, self.trial)
-        self.assertEqual([k for k,v in outcome.items() if not v], ['screen/raw', 'styled/installed'])
+        self.assertEqual([k for k,v in outcome.items() if not v], ['screen/requested/independent', 'screen/raw', 'styled/installed'])
 
     def test_unchanged_grid_different_paint(self):
         visits = self.trial['observer']['visits']

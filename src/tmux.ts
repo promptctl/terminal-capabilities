@@ -34,7 +34,8 @@ export function copyClient(client: TmuxClient) {
   if (allowPassthrough !== undefined && !['unsupported', 'on', 'off', 'all'].includes(allowPassthrough)) {
     throw new TypeError('Invalid allow-passthrough readback')
   }
-  const tokens = typeof features === 'string' ? features.split(',') : features && [...features]
+  // [LAW:parse-dont-validate] An explicit empty inventory differs from a missing observation.
+  const tokens = features === '' ? [] : typeof features === 'string' ? features.split(',') : features && [...features]
   if (tokens && !tokens.every(t => typeof t === 'string')) {
     throw new TypeError('Expected a tmux client feature list')
   }
@@ -64,7 +65,7 @@ function measuredClient(client: TmuxClient) {
   // [LAW:verifiable-goals] Only visible panes on the measured outer description were observed.
   const missing = !version ? 'version.unknown' : !binary ? 'binary.missing' : term !== 'xterm-256color'
     ? 'description.unmeasured' : visible !== true ? visible === false ? 'pane.hidden' : 'visibility.unknown' : undefined
-  const effective = Array.isArray(features) && features.length && features.every(f => /^[a-zA-Z0-9_-]+$/.test(f))
+  const effective = Array.isArray(features) && features.every(f => /^[a-zA-Z0-9_-]+$/.test(f))
     ? features : undefined
   return {subject, version, request, setting, visible, features: effective, missing}
 }

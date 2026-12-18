@@ -20,13 +20,20 @@ def grid(styles, inverse=False):
     return [(styles[i//4] if char == 'W' else 0, inverse and i >= 10) for i, char in enumerate(LABEL)]
 
 
-def read(raw, trial):
+def read(raw, trial, *, initial=False):
     require((raw['question'], raw['method']) == ('Q03.1', 'M03.3'), 'registration')
-    installed(trial, 'D5.1.md', '0.27.0', 'shapes.mjs', 'stripes.py', 'M03.3')
+    installed(trial, 'D5.1.md', '0.27.0', 'shapes.mjs', 'stripes.py', 'M03.3',
+              heading='First checks' if initial else 'Package checks')
     controls, results = {}, {}
     samples = [(host, name) for host in HOSTS for name in NAMES]
-    visits = observations(raw, [h for h, _ in samples], LABEL)
-    for (host, name), (row, cells, pixels) in zip(samples, visits, strict=True):
+    hosts = [h for h, _ in samples]
+    visits = observations(raw, hosts, LABEL, original=True)
+    peer = load('E100b')
+    require((peer['question'], peer['method'], peer['links']) == ('Q03.1', 'M03.3b', False), 'unpaired features')
+    pairs = observations(peer, hosts, LABEL)
+    for (host, name), (row, cells, pixels), (other, compared, crop) in zip(samples, visits, pairs, strict=True):
+        require(other['emitted'] == row['emitted'] and other['name'] == name, 'different intervention')
+        results[host+'/'+name+'/independent'] = cells == compared and crop == pixels
         styles = {'plain': (0, 0, 0), 'single': SINGLE, 'requested': RICH}[name]
         require(row['name'] == name and row['emitted'] == stimulus(styles), 'stimulus')
         if name == 'requested':
@@ -40,7 +47,7 @@ def read(raw, trial):
             require(ok and pixels == controls[name], 'plain or single control')
         else:
             results[host+'/raw'] = ok and (pixels == controls[name] if styles == RICH else pixels != controls[name])
-    for row, cells, pixels in observations(trial, HOSTS, LABEL):
+    for row, cells, pixels in observations(trial, HOSTS, LABEL, original=initial):
         host = row['host']
         styles = RICH if host in ('direct', 'styled') else SINGLE
         require(type(row['ns']) is int and row['ns'] > 0, 'timing')
@@ -57,6 +64,7 @@ def read(raw, trial):
 
 
 if __name__ == '__main__':
-    outcomes = read(load('E100'), load('E101'))
-    print(outcomes)
+    require(all(read(load('E100'), load('E101'), initial=True).values()), 'initial caller')
+    outcomes = read(load('E100'), load('E101b'))
+    print('Differing frames', [name for name, ok in outcomes.items() if not ok])
     require(all(outcomes.values()), 'contrary shape')

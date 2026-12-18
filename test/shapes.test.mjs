@@ -28,6 +28,10 @@ test('F95 • effective shape features and exact build points are independently 
       const withdrawn = snapshot({output, ...target}, catalogue(undefined, [{rule: id}]))
       assert.equal(withdrawn.check(shape).action.text, 'underline.single')
     }
+    for (const features of [[], '']) {
+      const empty = {kind: 'tmux', client: {...hop.client, features}}
+      assert.equal(line({build, path: path(empty)}).action.text, 'underline.single')
+    }
     for (const lost of [{binary: undefined}, {visible: false}, {term: 'other'}, {features: undefined}]) {
       assert.equal(line({build, path: path({kind: 'tmux', client: {...hop.client, ...lost}})}).action.text, 'plain')
     }

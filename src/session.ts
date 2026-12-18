@@ -121,6 +121,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     const version = end === undefined ? undefined : retained.get(slot({kind: 'version'}, end, end))
     const identity = version?.reply.kind === 'version'
       ? {at: version.at, source: version.source, identity: version.reply.identity} : undefined
+    // [LAW:domain-language] An intermediary can report its own template without speaking for the display.
     const current = end === undefined || !retained.size ? base : withDisplay(input, rules, identity, name => {
       const answer = retained.get(slot({kind: 'capability', name}, end, end))
       return answer?.reply.kind === 'capability' ? answer.reply : undefined

@@ -18,9 +18,12 @@ def load(name):
     return json.loads((ROOT/'evidence'/f'{name}.json').read_bytes())
 
 
-def observations(data, hosts, text):
+def observations(data, hosts, text, *, original=False):
     files = ('implementation/stripe.py', 'display/capture.py', 'display/stripe.mjs', 'display/package-lock.json')
-    require(data['instruments'] == {p: digest(ROOT/p) for p in files}, 'instruments')
+    tools = {p: digest(ROOT/p) for p in files}
+    if original:
+        tools['implementation/stripe.py'] = '734160c21f1bdb832dae91f9e0b3077fe1f00c6dd3a30518936fe49d5131265f'
+    require(data['instruments'] == tools, 'instruments')
     require(data['tmux'] == 'tmux 3.8a' and data['screen'] == 'Screen version 4.00.03 (FAU) 23-Oct-06' and
             data['description'] == '1337bed9e9bb93e5f5fe4a0a2b418db3562d986f211a79279692a65feb3cbf88' and
             data['binaries'] == dict(tmux=BINARY, screen='62f72353da838904561822411b16470aaceb48e8b097bc98d07b534705e4e5a5'),
@@ -34,7 +37,8 @@ def observations(data, hosts, text):
         writer = row['writer']
         active = None
         if host in ('tmux', 'styled'):
-            active = TERM+'|1|1|'+FEATURES+(',usstyle' if host == 'styled' else '')
+            flags = FEATURES.replace(',hyperlinks', '') if data['method'] == 'M03.3b' else FEATURES
+            active = TERM+'|1|1|'+flags+(',usstyle' if host == 'styled' else '')
         pane = 'tmux-256color' if active else 'screen.'+TERM if host == 'screen' else TERM
         require(row['host'] == host and writer['before'] == writer['after'] == active and row['pane_term'] == pane,
                 'changed path')

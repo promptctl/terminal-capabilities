@@ -51,15 +51,18 @@ def emit(path):
 
 
 # [LAW:effects-at-boundaries] Receiver inventory is read inside the isolated pane, independent of its launcher.
-def send(host, data):
+def send(host, data, links):
     with tempfile.TemporaryDirectory(dir='/tmp') as tmp:
         path = Path(tmp)
         (path/'frame').write_text(data)
         command = []
         if host in ('tmux', 'styled'):
             (path/'rc').write_text('set -g status off\nset -g set-titles off\n')
-            command = ['tmux', '-S', str(path/'s'), '-f', str(path/'rc'), '-T',
-                       'hyperlinks' if host == 'tmux' else 'hyperlinks,usstyle', 'new-session']
+            flags = (['hyperlinks'] if links else []) + (['usstyle'] if host == 'styled' else [])
+            command = ['tmux', '-S', str(path/'s'), '-f', str(path/'rc')]
+            if flags:
+                command.extend(['-T', ','.join(flags)])
+            command.append('new-session')
         elif host == 'screen':
             command = ['screen', '-m', '-S', path.name, '-c', '/dev/null']
         elif host != 'direct':
@@ -83,7 +86,7 @@ def environment():
 def observe(data, cases, node='node'):
     data['rows'] = []
     for case in cases:
-        data['rows'].append({**send(case['host'], case['emitted']), **case})
+        data['rows'].append({**send(case['host'], case['emitted'], data.get('links', True)), **case})
     result = subprocess.run([node, WIDGET], text=True, check=True, timeout=60, capture_output=True,
                             input=json.dumps([r['frame_hex'] for r in data['rows']]))
     data['observer'] = json.loads(result.stdout)
@@ -114,4 +117,6 @@ if __name__ == '__main__':
     if sys.argv[1] == '--emit':
         emit(Path(sys.argv[2]))
     else:
-        save(sys.argv[1], dict(question='Q03.1', method='M03.3', **environment()), shapes())
+        links = '--no-links' not in sys.argv
+        save(sys.argv[1], dict(question='Q03.1', method='M03.3' if links else 'M03.3b',
+                               links=links, **environment()), shapes())

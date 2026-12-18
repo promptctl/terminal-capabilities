@@ -2,6 +2,11 @@
 export const shapes = ['underline.single', 'underline.double', 'underline.curly'] as const
 export type Shape = typeof shapes[number]
 export function isShape(op: string): op is Shape { return shapes.some(shape => shape === op) }
+// [LAW:single-enforcer] Trace exactly the fallback the renderer may choose.
+export function canSimplify(operation: string) {
+  return operation === 'underline.dotted' || operation === 'underline.dashed' ||
+    isShape(operation) && operation !== 'underline.single'
+}
 export function attributes() {
   return ['bold', 'faint', 'italic', 'inverse', 'strike', 'overline',
     ...shapes, 'underline.dotted', 'underline.dashed',

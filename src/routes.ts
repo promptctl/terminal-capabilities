@@ -1,4 +1,4 @@
-import {isShape, asksForReply, colourEncoding} from './operations.js'
+import {canSimplify, isShape, asksForReply, colourEncoding} from './operations.js'
 import type {catalogue} from './catalogue.js'
 import {copyClient, tmuxShape, tmuxLink, type TmuxClient} from './tmux.js'
 import type {WriterFacts, Operation} from './evidence.js'
@@ -234,7 +234,7 @@ function walk(input: WriterFacts, operation: Operation, writer: ReturnType<typeo
 
 // [LAW:domain-language] Delivery ends at the parser boundary. It cannot attest to activation or paint.
 export function tracePath(input: WriterFacts, operation: Operation, rules?: Rules) {
-  const alternatives: Operation[] = operation === 'underline.curly' || operation === 'underline.double' ? ['underline.single', 'text']
+  const alternatives: Operation[] = canSimplify(operation) ? ['underline.single', 'text']
     : operation === 'hyperlink' || operation === 'underline.single' ? ['text'] : []
   const candidates = alternatives.map(op => Object.freeze({operation: op, ...walk(input, op, writerBarrier(input, op), rules)}))
   return Object.freeze({operation, ...walk(input, operation, writerBarrier(input, operation), rules), alternatives: Object.freeze(candidates)})
