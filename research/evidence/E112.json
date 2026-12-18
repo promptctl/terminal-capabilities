@@ -1,0 +1,1409 @@
+{
+  "utc": "2026-12-18T13:07:16.556744+00:00",
+  "question": "Q01.3",
+  "method": "M01.3",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.31.0",
+  "sha256": "93dc69d7caf21d07a3c1edca8885a06ccdbca1f937f9a4ce4413efe0ae5bd328",
+  "node": "v26.15.0",
+  "controls": {
+    "evidence/E111.json": "7bd43580e5409818da6697d7ad498962078423cbd5ffa3d87bd791022753d7b3",
+    "foundations/colour/E36.json": "15343a42e863c1c1471ae9d74d428fcccb6cc6cca505cd8490bb2de3fbbc452f"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a",
+    "probe-host.mjs": "6b16c2a87dddac34fd6c2a1607768f2e58f9e17ed4dc814bc142a81aefc10614"
+  },
+  "recorder": "297b71fa6a3b77046862fe1bd5cf113c06aa1f15a6549d48b389d3f117367323",
+  "caller": "5b4626d91ef323f5cc5eb00250f77dea8966cc47ec011ea38e39b373e488fa04",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 80179292,
+  "cases": [
+    {
+      "name": "default",
+      "responder": 0,
+      "outcomes": [
+        {
+          "kind": "timeout",
+          "applied": false
+        },
+        {
+          "kind": "timeout",
+          "applied": false
+        }
+      ],
+      "requests": [
+        "1b5d31303b3f07",
+        "1b5d31313b3f07"
+      ],
+      "before": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "default"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "default"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "current": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "default"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "default"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "after": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "default"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "default"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "name": "fg=#e8d8c8",
+      "responder": 0,
+      "outcomes": [
+        {
+          "kind": "reply",
+          "applied": true
+        },
+        {
+          "kind": "timeout",
+          "applied": false
+        }
+      ],
+      "requests": [
+        "1b5d31303b3f07",
+        "1b5d31313b3f07"
+      ],
+      "before": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "current": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "e8e8",
+              "d8d8",
+              "c8c8"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 0,
+              "receivedAt": 7
+            }
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "after": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "name": "bg=#123456",
+      "responder": 0,
+      "outcomes": [
+        {
+          "kind": "timeout",
+          "applied": false
+        },
+        {
+          "kind": "reply",
+          "applied": true
+        }
+      ],
+      "requests": [
+        "1b5d31303b3f07",
+        "1b5d31313b3f07"
+      ],
+      "before": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "bg=#123456"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "bg=#123456"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "current": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "bg=#123456"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "1212",
+              "3434",
+              "5656"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 150,
+              "receivedAt": 157
+            }
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "bg=#123456"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "after": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "bg=#123456"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "bg=#123456"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "name": "fg=#e8d8c8,bg=#123456",
+      "responder": 0,
+      "outcomes": [
+        {
+          "kind": "reply",
+          "applied": true
+        },
+        {
+          "kind": "reply",
+          "applied": true
+        }
+      ],
+      "requests": [
+        "1b5d31303b3f07",
+        "1b5d31313b3f07"
+      ],
+      "before": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#123456"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#123456"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "current": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#123456"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "e8e8",
+              "d8d8",
+              "c8c8"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 0,
+              "receivedAt": 7
+            }
+          },
+          "background": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "1212",
+              "3434",
+              "5656"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 7,
+              "receivedAt": 14
+            }
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#123456"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "after": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#123456"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#123456"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "name": "fg=#e8d8c8,bg=#abcdef",
+      "responder": 0,
+      "outcomes": [
+        {
+          "kind": "reply",
+          "applied": true
+        },
+        {
+          "kind": "reply",
+          "applied": true
+        }
+      ],
+      "requests": [
+        "1b5d31303b3f07",
+        "1b5d31313b3f07"
+      ],
+      "before": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#abcdef"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#abcdef"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "current": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#abcdef"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "e8e8",
+              "d8d8",
+              "c8c8"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 0,
+              "receivedAt": 7
+            }
+          },
+          "background": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "abab",
+              "cdcd",
+              "efef"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 7,
+              "receivedAt": 14
+            }
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#abcdef"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "after": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#abcdef"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "fg=#e8d8c8,bg=#abcdef"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "name": "direct",
+      "responder": 0,
+      "outcomes": [
+        {
+          "kind": "reply",
+          "applied": true
+        },
+        {
+          "kind": "reply",
+          "applied": true
+        }
+      ],
+      "requests": [
+        "1b5d31303b3f07",
+        "1b5d31313b3f07"
+      ],
+      "before": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "direct"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "current": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "direct"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "e8e8",
+              "d8d8",
+              "c8c8"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 0,
+              "receivedAt": 7
+            }
+          },
+          "background": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "1111",
+              "2222",
+              "3333"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 7,
+              "receivedAt": 14
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "direct"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "name": "layered",
+      "outcomes": [
+        {
+          "kind": "reply",
+          "applied": true
+        },
+        {
+          "kind": "reply",
+          "applied": true
+        }
+      ],
+      "requests": [
+        "1b5d31303b3f07",
+        "1b5d31313b3f07"
+      ],
+      "before": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "current": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "unattributed"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "unattributed"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "after": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "name": "layered",
+      "responder": 0,
+      "outcomes": [
+        {
+          "kind": "reply",
+          "applied": true
+        },
+        {
+          "kind": "reply",
+          "applied": true
+        }
+      ],
+      "requests": [
+        "1b5d31303b3f07",
+        "1b5d31313b3f07"
+      ],
+      "before": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "current": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "e8e8",
+              "d8d8",
+              "c8c8"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 0,
+              "receivedAt": 7
+            }
+          },
+          "background": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "1111",
+              "2222",
+              "3333"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 7,
+              "receivedAt": 14
+            }
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "after": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "name": "layered",
+      "responder": 1,
+      "outcomes": [
+        {
+          "kind": "reply",
+          "applied": true
+        },
+        {
+          "kind": "reply",
+          "applied": true
+        }
+      ],
+      "requests": [
+        "1b5d31303b3f07",
+        "1b5d31313b3f07"
+      ],
+      "before": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "current": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "e8e8",
+              "d8d8",
+              "c8c8"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 0,
+              "receivedAt": 7
+            }
+          },
+          "background": {
+            "status": "reported",
+            "source": "probe",
+            "rgb": [
+              "1111",
+              "2222",
+              "3333"
+            ],
+            "bits": [
+              16,
+              16,
+              16
+            ],
+            "timing": {
+              "sentAt": 7,
+              "receivedAt": 14
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "layered"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "status": "closed"
+    },
+    {
+      "name": "host",
+      "responder": 1,
+      "outcomes": [],
+      "requests": [],
+      "before": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "host"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "host"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "current": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "host"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "host"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "reported",
+            "source": "declared",
+            "rgb": [
+              "F",
+              "a0",
+              "dEf"
+            ],
+            "bits": [
+              4,
+              8,
+              12
+            ]
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "after": [
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "host"
+          },
+          "generation": 3,
+          "at": 0,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        },
+        {
+          "scope": {
+            "target": "out",
+            "generation": 3,
+            "recipient": "host"
+          },
+          "generation": 3,
+          "at": 1,
+          "foreground": {
+            "status": "unknown",
+            "reason": "missing"
+          },
+          "background": {
+            "status": "unknown",
+            "reason": "missing"
+          }
+        }
+      ],
+      "status": "closed"
+    }
+  ]
+}

@@ -515,3 +515,23 @@ const result = planSpan(view, {activation: {current, observed}})
 Positions are one-based inclusive cells on one row. Save the subject as it was when observing the clicks. Each gesture records `{row, column, callbacks}`. Each intercepted callback supplies `{provider, registration, uri, accepted}` and, when available, its actual `region` with row, start and end. Record an empty callback array for each quiet neighbour. Keep the raw records private. The library performs no clicks.
 
 Use `assessActivation(view, {current, observed})` to check dispatch alone. Passing `current: null` reports a retired registration. A missing, incomplete or old sample keeps the address visible even with an earlier blanket assertion. A wrong callback on the current label suppresses OSC 8. A complete plain-text provider comparison cannot establish activation of a newly linked label. See [the installed widget](research/implementation/D5.4.md).
+
+## Read the defaults of one surface
+
+```js
+import {createSession, readDefaults} from 'terminal-capabilities'
+
+const session = createSession({
+  output: {kind: 'tty'},
+  path: {hops: [{kind: 'unknown'}], end: 'display'}
+}, coordinator)
+
+// Here the host knows the configured pane answers this request.
+await session.probe({kind: 'colour', selector: 11}, {responder: 0})
+const pane = readDefaults(session.snapshot())
+const display = readDefaults(session.snapshot(), 1)
+```
+
+The host supplies the [coordinator](#share-a-probe) and owns input. Supply a responder only when you know which surface answers. Zero refers to the nearest surface. A reply without that attribution stays available via `readUnbound` and cannot establish a default. For a known host value use `session.declare({kind: 'colour', selector: 10, rgb: ['ff','ee','dd']}, {responder: 0})`.
+
+Foreground and background each report `status` of `reported` or `unknown`. A report retains the source, hexadecimal channels, bits per channel in the report and any probe timing. Silence can leave one channel unknown. A pane answer leaves an unseen outer display unknown. Call `session.invalidate('theme')` on a theme change. The [detached comparison](research/implementation/D6.1.md) checks both selectors independently.

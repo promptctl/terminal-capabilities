@@ -18,7 +18,7 @@ export type SessionSnapshot = Snapshot & Readonly<{
   generation: number
   status: Status
   read(query: Query, at?: number): Reading | undefined
-  readUnbound(query: Extract<Query, {kind: 'capability'}> | {kind: 'version'}, at?: number): Reading | undefined
+  readUnbound(query: UnboundQuery, at?: number): Reading | undefined
   sizes(at?: number): ReturnType<typeof copySizes>
 }>
 
@@ -83,9 +83,11 @@ function copy(reply: Reply): Reply {
 
 // [LAW:one-source-of-truth] A writer-only observation must neither replace nor cancel an attributed one.
 function slot(query: Query, at: number, responder?: number) {
-  const scope = (query.kind === 'version' || query.kind === 'capability') && responder !== undefined ? 'responder:' : ''
+  const scope = (query.kind === 'version' || query.kind === 'capability' || query.kind === 'colour') && responder !== undefined ? 'responder:' : ''
   return scope + at + ':' + replyKey(query)
 }
+
+type UnboundQuery = Extract<Query, {kind: 'capability' | 'colour'}> | {kind: 'version'}
 
 type Position = number | Readonly<{responder: number}>
 
@@ -128,7 +130,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     })
     const result = {...current, ...attachment,
       sizes: (at = 0) => grids.get(at) ?? copySizes([]),
-      readUnbound: (query: {kind: 'version'}, at = 0) => retained.get(slot(query, at)),
+      readUnbound: (query: UnboundQuery, at = 0) => retained.get(slot(query, at)),
       read: (query: Query, at = 0) => retained.get(slot(query, at, at)) ?? retained.get(slot(query, at))}
     Object.defineProperty(result, 'input', {value: input, enumerable: false})
     return Object.freeze(result)
