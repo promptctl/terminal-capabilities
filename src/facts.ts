@@ -1,4 +1,4 @@
-import {lineControls, shapes, type LineOperation} from './operations.js'
+import {shapes, type LineOperation} from './operations.js'
 import type {Product} from './versions.js'
 
 // [LAW:types-are-the-program] Each rule describes one property with its own provenance.
@@ -13,6 +13,13 @@ export type Conditions = Readonly<{
   request?: 'default' | 'hyperlinks'
   featureActive?: boolean
 }>
+// [LAW:domain-language] Evidence names are provenance. Effects describe what happened to the operation.
+export const lineEffects = {
+  'hidden-retains-colour': ['underline.reset', true],
+  'stored-white': ['underline.colour.reset', false],
+  'line-rgb-rewritten': ['underline.colour', false],
+  'foreground-and-line-reset': ['underline.colour', false]
+} as const
 export type Rule = Readonly<{
   id: string
   product: Product
@@ -20,9 +27,12 @@ export type Rule = Readonly<{
   feature: Feature
   supported: boolean
   citation: Citation
+  effect?: keyof typeof lineEffects
   conditions?: Conditions
 }>
 
+// [LAW:one-source-of-truth] Client and profile identify the same tmux build.
+export const profileBinary = '39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0'
 // [LAW:one-source-of-truth] E09 and E28b bind release, commit, parser and executable.
 export const alacritty = [
   ['0.10.1', '2844606', false, 'c8759bac3b5a51753e34ac94a1858f8e25c2b875a4f0e163c59266d1ba5167c0'],
@@ -44,15 +54,24 @@ export function published(): Rule[] {
   for (const shape of shapes) add('xterm.js', '6.0.0', shape, true, lines)
   const tint = {question: 'Q03.1', method: 'M03.4', finding: 'F96', evidence: 'E102'}
   // [LAW:domain-language] Reset means resuming foreground inheritance. SGR 59 stored RGB white.
-  for (const op of lineControls) add('xterm.js', '6.0.0', op, op !== 'underline.colour.reset', tint)
+  add('xterm.js', '6.0.0', 'underline.colour', true, tint)
+  effect('xterm.js', '6.0.0', 'stored-white')
+  effect('xterm.js', '6.0.0', 'hidden-retains-colour')
+  effect('screen', '4.00.03', 'foreground-and-line-reset', {profile: 'E04'})
+  add('screen', '4.00.03', 'underline.reset', true, tint, {profile: 'E04'})
+  function effect(product: Product, version: string, effect: keyof typeof lineEffects,
+    conditions: Conditions = {}, suffix = '') {
+    const [feature, supported] = lineEffects[effect]
+    add(product, version, feature, supported, tint, conditions, suffix, effect)
+  }
   const tags = source('E09', 'M07.1')
   const cells = source('E28b', 'M07.3')
   const wrapped = source('E28', 'M07.2')
   const native = source('E28c', 'M07.4')
   function add(product: Product, version: string, feature: Feature, supported: boolean,
-    citation: Citation, conditions: Conditions = {}, suffix = '') {
+    citation: Citation, conditions: Conditions = {}, suffix = '', effect?: Rule['effect']) {
     rules.push({id: [product, version, feature, suffix].filter(Boolean).join('/'),
-      product, version, feature, supported, citation, conditions})
+      product, version, feature, supported, citation, conditions, ...(effect && {effect})})
   }
   for (const [version, , parser, binary] of alacritty) {
     add('alacritty', version, 'osc8.parser', parser, tags)
@@ -74,7 +93,7 @@ export function published(): Rule[] {
   for (const [version, binary] of [
     ['3.2a', '257746bd0a6d314d8fe03537b20b391efeef3adb1dc411ec64c86b842a13c382'],
     ['3.3', 'f1f2d976014ee0c8f823801cec048952a0e9b5dc46f6aa4c92d80f283ed9dbe8'],
-    ['3.8a', '39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0']
+    ['3.8a', profileBinary]
   ] as const) {
     if (nativeProfile(version) === 'M02.3') {
       // [LAW:domain-language] An effective client feature affects repaint, independently of OSC 8.
@@ -82,11 +101,14 @@ export function published(): Rule[] {
         add('tmux', version, shape, shape === 'underline.single' || featureActive, lines,
           {binary, profile: lines.method, featureActive}, String(featureActive))
       }
+      // [LAW:one-source-of-truth] Both descriptions of this client use the same feature comparisons.
       for (const featureActive of [false, true]) {
         const conditions = {binary, profile: tint.method, featureActive}
         add('tmux', version, 'underline.reset', true, tint, conditions, String(featureActive))
-        add('tmux', version, 'underline.colour', false, tint, conditions, String(featureActive))
-        if (featureActive) add('tmux', version, 'underline.colour.reset', true, tint, conditions)
+        if (featureActive) {
+          effect('tmux', version, 'line-rgb-rewritten', conditions, 'true')
+          add('tmux', version, 'underline.colour.reset', true, tint, conditions)
+        } else add('tmux', version, 'underline.colour', false, tint, conditions, 'false')
       }
       const grid = {question: 'Q02.1', method: 'M02.3', finding: 'F87', evidence: 'E86b'}
       for (const setting of ['off', 'on'] as const) for (const featureActive of [false, true]) {

@@ -80,15 +80,25 @@ def read(raw, trial, heading='Package checks'):
                            and region(pixels, 5, 14) == region(reference[1], 5, 14)
                            and first == region(paint, 3, 5) and not red(pixels))
         elif h == 'styled':
-            checks[key] = outer and ((cells, pixels) == seen['direct', style, 'untreated'] if change == 'untreated'
-                else b'[58:2:255:0:0m' in frame and cells[3:5] == [cell(3, number, 0)]*2 and not red(pixels)
-                and first != region(paint, 3, 5) and (change != '59' or
-                b'[59m' in frame and cells[5:9] == seen['direct', style, '59'][0][5:9]))
+            reference, reference_paint = seen['direct', style, change]
+            # Black on black matches a plain crop, even when the parser stores an active line.
+            expected = [cell(c[4], number, 0) if c[2] == 0xff0000 else c for c in reference]
+            checks[key] = (outer and cells == expected and not red(pixels)
+                and (change == 'untreated' or b'[58:2:255:0:0m' in frame)
+                and (change != '59' or b'[59mXX' in frame)
+                and all(region(pixels, i, i+2) ==
+                        region(blank if expected[i][3] and expected[i][2] == 0 else reference_paint, i, i+2)
+                        for i in (3, 5, 7)))
         else:
-            checks[key] = (outer and not red(pixels) and cells[7][1] == cells[9][1] == (style == 'curly')
-                and cells[9][0] == 0 and (change == 'untreated' or
-                (cells[2] == cell(-1) if change == 'before' else cells[3:5] == [cell(-1)]*2)
-                and first != region(paint, 3, 5)))
+            inverse = style == 'curly'
+            fg = 3 if change == 'untreated' else -1
+            active = change in ('before', 'untreated')
+            line = [1, inverse, fg, False, fg, None] if active else cell(-1)
+            expected = [cell(-1 if change == 'before' else 3)]+[line]*2
+            expected += [cell(3) if change == 'full' else line]*2
+            expected += [[1, inverse, 6, False, 6, None]]*2+[[0, inverse, 6, False, 6, None]]
+            checks[key] = (outer and not red(pixels) and cells[2:10] == expected
+                and last == region(paint, 7, 9) and (change == 'untreated' or first != region(paint, 3, 5)))
     for (row, cells, pixels), shape in zip(observations(trial, [h for h in HOSTS for _ in SHAPES], TEXT),
                                            list(SHAPES)*4, strict=True):
         h = row['host']
@@ -110,7 +120,9 @@ def read(raw, trial, heading='Package checks'):
 
 
 if __name__ == '__main__':
-    result = read(load('E102'), load('E103'))
+    initial = read(load('E102'), load('E103'), 'First checks')
+    result = {'initial/'+k: v for k,v in initial.items() if k.endswith('/installed')}
+    result.update(read(load('E102'), load('E103b')))
     failed = [k for k,v in result.items() if not v]
     print(len(result), 'comparisons. Challenged', failed)
     sys.exit(bool(failed))

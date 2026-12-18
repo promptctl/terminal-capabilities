@@ -1,4 +1,4 @@
-import {published, type Citation, type Rule, type Feature, type Conditions} from './facts.js'
+import {lineEffects, published, type Citation, type Rule, type Feature, type Conditions} from './facts.js'
 import {parseVersion, type Build} from './versions.js'
 import {copyScope, sameScope, supportOf, type Scope, type Support} from './scope.js'
 
@@ -36,7 +36,12 @@ function compile(rule: Rule, extensionIndex?: number) {
       throw new TypeError('Invalid condition ' + key)
     }
   }
-  return Object.freeze({id, product, feature, version: token, supported, extensionIndex,
+  const {effect} = rule
+  if (effect !== undefined && (typeof effect !== 'string' || !Object.hasOwn(lineEffects, effect) ||
+    lineEffects[effect][0] !== feature || lineEffects[effect][1] !== supported)) {
+    throw new TypeError('Incompatible operation effect')
+  }
+  return Object.freeze({id, product, feature, version: token, supported, extensionIndex, ...(effect && {effect}),
     citation: Object.freeze({finding, question, method, evidence}), conditions: Object.freeze(filters)})
 }
 
@@ -82,7 +87,8 @@ export function catalogue(extension?: Extension, withdrawn: readonly Withdrawal[
     for (const earlier of rules) {
       if (earlier.id === rule.id) throw new TypeError('Duplicate rule ' + rule.id)
       if (earlier.product === rule.product && earlier.version === rule.version &&
-        earlier.feature === rule.feature && earlier.supported !== rule.supported &&
+        earlier.feature === rule.feature && (earlier.supported !== rule.supported ||
+          earlier.effect && rule.effect && earlier.effect !== rule.effect) &&
         compatible(earlier.conditions, rule.conditions)) throw new TypeError('Incompatible overlap ' + rule.id)
     }
     rules.push(rule)
@@ -118,7 +124,8 @@ export function catalogue(extension?: Extension, withdrawn: readonly Withdrawal[
       const withdrawn = references(applicable.filter(rule => excluded.has(rule.id)))
       const inferred = supportOf(matches.some(r => r.supported), matches.some(r => !r.supported))
       // [LAW:one-source-of-truth] A measurement governs its own claim. Keep the losing inference visible.
-      return Object.freeze({feature, version, inferred, direct, measurement,
+      const effect = matches.find(rule => rule.effect)?.effect
+      return Object.freeze({feature, version, inferred, direct, measurement, effect,
         support: direct === 'unknown' ? inferred : direct,
         disagreement: direct !== 'unknown' && inferred !== 'unknown' && direct !== inferred,
         withdrawn, matches: Object.freeze(matches)})

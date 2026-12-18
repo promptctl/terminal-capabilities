@@ -1,6 +1,6 @@
-import {canSimplify, isLine, asksForReply, colourEncoding} from './operations.js'
+import {canSimplify, isLine, isShape, asksForReply, colourEncoding} from './operations.js'
 import type {catalogue} from './catalogue.js'
-import {copyClient, tmuxLine, tmuxLink, type TmuxClient} from './tmux.js'
+import {copyClient, measuredLine, tmuxLink, type TmuxClient} from './tmux.js'
 import type {WriterFacts, Operation} from './evidence.js'
 
 const handling = ['native', 'blocked', 'unknown', 'consumed', 'answered', 'wrapped'] as const
@@ -50,9 +50,9 @@ export type Hop =
 export type Path = Readonly<{hops: readonly Hop[]; end: 'display' | 'unknown'}>
 export type RouteStep = Readonly<{at: number; kind: Handling | 'transformed'
   tmux?: ReturnType<typeof tmuxLink>
-  line?: ReturnType<typeof tmuxLine>
+  line?: ReturnType<typeof measuredLine>
   needs?: 'payload-size' | 'composition'
-  source: 'less' | 'cube' | 'tmux' | 'declaration' | 'override' | 'F02' | 'F03' | 'F95' | 'F96' | 'endpoint' | 'unknown'
+  source: 'less' | 'cube' | 'tmux' | 'declaration' | 'override' | 'F02' | 'F03' | 'F95' | 'screen' | 'endpoint' | 'unknown'
   effect?: 'line-rgb-rewritten' | 'foreground-and-line-reset' | 'rgb-to-indexed' | 'single-underline' | 'single-underline-and-inverse' | 'rewritten-id'}>
 
 export function copyPath(path: Path, operations: readonly Operation[]): Path {
@@ -142,16 +142,15 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
     if (override) return {at, kind: override, source: 'override'}
     return {at, kind: hop.handles[operation] ?? 'unknown', source: 'declaration'}
   }
+  if ((hop.kind === 'tmux' || hop.kind === 'screen') && isLine(operation) && ('client' in hop || !isShape(operation))) {
+    const line = measuredLine('client' in hop ? hop.client : hop, operation, rules)
+    const source = hop.kind === 'tmux' ? 'tmux' : 'screen'
+    if (line.effect) return {at, kind: 'transformed', effect: line.effect, source, line}
+    const kind = line.support === 'supported' ? 'native' : line.support === 'unsupported' ? 'blocked' : 'unknown'
+    return {at, kind, line, source}
+  }
   if ('client' in hop) {
     if (operation === 'text' && hop.client.visible === true) return {at, kind: 'native', source: 'tmux'}
-    if (isLine(operation)) {
-      const line = tmuxLine(hop.client, operation, rules)
-      if (line.reason === 'features.rewritten') {
-        return {at, kind: 'transformed', effect: 'line-rgb-rewritten', source: 'tmux', line}
-      }
-      const kind = line.support === 'supported' ? 'native' : line.support === 'unsupported' ? 'blocked' : 'unknown'
-      return {at, kind, line, source: 'tmux'}
-    }
     if (operation !== 'hyperlink') return {at, kind: 'unknown', source: 'unknown'}
     const tmux = tmuxLink(hop.client, rules)
     // [LAW:composability] A native repaint cannot construct an enclosing DCS for another layer.
@@ -166,11 +165,6 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
       case 'hyperlink': return hop.kind === 'tmux' && hop.hyperlinks
         ? {at, kind: 'native', effect: 'rewritten-id', source: 'F02'}
         : {at, kind: 'blocked', source: 'F02'}
-      case 'underline.colour': return hop.kind === 'screen'
-        ? {at, kind: 'transformed', effect: 'foreground-and-line-reset', source: 'F96'}
-        : hop.usstyle ? {at, kind: 'transformed', effect: 'line-rgb-rewritten', source: 'F96'}
-        : {at, kind: 'blocked', source: 'F96'}
-      case 'underline.reset': return {at, kind: 'native', source: 'F96'}
       case 'underline.double': return hop.kind === 'screen'
         ? {at, kind: 'transformed', effect: 'single-underline', source: 'F95'}
         : {at, kind: hop.usstyle ? 'native' : 'blocked', source: 'F95'}

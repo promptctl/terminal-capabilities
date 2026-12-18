@@ -52,3 +52,26 @@ test('E102 • the RGB list changes in tmux and Screen removes the existing line
     assert.equal(view.check(hide).action.kind, 'use')
   }
 })
+
+test('E04 and actual client readbacks share reset and rewrite rules. Withdrawals reach both', () => {
+  for (const usstyle of [true, false]) {
+    const hop = {kind: 'tmux', profile: 'E04', version: '3.8a', hyperlinks: true, usstyle}
+    const target = {...direct, path: {end: 'display', hops: [hop]}}
+    const view = snapshot(target)
+    assert.equal(view.explain(reset).delivery.outcome, usstyle ? 'delivered' : 'unknown')
+    assert.equal(view.explain(tint).delivery.outcome, usstyle ? 'transformed' : 'blocked')
+    const revised = snapshot(target, catalogue(undefined, ['F96']))
+    for (const op of [tint, hide, reset]) assert.equal(revised.explain(op).delivery.outcome, 'unknown')
+  }
+})
+
+test('An extension can supply an effect independently of its finding name', () => {
+  const findings = [{finding: 'F96', method: 'other', question: 'other', evidence: 'other'}]
+  const client = {version: '3.9', binary: 'b', visible: true, term: 'xterm-256color', features: 'usstyle'}
+  const target = {...direct, path: {end: 'display', hops: [{kind: 'tmux', client}]}}
+  const rule = {id: 'local', finding: 'F96', product: 'tmux', version: '3.9', feature: tint, supported: true}
+  const check = change => snapshot(target, catalogue({findings, rules: [{...rule, ...change}]})).explain(tint)
+  assert.equal(check({}).delivery.outcome, 'delivered')
+  assert.equal(check({supported: false, effect: 'line-rgb-rewritten'}).delivery.outcome, 'transformed')
+  assert.throws(() => check({effect: 'stored-white'}), /Incompatible operation effect/)
+})

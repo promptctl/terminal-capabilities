@@ -4,7 +4,7 @@ from tint_read import read, load
 
 class LineColour(TestCase):
     def setUp(self):
-        self.raw, self.trial = load('E102'), load('E103')
+        self.raw, self.trial = load('E102'), load('E103b')
 
     def test_a_changed_effect_challenges_the_prediction(self):
         self.assertTrue(all(read(self.raw, self.trial).values()))
@@ -23,3 +23,8 @@ class LineColour(TestCase):
         self.raw['observer']['visits'][0]['cells'][3][0] = 1
         with self.assertRaisesRegex(ValueError, 'plain control'):
             read(self.raw, self.trial)
+
+    def test_black_line_hidden_on_black_background(self):
+        visits = self.raw['observer']['visits']
+        visits[37]['cells'][7][2] = 6
+        self.assertFalse(read(self.raw, self.trial)['styled/curly/24'])

@@ -124,7 +124,7 @@ class ReportTest(unittest.TestCase):
         self.assertIn('E94/M13.10, E94b/M13.10b, E94c/M13.10b → Q13.1 → F92', output)
         self.assertIn('E95/M20.3, E95b/M20.3b, E95c/M20.3b, E95d/M20.3b → Q20.1 → F93', output)
         self.assertIn('E100/M03.3, E100b/M03.3b, E101/M03.3, E101b/M03.3 → Q03.1 → F95', output)
-        self.assertIn('E102/M03.4, E103/M03.4 → Q03.1 → F96', output)
+        self.assertIn('E102/M03.4, E103/M03.4, E103b/M03.4 → Q03.1 → F96', output)
         self.assertIn('E96/M13.8b, E97b/M13.11b, E98/M13.11, E99/M13.11, E99b/M13.11c → Q13.1 → F94', output)
         self.assertIn('E91e/M04.4 → Q04.1 → F89', output)
         self.assertIn('E90/M29.1 → Q29.1 → F88', output)

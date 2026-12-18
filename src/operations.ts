@@ -7,6 +7,7 @@ export function canSimplify(operation: string) {
   return operation === 'underline.dotted' || operation === 'underline.dashed' ||
     isShape(operation) && operation !== 'underline.single'
 }
+// [LAW:one-source-of-truth] The same operations enter both route and endpoint lookup.
 export const lineControls = ['underline.colour', 'underline.colour.reset', 'underline.reset'] as const
 export type LineOperation = Shape | typeof lineControls[number]
 export function isLine(op: string): op is LineOperation {

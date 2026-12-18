@@ -33,10 +33,7 @@ function infer(input: Capture, operation: LineOperation, rules: Rules, named?: N
   // [LAW:domain-language] A template suggests an encoding. It cannot reverse a measured rejection.
   const support = measured !== 'unknown' ? measured : local || remote ? 'supported' : 'unknown'
   // [LAW:one-source-of-truth] Withdrawing the measured build point also withdraws its observed side effect.
-  const reset = point?.matches.some(rule => rule.extensionIndex === undefined && rule.citation.finding === 'F96')
-    ? operation === 'underline.colour.reset' ? 'stored-white' :
-      operation === 'underline.reset' ? 'hidden-retains-colour' : undefined
-    : undefined
+  const reset = point?.effect === 'stored-white' || point?.effect === 'hidden-retains-colour' ? point.effect : undefined
   return Object.freeze({support, reset, local, remote, rules: references(point?.matches ?? []),
     withdrawn: point?.withdrawn ?? references([])})
 }

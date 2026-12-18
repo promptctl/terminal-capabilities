@@ -1,6 +1,6 @@
 import {isShape, type LineOperation} from './operations.js'
 import {catalogue, references} from './catalogue.js'
-import {nativeProfile} from './facts.js'
+import {nativeProfile, profileBinary} from './facts.js'
 import {parseVersion} from './versions.js'
 
 // [LAW:domain-language] A request and a per-client feature readback are independent observations.
@@ -70,17 +70,25 @@ function measuredClient(client: TmuxClient) {
   return {subject, version, request, setting, visible, features: effective, missing}
 }
 
-export function tmuxLine(client: TmuxClient, operation: LineOperation, rules = catalogue()) {
-  const {subject, features, missing} = measuredClient(client)
-  if (missing || !features) return candidate(missing ?? 'features.missing')
-  const profile = isShape(operation) ? 'M03.3' : 'M03.4'
-  const featureActive = features.includes('usstyle')
-  const match = rules.lookup({...subject, profile, featureActive}, operation)
-  // [LAW:domain-language] With usstyle, tmux rewrote 58:2::r:g:b to 58:2:r:g:b. The receiver matters.
-  if (operation === 'underline.colour' && featureActive && match.matches.some(m => m.citation.finding === 'F96')) {
-    return candidate('features.rewritten', match)
+// [LAW:single-enforcer] E04 names the measured client. Both inputs resolve the same rule and withdrawals.
+export function measuredLine(client: TmuxClient | {kind: 'tmux'; profile: 'E04'; version: string; usstyle: boolean}
+  | {kind: 'screen'; profile: 'E04'; version: string},
+  operation: LineOperation, rules = catalogue()) {
+  if ('profile' in client && client.kind === 'screen') {
+    return lineResult(rules.lookup({product: 'screen', version: client.version, profile: client.profile}, operation))
   }
-  return candidate(match.matches.length ? 'features.measured' : 'native.unmeasured', match)
+  const {subject, features, missing} = measuredClient('profile' in client
+    ? {version: client.version, binary: profileBinary, visible: true, term: 'xterm-256color',
+      features: client.usstyle ? ['usstyle'] : []} : client)
+  if (missing || !features) return lineResult(undefined, missing ?? 'features.missing')
+  const profile = isShape(operation) ? 'M03.3' : 'M03.4'
+  return lineResult(rules.lookup({...subject, profile, featureActive: features.includes('usstyle')}, operation))
+}
+
+function lineResult(match?: Lookup, reason = match?.matches.length ? 'features.measured' : 'native.unmeasured') {
+  const effect = match?.effect
+  return Object.freeze({...candidate(reason, match),
+    effect: effect === 'line-rgb-rewritten' || effect === 'foreground-and-line-reset' ? effect : undefined})
 }
 
 export function tmuxLink(client: TmuxClient, rules = catalogue()) {
