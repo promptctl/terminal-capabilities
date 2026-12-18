@@ -576,3 +576,9 @@ Predict that OSC wins the overlap when available and that fresh provider-only le
 ## Q31.1 · M31.2b
 
 E109b reached the workbench but produced no extension state in the 20 s readiness window. Keep that run as a failed setup, with no gestures. For E109c allow 90 s for the isolated development extension to initialize. Repeat BA once with M31.2's identical widget, movement, destination, timing after initialization and rejection criteria. Compare E108, E109 and this completed reverse arm in the installed M31.2 replay.
+
+## Q31.1 · M31.2c
+
+In E109 and E109c the desktop callback identifies registration, action and columns. E110 used the input row to complete that region, so the desktop replay cannot exclude a cached link from the other offered row. Preserve the first comparison as destination evidence only. Repeat both desktop orders with M31.2b's startup allowance and the original gestures, controls, attribution boundaries and cleanup. Associate each offered TerminalLink object with the row observed by the extension when it offered that link. Report that object's row on dispatch independently of the gesture. An unknown identity invalidates region attribution. A known other row challenges activation even when columns, action and provider match.
+
+Predict the same stale registrations and overlap destinations. Preserve disagreements. Replay the new pair and E108 through the installed caller with no inferred rows. Include a wrong-row regression and require a current complete sweep in one registration for exact activation.
