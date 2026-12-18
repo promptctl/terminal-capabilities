@@ -49,16 +49,21 @@ exports.activate = async context => {
   function install(name, registration) {
     provider?.dispose()
     const surface = terminal
+    // [LAW:verifiable-goals] The offered object identifies its source row independently of the click.
+    const offered = new WeakMap()
     provider = window.registerTerminalLinkProvider({
       provideTerminalLinks({line, terminal}) {
         if (terminal !== surface || !['[there] BOTH','[there] PLUGIN'].includes(line.trimEnd())) return []
-        report.offers.push({name, registration, row: line.trimEnd().endsWith('BOTH') ? 1 : 2})
+        const row = line.trimEnd().endsWith('BOTH') ? 1 : 2
+        const link = new TerminalLink(1, 5, 'Study '+name)
+        offered.set(link, row)
+        report.offers.push({name, registration, row})
         save()
-        return [new TerminalLink(1, 5, 'Study '+name)]
+        return [link]
       },
       handleTerminalLink(link) {
         event({kind: 'callback', provider: name, registration, uri: 'action-'+name,
-          start: link.startIndex+1, end: link.startIndex+link.length})
+          row: offered.get(link) ?? null, start: link.startIndex+1, end: link.startIndex+link.length})
       }
     })
   }

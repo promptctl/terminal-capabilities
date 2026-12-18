@@ -1,15 +1,15 @@
 import {spawn, execFileSync} from 'node:child_process'
 import {once} from 'node:events'
-import {existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs'
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {setTimeout as delay} from 'node:timers/promises'
 import {chromium} from 'playwright-core'
 import {digest} from '../../foundations/chrome.mjs'
 
+import {sweep, sweepHash} from './sweep.mjs'
+
 const app = '/Applications/Visual Studio Code.app/Contents'
 const local = name => fileURLToPath(new URL(name, import.meta.url))
-import {sweep, sweepHash} from './sweep.mjs'
-import {realpathSync} from 'node:fs'
 const order = process.argv[2]
 if (!['AB', 'BA'].includes(order)) throw Error('Specify AB or BA')
 const root = realpathSync(mkdtempSync('/tmp/tc-overlap-'))
@@ -19,7 +19,7 @@ const write = (name, data = '') => writeFileSync(root + '/' + name, data)
 const host = () => JSON.parse(readFileSync(root+'/state'))
 const product = JSON.parse(readFileSync(app + '/Resources/app/product.json'))
 const result = {
-  question: 'Q31.1', method: 'M31.2b', order, utc: new Date().toISOString(), node: process.version,
+  question: 'Q31.1', method: 'M31.2c', order, utc: new Date().toISOString(), node: process.version,
   os: execFileSync('sw_vers', ['-buildVersion'], {encoding:'utf8'}).trim(), arch: process.arch,
   build: product.commit, sweepHash, playwright: JSON.parse(readFileSync(local('../../../node_modules/playwright-core/package.json'))).version,
   collector: digest(local('desktop.mjs')), extension: digest(local('extension.cjs')), widgets: [], actions: []
@@ -36,7 +36,6 @@ async function until(name, check, timeout = 12000) {
   }
   throw new Error(name)
 }
-
 
 async function observe(page) {
   await until('extension ready', () => existsSync(root+'/state'), 90000)
