@@ -34,7 +34,9 @@ export function context(input: WriterFacts, operation: Operation, sample?: strin
   // [LAW:single-enforcer] Only uncertainty can be crossed by an operation's explicit force policy.
   const delivery = tracePath(input, operation, rules)
   if (delivery.writer) blocks.push(reason(delivery.writer))
-  const pathBlock = typeof delivery.at === 'number' && delivery.outcome !== 'delivered' && delivery.outcome !== 'unknown'
+  // [LAW:domain-language] A declared palette answer ends the query at that layer, independently of writes.
+  const localAnswer = operation === 'palette.query' && delivery.outcome === 'answered'
+  const pathBlock = !localAnswer && typeof delivery.at === 'number' && delivery.outcome !== 'delivered' && delivery.outcome !== 'unknown'
     ? reason('path.' + delivery.outcome) : undefined
   if (pathBlock) blocks.push(pathBlock)
   for (const [position, item] of active.entries()) {

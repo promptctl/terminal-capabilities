@@ -74,7 +74,7 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
           for (const op of operations) {
             const value = rules[op]
             if (value === undefined) continue
-            if (!handling.includes(value) || (value === 'answered' && op !== 'cursor.query') ||
+            if (!handling.includes(value) || (value === 'answered' && op !== 'cursor.query' && op !== 'palette.query') ||
                 (value === 'wrapped' && op !== 'image' && !op.startsWith('clipboard.52.'))) throw new TypeError('Invalid handling for ' + op)
             handles[op] = value
           }
@@ -236,7 +236,7 @@ export function tracePath(input: WriterFacts, operation: Operation, rules?: Rule
 }
 
 // [LAW:domain-language] A saved reply still belongs to the layer that answered the query.
-export function cursorResponder(input: WriterFacts) {
-  const route = walk({...input, formatter: {}}, 'cursor.query', undefined)
+export function queryResponder(input: WriterFacts, operation: 'cursor.query' | 'palette.query') {
+  const route = walk({...input, formatter: {}}, operation, undefined)
   return route.outcome === 'answered' && typeof route.at === 'number' ? route.at : undefined
 }

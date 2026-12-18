@@ -6,7 +6,7 @@ import {copySizes, type GeometrySample} from './geometry.js'
 import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
 import {effect, probeRefusal} from './decision.js'
 import {readTheme, type ThemeSurface} from './theme.js'
-import {cursorResponder} from './routes.js'
+import {queryResponder} from './routes.js'
 
 type InputOwner = ReturnType<typeof createCoordinator>
 type Source = import('./links.js').DisplayIdentity['source']
@@ -142,7 +142,8 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
 
   // [LAW:single-enforcer] A declared answer point constrains live and saved responder claims alike.
   function boundResponder(request: Query, explicit?: number) {
-    const known = request.kind === 'cursor' ? cursorResponder(base.input) : undefined
+    const known = request.kind === 'cursor' ? queryResponder(base.input, 'cursor.query')
+      : request.kind === 'palette' ? queryResponder(base.input, 'palette.query') : undefined
     if (known !== undefined && explicit !== undefined && known !== explicit) throw new RangeError('Contradictory responder')
     return explicit ?? known
   }

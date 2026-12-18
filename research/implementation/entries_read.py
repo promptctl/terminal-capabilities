@@ -97,8 +97,30 @@ def replay(trial):
     return read(*raw, trial['cases'])
 
 
+def layered(trial):
+    live, = inputs(trial, 'Q18.2','M18.5','layered',['evidence/E114.json'],'0.33.0','D6.3.md')
+    measured(load('E55'), live)
+    checks = {}
+    for (handling,binding,at), row in zip([('answered',None,0),('native',1,1),('native',None,None)],
+                                           trial['cases'], strict=True):
+        require(row['handles'] == {'palette.query':handling,'palette.set':'native'} and
+                row.get('responder') == binding, 'answer point')
+        key = f'layer/{at}/'
+        checks[key+'query'] = row['requests'] == [QUERY.hex()] and row['applied'] is True
+        checks[key+'write'] = row['at'] == 1 and row['action']['kind'] == 'skip'
+        current = row.get('current')
+        checks[key+'current'] = current is None if at is None else (current and
+            current['responder'] == current['at'] == at and current['reply'] ==
+            dict(kind='palette',index=67,rgb=CUSTOM.split('/')))
+        scope = dict(target='child',recipient='display',generation=1)
+        expected = dict(scope=scope,index=67,rgb=CUSTOM.split('/')) if at == 1 else None
+        checks[key+'original'] = same_json(row.get('original'),expected)
+    return checks
+
+
 if __name__ == '__main__':
     if '--live-only' in sys.argv:
         print(measured(load('E55'), load('E114')))
     else:
-        report(replay(load('E115')))
+        report({**{'first/'+k:v for k,v in replay(load('E115')).items()},
+                **replay(load('E115b')), **layered(load('E115c'))})

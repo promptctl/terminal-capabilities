@@ -1,6 +1,5 @@
 import {effect} from './decision.js'
 import {copyScope, sameScope, type Capture, type Observation, type Scope} from './evidence.js'
-
 import {copyRGB, paletteIndex, type RGB} from './replies.js'
 import type {SessionSnapshot} from './session.js'
 
@@ -21,7 +20,7 @@ export function planPalette(input: Capture, index: number, original?: PaletteEnt
   return decide(input, index, original)
 }
 
-function decide(input: Capture, index: number, original?: PaletteEntry, stackFailed = false) {
+function decide(input: Capture, index: number, original?: PaletteEntry, measured?: ReturnType<typeof compare>) {
   checkedIndex(index)
   const saved = original === undefined ? undefined : copyEntry(original)
   const query = effect(input, 'palette.query')
@@ -32,10 +31,12 @@ function decide(input: Capture, index: number, original?: PaletteEntry, stackFai
   const skip = (cause: string) => Object.freeze({kind: 'skip', cause} as const)
   function choose() {
     if (!set.usable) return skip(set.reasons[0].rule)
-    if (saved && input.scope && sameScope(input.scope, saved.scope) && index === saved.index) {
+    if ((!measured || measured.restore) && saved && input.scope && sameScope(input.scope, saved.scope) && index === saved.index) {
       return Object.freeze({kind: 'restore', original: saved} as const)
     }
-    if (!stackFailed && push.usable && pop.usable) return Object.freeze({kind: 'stack'} as const)
+    if (measured?.stack !== false && push.usable && pop.usable) return Object.freeze({kind: 'stack'} as const)
+    if (measured && saved && !measured.restore) return skip('palette.restore-unverified')
+    if (measured?.stack === false) return skip('palette.stack-failed')
     return skip(saved ? 'palette.original-mismatch' : 'palette.no-rollback')
   }
   return Object.freeze({index, query, set, reset, push, pop, action: choose()})
@@ -49,7 +50,8 @@ export type PaletteTrial = Readonly<{
 }>
 
 function compare(trial: PaletteTrial) {
-  const key = (entry: RGB) => copyRGB(entry).join('/').toLowerCase()
+  // [LAW:verifiable-goals] 'a' and 'aaaa' have different precision but the same intensity.
+  const key = (entry: RGB) => copyRGB(entry).map(c => parseInt(c, 16) / (16 ** c.length - 1)).join('/')
   const baseline = key(trial.baseline), requested = key(trial.requested)
   const changed = key(trial.changed), popped = key(trial.popped)
   const preview = key(trial.preview), recovered = key(trial.recovered)
@@ -67,12 +69,15 @@ export function readPalette(view: SessionSnapshot, index: number, trial?: Palett
   const {input} = view
   const {scope} = input
   const {delivery} = effect(input, 'palette.query')
-  const responder = delivery.outcome === 'delivered' && typeof delivery.at === 'number' ? delivery.at : undefined
+  // [LAW:domain-language] A layer can report its own entry while forwarding sets to the display.
+  const endpoint = delivery.outcome === 'delivered'
+  const responder = (endpoint || delivery.outcome === 'answered') && typeof delivery.at === 'number'
+    ? delivery.at : undefined
   const reading = responder === undefined ? undefined : view.read({kind: 'palette', index}, responder)
   const current = reading?.reply.kind === 'palette' && reading.responder === responder ? reading : undefined
-  const original = scope && current?.reply.kind === 'palette'
+  const original = endpoint && scope && current?.reply.kind === 'palette'
     ? copyEntry({index, scope, rgb: current.reply.rgb}) : undefined
-  const measured = scope && trial && responder !== undefined && trial.index === index &&
+  const measured = endpoint && scope && trial && responder !== undefined && trial.index === index &&
     trial.responder === responder && sameScope(scope, trial.scope) ? compare(trial) : undefined
   const observations: Observation[] = [...input.observations]
   function support(operation: 'palette.query' | 'palette.set' | 'palette.push' | 'palette.pop', value: boolean) {
@@ -87,7 +92,8 @@ export function readPalette(view: SessionSnapshot, index: number, trial?: Palett
       support('palette.pop', true)
     }
   }
-  const plan = decide({...input, observations}, index,
-    measured && !measured.restore ? undefined : original, measured?.stack === false)
-  return Object.freeze({...plan, original, current, measured, observations: Object.freeze(observations)})
+  const plan = decide({...input, observations}, index, original, measured)
+  // [LAW:no-ambient-temporal-coupling] Suspension leaves passive evidence intact but retires the owner.
+  const action = view.status === 'attached' ? plan.action : Object.freeze({kind: 'skip', cause: 'inactive'} as const)
+  return Object.freeze({...plan, action, original, current, measured, observations: Object.freeze(observations)})
 }

@@ -403,7 +403,7 @@ if (result.applied) {
 }
 ```
 
-Name the responder only when you know the answering endpoint. The scope describes that recipient. A pane reply cannot stand in for an outer display. Call `session.invalidate({palette: 67})` when the entry changes, or invalidate `'theme'` for a whole palette. Save a needed original before invalidation.
+Name the responder only when you know the answering endpoint. The scope describes that recipient. For a pane that answers locally, declare `handles: {'palette.query': 'answered'}` on the layer. Its exact entry is in `profile.current.reply` with the answering hop in `profile.current.responder`. Only an attributed endpoint reply supplies `profile.original` for the display. Call `session.invalidate({palette: 67})` when the entry changes, or invalidate `'theme'` for a whole palette. Save a needed original before invalidation.
 
 An optional third argument to `readPalette` accepts a controlled comparison for this scope, responder and index. Give `baseline`, `requested`, `changed` after push and set, `popped`, a second `preview` of the request and `recovered` after explicitly writing the baseline. Use RGB hex triples at the same reported precision. Only use measurements that still apply to this recipient. Inspect `measured` for mutation, paired stack and explicit recovery and `observations` for the facts behind the plan. A stack action still requires exclusive ownership of the palette stack. A read supplies no write grant.
 

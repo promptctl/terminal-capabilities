@@ -173,3 +173,28 @@ test('a responding pane cannot provide the outer original', () => {
   s.declare({...q,rgb:preview},{responder:1})
   assert.deepEqual(readPalette(s.snapshot(),67).original.rgb,preview)
 })
+
+test('equivalent intensities and a suspended owner cannot authorize a preview', () => {
+  const s = createSession({scope,output,observations:[grant]})
+  const equal = {...trial,baseline:['ab','cd','ef'],popped:preview,recovered:preview}
+  assert.equal(readPalette(s.snapshot(),67,equal).action.kind,'skip')
+  s.suspend()
+  assert.equal(readPalette(s.snapshot(),67,{...trial,popped:original.rgb}).action.cause,'inactive')
+})
+
+test('declared pane readback never becomes a rollback for a forwarded write', async () => {
+  const h = fixture(true)
+  const handles = {'palette.query':'answered','palette.set':'native'}
+  const path = {end:'display',hops:[{kind:'layer',handles}]}
+  const s = createSession({scope,output,path,observations:write},h.coordinator)
+  await assert.rejects(s.probe(q,{responder:1}),/Contradictory/)
+  const p = s.probe(q)
+  h.send(answer)
+  const profile = readPalette((await p).snapshot,67,trial)
+  assert.equal(profile.current.responder,0)
+  assert.deepEqual(profile.current.reply.rgb,['f','A0','0123'])
+  assert.equal(profile.original,undefined)
+  assert.equal(profile.measured,undefined)
+  assert.equal(profile.action.kind,'skip')
+  h.clean()
+})
