@@ -1,4 +1,4 @@
-import type {Shape} from './operations.js'
+import {isShape, type LineOperation} from './operations.js'
 import {catalogue, references} from './catalogue.js'
 import {nativeProfile} from './facts.js'
 import {parseVersion} from './versions.js'
@@ -70,10 +70,16 @@ function measuredClient(client: TmuxClient) {
   return {subject, version, request, setting, visible, features: effective, missing}
 }
 
-export function tmuxShape(client: TmuxClient, operation: Shape, rules = catalogue()) {
+export function tmuxLine(client: TmuxClient, operation: LineOperation, rules = catalogue()) {
   const {subject, features, missing} = measuredClient(client)
   if (missing || !features) return candidate(missing ?? 'features.missing')
-  const match = rules.lookup({...subject, profile: 'M03.3', featureActive: features.includes('usstyle')}, operation)
+  const profile = isShape(operation) ? 'M03.3' : 'M03.4'
+  const featureActive = features.includes('usstyle')
+  const match = rules.lookup({...subject, profile, featureActive}, operation)
+  // [LAW:domain-language] With usstyle, tmux rewrote 58:2::r:g:b to 58:2:r:g:b. The receiver matters.
+  if (operation === 'underline.colour' && featureActive && match.matches.some(m => m.citation.finding === 'F96')) {
+    return candidate('features.rewritten', match)
+  }
   return candidate(match.matches.length ? 'features.measured' : 'native.unmeasured', match)
 }
 

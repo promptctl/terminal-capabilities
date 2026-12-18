@@ -2,7 +2,7 @@ import {references, type catalogue} from './catalogue.js'
 import {decodeHex, type Reply} from './replies.js'
 import {context, display, type textDecision} from './decision.js'
 import {reason, type Capture, type Reasons} from './evidence.js'
-import {canSimplify, carriesText, isShape, type Attribute, type Shape} from './operations.js'
+import {canSimplify, carriesText, isLine, isShape, type Attribute, type LineOperation} from './operations.js'
 
 type Rules = ReturnType<typeof catalogue>
 export type NamedLookup = (name: string) => Extract<Reply, {kind: 'capability'}> | undefined
@@ -14,8 +14,8 @@ function encoding(name: string, value: unknown) {
   return control === (name === 'smul' ? '\x1b[4m' : '\x1b[4:%p1%dm')
 }
 
-function infer(input: Capture, operation: Shape, rules: Rules, named?: NamedLookup) {
-  const names = operation === 'underline.single' ? ['smul', 'Smulx'] : ['Smulx']
+function infer(input: Capture, operation: LineOperation, rules: Rules, named?: NamedLookup) {
+  const names = !isShape(operation) ? [] : operation === 'underline.single' ? ['smul', 'Smulx'] : ['Smulx']
   const entry = input.terminfo
   // [LAW:domain-language] TERM binds the local database. A remote answer is bound by the session.
   const local = entry && input.env.TERM === entry.term ? names.find(name => {
@@ -32,18 +32,25 @@ function infer(input: Capture, operation: Shape, rules: Rules, named?: NamedLook
   const measured = point?.inferred ?? 'unknown'
   // [LAW:domain-language] A template suggests an encoding. It cannot reverse a measured rejection.
   const support = measured !== 'unknown' ? measured : local || remote ? 'supported' : 'unknown'
-  return Object.freeze({support, local, remote, rules: references(point?.matches ?? []),
+  // [LAW:one-source-of-truth] Withdrawing the measured build point also withdraws its observed side effect.
+  const reset = point?.matches.some(rule => rule.extensionIndex === undefined && rule.citation.finding === 'F96')
+    ? operation === 'underline.colour.reset' ? 'stored-white' :
+      operation === 'underline.reset' ? 'hidden-retains-colour' : undefined
+    : undefined
+  return Object.freeze({support, reset, local, remote, rules: references(point?.matches ?? []),
     withdrawn: point?.withdrawn ?? references([])})
 }
 
 function assessment(input: Capture, operation: Attribute, rules: Rules, named?: NamedLookup) {
   const result = context(input, operation, undefined, rules)
   const {facts, checkEnabled, delivery, blocks} = result
-  const inference = isShape(operation) ? infer(input, operation, rules, named) : undefined
+  const inference = isLine(operation) ? infer(input, operation, rules, named) : undefined
   // [LAW:single-enforcer] A scoped measurement or conflict outranks a general encoder hint.
   const support = facts.support === 'unknown' && inference ? inference.support : facts.support
   if (!display(input)) blocks.push(reason('sink.redirected'))
   checkEnabled()
+  // [LAW:single-enforcer] A colour opt-out suppresses new tint, never cleanup or the shape itself.
+  if (operation === 'underline.colour' && input.colour.requested === 'never') blocks.push(reason('colour.disabled'))
   if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
   const source = inference?.rules.length ? 'build.' + inference.support :
     inference?.remote ? 'reply.' + inference.remote : inference?.local ? 'terminfo.' + inference.local : undefined

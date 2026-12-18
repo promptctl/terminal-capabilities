@@ -480,3 +480,9 @@ const choice = action.kind === 'use' ? action.encoding : action.text
 ```
 
 Use SGR 4 for single, 4:2 for double and 4:3 for curly. Respect a plain or reroute result. A matching TERM and terminfo smul or Smulx template can suggest an encoding. A session can use a named reply bound to the display responder. Missing names and silence leave support unknown. With an intervening tmux, supply the visible client's version, binary digest, outer term and effective features in the path. A requested feature can differ from the applied one. Inspect `diagnostic.explain('underline.curly')` for the actual route and evidence. [The comparison](research/implementation/D5.1.md) separates stored style from visible paint.
+
+### Keep underline colour separate
+
+Check `underline.colour` for SGR 58 with the RGB form `58:2::r:g:b`, independently of foreground depth and shape. Check `underline.reset` to remove the shape with 24 and `underline.colour.reset` to restore foreground inheritance with 59. Inspect `inference?.reset` for the measured display effect and `action` for what to use on this path.
+
+On xterm.js 6.0.0, 24 hides the line and retains its colour. A later line can bring the old colour back. 59 stores white, even when the foreground changes. A renderer that owns the entire row can reset all attributes and rebuild its style. If you cannot restore the surrounding attributes, omit the independent colour. The [installed comparison](research/implementation/D5.2.md) shows why the same RGB request can yield black through tmux.

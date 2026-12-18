@@ -297,3 +297,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [Foreground writer validation](implementation/D4.4.md) pairs four displays with their measured writers and the installed caller. Replay F94 with `python3 -IB research/implementation/foreground_read.py`.
 
 [F95 · Underline shapes on four paths](implementation/D5.1.md) · Replay with `python3 -IB research/implementation/shapes_read.py`.
+
+[F96 · Independent line colour and reset](implementation/D5.2.md) · Replay with `python3 -IB research/implementation/tint_read.py`.

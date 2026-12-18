@@ -45,6 +45,7 @@ try {
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
+    ['--tint', ['tint.mjs', 'tint.py']],
     ['--shapes', ['shapes.mjs', 'stripes.py']],
     ['--foreground', ['foreground.mjs', 'foreground_replay.py']],
     ['--logger', ['logger.mjs', 'logger.py']],

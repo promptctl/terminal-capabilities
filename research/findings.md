@@ -510,3 +510,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F95
 
 [D5.1](implementation/D5.1.md) observed single everywhere. tmux 3.8a with usstyle off dropped double and curly. Screen reduced double to single and left inverse on through the text after the curly reset. Choosing single on both paths gave clean neighbouring cells and matched the direct control crop. This Chrome build stored distinct single and double attributes despite indistinguishable sampled glyph interiors.
+
+## F96
+
+[D5.2](implementation/D5.2.md) separates a hidden line, latent red, a stored white reset and restored foreground inheritance. On the measured xterm.js 6.0.0 path only direct red survived. The styled tmux client rewrote the RGB list. Screen cleared the line and foreground. The installed renderer used a full reset only where it owned the tinted row.

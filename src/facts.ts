@@ -1,9 +1,9 @@
-import {shapes, type Shape} from './operations.js'
+import {lineControls, shapes, type LineOperation} from './operations.js'
 import type {Product} from './versions.js'
 
 // [LAW:types-are-the-program] Each rule describes one property with its own provenance.
 export type Citation = Readonly<{finding: string; question: string; method: string; evidence: string}>
-export type Feature = Shape | 'osc8.parser' | 'osc8.cells' | 'osc8.activation' | 'passthrough.option'
+export type Feature = LineOperation | 'osc8.parser' | 'osc8.cells' | 'osc8.activation' | 'passthrough.option'
   | 'hyperlinks.registered' | 'description.hls' | 'hls.compiled' | 'passthrough.delivery' | 'native.delivery'
 export type Conditions = Readonly<{
   binary?: string
@@ -42,6 +42,9 @@ export function published(): Rule[] {
   }
   const lines = {question: 'Q03.1', method: 'M03.3', finding: 'F95', evidence: 'E100'}
   for (const shape of shapes) add('xterm.js', '6.0.0', shape, true, lines)
+  const tint = {question: 'Q03.1', method: 'M03.4', finding: 'F96', evidence: 'E102'}
+  // [LAW:domain-language] Reset means resuming foreground inheritance. SGR 59 stored RGB white.
+  for (const op of lineControls) add('xterm.js', '6.0.0', op, op !== 'underline.colour.reset', tint)
   const tags = source('E09', 'M07.1')
   const cells = source('E28b', 'M07.3')
   const wrapped = source('E28', 'M07.2')
@@ -78,6 +81,12 @@ export function published(): Rule[] {
       for (const featureActive of [false, true]) for (const shape of shapes) {
         add('tmux', version, shape, shape === 'underline.single' || featureActive, lines,
           {binary, profile: lines.method, featureActive}, String(featureActive))
+      }
+      for (const featureActive of [false, true]) {
+        const conditions = {binary, profile: tint.method, featureActive}
+        add('tmux', version, 'underline.reset', true, tint, conditions, String(featureActive))
+        add('tmux', version, 'underline.colour', false, tint, conditions, String(featureActive))
+        if (featureActive) add('tmux', version, 'underline.colour.reset', true, tint, conditions)
       }
       const grid = {question: 'Q02.1', method: 'M02.3', finding: 'F87', evidence: 'E86b'}
       for (const setting of ['off', 'on'] as const) for (const featureActive of [false, true]) {
