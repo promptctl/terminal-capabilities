@@ -39,7 +39,7 @@ async function until(name, check, timeout = 12000) {
 
 
 async function observe(page) {
-  await until('extension ready', () => existsSync(root+'/state'), 20000)
+  await until('extension ready', () => existsSync(root+'/state'), 90000)
   let id = 0, epoch = 0
   async function command(kind, fields = {}) {
     write('command.tmp', JSON.stringify({kind, ...fields, id: ++id}))
