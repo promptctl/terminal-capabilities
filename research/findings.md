@@ -525,4 +525,4 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 
 ## F99
 
-[D5.5](implementation/D5.5.md) · On xterm.js 6 in Chrome and VS Code 1.150.0 the OSC destination won all 80 overlapping letter clicks. On an extension-only label all 20 stationary letter clicks after replacement reached the retired registration in both orders. Moving off the row and returning or opening a fresh widget reached the new one. The installed assessment rejected every stale hit. A successful dispatch requires its own evidence even where a provider offers the correct range.
+[D5.5](implementation/D5.5.md) · On xterm.js 6 in Chrome and VS Code 1.150.0 the OSC destination won all 80 overlapping letter clicks. On an extension-only label all 20 stationary letter clicks in the final comparison reached the registration that the caller had just disposed. Both provider orders exhibited this. VS Code workbench propagation time was unobserved. Moving off the row and returning or opening a fresh widget reached the new one. The installed assessment rejected every stale hit. A successful dispatch requires its own evidence even where a provider offers the correct range.

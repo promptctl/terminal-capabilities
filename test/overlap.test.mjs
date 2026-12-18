@@ -35,3 +35,14 @@ for (const {order, actions} of record('evidence/E108.json').comparisons) {
     }
   })
 }
+
+test('Desktop callbacks identify the offered row independently of the click', () => {
+  for (const file of ['E109d','E109f']) {
+    const {order, actions} = record('evidence/'+file+'.json')
+    const samples = actions.filter(a => a.row === 2 && a.phase === 'moved')
+    assert.equal(plan(order, samples).activation.status, 'exact')
+    // [LAW:verifiable-goals] Only the offered row changes. Columns, provider and destination still match.
+    samples[1].received[0].row = 1
+    assert.equal(plan(order, samples).link.text, 'plain-url')
+  }
+})

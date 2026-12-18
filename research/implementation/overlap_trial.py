@@ -6,4 +6,4 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dispatches import run
 
 if __name__ == '__main__':
-    run(*sys.argv[1:], ['evidence/E108.json', 'evidence/E109.json', 'evidence/E109c.json'], 'M31.2', 'overlap_trial')
+    run(*sys.argv[1:], ['evidence/E108.json', 'evidence/E109d.json', 'evidence/E109f.json'], 'M31.2c', 'overlap_trial')

@@ -19,7 +19,7 @@ const write = (name, data = '') => writeFileSync(root + '/' + name, data)
 const host = () => JSON.parse(readFileSync(root+'/state'))
 const product = JSON.parse(readFileSync(app + '/Resources/app/product.json'))
 const result = {
-  question: 'Q31.1', method: 'M31.2c', order, utc: new Date().toISOString(), node: process.version,
+  question: 'Q31.1', method: 'M31.2d', order, utc: new Date().toISOString(), node: process.version,
   os: execFileSync('sw_vers', ['-buildVersion'], {encoding:'utf8'}).trim(), arch: process.arch,
   build: product.commit, sweepHash, playwright: JSON.parse(readFileSync(local('../../../node_modules/playwright-core/package.json'))).version,
   collector: digest(local('desktop.mjs')), extension: digest(local('extension.cjs')), widgets: [], actions: []
@@ -34,6 +34,7 @@ async function until(name, check, timeout = 12000) {
     if (value) return value
     await delay(60)
   }
+  result.timeout = name
   throw new Error(name)
 }
 
@@ -43,7 +44,7 @@ async function observe(page) {
   async function command(kind, fields = {}) {
     write('command.tmp', JSON.stringify({kind, ...fields, id: ++id}))
     renameSync(root+'/command.tmp', root+'/command')
-    await until(kind, () => host().ack === id, 5000)
+    await until(kind, () => host().ack === id, 30000)
     if (host().failure) throw Error('command')
   }
   await sweep(page, {
@@ -55,6 +56,7 @@ async function observe(page) {
     },
     async install(name, registration) {
       await command('install', {name, registration})
+      // [LAW:no-ambient-temporal-coupling] This is the sampled delay, with no workbench-ready claim.
       await delay(130)
     },
     async arm() {
@@ -124,6 +126,7 @@ try {
   await collect()
 } catch (err) {
   result.failure = err.name
+  if (!result.timeout) result.operation = err.message.split(':')[0].slice(0, 64)
   if (['inactive','geometry','bounds','command'].includes(err.message)) result.reason = err.message
   process.exitCode = 1
 } finally {

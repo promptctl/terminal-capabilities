@@ -6,23 +6,33 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dispatch_read import controls, load
-from link_records import HERE, digest, installed, require, same_json
+from link_records import HERE, ROOT, digest, installed, require, same_json
 
 INSTRUMENT = HERE/'overlap'
 FIRST = '225ebcb85556be60f080673091cfbfc16cde05b4e2cb762c39a55f6d4be5b5c0'
+REVERSE = '387f849d8fa60d77a6672b5cd9deb3f24d61a7a019542faadf7396786e833106'
+EXTENSION = 'cffdfcb3854d0030bec55807799d60d91a6f99cf22d717e2d79699f8dd279d7e'
 URI = 'https://example.org/osc'
 COLUMNS = range(1, 8)
 LABELS = ['[there] BOTH', '[there] PLUGIN', '[there] TARGET', '[there] EMPTY']
 
 
 def desktop(raw, method, order, failed=False):
+    original = {'M31.2': FIRST, 'M31.2b': REVERSE}
+    collectors = {**original, 'M31.2c': '104bc30ca9b4e21c570648e22d8bbb0276fe716287620c63e3597082ba60a7b9',
+                  'M31.2d': digest(INSTRUMENT/'desktop.mjs')}
     require((raw['question'], raw['method'], raw['order']) == ('Q31.1', method, order) and
-            raw['collector'] == (FIRST if method == 'M31.2' else digest(INSTRUMENT/'desktop.mjs')) and
-            raw['extension'] == digest(INSTRUMENT/'extension.cjs') and
+            raw['collector'] == collectors[method] and
+            raw['extension'] == (EXTENSION if method in original else digest(INSTRUMENT/'extension.cjs')) and
             raw['build'] == 'c1c08d4bc39acf595a956a93846b9cd257d466af' and
             raw['chromium'] == '150.0.7871.250' and raw['playwright'] == '1.66.0' and
             raw['node'] == 'v26.15.0' and raw['os'] == '26C60' and raw['arch'] == 'arm64', 'editor build')
     require(raw['removed'] is True and same_json(raw['exit'], [0,None]) and raw['elapsed_ms'] > 0, 'cleanup')
+    if failed and method == 'M31.2c':
+        require(raw['stage'] == 'install' and raw['failure'] == 'Error' and raw['editor']['events'] == [] and
+                len(raw['actions']) == 1 and raw['actions'][0]['phase'] == 'prime' and
+                raw['actions'][0]['column'] == 1 and raw['actions'][0]['received'] == [], 'interrupted setup')
+        return
     if failed:
         require(raw['stage'] == 'extension ready' and raw['failure'] == 'Error' and
                 'editor' not in raw and raw['widgets'] == raw['actions'] == [], 'startup')
@@ -33,6 +43,8 @@ def desktop(raw, method, order, failed=False):
             and editor['opened'] == editor['closed'] == 2 and editor['grid'] == [112,14], 'editor lifecycle')
     events = [event for step in raw['actions'] for event in step['received']]
     require(same_json(editor['events'], events), 'editor ledger')
+    if method not in original:
+        require(all(type(hit.get('row')) is int for hit in events if hit['kind'] == 'callback'), 'offered row')
 
 
 def widgets(run, editor):
@@ -65,7 +77,7 @@ def schedule(order):
                 yield phase, row, column, order[1], number
 
 
-def recipient(step, order, editor):
+def recipient(step, order, editor, *, prior=False):
     hits = step['received']
     if not hits:
         return 'absent'
@@ -73,7 +85,7 @@ def recipient(step, order, editor):
         return 'duplicate'
     row = step['row']
     def callback(name, number, uri):
-        region = {} if editor else dict(row=row)
+        region = {} if prior else dict(row=row)
         return dict(kind='callback', provider=name, registration=number, uri=uri, start=2, end=6, **region)
     osc = (dict(kind='editor', target='probe') if editor else
            callback('osc', 2 if step['phase'] == 'fresh' else 1, URI))
@@ -105,7 +117,7 @@ def compare(run, order, editor):
         checks[key+'/pointer'] = step['pointer'] is (letter and (row in (1,3) or row == 2 and not editor))
         # [LAW:verifiable-goals] A changed outcome on the competing row challenges the finding.
         # Missing reference destinations or a failed negative invalidate the comparison.
-        observed = recipient(step, order, editor)
+        observed = recipient(step, order, editor, prior=run.get('method') in ('M31.2','M31.2b'))
         expected = 'absent'
         if letter and row in (1,3):
             expected = 'osc'
@@ -132,13 +144,13 @@ def decisions(surface, order):
                 status='exact', reason='dispatch.confirmed', encoding='plain' if row == 2 else 'osc8'))
 
 
-def read(browser, ab, ba, failed, cases):
+def read(browser, ab, ba, failed, cases, *, prior=False):
     controls(browser, 'M31.2', digest(INSTRUMENT/'browser.mjs'))
     for raw in (browser, ab, ba, failed):
         require(raw['sweepHash'] == digest(INSTRUMENT/'sweep.mjs'), 'gestures')
     desktop(failed, 'M31.2', 'BA', failed=True)
-    desktop(ab, 'M31.2', 'AB')
-    desktop(ba, 'M31.2b', 'BA')
+    desktop(ab, 'M31.2' if prior else 'M31.2c', 'AB')
+    desktop(ba, 'M31.2b' if prior else 'M31.2d', 'BA')
     checks, expected = {}, []
     for surface, runs in [('browser', browser['comparisons']), ('desktop', [ab,ba])]:
         for order, run in zip(('AB','BA'), runs, strict=True):
@@ -151,13 +163,22 @@ def read(browser, ab, ba, failed, cases):
 
 
 def replay(trial):
-    inputs = installed(trial, 'Q31.1', 'M31.2', 'overlap_trial',
-                       ['evidence/E108.json','evidence/E109.json','evidence/E109c.json'], '0.30.1', 'D5.5.md')
-    return read(*inputs, load('E109b'), trial['cases'])
+    # [LAW:verifiable-goals] E110 retains the original caller's inferred row. Check it separately.
+    interrupted = load('E109e')
+    require(interrupted['sweepHash'] == digest(INSTRUMENT/'sweep.mjs'), 'interrupted sweep')
+    desktop(interrupted, 'M31.2c', 'BA', failed=True)
+    old = load('E110')
+    require(digest(ROOT/'evidence/E110.json') == '1a621bed27688062238a3386454751d3f4e898cd74513a126bc2aa9da0c2b918'
+            and old['controls'] == {p: digest(ROOT/p) for p in (
+                'evidence/E108.json','evidence/E109.json','evidence/E109c.json')}, 'original trial')
+    first = read(load('E108'), load('E109'), load('E109c'), load('E109b'), old['cases'], prior=True)
+    inputs = installed(trial, 'Q31.1', 'M31.2c', 'overlap_trial',
+                       ['evidence/E108.json','evidence/E109d.json','evidence/E109f.json'], '0.30.1', 'D5.5.md')
+    return {**{'first/'+k: v for k,v in first.items()}, **read(*inputs, load('E109b'), trial['cases'])}
 
 
 if __name__ == '__main__':
-    checks = replay(load('E110'))
+    checks = replay(load('E110b'))
     challenged = [key for key, ok in checks.items() if not ok]
     print(len(checks), 'checks. Challenged', challenged)
     sys.exit(bool(challenged))

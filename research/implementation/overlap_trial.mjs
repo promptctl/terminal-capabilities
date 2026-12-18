@@ -15,9 +15,9 @@ function check(surface, order, samples) {
     registration: linked ? widget : samples[0].registration, provider,
     uri: linked ? 'https://example.org/osc' : 'action-'+provider, encoding: linked ? 'osc8' : 'plain'}
   const gestures = samples.map(({row, column, received}) => ({row, column, callbacks: received.map(hit => {
-    if (hit.kind !== 'callback') throw Error('No registration for editor changes')
+    if (hit.kind !== 'callback' || !Number.isInteger(hit.row)) throw Error('Unattributed callback')
     const {provider, registration, uri, start, end} = hit
-    return {provider, registration, uri, accepted: true, region: {row: hit.row ?? row, start, end}}
+    return {provider, registration, uri, accepted: true, region: {row: hit.row, start, end}}
   })}))
   const outcome = assessActivation(view, {current: subject, observed: {subject, gestures}})
   output.push({surface, order, phase, row, column, outcome})

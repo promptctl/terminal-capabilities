@@ -5,10 +5,10 @@ from overlap_read import load, read, recipient
 class Overlap(TestCase):
     def setUp(self):
         self.browser = load('E108')
-        self.ab = load('E109')
-        self.ba = load('E109c')
+        self.ab = load('E109d')
+        self.ba = load('E109f')
         self.setup = load('E109b')
-        self.cases = load('E110')['cases']
+        self.cases = load('E110b')['cases']
         self.chrome = self.browser['comparisons'][0]
 
     def outcomes(self):
@@ -52,6 +52,18 @@ class Overlap(TestCase):
     def test_missing_ledger_entry(self):
         self.ab['editor']['events'].pop()
         with self.assertRaisesRegex(ValueError, 'editor ledger'):
+            self.outcomes()
+
+    def test_same_provider_wrong_offered_row(self):
+        click = self.ab['actions'][36]
+        self.assertEqual(recipient(click, 'AB', True), 'current')
+        index = next(i for i,h in enumerate(self.ab['editor']['events']) if h == click['received'][0])
+        for hit in (click['received'][0], self.ab['editor']['events'][index]):
+            hit['row'] = 1
+        self.assertEqual([k for k,v in self.outcomes().items() if not v], ['desktop/AB/moved/2/2/target'])
+        for hit in (click['received'][0], self.ab['editor']['events'][index]):
+            hit['row'] = None
+        with self.assertRaisesRegex(ValueError, 'offered row'):
             self.outcomes()
 
     def test_installed_caller_hides_stale_registration(self):
