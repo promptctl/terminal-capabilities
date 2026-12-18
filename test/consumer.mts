@@ -329,3 +329,19 @@ const entry = readPalette(previewSession.snapshot(), 67)
 if (entry.original?.rgb[1] !== 'Ab' || entry.action.kind !== 'skip') throw Error('Read alone cannot grant set')
 previewSession.invalidate({palette: 67})
 if (readPalette(previewSession.snapshot(), 67).original) throw Error('Stale preview')
+
+import type {AppearanceWrite, AppearanceHandoff} from 'terminal-capabilities'
+const appearanceSession = createSession({scope:widget,output:{kind:'browser'},observations:[
+  {scope:widget,operation:'title.set',source:'widget',when:'before',kind:'support',value:true}
+]})
+const titlePreview = appearanceSession.appearance.acquire({scope:widget,operation:'title.set',
+  ownership:'exclusive',saved:{scope:widget,operation:'title.set'}})
+if (titlePreview.kind !== 'change') throw Error('Expected a saved title')
+const titleWrite: AppearanceWrite | undefined = titlePreview.next()
+if (titleWrite?.kind !== 'set' || !titleWrite.report('written')) throw Error('Expected a set')
+titlePreview.release()
+const titleRestore = titlePreview.next()
+if (titleRestore?.kind !== 'restore') throw Error('Expected restoration')
+titleRestore.report('not-written')
+const obligations: readonly AppearanceHandoff[] = appearanceSession.appearance.handoff()
+if (obligations[0]?.reason !== 'failed') throw Error('Lost handoff')

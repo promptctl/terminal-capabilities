@@ -538,3 +538,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F102
 
 [D6.3](implementation/D6.3.md) · On kitty 0.51.1 directly and through tmux 3.8a, writing the saved custom entry over a distinct preview recovered it at the child. Only the direct stack did so. E55 reset lost the custom entry on both paths. Installed lookup alone granted no write. The effective recipient and continued applicability of the calibration remain host facts.
+
+## F103
+
+[D6.4](implementation/D6.4.md) · The installed host preserved a newer parent title and reported the retained stack frame. Equal RGB under different ownership required opposite cleanup. A confirmed save survived an interrupted or refused set. Failed or uncertain restoration remained visible. The simulations use host events. See E69 for the earlier destructive pop.

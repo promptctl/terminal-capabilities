@@ -409,6 +409,47 @@ An optional third argument to `readPalette` accepts a controlled comparison for 
 
 For a preview with `planPalette`, supply `palette.set` support and permission, plus an exact original `{scope, index, rgb}` as the third argument or known `palette.push` and `palette.pop` support. Keep the original RGB hex strings. For a stack action, save before changing. Apply the indicated restore or pop in your own `finally` on the same recipient. Reset can lose a custom value. These helpers perform no I/O.
 
+## Release only the appearance changes you own
+
+`session.appearance` coordinates one instruction at a time. The renderer owns the bytes, the intended value and the host's ownership events. Use the scope of the current attachment. For a palette stack, exclusive ownership covers **all entries**.
+
+```js
+const change = session.appearance.acquire({
+  operation: 'palette.set', index: 67, scope, ownership: 'exclusive', trial
+})
+
+if (change.kind === 'change') {
+  function apply() {
+    let step
+    while ((step = change.next())) {
+      // The host serializes each command with changes of owner.
+      // For 'restore' encode step.original.rgb, preserving the reported digits.
+      let outcome = 'unknown'
+      try {
+        outcome = host.writeAppearance(step)
+      } finally {
+        step.report(outcome)
+      }
+    }
+  }
+
+  try {
+    apply()
+    if (change.status() === 'held') await host.showPreview(change)
+  } finally {
+    change.release()
+    apply()
+  }
+}
+const unresolved = session.appearance.handoff()
+```
+
+This example uses synchronous writes. For asynchronous I/O, await the result before requesting another instruction. Dispatch immediately under the host's writer lock. Report `written`, `not-written` (definite no effect) or `unknown` (including partial writes) once per instruction. A second or retired report returns false. An interrupted push may still need a pop. Finish reporting any in-flight instruction even if release has begun. An outstanding report prevents another dispatch.
+
+Use `ownership: 'inherited'` to leave existing state alone. Unknown ownership skips acquisition. Notify the handle with `change.changed('superseded')` on a newer parent choice, even when the new value looks identical. Use `change.changed('uncertain')` if you lost track. Notify before cleanup and cancel any queued writes. These changes retire the handle. A later pop could overwrite the parent. Pass unresolved work to the next owner, including the subject, scope and outstanding operation. The session withholds overlapping claims on that scope until the host reconciles state and attaches a fresh generation.
+
+For `title.set`, `cursor.shape` and `cursor.colour`, retain your own original and supply `saved: {scope, operation}` for that exact value. A title with a verified stack can omit it. Encode `push`, `set`, `pop` or `restore` for the named subject. Support, permission and delivery still apply to each step. A new attachment or suspension retires old claims.
+
 ## Resize a grid and plan a reversible change
 
 ```js
