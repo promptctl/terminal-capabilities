@@ -51,6 +51,7 @@ export type {ScreenOperation} from './operations.js'
 
 export {planLifecycle} from './lifecycle.js'
 export type {LifecycleRequest} from './lifecycle.js'
+export type {AppearanceRequest, AppearanceWrite, AppearanceHandoff} from './appearance.js'
 export {planProgress, planAttention, planAppearance} from './surfaces.js'
 export type {AttentionRequest, Surface, SavedAppearance} from './surfaces.js'
 export {planPreview} from './preview.js'

@@ -5,6 +5,7 @@ import {statuses, copyRGB, copyCapability, copyWindow, replyKey, type Reply, typ
 import {copySizes, type GeometrySample} from './geometry.js'
 import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
 import {effect, probeRefusal} from './decision.js'
+import {appearance} from './appearance.js'
 import {readTheme, type ThemeSurface} from './theme.js'
 import {queryResponder} from './routes.js'
 
@@ -157,6 +158,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     const responder = typeof position === 'number' ? undefined : boundResponder(saved, at)
     const key = slot(saved, at, responder)
     // [LAW:no-ambient-temporal-coupling] Commit before invoking cleanup that can change the attachment.
+    if (saved.kind === 'palette') changes.observed()
     readings.set(key, Object.freeze({at, generation, source, reply: saved, ...(timing && {timing}),
       ...(responder !== undefined && {responder})}))
     if (source !== 'probe') retireWhere(entry => entry.key === key)
@@ -236,12 +238,20 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     return Object.freeze({kind: 'probe', outcome, applied} as const)
   }
 
+  // [LAW:single-enforcer] Retire observers on our own writes without revoking our own claim.
+  const changes = appearance(view, index => expire(index === undefined ? 'theme' : {palette: index}))
+
   function invalidate(change: Change | Readonly<{theme: number}>) {
     if (typeof change === 'object' && 'theme' in change) {
       const at = change.theme
       checkHop(at)
+      const path = base.input.path
+      const end = typeof path === 'object' && 'hops' in path ? path.hops.length : 0
+      if (end === at) changes.changed()
       return expire('theme', at)
     }
+    if (change === 'theme') changes.changed()
+    if (typeof change === 'object' && 'palette' in change) changes.changed(change.palette)
     if (change === 'resize') sizes.clear()
     expire(change)
   }
@@ -256,6 +266,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
   function leave(next: Exclude<Status, 'attached'>) {
     if (status === 'closed') return
     status = next
+    changes.leave()
     readings.clear()
     sizes.clear()
     base = next === 'suspended' ? releaseInput(base, rules) : snapshot({output: {}, inputs: []}, rules)
@@ -271,6 +282,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     if (base !== previous) throw new Error('Session changed during attachment')
     const nextGeneration = fresh.input.scope?.generation ?? generation + 1
     if (!Number.isSafeInteger(nextGeneration) || nextGeneration <= generation) throw new RangeError('Attachment needs a fresh generation')
+    changes.leave()
     readings.clear()
     sizes.clear()
     generation = nextGeneration
@@ -279,7 +291,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     status = 'attached'
     retireWhere(() => true)
   }
-  return Object.freeze({snapshot: view, probe, refineTheme, invalidate, resize, attach,
+  return Object.freeze({snapshot: view, appearance: changes.api, probe, refineTheme, invalidate, resize, attach,
     declare(reply: Reply, position: Position = 0) { remember(reply, 'declared', position) },
     inject(reply: Reply, position: Position = 0) { remember(reply, 'injected', position) },
     suspend() { if (status === 'attached') leave('suspended') },

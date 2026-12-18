@@ -1,0 +1,367 @@
+{
+  "utc": "2026-12-18T13:45:48.925936+00:00",
+  "question": "Q32.1",
+  "method": "M32.1",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.34.0",
+  "sha256": "aa8d7cd2b444150428040c949e76b0c35ba9cfce246b7e441c5fbcd1556b9768",
+  "node": "v26.15.0",
+  "controls": {
+    "evidence/E55.json": "51e0bc1357bc73811af893561d25b6823de96fd3f4975d20f7a29ece10cbd1bc",
+    "evidence/E114.json": "ab98bd429b0c03ad21b7d3fe5d7b93873041ef45e95f15138e4ee094099a5017",
+    "evidence/E69.json": "b3a1b91d65dfc4ad793e682da6d4c0b3e0da2e94e8ecb87cda4501887b45c93b",
+    "evidence/E70.json": "4b3f31cbc3d0c98d699cbab2137a90f0c3ad3f2c193ddccc9aaabfab56f20c8e"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a"
+  },
+  "recorder": "0f5d4427e036171432a703eed78fe2e69618a8133b340faf6e4332f4e65f2681",
+  "caller": "cc02dfff1ba4dafc0d92ed2b6da25c596c294897e8df417cc56c59927f0059d0",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 83175667,
+  "cases": [
+    {
+      "operation": "palette.set",
+      "arm": "owned",
+      "original": "1212/3434/5656",
+      "preview": "abab/cdcd/efef",
+      "log": [
+        {
+          "kind": "set",
+          "bytes": "\u001b]4;67;rgb:abab/cdcd/efef\u001b\\",
+          "result": "written",
+          "value": "abab/cdcd/efef"
+        },
+        {
+          "kind": "restore",
+          "bytes": "\u001b]4;67;rgb:1212/3434/5656\u001b\\",
+          "result": "written",
+          "value": "1212/3434/5656"
+        }
+      ],
+      "value": "1212/3434/5656",
+      "stack": [],
+      "handoff": [],
+      "status": "released"
+    },
+    {
+      "operation": "palette.set",
+      "arm": "parent",
+      "original": "1212/3434/5656",
+      "preview": "abab/cdcd/efef",
+      "log": [
+        {
+          "kind": "set",
+          "bytes": "\u001b]4;67;rgb:abab/cdcd/efef\u001b\\",
+          "result": "written",
+          "value": "abab/cdcd/efef"
+        },
+        {
+          "kind": "parent",
+          "value": "4444/5555/6666"
+        }
+      ],
+      "value": "4444/5555/6666",
+      "stack": [],
+      "handoff": [],
+      "status": "superseded"
+    },
+    {
+      "operation": "palette.set",
+      "arm": "same",
+      "original": "1212/3434/5656",
+      "preview": "abab/cdcd/efef",
+      "log": [
+        {
+          "kind": "set",
+          "bytes": "\u001b]4;67;rgb:abab/cdcd/efef\u001b\\",
+          "result": "written",
+          "value": "abab/cdcd/efef"
+        },
+        {
+          "kind": "parent",
+          "value": "abab/cdcd/efef"
+        }
+      ],
+      "value": "abab/cdcd/efef",
+      "stack": [],
+      "handoff": [],
+      "status": "superseded"
+    },
+    {
+      "operation": "palette.set",
+      "arm": "unknown",
+      "original": "1212/3434/5656",
+      "preview": "abab/cdcd/efef",
+      "log": [
+        {
+          "kind": "set",
+          "bytes": "\u001b]4;67;rgb:abab/cdcd/efef\u001b\\",
+          "result": "written",
+          "value": "abab/cdcd/efef"
+        },
+        {
+          "kind": "lost",
+          "value": "abab/cdcd/efef"
+        }
+      ],
+      "value": "abab/cdcd/efef",
+      "stack": [],
+      "handoff": [
+        {
+          "scope": {
+            "target": "child",
+            "generation": 1,
+            "recipient": "direct"
+          },
+          "subject": {
+            "operation": "palette.set",
+            "index": 67
+          },
+          "reason": "uncertain",
+          "outstanding": "restore",
+          "original": {
+            "scope": {
+              "target": "child",
+              "generation": 1,
+              "recipient": "direct"
+            },
+            "index": 67,
+            "rgb": [
+              "1212",
+              "3434",
+              "5656"
+            ]
+          }
+        }
+      ],
+      "status": "uncertain"
+    },
+    {
+      "operation": "palette.set",
+      "arm": "failed",
+      "original": "1212/3434/5656",
+      "preview": "abab/cdcd/efef",
+      "log": [
+        {
+          "kind": "set",
+          "bytes": "\u001b]4;67;rgb:abab/cdcd/efef\u001b\\",
+          "result": "written",
+          "value": "abab/cdcd/efef"
+        },
+        {
+          "kind": "restore",
+          "bytes": "",
+          "result": "not-written",
+          "value": "abab/cdcd/efef"
+        }
+      ],
+      "value": "abab/cdcd/efef",
+      "stack": [],
+      "handoff": [
+        {
+          "scope": {
+            "target": "child",
+            "generation": 1,
+            "recipient": "direct"
+          },
+          "subject": {
+            "operation": "palette.set",
+            "index": 67
+          },
+          "reason": "failed",
+          "outstanding": "restore",
+          "original": {
+            "scope": {
+              "target": "child",
+              "generation": 1,
+              "recipient": "direct"
+            },
+            "index": 67,
+            "rgb": [
+              "1212",
+              "3434",
+              "5656"
+            ]
+          }
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "operation": "palette.set",
+      "arm": "inherited",
+      "original": "1212/3434/5656",
+      "preview": "abab/cdcd/efef",
+      "log": [],
+      "value": "1212/3434/5656",
+      "stack": [],
+      "handoff": [],
+      "status": "appearance.inherited"
+    },
+    {
+      "operation": "title.set",
+      "arm": "owned",
+      "original": "custom",
+      "preview": "preview",
+      "log": [
+        {
+          "kind": "push",
+          "bytes": "\u001b[22;2t",
+          "result": "written",
+          "value": "custom"
+        },
+        {
+          "kind": "set",
+          "bytes": "\u001b]2;preview\u0007",
+          "result": "written",
+          "value": "preview"
+        },
+        {
+          "kind": "pop",
+          "bytes": "\u001b[23;2t",
+          "result": "written",
+          "value": "custom"
+        }
+      ],
+      "value": "custom",
+      "stack": [],
+      "handoff": [],
+      "status": "released"
+    },
+    {
+      "operation": "title.set",
+      "arm": "partial",
+      "original": "custom",
+      "preview": "preview",
+      "log": [
+        {
+          "kind": "push",
+          "bytes": "\u001b[22;2t",
+          "result": "written",
+          "value": "custom"
+        },
+        {
+          "kind": "pop",
+          "bytes": "\u001b[23;2t",
+          "result": "written",
+          "value": "custom"
+        }
+      ],
+      "value": "custom",
+      "stack": [],
+      "handoff": [],
+      "status": "released"
+    },
+    {
+      "operation": "title.set",
+      "arm": "declined",
+      "original": "custom",
+      "preview": "preview",
+      "log": [
+        {
+          "kind": "push",
+          "bytes": "\u001b[22;2t",
+          "result": "written",
+          "value": "custom"
+        },
+        {
+          "kind": "set",
+          "bytes": "",
+          "result": "not-written",
+          "value": "custom"
+        },
+        {
+          "kind": "pop",
+          "bytes": "\u001b[23;2t",
+          "result": "written",
+          "value": "custom"
+        }
+      ],
+      "value": "custom",
+      "stack": [],
+      "handoff": [],
+      "status": "released"
+    },
+    {
+      "operation": "title.set",
+      "arm": "parent",
+      "original": "custom",
+      "preview": "preview",
+      "log": [
+        {
+          "kind": "push",
+          "bytes": "\u001b[22;2t",
+          "result": "written",
+          "value": "custom"
+        },
+        {
+          "kind": "set",
+          "bytes": "\u001b]2;preview\u0007",
+          "result": "written",
+          "value": "preview"
+        },
+        {
+          "kind": "parent",
+          "value": "shell"
+        }
+      ],
+      "value": "shell",
+      "stack": [
+        "custom"
+      ],
+      "handoff": [
+        {
+          "scope": {
+            "target": "child",
+            "generation": 1,
+            "recipient": "direct"
+          },
+          "subject": {
+            "operation": "title.set"
+          },
+          "reason": "superseded",
+          "outstanding": "pop"
+        }
+      ],
+      "status": "superseded"
+    },
+    {
+      "operation": "cursor.colour",
+      "arm": "owned",
+      "original": "#ff3030",
+      "preview": "#3060ff",
+      "log": [
+        {
+          "kind": "set",
+          "bytes": "\u001b]12;#3060ff\u0007",
+          "result": "written",
+          "value": "#3060ff"
+        },
+        {
+          "kind": "restore",
+          "bytes": "\u001b]12;#ff3030\u0007",
+          "result": "written",
+          "value": "#ff3030"
+        }
+      ],
+      "value": "#ff3030",
+      "stack": [],
+      "handoff": [],
+      "status": "released"
+    },
+    {
+      "operation": "cursor.shape",
+      "arm": "inherited",
+      "original": "2",
+      "preview": "6",
+      "log": [],
+      "value": "2",
+      "stack": [],
+      "handoff": [],
+      "status": "appearance.inherited"
+    }
+  ]
+}
