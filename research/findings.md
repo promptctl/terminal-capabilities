@@ -518,3 +518,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F97
 
 [D5.3](implementation/D5.3.md) records a linked single and curly sharing dashed style on xterm.js 6.0.0, while Screen remapped index 226 and inverted the curly label. The installed renderer selected the simpler line and a supported foreground. Withdrawing only tint kept the destination and line. The address stayed visible on all paths.
+
+## F98
+
+[D5.4](implementation/D5.4.md) observed one old URI on the last letter after replacing a plain-text provider registration in place. Moving recovered the current target. All native OSC 8 comparisons reached their current handler. The installed consumer distinguished a past receipt, an incomplete click, an actual wrong callback and a complete current sweep without carrying a conclusion to another span.

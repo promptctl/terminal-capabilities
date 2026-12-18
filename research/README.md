@@ -301,3 +301,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F96 · Independent line colour and reset](implementation/D5.2.md) · Replay with `python3 -IB research/implementation/tint_read.py`.
 
 [F97 · A linked diagnostic and its clean neighbours](implementation/D5.3.md) · Replay with `python3 -IB research/implementation/spans_read.py`.
+
+[F98 · Current registration and displayed link](implementation/D5.4.md) · Replay with `python3 -IB research/implementation/dispatch_read.py`.

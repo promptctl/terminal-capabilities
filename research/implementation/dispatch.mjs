@@ -1,5 +1,6 @@
 import {capture} from '../foundations/chrome.mjs'
 
+const external = process.argv[2] === 'provider'
 const first = {provider: 'A', registration: 1, label: 'there', uri: 'https://example.org/one', frame: 1}
 const changes = {
   provider: {provider: 'B', registration: 2},
@@ -11,7 +12,7 @@ const columns = [1, 2, 3, 4, 5, 6, 7]
 
 // [LAW:verifiable-goals] The installed handler closes over its registration, never the latest expected value.
 async function draw(page, state, fresh, plain = false) {
-  return page.evaluate(async ({state, fresh, plain}) => {
+  return page.evaluate(async ({state, fresh, plain, external}) => {
     const {provider, registration, label, uri} = state
     const handler = {activate: (_, target, range) => {
       window.hits.push({provider, registration, uri: target, accepted: true,
@@ -19,13 +20,25 @@ async function draw(page, state, fresh, plain = false) {
     }}
     if (fresh) {
       window.hits = []
+      window.offers = []
       window.term = new Terminal({cols: 80, rows: 21, fontSize: 16, allowProposedApi: true, linkHandler: handler})
       term.open(document.body)
-    } else if (registration !== 1) {
+    }
+    if (external) {
+      // [LAW:no-ambient-temporal-coupling] Dispose only the registration. Do not refresh the cell under the pointer.
+      if (!fresh) window.subscription.dispose()
+      const range = {start: {x: 2, y: 1}, end: {x: 6, y: 1}}
+      window.subscription = term.registerLinkProvider({
+        provideLinks(row, done) {
+          window.offers.push({row, provider, registration})
+          done(row === 1 ? [{range, text: label, activate: event => handler.activate(event, uri, range)}] : [])
+        }
+      })
+    } else if (!fresh && registration !== 1) {
       term.options.linkHandler = handler
     }
     const sent = fresh || state.frame !== 1
-      ? '\x1b[H['+(plain ? label : '\x1b]8;;'+uri+'\x1b\\'+label+'\x1b]8;;\x1b\\')+']' : ''
+      ? '\x1b[H['+(plain || external ? label : '\x1b]8;;'+uri+'\x1b\\'+label+'\x1b]8;;\x1b\\')+']' : ''
     if (sent) await write(term, sent)
     await painted()
     const line = term.buffer.active.getLine(0)
@@ -37,7 +50,7 @@ async function draw(page, state, fresh, plain = false) {
         const id = line.getCell(i).extended.urlId
         return id ? term._core._oscLinkService.getLinkData(id).uri : null
       })}
-  }, {state, fresh, plain})
+  }, {state, fresh, plain, external})
 }
 
 async function click(page, geometry, column, move) {
@@ -63,18 +76,21 @@ async function visit(page, name, state, column) {
   const moved = []
   for (const i of columns) moved.push(await click(page, display, i, true))
   await page.mouse.move(0, 0)
+  const offers = await page.evaluate(() => window.offers)
   const disposed = await page.evaluate(() => {
+    window.subscription?.dispose()
     term.dispose()
     return !document.querySelector('.xterm-screen') && hits.length === 0
   })
-  return {name, state, before, prime, display, stationary, moved, disposed, ms: performance.now()-started}
+  return {name, state, before, prime, display, stationary, moved, offers, disposed, ms: performance.now()-started}
 }
 
-await capture(import.meta.url, 'Q31.1', 'M31.1', null, async page => {
+await capture(import.meta.url, 'Q31.1', external ? 'M31.1b' : 'M31.1', null, async page => {
   const visits = []
-  for (const [name, change] of Object.entries(changes)) {
+  const variants = external ? {provider: changes.provider, target: {registration: 2, uri: changes.uri.uri}} : changes
+  for (const [name, change] of Object.entries(variants)) {
     for (const column of [...columns, null]) visits.push(await visit(page, name, {...first, ...change}, column))
   }
-  visits.push(await visit(page, 'plain', first, null))
+  if (!external) visits.push(await visit(page, 'plain', first, null))
   return {visits, pages: page.context().pages().map(p => p.url())}
 })
