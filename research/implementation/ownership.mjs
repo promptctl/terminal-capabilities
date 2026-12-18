@@ -19,7 +19,7 @@ const observations = [
   support('cursor.colour',cursor[1].pixels !== cursor[2].pixels)]
 const palette = {operation:'palette.set',index:67,trial}
 const caption = {operation:'title.set'}
-const colour = {operation:'cursor.colour',saved:{operation:'cursor.colour',scope}}
+const colour = {operation:'cursor.colour',saved:{operation:'cursor.colour',scope,value:'#ff3030'}}
 
 // [LAW:effects-at-boundaries] This caller owns the encoders and a simulated receiver.
 function run(request, arm, original, preview, encode) {
@@ -35,7 +35,7 @@ function run(request, arm, original, preview, encode) {
   const ownership = arm === 'inherited' ? 'inherited' : 'exclusive'
   const change = appearance.acquire({...request,scope,ownership})
   function dispatch(step) {
-    const next = step.kind === 'restore' ? step.original?.rgb.join('/') ?? original : preview
+    const next = step.kind === 'restore' ? step.original?.rgb.join('/') ?? step.savedValue : preview
     const bytes = step.kind === 'push' ? '\x1b[22;2t' : step.kind === 'pop' ? '\x1b[23;2t' : encode(next)
     const refused = arm === 'failed' && step.kind === 'restore' || arm === 'declined' && step.kind === 'set'
     if (!refused) {

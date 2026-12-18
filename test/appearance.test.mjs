@@ -7,7 +7,7 @@ const scope = {target:'renderer', recipient:'view', generation:1}
 const palette = {operation:'palette.set',scope,ownership:'exclusive',index:67}
 const title = {operation:'title.set',scope,ownership:'exclusive'}
 const cursor = {operation:'cursor.colour',scope,ownership:'exclusive',
-  saved:{operation:'cursor.colour',scope}}
+  saved:{operation:'cursor.colour',scope,value:'original-ink'}}
 const q = {kind:'palette',index:67}
 const rgb = ['f','AB','0123']
 const output = {kind:'tty'}
@@ -163,4 +163,14 @@ test('resolving a palette save expires readings taken before the host repair', (
   s.declare({...q,index:68,rgb},{responder:0})
   assert.equal(s.appearance.resolved(s.appearance.handoff()[0]),true)
   assert.equal(s.snapshot().read({...q,index:68}),undefined)
+})
+
+test('missing decoration value cannot authorize set unless a paired stack can recover', () => {
+  const a = createSession(input).appearance
+  const absent = a.acquire({...cursor,saved:{scope,operation:'cursor.colour'}})
+  assert.equal(absent.kind,'skip')
+  const stack = a.acquire({...title,saved:{scope,operation:'title.set'}})
+  confirm(stack,'push')
+  stack.release()
+  confirm(stack,'pop')
 })

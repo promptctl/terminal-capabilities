@@ -86,8 +86,8 @@ def read(old, live, windows, shapes, cases):
     return checks
 
 
-def replay(trial):
-    raw = inputs(trial,'Q32.1','M32.1','ownership',FILES,'0.34.0','D6.4.md',dispatcher=False)
+def replay(trial, name='ownership'):
+    raw = inputs(trial,'Q32.1','M32.1',name,FILES,'0.34.0','D6.4.md',dispatcher=False)
     return read(*raw,trial['cases'])
 
 
@@ -106,5 +106,7 @@ def repair(trial):
 
 
 if __name__ == '__main__':
-    report({**{'first/'+k:v for k,v in replay(load('E116')).items()},
-            **replay(load('E116b')), **repair(load('E116c'))})
+    prior = {name+'/'+k:v for name in ('E116','E116b')
+             for k,v in replay(load(name),'ownership_v1').items()}
+    prior.update({'E116c/'+k:v for k,v in repair(load('E116c')).items()})
+    report({**prior, **replay(load('E116d')), **repair(load('E116e'))})

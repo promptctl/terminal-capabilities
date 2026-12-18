@@ -9,7 +9,7 @@ type Subject = Readonly<{operation: Decoration} | {operation: 'palette.set'; ind
 export type AppearanceRequest = Readonly<{
   scope: Scope
   ownership: 'exclusive' | 'inherited' | 'unknown'
-} & ({operation: Decoration; saved?: SavedAppearance & {readonly value?: string}} |
+} & ({operation: Decoration; saved?: SavedAppearance & {readonly value: string}} |
   {operation: 'palette.set'; index: number; trial?: PaletteTrial})>
 
 type Step = 'push' | 'set' | 'restore' | 'pop'
@@ -45,11 +45,10 @@ function strategy(view: SessionSnapshot, request: AppearanceRequest) {
     return {subject: Object.freeze({operation, index}), action: readPalette(view, index, trial).action}
   }
   const {saved} = request
-  const action = planAppearance(view.input, operation, saved).action
   // [LAW:effects-at-boundaries] A string may be the value itself or a key into the host's store.
-  const savedValue = action.kind === 'restore' ? saved?.value : undefined
-  if (savedValue !== undefined && typeof savedValue !== 'string') throw new TypeError('Invalid saved value')
-  return {subject: Object.freeze({operation}), action, savedValue}
+  const value = saved?.value
+  const action = planAppearance(view.input, operation, typeof value === 'string' ? saved : undefined).action
+  return {subject: Object.freeze({operation}), action, savedValue: action.kind === 'restore' ? value : undefined}
 }
 
 // [LAW:single-enforcer] A palette stack saves all entries. An explicit restore touches just one.
