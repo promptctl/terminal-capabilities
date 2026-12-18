@@ -51,4 +51,5 @@ def replay(trial):
 
 
 if __name__ == '__main__':
-    report(replay(load('E113')))
+    original = replay(load('E113'))
+    report({**{'original/'+k: v for k,v in original.items()}, **replay(load('E113b'))})

@@ -68,3 +68,20 @@ for (const change of ['theme','suspend','attach']) {
     h.clean()
   })
 }
+
+test('A class-based renderer can cancel or disable a theme probe before writing', async () => {
+  const h = fixture(true)
+  const session = createSession(target,h.coordinator)
+  class Cell {
+    get responder() { return 1 }
+    get reverse() { return true }
+  }
+  class Budget { get timeoutMs() { return 0 } }
+  class Cancelled { get signal() { return AbortSignal.abort() } }
+  const cell = new Cell()
+  assert.equal(readTheme(session.snapshot(), cell).query.selector, 10)
+  assert.equal((await session.refineTheme(cell, new Budget())).outcome.kind, 'timeout')
+  assert.equal((await session.refineTheme(cell, new Cancelled())).outcome.kind, 'cancelled')
+  assert.deepEqual(h.writes, [])
+  h.clean()
+})

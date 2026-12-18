@@ -219,18 +219,20 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
   // The initiating renderer owns completion. Other renderers observe the existing interest.
   async function refineTheme(surface: ThemeSurface, options?: ProbeOptions) {
     const initial = base
-    const facts = {...surface}
-    const request = {...options, responder: facts.responder}
+    // [LAW:composability] A host may expose its scope and cancellation options through getters.
+    const {responder, reverse = false, transparent = false} = surface
+    const {timeoutMs, signal} = options ?? {}
     if (initial !== base) throw new Error('Session changed during theme selection')
-    const profile = readTheme(view(), facts)
+    const profile = readTheme(view(), {responder, reverse, transparent})
     if (!('query' in profile)) {
       return Object.freeze({kind: profile.variant === 'neutral' ? 'unavailable' : 'current'} as const)
     }
-    const key = slot(profile.query, facts.responder, facts.responder)
+    const key = slot(profile.query, responder, responder)
     for (const entry of pending) {
       if (entry.key === key) return Object.freeze({kind: 'pending'} as const)
     }
-    const {outcome, applied} = await probe(profile.query, request)
+    const {outcome, applied} = await probe(profile.query, {responder,
+      ...(timeoutMs !== undefined && {timeoutMs}), ...(signal !== undefined && {signal})})
     return Object.freeze({kind: 'probe', outcome, applied} as const)
   }
 
