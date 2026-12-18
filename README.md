@@ -469,3 +469,14 @@ clipboardOutcome('empty-frame') // 'ambiguous'
 List preview candidates in caller preference order. Count the largest complete encoded string at the limiting hop. Declare support for the actual effect on that path. A Sixel advertisement alone is insufficient. Request `scrolling: true` when needed. Kitty requires placement, and a file or shared-memory candidate requires both an explicit grant and a resolvable reference at the receiver. Add required operations such as `requires: ['image.kitty.delete']`. Inline previews cannot request a download. The caller handles rendering, fallback and cleanup. See [display observations](research/implementation/C5.md).
 
 For clipboard requests scope support and permission to the exact operation, for example `clipboard.52.primary.write` or `clipboard.5522.clipboard.read`. Supply an effective payload limit in bytes after accounting for framing and relay constraints. Use `tmuxClipboard` as a layer's handling declaration for application OSC 52 writes. Its optional third argument takes the measured outer envelope size and forwarding policy for an explicitly wrapped route. A paired return channel is required for reads. Pass only a matched result class to `clipboardOutcome`. Only an independent observation can verify the provider changed. No planner reads a selection or takes its content. See [private controls](research/implementation/C7.md).
+
+## Choose an underline for a diagnostic
+
+```ts
+import {snapshot} from 'terminal-capabilities'
+const diagnostic = snapshot({output: {isTTY: true}, build: {product: 'xterm.js', version: '6.0.0'}})
+const {action} = diagnostic.check('underline.curly')
+const choice = action.kind === 'use' ? action.encoding : action.text
+```
+
+Use SGR 4 for single, 4:2 for double and 4:3 for curly. Respect a plain or reroute result. A matching TERM and terminfo smul or Smulx template can suggest an encoding. A session can use a named reply bound to the display responder. Missing names and silence leave support unknown. With an intervening tmux, supply the visible client's version, binary digest, outer term and effective features in the path. A requested feature can differ from the applied one. Inspect `diagnostic.explain('underline.curly')` for the actual route and evidence. [The comparison](research/implementation/D5.1.md) separates stored style from visible paint.

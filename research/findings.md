@@ -506,3 +506,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F94
 
 [The foreground comparison](implementation/D4.4.md) paired Windows Terminal on native Windows and WSL2 with kitty on Ubuntu and macOS. Eight observed grids agreed with the marker spacing before and after resize. With the measured writer facts the installed caller sent the fixed VT marker eight times. All 16 changed or withheld trials sent only READY in replay. The marker tests transport. It cannot establish the appropriate colour depth. The [failed Mac restoration](failed/E97.json) and an unmatched console window supply no negative capability evidence.
+
+## F95
+
+[D5.1](implementation/D5.1.md) observed single everywhere. tmux 3.8a with usstyle off dropped double and curly. Screen reduced double to single and left inverse on through the text after the curly reset. Choosing single on both paths gave clean neighbouring cells and matched the direct control crop. This Chrome build stored distinct single and double attributes despite indistinguishable sampled glyph interiors.

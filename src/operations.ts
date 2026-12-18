@@ -1,8 +1,18 @@
 // [LAW:one-source-of-truth] Scoped observations, path declarations and style advice share one vocabulary.
-export const attributes = ['bold', 'faint', 'italic', 'inverse', 'strike', 'overline',
-  'underline.single', 'underline.double', 'underline.curly', 'underline.dotted', 'underline.dashed',
-  'underline.colour', 'underline.colour.reset', 'underline.reset'] as const
-export type Attribute = typeof attributes[number]
+export const shapes = ['underline.single', 'underline.double', 'underline.curly'] as const
+export type Shape = typeof shapes[number]
+export function isShape(op: string): op is Shape { return shapes.some(shape => shape === op) }
+// [LAW:single-enforcer] Trace exactly the fallback the renderer may choose.
+export function canSimplify(operation: string) {
+  return operation === 'underline.dotted' || operation === 'underline.dashed' ||
+    isShape(operation) && operation !== 'underline.single'
+}
+export function attributes() {
+  return ['bold', 'faint', 'italic', 'inverse', 'strike', 'overline',
+    ...shapes, 'underline.dotted', 'underline.dashed',
+    'underline.colour', 'underline.colour.reset', 'underline.reset'] as const
+}
+export type Attribute = ReturnType<typeof attributes>[number]
 export function colourEncoding(operation: ReturnType<typeof operations>[number]) {
   return operation.startsWith('colour.')
 }
@@ -10,7 +20,7 @@ export function colourEncoding(operation: ReturnType<typeof operations>[number])
 // [LAW:domain-language] A visible span needs text delivery. Its independent cleanup sequences do not.
 export function carriesText(operation: ReturnType<typeof operations>[number]) {
   return operation === 'text' || operation === 'colour' || colourEncoding(operation) || operation === 'glyph' || operation === 'hyperlink' ||
-    attributes.some(op => op === operation && !op.endsWith('.reset'))
+    attributes().some(op => op === operation && !op.endsWith('.reset'))
 }
 
 export const palette = ['palette.query', 'palette.set', 'palette.reset', 'palette.push', 'palette.pop'] as const
@@ -38,7 +48,7 @@ export function asksForReply(operation: ReturnType<typeof operations>[number]) {
 
 export function operations() {
   return ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw', 'input.line',
-    'text', 'cursor.query', 'prompt.mark', 'image', ...attributes, ...previews, ...selections, ...kittyFeatures,
+    'text', 'cursor.query', 'prompt.mark', 'image', ...attributes(), ...previews, ...selections, ...kittyFeatures,
     'image.kitty.place', 'image.iterm.cells', 'image.iterm.pixels', 'image.sixel.scroll',
     ...palette, ...screen, ...mouse,
     'screen.main', 'cursor.restore', 'cursor.show', 'margins.reset', 'wrap.enable',

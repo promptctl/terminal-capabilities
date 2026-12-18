@@ -1,8 +1,9 @@
+import {shapes, type Shape} from './operations.js'
 import type {Product} from './versions.js'
 
 // [LAW:types-are-the-program] Each rule describes one property with its own provenance.
 export type Citation = Readonly<{finding: string; question: string; method: string; evidence: string}>
-export type Feature = 'osc8.parser' | 'osc8.cells' | 'osc8.activation' | 'passthrough.option'
+export type Feature = Shape | 'osc8.parser' | 'osc8.cells' | 'osc8.activation' | 'passthrough.option'
   | 'hyperlinks.registered' | 'description.hls' | 'hls.compiled' | 'passthrough.delivery' | 'native.delivery'
 export type Conditions = Readonly<{
   binary?: string
@@ -39,6 +40,8 @@ export function published(): Rule[] {
   function source(evidence: string, method: string): Citation {
     return {finding: evidence === 'E09' ? 'F07' : 'F33', question: 'Q07.1', method, evidence}
   }
+  const lines = {question: 'Q03.1', method: 'M03.3', finding: 'F95', evidence: 'E100'}
+  for (const shape of shapes) add('xterm.js', '6.0.0', shape, true, lines)
   const tags = source('E09', 'M07.1')
   const cells = source('E28b', 'M07.3')
   const wrapped = source('E28', 'M07.2')
@@ -71,6 +74,11 @@ export function published(): Rule[] {
     ['3.8a', '39a70e227bf2bfc47211f356d86149b6e50ec4b7a506c031e23f39d3972548b0']
   ] as const) {
     if (nativeProfile(version) === 'M02.3') {
+      // [LAW:domain-language] An effective client feature affects repaint, independently of OSC 8.
+      for (const featureActive of [false, true]) for (const shape of shapes) {
+        add('tmux', version, shape, shape === 'underline.single' || featureActive, lines,
+          {binary, profile: lines.method, featureActive}, String(featureActive))
+      }
       const grid = {question: 'Q02.1', method: 'M02.3', finding: 'F87', evidence: 'E86b'}
       for (const setting of ['off', 'on'] as const) for (const featureActive of [false, true]) {
         add('tmux', version, 'native.delivery', featureActive, grid,

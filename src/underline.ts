@@ -1,32 +1,68 @@
+import {references, type catalogue} from './catalogue.js'
+import {decodeHex, type Reply} from './replies.js'
 import {context, display, type textDecision} from './decision.js'
 import {reason, type Capture, type Reasons} from './evidence.js'
-import {carriesText, type Attribute} from './operations.js'
+import {canSimplify, carriesText, isShape, type Attribute, type Shape} from './operations.js'
 
-const fancyUnderlines: readonly Attribute[] = [
-  'underline.double', 'underline.curly', 'underline.dotted', 'underline.dashed'
-]
+type Rules = ReturnType<typeof catalogue>
+export type NamedLookup = (name: string) => Extract<Reply, {kind: 'capability'}> | undefined
 
-function assessment(input: Capture, operation: Attribute) {
-  const result = context(input, operation)
+// [LAW:parse-dont-validate] Match the actual SGR templates. No expansion or execution of provider strings.
+function encoding(name: string, value: unknown) {
+  if (typeof value !== 'string') return false
+  const control = value.replace(/^\\[Ee]/, '\x1b')
+  return control === (name === 'smul' ? '\x1b[4m' : '\x1b[4:%p1%dm')
+}
+
+function infer(input: Capture, operation: Shape, rules: Rules, named?: NamedLookup) {
+  const names = operation === 'underline.single' ? ['smul', 'Smulx'] : ['Smulx']
+  const entry = input.terminfo
+  // [LAW:domain-language] TERM binds the local database. A remote answer is bound by the session.
+  const local = entry && input.env.TERM === entry.term ? names.find(name => {
+    const item = entry.lookup(name, 'string').result
+    return item.status === 'value' && encoding(name, item.value)
+  }) : undefined
+  const remote = names.find(name => {
+    const answer = named?.(name)
+    if (answer?.status !== 'value') return false
+    const bytes = decodeHex(answer.valueHex)
+    return encoding(name, bytes)
+  })
+  const point = input.build && rules.lookup(input.build, operation)
+  const measured = point?.inferred ?? 'unknown'
+  // [LAW:domain-language] A template suggests an encoding. It cannot reverse a measured rejection.
+  const support = measured !== 'unknown' ? measured : local || remote ? 'supported' : 'unknown'
+  return Object.freeze({support, local, remote, rules: references(point?.matches ?? []),
+    withdrawn: point?.withdrawn ?? references([])})
+}
+
+function assessment(input: Capture, operation: Attribute, rules: Rules, named?: NamedLookup) {
+  const result = context(input, operation, undefined, rules)
   const {facts, checkEnabled, delivery, blocks} = result
+  const inference = isShape(operation) ? infer(input, operation, rules, named) : undefined
+  // [LAW:single-enforcer] A scoped measurement or conflict outranks a general encoder hint.
+  const support = facts.support === 'unknown' && inference ? inference.support : facts.support
   if (!display(input)) blocks.push(reason('sink.redirected'))
   checkEnabled()
   if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
-  const reasons: Reasons<string> = blocks.length
-    ? Object.freeze([blocks[0]!, ...blocks.slice(1), ...facts.reasons] as const) : facts.reasons
-  return {...result, reasons, usable: blocks.length === 0 && facts.support === 'supported'}
+  const source = inference?.rules.length ? 'build.' + inference.support :
+    inference?.remote ? 'reply.' + inference.remote : inference?.local ? 'terminfo.' + inference.local : undefined
+  const evidence = source && facts.support === 'unknown' ? [reason(source), ...facts.reasons] as const : facts.reasons
+  const reasons: Reasons<string> = blocks.length ? Object.freeze([blocks[0]!, ...blocks.slice(1), ...evidence] as const)
+    : Object.freeze(evidence)
+  return {...result, reasons, support, inference, usable: blocks.length === 0 && support === 'supported'}
 }
 
 // [LAW:single-enforcer] Each text attribute uses its own scoped support and delivery evidence.
 export function attributeDecision<K extends Attribute>(input: Capture, operation: K,
-  text: ReturnType<typeof textDecision>) {
-  const {facts, delivery, usable, reasons} = assessment(input, operation)
+  text: ReturnType<typeof textDecision>, rules: Rules, named?: NamedLookup) {
+  const {facts, delivery, usable, reasons, inference, support} = assessment(input, operation, rules, named)
   const cause = reasons[0].rule
 
   // [LAW:one-source-of-truth] A label may fail before trying any simpler line. Keep even a rejected attempt.
   const label = carriesText(operation) ? text.advice.action : undefined
-  const single = !usable && label?.kind === 'write' && fancyUnderlines.includes(operation)
-    ? assessment(input, 'underline.single') : undefined
+  const single = !usable && label?.kind === 'write' && canSimplify(operation)
+    ? assessment(input, 'underline.single', rules, named) : undefined
   const related = single ? [text, single] : label ? [text] : []
   const action = label?.kind === 'reroute'
     ? Object.freeze({kind: 'fallback', text: 'reroute', cause: label.cause} as const)
@@ -35,5 +71,5 @@ export function attributeDecision<K extends Attribute>(input: Capture, operation
     : single?.usable
       ? Object.freeze({kind: 'fallback', text: 'underline.single', cause} as const)
       : Object.freeze({kind: 'fallback', text: 'plain', cause} as const)
-  return {facts, delivery, related, advice: Object.freeze({operation, support: facts.support, reasons, action} as const)}
+  return {facts, delivery, related, advice: Object.freeze({operation, support, reasons, action, inference} as const)}
 }

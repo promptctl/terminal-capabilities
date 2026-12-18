@@ -51,7 +51,7 @@ function token(value: string | undefined) {
 }
 
 type Facts = ReturnType<typeof assess>
-type Decision = {facts: Facts; related?: readonly {facts: Facts; reasons: readonly Reason<string>[]; usable: boolean}[]}
+type Decision = {facts: Facts; related?: readonly {facts: Facts; reasons: readonly Reason<string>[]; usable: boolean; support?: Facts['support']}[]}
 
 // [LAW:single-enforcer] Share exactly the observations consulted by the decision with its correction path.
 function assessments({facts, related = []}: Decision) {
@@ -133,8 +133,8 @@ export function details(input: Capture, decision: Decision, parser: Parser, hist
     after: Object.freeze(evidence.filter(e => e.disposition === 'post-action').map(e => e.index)),
     discarded: Object.freeze(evidence.filter(e => e.disposition.startsWith('other-')).map(e => e.index)),
     // [LAW:effects-at-boundaries] A full assessment carries a private scope. Report only safe fields.
-    related: Object.freeze(related.map(({facts, reasons, usable}) => Object.freeze({
-      operation: facts.operation, support: facts.support, before: facts.before, after: facts.after, reasons, usable
+    related: Object.freeze(related.map(({facts, reasons, usable, support}) => Object.freeze({
+      operation: facts.operation, support: support ?? facts.support, before: facts.before, after: facts.after, reasons, usable
     }))),
     observedSupport: facts.support, parser: describeParser(parser, input, facts),
     terminfo: input.terminfo?.summary(input.env.TERM),

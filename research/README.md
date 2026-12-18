@@ -295,3 +295,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [Logger beside JSON](implementation/D4.3.md) crosses CI, real paging, logger and descriptor. Replay with `python3 -IB research/implementation/logger_read.py`.
 
 [Foreground writer validation](implementation/D4.4.md) pairs four displays with their measured writers and the installed caller. Replay F94 with `python3 -IB research/implementation/foreground_read.py`.
+
+[F95 · Underline shapes on four paths](implementation/D5.1.md) · Replay with `python3 -IB research/implementation/shapes_read.py`.
