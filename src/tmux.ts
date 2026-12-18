@@ -1,6 +1,6 @@
-import {isShape, type LineOperation} from './operations.js'
+import {isShape, type RoutedStyle} from './operations.js'
 import {catalogue, references} from './catalogue.js'
-import {nativeProfile, profileBinary} from './facts.js'
+import {methods, nativeProfile, profileBinary} from './facts.js'
 import {parseVersion} from './versions.js'
 
 // [LAW:domain-language] A request and a per-client feature readback are independent observations.
@@ -73,7 +73,7 @@ function measuredClient(client: TmuxClient) {
 // [LAW:single-enforcer] E04 names the measured client. Both inputs resolve the same rule and withdrawals.
 export function measuredLine(client: TmuxClient | {kind: 'tmux'; profile: 'E04'; version: string; usstyle: boolean}
   | {kind: 'screen'; profile: 'E04'; version: string},
-  operation: LineOperation, rules = catalogue()) {
+  operation: RoutedStyle, rules = catalogue()) {
   if ('profile' in client && client.kind === 'screen') {
     return lineResult(rules.lookup({product: 'screen', version: client.version, profile: client.profile}, operation))
   }
@@ -81,7 +81,7 @@ export function measuredLine(client: TmuxClient | {kind: 'tmux'; profile: 'E04';
     ? {version: client.version, binary: profileBinary, visible: true, term: 'xterm-256color',
       features: client.usstyle ? ['usstyle'] : []} : client)
   if (missing || !features) return lineResult(undefined, missing ?? 'features.missing')
-  const profile = isShape(operation) ? 'M03.3' : 'M03.4'
+  const profile = isShape(operation) ? methods.shape : operation.startsWith('underline.') ? methods.tint : methods.span
   return lineResult(rules.lookup({...subject, profile, featureActive: features.includes('usstyle')}, operation))
 }
 

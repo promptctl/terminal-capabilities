@@ -514,3 +514,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F96
 
 [D5.2](implementation/D5.2.md) separates a hidden line, latent red, a stored white reset and restored foreground inheritance. On the measured xterm.js 6.0.0 path only direct red survived. The styled tmux client rewrote the RGB list. Screen cleared the line and foreground. The installed renderer used a full reset only where it owned the tinted row.
+
+## F97
+
+[D5.3](implementation/D5.3.md) records a linked single and curly sharing dashed style on xterm.js 6.0.0, while Screen remapped index 226 and inverted the curly label. The installed renderer selected the simpler line and a supported foreground. Withdrawing only tint kept the destination and line. The address stayed visible on all paths.

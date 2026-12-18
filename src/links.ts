@@ -8,6 +8,7 @@ type Fallback = Readonly<{kind: 'fallback'; text: 'plain-url' | 'reroute'; cause
 type Use = Readonly<{
   kind: 'use'
   encoding: 'osc8'
+  linkedUnderline?: 'dashed'
   forced?: true
   route: readonly Readonly<{kind: 'native' | 'wrapped' | 'unknown'; at: number}>[]
   text: 'include-url' | 'linked-label'
@@ -105,7 +106,11 @@ export function linkDecision(input: DiagnosticFacts, rules: ReturnType<typeof ca
     }
     const route = Object.freeze(delivery.steps.map(({kind, at}) =>
       Object.freeze({kind: kind === 'native' || kind === 'wrapped' ? kind : 'unknown', at} as const)))
+    // [LAW:domain-language] Only a delivered link can combine with a line on this display.
+    const dashed = delivery.outcome === 'delivered' && selected?.build &&
+      rules.lookup(selected.build, 'osc8.dashed').inferred === 'supported'
     const action: Use = Object.freeze({kind: 'use', encoding: 'osc8', route,
+      ...(dashed && {linkedUnderline: 'dashed' as const}),
       text: input.activation === 'exact' && delivery.outcome === 'delivered' ? 'linked-label' : 'include-url'})
     if (support === 'unknown' || forced) return {...base, support, action: Object.freeze({...action, forced: true})}
     return {...base, support, action}

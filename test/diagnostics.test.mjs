@@ -126,7 +126,11 @@ test('diagnostic serialization emits only known fields, never raw labels, event 
   const original = snapshot(target, rules)
   const revised = original.correct(0, {...support, scope: hidden, value: false, url})
   const trace = revised.explain(link)
-  assert.deepEqual(trace.parser.rules, [{origin: 'caller', index: 0}])
+  assert.deepEqual(trace.parser.rules, [
+    {origin: 'published', id: 'xterm.js/6.0.0/osc8.parser',
+      citation: {finding: 'F97', question: 'Q03.1', method: 'M03.5', evidence: 'E104'}},
+    {origin: 'caller', index: 0}
+  ])
   const invalid = snapshot({...target, build: {product: 'xterm.js', version: url}}).explain(link)
   assert.equal(invalid.parser.version, 'unknown')
   const serialized = JSON.stringify([original, revised, trace, revised.explain('colour'), invalid])
