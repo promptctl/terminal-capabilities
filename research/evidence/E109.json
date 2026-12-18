@@ -1,0 +1,1825 @@
+{
+  "question": "Q31.1",
+  "method": "M31.2",
+  "order": "AB",
+  "utc": "2026-12-18T10:57:31.179Z",
+  "node": "v26.15.0",
+  "os": "26C60",
+  "arch": "arm64",
+  "build": "c1c08d4bc39acf595a956a93846b9cd257d466af",
+  "sweepHash": "f8670a394ffb72fb88293c468e64d280977cfbb1ebfccf314a584fdfd41680a5",
+  "playwright": "1.66.0",
+  "collector": "225ebcb85556be60f080673091cfbfc16cde05b4e2cb762c39a55f6d4be5b5c0",
+  "extension": "cffdfcb3854d0030bec55807799d60d91a6f99cf22d717e2d79699f8dd279d7e",
+  "widgets": [
+    {
+      "fresh": false,
+      "box": {
+        "x": 73,
+        "y": 550.328125,
+        "width": 809,
+        "height": 196
+      },
+      "cols": 112,
+      "rows": 14,
+      "painted": [
+        "[there] BOTH",
+        "[there] PLUGIN",
+        "[there] TARGET",
+        "[there] EMPTY"
+      ],
+      "png": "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",
+      "after": []
+    },
+    {
+      "fresh": true,
+      "box": {
+        "x": 73,
+        "y": 550.328125,
+        "width": 809,
+        "height": 196
+      },
+      "cols": 112,
+      "rows": 14,
+      "painted": [
+        "[there] BOTH",
+        "[there] PLUGIN",
+        "[there] TARGET",
+        "[there] EMPTY"
+      ],
+      "png": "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",
+      "after": []
+    }
+  ],
+  "actions": [
+    {
+      "phase": "prime",
+      "row": 1,
+      "column": 1,
+      "registration": 1,
+      "provider": "A",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 464.8802919999998
+    },
+    {
+      "phase": "stationary",
+      "row": 1,
+      "column": 1,
+      "registration": 2,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 459.9082079999989
+    },
+    {
+      "phase": "prime",
+      "row": 1,
+      "column": 2,
+      "registration": 3,
+      "provider": "A",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 472.7258750000001
+    },
+    {
+      "phase": "stationary",
+      "row": 1,
+      "column": 2,
+      "registration": 4,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 478.54449999999997
+    },
+    {
+      "phase": "prime",
+      "row": 1,
+      "column": 3,
+      "registration": 5,
+      "provider": "A",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 476.19187500000044
+    },
+    {
+      "phase": "stationary",
+      "row": 1,
+      "column": 3,
+      "registration": 6,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 476.1765000000014
+    },
+    {
+      "phase": "prime",
+      "row": 1,
+      "column": 4,
+      "registration": 7,
+      "provider": "A",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 477.29462500000045
+    },
+    {
+      "phase": "stationary",
+      "row": 1,
+      "column": 4,
+      "registration": 8,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 475.25808400000096
+    },
+    {
+      "phase": "prime",
+      "row": 1,
+      "column": 5,
+      "registration": 9,
+      "provider": "A",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 475.4964169999985
+    },
+    {
+      "phase": "stationary",
+      "row": 1,
+      "column": 5,
+      "registration": 10,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 477.52774999999747
+    },
+    {
+      "phase": "prime",
+      "row": 1,
+      "column": 6,
+      "registration": 11,
+      "provider": "A",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 473.5963330000013
+    },
+    {
+      "phase": "stationary",
+      "row": 1,
+      "column": 6,
+      "registration": 12,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 488.75770900000134
+    },
+    {
+      "phase": "prime",
+      "row": 1,
+      "column": 7,
+      "registration": 13,
+      "provider": "A",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 462.1485410000023
+    },
+    {
+      "phase": "stationary",
+      "row": 1,
+      "column": 7,
+      "registration": 14,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 458.99195800000234
+    },
+    {
+      "phase": "prime",
+      "row": 2,
+      "column": 1,
+      "registration": 15,
+      "provider": "A",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 462.8632920000018
+    },
+    {
+      "phase": "stationary",
+      "row": 2,
+      "column": 1,
+      "registration": 16,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 485.42420800000036
+    },
+    {
+      "phase": "prime",
+      "row": 2,
+      "column": 2,
+      "registration": 17,
+      "provider": "A",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "A",
+          "registration": 17,
+          "uri": "action-A",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 461.8954589999994
+    },
+    {
+      "phase": "stationary",
+      "row": 2,
+      "column": 2,
+      "registration": 18,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "A",
+          "registration": 17,
+          "uri": "action-A",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 464.1705000000002
+    },
+    {
+      "phase": "prime",
+      "row": 2,
+      "column": 3,
+      "registration": 19,
+      "provider": "A",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "A",
+          "registration": 19,
+          "uri": "action-A",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 472.0538749999978
+    },
+    {
+      "phase": "stationary",
+      "row": 2,
+      "column": 3,
+      "registration": 20,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "A",
+          "registration": 19,
+          "uri": "action-A",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 465.3083750000005
+    },
+    {
+      "phase": "prime",
+      "row": 2,
+      "column": 4,
+      "registration": 21,
+      "provider": "A",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "A",
+          "registration": 21,
+          "uri": "action-A",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 475.8875000000007
+    },
+    {
+      "phase": "stationary",
+      "row": 2,
+      "column": 4,
+      "registration": 22,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "A",
+          "registration": 21,
+          "uri": "action-A",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 469.2034170000006
+    },
+    {
+      "phase": "prime",
+      "row": 2,
+      "column": 5,
+      "registration": 23,
+      "provider": "A",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "A",
+          "registration": 23,
+          "uri": "action-A",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 520.8309579999986
+    },
+    {
+      "phase": "stationary",
+      "row": 2,
+      "column": 5,
+      "registration": 24,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "A",
+          "registration": 23,
+          "uri": "action-A",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 465.03020800000013
+    },
+    {
+      "phase": "prime",
+      "row": 2,
+      "column": 6,
+      "registration": 25,
+      "provider": "A",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "A",
+          "registration": 25,
+          "uri": "action-A",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 530.8461250000037
+    },
+    {
+      "phase": "stationary",
+      "row": 2,
+      "column": 6,
+      "registration": 26,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "A",
+          "registration": 25,
+          "uri": "action-A",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 494.63779200000135
+    },
+    {
+      "phase": "prime",
+      "row": 2,
+      "column": 7,
+      "registration": 27,
+      "provider": "A",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 461.5048749999987
+    },
+    {
+      "phase": "stationary",
+      "row": 2,
+      "column": 7,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 460.44637499999953
+    },
+    {
+      "phase": "moved",
+      "row": 1,
+      "column": 1,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 462.03145799999766
+    },
+    {
+      "phase": "moved",
+      "row": 1,
+      "column": 2,
+      "registration": 28,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 477.2636659999989
+    },
+    {
+      "phase": "moved",
+      "row": 1,
+      "column": 3,
+      "registration": 28,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 475.0074590000004
+    },
+    {
+      "phase": "moved",
+      "row": 1,
+      "column": 4,
+      "registration": 28,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 462.66845900000044
+    },
+    {
+      "phase": "moved",
+      "row": 1,
+      "column": 5,
+      "registration": 28,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 476.098791000004
+    },
+    {
+      "phase": "moved",
+      "row": 1,
+      "column": 6,
+      "registration": 28,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 479.27116699999897
+    },
+    {
+      "phase": "moved",
+      "row": 1,
+      "column": 7,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 484.012999999999
+    },
+    {
+      "phase": "moved",
+      "row": 2,
+      "column": 1,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 473.03912500000297
+    },
+    {
+      "phase": "moved",
+      "row": 2,
+      "column": 2,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "B",
+          "registration": 28,
+          "uri": "action-B",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 461.4778340000048
+    },
+    {
+      "phase": "moved",
+      "row": 2,
+      "column": 3,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "B",
+          "registration": 28,
+          "uri": "action-B",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 462.5528750000012
+    },
+    {
+      "phase": "moved",
+      "row": 2,
+      "column": 4,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "B",
+          "registration": 28,
+          "uri": "action-B",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 466.9022499999992
+    },
+    {
+      "phase": "moved",
+      "row": 2,
+      "column": 5,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "B",
+          "registration": 28,
+          "uri": "action-B",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 464.3561249999984
+    },
+    {
+      "phase": "moved",
+      "row": 2,
+      "column": 6,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "B",
+          "registration": 28,
+          "uri": "action-B",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 532.953207999999
+    },
+    {
+      "phase": "moved",
+      "row": 2,
+      "column": 7,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 465.8122500000027
+    },
+    {
+      "phase": "moved",
+      "row": 3,
+      "column": 1,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 492.4042909999989
+    },
+    {
+      "phase": "moved",
+      "row": 3,
+      "column": 2,
+      "registration": 28,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 485.85983300000225
+    },
+    {
+      "phase": "moved",
+      "row": 3,
+      "column": 3,
+      "registration": 28,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 491.33037499999773
+    },
+    {
+      "phase": "moved",
+      "row": 3,
+      "column": 4,
+      "registration": 28,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 472.54316700000345
+    },
+    {
+      "phase": "moved",
+      "row": 3,
+      "column": 5,
+      "registration": 28,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 462.4904580000002
+    },
+    {
+      "phase": "moved",
+      "row": 3,
+      "column": 6,
+      "registration": 28,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 463.25441699999647
+    },
+    {
+      "phase": "moved",
+      "row": 3,
+      "column": 7,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 461.05491600000096
+    },
+    {
+      "phase": "moved",
+      "row": 4,
+      "column": 1,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 466.49029199999495
+    },
+    {
+      "phase": "moved",
+      "row": 4,
+      "column": 2,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 518.4159159999981
+    },
+    {
+      "phase": "moved",
+      "row": 4,
+      "column": 3,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 526.6156249999985
+    },
+    {
+      "phase": "moved",
+      "row": 4,
+      "column": 4,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 493.8781250000029
+    },
+    {
+      "phase": "moved",
+      "row": 4,
+      "column": 5,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 476.5752089999951
+    },
+    {
+      "phase": "moved",
+      "row": 4,
+      "column": 6,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 473.31787500000064
+    },
+    {
+      "phase": "moved",
+      "row": 4,
+      "column": 7,
+      "registration": 28,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 530.3548329999976
+    },
+    {
+      "phase": "fresh",
+      "row": 1,
+      "column": 1,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 492.89479199999187
+    },
+    {
+      "phase": "fresh",
+      "row": 1,
+      "column": 2,
+      "registration": 29,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 477.9948330000043
+    },
+    {
+      "phase": "fresh",
+      "row": 1,
+      "column": 3,
+      "registration": 29,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 478.40316699999676
+    },
+    {
+      "phase": "fresh",
+      "row": 1,
+      "column": 4,
+      "registration": 29,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 474.73450000000594
+    },
+    {
+      "phase": "fresh",
+      "row": 1,
+      "column": 5,
+      "registration": 29,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 474.56183299999975
+    },
+    {
+      "phase": "fresh",
+      "row": 1,
+      "column": 6,
+      "registration": 29,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 474.6960839999956
+    },
+    {
+      "phase": "fresh",
+      "row": 1,
+      "column": 7,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 465.3287080000009
+    },
+    {
+      "phase": "fresh",
+      "row": 2,
+      "column": 1,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 467.88770799999475
+    },
+    {
+      "phase": "fresh",
+      "row": 2,
+      "column": 2,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "B",
+          "registration": 29,
+          "uri": "action-B",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 467.6692919999914
+    },
+    {
+      "phase": "fresh",
+      "row": 2,
+      "column": 3,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "B",
+          "registration": 29,
+          "uri": "action-B",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 460.8512919999921
+    },
+    {
+      "phase": "fresh",
+      "row": 2,
+      "column": 4,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "B",
+          "registration": 29,
+          "uri": "action-B",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 462.43716700001096
+    },
+    {
+      "phase": "fresh",
+      "row": 2,
+      "column": 5,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "B",
+          "registration": 29,
+          "uri": "action-B",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 461.67245900000853
+    },
+    {
+      "phase": "fresh",
+      "row": 2,
+      "column": 6,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [
+        {
+          "kind": "callback",
+          "provider": "B",
+          "registration": 29,
+          "uri": "action-B",
+          "start": 2,
+          "end": 6
+        }
+      ],
+      "ms": 461.2445000000007
+    },
+    {
+      "phase": "fresh",
+      "row": 2,
+      "column": 7,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 463.29441699999734
+    },
+    {
+      "phase": "fresh",
+      "row": 3,
+      "column": 1,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 463.08579199999804
+    },
+    {
+      "phase": "fresh",
+      "row": 3,
+      "column": 2,
+      "registration": 29,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 474.6802500000049
+    },
+    {
+      "phase": "fresh",
+      "row": 3,
+      "column": 3,
+      "registration": 29,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 478.7122919999965
+    },
+    {
+      "phase": "fresh",
+      "row": 3,
+      "column": 4,
+      "registration": 29,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 463.1158330000035
+    },
+    {
+      "phase": "fresh",
+      "row": 3,
+      "column": 5,
+      "registration": 29,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 485.7573330000014
+    },
+    {
+      "phase": "fresh",
+      "row": 3,
+      "column": 6,
+      "registration": 29,
+      "provider": "B",
+      "pointer": true,
+      "pending": [],
+      "received": [
+        {
+          "kind": "editor",
+          "target": "probe"
+        }
+      ],
+      "ms": 475.1192919999885
+    },
+    {
+      "phase": "fresh",
+      "row": 3,
+      "column": 7,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 461.54925000001094
+    },
+    {
+      "phase": "fresh",
+      "row": 4,
+      "column": 1,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 461.23416700000234
+    },
+    {
+      "phase": "fresh",
+      "row": 4,
+      "column": 2,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 467.06866599999194
+    },
+    {
+      "phase": "fresh",
+      "row": 4,
+      "column": 3,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 467.0022089999984
+    },
+    {
+      "phase": "fresh",
+      "row": 4,
+      "column": 4,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 468.74704100000963
+    },
+    {
+      "phase": "fresh",
+      "row": 4,
+      "column": 5,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 466.9754580000008
+    },
+    {
+      "phase": "fresh",
+      "row": 4,
+      "column": 6,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 469.0219170000055
+    },
+    {
+      "phase": "fresh",
+      "row": 4,
+      "column": 7,
+      "registration": 29,
+      "provider": "B",
+      "pointer": false,
+      "pending": [],
+      "received": [],
+      "ms": 470.77391600000556
+    }
+  ],
+  "stage": "complete",
+  "chromium": "150.0.7871.250",
+  "editor": {
+    "version": "1.150.0",
+    "events": [
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "callback",
+        "provider": "A",
+        "registration": 17,
+        "uri": "action-A",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "A",
+        "registration": 17,
+        "uri": "action-A",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "A",
+        "registration": 19,
+        "uri": "action-A",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "A",
+        "registration": 19,
+        "uri": "action-A",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "A",
+        "registration": 21,
+        "uri": "action-A",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "A",
+        "registration": 21,
+        "uri": "action-A",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "A",
+        "registration": 23,
+        "uri": "action-A",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "A",
+        "registration": 23,
+        "uri": "action-A",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "A",
+        "registration": 25,
+        "uri": "action-A",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "A",
+        "registration": 25,
+        "uri": "action-A",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "callback",
+        "provider": "B",
+        "registration": 28,
+        "uri": "action-B",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "B",
+        "registration": 28,
+        "uri": "action-B",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "B",
+        "registration": 28,
+        "uri": "action-B",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "B",
+        "registration": 28,
+        "uri": "action-B",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "B",
+        "registration": 28,
+        "uri": "action-B",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "callback",
+        "provider": "B",
+        "registration": 29,
+        "uri": "action-B",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "B",
+        "registration": 29,
+        "uri": "action-B",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "B",
+        "registration": 29,
+        "uri": "action-B",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "B",
+        "registration": 29,
+        "uri": "action-B",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "callback",
+        "provider": "B",
+        "registration": 29,
+        "uri": "action-B",
+        "start": 2,
+        "end": 6
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      },
+      {
+        "kind": "editor",
+        "target": "probe"
+      }
+    ],
+    "offers": [
+      {
+        "name": "A",
+        "registration": 1,
+        "row": 1
+      },
+      {
+        "name": "A",
+        "registration": 3,
+        "row": 1
+      },
+      {
+        "name": "A",
+        "registration": 5,
+        "row": 1
+      },
+      {
+        "name": "A",
+        "registration": 7,
+        "row": 1
+      },
+      {
+        "name": "A",
+        "registration": 9,
+        "row": 1
+      },
+      {
+        "name": "A",
+        "registration": 11,
+        "row": 1
+      },
+      {
+        "name": "A",
+        "registration": 13,
+        "row": 1
+      },
+      {
+        "name": "A",
+        "registration": 15,
+        "row": 2
+      },
+      {
+        "name": "A",
+        "registration": 17,
+        "row": 2
+      },
+      {
+        "name": "A",
+        "registration": 19,
+        "row": 2
+      },
+      {
+        "name": "A",
+        "registration": 21,
+        "row": 2
+      },
+      {
+        "name": "A",
+        "registration": 23,
+        "row": 2
+      },
+      {
+        "name": "A",
+        "registration": 25,
+        "row": 2
+      },
+      {
+        "name": "A",
+        "registration": 27,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 28,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 1
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 2
+      },
+      {
+        "name": "B",
+        "registration": 29,
+        "row": 2
+      }
+    ],
+    "closed": 2,
+    "ack": 117,
+    "grid": [
+      112,
+      14
+    ],
+    "opened": 2,
+    "armed": true,
+    "active": true
+  },
+  "browserClose": "Error",
+  "exit": [
+    0,
+    null
+  ],
+  "removed": true,
+  "elapsed_ms": 96603
+}

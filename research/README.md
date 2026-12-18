@@ -303,3 +303,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F97 · A linked diagnostic and its clean neighbours](implementation/D5.3.md) · Replay with `python3 -IB research/implementation/spans_read.py`.
 
 [F98 · Current registration and displayed link](implementation/D5.4.md) · Replay with `python3 -IB research/implementation/dispatch_read.py`.
+
+[F99 · Competing actions under a stationary pointer](implementation/D5.5.md) · Replay with `python3 -IB research/implementation/overlap_read.py`.

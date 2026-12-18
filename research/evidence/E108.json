@@ -1,0 +1,3541 @@
+{
+  "question": "Q31.1",
+  "method": "M31.2",
+  "utc": "2026-12-18T10:58:02.437Z",
+  "recorder_sha256": "cba0d716a652065a9b5aefc6befa60774ba469a9c62de702a66daefc29a204c3",
+  "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+  "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+  "system": "darwin",
+  "release": "27.3.0",
+  "arch": "arm64",
+  "node": "v26.15.0",
+  "chrome": "159.0.8154.108",
+  "playwright": "1.66.0",
+  "engine": "6.0.0",
+  "comparisons": [
+    {
+      "order": "AB",
+      "actions": [
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 1,
+          "registration": 1,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 25.94812499999989
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 1,
+          "registration": 2,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 21.42520800000011
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 2,
+          "registration": 3,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 25.375125000000025
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 2,
+          "registration": 4,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 24.121958000000177
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 3,
+          "registration": 5,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 26.525916000000052
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 3,
+          "registration": 6,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 31.031124999999975
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 4,
+          "registration": 7,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 199.18208300000015
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 4,
+          "registration": 8,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 108.54791699999987
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 5,
+          "registration": 9,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 30.580791999999747
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 5,
+          "registration": 10,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 25.108666000000085
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 6,
+          "registration": 11,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 26.901500000000397
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 6,
+          "registration": 12,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 48.802708000000166
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 7,
+          "registration": 13,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 29.40145799999982
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 7,
+          "registration": 14,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 27.318457999999737
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 1,
+          "registration": 15,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 26.727124999999887
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 1,
+          "registration": 16,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.77216700000008
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 2,
+          "registration": 17,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 17,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 31.051500000000033
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 2,
+          "registration": 18,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 17,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 24.674290999999812
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 3,
+          "registration": 19,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 19,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.80779199999961
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 3,
+          "registration": 20,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 19,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.00904200000059
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 4,
+          "registration": 21,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 21,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 25.5172079999993
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 4,
+          "registration": 22,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 21,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 23.475208000000748
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 5,
+          "registration": 23,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 23,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.920000000000073
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 5,
+          "registration": 24,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 23,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 20.631416000000172
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 6,
+          "registration": 25,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 25,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.312667000000147
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 6,
+          "registration": 26,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 25,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.003584000000046
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 7,
+          "registration": 27,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 26.236042000000452
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 7,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 25.75891600000068
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 1,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 24.993916999999783
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 2,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 78.49983299999985
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 3,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 24.307291000000077
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 4,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 22.557708000000275
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 5,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 23.012292000000343
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 6,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 21.69404200000008
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 7,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.985791000000063
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 1,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.21995799999968
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 2,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 28,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 103.15933300000052
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 3,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 28,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 25.214333000000806
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 4,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 28,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 23.710583000000042
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 5,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 28,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.484958000000006
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 6,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 28,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 24.142249999999876
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 7,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.761333000000377
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 1,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 75.73624999999993
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 2,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 24.830167000000074
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 3,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 23.07787499999995
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 4,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 24.71679200000017
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 5,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 23.19341600000007
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 6,
+          "registration": 28,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 25.996874999999818
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 7,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 24.701208000000406
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 1,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 67.3894169999985
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 2,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.9409169999999
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 3,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.342124999999214
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 4,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.137375000000247
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 5,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.422833999999057
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 6,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 21.837875000001077
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 7,
+          "registration": 28,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.75274999999965
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 1,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.247833000001265
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 2,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 23.1165830000009
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 3,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 23.26416600000084
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 4,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 21.478165999998964
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 5,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 24.093791000001147
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 6,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 31.37029199999961
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 7,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 25.958166999998866
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 1,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.793041999999332
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 2,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 29,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.70066599999882
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 3,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 29,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.746916000000056
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 4,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 29,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 23.342791999999463
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 5,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 29,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 24.901832999999897
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 6,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 29,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 53.48833299999933
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 7,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.881916999998793
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 1,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.859667000000627
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 2,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 25.449749999999767
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 3,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 25.104875000000902
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 4,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 25.801541999999245
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 5,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 28.964084000001094
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 6,
+          "registration": 29,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 97.01108299999942
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 7,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 42.36133300000074
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 1,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.075999999999112
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 2,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.26941699999952
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 3,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 24.85900000000038
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 4,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 25.1528330000001
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 5,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 65.23466700000063
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 6,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.351457999999184
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 7,
+          "registration": 29,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.806792000001224
+        }
+      ],
+      "widgets": [
+        {
+          "fresh": false,
+          "box": {
+            "x": 8,
+            "y": 8,
+            "width": 768,
+            "height": 378
+          },
+          "cols": 80,
+          "rows": 21,
+          "painted": [
+            "[there] BOTH",
+            "[there] PLUGIN",
+            "[there] TARGET",
+            "[there] EMPTY"
+          ],
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAEMAAABICAIAAAAib9/nAAAE+UlEQVR4nOxZSSiuXRx/Xl6zzDNlKMOGSISUWSIRmRemnY2UcUWxEMpC2GBBsVDIQkjmsMDCVChTxoyZ5/v9vvd83/F459u93fu69/wWT8f/Oec8/+F3/sevV437U6DG/Sn4yyJxc3PT0NAQM2praz88PLy8vJSWlnIqgI9ILi8vv4nQ2NgoNml1dbWurk7M+Pj4WFhYKBQKbWxsuF8LMzOzb/8jNDSUGD8i0dPTOz4+jomJKSsrE1spEAhMTEwkd+THrK6uzskAqscpgtTlIIKamhTWnJ2dBQcHd3R0YGxlZUWMn+bd3t4ODAxcX19TS0pKSk1NDSLx8fGpEaGiokJfX5+/ytvb++Li4vX1dWdnJz4+nh8Adnt6egIJ397eFhcXra2tyau0tDR86+7urq+vD0nd3d0FSzEzPDycTKisrMSE5+dnbHt4eBgYGCgWzMTEBJjCtwg5uWhtbUWtMHB1dS0qKiLGubm5wcFBOicgIODm5gaOenl5YT6cI/a1tTVHR8eDg4Ph4WG4grewWFhYwOmNjY2ZmRnkNSQkJDY2FpbNzU1nZ2c/P7+RkZG2trbs7GxE0t3dbWdnB+Pk5KSHh8fKyoocVxWceKQfJwF07OzsFIoAGvDDAK6urgwMDFCZ9vZ2kNDJyQnGrKwshLG8vAxXcnJyXFxcpqamjIyMCHUXFhYiIyNRSSzEWFdXF5nC5lVVVYaGhliL+pibmycnJyNNxcXFIEVLS4t8VxXUBAAx8Hx/fycDSfT29pIBqpGZmenp6bm1tRUVFQWLvb09uEHektrCM/5anExfX18yxifwDAsLE4iATYgdYzxRMe4HIyGQevIIQAMyuL+/p0akljiKlkiNaHcNDQ38tSiL2G6mpqZ4gq57e3vUuL293d/fz8mFspGA33QMylHvZWF+fh5lWVpaSkpKokbw7fT0VP5CHGU8cdZxPKjR2NiYlFQOlLoZ0WSCgoLQuJqbm1F0JKygoAD23NxcPEEPBwcHLS0t0Bp/JiQkgP21tbXwJjExcXR0FJRrampCZ8NaQnf0q/LycmTE0tKyXIS4uDjyrQ0R0OWQhfz8fLxCLzk/P0ebke+kgI7wYXRDqXSMjo7GYdDU1MQYfWZ6ehqZRrPGuSQkrq+v7+npwZkm89PT07u6uhA8jPQiwkLkG69QlvX1dfQA/idOTk7ozYAwhoaG3N3dyZ/oN+haeXl5+C5/SUlJSXV1dUZGBroRJ59dY2NjdIymqaOjk5qaitQSCy4WwgTASwS01PHxcboEE5BXxI/cP4gQERFBXqFT4S1C5X8OTZksPzo6Qs9F50VtET8YgWBww2B/2c5+Zhe6JDqmra2t1KlwhYYB8J2mrkiuQqlxrLFWzK5wOVolugUOJMKQ3Ba19ff351s+2LW/vw/WYoB/sST/YVEpgH44CCA2gkRhZ2dnOX4kXx1MaakemGZkmvGngGlGphmZZmSakVMOTDMyzcg0owLgWkDKwQ1syhdbYoeHREUBv0F6ZB09AGkG1+krdCrZX/tPM6JiqDYuQdwbspoNH58iIZoR+cAlIDmV74ryQLKxIff9wFEEM2W9ZZrxK4ApLdUD04xMM/4UMM3INCPTjEwzcsqBaUamGZlmlA72O+MnsN8Z5YFpxi8CFonqgWlGphllgWnGDzDNyAPTjP+CaUYpYJqRaUb2OyP7nZFpxt+JfwAAAP//2XqoeQAAAAZJREFUAwAm5zBtc9N2vwAAAABJRU5ErkJggg==",
+          "after": []
+        },
+        {
+          "fresh": true,
+          "box": {
+            "x": 8,
+            "y": 8,
+            "width": 768,
+            "height": 378
+          },
+          "cols": 80,
+          "rows": 21,
+          "painted": [
+            "[there] BOTH",
+            "[there] PLUGIN",
+            "[there] TARGET",
+            "[there] EMPTY"
+          ],
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAEMAAABICAIAAAAib9/nAAAE+UlEQVR4nOxZSSiuXRx/Xl6zzDNlKMOGSISUWSIRmRemnY2UcUWxEMpC2GBBsVDIQkjmsMDCVChTxoyZ5/v9vvd83/F459u93fu69/wWT8f/Oec8/+F3/sevV437U6DG/Sn4yyJxc3PT0NAQM2praz88PLy8vJSWlnIqgI9ILi8vv4nQ2NgoNml1dbWurk7M+Pj4WFhYKBQKbWxsuF8LMzOzb/8jNDSUGD8i0dPTOz4+jomJKSsrE1spEAhMTEwkd+THrK6uzskAqscpgtTlIIKamhTWnJ2dBQcHd3R0YGxlZUWMn+bd3t4ODAxcX19TS0pKSk1NDSLx8fGpEaGiokJfX5+/ytvb++Li4vX1dWdnJz4+nh8Adnt6egIJ397eFhcXra2tyau0tDR86+7urq+vD0nd3d0FSzEzPDycTKisrMSE5+dnbHt4eBgYGCgWzMTEBJjCtwg5uWhtbUWtMHB1dS0qKiLGubm5wcFBOicgIODm5gaOenl5YT6cI/a1tTVHR8eDg4Ph4WG4grewWFhYwOmNjY2ZmRnkNSQkJDY2FpbNzU1nZ2c/P7+RkZG2trbs7GxE0t3dbWdnB+Pk5KSHh8fKyoocVxWceKQfJwF07OzsFIoAGvDDAK6urgwMDFCZ9vZ2kNDJyQnGrKwshLG8vAxXcnJyXFxcpqamjIyMCHUXFhYiIyNRSSzEWFdXF5nC5lVVVYaGhliL+pibmycnJyNNxcXFIEVLS4t8VxXUBAAx8Hx/fycDSfT29pIBqpGZmenp6bm1tRUVFQWLvb09uEHektrCM/5anExfX18yxifwDAsLE4iATYgdYzxRMe4HIyGQevIIQAMyuL+/p0akljiKlkiNaHcNDQ38tSiL2G6mpqZ4gq57e3vUuL293d/fz8mFspGA33QMylHvZWF+fh5lWVpaSkpKokbw7fT0VP5CHGU8cdZxPKjR2NiYlFQOlLoZ0WSCgoLQuJqbm1F0JKygoAD23NxcPEEPBwcHLS0t0Bp/JiQkgP21tbXwJjExcXR0FJRrampCZ8NaQnf0q/LycmTE0tKyXIS4uDjyrQ0R0OWQhfz8fLxCLzk/P0ebke+kgI7wYXRDqXSMjo7GYdDU1MQYfWZ6ehqZRrPGuSQkrq+v7+npwZkm89PT07u6uhA8jPQiwkLkG69QlvX1dfQA/idOTk7ozYAwhoaG3N3dyZ/oN+haeXl5+C5/SUlJSXV1dUZGBroRJ59dY2NjdIymqaOjk5qaitQSCy4WwgTASwS01PHxcboEE5BXxI/cP4gQERFBXqFT4S1C5X8OTZksPzo6Qs9F50VtET8YgWBww2B/2c5+Zhe6JDqmra2t1KlwhYYB8J2mrkiuQqlxrLFWzK5wOVolugUOJMKQ3Ba19ff351s+2LW/vw/WYoB/sST/YVEpgH44CCA2gkRhZ2dnOX4kXx1MaakemGZkmvGngGlGphmZZmSakVMOTDMyzcg0owLgWkDKwQ1syhdbYoeHREUBv0F6ZB09AGkG1+krdCrZX/tPM6JiqDYuQdwbspoNH58iIZoR+cAlIDmV74ryQLKxIff9wFEEM2W9ZZrxK4ApLdUD04xMM/4UMM3INCPTjEwzcsqBaUamGZlmlA72O+MnsN8Z5YFpxi8CFonqgWlGphllgWnGDzDNyAPTjP+CaUYpYJqRaUb2OyP7nZFpxt+JfwAAAP//2XqoeQAAAAZJREFUAwAm5zBtc9N2vwAAAABJRU5ErkJggg==",
+          "after": []
+        }
+      ],
+      "stored": [
+        [
+          [
+            null,
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      ],
+      "offers": [
+        {
+          "name": "A",
+          "registration": 1,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 3,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 5,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 7,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 9,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 11,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 13,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 15,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 17,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 19,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 21,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 23,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 25,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 27,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 29,
+          "row": 2
+        }
+      ]
+    },
+    {
+      "order": "BA",
+      "actions": [
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 1,
+          "registration": 1,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 24.148666999999477
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 1,
+          "registration": 2,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 21.658832999999504
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 2,
+          "registration": 3,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 21.44733300000007
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 2,
+          "registration": 4,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 44.86462500000016
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 3,
+          "registration": 5,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 21.788667000000714
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 3,
+          "registration": 6,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 20.81499999999869
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 4,
+          "registration": 7,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 21.554416999999376
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 4,
+          "registration": 8,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 20.22150000000147
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 5,
+          "registration": 9,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 22.77900000000045
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 5,
+          "registration": 10,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 21.6859170000007
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 6,
+          "registration": 11,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 22.798291999999492
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 6,
+          "registration": 12,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 21.8314160000009
+        },
+        {
+          "phase": "prime",
+          "row": 1,
+          "column": 7,
+          "registration": 13,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.6959169999991
+        },
+        {
+          "phase": "stationary",
+          "row": 1,
+          "column": 7,
+          "registration": 14,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 24.547958000001017
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 1,
+          "registration": 15,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.65745799999968
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 1,
+          "registration": 16,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 21.567250000000058
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 2,
+          "registration": 17,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 17,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 21.001500000000306
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 2,
+          "registration": 18,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 17,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 20.612833999999566
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 3,
+          "registration": 19,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 19,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.28887500000019
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 3,
+          "registration": 20,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 19,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.05333299999984
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 4,
+          "registration": 21,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 21,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 21.62945799999943
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 4,
+          "registration": 22,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 21,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 20.573458999999275
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 5,
+          "registration": 23,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 23,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 21.658250000000407
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 5,
+          "registration": 24,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 23,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 23.148584000000483
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 6,
+          "registration": 25,
+          "provider": "B",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 25,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.311415999996825
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 6,
+          "registration": 26,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "B",
+              "registration": 25,
+              "uri": "action-B",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 21.964750000002823
+        },
+        {
+          "phase": "prime",
+          "row": 2,
+          "column": 7,
+          "registration": 27,
+          "provider": "B",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.379832999999053
+        },
+        {
+          "phase": "stationary",
+          "row": 2,
+          "column": 7,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 21.805458999999246
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 1,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.05108399999881
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 2,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 23.014500000001135
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 3,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 23.054415999999037
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 4,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 24.75404200000048
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 5,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 34.479708999999275
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 6,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 24.895124999999098
+        },
+        {
+          "phase": "moved",
+          "row": 1,
+          "column": 7,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.940875000000233
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 1,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.629875000002357
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 2,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 28,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 24.905917000000045
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 3,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 28,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.020709000000352
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 4,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 28,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.989165999999386
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 5,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 28,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 29.17670899999939
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 6,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 28,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 24.5065829999985
+        },
+        {
+          "phase": "moved",
+          "row": 2,
+          "column": 7,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.32287500000166
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 1,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 21.935249999998632
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 2,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 26.835291999999754
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 3,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 25.46233299999949
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 4,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 24.795874999999796
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 5,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 126.3895420000008
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 6,
+          "registration": 28,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 1,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 26.88129199999821
+        },
+        {
+          "phase": "moved",
+          "row": 3,
+          "column": 7,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 22.41320800000176
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 1,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 26.009791000000405
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 2,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 25.904624999999214
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 3,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 21.449250000001484
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 4,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 39.607083999999304
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 5,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 25.60412500000166
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 6,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 29.53779100000247
+        },
+        {
+          "phase": "moved",
+          "row": 4,
+          "column": 7,
+          "registration": 28,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 46.584750000001804
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 1,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 109.21483300000182
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 2,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 60.41645800000333
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 3,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 25.56341700000121
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 4,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 27.42175000000134
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 5,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 27.895916999998008
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 6,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 1
+            }
+          ],
+          "ms": 23.797167000000627
+        },
+        {
+          "phase": "fresh",
+          "row": 1,
+          "column": 7,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 40.214458000002196
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 1,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 26.218250000001717
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 2,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 29,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 24.200458000002982
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 3,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 29,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 21.864416000000347
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 4,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 29,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 22.817583000000013
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 5,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 29,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 34.58312500000102
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 6,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "A",
+              "registration": 29,
+              "uri": "action-A",
+              "start": 2,
+              "end": 6,
+              "row": 2
+            }
+          ],
+          "ms": 29.180458000002545
+        },
+        {
+          "phase": "fresh",
+          "row": 2,
+          "column": 7,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 108.05850000000282
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 1,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 27.09887499999968
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 2,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 51.79329199999847
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 3,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 35.98154199999772
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 4,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 33.211749999998574
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 5,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 72.27316699999938
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 6,
+          "registration": 29,
+          "provider": "A",
+          "pointer": true,
+          "pending": [],
+          "received": [
+            {
+              "kind": "callback",
+              "provider": "osc",
+              "registration": 2,
+              "uri": "https://example.org/osc",
+              "start": 2,
+              "end": 6,
+              "row": 3
+            }
+          ],
+          "ms": 29.675334000003204
+        },
+        {
+          "phase": "fresh",
+          "row": 3,
+          "column": 7,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 26.76520800000071
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 1,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 29.990207999999257
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 2,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 24.939167000000452
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 3,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 23.22570899999846
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 4,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 25.435292000001937
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 5,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 114.2888329999987
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 6,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 24.88012499999968
+        },
+        {
+          "phase": "fresh",
+          "row": 4,
+          "column": 7,
+          "registration": 29,
+          "provider": "A",
+          "pointer": false,
+          "pending": [],
+          "received": [],
+          "ms": 24.38079199999993
+        }
+      ],
+      "widgets": [
+        {
+          "fresh": false,
+          "box": {
+            "x": 8,
+            "y": 8,
+            "width": 768,
+            "height": 378
+          },
+          "cols": 80,
+          "rows": 21,
+          "painted": [
+            "[there] BOTH",
+            "[there] PLUGIN",
+            "[there] TARGET",
+            "[there] EMPTY"
+          ],
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAEMAAABICAIAAAAib9/nAAAE+UlEQVR4nOxZSSiuXRx/Xl6zzDNlKMOGSISUWSIRmRemnY2UcUWxEMpC2GBBsVDIQkjmsMDCVChTxoyZ5/v9vvd83/F459u93fu69/wWT8f/Oec8/+F3/sevV437U6DG/Sn4yyJxc3PT0NAQM2praz88PLy8vJSWlnIqgI9ILi8vv4nQ2NgoNml1dbWurk7M+Pj4WFhYKBQKbWxsuF8LMzOzb/8jNDSUGD8i0dPTOz4+jomJKSsrE1spEAhMTEwkd+THrK6uzskAqscpgtTlIIKamhTWnJ2dBQcHd3R0YGxlZUWMn+bd3t4ODAxcX19TS0pKSk1NDSLx8fGpEaGiokJfX5+/ytvb++Li4vX1dWdnJz4+nh8Adnt6egIJ397eFhcXra2tyau0tDR86+7urq+vD0nd3d0FSzEzPDycTKisrMSE5+dnbHt4eBgYGCgWzMTEBJjCtwg5uWhtbUWtMHB1dS0qKiLGubm5wcFBOicgIODm5gaOenl5YT6cI/a1tTVHR8eDg4Ph4WG4grewWFhYwOmNjY2ZmRnkNSQkJDY2FpbNzU1nZ2c/P7+RkZG2trbs7GxE0t3dbWdnB+Pk5KSHh8fKyoocVxWceKQfJwF07OzsFIoAGvDDAK6urgwMDFCZ9vZ2kNDJyQnGrKwshLG8vAxXcnJyXFxcpqamjIyMCHUXFhYiIyNRSSzEWFdXF5nC5lVVVYaGhliL+pibmycnJyNNxcXFIEVLS4t8VxXUBAAx8Hx/fycDSfT29pIBqpGZmenp6bm1tRUVFQWLvb09uEHektrCM/5anExfX18yxifwDAsLE4iATYgdYzxRMe4HIyGQevIIQAMyuL+/p0akljiKlkiNaHcNDQ38tSiL2G6mpqZ4gq57e3vUuL293d/fz8mFspGA33QMylHvZWF+fh5lWVpaSkpKokbw7fT0VP5CHGU8cdZxPKjR2NiYlFQOlLoZ0WSCgoLQuJqbm1F0JKygoAD23NxcPEEPBwcHLS0t0Bp/JiQkgP21tbXwJjExcXR0FJRrampCZ8NaQnf0q/LycmTE0tKyXIS4uDjyrQ0R0OWQhfz8fLxCLzk/P0ebke+kgI7wYXRDqXSMjo7GYdDU1MQYfWZ6ehqZRrPGuSQkrq+v7+npwZkm89PT07u6uhA8jPQiwkLkG69QlvX1dfQA/idOTk7ozYAwhoaG3N3dyZ/oN+haeXl5+C5/SUlJSXV1dUZGBroRJ59dY2NjdIymqaOjk5qaitQSCy4WwgTASwS01PHxcboEE5BXxI/cP4gQERFBXqFT4S1C5X8OTZksPzo6Qs9F50VtET8YgWBww2B/2c5+Zhe6JDqmra2t1KlwhYYB8J2mrkiuQqlxrLFWzK5wOVolugUOJMKQ3Ba19ff351s+2LW/vw/WYoB/sST/YVEpgH44CCA2gkRhZ2dnOX4kXx1MaakemGZkmvGngGlGphmZZmSakVMOTDMyzcg0owLgWkDKwQ1syhdbYoeHREUBv0F6ZB09AGkG1+krdCrZX/tPM6JiqDYuQdwbspoNH58iIZoR+cAlIDmV74ryQLKxIff9wFEEM2W9ZZrxK4ApLdUD04xMM/4UMM3INCPTjEwzcsqBaUamGZlmlA72O+MnsN8Z5YFpxi8CFonqgWlGphllgWnGDzDNyAPTjP+CaUYpYJqRaUb2OyP7nZFpxt+JfwAAAP//2XqoeQAAAAZJREFUAwAm5zBtc9N2vwAAAABJRU5ErkJggg==",
+          "after": []
+        },
+        {
+          "fresh": true,
+          "box": {
+            "x": 8,
+            "y": 8,
+            "width": 768,
+            "height": 378
+          },
+          "cols": 80,
+          "rows": 21,
+          "painted": [
+            "[there] BOTH",
+            "[there] PLUGIN",
+            "[there] TARGET",
+            "[there] EMPTY"
+          ],
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAEMAAABICAIAAAAib9/nAAAE+UlEQVR4nOxZSSiuXRx/Xl6zzDNlKMOGSISUWSIRmRemnY2UcUWxEMpC2GBBsVDIQkjmsMDCVChTxoyZ5/v9vvd83/F459u93fu69/wWT8f/Oec8/+F3/sevV437U6DG/Sn4yyJxc3PT0NAQM2praz88PLy8vJSWlnIqgI9ILi8vv4nQ2NgoNml1dbWurk7M+Pj4WFhYKBQKbWxsuF8LMzOzb/8jNDSUGD8i0dPTOz4+jomJKSsrE1spEAhMTEwkd+THrK6uzskAqscpgtTlIIKamhTWnJ2dBQcHd3R0YGxlZUWMn+bd3t4ODAxcX19TS0pKSk1NDSLx8fGpEaGiokJfX5+/ytvb++Li4vX1dWdnJz4+nh8Adnt6egIJ397eFhcXra2tyau0tDR86+7urq+vD0nd3d0FSzEzPDycTKisrMSE5+dnbHt4eBgYGCgWzMTEBJjCtwg5uWhtbUWtMHB1dS0qKiLGubm5wcFBOicgIODm5gaOenl5YT6cI/a1tTVHR8eDg4Ph4WG4grewWFhYwOmNjY2ZmRnkNSQkJDY2FpbNzU1nZ2c/P7+RkZG2trbs7GxE0t3dbWdnB+Pk5KSHh8fKyoocVxWceKQfJwF07OzsFIoAGvDDAK6urgwMDFCZ9vZ2kNDJyQnGrKwshLG8vAxXcnJyXFxcpqamjIyMCHUXFhYiIyNRSSzEWFdXF5nC5lVVVYaGhliL+pibmycnJyNNxcXFIEVLS4t8VxXUBAAx8Hx/fycDSfT29pIBqpGZmenp6bm1tRUVFQWLvb09uEHektrCM/5anExfX18yxifwDAsLE4iATYgdYzxRMe4HIyGQevIIQAMyuL+/p0akljiKlkiNaHcNDQ38tSiL2G6mpqZ4gq57e3vUuL293d/fz8mFspGA33QMylHvZWF+fh5lWVpaSkpKokbw7fT0VP5CHGU8cdZxPKjR2NiYlFQOlLoZ0WSCgoLQuJqbm1F0JKygoAD23NxcPEEPBwcHLS0t0Bp/JiQkgP21tbXwJjExcXR0FJRrampCZ8NaQnf0q/LycmTE0tKyXIS4uDjyrQ0R0OWQhfz8fLxCLzk/P0ebke+kgI7wYXRDqXSMjo7GYdDU1MQYfWZ6ehqZRrPGuSQkrq+v7+npwZkm89PT07u6uhA8jPQiwkLkG69QlvX1dfQA/idOTk7ozYAwhoaG3N3dyZ/oN+haeXl5+C5/SUlJSXV1dUZGBroRJ59dY2NjdIymqaOjk5qaitQSCy4WwgTASwS01PHxcboEE5BXxI/cP4gQERFBXqFT4S1C5X8OTZksPzo6Qs9F50VtET8YgWBww2B/2c5+Zhe6JDqmra2t1KlwhYYB8J2mrkiuQqlxrLFWzK5wOVolugUOJMKQ3Ba19ff351s+2LW/vw/WYoB/sST/YVEpgH44CCA2gkRhZ2dnOX4kXx1MaakemGZkmvGngGlGphmZZmSakVMOTDMyzcg0owLgWkDKwQ1syhdbYoeHREUBv0F6ZB09AGkG1+krdCrZX/tPM6JiqDYuQdwbspoNH58iIZoR+cAlIDmV74ryQLKxIff9wFEEM2W9ZZrxK4ApLdUD04xMM/4UMM3INCPTjEwzcsqBaUamGZlmlA72O+MnsN8Z5YFpxi8CFonqgWlGphllgWnGDzDNyAPTjP+CaUYpYJqRaUb2OyP7nZFpxt+JfwAAAP//2XqoeQAAAAZJREFUAwAm5zBtc9N2vwAAAABJRU5ErkJggg==",
+          "after": []
+        }
+      ],
+      "stored": [
+        [
+          [
+            null,
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            "https://example.org/osc",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      ],
+      "offers": [
+        {
+          "name": "B",
+          "registration": 1,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 3,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 5,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 7,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 9,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 11,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 13,
+          "row": 1
+        },
+        {
+          "name": "B",
+          "registration": 15,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 17,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 19,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 21,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 23,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 25,
+          "row": 2
+        },
+        {
+          "name": "B",
+          "registration": 27,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 28,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 1
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 2
+        },
+        {
+          "name": "A",
+          "registration": 29,
+          "row": 2
+        }
+      ]
+    }
+  ],
+  "sweepHash": "f8670a394ffb72fb88293c468e64d280977cfbb1ebfccf314a584fdfd41680a5",
+  "pages": [
+    "about:blank"
+  ],
+  "errors": [],
+  "disconnected": true
+}
