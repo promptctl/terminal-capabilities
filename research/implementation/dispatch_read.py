@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from link_records import HERE, ROOT, digest, require, installed, same_json
+from link_records import HERE, ROOT, digest, require, same_json
 from stripe_read import load
 
 FIRST = dict(provider='A', registration=1, label='there', uri='https://example.org/one', frame=1)
@@ -88,9 +88,19 @@ def read(native, provider, cases):
 
 
 def replay(trial, original=None):
-    records = installed(trial, 'Q31.1', 'M31.1b', 'dispatches', ['evidence/E106.json','evidence/E106b.json'],
-                        '0.30.0', 'D5.4.md', original_caller=original)
-    return read(*records, trial['cases'])
+    # [LAW:verifiable-goals] Bind each instrument revision to its own installed archive and source captures.
+    require((trial['question'], trial['method'], trial['package']) == ('Q31.1', 'M31.1b', '0.30.0') and
+            trial['node'] == 'v26.15.0' and trial['elapsed_ns'] > 0 and same_json(trial['exit'], 0)
+            and not trial['diagnostics'], 'installed comparison')
+    require(trial['caller'] == (original or digest(HERE/'dispatches.mjs')) and
+            trial['recorder'] == digest(HERE/'dispatches.py') and
+            trial['controls'] == {p: digest(ROOT/p) for p in ('evidence/E106.json','evidence/E106b.json')}, 'provenance')
+    heading = 'First checks' if original else 'Package checks'
+    section, = [s for s in (HERE/'D5.4.md').read_text().split('\n## ') if s.startswith(heading+'\n')]
+    require(len(trial['sha256']) == 64 and any(line.startswith('Node '+trial['node']+' passed ') and
+            'The 0.30.0 archive SHA-256 was '+chr(96)+trial['sha256']+chr(96) in line
+            for line in section.splitlines()), 'archive')
+    return read(load('E106'), load('E106b'), trial['cases'])
 
 
 if __name__ == '__main__':

@@ -19,7 +19,7 @@ def digest(path):
 
 
 # [LAW:single-enforcer] Bind each comparison to the inputs and instruments that produced it.
-def installed(record, question, method, caller, files, version, study, *, original_caller=None):
+def installed(record, question, method, caller, files, version, study):
     require((record['question'], record['method']) == (question, method), 'registration')
     require(record['node'].startswith('v26.') and record['package'] == version and
             re.fullmatch('[0-9a-f]{64}', record['sha256']) and record['python'] and record['system'] and
@@ -29,7 +29,7 @@ def installed(record, question, method, caller, files, version, study, *, origin
                 f"The {version} archive SHA-256 was `{record['sha256']}`" in line
                 for line in receipt.splitlines()), 'package receipt')
     require(record['recorder'] == digest(HERE/(caller+'.py')) and
-            record['caller'] == (original_caller or digest(HERE/(caller+'.mjs'))), 'instrument changed')
+            record['caller'] == digest(HERE/(caller+'.mjs')), 'instrument changed')
     require(same_json(record['exit'], 0) and not record['diagnostics'], 'caller exit')
     raw = {p: (ROOT/p).read_bytes() for p in files}
     require(record['controls'] == {p: sha256(b).hexdigest() for p, b in raw.items()}, 'input changed')
