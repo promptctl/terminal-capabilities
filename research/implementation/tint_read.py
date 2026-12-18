@@ -122,7 +122,9 @@ def read(raw, trial, heading='Package checks'):
 if __name__ == '__main__':
     initial = read(load('E102'), load('E103'), 'First checks')
     result = {'initial/'+k: v for k,v in initial.items() if k.endswith('/installed')}
-    result.update(read(load('E102'), load('E103b')))
+    revised = read(load('E102'), load('E103b'), 'Second checks')
+    result.update({'revised/'+k: v for k,v in revised.items() if k.endswith('/installed')})
+    result.update(read(load('E102'), load('E103c')))
     failed = [k for k,v in result.items() if not v]
     print(len(result), 'comparisons. Challenged', failed)
     sys.exit(bool(failed))

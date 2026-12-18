@@ -86,6 +86,7 @@ export function catalogue(extension?: Extension, withdrawn: readonly Withdrawal[
   for (const rule of [...builtins, ...additions.map((rule, index) => compile(rule, index))]) {
     for (const earlier of rules) {
       if (earlier.id === rule.id) throw new TypeError('Duplicate rule ' + rule.id)
+      // [LAW:single-enforcer] Compatible rules may refine an omitted effect but cannot disagree on one.
       if (earlier.product === rule.product && earlier.version === rule.version &&
         earlier.feature === rule.feature && (earlier.supported !== rule.supported ||
           earlier.effect && rule.effect && earlier.effect !== rule.effect) &&
@@ -124,6 +125,7 @@ export function catalogue(extension?: Extension, withdrawn: readonly Withdrawal[
       const withdrawn = references(applicable.filter(rule => excluded.has(rule.id)))
       const inferred = supportOf(matches.some(r => r.supported), matches.some(r => !r.supported))
       // [LAW:one-source-of-truth] A measurement governs its own claim. Keep the losing inference visible.
+      // [LAW:one-source-of-truth] Overlap was checked at construction. Only surviving rules can supply the effect.
       const effect = matches.find(rule => rule.effect)?.effect
       return Object.freeze({feature, version, inferred, direct, measurement, effect,
         support: direct === 'unknown' ? inferred : direct,

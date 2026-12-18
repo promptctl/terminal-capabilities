@@ -88,7 +88,7 @@ export function measuredLine(client: TmuxClient | {kind: 'tmux'; profile: 'E04';
 function lineResult(match?: Lookup, reason = match?.matches.length ? 'features.measured' : 'native.unmeasured') {
   const effect = match?.effect
   return Object.freeze({...candidate(reason, match),
-    effect: effect === 'line-rgb-rewritten' || effect === 'foreground-and-line-reset' ? effect : undefined})
+    effect: effect === 'stored-white' || effect === 'hidden-retains-colour' ? undefined : effect})
 }
 
 export function tmuxLink(client: TmuxClient, rules = catalogue()) {

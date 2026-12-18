@@ -1,5 +1,6 @@
 // [LAW:types-are-the-program] Forks and backports are distinct from upstream points.
-export type Product = 'alacritty' | 'tmux' | 'vte' | 'wezterm' | 'xterm.js' | 'screen'
+export const products = ['alacritty', 'tmux', 'vte', 'wezterm', 'xterm.js', 'screen'] as const
+export type Product = typeof products[number]
 export type Build = Readonly<{
   product: Product
   version?: string

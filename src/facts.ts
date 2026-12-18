@@ -18,7 +18,9 @@ export const lineEffects = {
   'hidden-retains-colour': ['underline.reset', true],
   'stored-white': ['underline.colour.reset', false],
   'line-rgb-rewritten': ['underline.colour', false],
-  'foreground-and-line-reset': ['underline.colour', false]
+  'foreground-and-line-reset': ['underline.colour', false],
+  'single-underline': ['underline.double', false],
+  'single-underline-and-inverse': ['underline.curly', false]
 } as const
 export type Rule = Readonly<{
   id: string
@@ -55,14 +57,18 @@ export function published(): Rule[] {
   const tint = {question: 'Q03.1', method: 'M03.4', finding: 'F96', evidence: 'E102'}
   // [LAW:domain-language] Reset means resuming foreground inheritance. SGR 59 stored RGB white.
   add('xterm.js', '6.0.0', 'underline.colour', true, tint)
-  effect('xterm.js', '6.0.0', 'stored-white')
-  effect('xterm.js', '6.0.0', 'hidden-retains-colour')
-  effect('screen', '4.00.03', 'foreground-and-line-reset', {profile: 'E04'})
-  add('screen', '4.00.03', 'underline.reset', true, tint, {profile: 'E04'})
-  function effect(product: Product, version: string, effect: keyof typeof lineEffects,
+  effect('xterm.js', '6.0.0', 'stored-white', tint)
+  effect('xterm.js', '6.0.0', 'hidden-retains-colour', tint)
+  const screen = {profile: 'E04'}
+  add('screen', '4.00.03', 'underline.single', true, lines, screen)
+  effect('screen', '4.00.03', 'single-underline', lines, screen)
+  effect('screen', '4.00.03', 'single-underline-and-inverse', lines, screen)
+  effect('screen', '4.00.03', 'foreground-and-line-reset', tint, screen)
+  add('screen', '4.00.03', 'underline.reset', true, tint, screen)
+  function effect(product: Product, version: string, effect: keyof typeof lineEffects, citation: Citation,
     conditions: Conditions = {}, suffix = '') {
     const [feature, supported] = lineEffects[effect]
-    add(product, version, feature, supported, tint, conditions, suffix, effect)
+    add(product, version, feature, supported, citation, conditions, suffix, effect)
   }
   const tags = source('E09', 'M07.1')
   const cells = source('E28b', 'M07.3')
@@ -106,7 +112,7 @@ export function published(): Rule[] {
         const conditions = {binary, profile: tint.method, featureActive}
         add('tmux', version, 'underline.reset', true, tint, conditions, String(featureActive))
         if (featureActive) {
-          effect('tmux', version, 'line-rgb-rewritten', conditions, 'true')
+          effect('tmux', version, 'line-rgb-rewritten', tint, conditions, 'true')
           add('tmux', version, 'underline.colour.reset', true, tint, conditions)
         } else add('tmux', version, 'underline.colour', false, tint, conditions, 'false')
       }

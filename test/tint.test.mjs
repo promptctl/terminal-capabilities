@@ -75,3 +75,16 @@ test('An extension can supply an effect independently of its finding name', () =
   assert.equal(check({supported: false, effect: 'line-rgb-rewritten'}).delivery.outcome, 'transformed')
   assert.throws(() => check({effect: 'stored-white'}), /Incompatible operation effect/)
 })
+
+test('The recorded profiles and explicit client use the same shape evidence', () => {
+  const screen = {kind: 'screen', profile: 'E04', version: '4.00.03'}
+  const tmux = {kind: 'tmux', profile: 'E04', version: '3.8a', hyperlinks: true, usstyle: true}
+  const build = {product: 'screen', version: screen.version}
+  assert.equal(snapshot({...direct, build}).check(hide).support, 'unknown')
+  for (const hop of [tmux, screen]) {
+    const target = {...direct, path: {hops: [hop], end: 'display'}}
+    const view = snapshot(target, catalogue(undefined, ['F95']))
+    assert.equal(view.explain('underline.double').delivery.outcome, 'unknown')
+    assert.equal(view.check(hide).action.kind, 'use')
+  }
+})

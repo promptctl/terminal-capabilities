@@ -4,7 +4,7 @@ from tint_read import read, load
 
 class LineColour(TestCase):
     def setUp(self):
-        self.raw, self.trial = load('E102'), load('E103b')
+        self.raw, self.trial = load('E102'), load('E103c')
 
     def test_a_changed_effect_challenges_the_prediction(self):
         self.assertTrue(all(read(self.raw, self.trial).values()))
