@@ -550,3 +550,7 @@ On the five cells of "there" compare plain, OSC 8 alone, yellow basic and indexe
 ## Q03.1 · M03.5b
 
 E104 showed style 5 on linked underlines, even after a curly request. Screen changed index 226 to 11. With M03.5 paths, bounds, observation and invalidation unchanged, compare linked indexed single with red against E104 linked curly with red, and unlinked basic yellow single against its plain/basic controls. Predict style 5 for the linked surviving line and faithful palette 3 with single on Screen. Reject the corresponding predictions on a different stored style, wrong hue or neighbour change. Test the simpler encoding on the installed path, including withdrawing only red.
+
+## Q03.1 · M03.5c
+
+Keep all M03.5 controls, paths, observer and deadlines. Check the installed plan with owned SGR 0 at entry and exit against the same raw controls. On the direct path withdraw both single and curly endpoint rules to leave only double. Predict the same linked dashed style, URI and red as linked single. Separately arm red before hiding the line with 24 immediately before the label. With NO_COLOR compare a pair differing only in applying the planned initial 0. Predict the untreated arm recovers red on the linked line while the prepared one uses the default hue. Inspect all cells, cropped paint, both neighbours and following cyan. A missing positive, bad fixture or unpaired frame invalidates attribution. Changed cells or crop with valid controls challenge the prediction.
