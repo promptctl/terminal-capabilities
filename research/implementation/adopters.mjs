@@ -1,6 +1,6 @@
 // M06.5 and M08.4. An application owns the dispatcher, frame encoder, stream and schedule.
 import {readFileSync} from 'node:fs'
-import {createFramer, createSession, createCoordinator, queryBytes, planMode, planAudience} from 'terminal-capabilities'
+import {createFramer, createSession, createCoordinator, queryBytes, planMode, planAudience, planSpan} from 'terminal-capabilities'
 
 function host() {
   let now = 0, offer, count = 0
@@ -50,9 +50,7 @@ function host() {
 function target(recipient, generation, path = 'direct') {
   const scope = {target: 'private-writer', generation, recipient}
   return {output: {kind: 'tty'}, scope, path, env: {COLORTERM: 'truecolor'},
-    build: {product: 'alacritty', version: '0.11.0'},
-    observations: ['hyperlink', 'underline.single', 'underline.colour'].map(operation =>
-      ({scope, operation, when: 'before', kind: 'support', source: 'host', value: true}))}
+    build: {product: 'alacritty', version: '0.11.0'}}
 }
 
 async function renderer(trial) {
@@ -66,7 +64,7 @@ async function renderer(trial) {
   const draw = (stage, data) => output.push({stage, hex: Buffer.from(data).toString('hex')})
   draw('first', '\x1b[HREADY')
   h.timeline.push(['frame', 0, 'READY'])
-  const summary = view => ({mode: planMode(view, 2004).action, depth: view.check('colour').action,
+  const summary = view => ({span: planSpan(view, {ownsStyle: true}), mode: planMode(view, 2004).action, depth: view.check('colour').action,
     style: view.check('underline.curly').action, lineColour: view.check('underline.colour').action,
     identity: view.explain('hyperlink').parser.version})
   const initial = summary(first)

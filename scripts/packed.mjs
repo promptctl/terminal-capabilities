@@ -45,6 +45,7 @@ try {
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
+    ['--spans', ['spans.mjs', 'spans.py']],
     ['--tint', ['tint.mjs', 'tint.py']],
     ['--shapes', ['shapes.mjs', 'stripes.py']],
     ['--foreground', ['foreground.mjs', 'foreground_replay.py']],
@@ -63,6 +64,7 @@ try {
     const instrument = instruments.get(process.argv[i])
     if (!instrument || !process.argv[i + 1]) throw new Error('Expected one of ' + [...instruments.keys()].join(', ') + ' and a new output path')
     const [child, recorder] = instrument
+    if (child === 'spans.mjs') writeFileSync(join(root, 'adopters.mjs'), readFileSync('research/implementation/adopters.mjs'))
     writeFileSync(join(root, basename(child)), readFileSync(join('research/implementation', child)))
     execFileSync('python3', ['-IB', resolve('research/implementation', recorder), process.execPath,
       process.version, sha256, pkg.version, resolve(process.argv[i + 1])], {cwd: root, stdio: 'inherit'})

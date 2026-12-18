@@ -66,6 +66,6 @@ export function planDiagnostic(writers: readonly Writer[], rules?: ReturnType<ty
   const input = winner.complete()
   const {text} = winner
   return Object.freeze({checks, action: Object.freeze({...action, text: text.advice,
-    vtOutput: input.vtOutput, colour: colourDecision(input, text).advice,
+    vtOutput: input.vtOutput, colour: colourDecision(input, text, rules).advice,
     hyperlink: linkDecision(input, rules ?? catalogue(), text).advice})})
 }

@@ -486,3 +486,17 @@ Use SGR 4 for single, 4:2 for double and 4:3 for curly. Respect a plain or rerou
 Check `underline.colour` for SGR 58 with the RGB form `58:2::r:g:b`, independently of foreground depth and shape. Check `underline.reset` to remove the shape with 24 and `underline.colour.reset` to restore foreground inheritance with 59. Inspect `inference?.reset` for the measured display effect and `action` for what to use on this path.
 
 On xterm.js 6.0.0, 24 hides the line and retains its colour. A later line can bring the old colour back. 59 stores white, even when the foreground changes. A renderer that owns the entire row can reset all attributes and rebuild its style. If you cannot restore the surrounding attributes, omit the independent colour. The [installed comparison](research/implementation/D5.2.md) shows why the same RGB request can yield black through tmux.
+
+## Plan a linked diagnostic
+
+```js
+import {snapshot, planSpan} from 'terminal-capabilities'
+
+const view = snapshot({output: {kind: 'tty'}, env: {TERM: 'xterm-256color'},
+  build: {product: 'xterm.js', version: '6.0.0'}})
+const span = planSpan(view, {ownsStyle: true})
+```
+
+Respect `reroute` before writing anything. For `write`, your encoder can set `foreground`, `underline` and an independent RGB line colour when `tint` is true. For `link.kind === 'use'`, apply its route to both OSC 8 markers around the label. Close the link and perform the indicated reset before the next character. Print the URL separately unless `link.text` is `linked-label`. Only pass `ownsStyle: true` when starting from a known baseline you can reset. The default leaves SGR untouched.
+
+`style.reset` means SGR 0. `underline.reset` means SGR 24. On the measured widget the simplest linked line uses single underline and the widget reports `link.linkedUnderline` as dashed. This describes the combination, not click activation. Inspect individual decisions with `view.explain`. A [working renderer](research/implementation/spans.mjs) and [receiver observations](research/implementation/D5.3.md) cover direct, tmux and Screen paths.

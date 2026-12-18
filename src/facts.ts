@@ -1,9 +1,9 @@
-import {shapes, type LineOperation} from './operations.js'
+import {shapes, type RoutedStyle} from './operations.js'
 import type {Product} from './versions.js'
 
 // [LAW:types-are-the-program] Each rule describes one property with its own provenance.
 export type Citation = Readonly<{finding: string; question: string; method: string; evidence: string}>
-export type Feature = LineOperation | 'osc8.parser' | 'osc8.cells' | 'osc8.activation' | 'passthrough.option'
+export type Feature = RoutedStyle | 'osc8.dashed' | 'osc8.parser' | 'osc8.cells' | 'osc8.activation' | 'passthrough.option'
   | 'hyperlinks.registered' | 'description.hls' | 'hls.compiled' | 'passthrough.delivery' | 'native.delivery'
 export type Conditions = Readonly<{
   binary?: string
@@ -70,6 +70,15 @@ export function published(): Rule[] {
     const [feature, supported] = lineEffects[effect]
     add(product, version, feature, supported, citation, conditions, suffix, effect)
   }
+  // [LAW:domain-language] A linked line's appearance is an independent property of the receiver.
+  const span = {question: 'Q03.1', method: 'M03.5', finding: 'F97', evidence: 'E104'}
+  add('xterm.js', '6.0.0', 'osc8.parser', true, span)
+  add('xterm.js', '6.0.0', 'osc8.dashed', true, span)
+  add('xterm.js', '6.0.0', 'style.reset', true, span)
+  add('screen', '4.00.03', 'style.reset', true, span, screen)
+  add('screen', '4.00.03', 'colour.basic', true, span, screen)
+  // Palette index 226 emerged as 11. Basic yellow survived.
+  add('screen', '4.00.03', 'colour.indexed', false, span, screen)
   const tags = source('E09', 'M07.1')
   const cells = source('E28b', 'M07.3')
   const wrapped = source('E28', 'M07.2')
@@ -115,6 +124,10 @@ export function published(): Rule[] {
           effect('tmux', version, 'line-rgb-rewritten', tint, conditions, 'true')
           add('tmux', version, 'underline.colour.reset', true, tint, conditions)
         } else add('tmux', version, 'underline.colour', false, tint, conditions, 'false')
+      }
+      // [LAW:verifiable-goals] The same foreground and reset survived both usstyle settings.
+      for (const op of ['colour.basic', 'colour.indexed', 'style.reset'] as const) {
+        add('tmux', version, op, true, span, {binary, profile: span.method})
       }
       const grid = {question: 'Q02.1', method: 'M02.3', finding: 'F87', evidence: 'E86b'}
       for (const setting of ['off', 'on'] as const) for (const featureActive of [false, true]) {

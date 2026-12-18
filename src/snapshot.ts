@@ -14,7 +14,7 @@ function decisions(input: Capture, rules: Catalogue, display?: DisplayIdentity, 
   const text = textDecision(input)
   const result = {
     text, hyperlink: linkDecision(input, rules, text, display),
-    colour: colourDecision(input, text),
+    colour: colourDecision(input, text, rules),
     motion: independent(input, 'motion'),
     glyph: independent(input, 'glyph'),
     ...keyboardDecisions(input)

@@ -57,8 +57,11 @@ def command(record):
 
 
 def controlled(record):
+    # [LAW:verifiable-goals] Preserve the seeded caller for the original 0.15.0 receipts only.
+    caller = ('1db287bdaaeb43b6f1624db2a57f921bbbb14c129033f31d53dcafdad26c602d'
+              if record['package'] == '0.15.0' else digest(HERE/'adopters.mjs'))
     require(record['recorder'] == digest(HERE/'adopters.py') and
-            record['caller'] == digest(HERE/'adopters.mjs') and not record['exit'] and
+            record['caller'] == caller and not record['exit'] and
             not record['diagnostics'], 'controlled trial')
 
 

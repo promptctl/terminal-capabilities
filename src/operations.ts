@@ -8,10 +8,14 @@ export function canSimplify(operation: string) {
     isShape(operation) && operation !== 'underline.single'
 }
 // [LAW:one-source-of-truth] The same operations enter both route and endpoint lookup.
-export const lineControls = ['underline.colour', 'underline.colour.reset', 'underline.reset'] as const
+export const lineControls = ['underline.colour', 'underline.colour.reset', 'underline.reset', 'style.reset'] as const
 export type LineOperation = Shape | typeof lineControls[number]
 export function isLine(op: string): op is LineOperation {
   return isShape(op) || lineControls.some(control => control === op)
+}
+export type RoutedStyle = LineOperation | 'colour.basic' | 'colour.indexed'
+export function routedStyle(operation: string): operation is RoutedStyle {
+  return isLine(operation) || operation === 'colour.basic' || operation === 'colour.indexed'
 }
 export function attributes() {
   return ['bold', 'faint', 'italic', 'inverse', 'strike', 'overline',

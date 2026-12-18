@@ -1,4 +1,4 @@
-import {canSimplify, isLine, asksForReply, colourEncoding} from './operations.js'
+import {canSimplify, routedStyle, asksForReply, colourEncoding} from './operations.js'
 import type {catalogue} from './catalogue.js'
 import {copyClient, measuredLine, tmuxLink, type TmuxClient} from './tmux.js'
 import type {WriterFacts, Operation} from './evidence.js'
@@ -142,7 +142,7 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
     if (override) return {at, kind: override, source: 'override'}
     return {at, kind: hop.handles[operation] ?? 'unknown', source: 'declaration'}
   }
-  if ((hop.kind === 'tmux' || hop.kind === 'screen') && isLine(operation)) {
+  if ((hop.kind === 'tmux' || hop.kind === 'screen') && routedStyle(operation)) {
     const line = measuredLine('client' in hop ? hop.client : hop, operation, rules)
     const source = hop.kind === 'tmux' ? 'tmux' : 'screen'
     if (line.effect) return {at, kind: 'transformed', effect: line.effect, source, line}

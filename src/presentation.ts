@@ -1,3 +1,4 @@
+import type {catalogue} from './catalogue.js'
 import {context, display, type textDecision} from './decision.js'
 import {hostDepths as bits, reason, type Capture, type DiagnosticFacts, type Reasons, type Support} from './evidence.js'
 import type {Depth} from './preferences.js'
@@ -61,8 +62,8 @@ function profile(input: DiagnosticFacts, pager: boolean, before: readonly number
   return {depth, conflicts}
 }
 
-function fidelity(input: DiagnosticFacts, depth: Depth, staged: boolean) {
-  const {facts, delivery, blocks, checkEnabled, pathBlock} = context(input, `colour.${depth}`)
+function fidelity(input: DiagnosticFacts, depth: Depth, staged: boolean, rules?: ReturnType<typeof catalogue>) {
+  const {facts, delivery, blocks, checkEnabled, pathBlock} = context(input, `colour.${depth}`, undefined, rules)
   checkEnabled()
   if (staged && delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
   const blocked = blocks.length > 0 || facts.support === 'unsupported' || facts.support === 'conflict'
@@ -74,7 +75,7 @@ function fidelity(input: DiagnosticFacts, depth: Depth, staged: boolean) {
   return {facts, measured, converted, encoding: Object.freeze({depth, support: facts.support, delivery, blocked, reasons})}
 }
 
-export function colourDecision(input: DiagnosticFacts, text: ReturnType<typeof textDecision>) {
+export function colourDecision(input: DiagnosticFacts, text: ReturnType<typeof textDecision>, rules?: ReturnType<typeof catalogue>) {
   const {facts, blocks, delivery, checkEnabled} = context(input, 'colour')
   checkEnabled()
   if (text.advice.action.kind === 'reroute' && !blocks.length) blocks.push(reason('text.unavailable'))
@@ -82,7 +83,7 @@ export function colourDecision(input: DiagnosticFacts, text: ReturnType<typeof t
   const hops = typeof input.path === 'object' && 'hops' in input.path ? input.path.hops : []
   const staged = hops.length > 0
   const {pager} = input
-  const assessed = depths.map(depth => fidelity(input, depth, staged))
+  const assessed = depths.map(depth => fidelity(input, depth, staged, rules))
   const encodings = Object.freeze(assessed.map(item => item.encoding))
   // [LAW:single-enforcer] Determine support before applying the requested upper bound.
   const confirmed = encodings.find(e => e.support === 'supported')
@@ -105,7 +106,10 @@ export function colourDecision(input: DiagnosticFacts, text: ReturnType<typeof t
   const eligible = (e: typeof encodings[number], index: number) =>
     !unavailable && index >= first && !e.blocked &&
     (e.support === 'supported' || inferred !== 'none' && e.depth === preferred || translated && e.depth === 'indexed')
-  const choice = encodings.find(eligible)
+  // [LAW:domain-language] A measured basic route can preserve a colour when a layer remaps palette indices.
+  const choice = encodings.find(eligible) ?? encodings.find(e => e.depth === 'basic' && !e.blocked &&
+    !unavailable && inferred !== 'unknown' && inferred !== 'none' &&
+    e.delivery.steps.some(s => s.line?.support === 'supported'))
   const support: Support = facts.support !== 'unknown' ? facts.support
     : unavailable ? 'unsupported' : inferred === 'unknown' && !confirmed ? 'unknown' : 'supported'
   const forced = requested !== 'never' && requested !== 'auto'
@@ -133,7 +137,7 @@ export function colourDecision(input: DiagnosticFacts, text: ReturnType<typeof t
   const action = blocks.length || !choice
     ? Object.freeze({kind: 'fallback', text: text.advice.action.kind === 'write' ? 'plain' : 'reroute', cause: lead.rule} as const)
     : Object.freeze({kind: 'use', encoding: choice.depth, forced} as const)
-  const related = assessed.map(({facts, encoding}, i) => ({facts, reasons: encoding.reasons, usable: !blocks.length && eligible(encoding, i)}))
+  const related = assessed.map(({facts, encoding}, i) => ({facts, reasons: encoding.reasons, usable: !blocks.length && (encoding === choice || eligible(encoding, i))}))
   related.push(text)
   return {facts, delivery, related, advice: Object.freeze({operation: 'colour' as const, support, inferred, depth, requested, source, encodings, reasons, action})}
 }
