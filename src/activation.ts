@@ -6,6 +6,7 @@ type Region = Readonly<{row: number; start: number; end: number}>
 type Handler = Readonly<{provider: string; registration: number; uri: string}>
 export type DisplayedLink = Region & Handler & Readonly<{scope: Scope; frame: number; label: string; encoding: 'osc8' | 'plain'}>
 export type LinkGesture = Readonly<{
+  row: number
   column: number
   callbacks: readonly (Handler & {readonly accepted: boolean; readonly region?: Region})[]
 }>
@@ -36,6 +37,7 @@ export function assessActivation(view: Snapshot, {current, observed}: Activation
       handler !== undefined && handler !== current.provider) {
     return result('unknown', 'recipient.changed')
   }
+  // [LAW:parse-dont-validate] Compare an actual cell interval, never an inferred string width.
   if (![row, start, end, registration, frame].every(Number.isSafeInteger) ||
       row < 1 || start < 1 || start > end || end >= Number.MAX_SAFE_INTEGER || registration < 0 || frame < 0 ||
       current.encoding !== 'plain' && current.encoding !== 'osc8' ||
@@ -47,9 +49,14 @@ export function assessActivation(view: Snapshot, {current, observed}: Activation
 
   // [LAW:single-enforcer] A single wrong dispatch outweighs any number of correct or absent observations.
   const covered = new Set<number>()
+  // [LAW:verifiable-goals] Both outside cells must exist on this row to bound the action.
   const grid = receiver?.widget
   let incomplete = start === 1 || !!grid && (row > grid.rows || end >= grid.columns)
-  for (const {column, callbacks} of gestures) {
+  for (const {row: sampledRow, column, callbacks} of gestures) {
+    if (sampledRow !== row) {
+      incomplete = true
+      continue
+    }
     if (!Number.isSafeInteger(column) || column < start - 1 || column > end + 1 || column < 1) {
       throw new TypeError('Gesture outside comparison')
     }

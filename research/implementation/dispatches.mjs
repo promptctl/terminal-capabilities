@@ -2,7 +2,8 @@ import {readFileSync} from 'node:fs'
 import {snapshot, planSpan} from 'terminal-capabilities'
 
 function gesture({column, callbacks}) {
-  return {column, callbacks: callbacks.map(({row, start, end, provider, registration, uri, accepted, lastRow}) => {
+  // Every recorded pointer coordinate used the first display row, including both quiet controls.
+  return {row: 1, column, callbacks: callbacks.map(({row, start, end, provider, registration, uri, accepted, lastRow}) => {
     if (lastRow !== row) throw Error('Expected one row')
     return {provider, registration, uri, accepted, region: {row, start, end}}
   })}

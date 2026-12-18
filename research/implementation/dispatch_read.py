@@ -87,14 +87,16 @@ def read(native, provider, cases):
     return checks
 
 
-def replay(trial):
+def replay(trial, original=None):
     records = installed(trial, 'Q31.1', 'M31.1b', 'dispatches', ['evidence/E106.json','evidence/E106b.json'],
-                        '0.30.0', 'D5.4.md')
+                        '0.30.0', 'D5.4.md', original_caller=original)
     return read(*records, trial['cases'])
 
 
 if __name__ == '__main__':
-    results = replay(load('E107'))
+    first = replay(load('E107'), '78d70fb7ea875ef79c1409277dd9fdf609ce3b708dc235e2c93e3096cf863ad1')
+    results = {'first/'+key: v for key,v in first.items()}
+    results.update(replay(load('E107b')))
     failed = [key for key, value in results.items() if not value]
     print(len(results), 'checks. Challenged', failed)
     sys.exit(bool(failed))

@@ -97,7 +97,7 @@ INDEX = {
     "F95": (["Q03.1"], ["E100","E100b","E101","E101b"], "Underline shapes on four paths"),
     "F96": (["Q03.1"], ["E102","E103","E103b","E103c"], "Independent line colour and reset"),
     "F97": (["Q03.1"], ["E104","E104b","E105","E105b","E105c"], "A linked diagnostic and its clean neighbours"),
-    "F98": (["Q31.1"], ["E106","E106b","E107"], "Current registration and displayed link"),
+    "F98": (["Q31.1"], ["E106","E106b","E107","E107b"], "Current registration and displayed link"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}

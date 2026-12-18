@@ -28,11 +28,11 @@ export function planSpan(view: Snapshot, {ownsStyle = false, startsAtDefault = f
 // [LAW:single-enforcer] Per-span evidence can narrow the link action. It cannot bypass delivery or policy.
 function spanLink(view: Snapshot, activation?: ReturnType<typeof assessActivation>) {
   const action = view.check('hyperlink').action
-  if (!activation || action.kind !== 'use') return action
-  if (activation.status === 'unsafe') {
+  if (action.kind !== 'use') return action
+  if (activation?.status === 'unsafe') {
     return Object.freeze({kind: 'fallback', text: 'plain-url', cause: activation.reason} as const)
   }
   // [LAW:domain-language] A provider over plain text cannot prove what a new OSC link would activate.
-  const confirmed = activation.status === 'exact' && activation.encoding === 'osc8' && view.explain('hyperlink').delivery.outcome === 'delivered'
+  const confirmed = activation?.status === 'exact' && activation.encoding === 'osc8' && view.explain('hyperlink').delivery.outcome === 'delivered'
   return Object.freeze({...action, text: confirmed ? 'linked-label' : 'include-url'} as const)
 }

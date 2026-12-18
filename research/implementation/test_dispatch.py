@@ -6,7 +6,7 @@ class Dispatch(TestCase):
     def setUp(self):
         self.native = load('E106')
         self.provider = load('E106b')
-        self.cases = load('E107')['cases']
+        self.cases = load('E107b')['cases']
 
     def outcomes(self):
         return read(self.native, self.provider, self.cases)

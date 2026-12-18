@@ -8,12 +8,15 @@ const current = {scope, row: 1, start: 2, end: 6, label: 'there', uri: 'https://
   frame: 1, provider: 'private-handler', registration: 2, encoding: 'osc8'}
 const target = {output: {kind: 'browser'}, scope, build: {product: 'xterm.js', version: '6.0.0'}}
 const hit = {provider: current.provider, registration: 2, uri: current.uri, accepted: true}
-const gestures = Array.from({length: 7}, (_, n) => ({column: n+1, callbacks: n && n !== 6 ? [hit] : []}))
+const gestures = Array.from({length: 7}, (_, n) => ({row: 1, column: n+1, callbacks: n && n !== 6 ? [hit] : []}))
 const observed = {subject: current, gestures}
 const evidence = {current, observed}
 const plan = (activation, change = {}) => planSpan(snapshot({...target, ...change}), {ownsStyle: true, activation})
 
 test('Only this provider lifetime, label, destination, frame, region and recipient can use the receipt', () => {
+  assert.equal(plan(undefined, {activation: 'exact'}).link.text, 'include-url')
+  const wrongRow = gestures.map(g => ({...g, row: 2}))
+  assert.equal(plan({current, observed: {subject: current, gestures: wrongRow}}).link.text, 'include-url')
   const exact = plan(evidence)
   assert.equal(exact.link.text, 'linked-label')
   for (const change of [{registration: 3}, {provider: 'new'}, {label: 'other'}, {frame: 2},
@@ -42,7 +45,7 @@ test('One bad hit cannot be cancelled by perfect neighbours or a missing click',
   }
   assert.equal(withClicks([...gestures, gestures[2]]).activation.status, 'unknown')
   for (const changed of [{registration: 1}, {provider: 'old'}, {region: {row: 2, start: 2, end: 6}}]) {
-    assert.equal(withClicks([{column: 3, callbacks: [{...hit, ...changed}]}]).activation.status, 'unsafe')
+    assert.equal(withClicks([{row: 1, column: 3, callbacks: [{...hit, ...changed}]}]).activation.status, 'unsafe')
   }
   const declined = gestures.map(g => ({...g, callbacks: g.callbacks.map(h => ({...h, accepted: false}))}))
   assert.equal(withClicks(declined).activation.status, 'unknown')
@@ -51,7 +54,8 @@ test('One bad hit cannot be cancelled by perfect neighbours or a missing click',
 test('E106b • last letter dispatched the previous URI before moving off row', () => {
   const {state, stationary, moved} = record('evidence/E106b.json').visits[13]
   const span = {...current, ...state, encoding: 'plain'}
-  const request = samples => ({current: span, observed: {subject: span, gestures: samples}})
+  const request = samples => ({current: span,
+    observed: {subject: span, gestures: samples.map(g => ({row: 1, ...g}))}})
   assert.equal(assessActivation(snapshot(target), request([stationary])).status, 'unsafe')
   const result = plan(request(moved))
   assert.equal(result.activation.status, 'exact')
