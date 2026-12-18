@@ -634,3 +634,7 @@ Replay recorded defaults, initial entries and ordered events through an installe
 ## Q32.1 · M32.4
 
 E117 stopped at the first Quartz observation. Its maximum green minus red was 13, below the stripe threshold of 110. The cursor and readback do not establish paint. Preserve the pilot from commit 956107e. As in the E73d comparison, request the active private kitty window's PNG via kitten @ screenshot on the isolated control socket. Sample it with Pillow 13.0.0, remove the image immediately, and retain the patch measurements. This observer sees kitty's rendered raster and cannot certify desktop compositing. Keep the entire M32.3 matrix, timing, prediction, calibration and rejection criteria. Reject a failed screenshot or multiple frames with the same ordinal. Keep the observer independent from the installed caller.
+
+## Q32.1 · M32.5
+
+E117b ended before the first accepted cursor control. Its strict matcher cannot distinguish silence from unrelated input. It never reached a palette change or a screenshot. Gate startup on a private renderer screenshot with the green stripe before the cursor control. Record the dimensions and stripe. Preserve the original one-second window, retaining only complete recognized cursor reports or silence and requiring exactly one 3,7 reply before proceeding. The M32.4 screenshot observer, M32.3 stimuli, matrix, timing and criteria otherwise remain unchanged. Exclude a missing readiness stripe or wrong response.
