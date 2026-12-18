@@ -48,7 +48,7 @@ def neighbours(pixels):
 
 def read(raw, overlay, trial, heading='Package checks'):
     require(overlay['source'] == digest(HERE/'spans.py'), 'original controls')
-    revised = heading == 'Package checks'
+    revised = heading != 'First checks'
     installed(trial, 'D5.3.md', '0.29.0', 'spans.mjs', 'span_trial.py' if revised else 'spans.py',
               'M03.5c' if revised else 'M03.5', heading=heading, original_caller=None if revised else
               '90f091dbc617ec53d0afbcb75a543d772d0d48577e569c0a8ef43e1f28adc2d0')
@@ -120,7 +120,10 @@ def prepared(name, revised):
 
 
 if __name__ == '__main__':
-    result = read(load('E104'), load('E104b'), load('E105b'))
+    result = read(load('E104'), load('E104b'), load('E105c'))
+    previous = read(load('E104'), load('E104b'), load('E105b'), 'Second checks')
+    result.update({'second/'+k: v for k,v in previous.items() if k not in result or k.endswith('/installed')
+                   or k in ('C8/discovery', 'double', 'withdrawal') or k.startswith('armed/')})
     original = read(load('E104'), load('E104b'), load('E105'), 'First checks')
     result.update({'first/'+k: v for k,v in original.items() if k.endswith('/installed')})
     failed = [k for k,v in result.items() if not v]

@@ -43,7 +43,9 @@ test('Omit style without ownership, omit unrestorable effects and respect rerout
   const nested = planSpan(snapshot(direct))
   for (const key of ['foreground', 'underline', 'reset']) assert.equal(nested[key], undefined)
   assert.equal(nested.tint, false)
-  const limited = plan({...direct, formatter: {'style.reset': 'strip'}})
+  const blocked = snapshot({...direct, formatter: {'style.reset': 'strip'}})
+  assert.equal(planSpan(blocked, owned).underline, undefined)
+  const limited = planSpan(blocked, {...owned, startsAtDefault: true})
   assert.equal(limited.reset, 'underline.reset')
   assert.equal(limited.tint, false)
   assert.equal(limited.foreground, undefined)
@@ -59,6 +61,10 @@ test('An owned span starts clean even with NO_COLOR, and a surviving double is u
   const clean = plan({...direct, env: {NO_COLOR: '1'}})
   assert.equal(clean.begin, 'style.reset')
   assert.equal(clean.reset, 'style.reset')
+  const bare = plan({...direct, env: {NO_COLOR: '1'}}, catalogue(undefined, ['F95']))
+  assert.equal(bare.underline, undefined)
+  assert.equal(bare.begin, 'style.reset')
+  assert.equal(bare.reset, 'style.reset')
   const scope = {target: 'editor', generation: 1, recipient: 'out'}
   const observations = ['underline.curly', 'underline.single'].map(operation =>
     ({operation, scope, source: 'host', kind: 'support', when: 'before', value: false}))
