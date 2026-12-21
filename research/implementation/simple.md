@@ -54,9 +54,18 @@ Each Node build passed 329 tests, the installed strict TypeScript example and Ch
 
 After review, the library reserves input before listener registration and verifies that restoration actually requeued held bytes. It checks the common deadline immediately before each write. The same M01.6 comparison on the revised package repeated the outcomes above. On the private terminal the call took 5.47 ms. [E124](../evidence/E124.json) and [E125](../evidence/E125.json) each exercised seven PTY cases.
 
-| Node | 0.35.0 reviewed archive SHA-256 | Record |
+| Node | 0.35.0 candidate archive SHA-256 | Record |
 | --- | --- | --- |
 | v26.15.0 | `fbc4f9cc573ef3d9efd849b78a7724f7cd3d8f2442a1a861ab53bfec784f236b` | E124 |
 | v20.20.2 | `7a55d90baba705b8d5b9f9123fa32e38aae5d58aa7d34e29b15587fe2cdd4d75` | E125 |
 
 All 333 tests passed on each build. Both packed installs passed the TypeScript and Chrome 159.0.8154.108 checks. The uncompressed archives matched. Unit tests force deadline expiry during registration, reentrant borrowing, errors after timeout, failed restoration and a reader discarding held bytes.
+
+### Final archives
+
+The last revision treats a refused data listener like any other failed acquisition. The application can still use the hint. The expanded registration test, all 333 package tests per Node build, strict installed example, Chrome check and M01.6 arms passed. The uncompressed tar streams matched. [E126](../evidence/E126.json) took 5.42 ms in kitty. [E127](../evidence/E127.json) also verified the handoff on Node 20.
+
+| Node | 0.35.0 archive SHA-256 | Record |
+| --- | --- | --- |
+| v26.15.0 | `b031e6a2a40ebbbb8dd0048cfde66ec18fe6d4ea4b0eb0b4fa6176dae469d08f` | E126 |
+| v20.20.2 | `0e22b47cea52a6adac7902ed95a1f29be5c106db6923ddc266682bcb7b3c4c7c` | E127 |

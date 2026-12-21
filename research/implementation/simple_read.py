@@ -42,7 +42,8 @@ def check_host(record, checks):
 # [LAW:verifiable-goals] The registered run decides which host must be present.
 RUNS = {'E120': ('M01.5', 'v26.15.0'), 'E121': ('M01.5', 'v20.20.2'),
         'E122': ('M01.6', 'v26.15.0'), 'E123': ('M01.6', 'v20.20.2'),
-        'E124': ('M01.6', 'v26.15.0'), 'E125': ('M01.6', 'v20.20.2')}
+        'E124': ('M01.6', 'v26.15.0'), 'E125': ('M01.6', 'v20.20.2'),
+        'E126': ('M01.6', 'v26.15.0'), 'E127': ('M01.6', 'v20.20.2')}
 
 
 def read(name, record):

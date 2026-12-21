@@ -1,11 +1,11 @@
 from unittest import TestCase
 from session_records import load
-from simple_read import read
+from simple_read import RUNS, read
 
 
 class Startup(TestCase):
     def test_receipt_and_handoff(self):
-        for name in ('E122', 'E123'):
+        for name in RUNS:
             record = load(name)
             self.assertTrue(all(read(name, record).values()))
             row = record['cases']['keys']
