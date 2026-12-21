@@ -32,7 +32,7 @@ The defaults are stdin and stdout, with 100 ms total for both replies. Only use 
 
 Each reported default is a lowercase `#rrggbb` or `null` if missing. Check `reasons.foreground` and `reasons.background` for a reply, timeout or refusal. The theme uses the background at its original precision. Its `source` is `'OSC 11'`, then `'COLORFGBG'` for a basic palette hint, otherwise `'unknown'`. Indices 0–6 and 8 suggest dark, 7 and 9–15 suggest light. Custom palettes can disagree. A pane can answer for itself. This measures reported defaults, not the colour of a particular cell.
 
-If `possibleLateReply` is true, a delayed answer can reach the next reader. Further calls on that input skip live queries. Failure to restore raw mode rejects the call. For an application that already handles keys, needs continuous updates or must identify which layer answered, use a [session with your own dispatcher](#share-a-probe). See the [installed comparison](research/implementation/simple.md).
+If `possibleLateReply` is true, a delayed answer can reach the next reader. Further calls on that input skip live queries. Failure to restore terminal input rejects the call. If you open separate TTY streams, you own their lifetime and must close them when finished. For an application that already handles keys, needs continuous updates or must identify which layer answered, use a [session with your own dispatcher](#share-a-probe). See the [installed comparison](research/implementation/simple.md).
 
 ## Capture evidence
 

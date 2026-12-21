@@ -70,6 +70,11 @@ function obstacle(state: Readiness, query: Query) {
 
 // [LAW:no-ambient-temporal-coupling] A coordinator follows the physical input, across renderer lifetimes.
 export function createCoordinator(host: ProbeHost) {
+  return createCoordinatorUntil(host, Infinity)
+}
+
+// [LAW:single-enforcer] A short-lived owner can put one absolute limit on all its exchanges.
+export function createCoordinatorUntil(host: ProbeHost, until: number) {
   const active = new Map<string, Exchange>()
   let nextOrder = 0
   const unresolved = new Set<string>()
@@ -195,7 +200,7 @@ export function createCoordinator(host: ProbeHost) {
     const prior = active.get(key)
     if (prior) expire(prior)
     if (unresolved.has(key)) return immediate({kind: 'skipped', reason: 'unresolved-reply'})
-    const deadline = host.now() + timeoutMs
+    const deadline = Math.min(until, host.now() + timeoutMs)
     const reason = active.has(key) ? undefined : obstacle(host.inspect(), query)
     // [LAW:no-ambient-temporal-coupling] Reserve only after callbacks. Inspection can close or start another exchange.
     if (signal?.aborted) return immediate({kind: 'cancelled'})

@@ -652,3 +652,7 @@ Retain the package and instrument digests, inputs, ordered wire observations, mo
 ## Q01.4 · M01.5
 
 E119's PTY arms completed. The private window's second control did not match the allowed reply grammar, before launching Node. The collector excludes unrecognised input and cannot distinguish silence from other excluded bytes here. Retain that failed control. Repeat M01.4 with the E36 cursor warmup at 3,7 for one second and the M32.5 independent defaults function (ST and 350 ms per selector). Require the exact cursor position and both configured reference colours before interpreting the installed result. Keep the CLI's BEL requests and deadline unchanged. Record the two Node builds separately.
+
+## Q01.4 · M01.6
+
+In E120–121 only the successor cases waited for the parent. Exit could repair a leaked mode before the parent observed it in the other arms. Repeat M01.5 with every child blocked on a control socket after the answer, including kitty. Require a living child when the parent compares terminal settings, then release it and require natural exit. Keep the earlier records for their wire and result checks. Test the corrected common deadline and independent cleanup obligations with a controlled clock and thrown mode reset separately.

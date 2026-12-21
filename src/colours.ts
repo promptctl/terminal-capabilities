@@ -1,5 +1,6 @@
 import {readColours, type ColourStreams, type Sample} from './colour-streams.js'
 import {channel, variant} from './theme.js'
+import {paletteIndex} from './replies.js'
 
 type Environment = Readonly<Record<string, string | undefined>>
 type PassiveOptions = Readonly<{env?: Environment}>
@@ -16,7 +17,7 @@ function environment({env}: PassiveOptions) {
 function hints(value: string | undefined) {
   const fields = value?.split(';').map(field => field.trim())
   const valid = fields && (fields.length === 2 || fields.length === 3) &&
-    fields.every(field => field === 'default' || (/^\d{1,3}$/.test(field) && Number(field) <= 255))
+    fields.every(field => field === 'default' || (/^\d{1,3}$/.test(field) && paletteIndex(Number(field))))
   const index = (field: string) => field === 'default' ? null : Number(field)
   return Object.freeze({foreground: valid ? index(fields[0]!) : null, background: valid ? index(fields.at(-1)!) : null})
 }

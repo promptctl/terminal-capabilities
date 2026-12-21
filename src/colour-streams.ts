@@ -1,4 +1,4 @@
-import {createCoordinator, type ProbeResult} from './coordinator.js'
+import {createCoordinatorUntil, type ProbeResult} from './coordinator.js'
 import {createFramer} from './framer.js'
 import {queryBytes, type RGB} from './replies.js'
 
@@ -26,7 +26,7 @@ type Output = Events & {
   readonly writable: boolean
   readonly writableLength: number
   readonly writableCorked: number
-  write(bytes: Uint8Array): boolean
+  write(bytes: Uint8Array, callback: (error?: Error | null) => void): boolean
 }
 export type ColourStreams = Readonly<{input?: Input; output?: Output}>
 
@@ -52,6 +52,39 @@ function sample(result: ProbeResult): Sample {
   return missing(result.kind === 'timeout' ? 'timeout' : 'failed', result.possibleLateReply)
 }
 
+// [LAW:no-ambient-temporal-coupling] A queued write can fail after the read deadline.
+// Node calls the callback before emitting the error. Keep that listener until delivery or error.
+function send(output: Output, bytes: Uint8Array) {
+  function done() {
+    output.off('error', done)
+    output.off('close', done)
+  }
+  output.on('error', done)
+  output.on('close', done)
+  try {
+    output.write(bytes, error => { if (!error) done() })
+  } catch (error) {
+    done()
+    throw error
+  }
+}
+
+// [LAW:no-silent-failure] A failed mode reset must not cost the next reader its input.
+function restore(input: Input, framer: ReturnType<typeof createFramer>, held: Uint8Array[]) {
+  const failures: unknown[] = []
+  function attempt(action: () => void) {
+    try { action() } catch (error) { failures.push(error) }
+  }
+  if (input.readableFlowing) attempt(() => input.pause())
+  attempt(() => input.off('data', framer.feed))
+  if (input.isRaw) attempt(() => input.setRawMode(false))
+  framer.flush()
+  for (const span of held.reverse()) attempt(() => input.unshift(span))
+  // pause() alone prevents the next ordinary data listener from starting.
+  attempt(() => { input.readableFlowing = null })
+  if (input.isRaw || failures.length) throw new AggregateError(failures, 'Unable to restore terminal input')
+}
+
 // [LAW:no-shared-mutable-globals] Only readColours owns this history. No cached colours.
 // A new startup call cannot certify an ordering boundary after a missing reply (E40).
 const history: {unresolved?: WeakSet<Input>} = {}
@@ -75,10 +108,10 @@ export async function readColours(streams: ColourStreams, request: 'both' | 'bac
   const deadline = clock.performance.now() + timeoutMs
   const held: Uint8Array[] = []
   let failed = false
-  const owner = createCoordinator({
+  const owner = createCoordinatorUntil({
     now: () => clock.performance.now(),
-    schedule(_, expire) {
-      const timer = clock.setTimeout(expire, Math.ceil(deadline - clock.performance.now()))
+    schedule(at, expire) {
+      const timer = clock.setTimeout(expire, Math.ceil(at - clock.performance.now()))
       return () => clock.clearTimeout(timer)
     },
     // [LAW:domain-language] A foreground pair and clean startup history are caller preconditions.
@@ -92,12 +125,12 @@ export async function readColours(streams: ColourStreams, request: 'both' | 'bac
     },
     write(query, begin, report) {
       if (begin()) {
-        output.write(queryBytes(query))
+        send(output, queryBytes(query))
         report('sent')
       }
       return () => {}
     }
-  })
+  }, deadline)
   let accept: ((bytes: Uint8Array) => boolean) | undefined
   const framer = createFramer(frame => accept?.(frame) ?? false, bytes => held.push(bytes))
 
@@ -114,8 +147,7 @@ export async function readColours(streams: ColourStreams, request: 'both' | 'bac
     try { input.setRawMode(true) } catch { fail() }
     if (failed || !input.isRaw) return skip('failed')
     input.on('data', framer.feed)
-    const ask = (selector: 10 | 11) => owner.probe({kind: 'colour', selector},
-      {timeoutMs: Math.max(0, deadline - clock.performance.now())}).then(sample)
+    const ask = (selector: 10 | 11) => owner.probe({kind: 'colour', selector}, {timeoutMs}).then(sample)
     const [foreground, background] = await Promise.all([
       request === 'both' ? ask(10) : missing('disabled'), ask(11)
     ])
@@ -126,14 +158,7 @@ export async function readColours(streams: ColourStreams, request: 'both' | 'bac
     // [LAW:no-ambient-temporal-coupling] The final offer can release its claim *inside* feed.
     // Wait for the suffix of that chunk before returning anything to the next reader.
     try {
-      if (input.readableFlowing) input.pause()
-      input.off('data', framer.feed)
-      if (input.isRaw) input.setRawMode(false)
-      framer.flush()
-      for (const span of held.reverse()) input.unshift(span)
-      // pause() alone prevents the next ordinary data listener from starting.
-      input.readableFlowing = null
-      if (input.isRaw) throw new Error('Unable to restore terminal input mode')
+      restore(input, framer, held)
     } finally {
       for (const stream of [input, output]) {
         stream.off('error', fail)

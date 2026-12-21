@@ -14,7 +14,7 @@ function terminal() {
   })
   const output = Object.assign(new EventEmitter(), {
     isTTY: true, writable: true, writableCorked: 0, writableLength: 0,
-    write(bytes) { sent.push(Buffer.from(bytes).toString()); return true }
+    write(bytes, done) { sent.push(Buffer.from(bytes).toString()); done(); return true }
   })
   const feed = text => input.emit('data', Buffer.from(text, 'binary'))
   const restored = () => {
@@ -135,4 +135,41 @@ test('acquisition, write and asynchronous failures release all borrowed state', 
   t.feed(bg)
   await assert.rejects(pending, /restore/)
   assert.deepEqual(t.input.eventNames(), [])
+})
+
+test('time spent subscribing cannot extend the common deadline', async () => {
+  const t = terminal()
+  const readings = [0, 0]
+  const clock = {performance: {now: () => readings.shift() ?? 75}, setTimeout, clearTimeout}
+  const samples = await readColours(t, 'both', 75, clock)
+  assert.deepEqual(t.sent, [])
+  assert.equal(samples.background.reason, 'timeout')
+  t.restored()
+})
+
+test('a queued write can fail after timeout without stranding a listener or throwing', async () => {
+  const t = terminal()
+  let expire, complete
+  const clock = {performance: {now: () => 0}, setTimeout(fn) { expire = fn }, clearTimeout() {}}
+  t.output.write = (_, done) => { complete = done; return false }
+  const pending = readColours(t, 'background', 75, clock)
+  expire()
+  assert.equal((await pending).background.possibleLateReply, true)
+  const error = Error('disconnected')
+  complete(error)
+  t.output.emit('error', error)
+  t.restored()
+})
+
+test('even a thrown mode reset leaves held keys and a pending prefix with the reader', async () => {
+  const t = terminal()
+  t.input.setRawMode = value => {
+    if (!value) throw Error('mode reset')
+    t.input.isRaw = value
+  }
+  const answer = detectColours(t)
+  t.feed('A' + fg + bg + 'B\x1b')
+  await assert.rejects(answer, error => error.errors[0].message === 'mode reset')
+  t.input.isRaw = false
+  assert.equal(t.restored(), 'AB\x1b')
 })

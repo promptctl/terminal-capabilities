@@ -71,13 +71,14 @@ def trial(node, mode, row):
                     row['handoff_ns'] = time.monotonic_ns() - start
                     row['restored'] = configured(termios.tcgetattr(slave)) == configured(original)
                     row['extra'] = read_ready(master, .01).hex()
+                    row['alive'] = proc.poll() is None
+                    if mode in ('keys', 'silent'):
+                        after = (BG if mode == 'silent' else b'') + b'NEXT\n'
+                        row['after'] = after.hex()
+                        if os.write(master, after) != len(after):
+                            raise ValueError('short handoff')
+                    observer.sendall(b'R')
                     if mode in ('keys', 'silent', 'pipe-in'):
-                        if not proc.stdin:
-                            after = (BG if mode == 'silent' else b'') + b'NEXT\n'
-                            row['after'] = after.hex()
-                            if os.write(master, after) != len(after):
-                                raise ValueError('short handoff')
-                        observer.sendall(b'R')
                         row.update(receive(observer))
                     row['exit'] = proc.wait(timeout=3)
                     if proc.stdout:
@@ -101,13 +102,26 @@ def observe(root, route, row, node, caller):
             raise ValueError('cursor warmup')
         row.update(paint.defaults())
     original = termios.tcgetattr(0)
-    run = subprocess.run([node, caller, 'kitty'], stderr=subprocess.PIPE, timeout=3)
-    row.update(result=json.loads(run.stderr), exit=run.returncode,
-               returned=configured(original) == configured(termios.tcgetattr(0)))
+    observer, child = socket.socketpair()
+    with observer, child:
+        observer.settimeout(3)
+        with subprocess.Popen([node, caller, 'kitty'], pass_fds=[child.fileno()],
+                              env=dict(os.environ, CONTROL_FD=str(child.fileno()))) as proc:
+            child.close()
+            try:
+                row['result'] = receive(observer)
+                row['returned'] = configured(original) == configured(termios.tcgetattr(0))
+                row['alive'] = proc.poll() is None
+                observer.sendall(b'R')
+                row['exit'] = proc.wait(timeout=3)
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    row['killed'] = True
 
 
 def collect(node, version, archive, package, dest):
-    result = dict(question='Q01.4', method='M01.5', node=version, package=package, sha256=archive,
+    result = dict(question='Q01.4', method='M01.6', node=version, package=package, sha256=archive,
                   recorder=digest(__file__), caller=digest('simple.mjs'), paint=digest(here/'paint.py'),
                   handoff=digest(here/'handoff.py'),
                   system=platform.platform(), python=platform.python_version(),
@@ -134,4 +148,4 @@ if __name__ == '__main__':
     if len(sys.argv) == 6 and sys.argv[1] != '--child':
         collect(*sys.argv[1:])
     else:
-        surface.run('Q01.4', 'M01.5', observe, routes=('direct',))
+        surface.run('Q01.4', 'M01.6', observe, routes=('direct',))
