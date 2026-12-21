@@ -638,3 +638,13 @@ E117 stopped at the first Quartz observation. Its maximum green minus red was 13
 ## Q32.1 · M32.5
 
 E117b ended before the first accepted cursor control. Its strict matcher cannot distinguish silence from unrelated input. It never reached a palette change or a screenshot. Gate startup on a private renderer screenshot with the green stripe before the cursor control. Record the dimensions and stripe. Preserve the original one-second window, retaining only complete recognized cursor reports or silence and requiring exactly one 3,7 reply before proceeding. The M32.4 screenshot observer, M32.3 stimuli, matrix, timing and criteria otherwise remain unchanged. Exclude a missing readiness stripe or wrong response.
+
+## Q01.4 · M01.4
+
+On macOS 27.3 arm64 use Python 3.15.3, a fresh packed 0.x CLI on Node 20.20.2 and 26.15.0, and disposable canonical PTYs. Pass TERM=xterm-256color. The parent records each request from the master and injects fixed answers only after the requests. Use OSC 10 and 11 with BEL, both within one default 100 ms budget, and a three-second outer handoff guard. Use a separate control descriptor for the child's result. Check raw and echo during the exchange and compare terminal attributes before child exit, ignoring Darwin's transient PENDIN as in E40. Never read a user's terminal.
+
+Expect #112233 on #ffffff and a light choice despite 7;0. Send the background first. Put ordinary keys around the replies, then send NEXT and a newline after the result. Expect a plain data listener to receive just those keys and the next line in order. Supply only foreground against 0;15 and expect a light hint with no background RGB. Withhold both, then repeat on the same input before delivering the overdue background to the successor. Expect no second write and no new colour. Check the boolean against a white background, a busy reader, a pipe in either direction and natural exit without a successor. Expect no query on busy or redirected endpoints. Keep the pipe's contents intact.
+
+On Node 26 also run in the private direct kitty 0.51.1 profile from E36. Compare the same no-argument call with independent raw OSC reads under a separate owner, 200 ms per read, and the configured #e8d8c8 on #112233. Expect dark and restored input. Allow 20 seconds for host disposal. This measures reported defaults, not pixels or responder identity.
+
+Retain the package and instrument digests, inputs, ordered wire observations, monotonic intervals, child state and exit. A missing reference, wrong fixture, broken barrier or lost isolation invalidates the affected comparison. An unexpected write, colour, handoff, mode or failure to exit challenges the prediction. Change a result and break a control independently on copies.
