@@ -162,9 +162,9 @@ export async function readColours(streams: ColourStreams, request: 'both' | 'bac
         stream.on('close', owner.close)
       }
       input.setRawMode(true)
+      if (!input.isRaw) return skip('acquire-failed')
+      input.on('data', framer.feed)
     } catch { return skip('acquire-failed') }
-    if (!input.isRaw) return skip('acquire-failed')
-    input.on('data', framer.feed)
     const ask = (selector: 10 | 11) => owner.probe({kind: 'colour', selector}, {timeoutMs}).then(sample)
     const [foreground, background] = await Promise.all([
       request === 'both' ? ask(10) : missing('disabled'), ask(11)
