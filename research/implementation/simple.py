@@ -12,10 +12,12 @@ import sys
 import termios
 import time
 
+sys.dont_write_bytecode = True
 here = Path(__file__).resolve().parent
 sys.path[:0] = [str(here), str(here.parent/'foundations')]
 from handoff import configured, digest, read_ready
 import surface
+import paint
 
 FG = b'\x1b]10;rgb:11/22/33\x07'
 BG = b'\x1b]11;rgb:ffff/ffff/ffff\x1b\\'
@@ -94,9 +96,10 @@ def trial(node, mode, row):
 
 def observe(root, route, row, node, caller):
     with surface.owner(row):
-        for number in ('10', '11'):
-            row[number] = surface.ask(b'\x1b]'+number.encode()+b';?\x07',
-                                      rb'\x1b\]\d+;rgb:[0-9a-fA-F/]+(?:\x07|\x1b\\)')
+        row['warmup'] = surface.ask(b'\x1b[3;7H\x1b[6n', rb'(?:\x1b\[\d+;\d+R)*', 1)
+        if row['warmup']['reply'] != b'\x1b[3;7R'.hex():
+            raise ValueError('cursor warmup')
+        row.update(paint.defaults())
     original = termios.tcgetattr(0)
     run = subprocess.run([node, caller, 'kitty'], stderr=subprocess.PIPE, timeout=3)
     row.update(result=json.loads(run.stderr), exit=run.returncode,
@@ -104,8 +107,9 @@ def observe(root, route, row, node, caller):
 
 
 def collect(node, version, archive, package, dest):
-    result = dict(question='Q01.4', method='M01.4', node=version, package=package, sha256=archive,
-                  recorder=digest(__file__), caller=digest('simple.mjs'), handoff=digest(here/'handoff.py'),
+    result = dict(question='Q01.4', method='M01.5', node=version, package=package, sha256=archive,
+                  recorder=digest(__file__), caller=digest('simple.mjs'), paint=digest(here/'paint.py'),
+                  handoff=digest(here/'handoff.py'),
                   system=platform.platform(), python=platform.python_version(),
                   utc=datetime.now(timezone.utc).isoformat(), cases={})
     with open(dest, 'x') as stream:
@@ -130,4 +134,4 @@ if __name__ == '__main__':
     if len(sys.argv) == 6 and sys.argv[1] != '--child':
         collect(*sys.argv[1:])
     else:
-        surface.run('Q01.4', 'M01.4', observe, routes=('direct',))
+        surface.run('Q01.4', 'M01.5', observe, routes=('direct',))

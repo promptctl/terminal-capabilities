@@ -648,3 +648,7 @@ Expect #112233 on #ffffff and a light choice despite 7;0. Send the background fi
 On Node 26 also run in the private direct kitty 0.51.1 profile from E36. Compare the same no-argument call with independent raw OSC reads under a separate owner, 200 ms per read, and the configured #e8d8c8 on #112233. Expect dark and restored input. Allow 20 seconds for host disposal. This measures reported defaults, not pixels or responder identity.
 
 Retain the package and instrument digests, inputs, ordered wire observations, monotonic intervals, child state and exit. A missing reference, wrong fixture, broken barrier or lost isolation invalidates the affected comparison. An unexpected write, colour, handoff, mode or failure to exit challenges the prediction. Change a result and break a control independently on copies.
+
+## Q01.4 · M01.5
+
+E119's PTY arms completed. The private window's second control did not match the allowed reply grammar, before launching Node. The collector excludes unrecognised input and cannot distinguish silence from other excluded bytes here. Retain that failed control. Repeat M01.4 with the E36 cursor warmup at 3,7 for one second and the M32.5 independent defaults function (ST and 350 ms per selector). Require the exact cursor position and both configured reference colours before interpreting the installed result. Keep the CLI's BEL requests and deadline unchanged. Record the two Node builds separately.
