@@ -1,5 +1,5 @@
 import {createCoordinatorUntil, type ProbeResult} from './coordinator.js'
-import {createFramer} from './framer.js'
+import {createFramer, type Offer} from './framer.js'
 import {queryBytes, type RGB} from './replies.js'
 
 // [LAW:effects-at-boundaries] The entry also runs in a browser with no Node declarations.
@@ -36,7 +36,9 @@ type Clock = {
   clearTimeout(timer: unknown): void
 }
 
-type Missing = 'passive' | 'disabled' | 'dumb' | 'not-tty' | 'busy' | 'unresolved-reply' | 'timeout' | 'failed'
+type Missing = 'passive' | 'disabled' | 'dumb' | 'not-tty' | 'busy' | 'unresolved-reply' |
+  'timeout' | 'acquire-failed' | 'stream-closed' | `failed/${string}` | `skipped/${string}`
+// [LAW:types-are-the-program] Only the completed, ordered reply carries channels.
 export type Sample =
   | {reason: 'reply'; rgb: RGB; possibleLateReply: false}
   | {reason: Missing; possibleLateReply: boolean}
@@ -46,23 +48,32 @@ function missing(reason: Missing, possibleLateReply = false): Sample {
 }
 
 function sample(result: ProbeResult): Sample {
+  if (result.cleanupFailed) throw new Error('Unable to release colour probe')
   if (result.kind === 'reply' && result.origin === 'ordered' && result.reply.kind === 'colour') {
     return {reason: 'reply', rgb: result.reply.rgb, possibleLateReply: false}
   }
-  return missing(result.kind === 'timeout' ? 'timeout' : 'failed', result.possibleLateReply)
+  // [LAW:nothing-unseen] Preserve the coordinator's explanation without exposing host errors.
+  if ('reason' in result) return missing(`${result.kind}/${result.reason}`, result.possibleLateReply)
+  return missing(result.kind === 'timeout' ? 'timeout' : 'stream-closed', result.possibleLateReply)
 }
 
 // [LAW:no-ambient-temporal-coupling] A queued write can fail after the read deadline.
 // Node calls the callback before emitting the error. Keep that listener until delivery or error.
-function send(output: Output, bytes: Uint8Array) {
+function send(output: Output, bytes: Uint8Array, begin: () => boolean) {
   function done() {
     output.off('error', done)
     output.off('close', done)
   }
-  output.on('error', done)
-  output.on('close', done)
   try {
+    output.on('error', done)
+    output.on('close', done)
+    // Installing a listener can synchronously run application code. Commit only after that.
+    if (!begin()) {
+      done()
+      return false
+    }
     output.write(bytes, error => { if (!error) done() })
+    return true
   } catch (error) {
     done()
     throw error
@@ -70,7 +81,8 @@ function send(output: Output, bytes: Uint8Array) {
 }
 
 // [LAW:no-silent-failure] A failed mode reset must not cost the next reader its input.
-function restore(input: Input, framer: ReturnType<typeof createFramer>, held: Uint8Array[]) {
+function restore(input: Input, output: Output, close: () => void,
+  framer: ReturnType<typeof createFramer>, held: Uint8Array[]) {
   const failures: unknown[] = []
   function attempt(action: () => void) {
     try { action() } catch (error) { failures.push(error) }
@@ -79,15 +91,24 @@ function restore(input: Input, framer: ReturnType<typeof createFramer>, held: Ui
   attempt(() => input.off('data', framer.feed))
   if (input.isRaw) attempt(() => input.setRawMode(false))
   framer.flush()
+  const expected = input.readableLength + held.reduce((n, span) => n + span.length, 0)
   for (const span of held.reverse()) attempt(() => input.unshift(span))
   // pause() alone prevents the next ordinary data listener from starting.
   attempt(() => { input.readableFlowing = null })
-  if (input.isRaw || failures.length) throw new AggregateError(failures, 'Unable to restore terminal input')
+  for (const stream of [input, output]) {
+    attempt(() => stream.off('error', close))
+    attempt(() => stream.off('close', close))
+  }
+  // A destroyed reader can silently discard unshift. Backpressure alone also returns false.
+  if (input.isRaw || input.readableLength < expected || failures.length) {
+    throw new AggregateError(failures, 'Unable to restore terminal input')
+  }
 }
 
 // [LAW:no-shared-mutable-globals] Only readColours owns this history. No cached colours.
 // A new startup call cannot certify an ordering boundary after a missing reply (E40).
-const history: {unresolved?: WeakSet<Input>} = {}
+type Availability = 'busy' | 'unresolved-reply'
+const history: {inputs?: WeakMap<Input, Availability>} = {}
 
 export async function readColours(streams: ColourStreams, request: 'both' | 'background',
   timeoutMs: number, clock: Clock = globalThis as unknown as Clock) {
@@ -100,14 +121,15 @@ export async function readColours(streams: ColourStreams, request: 'both' | 'bac
   if (!output?.isTTY) return skip('not-tty')
   const input = streams.input ?? ambient()?.stdin
   if (!input?.isTTY) return skip('not-tty')
-  if (history.unresolved?.has(input)) return skip('unresolved-reply')
+  const inputs = history.inputs ??= new WeakMap<Input, Availability>()
+  const unavailable = inputs.get(input)
+  if (unavailable) return skip(unavailable)
   if (!input.readable || input.isRaw !== false || input.readableFlowing !== null || input.readableEncoding ||
       input.readableLength || input.listenerCount('data') || input.listenerCount('readable') ||
       !output.writable || output.writableLength || output.writableCorked) return skip('busy')
 
   const deadline = clock.performance.now() + timeoutMs
   const held: Uint8Array[] = []
-  let failed = false
   const owner = createCoordinatorUntil({
     now: () => clock.performance.now(),
     schedule(at, expire) {
@@ -115,7 +137,7 @@ export async function readColours(streams: ColourStreams, request: 'both' | 'bac
       return () => clock.clearTimeout(timer)
     },
     // [LAW:domain-language] A foreground pair and clean startup history are caller preconditions.
-    inspect: () => ({paired: true, owned: !failed && input.isRaw && input.listenerCount('data') === 1 &&
+    inspect: () => ({paired: true, owned: input.isRaw && input.listenerCount('data') === 1 &&
       !input.listenerCount('readable') && output.writable, echo: !input.isRaw,
       buffered: input.readableLength ? 'pending' : 'empty', history: 'ordered',
       paste: framer.pasting, frameOpen: framer.pending !== 0}),
@@ -124,28 +146,24 @@ export async function readColours(streams: ColourStreams, request: 'both' | 'bac
       return () => { accept = undefined }
     },
     write(query, begin, report) {
-      if (begin()) {
-        send(output, queryBytes(query))
-        report('sent')
-      }
+      if (send(output, queryBytes(query), begin)) report('sent')
       return () => {}
     }
   }, deadline)
-  let accept: ((bytes: Uint8Array) => boolean) | undefined
+  let accept: Offer | undefined
   const framer = createFramer(frame => accept?.(frame) ?? false, bytes => held.push(bytes))
 
-  function fail() {
-    failed = true
-    owner.retire()
-  }
-
-  for (const stream of [input, output]) {
-    stream.on('error', fail)
-    stream.on('close', fail)
-  }
+  // [LAW:single-enforcer] Reserve before the first listener can reenter, through the last disposer.
+  inputs.set(input, 'busy')
   try {
-    try { input.setRawMode(true) } catch { fail() }
-    if (failed || !input.isRaw) return skip('failed')
+    try {
+      for (const stream of [input, output]) {
+        stream.on('error', owner.close)
+        stream.on('close', owner.close)
+      }
+      input.setRawMode(true)
+    } catch { return skip('acquire-failed') }
+    if (!input.isRaw) return skip('acquire-failed')
     input.on('data', framer.feed)
     const ask = (selector: 10 | 11) => owner.probe({kind: 'colour', selector}, {timeoutMs}).then(sample)
     const [foreground, background] = await Promise.all([
@@ -154,16 +172,13 @@ export async function readColours(streams: ColourStreams, request: 'both' | 'bac
     return {foreground, background}
   } finally {
     owner.close()
-    if (owner.unresolved().length) (history.unresolved ??= new WeakSet()).add(input)
     // [LAW:no-ambient-temporal-coupling] The final offer can release its claim *inside* feed.
     // Wait for the suffix of that chunk before returning anything to the next reader.
     try {
-      restore(input, framer, held)
+      restore(input, output, owner.close, framer, held)
     } finally {
-      for (const stream of [input, output]) {
-        stream.off('error', fail)
-        stream.off('close', fail)
-      }
+      if (owner.unresolved().length) inputs.set(input, 'unresolved-reply')
+      else inputs.delete(input)
     }
   }
 }

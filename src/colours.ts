@@ -1,6 +1,6 @@
 import {readColours, type ColourStreams, type Sample} from './colour-streams.js'
-import {channel, variant} from './theme.js'
-import {paletteIndex} from './replies.js'
+import {variant} from './theme.js'
+import {channel, paletteIndex} from './replies.js'
 
 type Environment = Readonly<Record<string, string | undefined>>
 type PassiveOptions = Readonly<{env?: Environment}>
@@ -14,6 +14,7 @@ function environment({env}: PassiveOptions) {
   return env ?? (globalThis as {process?: {env: Environment}}).process?.env ?? {}
 }
 
+// [LAW:parse-dont-validate] The two- and three-field forms describe indices, never RGB.
 function hints(value: string | undefined) {
   const fields = value?.split(';').map(field => field.trim())
   const valid = fields && (fields.length === 2 || fields.length === 3) &&
@@ -56,8 +57,9 @@ async function detect(options: ColourOptions, request: 'both' | 'background') {
     throw new RangeError('Invalid colour query timeout')
   }
   if (query !== 'when-safe' && query !== 'never') throw new TypeError('Invalid colour query policy')
-  if (query === 'never' || !timeoutMs || env.TERM === 'dumb') {
-    const skip = {reason: query === 'never' || !timeoutMs ? 'disabled' : 'dumb', possibleLateReply: false} as const
+  const reason = query === 'never' || !timeoutMs ? 'disabled' : env.TERM === 'dumb' ? 'dumb' : undefined
+  if (reason) {
+    const skip = {reason, possibleLateReply: false} as const
     return colours(indices, skip, skip)
   }
   const samples = await readColours(options, request, timeoutMs)

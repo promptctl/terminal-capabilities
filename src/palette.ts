@@ -1,6 +1,6 @@
 import {effect} from './decision.js'
 import {copyScope, sameScope, type Capture, type Observation, type Scope} from './evidence.js'
-import {copyRGB, paletteIndex, type RGB} from './replies.js'
+import {channel, copyRGB, paletteIndex, type RGB} from './replies.js'
 import type {SessionSnapshot} from './session.js'
 
 // [LAW:domain-language] Keep the entry's own precision, index and recipient through cleanup.
@@ -51,7 +51,7 @@ export type PaletteTrial = Readonly<{
 
 function compare(trial: PaletteTrial) {
   // [LAW:verifiable-goals] 'a' and 'aaaa' have different precision but the same intensity.
-  const key = (entry: RGB) => copyRGB(entry).map(c => parseInt(c, 16) / (16 ** c.length - 1)).join('/')
+  const key = (entry: RGB) => copyRGB(entry).map(channel).join('/')
   const baseline = key(trial.baseline), requested = key(trial.requested)
   const changed = key(trial.changed), popped = key(trial.popped)
   const preview = key(trial.preview), recovered = key(trial.recovered)

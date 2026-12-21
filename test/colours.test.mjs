@@ -10,7 +10,7 @@ function terminal() {
     isTTY: true, isRaw: false, readable: true, readableEncoding: null, readableLength: 0, readableFlowing: null,
     setRawMode(raw) { this.isRaw = raw },
     pause() { this.readableFlowing = false },
-    unshift(chunk) { held.unshift(Buffer.from(chunk)) }
+    unshift(chunk) { held.unshift(Buffer.from(chunk)); this.readableLength += chunk.length }
   })
   const output = Object.assign(new EventEmitter(), {
     isTTY: true, writable: true, writableCorked: 0, writableLength: 0,
@@ -125,7 +125,8 @@ test('acquisition, write and asynchronous failures release all borrowed state', 
     if (failure === 'close') t.input.emit('close')
     if (failure === 'error') t.output.emit('error', Error('broken'))
     const result = await pending
-    assert.equal(result.reasons.background, 'failed')
+    const reasons = {mode: 'acquire-failed', write: 'failed/write.failed', close: 'stream-closed', error: 'stream-closed'}
+    assert.equal(result.reasons.background, reasons[failure])
     assert.equal(result.possibleLateReply, failure !== 'mode')
     t.restored()
   }
@@ -172,4 +173,55 @@ test('even a thrown mode reset leaves held keys and a pending prefix with the re
   await assert.rejects(answer, error => error.errors[0].message === 'mode reset')
   t.input.isRaw = false
   assert.equal(t.restored(), 'AB\x1b')
+})
+
+test('listener registration cannot borrow the same input twice or bypass the deadline', async () => {
+  const t = terminal()
+  let nested
+  t.input.once('newListener', () => { nested = detectColours(t) })
+  const answer = detectColours(t)
+  t.feed(fg + bg)
+  assert.equal((await nested).reasons.background, 'busy')
+  assert.equal((await answer).background, '#000000')
+  t.restored()
+
+  let now = 0
+  t.output.on('newListener', event => {
+    if (event === 'error' && t.output.listenerCount('error')) now = 75
+  })
+  const result = await readColours(t, 'both', 75, {performance: {now: () => now}, setTimeout, clearTimeout})
+  assert.equal(result.foreground.reason, 'timeout')
+  assert.equal(t.sent.length, 2)
+  t.output.removeAllListeners('newListener')
+  t.restored()
+})
+
+test('a failed registration cannot strand the input or its listeners', async () => {
+  const t = terminal()
+  t.output.once('newListener', () => { throw Error('registration failed') })
+  assert.equal((await detectColours(t)).reasons.background, 'acquire-failed')
+  t.restored()
+  const next = hasDarkBackground(t)
+  t.feed(bg)
+  assert.equal(await next, true)
+  t.restored()
+})
+
+test('reject a lost key even when a destroyed stream discards bytes without throwing', async () => {
+  const t = terminal()
+  const pending = detectColours(t)
+  t.feed('A')
+  t.input.unshift = () => false
+  t.input.emit('close')
+  await assert.rejects(pending, /restore/)
+  t.restored()
+})
+
+test('failed timer cleanup cannot silently report success', async () => {
+  const t = terminal()
+  const clock = {performance: {now: () => 0}, setTimeout() {}, clearTimeout() { throw Error('disposal') }}
+  const pending = readColours(t, 'background', 75, clock)
+  t.feed(bg)
+  await assert.rejects(pending, /release colour probe/)
+  t.restored()
 })
