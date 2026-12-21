@@ -4,6 +4,36 @@ We investigate which terminal operations work, along which paths and under which
 
 Start with the [project brief](PROJECT.md), [replay a real investigation](research/README.md) or explore the [research and design](design-docs/README.md).
 
+## Read the terminal's default colours
+
+For a Node CLI, call once at startup before installing a prompt or another stdin reader.
+
+```js
+import {detectColours} from 'terminal-capabilities'
+
+const {foreground, background, theme, source} = await detectColours()
+// For example, '#e8d8c8', '#112233', 'dark', 'OSC 11'
+```
+
+If you only need a style choice, use `await hasDarkBackground()` instead. It asks only for the background and defaults to `true` when the answer is unknown. For an application with its own fallback, use `theme` from the full result. It can be `'dark'`, `'light'` or `'neutral'`.
+
+```js
+import {detectColours, detectColoursSync, hasDarkBackground} from 'terminal-capabilities'
+
+const hint = detectColoursSync({env: {COLORFGBG: '0;15'}})
+// hint.theme is 'light', hint.indices.background is 15, hint.background is null
+const dark = await hasDarkBackground({query: 'never'}) // no terminal I/O
+const colours = await detectColours({
+  input: process.stdin, output: process.stderr, timeoutMs: 75, query: 'when-safe'
+})
+```
+
+The defaults are stdin and stdout, with 100 ms total for both replies. Only use live detection with a paired foreground terminal and exclusive startup access. The library checks for idle TTY streams, briefly uses raw input, then returns unrelated bytes to the same Node stream. It skips redirected streams, busy readers and `TERM=dumb`. TTY flags cannot prove the streams lead to the same terminal or exclude an outstanding question from another process. When in doubt, use `detectColoursSync()` or `query: 'never'`. Both read only the environment. Pass `env: {}` to ignore inherited hints.
+
+Each reported default is a lowercase `#rrggbb` or `null` if missing. Check `reasons.foreground` and `reasons.background` for a reply, timeout or refusal. The theme uses the background at its original precision. Its `source` is `'OSC 11'`, then `'COLORFGBG'` for a basic palette hint, otherwise `'unknown'`. Indices 0–6 and 8 suggest dark, 7 and 9–15 suggest light. Custom palettes can disagree. A pane can answer for itself. This measures reported defaults, not the colour of a particular cell.
+
+If `possibleLateReply` is true, a delayed answer can reach the next reader. Further calls on that input skip live queries. Failure to restore raw mode rejects the call. For an application that already handles keys, needs continuous updates or must identify which layer answered, use a [session with your own dispatcher](#share-a-probe). See the [installed comparison](research/implementation/simple.md).
+
 ## Capture evidence
 
 `capture({output, env})` copies selected facts from a stream or an explicit `{kind: 'browser'}` endpoint. Use `assess(capture, 'hyperlink')` to inspect support. Supply a scope with a target, generation and recipient when attaching observations. Advance the generation when the client changes. The result indexes the original observations by applicability and time. Permission, preference, state and effects remain separate. See [A2](research/implementation/A2.md) and the [examples](test/evidence.test.mjs).

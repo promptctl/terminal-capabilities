@@ -8,8 +8,11 @@ export type ThemeSurface = Readonly<{
 }>
 
 // [LAW:domain-language] This policy names a light or dark background. It never certifies contrast.
-function variant([r,g,b]: readonly [string,string,string]) {
-  const channel = (hex: string) => parseInt(hex,16) / (16 ** hex.length - 1)
+export function channel(hex: string) {
+  return parseInt(hex,16) / (16 ** hex.length - 1)
+}
+
+export function variant([r,g,b]: readonly [string,string,string]) {
   const brightness = 0.299 * channel(r) + 0.587 * channel(g) + 0.114 * channel(b)
   return brightness >= 0.5 ? 'light' as const : 'dark' as const
 }

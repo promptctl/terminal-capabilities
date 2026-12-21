@@ -1,4 +1,11 @@
 import {assess, capture, inspectEndpoint} from 'terminal-capabilities'
+import {detectColours, detectColoursSync, hasDarkBackground, type TerminalColours} from 'terminal-capabilities'
+
+const startup: TerminalColours = await detectColours()
+if (startup.foreground !== null || startup.background !== null) throw Error('Fabricated pipe colours')
+const light = {env: {COLORFGBG: '0;15'}, query: 'never'} as const
+if (detectColoursSync(light).theme !== 'light' || await hasDarkBackground(light)) throw Error('Lost hint')
+if (typeof await hasDarkBackground() !== 'boolean') throw Error('Missing fallback')
 
 const stdout = inspectEndpoint({platform: 'windows', direction: 'output', handle: 'stdout',
   transport: 'conpty', mode: {status: 'read', flags: 7}})
