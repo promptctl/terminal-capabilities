@@ -16,7 +16,8 @@ def check_host(record, checks):
     host = record['host']
     run = host['runs']['direct']
     child = run['child']
-    require(host['method'] == record['method'] and host['question'] == record['question'] and
+    require('failure' not in host and 'failure' not in child and
+            host['method'] == record['method'] and host['question'] == record['question'] and
             host['recorder_sha256'] == record['recorder'] and
             host['harness_sha256'] == digest(ROOT/'foundations/surface.py') and
             host['build'].startswith('kitty 0.51.1 ') and 'background=#112233' in host['profile'] and
@@ -29,6 +30,8 @@ def check_host(record, checks):
         step = child[key]
         require(step['sent'] == request.hex() and step['reply'] == response.hex() and step['end_ns'] > 0,
                 'reference '+key)
+    if record['method'] == 'M01.6':
+        require(child['alive'] is True, 'kitty barrier')
     result = child['result']
     checks['kitty/answer'] = same_json(result['result'], expected(
         '#e8d8c8', '#112233', reasons=('reply','reply'), source='OSC 11', indices=(None, None)))
@@ -37,13 +40,18 @@ def check_host(record, checks):
 
 
 def read(record):
-    require((record['question'], record['method']) == ('Q01.4', 'M01.5') and 'failure' not in record and
+    method = record['method']
+    require(record['question'] == 'Q01.4' and method in ('M01.5', 'M01.6') and 'failure' not in record and
             record['system'].startswith('macOS-27.3-arm64') and record['python'] == '3.15.3' and
             record['node'] in ('v20.20.2', 'v26.15.0') and record['package'] == '0.35.0', 'registration')
     require(any(record['node'] in line and record['sha256'] in line and len(record['sha256']) == 64
                 for line in (HERE/'simple.md').read_text().splitlines()), 'package receipt')
-    for field, name in [('recorder','simple.py'), ('caller','simple.mjs'), ('paint','paint.py'), ('handoff','handoff.py')]:
-        require(record[field] == digest(HERE/name), name)
+    # The two archived instruments at 2b00e78 predate the universal handoff barrier.
+    scripts = (('e7939d5fc453d9f1b59d01d1e9909dd2cbb101bfba2e2aa61e30f5e51c46e473',
+                '560e8b3bb79d5c35b06be3d24fb57acee83f4596eb6aec8c30c2ef1ad356e6cc')
+               if method == 'M01.5' else (digest(HERE/'simple.py'), digest(HERE/'simple.mjs')))
+    require((record['recorder'], record['caller']) == scripts and record['paint'] == digest(HERE/'paint.py')
+            and record['handoff'] == digest(HERE/'handoff.py'), 'instruments')
     fg, bg = b'\x1b]10;rgb:11/22/33\x07', b'\x1b]11;rgb:ffff/ffff/ffff\x1b\\'
     pair = b'\x1b]10;?\x07\x1b]11;?\x07'
     line = b'NEXT\n'
@@ -68,8 +76,11 @@ def read(record):
                 handoff['tty'] == [mode != 'pipe-in', mode != 'pipe-out'] and
                 row['hint'] == ('0;15' if mode == 'partial' else '7;0') and
                 row['inject'] == injected.hex() and 0 <= row.get('query_ns', 0) < row['handoff_ns'], mode+' fixture')
+        if method == 'M01.6':
+            require(row['alive'] is True, mode+' barrier')
         checks[mode+'/wire'] = (row['query'] == query.hex() and not row['extra'] and
-                                 (not query or row['raw']) and not row.get('pipe'))
+                                (not query or (row['raw'] and row['query_ns'] > 0)) and
+                                (mode != 'pipe-out' or row['pipe'] == ''))
         checks[mode+'/result'] = same_json(handoff['result'], answer)
         busy = mode == 'busy'
         checks[mode+'/release'] = (row['restored'] and row['exit'] == 0 and not row.get('killed') and
@@ -88,4 +99,5 @@ def read(record):
 
 
 if __name__ == '__main__':
-    report({name+'/'+key: ok for name in ('E120', 'E121') for key, ok in read(load(name)).items()})
+    report({name+'/'+key: ok for name in ('E120', 'E121', 'E122', 'E123')
+            for key, ok in read(load(name)).items()})

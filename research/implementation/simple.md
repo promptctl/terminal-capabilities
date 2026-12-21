@@ -14,3 +14,38 @@
 | --- | --- | --- |
 | v26.15.0 | `e74b40e87af25b74efbd88d8c49323c478571ae6c30e142fdf67b2f154eb0658` | E119, E120 |
 | v20.20.2 | `dca2bfa21d6d39a45f3d28069dfb8f53d61526fbe38f17153514969dcc43d39d` | E121 |
+
+## What the next reader saw
+
+[M01.6](../comparisons.md#q014--m016) held each child open until the external observer checked its terminal settings. [E122](../evidence/E122.json) and [E123](../evidence/E123.json) used the same [installed caller](simple.mjs). The [parent](simple.py) began with a canonical, echoing PTY. It observed the query bytes before injecting any synthetic answer. All children restored their settings before exit and exited without a forced stop.
+
+| Condition | Application result | External observation |
+| --- | --- | --- |
+| Background first, keys interleaved, 7;0 hint | #112233 on #ffffff, light from OSC 11 | Both requests. Plain data listener got `ABCNEXT\n` once |
+| Foreground alone, 0;15 hint | #112233, no background RGB, light from COLORFGBG | Both requests. No further write |
+| Silent, then repeat on the same stream | Both RGB unknown. The retry reported unresolved replies | One pair of requests in total. The old OSC 11 frame reached the next listener before `NEXT\n` |
+| Boolean with white response | false | Only OSC 11 |
+| Existing reader or redirected input or output | Environment hint only | No queries. Reader remained attached. Piped input delivered `NEXT\n`, redirected output stayed empty |
+
+On macOS 27.3 arm64, private direct kitty 0.51.1 reported #e8d8c8 on #112233, matching its configured pair and both independent reads. The installed call selected dark in 6.12 ms. On the controlled PTYs the two-reply calls took 5.12 and 7.14 ms. The partial and silent calls took 104.42–107.12 ms, including setup and timer delivery. These are individual observations. No latency distribution or cross-platform claim follows.
+
+A released stream can still get an old answer. A process that needs to inspect every key should keep its own dispatcher. Matching reply-shaped input outside a marked paste is indistinguishable from a real response. The startup assumption is exclusive use of a foreground pair with clean history. The tests cover the same Node stream in one package instance. Reopening a descriptor or changing clients needs separate evidence. A palette hint establishes neither RGB nor visible contrast.
+
+## Reproduce
+
+From a clean checkout replay the archived measurements with no terminal. The reader checks the package receipts, controls and instrument revisions. The first failed reference is excluded. Altered answers, lost keys, extra output and invalid controls have separate tests.
+
+```sh
+python3 -IB research/implementation/simple_read.py
+python3 -B -m unittest discover -s research/implementation -p test_simple.py
+python3 -IB research/report.py
+```
+
+For a fresh collection on the same macOS setup, install dependencies with `npm ci`, select each Node build and run `npm run test:packed -- --simple /tmp/new-record.json` with a new filename each time. Node 26 requires /Applications/kitty.app and tmux on PATH for the shared launcher. The PTYs use only fixture data. The private window has its own temporary home. No user terminal is sampled.
+
+| Node | 0.35.0 archive SHA-256 | Record |
+| --- | --- | --- |
+| v26.15.0 | `4b7cf73952102f58514ff9f9ee8cdd91afd9f8e1966d718c5777d73676a370db` | E122 |
+| v20.20.2 | `08ea5780806cd8433a202fda236e9cd7129e8fcbda9718507fccdccd17ffacf7` | E123 |
+
+Each Node build passed 329 tests, the installed strict TypeScript example and Chrome 159.0.8154.108. The decompressed package tar streams matched. The browser retained the import guard and ran the convenience calls without a process object.

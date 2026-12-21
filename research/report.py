@@ -104,6 +104,7 @@ INDEX = {
     "F102": (["Q18.2"], ["E114","E115","E115b","E115c"], "Indexed palette readback and explicit recovery"),
     "F103": (["Q32.1"], ["E116","E116b","E116c","E116d","E116e"], "Ownership and interrupted appearance changes"),
     "F104": (["Q32.1"], ["E117","E117b","E117c","E118"], "Preview paint and a competing owner"),
+    "F105": (["Q01.4"], ["E119","E120","E121","E122","E123"], "CLI defaults and handoff to the next reader"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}
