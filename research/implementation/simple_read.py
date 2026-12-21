@@ -39,13 +39,20 @@ def check_host(record, checks):
                                result['flowing'] is None and result['listeners'] == 0)
 
 
-def read(record):
-    method = record['method']
-    require(record['question'] == 'Q01.4' and method in ('M01.5', 'M01.6') and 'failure' not in record and
+# [LAW:verifiable-goals] The registered run decides which host must be present.
+RUNS = {'E120': ('M01.5', 'v26.15.0'), 'E121': ('M01.5', 'v20.20.2'),
+        'E122': ('M01.6', 'v26.15.0'), 'E123': ('M01.6', 'v20.20.2'),
+        'E124': ('M01.6', 'v26.15.0'), 'E125': ('M01.6', 'v20.20.2')}
+
+
+def read(name, record):
+    method, node = RUNS[name]
+    require(record['question'] == 'Q01.4' and record['method'] == method and 'failure' not in record and
             record['system'].startswith('macOS-27.3-arm64') and record['python'] == '3.15.3' and
-            record['node'] in ('v20.20.2', 'v26.15.0') and record['package'] == '0.35.0', 'registration')
-    require(any(record['node'] in line and record['sha256'] in line and len(record['sha256']) == 64
-                for line in (HERE/'simple.md').read_text().splitlines()), 'package receipt')
+            record['node'] == node and record['package'] == '0.35.0', 'registration')
+    receipt = f"| {node} | `{record['sha256']}` | {name} |"
+    require(len(record['sha256']) == 64 and receipt in (HERE/'simple.md').read_text().splitlines(),
+            'package receipt')
     # The two archived instruments at 2b00e78 predate the universal handoff barrier.
     scripts = (('e7939d5fc453d9f1b59d01d1e9909dd2cbb101bfba2e2aa61e30f5e51c46e473',
                 '560e8b3bb79d5c35b06be3d24fb57acee83f4596eb6aec8c30c2ef1ad356e6cc')
@@ -93,11 +100,12 @@ def read(record):
         if mode != 'pipe-in':
             require(cases[mode]['after'] == ((bg if mode == 'silent' else b'')+line).hex(), 'successor control')
         checks[mode+'/next'] = cases[mode]['line'] == (prefix+line).hex()
-    if record['node'] == 'v26.15.0':
+    if node == 'v26.15.0':
+        require('host' in record, 'private host')
         check_host(record, checks)
     return checks
 
 
 if __name__ == '__main__':
-    report({name+'/'+key: ok for name in ('E120', 'E121', 'E122', 'E123')
-            for key, ok in read(load(name)).items()})
+    report({name+'/'+key: ok for name in RUNS
+            for key, ok in read(name, load(name)).items()})

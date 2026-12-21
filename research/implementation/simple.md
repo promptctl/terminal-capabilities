@@ -8,11 +8,11 @@
 
 ## Pilot and first comparison
 
-[E119](../evidence/E119.json) retained the completed PTY arms. The second private terminal reference failed the input grammar before the application ran. The excluded bytes cannot tell us why. [M01.5](../comparisons.md#q014--m015) reused the established cursor warmup and ST-terminated reference queries. Both [E120](../evidence/E120.json) and [E121](../evidence/E121.json) captured the PTY replies and expected next line. The installed call in E120 also agreed with both independent kitty controls. In these first runs only the cases with a successor held the child at the handoff. An exiting process could have repaired an input mode in the other cases.
+[E119](../evidence/E119.json) retained the completed PTY arms. The second private terminal reference failed the input grammar before the application ran. The excluded bytes cannot tell us why. E119 used the E120 package. The [earlier instruments](https://github.com/promptctl/terminal-capabilities/tree/2b00e787dfe6e1552d5940cc4a5b85d5e7fefed3/research/implementation) preserve the M01.5 protocol. [M01.5](../comparisons.md#q014--m015) reused the established cursor warmup and ST-terminated reference queries. Both [E120](../evidence/E120.json) and [E121](../evidence/E121.json) captured the PTY replies and expected next line. The installed call in E120 also agreed with both independent kitty controls. In these first runs only the cases with a successor held the child at the handoff. An exiting process could have repaired an input mode in the other cases.
 
 | Node | 0.35.0 candidate archive SHA-256 | Record |
 | --- | --- | --- |
-| v26.15.0 | `e74b40e87af25b74efbd88d8c49323c478571ae6c30e142fdf67b2f154eb0658` | E119, E120 |
+| v26.15.0 | `e74b40e87af25b74efbd88d8c49323c478571ae6c30e142fdf67b2f154eb0658` | E120 |
 | v20.20.2 | `dca2bfa21d6d39a45f3d28069dfb8f53d61526fbe38f17153514969dcc43d39d` | E121 |
 
 ## What the next reader saw
@@ -49,3 +49,14 @@ For a fresh collection on the same macOS setup, install dependencies with `npm c
 | v20.20.2 | `08ea5780806cd8433a202fda236e9cd7129e8fcbda9718507fccdccd17ffacf7` | E123 |
 
 Each Node build passed 329 tests, the installed strict TypeScript example and Chrome 159.0.8154.108. The decompressed package tar streams matched. The browser retained the import guard and ran the convenience calls without a process object.
+
+## Release check
+
+After review, the library reserves input before listener registration and verifies that restoration actually requeued held bytes. It checks the common deadline immediately before each write. The same M01.6 comparison on the revised package repeated the outcomes above. On the private terminal the call took 5.47 ms. [E124](../evidence/E124.json) and [E125](../evidence/E125.json) each exercised seven PTY cases.
+
+| Node | 0.35.0 reviewed archive SHA-256 | Record |
+| --- | --- | --- |
+| v26.15.0 | `fbc4f9cc573ef3d9efd849b78a7724f7cd3d8f2442a1a861ab53bfec784f236b` | E124 |
+| v20.20.2 | `7a55d90baba705b8d5b9f9123fa32e38aae5d58aa7d34e29b15587fe2cdd4d75` | E125 |
+
+All 333 tests passed on each build. Both packed installs passed the TypeScript and Chrome 159.0.8154.108 checks. The uncompressed archives matched. Unit tests force deadline expiry during registration, reentrant borrowing, errors after timeout, failed restoration and a reader discarding held bytes.
