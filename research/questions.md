@@ -130,3 +130,7 @@ See [F20–F25](findings.md#f20) for the first observations. Q21.1 and Q23.1 nar
 ### Q01.3
 
 **Whose foreground and background are known independently?** A renderer needs a pane theme even if only one channel is configured. Compare foreground-only, background-only, paired and silent detached panes. Keep the same reply bytes while varying the known responder, then check the outer display separately. E36's inversion distinguishes reported defaults from appearance.
+
+### Q01.4
+
+**Can a short CLI read the defaults before its first write and then hand stdin to a normal prompt?** A session can already interpret replies. At startup the application has no dispatcher. Compare the same installed call with and without a responder, with a conflicting palette hint, with keys beside the last reply and with a different owner. Observe the bytes a second reader actually gets and whether the process exits.

@@ -1,0 +1,388 @@
+{
+  "question": "Q01.4",
+  "method": "M01.6",
+  "node": "v26.15.0",
+  "package": "0.35.0",
+  "sha256": "4b7cf73952102f58514ff9f9ee8cdd91afd9f8e1966d718c5777d73676a370db",
+  "recorder": "31b5b50036a23a10828fdbd7e0d9c28bdea07c37ce0e5ff2d57eaa4820883284",
+  "caller": "e4d00b1da787e4dd006e1557f10d0b5622e2858880133c62664d85b0de6c09d9",
+  "paint": "77916c56e3c233545eeef09ccde2144445eee5bd69f9fe5112cb728ab166319e",
+  "handoff": "c8ded28225a3ca7392a9ac90404375ecd7cd0dc70d7efa15858935a84efb3904",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "utc": "2026-12-21T21:21:31.671633+00:00",
+  "cases": {
+    "keys": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "1b5d31303b3f071b5d31313b3f07",
+      "raw": true,
+      "query_ns": 62626208,
+      "inject": "411b5d31313b7267623a666666662f666666662f666666661b5c421b5d31303b7267623a31312f32322f33330743",
+      "handoff": {
+        "result": {
+          "foreground": "#112233",
+          "background": "#ffffff",
+          "theme": "light",
+          "source": "OSC 11",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "reply",
+            "background": "reply"
+          },
+          "possibleLateReply": false
+        },
+        "elapsed": 5.121333,
+        "raw": false,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          true,
+          true
+        ]
+      },
+      "handoff_ns": 63893625,
+      "restored": true,
+      "extra": "",
+      "alive": true,
+      "after": "4e4558540a",
+      "line": "4142434e4558540a",
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "partial": {
+      "hint": "0;15",
+      "canonical": true,
+      "echo": true,
+      "query": "1b5d31303b3f071b5d31313b3f07",
+      "raw": true,
+      "query_ns": 64046917,
+      "inject": "1b5d31303b7267623a31312f32322f333307",
+      "handoff": {
+        "result": {
+          "foreground": "#112233",
+          "background": null,
+          "theme": "light",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 0,
+            "background": 15
+          },
+          "reasons": {
+            "foreground": "reply",
+            "background": "timeout"
+          },
+          "possibleLateReply": true
+        },
+        "elapsed": 104.41975,
+        "raw": false,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          true,
+          true
+        ]
+      },
+      "handoff_ns": 164394000,
+      "restored": true,
+      "extra": "",
+      "alive": true,
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "silent": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "1b5d31303b3f071b5d31313b3f07",
+      "raw": true,
+      "query_ns": 65541166,
+      "inject": "",
+      "handoff": {
+        "result": {
+          "foreground": null,
+          "background": null,
+          "theme": "dark",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "timeout",
+            "background": "timeout"
+          },
+          "possibleLateReply": true
+        },
+        "retry": {
+          "foreground": null,
+          "background": null,
+          "theme": "dark",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "unresolved-reply",
+            "background": "unresolved-reply"
+          },
+          "possibleLateReply": true
+        },
+        "elapsed": 105.78929199999999,
+        "raw": false,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          true,
+          true
+        ]
+      },
+      "handoff_ns": 167257291,
+      "restored": true,
+      "extra": "",
+      "alive": true,
+      "after": "1b5d31313b7267623a666666662f666666662f666666661b5c4e4558540a",
+      "line": "1b5d31313b7267623a666666662f666666662f666666661b5c4e4558540a",
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "boolean": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "1b5d31313b3f07",
+      "raw": true,
+      "query_ns": 65119167,
+      "inject": "1b5d31313b7267623a666666662f666666662f666666661b5c",
+      "handoff": {
+        "result": false,
+        "elapsed": 5.839625000000002,
+        "raw": false,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          true,
+          true
+        ]
+      },
+      "handoff_ns": 66149917,
+      "restored": true,
+      "extra": "",
+      "alive": true,
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "busy": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "",
+      "inject": "",
+      "handoff": {
+        "result": {
+          "foreground": null,
+          "background": null,
+          "theme": "dark",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "busy",
+            "background": "busy"
+          },
+          "possibleLateReply": false
+        },
+        "elapsed": 2.293667000000003,
+        "raw": false,
+        "flowing": true,
+        "listeners": 1,
+        "tty": [
+          true,
+          true
+        ]
+      },
+      "handoff_ns": 70639917,
+      "restored": true,
+      "extra": "",
+      "alive": true,
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "pipe-in": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "",
+      "inject": "",
+      "handoff": {
+        "result": {
+          "foreground": null,
+          "background": null,
+          "theme": "dark",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "not-tty",
+            "background": "not-tty"
+          },
+          "possibleLateReply": false
+        },
+        "elapsed": 2.479208,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          false,
+          true
+        ]
+      },
+      "handoff_ns": 58798334,
+      "restored": true,
+      "extra": "",
+      "alive": true,
+      "line": "4e4558540a",
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "pipe-out": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "",
+      "inject": "",
+      "handoff": {
+        "result": {
+          "foreground": null,
+          "background": null,
+          "theme": "dark",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "not-tty",
+            "background": "not-tty"
+          },
+          "possibleLateReply": false
+        },
+        "elapsed": 0.9202500000000029,
+        "raw": false,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          true,
+          false
+        ]
+      },
+      "handoff_ns": 60642542,
+      "restored": true,
+      "extra": "",
+      "alive": true,
+      "exit": 0,
+      "pipe": "",
+      "diagnostics": "",
+      "closed": true
+    }
+  },
+  "host": {
+    "question": "Q01.4",
+    "method": "M01.6",
+    "utc": "2026-12-21T21:21:32.480278+00:00",
+    "recorder_sha256": "31b5b50036a23a10828fdbd7e0d9c28bdea07c37ce0e5ff2d57eaa4820883284",
+    "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+    "system": "27.3",
+    "arch": "arm64",
+    "python": "3.15.3",
+    "build": "kitty 0.51.1 created by Kovid Goyal",
+    "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+    "profile": [
+      "remember_window_size=no",
+      "initial_window_width=80c",
+      "initial_window_height=24c",
+      "background=#112233",
+      "foreground=#e8d8c8",
+      "macos_quit_when_last_window_closed=yes",
+      "allow_remote_control=socket-only",
+      "shell_integration=disabled",
+      "confirm_os_window_close=0",
+      "font_size=15",
+      "window_padding_width=0",
+      "cursor_blink_interval=0"
+    ],
+    "runs": {
+      "direct": {
+        "host_exit": 0,
+        "child": {
+          "size": [
+            80,
+            24
+          ],
+          "term": "xterm-kitty",
+          "foreground": true,
+          "warmup": {
+            "sent": "1b5b333b37481b5b366e",
+            "reply": "1b5b333b3752",
+            "end_ns": 1002368500
+          },
+          "10": {
+            "sent": "1b5d31303b3f1b5c",
+            "reply": "1b5d31303b7267623a653865382f643864382f633863381b5c",
+            "end_ns": 357557375
+          },
+          "11": {
+            "sent": "1b5d31313b3f1b5c",
+            "reply": "1b5d31313b7267623a313131312f323232322f333333331b5c",
+            "end_ns": 358854667
+          },
+          "restored": true,
+          "result": {
+            "result": {
+              "foreground": "#e8d8c8",
+              "background": "#112233",
+              "theme": "dark",
+              "source": "OSC 11",
+              "indices": {
+                "foreground": null,
+                "background": null
+              },
+              "reasons": {
+                "foreground": "reply",
+                "background": "reply"
+              },
+              "possibleLateReply": false
+            },
+            "elapsed": 6.122707999999999,
+            "raw": false,
+            "flowing": null,
+            "listeners": 0,
+            "tty": [
+              true,
+              true
+            ]
+          },
+          "returned": true,
+          "alive": true,
+          "exit": 0
+        },
+        "removed": true
+      }
+    },
+    "tmux": "tmux 3.8a"
+  }
+}

@@ -28,7 +28,15 @@ async function load(guarded) {
     const {catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
-      keyEventStrategy, planMouse, planDiagnostic, selectWriter, selectInput} = await import('/index.js')
+      keyEventStrategy, planMouse, planDiagnostic, selectWriter, selectInput,
+      detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
+    const passive = {env: {COLORFGBG: '0;15'}, query: 'never'}
+    if (detectColoursSync(passive).theme !== 'light' || await hasDarkBackground(passive)) {
+      throw Error('Passive colour hint')
+    }
+    if (!guarded && ((await detectColours()).theme !== 'neutral' || !await hasDarkBackground())) {
+      throw Error('Browser without a terminal')
+    }
     const colourWriter = {output: {kind: 'browser'}, env: {TERM: 'widget'},
       terminfo: {term: 'widget', origin: 'fixture', status: 'found', values: {RGB: '8/8/8'}}}
     if (check('colour', colourWriter).action.encoding !== 'rgb') throw Error('Direct colour')

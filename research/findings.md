@@ -546,3 +546,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F104
 
 [D6.5](implementation/D6.5.md) · E117 and E117b failed calibration or startup. E117c measured 104 frames directly and via tmux on kitty 0.51.1. A reported parent choice survived in 16 cases, including an identical preview colour. Both withheld events led to destructive recovery. E118 reproduced the commands and four refused recoveries. The host must identify ownership. These rasters cannot establish desktop compositing.
+
+## F105
+
+[CLI startup](implementation/simple.md) · The installed no-argument call agreed with both independent colour reads in direct kitty 0.51.1. On controlled PTYs, Node 20 and 26 delivered interleaved keys to the next reader and sent no queries on pipes or an occupied input. A deliberately late answer still reached the next reader. E119 lost a private reference and E120–121 did not hold every child open. E122–127 verified the settings before exit, including the reviewed package.

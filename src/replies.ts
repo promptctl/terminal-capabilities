@@ -10,6 +10,11 @@ type WindowReport = WindowQuery & Readonly<{width: number; height: number}>
 function windowMeasure(value: WindowMeasure) { return typeof value === 'string' && Object.hasOwn(windows, value) }
 export type RGB = readonly [string, string, string]
 
+// [LAW:single-enforcer] Scale each reported component using its own hexadecimal precision.
+export function channel(hex: string) {
+  return parseInt(hex, 16) / (16 ** hex.length - 1)
+}
+
 // [LAW:single-enforcer] Queries, saved entries and host observations use the same index and channel domain.
 export function paletteIndex(index: number) {
   return Number.isInteger(index) && index >= 0 && index <= 255

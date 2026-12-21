@@ -1,3 +1,5 @@
+export {detectColours, detectColoursSync, hasDarkBackground} from './colours.js'
+export type {ColourOptions, TerminalColours} from './colours.js'
 export {tmuxLink} from './tmux.js'
 export type {TmuxClient} from './tmux.js'
 export {tracePath} from './routes.js'

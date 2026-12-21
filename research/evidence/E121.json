@@ -1,0 +1,296 @@
+{
+  "question": "Q01.4",
+  "method": "M01.5",
+  "node": "v20.20.2",
+  "package": "0.35.0",
+  "sha256": "dca2bfa21d6d39a45f3d28069dfb8f53d61526fbe38f17153514969dcc43d39d",
+  "recorder": "e7939d5fc453d9f1b59d01d1e9909dd2cbb101bfba2e2aa61e30f5e51c46e473",
+  "caller": "560e8b3bb79d5c35b06be3d24fb57acee83f4596eb6aec8c30c2ef1ad356e6cc",
+  "paint": "77916c56e3c233545eeef09ccde2144445eee5bd69f9fe5112cb728ab166319e",
+  "handoff": "c8ded28225a3ca7392a9ac90404375ecd7cd0dc70d7efa15858935a84efb3904",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "utc": "2026-12-21T21:17:21.820756+00:00",
+  "cases": {
+    "keys": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "1b5d31303b3f071b5d31313b3f07",
+      "raw": true,
+      "query_ns": 42441042,
+      "inject": "411b5d31313b7267623a666666662f666666662f666666661b5c421b5d31303b7267623a31312f32322f33330743",
+      "handoff": {
+        "result": {
+          "foreground": "#112233",
+          "background": "#ffffff",
+          "theme": "light",
+          "source": "OSC 11",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "reply",
+            "background": "reply"
+          },
+          "possibleLateReply": false
+        },
+        "elapsed": 6.520916000000003,
+        "raw": false,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          true,
+          true
+        ]
+      },
+      "handoff_ns": 44545292,
+      "restored": true,
+      "extra": "",
+      "after": "4e4558540a",
+      "line": "4142434e4558540a",
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "partial": {
+      "hint": "0;15",
+      "canonical": true,
+      "echo": true,
+      "query": "1b5d31303b3f071b5d31313b3f07",
+      "raw": true,
+      "query_ns": 40842958,
+      "inject": "1b5d31303b7267623a31312f32322f333307",
+      "handoff": {
+        "result": {
+          "foreground": "#112233",
+          "background": null,
+          "theme": "light",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 0,
+            "background": 15
+          },
+          "reasons": {
+            "foreground": "reply",
+            "background": "timeout"
+          },
+          "possibleLateReply": true
+        },
+        "elapsed": 106.89670900000002,
+        "raw": false,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          true,
+          true
+        ]
+      },
+      "handoff_ns": 142924542,
+      "restored": true,
+      "extra": "",
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "silent": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "1b5d31303b3f071b5d31313b3f07",
+      "raw": true,
+      "query_ns": 45903000,
+      "inject": "",
+      "handoff": {
+        "result": {
+          "foreground": null,
+          "background": null,
+          "theme": "dark",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "timeout",
+            "background": "timeout"
+          },
+          "possibleLateReply": true
+        },
+        "retry": {
+          "foreground": null,
+          "background": null,
+          "theme": "dark",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "unresolved-reply",
+            "background": "unresolved-reply"
+          },
+          "possibleLateReply": true
+        },
+        "elapsed": 106.696959,
+        "raw": false,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          true,
+          true
+        ]
+      },
+      "handoff_ns": 147935750,
+      "restored": true,
+      "extra": "",
+      "after": "1b5d31313b7267623a666666662f666666662f666666661b5c4e4558540a",
+      "line": "1b5d31313b7267623a666666662f666666662f666666661b5c4e4558540a",
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "boolean": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "1b5d31313b3f07",
+      "raw": true,
+      "query_ns": 41936167,
+      "inject": "1b5d31313b7267623a666666662f666666662f666666661b5c",
+      "handoff": {
+        "result": false,
+        "elapsed": 6.611708,
+        "raw": false,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          true,
+          true
+        ]
+      },
+      "handoff_ns": 43353209,
+      "restored": true,
+      "extra": "",
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "busy": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "",
+      "inject": "",
+      "handoff": {
+        "result": {
+          "foreground": null,
+          "background": null,
+          "theme": "dark",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "busy",
+            "background": "busy"
+          },
+          "possibleLateReply": false
+        },
+        "elapsed": 1.669625,
+        "raw": false,
+        "flowing": true,
+        "listeners": 1,
+        "tty": [
+          true,
+          true
+        ]
+      },
+      "handoff_ns": 41487375,
+      "restored": true,
+      "extra": "",
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "pipe-in": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "",
+      "inject": "",
+      "handoff": {
+        "result": {
+          "foreground": null,
+          "background": null,
+          "theme": "dark",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "not-tty",
+            "background": "not-tty"
+          },
+          "possibleLateReply": false
+        },
+        "elapsed": 2.9495419999999974,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          false,
+          true
+        ]
+      },
+      "handoff_ns": 39751666,
+      "restored": true,
+      "extra": "",
+      "line": "4e4558540a",
+      "exit": 0,
+      "diagnostics": "",
+      "closed": true
+    },
+    "pipe-out": {
+      "hint": "7;0",
+      "canonical": true,
+      "echo": true,
+      "query": "",
+      "inject": "",
+      "handoff": {
+        "result": {
+          "foreground": null,
+          "background": null,
+          "theme": "dark",
+          "source": "COLORFGBG",
+          "indices": {
+            "foreground": 7,
+            "background": 0
+          },
+          "reasons": {
+            "foreground": "not-tty",
+            "background": "not-tty"
+          },
+          "possibleLateReply": false
+        },
+        "elapsed": 1.2738750000000003,
+        "raw": false,
+        "flowing": null,
+        "listeners": 0,
+        "tty": [
+          true,
+          false
+        ]
+      },
+      "handoff_ns": 39451416,
+      "restored": true,
+      "extra": "",
+      "exit": 0,
+      "pipe": "",
+      "diagnostics": "",
+      "closed": true
+    }
+  }
+}
