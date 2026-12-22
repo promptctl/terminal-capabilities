@@ -16,6 +16,23 @@ def crop(pixels, index):
                     for row in range(25))
 
 
+def stimulus(kind, host, lost):
+    def sgr(n):
+        return f'\x1b[{n}m'
+    def link(ch):
+        return '\x1b]8;;'+URI+'\x1b\\'+ch+'\x1b]8;;\x1b\\' if host != 'screen' else ch
+    if kind == 'plain':
+        return LABEL+']END'
+    raw = kind == 'probe'
+    text = 'P['
+    for op,ch,on,off in zip(MARKS, 'BFIVSO', (1,2,3,7,9,53), (22,22,23,27,29,55), strict=True):
+        text += (sgr(on)+ch+sgr(off) if raw or op not in lost else ch)+ch.lower()
+    for outer,inner,a,b,c,d in [(1,2,*'ABCD'),(2,1,*'abcd')]:
+        text += '|'+sgr(outer)+a+sgr(inner)+(b if raw else link(b))+sgr(22)
+        text += (c+sgr(outer) if raw else sgr(outer)+c)+d+sgr(22)
+    return text+('' if raw else ' '+URI)+']END'
+
+
 def read(data, name='E148'):
     raw = name == 'E147'
     require(data['instrument'] == digest(ROOT/'display/flags.mjs') and data['recorder'] == digest(HERE/'nested.py')
@@ -34,6 +51,7 @@ def read(data, name='E148'):
                 flags['text'] == label and len(flags['flags']) == len(label), 'frame')
         expected = [[] for _ in label]
         if kind == 'plain':
+            require(bytes.fromhex(row['emitted']).decode() == stimulus(kind, host, set()), 'plain request')
             require(flags['flags'] == expected and all(not c[1] and not c[5] for c in cells), 'plain')
             baseline = pixels
             continue
@@ -43,6 +61,7 @@ def read(data, name='E148'):
         if kind == 'missing':
             lost.add('strike')
         key = host+'/'+kind+'/'
+        require(bytes.fromhex(row['emitted']).decode() == stimulus(kind, host, lost), 'request')
         for i,mark in enumerate(MARKS):
             if mark not in lost:
                 expected[2+i*2] = [mark]
@@ -68,6 +87,9 @@ def read(data, name='E148'):
                 *[([] if m in lost else ['intensity.reset' if i < 2 else m+'.reset'])
                   for i,m in enumerate(MARKS)], ['intensity.reset'], ['intensity.reset','bold'],
                 ['intensity.reset'], ['intensity.reset','faint']]
+            if kind == 'missing':
+                checks[key+'reason'] = plans[4]['omitted'] == [
+                    {'attribute':'strike','reason':'strike.reset.unavailable'}]
             checks[key+'colour'] = all(cell[4] == -1 for cell in cells)
             checks[key+'plan'] = row['linked'] is linked
     return checks
