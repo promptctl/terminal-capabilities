@@ -35,7 +35,7 @@ export function context(input: WriterFacts, operation: Operation, sample?: strin
   const delivery = tracePath(input, operation, rules)
   if (delivery.writer) blocks.push(reason(delivery.writer))
   // [LAW:domain-language] A declared palette answer ends the query at that layer, independently of writes.
-  const localAnswer = operation === 'palette.query' && delivery.outcome === 'answered'
+  const localAnswer = (operation === 'palette.query' || operation === 'cursor.query') && delivery.outcome === 'answered'
   const pathBlock = !localAnswer && typeof delivery.at === 'number' && delivery.outcome !== 'delivered' && delivery.outcome !== 'unknown'
     ? reason('path.' + delivery.outcome) : undefined
   if (pathBlock) blocks.push(pathBlock)

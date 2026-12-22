@@ -18,5 +18,7 @@ Each row names what a caller can rely on for that operation and path. A dash mea
 | Same widget, Arabic pair | shaping | [M09.5](implementation/D7.4.md) | comparable raster controls | matched then inconclusive | 0.39.0 | face change |
 | Same widget, single-line Hebrew sample | bidi order | [M09.5](implementation/D7.4.md) | horizontal positions | matched then differed | 0.39.0 | face change |
 | Same widget, Arabic and wrapped mixed text | selection and logical copy | [M09.5](implementation/D7.4.md) | separate strings | exact selection and copy event | 0.39.0 | face change |
+| Chrome 159, xterm.js 6, local xterm-256color | motion, position request, line and display erase | [M14.6, E140](implementation/D14.1.md) | writer and route | declared encoder and route eligibility | 0.40.0 editor | — |
+| Same widget | save, visibility and alternate screen | [E59 and E140](implementation/D14.1.md) | initial state and reverse operation | reversible pairs | 0.40.0 editor | interruption and initial visibility |
 
 [Replay the installed comparison](implementation/D7.1.md). A requested grid is independent of cursor position, font coverage and the outer window.

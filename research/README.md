@@ -327,3 +327,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F108 · Shared layout and logical copy through resize](implementation/D7.3.md) · `python3 -IB research/implementation/live_layout_read.py`
 
 [F109 · Font coverage, shaping, display order and logical text](implementation/D7.4.md) · `python3 -IB research/implementation/glyphs_read.py`
+
+[F110 · Detect reversible cursor and screen controls](implementation/D14.1.md) · `python3 -IB research/implementation/redraw_read.py`

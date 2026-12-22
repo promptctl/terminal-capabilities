@@ -4,6 +4,23 @@ We investigate which terminal operations work, along which paths and under which
 
 Start with the [project brief](PROJECT.md), [replay a real investigation](research/README.md) or explore the [research and design](design-docs/README.md).
 
+## Choose reversible screen controls
+
+```js
+import {capture, detectScreen} from 'terminal-capabilities'
+
+const input = capture({output: process.stderr, env: process.env, terminfo})
+const screen = detectScreen(input, {buffer: 'main', cursor: 'visible', saved: 'free'})
+if (screen.alternate.usable) {
+  enterAlternate()
+  try { draw() } finally { returnToMain() }
+} else append()
+```
+
+Supply a [terminal description](#supply-an-installed-description) for the selected writer and only initial facts your host knows. Omit unknown state. `absolute`, `relative.up/down/left/right`, `line` and `display` distinguish movement and erase to the end of a line or display. Check the selected name before encoding a single step or a count. `save`, `hide` and `alternate` expose the request, restore operation, initial state and pair decision. Release only changes you acquired. A screen switch may itself occupy the cursor save slot. Avoid combining it with a parent's save.
+
+Inspection sends no bytes. A usable template is a candidate on the current route. Inspect `evidence` for independent support or objections. `position.query` and `position.reply` describe the request and response entries. Only a [paired dispatcher](#share-a-probe) can decide when to ask. [Installed recovery comparison](research/implementation/D14.1.md).
+
 ## Choose the drawing grid
 
 Pass the actual output stream. The call reads its current size without touching stdin, subscribing to events or sending terminal commands.
