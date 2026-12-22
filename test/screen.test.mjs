@@ -40,3 +40,22 @@ test('selected writer, recovery path, policy and state contradictions override c
   assert.equal(view.hide.reason, 'initial.conflict')
   assert.equal(view.alternate.reason, 'restore.unavailable')
 })
+
+test('an alternate screen can itself overwrite the parent cursor save slot', () => {
+  const onlySwitch = {terminfo: {...terminfo, values: {smcup: 'enter', rmcup: 'exit'}}}
+  assert.equal(detect(onlySwitch, {buffer: 'main'}).alternate.reason, 'save.unknown')
+  assert.equal(detect(onlySwitch).alternate.usable, true)
+  assert.equal(detect(onlySwitch, {...state, saved: 'occupied'}).alternate.reason, 'save.enabled')
+  const scope = {target: 'stdout', recipient: 'parent', generation: 2}
+  const observations = [{operation: 'cursor.save', scope, source: 'host', when: 'before', kind: 'state', value: 'enabled'}]
+  assert.equal(detect({scope, observations}).alternate.reason, 'save.conflict')
+})
+
+test('a local cursor response belongs to the answering layer', () => {
+  const pane = {kind: 'layer', handles: {'cursor.query': 'answered'}}
+  const {query} = detect({path: {hops: [pane], end: 'display'}}).position
+  assert.equal(query.usable, true)
+  assert.equal(query.evidence.delivery.outcome, 'answered')
+  assert.equal(query.evidence.delivery.at, 0)
+  assert.equal(detect({path: {hops: [{kind: 'unknown'}, pane], end: 'display'}}).position.query.usable, false)
+})

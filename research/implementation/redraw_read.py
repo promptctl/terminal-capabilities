@@ -7,6 +7,21 @@ from interaction_read import screens
 
 
 def read(record, name='E140'):
+    if name == 'E142':
+        cases = inspect(record, name, 'D14.1.md', 'slot', '0.40.0', 'Q14.1', 'M14.6b')
+        require(set(cases) == {'control','forced','occupied','unknown','free'} and
+                cases['control']['parent']['cursor'] == [1, 0], 'slot control')
+        checks = {}
+        for variant, row in cases.items():
+            require(row['disposed'] and row['initial']['lines'][:2] == ['HISTORY','MAIN'] and
+                    row['initial']['cursor'] == [3, 2], 'parent')
+            switch = variant in ('free', 'forced')
+            checks[variant+'/screen'] = row['frame']['screen'] == ('alternate' if switch else 'normal')
+            checks[variant+'/history'] = row['final']['lines'] == row['initial']['lines']
+            checks[variant+'/restore'] = row['parent']['cursor'] == ([3, 2] if switch else [1, 0])
+            checks[variant+'/reply'] = row['parent']['reply'] == ('\x1b[3;4R' if switch else '\x1b[1;2R')
+            checks[variant+'/reason'] = row['reason'] == {'free':'pair.available','unknown':'save.unknown'}.get(variant,'save.enabled')
+        return checks
     cases = inspect(record, name, 'D14.1.md', 'redraw', '0.40.0', 'Q14.1', 'M14.6')
     values = record['descriptions']['xterm-256color']
     require(all(isinstance(values[k], str) and values[k] for k in
@@ -43,12 +58,13 @@ def read(record, name='E140'):
         checks[prefix+'save'] = trial['saved']['cursor'] == [8, 3] and trial['saved']['dom'][3] == '      BC'
         checks[prefix+'line'] = trial['line']['dom'] == ['X', '  A', '', '', '', '']
         marker = trial['marker']
-        checks[prefix+'display'] = marker['dom'] == ['X', 'ALT', '', '', '', '']
-        checks[prefix+'visibility'] = marker['hidden'] is (variant != 'noShow') and marker['painted'] is (variant == 'noShow')
+        checks[prefix+'display'] = marker['screen'] == 'alternate' and marker['dom'] == ['X', 'ALT', '', '', '', '']
+        checks[prefix+'visibility'] = all(trial[key]['hidden'] is (variant != 'noShow') and
+            trial[key]['painted'] is (variant == 'noShow') for key in ['enter','move','saved','line','marker'])
         checks[prefix+'ownership'] = (values['cnorm'] in after['bytes']) == (not hidden and variant != 'noShow')
         checks[prefix+'interruption'] = trial.get('interrupted', False) is (variant in ('cancel', 'hiddenCancel'))
     return checks
 
 
 if __name__ == '__main__':
-    replay(read, ['E140'])
+    replay(read, ['E140','E141','E142'])

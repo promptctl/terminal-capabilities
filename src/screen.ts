@@ -53,8 +53,11 @@ export function detectScreen(input: Capture, state: ScreenState = {}) {
     saved === 'free' ? false : saved === 'occupied' ? true : undefined)
   const hide = reversible(input, 'cursor.hide', 'civis', 'cursor.show', 'cnorm',
     cursor === 'visible' ? false : cursor === 'hidden' ? true : undefined)
-  const alternate = reversible(input, 'screen.alternate', 'smcup', 'screen.main', 'rmcup',
+  const transition = reversible(input, 'screen.alternate', 'smcup', 'screen.main', 'rmcup',
     buffer === 'main' ? false : buffer === 'alternate' ? true : undefined)
+  // [LAW:no-ambient-temporal-coupling] 1049 overwrites a parent's saved position even without a separate save.
+  const alternate = transition.usable && save.initial !== 'disabled'
+    ? Object.freeze({...transition, usable: false, reason: 'save.' + save.initial}) : transition
   // [LAW:effects-at-boundaries] The dispatcher alone can bind input and commit a request.
   const query = control(input, 'cursor.query', ['u7'])
   const position = Object.freeze({query, reply: declaration(input, 'u6'), requires: 'dispatcher' as const})
