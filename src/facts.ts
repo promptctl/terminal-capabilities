@@ -1,4 +1,4 @@
-import {shapes, type RoutedStyle} from './operations.js'
+import {selective, shapes, type RoutedStyle} from './operations.js'
 import type {Product} from './versions.js'
 
 // [LAW:types-are-the-program] Each rule describes one property with its own provenance.
@@ -16,6 +16,7 @@ export type Conditions = Readonly<{
 // [LAW:domain-language] Evidence names are provenance. Effects describe what happened to the operation.
 export const lineEffects = {
   'hidden-retains-colour': ['underline.reset', true],
+  'italic-to-inverse': ['italic', false],
   'stored-white': ['underline.colour.reset', false],
   'line-rgb-rewritten': ['underline.colour', false],
   'foreground-and-line-reset': ['underline.colour', false],
@@ -47,7 +48,7 @@ export function nativeProfile(version: string | undefined) {
 }
 
 // [LAW:one-source-of-truth] Registration and client lookup use the same comparison identity.
-export const methods = {shape: 'M03.3', tint: 'M03.4', span: 'M03.5'} as const
+export const methods = {shape: 'M03.3', tint: 'M03.4', span: 'M03.5', nested: 'M03.6'} as const
 
 // [LAW:verifiable-goals] test/catalogue.test.mjs checks these points against E09 and the installed records.
 export function published(): Rule[] {
@@ -82,6 +83,18 @@ export function published(): Rule[] {
   add('screen', '4.00.03', 'colour.basic', true, span, screen)
   // Palette index 226 emerged as 11. Basic yellow survived.
   add('screen', '4.00.03', 'colour.indexed', false, span, screen)
+  const nested = {question: 'Q03.1', method: methods.nested, finding: 'F112', evidence: 'E147'}
+  // [LAW:verifiable-goals] E147. A dropped onset leaves no evidence about the selective reset.
+  for (const op of selective()) {
+    add('xterm.js', '6.0.0', op, true, nested)
+    if (op !== 'overline.reset') {
+      add('tmux', '3.8a', op, op !== 'overline', nested, {binary: profileBinary, profile: nested.method})
+    }
+    if (op === 'italic') effect('screen', '4.00.03', 'italic-to-inverse', nested, screen)
+    else if (op !== 'italic.reset' && op !== 'strike.reset' && op !== 'overline.reset') {
+      add('screen', '4.00.03', op, op !== 'strike' && op !== 'overline', nested, screen)
+    }
+  }
   const tags = source('E09', 'M07.1')
   const cells = source('E28b', 'M07.3')
   const wrapped = source('E28', 'M07.2')

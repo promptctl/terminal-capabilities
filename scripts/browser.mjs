@@ -29,11 +29,13 @@ async function load(guarded) {
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
       keyEventStrategy, planMouse, planDiagnostic, selectWriter, selectInput,
-      detectRegion, detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
+      planAttributes, detectRegion, detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
     const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}})
     if (detectGeometry(surface.output).columns !== 80) throw Error('Expected the current widget grid')
     if (detectScreen(capture({output: surface.output})).alternate.usable) throw Error('Unknown state')
+    const nested = planAttributes(snapshot({output: surface.output, build: {product: 'xterm.js', version: '6.0.0'}}), ['faint'], ['bold'])
+    if (nested.close.join() !== 'intensity.reset,bold') throw Error('Intensity restoration')
     const panelLayout = watchLayout(() => detectGeometry(surface.output))
     if (panelLayout.current.geometry.columns !== 80) throw Error('Wrong live grid')
     const hostGrid = panelLayout.current.geometry

@@ -1,4 +1,4 @@
-import {isShape, type RoutedStyle} from './operations.js'
+import {isSelective, isShape, type RoutedStyle} from './operations.js'
 import {catalogue, references} from './catalogue.js'
 import {methods, nativeProfile, profileBinary} from './facts.js'
 import {parseVersion} from './versions.js'
@@ -81,7 +81,7 @@ export function measuredLine(client: TmuxClient | {kind: 'tmux'; profile: 'E04';
     ? {version: client.version, binary: profileBinary, visible: true, term: 'xterm-256color',
       features: client.usstyle ? ['usstyle'] : []} : client)
   if (missing || !features) return lineResult(undefined, missing ?? 'features.missing')
-  const profile = isShape(operation) ? methods.shape : operation.startsWith('underline.') ? methods.tint : methods.span
+  const profile = isSelective(operation) ? methods.nested : isShape(operation) ? methods.shape : operation.startsWith('underline.') ? methods.tint : methods.span
   return lineResult(rules.lookup({...subject, profile, featureActive: features.includes('usstyle')}, operation))
 }
 
