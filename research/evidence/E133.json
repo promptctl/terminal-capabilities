@@ -1,0 +1,199 @@
+{
+  "utc": "2026-12-22T19:04:20.787280+00:00",
+  "question": "Q09.1",
+  "method": "M09.3b",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.37.0",
+  "sha256": "8389ecddec78236543b3eef95f9f996c85aa46c109d4d788b569731fbd56ad3a",
+  "node": "v26.15.0",
+  "controls": {
+    "evidence/E130b.json": "43be128b8490ed62a7913c740cd8c9d2881cdf03f4e65e850954dff43fcef394"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a"
+  },
+  "recorder": "411d936e5395f1e49cac89c37bf41686d29cb63407109bfd2050974e8075a1a0",
+  "caller": "ae163f4601df32b4e90d35f47ea4a0e5284d5375b55ee43a129f33c777515f1b",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 81562250,
+  "cases": {
+    "direct": {
+      "samples": [
+        {
+          "text": "x",
+          "cells": 1
+        },
+        {
+          "text": "\u4e2d",
+          "cells": 2
+        },
+        {
+          "text": "e\u0301",
+          "cells": 1
+        }
+      ],
+      "providers": [
+        {
+          "name": "clusters",
+          "version": "18.0"
+        }
+      ],
+      "predictions": [
+        {
+          "text": "a\u0308",
+          "column": 1,
+          "cells": 1,
+          "action": "fit"
+        },
+        {
+          "text": "a\u0308",
+          "column": 80,
+          "cells": 1,
+          "action": "edge"
+        },
+        {
+          "text": "\u00b7",
+          "column": 1,
+          "cells": 1,
+          "action": "fit"
+        },
+        {
+          "text": "\u00b7",
+          "column": 80,
+          "cells": 1,
+          "action": "edge"
+        },
+        {
+          "text": "\ud83c\uddeb\ud83c\uddf7",
+          "column": 1,
+          "cells": 2,
+          "action": "fit"
+        },
+        {
+          "text": "\ud83c\uddeb\ud83c\uddf7",
+          "column": 80,
+          "cells": 2,
+          "action": "reflow"
+        },
+        {
+          "text": "\ud83d\udc69\u200d\ud83d\udd2c",
+          "column": 1,
+          "cells": 2,
+          "action": "fit"
+        },
+        {
+          "text": "\ud83d\udc69\u200d\ud83d\udd2c",
+          "column": 80,
+          "cells": 2,
+          "action": "reflow"
+        },
+        {
+          "text": "A\u4e2da\u0308",
+          "column": 1,
+          "cells": 4,
+          "action": "fit"
+        },
+        {
+          "text": "A\u4e2da\u0308",
+          "column": 80,
+          "cells": 4,
+          "action": "reflow"
+        }
+      ],
+      "valid": true,
+      "font": false,
+      "narrower": false,
+      "revision": false
+    },
+    "tmux": {
+      "samples": [
+        {
+          "text": "x",
+          "cells": 1
+        },
+        {
+          "text": "\u4e2d",
+          "cells": 2
+        },
+        {
+          "text": "e\u0301",
+          "cells": 1
+        }
+      ],
+      "providers": [
+        {
+          "name": "clusters",
+          "version": "18.0"
+        }
+      ],
+      "predictions": [
+        {
+          "text": "a\u0308",
+          "column": 1,
+          "cells": 1,
+          "action": "fit"
+        },
+        {
+          "text": "a\u0308",
+          "column": 80,
+          "cells": 1,
+          "action": "edge"
+        },
+        {
+          "text": "\u00b7",
+          "column": 1,
+          "cells": 1,
+          "action": "fit"
+        },
+        {
+          "text": "\u00b7",
+          "column": 80,
+          "cells": 1,
+          "action": "edge"
+        },
+        {
+          "text": "\ud83c\uddeb\ud83c\uddf7",
+          "column": 1,
+          "cells": 2,
+          "action": "fit"
+        },
+        {
+          "text": "\ud83c\uddeb\ud83c\uddf7",
+          "column": 80,
+          "cells": 2,
+          "action": "reflow"
+        },
+        {
+          "text": "\ud83d\udc69\u200d\ud83d\udd2c",
+          "column": 1,
+          "cells": 2,
+          "action": "fit"
+        },
+        {
+          "text": "\ud83d\udc69\u200d\ud83d\udd2c",
+          "column": 80,
+          "cells": 2,
+          "action": "reflow"
+        },
+        {
+          "text": "A\u4e2da\u0308",
+          "column": 1,
+          "cells": 4,
+          "action": "fit"
+        },
+        {
+          "text": "A\u4e2da\u0308",
+          "column": 80,
+          "cells": 4,
+          "action": "reflow"
+        }
+      ],
+      "valid": true,
+      "font": false,
+      "narrower": false,
+      "revision": false
+    }
+  }
+}

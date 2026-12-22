@@ -674,3 +674,7 @@ Use an installed Node 26.15.0 caller with ordinary geometry and only the three c
 ## Q09.1 · M09.3b
 
 Exclude E130 as a pair. The direct child received no calibration responses in their windows and multiple reports arrived during the first held-out case. This cannot identify their original requests. Before acquiring either terminal, wait 1.5 seconds after the private child starts and record the actual interval. Keep the M09.3 inputs, timing per read, rejection criteria and cleanup unchanged. A successful run after this change cannot establish a universal startup delay.
+
+## Q09.1 · M09.3c
+
+M09.3b sampled geometry only at entry. An unchanged final origin could survive a resize. Retain E130b as calibration input, but require a separately controlled display comparison for the edge claim. Repeat M09.3b with an observer installed before settling. Record both endpoint sizes and every SIGWINCH during the child lifetime. Reject any resize signal or either endpoint differing from 80 × 24. Compare the installed predictions trained on E130b with the independent pair, requiring the calibration advances to agree. Report the actual final coordinates as well as their difference between paths.

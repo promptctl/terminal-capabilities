@@ -3,19 +3,23 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from session_records import HERE, ROOT, digest, inputs, load, require, report
+from session_records import same_json, HERE, ROOT, digest, inputs, load, require, report
 from advance_read import position, children
 
 
 def observed(record):
-    settled = record['method'] == 'M09.3b'
-    source = 'margin_settled.py' if settled else 'margin.py'
-    require(record['method'] in ('M09.3', 'M09.3b') and record['question'] == 'Q09.1'
+    fixed = record['method'] == 'M09.3c'
+    settled = fixed or record['method'] == 'M09.3b'
+    source = 'margin_fixed.py' if fixed else 'margin_settled.py' if settled else 'margin.py'
+    require(record['method'] in ('M09.3', 'M09.3b', 'M09.3c') and record['question'] == 'Q09.1'
             and record['recorder_sha256'] == digest(HERE/source)
             and record['harness_sha256'] == digest(ROOT/'foundations/surface.py')
             and record['build'].startswith('kitty 0.51.1 ') and record['tmux'] == 'tmux 3.8a', 'provenance')
     rows = {}
     for path, row in children(record):
+        if fixed:
+            require(row['settled'] == digest(HERE/'margin_settled.py') and row['resize'] == []
+                    and row['final_size'] == [80, 24], 'changed grid')
         if settled:
             require(row['stimulus'] == digest(HERE/'margin.py') and row['settle_ns'] >= 1_500_000_000, 'settling')
         for key in ['start', 'end']:
@@ -46,11 +50,14 @@ def read(record):
     raw, = inputs(record, 'Q09.1', 'M09.3b', 'calibration', ['evidence/E130b.json'],
                   '0.37.0', 'D7.2.md', dispatcher=False)
     checks = {}
-    for path, (samples, cases) in observed(raw).items():
+    original = observed(raw)
+    controlled = observed(load('E132'))
+    for path, (samples, cases) in controlled.items():
+        require(same_json(samples, original[path][0]), 'calibration changed')
         result = record['cases'][path]
-        require(result['samples'] == samples, 'calibration supplied to consumer')
-        checks[path+'/scope'] = result['valid'] and not any(result[k] for k in ('font','revision','narrower'))
-        checks[path+'/model'] = [p['name'] for p in result['providers']] == ['clusters']
+        require(same_json(result['samples'], samples), 'calibration supplied to consumer')
+        checks[path+'/scope'] = result['valid'] is True and all(result[k] is False for k in ('font','revision','narrower'))
+        checks[path+'/model'] = result['providers'] == [dict(name='clusters', version='18.0')]
         for ((text, column), (joined, cursor, split)), prediction in zip(cases.items(), result['predictions'], strict=True):
             key = f'{path}/{text}/{column}'
             require((prediction['text'], prediction['column']) == (text, column), 'prediction scope')
@@ -59,9 +66,11 @@ def read(record):
             if column == 1:
                 checks[key+'/advance'] = cursor[1]-1 == advance
             action = 'fit' if column == 1 else 'edge' if advance == 1 else 'reflow'
-            checks[key+'/model'] = prediction.get('cells') == advance and prediction['action'] == action
+            checks[key+'/model'] = same_json(prediction.get('cells'), advance) and prediction['action'] == action
+    checks['flag/direct'] = controlled['direct'][1]['🇫🇷', 80][0] == [6, 6]
+    checks['flag/tmux'] = controlled['tmux'][1]['🇫🇷', 80][0] == [6, 2]
     return checks
 
 
 if __name__ == '__main__':
-    report(read(load('E131')))
+    report({(name, k): ok for name in ('E131', 'E133') for k, ok in read(load(name)).items()})

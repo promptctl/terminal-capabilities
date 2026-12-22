@@ -132,3 +132,19 @@ test('No model, disagreement and unavailable measurements have distinct conserva
   assert.equal(prediction(sample, {...context, providers: [provider]}).reason, 'unmeasured')
   assert.throws(() => prediction([{text: 'a', cells: -1}]), TypeError)
 })
+
+test('A missing calibration observation cannot establish incompatibility', () => {
+  const ascii = {...points, measure: text => /^[ -~]+$/.test(text) ? text.length : undefined}
+  const strategy = calibrateWidth(grid, {...context, providers: [ascii]}, sample)
+  assert.deepEqual(strategy.measure('abc'), {action: 'plain', reason: 'insufficient'})
+})
+
+test('A changed provider receiver cannot supply a prediction under its previous version', () => {
+  const provider = {...points, measure(t) { return this.version === '1' ? columns.measure(t) : t.length }}
+  const original = {...context, providers: [{...provider}]}
+  const width = calibrateWidth(grid, {...context, providers: [provider]}, sample)
+  assert.equal(width.measure('aa中', 6).action, 'reflow')
+  provider.version = '2'
+  assert.equal(width.appliesTo(grid, original), false)
+  assert.deepEqual(width.measure('aa中', 6), {action: 'plain', reason: 'stale'})
+})
