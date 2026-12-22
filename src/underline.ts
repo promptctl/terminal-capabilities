@@ -2,31 +2,38 @@ import {references, type catalogue} from './catalogue.js'
 import {decodeHex, type Reply} from './replies.js'
 import {context, display, type textDecision} from './decision.js'
 import {reason, type Capture, type Reasons} from './evidence.js'
-import {canSimplify, carriesText, isLine, isShape, type Attribute, type LineOperation} from './operations.js'
+import {canSimplify, carriesText, isLine, isSelective, isShape, type Attribute, type LineOperation, type Emphasis, type SelectiveReset} from './operations.js'
 
 type Rules = ReturnType<typeof catalogue>
 export type NamedLookup = (name: string) => Extract<Reply, {kind: 'capability'}> | undefined
 
 // [LAW:parse-dont-validate] Match the actual SGR templates. No expansion or execution of provider strings.
-function encoding(name: string, value: unknown) {
+const templates: Partial<Record<Emphasis | SelectiveReset, readonly [string, string]>> = {
+  bold: ['bold', '1'], faint: ['dim', '2'], italic: ['sitm', '3'], 'italic.reset': ['ritm', '23'],
+  inverse: ['rev', '7'], strike: ['smxx', '9'], 'strike.reset': ['rmxx', '29']
+}
+
+function encoding(name: string, value: unknown, sgr?: string) {
   if (typeof value !== 'string') return false
   const control = value.replace(/^\\[Ee]/, '\x1b')
+  if (sgr) return control === '\x1b[' + sgr + 'm'
   return control === (name === 'smul' ? '\x1b[4m' : '\x1b[4:%p1%dm')
 }
 
-function infer(input: Capture, operation: LineOperation, rules: Rules, named?: NamedLookup) {
-  const names = !isShape(operation) ? [] : operation === 'underline.single' ? ['smul', 'Smulx'] : ['Smulx']
+function infer(input: Capture, operation: LineOperation | Emphasis | SelectiveReset, rules: Rules, named?: NamedLookup) {
+  const template = isSelective(operation) && templates[operation]
+  const names = template ? [template[0]] : !isShape(operation) ? [] : operation === 'underline.single' ? ['smul', 'Smulx'] : ['Smulx']
   const entry = input.terminfo
   // [LAW:domain-language] TERM binds the local database. A remote answer is bound by the session.
   const local = entry && input.env.TERM === entry.term ? names.find(name => {
     const item = entry.lookup(name, 'string').result
-    return item.status === 'value' && encoding(name, item.value)
+    return item.status === 'value' && encoding(name, item.value, template ? template[1] : undefined)
   }) : undefined
   const remote = names.find(name => {
     const answer = named?.(name)
     if (answer?.status !== 'value') return false
     const bytes = decodeHex(answer.valueHex)
-    return encoding(name, bytes)
+    return encoding(name, bytes, template ? template[1] : undefined)
   })
   const point = input.build && rules.lookup(input.build, operation)
   const measured = point?.inferred ?? 'unknown'
@@ -41,7 +48,7 @@ function infer(input: Capture, operation: LineOperation, rules: Rules, named?: N
 function assessment(input: Capture, operation: Attribute, rules: Rules, named?: NamedLookup) {
   const result = context(input, operation, undefined, rules)
   const {facts, checkEnabled, delivery, blocks} = result
-  const inference = isLine(operation) ? infer(input, operation, rules, named) : undefined
+  const inference = isLine(operation) || isSelective(operation) ? infer(input, operation, rules, named) : undefined
   // [LAW:single-enforcer] A scoped measurement or conflict outranks a general encoder hint.
   const support = facts.support === 'unknown' && inference ? inference.support : facts.support
   if (!display(input)) blocks.push(reason('sink.redirected'))

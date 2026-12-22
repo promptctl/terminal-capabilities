@@ -45,6 +45,7 @@ try {
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
+    ['--nested', ['nested.mjs', 'nested.py']],
     ['--confined', ['confined.mjs', 'confined.py', 'd14/widget.mjs', 'regions.mjs', 'region_pane.py', '../clients.py']],
     ['--regions', ['regions.mjs', 'regions.py', 'd14/widget.mjs', 'region_pane.py', '../clients.py']],
     ['--slot', ['slot.mjs', 'slot.py', 'd14/widget.mjs']],

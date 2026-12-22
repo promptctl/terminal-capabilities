@@ -13,12 +13,24 @@ export type LineOperation = Shape | typeof lineControls[number]
 export function isLine(op: string): op is LineOperation {
   return isShape(op) || lineControls.some(control => control === op)
 }
-export type RoutedStyle = LineOperation | 'colour.basic' | 'colour.indexed'
+// [LAW:one-source-of-truth] SGR 22 clears both intensities on every measured path.
+export const resetOf = {bold: 'intensity.reset', faint: 'intensity.reset', italic: 'italic.reset',
+  inverse: 'inverse.reset', strike: 'strike.reset', overline: 'overline.reset'} as const
+export type Emphasis = keyof typeof resetOf
+export type SelectiveReset = typeof resetOf[Emphasis]
+export function selective() {
+  return [...Object.keys(resetOf) as Emphasis[], ...new Set(Object.values(resetOf))]
+}
+export function isSelective(op: string): op is Emphasis | SelectiveReset {
+  return Object.hasOwn(resetOf, op) || Object.values(resetOf).some(key => key === op)
+}
+
+export type RoutedStyle = LineOperation | Emphasis | SelectiveReset | 'colour.basic' | 'colour.indexed'
 export function routedStyle(operation: string): operation is RoutedStyle {
-  return isLine(operation) || operation === 'colour.basic' || operation === 'colour.indexed'
+  return isLine(operation) || isSelective(operation) || operation === 'colour.basic' || operation === 'colour.indexed'
 }
 export function attributes() {
-  return ['bold', 'faint', 'italic', 'inverse', 'strike', 'overline',
+  return [...selective(),
     ...shapes, 'underline.dotted', 'underline.dashed',
     ...lineControls] as const
 }

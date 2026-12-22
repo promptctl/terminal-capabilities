@@ -21,5 +21,6 @@ Each row names what a caller can rely on for that operation and path. A dash mea
 | Chrome 159, xterm.js 6, local xterm-256color | motion, position request, line and display erase | [M14.6, E140](implementation/D14.1.md) | writer and route | declared encoder and route eligibility | 0.40.0 editor | — |
 | Same widget | save, visibility and alternate screen | [E59 and E140](implementation/D14.1.md) | initial state and reverse operation | reversible pairs | 0.40.0 editor | interruption and initial visibility |
 | macOS tmux 3.8a pane and mounted xterm.js 6 | margins, relative origin, scroll, automatic and pending wrap | [E143–145](implementation/D14.1a.md) | caller state and route | eligible region and direction | 0.41.0 editor | inherited region, interruption and shell handoff |
+| xterm.js 6 direct, tmux 3.8a, Screen 4.00.03 | six attributes and selective resets | [E54, E147–148](implementation/D14.1b.md) | exact templates, build and path | scoped marks and reset effects | 0.42.0 nested renderer | destination and missing reset |
 
 [Replay the installed comparison](implementation/D7.1.md). A requested grid is independent of cursor position, font coverage and the outer window.

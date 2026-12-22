@@ -18,7 +18,7 @@ def load(name):
     return json.loads((ROOT/'evidence'/f'{name}.json').read_bytes())
 
 
-def observations(data, hosts, text, *, original=False):
+def observations(data, hosts, text, *, original=False, chrome='159.0.8154.108'):
     files = ('implementation/stripe.py', 'display/capture.py', 'display/stripe.mjs', 'display/package-lock.json')
     tools = {p: digest(ROOT/p) for p in files}
     if original:
@@ -29,7 +29,7 @@ def observations(data, hosts, text, *, original=False):
             data['binaries'] == dict(tmux=BINARY, screen='62f72353da838904561822411b16470aaceb48e8b097bc98d07b534705e4e5a5'),
             'build')
     browser = data['observer']
-    require(browser['engine'] == '6.0.0' and browser['chrome'] == '159.0.8154.108' and
+    require(browser['engine'] == '6.0.0' and browser['chrome'] == chrome and
             browser['node'] == 'v26.15.0' and browser['playwright'] == '1.66.0' and browser['closed'] is True and
             browser['pages'] == ['about:blank'] and browser['errors'] == [] and same_json(data['observer_exit'], 0)
             and 'failure' not in data and data['elapsed_ns'] > 0, 'observer')

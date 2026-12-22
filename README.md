@@ -4,6 +4,23 @@ We investigate which terminal operations work, along which paths and under which
 
 Start with the [project brief](PROJECT.md), [replay a real investigation](research/README.md) or explore the [research and design](design-docs/README.md).
 
+## Nest text styles
+
+```js
+import {snapshot, planAttributes} from 'terminal-capabilities'
+
+const view = snapshot({output, env, build, path, terminfo})
+const inner = planAttributes(view, ['faint', 'italic'], ['bold'])
+if (inner.kind === 'write') {
+  writeControls(inner.open)
+  try { writeLabel() } finally { writeControls(inner.close) }
+}
+```
+
+Pass the requested marks and the enclosing marks (`[]` for none). Omit the last argument if the surrounding attributes are unknown. The plan then omits changes. If the result says `reroute`, select a different writer. Inspect `omitted` for unavailable changes. Your encoder can map bold, faint, italic, inverse, strike and overline to SGR 1, 2, 3, 7, 9 and 53. The corresponding resets are `intensity.reset` (22 for both intensities), `italic.reset` (23), `inverse.reset` (27), `strike.reset` (29) and `overline.reset` (55). Apply the returned order. Ending faint over bold may require reapplying bold after 22.
+
+Each operation checks its own route. Supply the measured build (for example `{product: 'xterm.js', version: '6.0.0'}`) or matching TERM and exact terminal description. The [nested span study](research/implementation/D14.1b.md) shows how the same mark changes through a pane. Rebuild the snapshot on handoff. Use `planSpan(view)` for link extent and independent line decisions. Reserve full style resets for a row you own.
+
 ## Choose reversible screen controls
 
 ```js

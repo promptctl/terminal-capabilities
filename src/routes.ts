@@ -53,7 +53,7 @@ export type RouteStep = Readonly<{at: number; kind: Handling | 'transformed'
   line?: ReturnType<typeof measuredLine>
   needs?: 'payload-size' | 'composition'
   source: 'less' | 'cube' | 'tmux' | 'declaration' | 'override' | 'F02' | 'F03' | 'screen' | 'endpoint' | 'unknown'
-  effect?: 'line-rgb-rewritten' | 'foreground-and-line-reset' | 'rgb-to-indexed' | 'single-underline' | 'single-underline-and-inverse' | 'rewritten-id'}>
+  effect?: 'italic-to-inverse' | 'line-rgb-rewritten' | 'foreground-and-line-reset' | 'rgb-to-indexed' | 'single-underline' | 'single-underline-and-inverse' | 'rewritten-id'}>
 
 export function copyPath(path: Path, operations: readonly Operation[]): Path {
   const {hops, end} = path

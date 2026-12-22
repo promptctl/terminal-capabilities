@@ -1,4 +1,5 @@
 import {assessActivation, type ActivationEvidence} from './activation.js'
+import {resetOf, type Emphasis, type SelectiveReset} from './operations.js'
 import type {Snapshot} from './snapshot.js'
 
 // [LAW:effects-at-boundaries] Only the owner can decide whether resetting surrounding SGR is permissible.
@@ -36,3 +37,38 @@ function spanLink(view: Snapshot, activation?: ReturnType<typeof assessActivatio
   const confirmed = activation?.status === 'exact' && activation.encoding === 'osc8' && view.explain('hyperlink').delivery.outcome === 'delivered'
   return Object.freeze({...action, text: confirmed ? 'linked-label' : 'include-url'} as const)
 }
+
+// [LAW:effects-at-boundaries] The caller supplies the enclosing attributes. No SGR 0 or ownership of a link.
+export function planAttributes(view: Snapshot, requested: readonly Emphasis[], active?: readonly Emphasis[]) {
+  const text = view.check('text').action
+  if (text.kind === 'reroute') return text
+  const open: Emphasis[] = []
+  const close = new Set<SelectiveReset>()
+  const restore = new Set<Emphasis>()
+  const outer = new Set(active)
+  const omitted: Readonly<{attribute: Emphasis; reason: string}>[] = []
+  for (const attribute of new Set(requested)) {
+    if (!Object.hasOwn(resetOf, attribute)) throw new TypeError('Expected a text attribute')
+    if (outer.has(attribute)) continue
+    const reset = resetOf[attribute]
+    const mark = view.check(attribute)
+    const stop = view.check(reset)
+    // [LAW:domain-language] E147. Intensity reset also clears an enclosing intensity.
+    const resume = [...outer].find(item => resetOf[item] === reset)
+    const reason = !active ? 'outer.unknown'
+      : mark.action.kind !== 'use' ? mark.reasons[0].rule
+      : stop.action.kind !== 'use' ? reset + '.unavailable'
+      : resume && view.check(resume).action.kind !== 'use' ? 'outer.unrestorable' : undefined
+    if (reason) omitted.push(Object.freeze({attribute, reason}))
+    else {
+      open.push(attribute)
+      close.add(reset)
+      if (resume) restore.add(resume)
+    }
+  }
+  return Object.freeze({kind: 'write', open: Object.freeze(open),
+    close: Object.freeze([...[...close].reverse(), ...restore]),
+    omitted: Object.freeze(omitted)} as const)
+}
+
+export type AttributePlan = ReturnType<typeof planAttributes>

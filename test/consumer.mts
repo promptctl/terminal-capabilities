@@ -288,7 +288,9 @@ if (shape.check('underline.colour').action.kind !== 'use' ||
     shape.check('underline.reset').inference?.reset !== 'hidden-retains-colour' ||
     shape.check('underline.colour.reset').inference?.reset !== 'stored-white') throw Error('Line reset')
 
-import {planSpan} from 'terminal-capabilities'
+import {planAttributes, planSpan, type AttributePlan} from 'terminal-capabilities'
+const nested: AttributePlan = planAttributes(shape, ['faint', 'italic'], ['bold'])
+if (nested.kind !== 'write' || nested.close.join() !== 'italic.reset,intensity.reset,bold') throw Error('Nested attributes')
 const labelled = planSpan(shape, {ownsStyle: true})
 if (labelled.kind !== 'write' || labelled.link.kind !== 'use' || labelled.link.text !== 'include-url' ||
     labelled.link.linkedUnderline !== 'dashed' || !labelled.tint || labelled.reset !== 'style.reset') {
