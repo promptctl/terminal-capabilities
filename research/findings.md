@@ -558,3 +558,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F107
 
 [D7.2](implementation/D7.2.md) · After excluding the mixed replies in E130, the models calibrated on E130b matched ten held-out interior advances in the size-controlled E132 comparison (installed E131 and E133). Interposing a cursor report left the final coordinate unchanged in these comparisons. At the edge the cursor after 🇫🇷 and Y differed between the direct and pane paths.
+
+## F108
+
+[D7.3](implementation/D7.3.md) · Both installed paths accepted the new grid once and refused the older pending measurement. The widget preserved selection and logical copy even when deliberately replaying a row that overflowed. Check clipping separately.

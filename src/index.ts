@@ -74,3 +74,4 @@ export type {ActivationEvidence, DisplayedLink, LinkGesture} from './activation.
 export {readDefaults} from './defaults.js'
 export {readTheme} from './theme.js'
 export type {ThemeSurface} from './theme.js'
+export {watchLayout, type Layout, type LayoutProfile, type LiveLayout} from './layout.js'

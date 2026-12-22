@@ -364,3 +364,12 @@ const calibrated = calibrateWidth(layout, {id: 'table', font: 'initial',
   [{text: 'x', cells: 1}])
 const prediction = calibrated.measure('first row')
 if (prediction.action !== 'fit' || prediction.cells !== 9) throw Error('Expected a measured label')
+
+import {watchLayout, type Layout} from 'terminal-capabilities'
+const live = watchLayout(() => layout)
+const initialView: Layout = live.current
+if (initialView.geometry.columns !== 64) throw Error('Missing initial layout')
+const unsubscribe = live.subscribe(view => { if (view.width) throw Error('Unexpected calibration') })
+live.refresh()
+unsubscribe()
+live.close()

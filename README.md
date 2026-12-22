@@ -37,6 +37,34 @@ else drawPlain()
 
 Each sample looks like `{text: '中', cells: 2}`. Supply the actual observations on this path. Inspect `widths.compatible` to see which models matched. A prediction is conditional on those models. `plain` gives a reason when no reliable prediction is available. With a one-based starting column, `measure(text, column)` distinguishes room left for another cell (`fit`), the last cell (`edge`) and overflow (`reflow`). An advance cannot predict the next cursor after wrapping. The call never prints a marker. Recalibrate when `widths.appliesTo(grid, context)` becomes false, including after changing the font or attachment identity.
 
+## Follow a changing layout
+
+Use one watch per output. Read the first view immediately and share later views with cells, status bars or other components. The caller owns the drawing code.
+
+```js
+import {watchLayout} from 'terminal-capabilities'
+
+const layout = watchLayout(process.stdout, grid => ({
+  context: currentWidthContext(),
+  samples: cachedSamplesFor(grid)
+}))
+draw(layout.current)
+const stopTable = layout.subscribe(draw)
+const stopBar = layout.subscribe(drawStatus)
+
+const startingView = layout.current
+const measured = await measureInMyEditor(startingView.geometry)
+layout.calibrate(startingView, measured) // false if a newer view won
+
+stopTable()
+stopBar()
+layout.close()
+```
+
+For a framework, pass a reader such as `() => detectGeometry({kind: 'browser', columns: term.cols, rows: term.rows})` and call `layout.refresh()` from your own resize handler. Also refresh after a client, font or provider change, updating the context identity or revision first. The profile callback runs synchronously at start and on refresh. Supply samples only for the current grid and context. Omit samples to keep a still applicable calibration. When `view.width` is absent use a plain layout until new measurements arrive. Supply a current `text` capture for `view.planText` when using [exact text observations](#capture-evidence).
+
+No query or input reader is installed. A Node stream lends one resize listener until close. Subscriptions receive future views only. Subscriber exceptions are collected and thrown after delivery. Closing retires outstanding work and leaves your stream open. [See the table and copy comparison](research/implementation/D7.3.md).
+
 ## Read the terminal's default colours
 
 For a Node CLI, call once at startup before installing a prompt or another stdin reader.

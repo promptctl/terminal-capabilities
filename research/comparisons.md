@@ -678,3 +678,15 @@ Exclude E130 as a pair. The direct child received no calibration responses in th
 ## Q09.1 · M09.3c
 
 M09.3b sampled geometry only at entry. An unchanged final origin could survive a resize. Retain E130b as calibration input, but require a separately controlled display comparison for the edge claim. Repeat M09.3b with an observer installed before settling. Record both endpoint sizes and every SIGWINCH during the child lifetime. Reject any resize signal or either endpoint differing from 80 × 24. Compare the installed predictions trained on E130b with the independent pair, requiring the calibration advances to agree. Report the actual final coordinates as well as their difference between paths.
+
+## Q09.2 · M09.4
+
+D7.3, also Q16.1. A table and a status line share a grid. Predict that both the initial row and the narrower redraw can preserve a new mixed-direction label and put a sentinel in the last cell. A retired measurement, a second delivery, extra bytes or a changed copy refutes the corresponding claim. Keep the layout engine and subscriptions in the installed caller. Use no colour observations or terminal name.
+
+Use Node 26.15.0 on macOS 27.3 with a private 20 × 6 output PTY. Hold a measurement from the initial view, detach one component after the first draw, change to 14 × 6 at the master and signal SIGWINCH to the child. Compare actual master bytes and kernel sizes separately with the caller's events. Check the next line on the caller's own input channel, listener counts, flags and closure. Bound each handoff by ten seconds. Reject failed setup, missing handoffs, wrong kernel sizes and failing cleanup.
+
+In Chrome 159 with xterm.js 6.0.0 mounted at the same sizes, supply host resize events and compare the framework's rows to the two wire captures. Calibrate on an ASCII cell and a wide ideograph away from the edge. Withhold the mixed labels. Compare the last cell, full row and following line in the buffer, the selection and the text delivered to a private copy event separately. Challenge the clipping check by replaying the wider row after shrinking. Verify the widget sizes and controls, dispose the widget and close the browser. Bound the browser process by 30 seconds. Neither buffer nor copy establishes visual order. Vary same-size client, provider and font independently in the public tests.
+
+## Q09.2 · M09.4b
+
+The M09.4 pilot reached the first draw but exited before the resize checkpoint with an unsettled top-level await. A resize subscription alone does not keep the Node process running. Exclude this setup failure. Start the caller's existing next-line read before signalling readiness. The controller still supplies the line only after the watch has closed. Retain the same controls, time bounds, display and handoff checks.

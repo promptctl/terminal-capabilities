@@ -29,10 +29,13 @@ async function load(guarded) {
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
       keyEventStrategy, planMouse, planDiagnostic, selectWriter, selectInput,
-      calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
+      watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
     const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}})
     if (detectGeometry(surface.output).columns !== 80) throw Error('Expected the current widget grid')
+    const panelLayout = watchLayout(() => detectGeometry(surface.output))
+    if (panelLayout.current.geometry.columns !== 80) throw Error('Wrong live grid')
+    panelLayout.close()
     const labelWidth = calibrateWidth(detectGeometry(surface.output), {id: 'panel', font: 'initial',
       providers: [{name: 'ascii', version: '1', measure: text => text.length}]}, [{text: 'x', cells: 1}])
     if (labelWidth.measure('ab', 79).action !== 'edge') throw Error('Expected a right-edge warning')
