@@ -386,3 +386,7 @@ const foreignWidget = inspectEndpoint({platform: 'browser', direction: 'output',
 const foreignLayout = watchLayout(foreignWidget.output, () => ({renderer: face}))
 if (foreignLayout.current.planText?.('✓', {ascii: 'OK'}).action.kind !== 'ascii') throw Error('Foreign evidence')
 foreignLayout.close()
+import {detectScreen, type ScreenCapabilities} from 'terminal-capabilities'
+const drawing: ScreenCapabilities = detectScreen(capture({output: {isTTY: true},
+  terminfo: {status: 'found', term: 'example', origin: 'host', values: {cup: 'move', smcup: 'enter'}}}), {buffer: 'main'})
+if (!drawing.absolute.usable || drawing.alternate.usable) throw Error('Unpaired transition')

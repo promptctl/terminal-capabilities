@@ -8,6 +8,12 @@ const reversals = {
   'margins.set': 'margins.reset', 'screen.alternate': 'screen.main'
 } as const
 
+export function initialState(input: Capture, before: readonly number[]) {
+  const states = before.map(i => input.observations[i]!).filter(x => x.kind === 'state')
+  return !states.length ? 'unknown' : states.every(x => x.value === states[0]!.value)
+    ? states[0]!.value : 'conflict'
+}
+
 // [LAW:domain-language] A working command pair still loses an inherited alternate screen or saved cursor.
 export function planScreen(input: Capture, operation: ScreenOperation) {
   if (!screen.includes(operation)) throw new TypeError('Invalid screen operation')
@@ -15,9 +21,7 @@ export function planScreen(input: Capture, operation: ScreenOperation) {
   // [LAW:domain-language] For a reversible operation, disabled describes the initial state to restore.
   const request = effect(input, operation, {initialState: !!paired})
   const restore = paired && effect(input, paired)
-  const states = request.before.map(i => input.observations[i]!).filter(x => x.kind === 'state')
-  const initial = !states.length ? 'unknown' : states.every(x => x.value === states[0]!.value)
-    ? states[0]!.value : 'conflict'
+  const initial = initialState(input, request.before)
   function choose() {
     const fallback = (cause: string) => Object.freeze({kind: 'fallback', cause} as const)
     if (!request.usable) return fallback(request.reasons[0]!.rule)

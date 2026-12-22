@@ -25,14 +25,15 @@ async function load(guarded) {
         }
       }
     }
-    const {catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
+    const {capture, catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
       keyEventStrategy, planMouse, planDiagnostic, selectWriter, selectInput,
-      watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
+      detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
     const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}})
     if (detectGeometry(surface.output).columns !== 80) throw Error('Expected the current widget grid')
+    if (detectScreen(capture({output: surface.output})).alternate.usable) throw Error('Unknown state')
     const panelLayout = watchLayout(() => detectGeometry(surface.output))
     if (panelLayout.current.geometry.columns !== 80) throw Error('Wrong live grid')
     const hostGrid = panelLayout.current.geometry

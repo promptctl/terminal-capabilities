@@ -566,3 +566,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F109
 
 [D7.4](implementation/D7.4.md) · At a fixed 16 × 9 grid, three one-cell symbols had different nominal coverage. The visual order of a Hebrew sample changed relative to the browser reference, while both configurations preserved wrapped logical copy. The Arabic ink matched a joined reference in one configuration and neither control in the other.
+
+## F110
+
+[D14.1](implementation/D14.1.md) · After a forced interruption the editor restored history, cursor position and both initial visibility states. The omitted exit control left the wrong buffer active.

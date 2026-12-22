@@ -45,6 +45,7 @@ try {
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
+    ['--redraw', ['redraw.mjs', 'redraw.py', 'd14/widget.mjs']],
     ['--glyphs', ['glyphs.mjs', 'glyphs.py']],
     ['--live-layout', ['live_layout.mjs', 'live_layout_release.py']],
     ['--calibration', ['calibration.mjs', 'calibration.py']],
