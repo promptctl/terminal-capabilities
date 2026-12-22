@@ -107,6 +107,7 @@ INDEX = {
     "F105": (["Q01.4"], ["E119","E120","E121","E122","E123","E124","E125","E126","E127"], "CLI defaults and handoff to the next reader"),
     "F106": (["Q16.1", "Q16.2"], ["E51", "E58b", "E128", "E129"], "Select the current grid of the actual recipient"),
     "F107": (["Q09.1"], ["E130","E130b","E131","E132","E133"], "Calibrate interior advance separately from edge behaviour"),
+    "F108": (["Q09.2","Q16.1"], ["E134","E135"], "Shared layout and logical copy through resize"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}
