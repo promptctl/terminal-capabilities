@@ -554,3 +554,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F106
 
 [D7.1](implementation/D7.1.md) · E128 distinguished two macOS PTYs from a pipe without writing to either. In a replay, only the widget followed all three E58b markers. A backend alone could not determine the display grid. E51 separately measures the next printable after a pending wrap.
+
+## F107
+
+[D7.2](implementation/D7.2.md) · After excluding the mixed replies in E130, the models calibrated on E130b matched ten held-out interior advances in the size-controlled E132 comparison (installed E131 and E133). Interposing a cursor report left the final coordinate unchanged in these comparisons. At the edge the cursor after 🇫🇷 and Y differed between the direct and pane paths.

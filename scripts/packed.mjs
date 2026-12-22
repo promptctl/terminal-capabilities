@@ -45,6 +45,7 @@ try {
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
+    ['--calibration', ['calibration.mjs', 'calibration.py']],
     ['--grids', ['grids.mjs', 'grids.py']],
     ['--simple', ['simple.mjs', 'simple.py']],
     ['--defaults', ['defaults.mjs', 'defaults.py', '../../test/probe-host.mjs']],
@@ -81,6 +82,8 @@ try {
     }
     execFileSync('python3', ['-IB', resolve('research/implementation', recorder), process.execPath,
       process.version, sha256, pkg.version, resolve(process.argv[i + 1])], {cwd: root, stdio: 'inherit'})
+    // [LAW:no-ambient-temporal-coupling] A subsequent recorder must see only its own instruments.
+    for (const file of [child, ...support]) rmSync(join(root, basename(file)))
   }
   const chrome = await browserCheck(modules)
   console.log(JSON.stringify({version: pkg.version, node: process.version, chrome, sha256, modules: [...modules.keys()]}))

@@ -321,3 +321,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 ## Replay layout decisions
 
 [Coverage by recipient](coverage.md) · [F106 · Which grid?](implementation/D7.1.md) · `python3 -IB research/implementation/grids_read.py`
+
+[F107 · Calibrate interior advance separately from edge behaviour](implementation/D7.2.md) · `python3 -IB research/implementation/calibration_read.py`

@@ -357,3 +357,10 @@ if (!appearanceSession.appearance.resolved(obligations[0])) throw Error('Could n
 import {detectGeometry, type Geometry} from 'terminal-capabilities'
 const layout: Geometry = detectGeometry({isTTY: true, columns: 64, rows: 16})
 if (layout.columns !== 64 || layout.rows !== 16 || layout.pixels.value) throw Error('Wrong layout')
+
+import {calibrateWidth} from 'terminal-capabilities'
+const calibrated = calibrateWidth(layout, {id: 'table', font: 'initial',
+  providers: [{name: 'ascii', version: '1', measure: text => /^[ -~]*$/.test(text) ? text.length : undefined}]},
+  [{text: 'x', cells: 1}])
+const prediction = calibrated.measure('first row')
+if (prediction.action !== 'fit' || prediction.cells !== 9) throw Error('Expected a measured label')
