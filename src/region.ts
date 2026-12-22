@@ -34,18 +34,21 @@ export function detectRegion(input: Capture, grid: Geometry, state: RegionState,
   const {top, bottom, direction} = request
   if (!Number.isSafeInteger(top) || !Number.isSafeInteger(bottom) || top < 1 || top >= bottom ||
       (direction !== 'up' && direction !== 'down')) throw new RangeError('Expected one-based scroll bounds and direction')
-  const {origin, margins: current, autoWrap, pendingWrap, buffer} = state
-  const {absolute, save} = detectScreen(input, state)
+  const {origin, margins: current, autoWrap, pendingWrap} = state
+  const {absolute, save, alternate} = detectScreen(input, state)
   const margins = reversible(input, 'margins.set', 'csr', 'margins.reset', 'csr',
     current && rows ? current.top !== 1 || current.bottom !== rows : undefined)
   const wrap = reversible(input, 'wrap.disable', 'rmam', 'wrap.enable', 'smam',
     typeof autoWrap === 'boolean' ? !autoWrap : undefined)
   // [LAW:verifiable-goals] E143 and E144 move identical rows, but indexing adds a history row in the pane.
-  const index = control(input, 'scroll.up', ['ind', 'indn'])
+  const index = control(input, 'scroll.index', ['ind', 'indn'])
   const up = control(input, 'scroll.up', ['dl1', 'dl'])
   const down = control(input, 'scroll.down', ['ri', 'rin'])
   const scroll = direction === 'up' ? up : down
   function choose() {
+    const rejected = [absolute, scroll, margins.request, margins.restore, save.request, save.restore]
+      .find(control => control.evidence.support === 'unsupported')
+    if (rejected) return refusal(rejected)
     if (!rows) return decline('unknown', 'grid.missing')
     if (recipient && [input.scope?.recipient, input.receiver?.handle].some(id => id && id !== recipient)) {
       return decline('unavailable', 'recipient.changed')
@@ -56,7 +59,9 @@ export function detectRegion(input: Capture, grid: Geometry, state: RegionState,
     if (!scroll.selected) return decline('unknown', 'scroll.encoding')
     const blocked = paired(margins) ?? paired(save)
     if (blocked) return blocked
-    if (buffer !== 'main' && buffer !== 'alternate') return decline('unknown', 'screen.unknown')
+    if (alternate.initial === 'unknown' || alternate.initial === 'conflict') {
+      return decline('unknown', 'screen.' + alternate.initial)
+    }
     if (origin !== 'screen' && origin !== 'region') return decline('unknown', 'origin.unknown')
     if (wrap.initial === 'unknown' || wrap.initial === 'conflict') return decline('unknown', 'wrap.' + wrap.initial)
     if (pendingWrap !== false) return decline(pendingWrap === true ? 'unavailable' : 'unknown', 'wrap.pending')

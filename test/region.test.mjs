@@ -41,8 +41,21 @@ test('M14.7b • an index can append to history while deleting at the upper boun
   const result = plan()
   assert.equal(result.up.selected, 'dl1')
   assert.equal(result.index.selected, 'ind')
+  const strip = plan({}, {formatter: {'scroll.index': 'strip'}})
+  assert.equal(strip.index.usable, false)
+  assert.equal(strip.action.kind, 'confine')
   const missing = plan({}, {terminfo: {...terminfo, corrections: {dl1: {status: 'absent'}}}})
   assert.equal(missing.index.usable, true)
   assert.equal(missing.action.kind, 'decline')
   assert.equal(missing.action.status, 'unknown')
+})
+
+test('the current screen and a rejected operation cannot be hidden by other inputs', () => {
+  const scope = {target: 'writer', recipient: 'editor', generation: 0}
+  const fact = {scope, when: 'before', source: 'measurement'}
+  const buffer = {...fact, operation: 'screen.alternate', kind: 'state', value: 'enabled'}
+  assert.equal(plan({}, {scope, observations: [buffer]}).action.reason, 'screen.conflict')
+  assert.equal(plan({buffer: undefined}, {scope, observations: [buffer]}).action.kind, 'confine')
+  const rejected = {...fact, operation: 'scroll.up', kind: 'support', value: false}
+  assert.equal(plan({}, {scope, terminfo: undefined, observations: [rejected]}).action.status, 'unsupported')
 })

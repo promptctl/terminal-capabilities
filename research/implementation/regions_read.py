@@ -62,6 +62,12 @@ def read(record, name='E145'):
         helpers.append('regions.mjs')
     cases = inspect(record, name, 'D14.1a.md', 'regions' if pilot else 'confined',
                     '0.41.0', 'Q14.1', 'M14.7' if pilot else 'M14.7b', helpers=helpers)
+    values = record['descriptions']['xterm-256color']
+    required = {'sc':'\x1b7', 'rc':'\x1b8', 'cup':'\x1b[%i%p1%d;%p2%dH',
+                'csr':'\x1b[%i%p1%d;%p2%dr', 'ri':'\x1bM', 'ind':'\n'}
+    if not pilot:
+        required['dl1'] = '\x1b[M'
+    require(required.items() <= values.items(), 'declared controls')
     keys = {'up','down','origin','interrupted','inherited','blocked'}
     require(set(cases) == keys | {'version'} and cases['version'] == 'tmux 3.8a', 'variants')
     checks = {}
@@ -74,8 +80,13 @@ def read(record, name='E145'):
             checks[key] = action['kind'] == 'decline' and action['status'] == 'unavailable' and frames['final'] == ''
         else:
             index = pilot and key != 'down'
-            checks[key] = (action['kind'] == 'confine' and action['row'] == (5 if index else 2) - (key == 'origin')
-                           and frames['moved'].endswith('\n' if index else '\x1bM' if key == 'down' else '\x1b[M'))
+            offset = int(key == 'origin')
+            row = (5 if index else 2) - offset
+            move = values['ind' if index else 'ri' if key == 'down' else 'dl1']
+            checks[key] = (action == dict(kind='confine', top=2, bottom=5, row=row, offset=offset,
+                                          direction='down' if key == 'down' else 'up', reset=dict(top=1,bottom=6))
+                           and frames['moved'] == values['sc'] + f'\x1b[2;5r\x1b[{row};1H' + move
+                           and frames['final'] == '\x1b[1;6r' + values['rc'])
         for path in ('observed', 'server'):
             outcomes = compare(key, case[path], frames, path == 'server', pilot)
             checks.update({key+'/'+path+'/'+k:v for k,v in outcomes.items()})
@@ -83,4 +94,4 @@ def read(record, name='E145'):
 
 
 if __name__ == '__main__':
-    replay(read, ['E143','E144','E145'])
+    replay(read, ['E143','E144','E145','E146'])

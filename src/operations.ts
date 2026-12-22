@@ -35,7 +35,7 @@ export function carriesText(operation: ReturnType<typeof operations>[number]) {
 
 export const palette = ['palette.query', 'palette.set', 'palette.reset', 'palette.push', 'palette.pop'] as const
 export const screen = ['cursor.absolute', 'cursor.relative', 'cursor.hide', 'cursor.save',
-  'erase.line', 'erase.display', 'margins.set', 'scroll.up', 'scroll.down', 'wrap.disable', 'screen.alternate'] as const
+  'erase.line', 'erase.display', 'margins.set', 'scroll.index', 'scroll.up', 'scroll.down', 'wrap.disable', 'screen.alternate'] as const
 export type ScreenOperation = typeof screen[number]
 const mouse = ['mouse.press', 'mouse.move', 'mouse.drag', 'mouse.release', 'mouse.wheel', 'mouse.modifier',
   'mouse.reserved', 'mouse.encoding.legacy', 'mouse.encoding.sgr', 'mouse.coordinates.cell', 'mouse.coordinates.pixel',
