@@ -1,6 +1,6 @@
 import type {Output} from './endpoint.js'
 import {display} from './decision.js'
-import {prepareWriter} from './evidence.js'
+import {prepareWriter, type WriterFacts} from './evidence.js'
 import type {WindowMeasure} from './replies.js'
 import type {SessionSnapshot} from './session.js'
 
@@ -110,17 +110,28 @@ function select(target: GeometryTarget, evidence: {
 }
 export type Geometry = ReturnType<typeof select>
 
+function unavailableWriter(input: WriterFacts) {
+  if (input.vtOutput?.rule === 'vt.unmeasured') return 'missing'
+  if (!display(input) || input.output.kind === 'pipe' || input.output.kind === 'file') return 'redirected'
+  return undefined
+}
+
 // [LAW:effects-at-boundaries] Read just this output. A pipe may have an explicitly bound widget.
 export function detectGeometry(writer: GeometryWriter): Geometry {
   const {input} = prepareWriter({output: writer})
   const widget = input.receiver !== undefined || input.output.kind === 'browser'
   const target = widget ? 'widget' : 'writer'
-  if (!display(input)) return select(target, {unavailable: 'redirected'})
+  const unavailable = widget && display(input) ? undefined : unavailableWriter(input)
+  if (unavailable) return select(target, {unavailable})
   const forwarded = input.receiver && input.output.kind !== 'browser'
-  const {columns, rows} = input.receiver ? input.receiver.widget ?? {} : writer
-  const cells = columns === undefined || rows === undefined ? {} : {cells: {columns, rows}}
-  const {pixels, cellPixels} = forwarded ? {} : writer
-  return select(target, {observed: sample({source: target, ...cells,
+  // [LAW:no-ambient-temporal-coupling] A direct browser measurement supersedes its original descriptor as a pair.
+  const current = forwarded ? {} : writer
+  const {columns, rows} = current
+  const captured = input.receiver?.widget
+  const grid = columns === undefined && rows === undefined ? captured : undefined
+  const cells = columns !== undefined && rows !== undefined ? {columns, rows} : grid
+  const {pixels, cellPixels} = current
+  return select(target, {observed: sample({source: target, ...(cells && {cells}),
     ...(pixels && {pixels}), ...(cellPixels && {cellPixels})})})
 }
 
@@ -129,6 +140,8 @@ export function selectGeometry(view: SessionSnapshot, target: GeometryTarget,
   position: number | {responder: number} = 0): Geometry {
   const at = typeof position === 'number' ? position : position.responder
   if (view.status !== 'attached') return select(target, {unavailable: 'inactive'})
+  const unavailable = target === 'writer' && unavailableWriter(view.input)
+  if (unavailable) return select(target, {unavailable})
   const {supplied, reported} = readGeometry(view, at)
   // [LAW:domain-language] A hop identifies the observation point. Only an explicit binding identifies the target.
   return select(target, {observed: supplied[target], reports: reported, attributed: measure =>

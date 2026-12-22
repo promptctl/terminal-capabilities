@@ -12,11 +12,11 @@ Pass the actual output stream. The call reads its current size without touching 
 import {detectGeometry} from 'terminal-capabilities'
 
 const grid = detectGeometry(process.stderr)
-if (grid.columns !== undefined) drawTable(grid.columns, grid.rows)
+if (grid.cells.value) drawTable(grid.cells.value.columns, grid.cells.value.rows)
 else logPlain(grid.cells.reason)
 ```
 
-For an embedded terminal, pass `{kind: 'browser', columns, rows}` or the output from `inspectEndpoint`. A forwarded widget supplies its own grid even while its backend is resizing. An ordinary pipe has no drawing grid. Missing pixel measurements leave cells usable. Read `grid.pixels.value` and `grid.cellPixels.value` separately, with their original units.
+For an embedded terminal, pass `{kind: 'browser', columns, rows}` or the output from `inspectEndpoint`. A forwarded widget supplies its own grid even while its backend is resizing. For a direct browser output, current top-level dimensions replace the initial pair together. An ordinary pipe has no drawing grid. Missing pixel measurements leave cells usable. Read `grid.pixels.value` and `grid.cellPixels.value` separately, with their original units.
 
 With an existing session, call `selectGeometry(session.snapshot(), 'pane')` after supplying the current measurements to `session.resize`. Use a numeric third argument to inspect a hop. Pass `{responder: 0}` only when the host knows that this responder describes the requested grid. A conflicting grid leaves `columns` and `rows` unavailable. Use `readGeometry` to inspect both observations. See the [coverage table](research/coverage.md).
 

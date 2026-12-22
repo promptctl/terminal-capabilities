@@ -232,3 +232,48 @@ test('A reply must belong to the requested grid, and a conflict only affects its
   assert.equal(selectGeometry(s.snapshot(), 'widget', at).cells.reason, 'inactive')
   s.close()
 })
+
+test('Unattributed window reports cannot erase a current conflict', () => {
+  const s = createSession(target)
+  s.resize([{source: 'widget', cells: area([64, 16])}])
+  s.inject({...cells, width: 80, height: 21}, {responder: 0})
+  s.inject({...cells, width: 64, height: 16})
+  const view = s.snapshot()
+  assert.equal(view.readUnbound(cells).reply.width, 64)
+  assert.equal(selectGeometry(view, 'widget', {responder: 0}).cells.reason, 'conflict')
+  s.resize([])
+  assert.equal(selectGeometry(s.snapshot(), 'widget', {responder: 0}).cells.reason, 'missing')
+  s.close()
+})
+
+test('An unmeasured Windows handle differs from a pipe and a current browser grid supersedes its initial size', () => {
+  const endpoint = {direction: 'output', handle: 'panel'}
+  const windows = inspectEndpoint({...endpoint, platform: 'windows', transport: 'conpty', mode: {status: 'failed', error: 6}})
+  assert.equal(detectGeometry(windows.output).cells.reason, 'missing')
+  for (const widget of [undefined, area([64, 16])]) {
+    const {output} = inspectEndpoint({...endpoint, platform: 'browser', widget})
+    assert.equal(detectGeometry({...output, columns: 80, rows: 21}).columns, 80)
+    assert.equal(detectGeometry({...output, columns: 80}).cells.reason, 'missing')
+  }
+})
+
+test('A pipe cannot lend its claimed size to the writer, but a controlling terminal can be measured', () => {
+  const session = createSession({output: {kind: 'pipe'}})
+  session.resize([{source: 'writer', cells: area([80, 21])}, {source: 'controlling', cells: area([37, 11])}])
+  assert.equal(selectGeometry(session.snapshot(), 'writer').cells.reason, 'redirected')
+  assert.equal(selectGeometry(session.snapshot(), 'controlling').columns, 37)
+  session.close()
+})
+
+test('An attributed window request survives an unrelated report at its hop', async () => {
+  const h = fixture(true)
+  const s = createSession(target, h.coordinator)
+  const pending = s.probe(cells, {responder: 0})
+  s.inject({...cells, width: 37, height: 11})
+  h.advance(3)
+  h.send(Buffer.from('\x1b[8;21;80t'))
+  assert.ok((await pending).applied)
+  assert.equal(selectGeometry(s.snapshot(), 'widget', {responder: 0}).columns, 80)
+  s.close()
+  h.clean()
+})

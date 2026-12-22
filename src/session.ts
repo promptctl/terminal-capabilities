@@ -80,11 +80,12 @@ function copy(reply: Reply): Reply {
 
 // [LAW:one-source-of-truth] A writer-only observation must neither replace nor cancel an attributed one.
 function slot(query: Query, at: number, responder?: number) {
-  const scope = (query.kind === 'version' || query.kind === 'capability' || query.kind === 'colour' || query.kind === 'palette') && responder !== undefined ? 'responder:' : ''
+  const scope = (query.kind === 'version' || query.kind === 'capability' || query.kind === 'colour' ||
+    query.kind === 'window' || query.kind === 'palette') && responder !== undefined ? 'responder:' : ''
   return scope + at + ':' + replyKey(query)
 }
 
-type UnboundQuery = Extract<Query, {kind: 'capability' | 'colour' | 'palette'}> | {kind: 'version'}
+type UnboundQuery = Extract<Query, {kind: 'capability' | 'colour' | 'palette' | 'window'}> | {kind: 'version'}
 
 type Position = number | Readonly<{responder: number}>
 
