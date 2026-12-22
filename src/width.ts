@@ -131,7 +131,7 @@ export function calibrateWidth(geometry: Geometry, context: WidthContext, sample
 
   // [LAW:no-ambient-temporal-coupling] Equal dimensions alone cannot identify a rendering context.
   function appliesTo(grid: Geometry, next: WidthContext) {
-    return current() && target === grid.target && columns === grid.columns && rows === grid.rows &&
+    return current() && geometry.recipient === grid.recipient && target === grid.target && columns === grid.columns && rows === grid.rows &&
       id === next.id && font === next.font && next.providers.length === candidates.length &&
       candidates.every(({name, version}, i) =>
         name === next.providers[i]?.name && version === next.providers[i]?.version)

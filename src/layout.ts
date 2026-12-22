@@ -1,6 +1,6 @@
 import {detectGeometry, type Geometry, type GeometryWriter} from './geometry.js'
 import {calibrateWidth, type CalibratedWidth, type WidthContext, type WidthSample} from './width.js'
-import {planText} from './text.js'
+import {rendererPlan, type TextRenderer} from './renderer.js'
 import type {Capture} from './evidence.js'
 
 type Resize = (event: 'resize', listener: () => void) => unknown
@@ -9,11 +9,12 @@ export type LayoutProfile = Readonly<{
   context?: WidthContext
   samples?: readonly WidthSample[]
   text?: Capture
+  renderer?: TextRenderer
 }>
 export type Layout = Readonly<{
   geometry: Geometry
   width: CalibratedWidth | undefined
-  planText: ((sample: string, critical?: {ascii: string}) => ReturnType<typeof planText>) | undefined
+  planText: ReturnType<typeof rendererPlan>
 }>
 
 function readLayout(geometry: Geometry, profile: LayoutProfile, previous?: CalibratedWidth) {
@@ -21,7 +22,7 @@ function readLayout(geometry: Geometry, profile: LayoutProfile, previous?: Calib
   if (samples && !context) throw new TypeError('Width samples need a provider context')
   const width = context && (samples ? calibrateWidth(geometry, context, samples)
     : previous?.appliesTo(geometry, context) ? previous : undefined)
-  const plan = text && ((sample: string, critical?: {ascii: string}) => planText(text, sample, critical))
+  const plan = rendererPlan(geometry, context, text, profile.renderer)
   // Retain provider revisions even when the first measurement is still pending.
   const basis = width ?? (context && calibrateWidth(geometry, context, []))
   return {context, basis, view: Object.freeze({geometry, width, planText: plan})}

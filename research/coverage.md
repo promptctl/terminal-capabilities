@@ -14,5 +14,9 @@ Each row names what a caller can rely on for that operation and path. A dash mea
 | Interior advance and edge, kitty 0.51.1 direct and tmux 3.8a | width | [M09.3c, E132](implementation/D7.2.md) | versioned providers | calibration by measured advance | 0.37.0 replay of both paths | — |
 | macOS 27.3, Node 26.15 writer on a private PTY | resize and handoff | [M09.4c, E135](implementation/D7.3.md) | shared live view | writer size and listener lifetime | 0.38.0 | 20 → 14 columns |
 | Chrome 159, xterm.js 6 widget | redraw, selection, copy | [M09.4c, E135](implementation/D7.3.md) | host resize | calibrated row and stale completion | 0.38.0 | 20 → 14 columns |
+| Chrome 159, xterm.js 6, Menlo and Arial Unicode MS | decoding and font coverage | [M09.5, E136](implementation/D7.4.md) | face and fallback | exact decoding and nominal mapping | 0.39.0 | face change at 16 × 9 |
+| Same widget, Arabic pair | shaping | [M09.5](implementation/D7.4.md) | comparable raster controls | matched then inconclusive | 0.39.0 | face change |
+| Same widget, single-line Hebrew sample | bidi order | [M09.5](implementation/D7.4.md) | horizontal positions | matched then differed | 0.39.0 | face change |
+| Same widget, Arabic and wrapped mixed text | selection and logical copy | [M09.5](implementation/D7.4.md) | separate strings | exact selection and copy event | 0.39.0 | face change |
 
 [Replay the installed comparison](implementation/D7.1.md). A requested grid is independent of cursor position, font coverage and the outer window.

@@ -65,6 +65,34 @@ For a framework, pass a reader such as `() => detectGeometry({kind: 'browser', c
 
 No query or input reader is installed. A Node stream lends one resize listener until close. Subscriptions receive future views only. Subscriber exceptions are collected and thrown after delivery. Closing retires outstanding work and leaves your stream open. [See the table and copy comparison](research/implementation/D7.3.md).
 
+## Check a symbol or a line of prose
+
+An editor can share what its font reader and renderer observed. Return the current profile on each refresh. Here the editor supplies the selected font's nominal mapping and the text its terminal stored.
+
+```js
+import {detectGeometry, watchLayout} from 'terminal-capabilities'
+
+const editor = watchLayout(
+  () => detectGeometry({kind: 'browser', columns: term.cols, rows: term.rows}),
+  () => ({renderer: {
+    grid: {id: 'panel', columns: term.cols, rows: term.rows},
+    font: currentFace.revision,
+    glyphs: {'✓': currentFace.glyphId('✓')},
+    samples: [{text: '✓', decoded: storedCheckMark}]
+  }})
+)
+const result = editor.current.planText('✓', {ascii: 'OK'})
+// Inspect result.action and result.glyph.support before drawing.
+editor.refresh() // after the face changes, even if the cell grid is identical
+editor.close()
+```
+
+Use one font mapping per Unicode scalar. A positive glyph ID establishes nominal coverage. Zero or `null` means the face lacks a mapping. An omitted mapping leaves `fontGlyph` undefined. A fallback font may still draw a missing symbol. When the renderer knows the complete resolved glyph run, supply its `resolvedGlyphs` array on the exact sample. A zero identifies a missing glyph. An explicitly empty run supplies no glyph for the sample. The resolved run takes precedence over the nominal mapping.
+
+Supply `decoded`, `selection` and `copied` independently as the strings actually observed. A matching selection cannot establish a successful copy. For `shaping`, give comparable fingerprints of the observed ink, a shaped reference and an unshaped contrast as `{observed, reference, contrast}`. For `bidi`, give `{positions, reference}` with one horizontal coordinate per code point in logical order on a single line. Only the reference order or the distinct logical control can settle the comparison. Ties and other orders leave it unknown. These comparisons describe that exact sample. [The mounted editor study](research/implementation/D7.4.md) shows why the same width can hide different visual behaviour.
+
+Match the grid ID to the widget handle and capture’s recipient and use the same ID and font revision as the width context when supplying those inputs. Leave the font out when only logical observations are available. The planner preserves ordinary prose and offers your ASCII substitute for a critical symbol when decoding or coverage is uncertain. Supply the existing `text` capture alongside `renderer` to apply your output policy and path. Use the returned `observations` to follow the evidence indices in each answer.
+
 ## Read the terminal's default colours
 
 For a Node CLI, call once at startup before installing a prompt or another stdin reader.

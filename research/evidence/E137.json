@@ -1,0 +1,482 @@
+{
+  "utc": "2026-12-22T19:30:20.743613+00:00",
+  "question": "Q09.2",
+  "method": "M09.5",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.39.0",
+  "sha256": "778a796a311b92c91ef349cde30a555ddd7b550e452ad78ab616c223bacfdaa4",
+  "node": "v26.15.0",
+  "controls": {
+    "evidence/E57.json": "43474be6e4d1579c3f706a7ab8b9718896141f1844fd4016a782dfc2f2d71d25",
+    "evidence/E136.json": "56dc83e8b740b004ebbf5f2c7b64462c6624592466cb4a7cede8325c273c2fb6"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a"
+  },
+  "recorder": "d7ff590c3003c28bbf3a0f8f155ccd3a36f6244d1b9be3a0318978cf75357a3e",
+  "caller": "09dc7657f5d486bd0dd867f936efde17933760a4d4109d0a018c08e30afb8cea",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 78813542,
+  "cases": {
+    "first": {
+      "present": {
+        "decode": "supported",
+        "glyph": "supported",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "preserve",
+          "text": "x"
+        },
+        "fontGlyph": 91
+      },
+      "absent": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "ascii",
+          "text": "?",
+          "cause": "text.glyph"
+        },
+        "fontGlyph": null
+      },
+      "arabic": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "ascii",
+          "text": "?",
+          "cause": "text.glyph"
+        },
+        "fontGlyph": null
+      },
+      "prose": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "preserve",
+          "text": "\u0633"
+        },
+        "fontGlyph": null
+      },
+      "joined": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "supported",
+        "bidi": "unknown",
+        "selection": "supported",
+        "copy": "supported",
+        "action": {
+          "kind": "preserve",
+          "text": "\u0633\u0633"
+        }
+      },
+      "separate": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "supported",
+        "copy": "supported",
+        "action": {
+          "kind": "preserve",
+          "text": "\u0633\u200c\u0633"
+        }
+      },
+      "visual": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "supported",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "preserve",
+          "text": "A\u05d0\u05d1Z"
+        }
+      },
+      "mixed": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "supported",
+        "copy": "supported",
+        "action": {
+          "kind": "preserve",
+          "text": "[A\u062812\u0633Z]"
+        }
+      },
+      "advances": [
+        [
+          "x",
+          {
+            "cells": 1,
+            "action": "fit"
+          }
+        ],
+        [
+          "\u0378",
+          {
+            "cells": 1,
+            "action": "fit"
+          }
+        ],
+        [
+          "\u0633",
+          {
+            "cells": 1,
+            "action": "fit"
+          }
+        ]
+      ]
+    },
+    "second": {
+      "present": {
+        "decode": "supported",
+        "glyph": "supported",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "preserve",
+          "text": "x"
+        },
+        "fontGlyph": 91
+      },
+      "absent": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "ascii",
+          "text": "?",
+          "cause": "text.glyph"
+        },
+        "fontGlyph": null
+      },
+      "arabic": {
+        "decode": "supported",
+        "glyph": "supported",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "preserve",
+          "text": "\u0633"
+        },
+        "fontGlyph": 1207
+      },
+      "prose": {
+        "decode": "supported",
+        "glyph": "supported",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "preserve",
+          "text": "\u0633"
+        },
+        "fontGlyph": 1207
+      },
+      "joined": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "supported",
+        "copy": "supported",
+        "action": {
+          "kind": "preserve",
+          "text": "\u0633\u0633"
+        }
+      },
+      "separate": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "supported",
+        "copy": "supported",
+        "action": {
+          "kind": "preserve",
+          "text": "\u0633\u200c\u0633"
+        }
+      },
+      "visual": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unsupported",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "preserve",
+          "text": "A\u05d0\u05d1Z"
+        }
+      },
+      "mixed": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "supported",
+        "copy": "supported",
+        "action": {
+          "kind": "preserve",
+          "text": "[A\u062812\u0633Z]"
+        }
+      },
+      "advances": [
+        [
+          "x",
+          {
+            "cells": 1,
+            "action": "fit"
+          }
+        ],
+        [
+          "\u0378",
+          {
+            "cells": 1,
+            "action": "fit"
+          }
+        ],
+        [
+          "\u0633",
+          {
+            "cells": 1,
+            "action": "fit"
+          }
+        ]
+      ]
+    },
+    "stale": {
+      "decode": "unknown",
+      "glyph": "unknown",
+      "shaping": "unknown",
+      "bidi": "unknown",
+      "selection": "unknown",
+      "copy": "unknown",
+      "action": {
+        "kind": "ascii",
+        "text": "?",
+        "cause": "text.decode"
+      }
+    },
+    "original": {
+      "decode": "supported",
+      "glyph": "unknown",
+      "shaping": "unknown",
+      "bidi": "unknown",
+      "selection": "unknown",
+      "copy": "unknown",
+      "action": {
+        "kind": "ascii",
+        "text": "?",
+        "cause": "text.glyph"
+      },
+      "fontGlyph": null
+    },
+    "unseen": {
+      "present": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "ascii",
+          "text": "?",
+          "cause": "text.glyph"
+        }
+      },
+      "absent": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "ascii",
+          "text": "?",
+          "cause": "text.glyph"
+        }
+      },
+      "arabic": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "ascii",
+          "text": "?",
+          "cause": "text.glyph"
+        }
+      },
+      "prose": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "preserve",
+          "text": "\u0633"
+        }
+      },
+      "joined": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "supported",
+        "copy": "supported",
+        "action": {
+          "kind": "preserve",
+          "text": "\u0633\u0633"
+        }
+      },
+      "separate": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "supported",
+        "copy": "supported",
+        "action": {
+          "kind": "preserve",
+          "text": "\u0633\u200c\u0633"
+        }
+      },
+      "visual": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "unknown",
+        "copy": "unknown",
+        "action": {
+          "kind": "preserve",
+          "text": "A\u05d0\u05d1Z"
+        }
+      },
+      "mixed": {
+        "decode": "supported",
+        "glyph": "unknown",
+        "shaping": "unknown",
+        "bidi": "unknown",
+        "selection": "supported",
+        "copy": "supported",
+        "action": {
+          "kind": "preserve",
+          "text": "[A\u062812\u0633Z]"
+        }
+      },
+      "advances": [
+        [
+          "x",
+          {
+            "cells": 1,
+            "action": "fit"
+          }
+        ],
+        [
+          "\u0378",
+          {
+            "cells": 1,
+            "action": "fit"
+          }
+        ],
+        [
+          "\u0633",
+          {
+            "cells": 1,
+            "action": "fit"
+          }
+        ]
+      ]
+    },
+    "replay": {
+      "direct": {
+        "wrap": {
+          "decode": "supported",
+          "glyph": "unknown",
+          "shaping": "unknown",
+          "bidi": "unknown",
+          "selection": "supported",
+          "copy": "supported",
+          "action": {
+            "kind": "preserve",
+            "text": "[A\u062812\u0633Z]"
+          }
+        },
+        "joining": {
+          "decode": "supported",
+          "glyph": "unknown",
+          "shaping": "unknown",
+          "bidi": "unknown",
+          "selection": "unknown",
+          "copy": "unknown",
+          "action": {
+            "kind": "preserve",
+            "text": "\u0633\u0633"
+          }
+        }
+      },
+      "tmux": {
+        "wrap": {
+          "decode": "supported",
+          "glyph": "unknown",
+          "shaping": "unknown",
+          "bidi": "unknown",
+          "selection": "supported",
+          "copy": "supported",
+          "action": {
+            "kind": "preserve",
+            "text": "[A\u062812\u0633Z]"
+          }
+        },
+        "joining": {
+          "decode": "supported",
+          "glyph": "unknown",
+          "shaping": "unknown",
+          "bidi": "unknown",
+          "selection": "unknown",
+          "copy": "unknown",
+          "action": {
+            "kind": "preserve",
+            "text": "\u0633\u0633"
+          }
+        }
+      }
+    }
+  }
+}

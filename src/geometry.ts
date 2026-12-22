@@ -87,6 +87,7 @@ function measurement<T>(value: T | undefined, source: GeometryTarget | 'report',
 }
 
 function select(target: GeometryTarget, evidence: {
+  recipient?: string | undefined
   observed?: Sizes[Source]
   reports?: Report
   attributed?: (key: WindowMeasure) => boolean
@@ -105,7 +106,7 @@ function select(target: GeometryTarget, evidence: {
     return measurement(local ?? (attributed?.(key) ? reports?.[key] : undefined),
       local ? target : 'report', reason(key))
   }
-  return Object.freeze({target, columns: cells.value?.columns, rows: cells.value?.rows,
+  return Object.freeze({target, ...(evidence.recipient && {recipient: evidence.recipient}), columns: cells.value?.columns, rows: cells.value?.rows,
     cells, pixels: extent('pixels'), cellPixels: extent('cellPixels')})
 }
 export type Geometry = ReturnType<typeof select>
@@ -131,7 +132,7 @@ export function detectGeometry(writer: GeometryWriter): Geometry {
   const grid = columns === undefined && rows === undefined ? captured : undefined
   const cells = columns !== undefined && rows !== undefined ? {columns, rows} : grid
   const {pixels, cellPixels} = current
-  return select(target, {observed: sample({source: target, ...(cells && {cells}),
+  return select(target, {recipient: input.receiver?.handle, observed: sample({source: target, ...(cells && {cells}),
     ...(pixels && {pixels}), ...(cellPixels && {cellPixels})})})
 }
 
@@ -144,6 +145,7 @@ export function selectGeometry(view: SessionSnapshot, target: GeometryTarget,
   if (unavailable) return select(target, {unavailable})
   const {supplied, reported} = readGeometry(view, at)
   // [LAW:domain-language] A hop identifies the observation point. Only an explicit binding identifies the target.
-  return select(target, {observed: supplied[target], reports: reported, attributed: measure =>
+  return select(target, {recipient: target === 'widget' ? view.input.receiver?.handle : undefined,
+    observed: supplied[target], reports: reported, attributed: measure =>
     typeof position !== 'number' && view.read({kind: 'window', measure}, at)?.responder === at})
 }
