@@ -45,6 +45,7 @@ try {
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
+    ['--grids', ['grids.mjs', 'grids.py']],
     ['--simple', ['simple.mjs', 'simple.py']],
     ['--defaults', ['defaults.mjs', 'defaults.py', '../../test/probe-host.mjs']],
     ['--layered', ['layered.mjs', 'layered.py', '../../test/probe-host.mjs']],

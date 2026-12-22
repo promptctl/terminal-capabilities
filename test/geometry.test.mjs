@@ -179,3 +179,101 @@ test('a resize leaves the other recipient intact and replacement clears the old 
   first.attach({...target, scope: {...scope, generation: 2}})
   assert.deepEqual(readGeometry(first.snapshot()).supplied, {})
 })
+
+import {detectGeometry, selectGeometry, inspectEndpoint} from 'terminal-capabilities'
+
+test('A one-time request selects only its writer and keeps each measured unit', () => {
+  const first = {isTTY: true, columns: 53, rows: 14, pixels: extent([400, 300], 'device'),
+    write() { throw Error('Unexpected probe') }, on() { throw Error('Unexpected listener') }}
+  const result = detectGeometry(first)
+  assert.deepEqual(result.cells, {value: area([53, 14]), source: 'writer'})
+  assert.deepEqual(result.pixels.value, first.pixels)
+  assert.equal(result.cellPixels.reason, 'missing')
+  assert.equal(detectGeometry({...first, isTTY: false}).cells.reason, 'redirected')
+  assert.equal(detectGeometry({...first, columns: 0}).cells.reason, 'missing')
+  assert.equal(detectGeometry({kind: 'browser', columns: 71, rows: 13}).columns, 71)
+  first.columns = 21
+  assert.equal(result.columns, 53)
+  assert.equal(detectGeometry(first).columns, 21)
+})
+
+test('E58b • a bound widget wins over the pipe, including a resize before PTY propagation', () => {
+  for (const {sent, widget} of record('evidence/E58b.json').steps) {
+    const endpoint = grid => inspectEndpoint({platform: 'posix', handle: '1', direction: 'output',
+      transport: 'pipe', destination: {kind: 'widget', handle: 'panel', widget: grid, backend: area(sent.writer)}}).output
+    const result = detectGeometry({...endpoint(area(widget.grid)), pixels: extent([12, 34], 'pty')})
+    assert.equal(result.columns, widget.rows.at(-1).indexOf('X') + 1)
+    assert.equal(result.rows, widget.rows.length)
+    assert.equal(result.pixels.reason, 'missing')
+    assert.equal(detectGeometry(endpoint()).cells.reason, 'missing')
+  }
+})
+
+test('A reply must belong to the requested grid, and a conflict only affects its own measure', () => {
+  const s = createSession(target)
+  const report = {kind: 'window', measure: 'cells', width: 80, height: 24}
+  const at = {responder: 0}
+  s.resize([{source: 'writer', cells: area([64, 16])}, {source: 'controlling', cells: area([37, 11])}])
+  s.inject(report)
+  assert.equal(selectGeometry(s.snapshot(), 'widget', at).cells.reason, 'unattributed')
+  s.inject(report, at)
+  assert.equal(selectGeometry(s.snapshot(), 'writer').columns, 64)
+  assert.equal(selectGeometry(s.snapshot(), 'controlling').columns, 37)
+  assert.equal(selectGeometry(s.snapshot(), 'widget', at).columns, 80)
+  s.resize([{source: 'widget', cells: area([70, 18]), pixels: extent([768, 378], 'css')}])
+  assert.equal(selectGeometry(s.snapshot(), 'widget', at).columns, 70)
+  s.inject(report, at)
+  s.inject({...report, measure: 'cellPixels', width: 10, height: 18}, at)
+  const result = selectGeometry(s.snapshot(), 'widget', at)
+  assert.equal(result.cells.reason, 'conflict')
+  assert.equal(result.pixels.value.unit, 'css')
+  assert.equal(result.cellPixels.value.unit, 'reported')
+  s.suspend()
+  assert.equal(selectGeometry(s.snapshot(), 'widget', at).cells.reason, 'inactive')
+  s.close()
+})
+
+test('Unattributed window reports cannot erase a current conflict', () => {
+  const s = createSession(target)
+  s.resize([{source: 'widget', cells: area([64, 16])}])
+  s.inject({...cells, width: 80, height: 21}, {responder: 0})
+  s.inject({...cells, width: 64, height: 16})
+  const view = s.snapshot()
+  assert.equal(view.readUnbound(cells).reply.width, 64)
+  assert.equal(selectGeometry(view, 'widget', {responder: 0}).cells.reason, 'conflict')
+  s.resize([])
+  assert.equal(selectGeometry(s.snapshot(), 'widget', {responder: 0}).cells.reason, 'missing')
+  s.close()
+})
+
+test('An unmeasured Windows handle differs from a pipe and a current browser grid supersedes its initial size', () => {
+  const endpoint = {direction: 'output', handle: 'panel'}
+  const windows = inspectEndpoint({...endpoint, platform: 'windows', transport: 'conpty', mode: {status: 'failed', error: 6}})
+  assert.equal(detectGeometry(windows.output).cells.reason, 'missing')
+  for (const widget of [undefined, area([64, 16])]) {
+    const {output} = inspectEndpoint({...endpoint, platform: 'browser', widget})
+    assert.equal(detectGeometry({...output, columns: 80, rows: 21}).columns, 80)
+    assert.equal(detectGeometry({...output, columns: 80}).cells.reason, 'missing')
+  }
+})
+
+test('A pipe cannot lend its claimed size to the writer, but a controlling terminal can be measured', () => {
+  const session = createSession({output: {kind: 'pipe'}})
+  session.resize([{source: 'writer', cells: area([80, 21])}, {source: 'controlling', cells: area([37, 11])}])
+  assert.equal(selectGeometry(session.snapshot(), 'writer').cells.reason, 'redirected')
+  assert.equal(selectGeometry(session.snapshot(), 'controlling').columns, 37)
+  session.close()
+})
+
+test('An attributed window request survives an unrelated report at its hop', async () => {
+  const h = fixture(true)
+  const s = createSession(target, h.coordinator)
+  const pending = s.probe(cells, {responder: 0})
+  s.inject({...cells, width: 37, height: 11})
+  h.advance(3)
+  h.send(Buffer.from('\x1b[8;21;80t'))
+  assert.ok((await pending).applied)
+  assert.equal(selectGeometry(s.snapshot(), 'widget', {responder: 0}).columns, 80)
+  s.close()
+  h.clean()
+})

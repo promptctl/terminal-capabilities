@@ -550,3 +550,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F105
 
 [CLI startup](implementation/simple.md) · The installed no-argument call agreed with both independent colour reads in direct kitty 0.51.1. On controlled PTYs, Node 20 and 26 delivered interleaved keys to the next reader and sent no queries on pipes or an occupied input. A deliberately late answer still reached the next reader. E119 lost a private reference and E120–121 did not hold every child open. E122–127 verified the settings before exit, including the reviewed package.
+
+## F106
+
+[D7.1](implementation/D7.1.md) · E128 distinguished two macOS PTYs from a pipe without writing to either. In a replay, only the widget followed all three E58b markers. A backend alone could not determine the display grid. E51 separately measures the next printable after a pending wrap.
