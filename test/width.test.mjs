@@ -96,3 +96,39 @@ test('C4.3 • provider snapshots are replaceable and do not retain caller mutat
   assert.equal(first.unicode, null)
   assert.equal(Object.isFrozen(first.lookup(at('g', 1, 'x', 1))), true)
 })
+
+import {calibrateWidth, detectGeometry} from 'terminal-capabilities'
+
+const grid = detectGeometry({isTTY: true, columns: 8, rows: 4})
+const points = {name: 'points', version: '1', measure: t => [...t].length}
+const columns = {name: 'columns', version: '1', measure: t => [...t.replaceAll('中', 'xx')].length}
+const context = {id: 'pane', font: 'initial', providers: [points, columns]}
+const sample = [{text: 'x', cells: 1}, {text: '中', cells: 2}]
+
+test('Only matching providers may predict a new label on the measured grid', () => {
+  const result = calibrateWidth(grid, context, sample)
+  assert.deepEqual(result.compatible, [{name: 'columns', version: '1'}])
+  assert.deepEqual(result.measure('ab中'), {action: 'fit', cells: 4})
+  assert.deepEqual(result.measure('ab中', 5), {action: 'edge', cells: 4})
+  assert.deepEqual(result.measure('ab中', 6), {action: 'reflow', cells: 4})
+  assert.deepEqual(result.measure('A\tB'), {action: 'plain', reason: 'controls'})
+  assert.equal(result.appliesTo(grid, context), true)
+  for (const change of [{font: 'larger'}, {id: 'other'}, {providers: [points, {...columns, version: '2'}]}]) {
+    assert.equal(result.appliesTo(grid, {...context, ...change}), false)
+  }
+  assert.equal(result.appliesTo(detectGeometry({kind: 'browser', rows: 4, columns: 8}), context), false)
+  assert.throws(() => result.measure('abc', 9), RangeError)
+})
+
+test('No model, disagreement and unavailable measurements have distinct conservative results', () => {
+  const prediction = (observations, options = context, surface = grid) =>
+    calibrateWidth(surface, options, observations).measure('a中')
+  assert.equal(prediction([]).reason, 'insufficient')
+  assert.equal(prediction([{text: '12345678', cells: 8}]).reason, 'insufficient')
+  assert.equal(prediction([sample[0]]).reason, 'disagreement')
+  assert.equal(prediction([{text: 'x', cells: 2}]).reason, 'incompatible')
+  assert.equal(prediction(sample, context, detectGeometry({kind: 'pipe'})).reason, 'grid')
+  const provider = {...columns, measure: t => t.length === 1 ? columns.measure(t) : undefined}
+  assert.equal(prediction(sample, {...context, providers: [provider]}).reason, 'unmeasured')
+  assert.throws(() => prediction([{text: 'a', cells: -1}]), TypeError)
+})

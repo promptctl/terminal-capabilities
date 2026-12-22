@@ -11,5 +11,6 @@ Each row names what a caller can rely on for that operation and path. A dash mea
 | Native Windows, VS Code | cells | [E48b](implementation/B7.3.md) | writer and scoped reply | — | — | — |
 | WSL, VS Code | cells | [E48b](implementation/B7.3.md) | writer and scoped reply | — | — | — |
 | Native Linux, foreground terminals | cells | [observations](implementation/B7.1.md) | — | — | — | — |
+| Interior advance and edge, kitty 0.51.1 direct and tmux 3.8a | width | [M09.3b, E130b](implementation/D7.2.md) | versioned providers | calibration by measured advance | 0.37.0 replay of both paths | — |
 
 [Replay the installed comparison](implementation/D7.1.md). A requested grid is independent of cursor position, font coverage and the outer window.

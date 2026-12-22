@@ -20,6 +20,23 @@ For an embedded terminal, pass `{kind: 'browser', columns, rows}` or the output 
 
 With an existing session, call `selectGeometry(session.snapshot(), 'pane')` after supplying the current measurements to `session.resize`. Use a numeric third argument to inspect a hop. Pass `{responder: 0}` only when the host knows that this responder describes the requested grid. A conflicting grid leaves `columns` and `rows` unavailable. Use `readGeometry` to inspect both observations. See the [coverage table](research/coverage.md).
 
+## Measure new labels
+
+Give `calibrateWidth` a grid, the width providers your application uses and a few measured advances away from the margin. Each provider supplies a name, a version and a stable function that returns the advance of a whole string or `undefined`. Use a new revision when its behaviour changes.
+
+```js
+import {calibrateWidth, detectGeometry} from 'terminal-capabilities'
+
+const grid = detectGeometry(process.stderr)
+const context = {id: 'table', font: 'initial', providers: [rendererWidth, legacyWidth]}
+const widths = calibrateWidth(grid, context, measuredSamples)
+const prediction = widths.measure('A中ä')
+if (prediction.action === 'fit') align(prediction.cells)
+else drawPlain()
+```
+
+Each sample looks like `{text: '中', cells: 2}`. Supply the actual observations on this path. Inspect `widths.compatible` to see which models matched. A prediction is conditional on those models. `plain` gives a reason when no reliable prediction is available. With a one-based starting column, `measure(text, column)` distinguishes room left for another cell (`fit`), the last cell (`edge`) and overflow (`reflow`). An advance cannot predict the next cursor after wrapping. The call never prints a marker. Recalibrate when `widths.appliesTo(grid, context)` becomes false, including after changing the font or attachment identity.
+
 ## Read the terminal's default colours
 
 For a Node CLI, call once at startup before installing a prompt or another stdin reader.
