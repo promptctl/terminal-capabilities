@@ -373,3 +373,11 @@ const unsubscribe = live.subscribe(view => { if (view.width) throw Error('Unexpe
 live.refresh()
 unsubscribe()
 live.close()
+
+import type {TextRenderer} from 'terminal-capabilities'
+const face: TextRenderer = {grid: {id: 'editor', columns: 64, rows: 16}, font: 'example', glyphs: {'✓': 32},
+  samples: [{text: '✓', decoded: '✓'}]}
+const editorLayout = watchLayout(() => layout, () => ({renderer: face}))
+const symbolPlan = editorLayout.current.planText?.('✓', {ascii: 'OK'})
+if (symbolPlan?.action.kind !== 'preserve' || !symbolPlan.glyph.usable) throw Error('Missing symbol')
+editorLayout.close()

@@ -562,3 +562,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F108
 
 [D7.3](implementation/D7.3.md) · Both installed paths accepted the new grid once and refused the older pending measurement. The widget preserved selection and logical copy even when deliberately replaying a row that overflowed. Check clipping separately.
+
+## F109
+
+[D7.4](implementation/D7.4.md) · At a fixed 16 × 9 grid, three one-cell symbols had different nominal coverage. The visual order of a Hebrew sample changed relative to the browser reference, while both configurations preserved wrapped logical copy. The Arabic ink matched a joined reference in one configuration and neither control in the other.

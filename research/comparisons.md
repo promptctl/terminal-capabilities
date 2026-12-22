@@ -694,3 +694,15 @@ The M09.4 pilot reached the first draw but exited before the resize checkpoint w
 ## Q09.2 · M09.4c
 
 Repeat M09.4b on the release build after moving invalidation before the host callback and attaching the listener before the initial read. Index both Q09.2 and Q16.1 explicitly for this run. Challenge a completion inside a refresh and a resize during setup independently with gated public tests. Require the smaller grid to win. Recheck the existing overflow selection and copy even when the first line is clipped.
+
+## Q09.2 · M09.5
+
+D7.4. Can an installed editor choose a critical symbol from a host font or renderer observation while keeping ordinary prose? Predict equal cell advances for x and the unassigned U+0378 despite different font coverage. Expect the selected face's mapping of س to change after replacing Menlo with Arial Unicode MS at the same grid size. Check the actual mappings with fontTools 4.69.1. Withhold them to challenge any inference based on width alone. A missing primary mapping cannot identify the fallback face.
+
+Use macOS 27.3, Node 26.15.0, xterm.js 6.0.0 in Chrome 159 at 20 px on one 16 × 9 widget. Resolve the two local faces independently, check the configured family and the mounted row style, and record font digests and nominal glyph IDs. Observe adjacent x and missing controls, Arabic سس, the pair separated by a non-joiner and a reference using explicit initial and final forms. Preserve raster patches after font readiness, write completion and two animation frames. Contrast the visual positions of AאבZ in the renderer with the browser's left-to-right paragraph reference and logical positions. Compare a separate mixed Arabic and Latin selection across the right margin with its stored cells and private copy event. Require an ASCII selection and copy, visible ink, closing marker, equal grids and successful disposal. Exclude failed controls and retain contrary outcomes.
+
+Replay the observations in an installed caller with no colour information. Check each answer against the raw inputs independently, including exact selection and copied text. Require matching a distinct reference or contrast to classify shaping or visual order for that sample. Neither outcome establishes general script support. Also replay both M09.2 routes without matched visual references. A visual claim from logical copy, cross-font reuse, a change to prose or an unsupported critical symbol retained despite an explicit substitute challenges the decision. Change a valid outcome and break a control separately.
+
+## Q09.2 · M09.5b
+
+Retain M09.5 and the original widget inputs. Challenge a third ordering in the public tests. If the observed order matches neither the reference nor the logical control, require unknown as for the third Arabic raster. Also try pairing the renderer with another capture recipient. A different recipient must not inherit these observations. After enforcing both boundaries repeat the installed editor comparison under the original M09.5 registration. M09.5b adds only the two deterministic public cases.

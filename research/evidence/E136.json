@@ -1,0 +1,308 @@
+{
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "fonttools": "4.69.1",
+  "faces": [
+    {
+      "family": "Menlo",
+      "full": "Menlo Regular",
+      "digest": "f2d400484a6aace67980730ec0a9ef24ce9e535a2604f118e6fdc2510021b85f",
+      "file": "Menlo.ttc",
+      "glyphs": {
+        "x": 91,
+        "͸": null,
+        "͹": null,
+        "س": null,
+        "ﺳ": null,
+        "ﺲ": null
+      },
+      "rows": [
+        "CTRL:x͸͹xس",
+        "سس",
+        "س‌س",
+        "ﺳﺲ",
+        "AאבZ"
+      ],
+      "frame": "\u001b[2J\u001b[HCTRL:x͸͹xس\r\nسس\r\nس‌س\r\nﺳﺲ\r\nAאבZ\u001b[6;13H[Aب12سZ]\u001b[9;1HEND",
+      "mixed": "[Aب12سZ]",
+      "advances": {
+        "x": 1,
+        "͸": 1,
+        "س": 1
+      },
+      "buffer": [
+        [
+          "CTRL:x͸͹xس",
+          false
+        ],
+        [
+          "سس",
+          false
+        ],
+        [
+          "س‌س",
+          false
+        ],
+        [
+          "ﺳﺲ",
+          false
+        ],
+        [
+          "AאבZ",
+          false
+        ],
+        [
+          "            [Aب1",
+          false
+        ],
+        [
+          "2سZ]",
+          true
+        ],
+        [
+          "",
+          false
+        ],
+        [
+          "END",
+          false
+        ]
+      ],
+      "visual": {
+        "widget": [
+          [
+            "A",
+            8
+          ],
+          [
+            "א",
+            32.140625
+          ],
+          [
+            "ב",
+            20.078125
+          ],
+          [
+            "Z",
+            44.21875
+          ]
+        ],
+        "reference": [
+          [
+            "A",
+            8
+          ],
+          [
+            "א",
+            32.046875
+          ],
+          [
+            "ב",
+            20.046875
+          ],
+          [
+            "Z",
+            44.0625
+          ]
+        ]
+      },
+      "grid": [
+        16,
+        9
+      ],
+      "loaded": "loaded",
+      "configured": "\"Menlo\"",
+      "mounted": "Menlo",
+      "clip": {
+        "x": 8,
+        "y": 8,
+        "width": 193,
+        "height": 216
+      },
+      "screen": {
+        "width": 193,
+        "height": 216,
+        "red": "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"
+      },
+      "selections": {
+        "control": {
+          "selection": "CTRL",
+          "copied": "CTRL",
+          "handled": true
+        },
+        "mixed": {
+          "selection": "[Aب12سZ]",
+          "copied": "[Aب12سZ]",
+          "handled": true
+        },
+        "joined": {
+          "selection": "سس",
+          "copied": "سس",
+          "handled": true
+        },
+        "separate": {
+          "selection": "س‌س",
+          "copied": "س‌س",
+          "handled": true
+        }
+      }
+    },
+    {
+      "family": "Arial Unicode MS",
+      "full": "Arial Unicode MS",
+      "digest": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec",
+      "file": "Supplemental/Arial Unicode.ttf",
+      "glyphs": {
+        "x": 91,
+        "͸": null,
+        "͹": null,
+        "س": 1207,
+        "ﺳ": 6547,
+        "ﺲ": 6546
+      },
+      "rows": [
+        "CTRL:x͸͹xس",
+        "سس",
+        "س‌س",
+        "ﺳﺲ",
+        "AאבZ"
+      ],
+      "frame": "\u001b[2J\u001b[HCTRL:x͸͹xس\r\nسس\r\nس‌س\r\nﺳﺲ\r\nAאבZ\u001b[6;13H[Aب12سZ]\u001b[9;1HEND",
+      "mixed": "[Aب12سZ]",
+      "advances": {
+        "x": 1,
+        "͸": 1,
+        "س": 1
+      },
+      "buffer": [
+        [
+          "CTRL:x͸͹xس",
+          false
+        ],
+        [
+          "سس",
+          false
+        ],
+        [
+          "س‌س",
+          false
+        ],
+        [
+          "ﺳﺲ",
+          false
+        ],
+        [
+          "AאבZ",
+          false
+        ],
+        [
+          "            [Aب1",
+          false
+        ],
+        [
+          "2سZ]",
+          true
+        ],
+        [
+          "",
+          false
+        ],
+        [
+          "END",
+          false
+        ]
+      ],
+      "visual": {
+        "widget": [
+          [
+            "A",
+            8
+          ],
+          [
+            "א",
+            26.875
+          ],
+          [
+            "ב",
+            45.765625
+          ],
+          [
+            "Z",
+            64.65625
+          ]
+        ],
+        "reference": [
+          [
+            "A",
+            8
+          ],
+          [
+            "א",
+            32.59375
+          ],
+          [
+            "ב",
+            21.34375
+          ],
+          [
+            "Z",
+            44.15625
+          ]
+        ]
+      },
+      "grid": [
+        16,
+        9
+      ],
+      "loaded": "loaded",
+      "configured": "\"Arial Unicode MS\"",
+      "mounted": "\"Arial Unicode MS\"",
+      "clip": {
+        "x": 8,
+        "y": 8,
+        "width": 302,
+        "height": 234
+      },
+      "screen": {
+        "width": 302,
+        "height": 234,
+        "red": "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"
+      },
+      "selections": {
+        "control": {
+          "selection": "CTRL",
+          "copied": "CTRL",
+          "handled": true
+        },
+        "mixed": {
+          "selection": "[Aب12سZ]",
+          "copied": "[Aب12سZ]",
+          "handled": true
+        },
+        "joined": {
+          "selection": "سس",
+          "copied": "سس",
+          "handled": true
+        },
+        "separate": {
+          "selection": "س‌س",
+          "copied": "س‌س",
+          "handled": true
+        }
+      }
+    }
+  ],
+  "question": "Q09.2",
+  "method": "M09.5",
+  "utc": "2026-12-22T19:27:41.389Z",
+  "node": "v26.15.0",
+  "tools": {
+    "faces.py": "2e8183c2122320f8a7adadab2ce0a8257175659d1eee08d178a8222228650cda",
+    "faces.mjs": "1234fbeadc7b0e81ff995fdd472955b16d598dd72d4e6a521cd6ad5b5323970d",
+    "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+  },
+  "engine": "6.0.0",
+  "errors": [],
+  "chrome": "159.0.8154.113",
+  "closed": true,
+  "disconnected": true
+}
