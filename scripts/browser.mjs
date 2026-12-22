@@ -30,6 +30,7 @@ async function load(guarded) {
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
       keyEventStrategy, planMouse, planDiagnostic, selectWriter, selectInput,
       planAttributes, detectRegion, detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
+    await import('/frame-consumer.mjs')
     const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}})
     if (detectGeometry(surface.output).columns !== 80) throw Error('Expected the current widget grid')
@@ -194,7 +195,7 @@ export async function browserCheck(modules) {
       await page.route('**/*', route => {
         const url = new URL(route.request().url())
         if (url.origin !== 'https://fixture.invalid') return route.abort()
-        if (url.pathname === '/') return route.fulfill({contentType: 'text/html', body: '<!doctype html>'})
+        if (url.pathname === '/') return route.fulfill({contentType: 'text/html', body: '<!doctype html><script type="importmap">{"imports":{"terminal-capabilities":"/index.js"}}</script>'})
         const body = modules.get(url.pathname.slice(1))
         return body ? route.fulfill({contentType: 'text/javascript', body}) : route.abort()
       })

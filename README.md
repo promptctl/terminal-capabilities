@@ -4,6 +4,32 @@ We investigate which terminal operations work, along which paths and under which
 
 Start with the [project brief](PROJECT.md), [replay a real investigation](research/README.md) or explore the [research and design](design-docs/README.md).
 
+## Plan a renderer frame
+
+```js
+import {planFrame, snapshot, watchLayout} from 'terminal-capabilities'
+
+const layout = watchLayout(terminal, () => ({context, samples, renderer}))
+function next() {
+  return planFrame([
+    {view: snapshot({output: report, role: 'machine'}), sink: reportSink},
+    {view: session.snapshot(), sink: terminalSink, layout, state, surface: {responder: 0}}
+  ], {
+    mode: {top: 2, bottom: 5, direction: 'up'},
+    label: '中Ω', symbol: {text: '✓', ascii: '!'}, url: 'https://a',
+    attributes: ['bold'], active: []
+  })
+}
+```
+
+Use `node examples/run.mjs` in a built checkout for a pipeline example. Or copy [run.mjs](https://github.com/promptctl/terminal-capabilities/blob/v0.43.0/examples/run.mjs) and [renderer.mjs](https://github.com/promptctl/terminal-capabilities/blob/v0.43.0/examples/renderer.mjs) beside a fresh install. The [mounted trial](research/implementation/D14.2.md) drives the same encoder through all three modes.
+
+For an ordinary line, supply just a snapshot and a label. Include every competing machine output. Use the same sink ID for aliased destinations. A `decline` means write nothing here. For `write`, use the returned index, symbol prefix, label and visible address. The span supplies link and line advice. Marks supply nested opening and cleanup. The default mode is append. Supply an attached session view and an attributed surface to use its theme readings. A passive snapshot starts neutral.
+
+For an editor, pass your existing live layout and the screen state described below. Use the same receiver ID for grid, provider and attachment. Redraw requires motion permission (such as an editor explicitly requesting `motion: 'always'`), a calibrated fit with room to spare and usable controls. Request a scroll for `partial` or `'full'` for an alternate screen. On fallback, return to your normal append position. Use the action reason to diagnose missing evidence. A full switch already consumes the saved cursor. A partial update uses the scroll boundary followed by the returned paint row.
+
+Replan on host events with current session and layout data. Check `frame.current()` before delayed writes for layout replacement or closure. The host must also cancel on attachment, mode, theme or policy changes. Serialize writes, release acquired controls on the original attachment in cleanup, and restore full margins against the current grid after resizing. Close the shared layout when the last user leaves. The example uses trusted labels and an encoder for the demonstrated direct VT path. The host owns wrapping, URL handling, dispatcher, style ownership and byte delivery.
+
 ## Nest text styles
 
 ```js

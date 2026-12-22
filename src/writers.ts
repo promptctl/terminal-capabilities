@@ -1,7 +1,7 @@
 import {catalogue} from './catalogue.js'
 import {colourDecision} from './presentation.js'
 import {linkDecision} from './links.js'
-import {prepareWriter, reason, sameScope, type Scope, writerBatch, type Target} from './evidence.js'
+import {prepareWriter, reason, sameScope, type Scope, type WriterFacts, writerBatch, type Target} from './evidence.js'
 import {machineReason, textDecision} from './decision.js'
 
 // [LAW:domain-language] A sink names the final recipient after redirection, independently of descriptor number.
@@ -16,14 +16,20 @@ function writable(text: Text): text is Text & {advice: Extract<Text['advice'], {
 function rank(writers: readonly Writer[]) {
   if (!Array.isArray(writers)) throw new TypeError('Expected an array of writers')
   const batch = writerBatch()
+  return rankCaptured(Array.from({length: writers.length}, (_, index) => {
+    const writer = writers[index]!
+    return {sink: writer.sink, ...prepareWriter(writer, batch)}
+  }))
+}
+
+// [LAW:single-enforcer] Session views and first-use writers share the same final-sink isolation check.
+export function rankCaptured<T extends {sink: string | undefined; input: WriterFacts; inactive?: boolean}>(entries: readonly T[]) {
   const protectedSinks = new Set<string | undefined>()
   const scopes: Scope[] = []
   // [LAW:one-source-of-truth] The result indexes the caller's array, regardless of custom iteration order.
-  const candidates = Array.from({length: writers.length}, (_, index) => {
-    const writer = writers[index]!
-    const {sink} = writer
+  const candidates = entries.map(entry => {
+    const {sink, input} = entry
     if (sink !== undefined && (typeof sink !== 'string' || !sink.length)) throw new TypeError('Invalid sink identity')
-    const {input, complete} = prepareWriter(writer, batch)
     // [LAW:parse-dont-validate] A single scoped writer cannot present two independent sets of facts.
     const {scope} = input
     if (scope) {
@@ -33,9 +39,10 @@ function rank(writers: readonly Writer[]) {
     // [LAW:one-source-of-truth] Reconcile later report aliases before ranking.
     const machine = machineReason(input)
     if (machine) protectedSinks.add(sink)
-    return {sink, input, machine, complete}
+    return {sink, input, machine, entry}
   })
-  const decisions = candidates.map(({sink, input, machine}) => {
+  const decisions = candidates.map(({sink, input, machine, entry}) => {
+    if (entry.inactive) return textDecision(input, reason('session.inactive'))
     if (machine) return textDecision(input)
     const shared = sink !== undefined && protectedSinks.has(sink)
     const uncertain = protectedSinks.size && input.overlap === 'unknown' &&
@@ -48,7 +55,7 @@ function rank(writers: readonly Writer[]) {
   for (const [index, text] of decisions.entries()) {
     if (writable(text)) {
       const action = Object.freeze({kind: 'write', index} as const)
-      return {checks, action, winner: {complete: candidates[index]!.complete, text}}
+      return {checks, action, winner: {entry: candidates[index]!.entry, text, index}}
     }
   }
   return {checks, action: Object.freeze({kind: 'decline'} as const)}
@@ -63,7 +70,7 @@ export function selectWriter(writers: readonly Writer[]) {
 export function planDiagnostic(writers: readonly Writer[], rules?: ReturnType<typeof catalogue>) {
   const {action, checks, winner} = rank(writers)
   if (!winner) return Object.freeze({action, checks})
-  const input = winner.complete()
+  const input = winner.entry.complete()
   const {text} = winner
   return Object.freeze({checks, action: Object.freeze({...action, text: text.advice,
     vtOutput: input.vtOutput, colour: colourDecision(input, text, rules).advice,

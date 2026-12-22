@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {execFileSync} from 'node:child_process'
+import {execFileSync, spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -40,11 +40,23 @@ try {
   node(root, resolve('node_modules/typescript/bin/tsc'), '--module', 'NodeNext', '--lib', 'ES2022',
     '--strict', '--exactOptionalPropertyTypes', 'consumer.mts')
   assert.equal(node(root, 'consumer.mjs'), '')
+  const browserModules = new Map(modules)
+  for (const file of ['examples/renderer.mjs', 'test/frame-consumer.mjs', 'examples/run.mjs']) {
+    const source = readFileSync(file, 'utf8')
+    writeFileSync(join(root, basename(file)), source)
+    if (file !== 'examples/run.mjs') browserModules.set(basename(file), source)
+  }
+  node(root, 'frame-consumer.mjs')
+  const diagnostic = spawnSync(process.execPath, ['run.mjs'], {cwd: root, encoding: 'utf8', env: {}})
+  assert.equal(diagnostic.status, 0)
+  assert.equal(diagnostic.stdout, '{"ok":false}\n')
+  assert.equal(diagnostic.stderr, '! 中Ω https://a\r\n')
   // [LAW:verifiable-goals] Multiple comparisons can share one installed archive and hash.
   const instruments = new Map([['--writers', ['writer.mjs', 'writers.py']], ['--pipes', ['pipe.mjs', 'pipe.py']],
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],
+    ['--frames', ['frames.mjs', 'frames.py', 'd14/widget.mjs', '../../test/probe-host.mjs', 'region_pane.py', '../clients.py']],
     ['--nested', ['nested.mjs', 'nested.py']],
     ['--confined', ['confined.mjs', 'confined.py', 'd14/widget.mjs', 'regions.mjs', 'region_pane.py', '../clients.py']],
     ['--regions', ['regions.mjs', 'regions.py', 'd14/widget.mjs', 'region_pane.py', '../clients.py']],
@@ -92,7 +104,7 @@ try {
     // [LAW:no-ambient-temporal-coupling] A subsequent recorder must see only its own instruments.
     for (const file of [child, ...support]) rmSync(join(root, basename(file)))
   }
-  const chrome = await browserCheck(modules)
+  const chrome = await browserCheck(browserModules)
   console.log(JSON.stringify({version: pkg.version, node: process.version, chrome, sha256, modules: [...modules.keys()]}))
 } finally {
   rmSync(root, {recursive: true, force: true})

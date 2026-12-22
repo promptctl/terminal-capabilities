@@ -97,19 +97,21 @@ export function rendererPlan(geometry: Geometry, context: WidthContext | undefin
       readings.set(sample, claims)
     }
   }
-  const scope = base.scope ?? Object.freeze({target: geometry.target, recipient: id || geometry.target, generation: 0})
-  return (sample: string, critical?: {ascii: string}) => {
-    const fontGlyph = glyphs.get(sample)
-    const claims = readings.get(sample) ?? []
-    const observations = [...base.observations]
+  return (sample: string, critical?: {ascii: string}, writer: Capture = base) => {
+    // [LAW:one-source-of-truth] Keep the captured renderer readings, but apply the selected writer's policy.
+    const same = [writer.scope?.recipient, writer.receiver?.handle].every(handle => !handle || handle === id)
+    const scope = writer.scope ?? Object.freeze({target: geometry.target, recipient: id || geometry.target, generation: 0})
+    const fontGlyph = same ? glyphs.get(sample) : undefined
+    const claims = same ? readings.get(sample) ?? [] : []
+    const observations = [...writer.observations]
     function add({operation, value}: Claim, source: Observation['source']) {
       observations.push(Object.freeze({scope, sample, source, operation, value, kind: 'support', when: 'before'}))
     }
     for (const claim of claims) add(claim, 'measurement')
     // A nominal miss says nothing about fallback fonts. A resolved run takes precedence over the map.
     if (fontGlyph && !claims.some(c => c.operation === 'text.glyph')) add({operation: 'text.glyph', value: true}, 'provider')
-    const facts = observations.length === base.observations.length ? base
-      : Object.freeze({...base, scope, observations: Object.freeze(observations)})
-    return Object.freeze({...planText(facts, sample, critical), font, fontGlyph, observations: facts.observations})
+    const facts = observations.length === writer.observations.length ? writer
+      : Object.freeze({...writer, scope, observations: Object.freeze(observations)})
+    return Object.freeze({...planText(facts, sample, critical), font: same ? font : undefined, fontGlyph, observations: facts.observations})
   }
 }

@@ -578,3 +578,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F112
 
 [D14.1b](implementation/D14.1b.md) · On all four paths intensity reset cleared both flags. The installed emitter reapplied the outer mark. Screen converted italic to inverse and both multiplexers lost overline.
+
+## F113
+
+[D14.2](implementation/D14.2.md) · An installed diagnostic preserved adjacent rows, the report and the next shell prompt. It skipped an acquired frame on resize and appended when it lost a reset. The next theme followed a changed background without gating the first frame.
