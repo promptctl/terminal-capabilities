@@ -110,6 +110,7 @@ INDEX = {
     "F108": (["Q09.2","Q16.1"], ["E134","E135"], "Shared layout and logical copy through resize"),
     "F109": (["Q09.2"], ["E57","E136","E137","E138","E139"], "Font coverage, shaping, display order and logical text"),
     "F110": (["Q14.1"], ["E59","E140","E141","E142"], "Detect reversible cursor and screen controls"),
+    "F111": (["Q14.1","Q16.2"], ["E51","E59","E143","E144","E145"], "Scroll regions and retained history"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}

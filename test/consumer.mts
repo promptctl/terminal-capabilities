@@ -390,3 +390,6 @@ import {detectScreen, type ScreenCapabilities} from 'terminal-capabilities'
 const drawing: ScreenCapabilities = detectScreen(capture({output: {isTTY: true},
   terminfo: {status: 'found', term: 'example', origin: 'host', values: {cup: 'move', smcup: 'enter'}}}), {buffer: 'main'})
 if (!drawing.absolute.usable || drawing.alternate.usable) throw Error('Unpaired transition')
+import {detectRegion, type ScrollRequest} from 'terminal-capabilities'
+const bodyRows: ScrollRequest = {top: 2, bottom: 5, direction: 'down'}
+if (detectRegion(input, layout, {}, bodyRows).action.kind !== 'decline') throw Error('Unobserved margins')

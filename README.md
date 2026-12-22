@@ -21,6 +21,18 @@ Supply a [terminal description](#supply-an-installed-description) for the select
 
 Inspection sends no bytes. A usable template is a candidate on the current route. Inspect `evidence` for independent support or objections. `position.query` and `position.reply` describe the request and response entries. Only a [paired dispatcher](#share-a-probe) can decide when to ask. [Installed recovery comparison](research/implementation/D14.1.md).
 
+## Scroll the body of an editor
+
+```js
+import {detectRegion} from 'terminal-capabilities'
+
+const region = detectRegion(input, grid, currentState, {top: 2, bottom: 20, direction: 'up'})
+if (region.action.kind === 'confine') scrollBody(region.action)
+else redrawWithoutScrolling(region.action.reason)
+```
+
+Use the same writer for the capture and geometry. Supply `buffer`, `saved`, one-based current `margins: {top, bottom}`, `origin` (screen or region), `autoWrap` and `pendingWrap` from the host. A cursor report alone cannot establish these modes. The results include both scroll directions and separate controls for changing margins and wrap. A confined update leaves wrap mode alone. Save position, set the region, move to the returned boundary row and column one, then delete a line for upward scrolling or reverse index for downward scrolling. Use one line for counted templates. Inspect `region.index` separately. An ordinary index can add the removed line to shell history. Subtract `offset` from other physical rows inside the region. In cleanup restore acquired margins to `reset` before restoring the saved position. Discard the plan when the writer, modes or size change. [Protected-row comparison](research/implementation/D14.1a.md).
+
 ## Choose the drawing grid
 
 Pass the actual output stream. The call reads its current size without touching stdin, subscribing to events or sending terminal commands.
