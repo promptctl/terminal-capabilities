@@ -7,12 +7,17 @@ class LiveLayout(unittest.TestCase):
         record = load('E134')
         self.assertTrue(all(read(record).values()))
         record['widget']['second']['copied'] = 'K'
+        record['widget']['overflow']['handled'] = False
         record['terminal']['accepted'] = True
         record['wire'][0] += '20'
         checks = read(record)
-        self.assertEqual({key for key in checks if not checks[key]}, {'second/copy', 'pty/retired', 'first/wire'})
+        self.assertEqual({key for key in checks if not checks[key]}, {'overflow/copy', 'second/copy', 'pty/retired', 'first/wire'})
 
     def test_controls(self):
+        record = load('E135')
+        record['system'] = 'Linux'
+        with self.assertRaisesRegex(ValueError, 'host'):
+            read(record)
         record = load('E134')
         record['widget']['overflow']['next'] = ''
         with self.assertRaisesRegex(ValueError, 'overflow control'):

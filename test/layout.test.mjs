@@ -91,3 +91,52 @@ test('unsubscription during delivery and an exception do not silence another act
   assert.equal(calls, 1)
   watch.close()
 })
+
+test('a resize during setup wins and failed setup never leaves a listener', () => {
+  const stream = grid()
+  const live = watchLayout(stream, grid => {
+    if (grid.columns === 20) {
+      stream.columns = 14
+      stream.emit('resize')
+    }
+    return {context, samples}
+  })
+  assert.equal(live.current.geometry.columns, 14)
+  assert.equal(live.current.width.measure('x'.repeat(15)).action, 'reflow')
+  live.close()
+  assert.throws(() => watchLayout(stream, () => { throw Error('setup') }), /setup/)
+  assert.equal(stream.listenerCount('resize'), 0)
+})
+
+test('refresh retires work before invoking the host, including a failed refresh', () => {
+  const output = grid()
+  let late
+  const live = watchLayout(output, grid => {
+    if (grid.columns === 13) throw Error('reader failed')
+    if (late) assert.equal(live.calibrate(late, samples), false)
+    return {context}
+  })
+  const delivered = []
+  live.subscribe(view => delivered.push(view.geometry.columns))
+  late = live.current
+  output.columns = 14
+  output.emit('resize')
+  late = live.current
+  output.columns = 13
+  assert.throws(() => live.refresh(), /reader failed/)
+  assert.equal(live.calibrate(late, samples), false)
+  output.columns = 12
+  live.refresh()
+  assert.deepEqual(delivered, [14, 12])
+  live.close()
+})
+
+test('a pending sample cannot migrate to a provider revised in place', () => {
+  const model = {...context.providers[0]}
+  const live = watchLayout(grid(), () => ({context: {...context, providers: [model]}}))
+  model.version = '2'
+  assert.equal(live.calibrate(live.current, samples), false)
+  live.refresh()
+  assert.ok(live.calibrate(live.current, samples))
+  live.close()
+})

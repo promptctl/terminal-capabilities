@@ -690,3 +690,7 @@ In Chrome 159 with xterm.js 6.0.0 mounted at the same sizes, supply host resize 
 ## Q09.2 · M09.4b
 
 The M09.4 pilot reached the first draw but exited before the resize checkpoint with an unsettled top-level await. A resize subscription alone does not keep the Node process running. Exclude this setup failure. Start the caller's existing next-line read before signalling readiness. The controller still supplies the line only after the watch has closed. Retain the same controls, time bounds, display and handoff checks.
+
+## Q09.2 · M09.4c
+
+Repeat M09.4b on the release build after moving invalidation before the host callback and attaching the listener before the initial read. Index both Q09.2 and Q16.1 explicitly for this run. Challenge a completion inside a refresh and a resize during setup independently with gated public tests. Require the smaller grid to win. Recheck the existing overflow selection and copy even when the first line is clipped.

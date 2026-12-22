@@ -1,0 +1,182 @@
+{
+  "question": "Q09.2",
+  "method": "M09.4c",
+  "utc": "2026-12-22T19:19:00.704109+00:00",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.38.0",
+  "sha256": "f59bf582962ef3b3c2ceeb87aaffd8c6c6ab236af5f4e74fdb2f2d34875ad85d",
+  "node": "v26.15.0",
+  "recorder": "df033e5a5166fcea490d8b1a54392ff4b1a4141a8f071a36c614ff4df7a4511c",
+  "caller": "0a0d48b5d0041add450b1a6ce75c171754c481390e0d1242ea7b277e2a1f5ac0",
+  "controls": {
+    "display/package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+  },
+  "exit": 0,
+  "diagnostics": "",
+  "start": 738274476711666,
+  "moments": [
+    738275686889875,
+    738275687253750
+  ],
+  "closed": 738275703072208,
+  "sizes": [
+    [
+      6,
+      20
+    ],
+    [
+      6,
+      14
+    ]
+  ],
+  "wire": [
+    "41d8a83132d7a15a2e2e2e2e2e2e2e2e2e2e2e2e2e7c",
+    "51d8b33334d7914b2e2e2e2e2e2e2e7c"
+  ],
+  "tail": "",
+  "unchanged": true,
+  "terminal": {
+    "frames": [
+      {
+        "columns": 20,
+        "rows": 6,
+        "models": [
+          {
+            "name": "table",
+            "version": "1"
+          }
+        ],
+        "advance": {
+          "cells": 6,
+          "action": "fit"
+        },
+        "row": "Aب12סZ.............|"
+      },
+      {
+        "columns": 14,
+        "rows": 6,
+        "models": [
+          {
+            "name": "table",
+            "version": "1"
+          }
+        ],
+        "advance": {
+          "cells": 6,
+          "action": "fit"
+        },
+        "row": "Qس34בK.......|"
+      }
+    ],
+    "retired": [],
+    "accepted": false,
+    "columns": 14,
+    "initial": 20,
+    "counts": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "next": "next line\n"
+  },
+  "widget": {
+    "frames": [
+      {
+        "columns": 20,
+        "rows": 6,
+        "models": [
+          {
+            "name": "table",
+            "version": "1"
+          }
+        ],
+        "advance": {
+          "cells": 6,
+          "action": "fit"
+        },
+        "row": "Aب12סZ.............|"
+      },
+      {
+        "columns": 14,
+        "rows": 6,
+        "models": [
+          {
+            "name": "table",
+            "version": "1"
+          }
+        ],
+        "advance": {
+          "cells": 6,
+          "action": "fit"
+        },
+        "row": "Qس34בK.......|"
+      }
+    ],
+    "retired": [],
+    "accepted": false,
+    "columns": 14,
+    "setup": {
+      "columns": 20,
+      "rows": 6,
+      "samples": [
+        {
+          "text": "x",
+          "cells": 1
+        },
+        {
+          "text": "中",
+          "cells": 2
+        }
+      ]
+    },
+    "events": [
+      {
+        "cols": 14,
+        "rows": 6,
+        "colsChanged": true,
+        "rowsChanged": false
+      }
+    ],
+    "first": {
+      "cols": 20,
+      "rows": 6,
+      "last": "|",
+      "first": "Aب12סZ.............|",
+      "next": "",
+      "selection": "Aب12סZ",
+      "handled": true,
+      "copied": "Aب12סZ"
+    },
+    "second": {
+      "cols": 14,
+      "rows": 6,
+      "last": "|",
+      "first": "Qس34בK.......|",
+      "next": "",
+      "selection": "Qس34בK",
+      "handled": true,
+      "copied": "Qس34בK"
+    },
+    "overflow": {
+      "cols": 14,
+      "rows": 6,
+      "last": ".",
+      "first": "Aب12סZ........",
+      "next": ".....|",
+      "selection": "Aب12סZ",
+      "handled": true,
+      "copied": "Aب12סZ"
+    },
+    "errors": [],
+    "closed": true,
+    "chrome": "159.0.8154.113",
+    "engine": "6.0.0"
+  },
+  "questions": [
+    "Q09.2",
+    "Q16.1"
+  ],
+  "launcher": "535371f62f5f1bf8966d20781a777b20ebfeccbe5ef303ac67229dc1cc65975a"
+}
