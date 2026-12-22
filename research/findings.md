@@ -570,3 +570,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F110
 
 [D14.1](implementation/D14.1.md) · After a forced interruption the editor restored history, cursor position and both initial visibility states. The omitted exit control left the wrong buffer active.
+
+## F111
+
+[D14.1a](implementation/D14.1a.md) · Indexing within a region preserved the visible frame but appended a row to tmux history. Deleting at the upper boundary avoided that side effect on both measured paths.

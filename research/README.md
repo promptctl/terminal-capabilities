@@ -329,3 +329,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F109 · Font coverage, shaping, display order and logical text](implementation/D7.4.md) · `python3 -IB research/implementation/glyphs_read.py`
 
 [F110 · Detect reversible cursor and screen controls](implementation/D14.1.md) · `python3 -IB research/implementation/redraw_read.py`
+
+[F111 · Scroll regions and retained history](implementation/D14.1a.md) · `python3 -IB research/implementation/regions_read.py`

@@ -29,7 +29,7 @@ async function load(guarded) {
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
       keyEventStrategy, planMouse, planDiagnostic, selectWriter, selectInput,
-      detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
+      detectRegion, detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
     const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
       widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}})
     if (detectGeometry(surface.output).columns !== 80) throw Error('Expected the current widget grid')
@@ -37,6 +37,7 @@ async function load(guarded) {
     const panelLayout = watchLayout(() => detectGeometry(surface.output))
     if (panelLayout.current.geometry.columns !== 80) throw Error('Wrong live grid')
     const hostGrid = panelLayout.current.geometry
+    if (detectRegion(capture({output: surface.output}), hostGrid, {}, {top: 2, bottom: 4, direction: 'up'}).action.kind !== 'decline') throw Error('Unknown region')
     const editorLayout = watchLayout(() => hostGrid, () => ({renderer: {
       grid: hostGrid.cells.value && {...hostGrid.cells.value, id: 'panel'}, font: 'browser',
       glyphs: {x: 91}, samples: [{text: 'x', decoded: 'x'}]}}))
