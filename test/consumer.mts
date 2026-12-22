@@ -381,3 +381,8 @@ const editorLayout = watchLayout(() => layout, () => ({renderer: face}))
 const symbolPlan = editorLayout.current.planText?.('✓', {ascii: 'OK'})
 if (symbolPlan?.action.kind !== 'preserve' || !symbolPlan.glyph.usable) throw Error('Missing symbol')
 editorLayout.close()
+const foreignWidget = inspectEndpoint({platform: 'browser', direction: 'output', handle: 'other',
+  widget: {columns: 64, rows: 16}})
+const foreignLayout = watchLayout(foreignWidget.output, () => ({renderer: face}))
+if (foreignLayout.current.planText?.('✓', {ascii: 'OK'}).action.kind !== 'ascii') throw Error('Foreign evidence')
+foreignLayout.close()

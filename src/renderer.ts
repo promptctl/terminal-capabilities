@@ -23,13 +23,14 @@ type Property = Extract<Operation, `text.${string}`>
 type Claim = Readonly<{operation: Property; value: boolean}>
 
 // [LAW:domain-language] Compare the order of distinct single-line positions, independent of font metrics.
-function order(values: readonly number[], length: number) {
+function order(coordinates: readonly number[], length: number) {
+  const values = Array.from(coordinates)
   if (values.length !== length || new Set(values).size !== length || !values.every(Number.isFinite)) return
   return Array.from(values, (_, i) => i).sort((a, b) => values[a]! - values[b]!).join(',')
 }
 
-function derive(row: RenderedText, visual: boolean) {
-  const {text, decoded, selection, copied, resolvedGlyphs, shaping, bidi} = row
+function derive(text: string, row: RenderedText, visual: boolean) {
+  const {decoded, selection, copied, resolvedGlyphs, shaping, bidi} = row
   if (typeof text !== 'string' || !text) throw new TypeError('Expected an exact text sample')
   const claims: Claim[] = []
   function match(operation: Property, actual: string | undefined) {
@@ -41,10 +42,10 @@ function derive(row: RenderedText, visual: boolean) {
   match('text.selection', selection)
   match('text.copy', copied)
   if (!visual) return claims
-  if (resolvedGlyphs?.length) {
+  if (resolvedGlyphs !== undefined) {
     const ids = Array.from(resolvedGlyphs)
     if (!ids.every(validGlyph)) throw new TypeError('Expected nonnegative glyph IDs')
-    claims.push({operation: 'text.glyph', value: !ids.includes(0)})
+    claims.push({operation: 'text.glyph', value: ids.length > 0 && !ids.includes(0)})
   }
   // [LAW:verifiable-goals] F61. Different ink alone does not identify a joined form.
   if (shaping) {
@@ -73,14 +74,16 @@ export function rendererPlan(geometry: Geometry, context: WidthContext | undefin
   renderer: TextRenderer | undefined) {
   if (!input && !renderer) return
   const base = input ?? capture({output: {}})
-  const grid = renderer?.grid
-  const applicable = grid && grid.id && (!base.scope || grid.id === base.scope.recipient) &&
-    grid.columns === geometry.columns && grid.rows === geometry.rows &&
-    (!context || (grid.id === context.id && (!renderer.font || renderer.font === context.font)))
-  const font = applicable && renderer.font ? renderer.font : undefined
+  const {id, columns, rows} = renderer?.grid ?? {}
+  const revision = renderer?.font
+  const recipients = [geometry.recipient, base.scope?.recipient, base.receiver?.handle, context?.id]
+  const applicable = renderer && id && recipients.every(handle => handle === undefined || handle === id) &&
+    columns === geometry.columns && rows === geometry.rows && (!context || !revision || revision === context.font)
+  const font = applicable && revision ? revision : undefined
   const glyphs = new Map<string, number | null>()
-  if (font && renderer?.glyphs) {
-    for (const [symbol, id] of Object.entries(renderer.glyphs)) {
+  const mappings = font && renderer?.glyphs
+  if (mappings) {
+    for (const [symbol, id] of Object.entries(mappings)) {
       if ([...symbol].length !== 1 || (id !== null && !validGlyph(id))) throw new TypeError('Expected one character per font mapping')
       glyphs.set(symbol, id || null)
     }
@@ -88,12 +91,13 @@ export function rendererPlan(geometry: Geometry, context: WidthContext | undefin
   const readings = new Map<string, Claim[]>()
   if (applicable) {
     for (const row of renderer.samples ?? []) {
-      const claims = readings.get(row.text) ?? []
-      claims.push(...derive(row, !!font))
-      readings.set(row.text, claims)
+      const sample = row.text
+      const claims = readings.get(sample) ?? []
+      claims.push(...derive(sample, row, !!font))
+      readings.set(sample, claims)
     }
   }
-  const scope = base.scope ?? Object.freeze({target: geometry.target, recipient: grid?.id || geometry.target, generation: 0})
+  const scope = base.scope ?? Object.freeze({target: geometry.target, recipient: id || geometry.target, generation: 0})
   return (sample: string, critical?: {ascii: string}) => {
     const fontGlyph = glyphs.get(sample)
     const claims = readings.get(sample) ?? []

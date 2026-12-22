@@ -12,6 +12,12 @@ class Glyphs(unittest.TestCase):
         self.assertEqual({k for k, ok in read(record).items() if not ok},
                          {'first/mixed', 'second/visual', 'unseen/joined'})
 
+    def test_wrong_build(self):
+        record = load('E139')
+        record['sha256'] = load('E137')['sha256']
+        with self.assertRaisesRegex(ValueError, 'archive for E139'):
+            read(record, 'E139')
+
     def test_controls_and_third_raster(self):
         data = load('E136')
         first, second = list(observe(data))

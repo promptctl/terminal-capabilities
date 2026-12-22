@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {capture, detectGeometry, watchLayout} from 'terminal-capabilities'
+import {capture, detectGeometry, inspectEndpoint, watchLayout} from 'terminal-capabilities'
 
 const grid = {id: 'editor', columns: 16, rows: 9}
 const geometry = () => detectGeometry({kind: 'browser', ...grid})
@@ -91,4 +91,69 @@ test('observed text cannot erase a contradiction or override writer policy', () 
   assert.equal(foreign('x').glyph.support, 'unknown')
   const blocked = verdict(renderer, capture({...target, role: 'machine'}))('x', {ascii: '?'})
   assert.equal(blocked.action.kind, 'reroute')
+})
+
+test('a named browser or forwarded recipient binds the measurements even without a capture scope', () => {
+  const widget = {columns: 16, rows: 9}
+  const direct = inspectEndpoint({platform: 'browser', direction: 'output', handle: 'right', widget}).output
+  const pipe = inspectEndpoint({platform: 'posix', direction: 'output', handle: 'out', transport: 'pipe',
+    destination: {kind: 'widget', handle: 'right', widget}}).output
+  for (const output of [direct, pipe]) {
+    const renderer = {grid, font: 'A', glyphs: {x: 91}, samples: [{text: 'x', decoded: 'x', copied: 'x'}]}
+    const foreign = verdict(renderer, capture({output}))('x', {ascii: '?'})
+    assert.equal(foreign.action.text, '?')
+    assert.equal(foreign.copy.support, 'unknown')
+    const layout = watchLayout(output, () => ({renderer}))
+    assert.equal(layout.current.planText('x').glyph.support, 'unknown')
+    renderer.grid = {...grid, id: 'right'}
+    layout.refresh()
+    assert.equal(layout.current.planText('x').glyph.support, 'supported')
+    layout.close()
+  }
+})
+
+test('a complete empty run, missing coordinates and changing sample accessors cannot invent positive evidence', () => {
+  let reads = 0
+  const plan = verdict({glyphs: {'✓': 42}, samples: [
+    {text: '✓', decoded: '✓', resolvedGlyphs: []},
+    {text, bidi: {positions: [1, 3, 2, ,], reference}},
+    {get text() { return ++reads === 1 ? 'z' : 'q' }, decoded: 'z', resolvedGlyphs: [4]}
+  ]})
+  assert.equal(plan('✓', {ascii: 'OK'}).action.text, 'OK')
+  assert.equal(plan(text).bidi.support, 'unknown')
+  assert.equal(plan('z').decode.support, 'supported')
+  assert.equal(plan('q').glyph.support, 'unknown')
+  assert.equal(reads, 1)
+})
+
+test('policy limits usability without erasing the underlying observation', () => {
+  const scope = {target: 'widget', recipient: grid.id, generation: 1}
+  for (const field of ['glyph', 'decode']) {
+    for (const [kind, value] of [['preference', 'never'], ['state', 'disabled']]) {
+      const input = capture({scope, output: {kind: 'browser'}, observations: [
+        {scope, source: 'host', when: 'before', operation: 'text.' + field, sample: '✓', kind, value}
+      ]})
+      const plan = verdict({glyphs: {'✓': 42}, samples: [{text: '✓', decoded: '✓'}]}, input)
+      const result = plan('✓', {ascii: 'OK'})
+      assert.equal(result[field].support, 'supported')
+      assert.equal(result[field].usable, false)
+      assert.equal(result[field].blocks[0].rule, 'operation.disabled')
+      assert.equal(result.action.text, 'OK')
+      assert.equal(plan('✓').action.text, '✓')
+    }
+  }
+})
+
+test('a measured width cannot follow a widget replacement with identical dimensions', () => {
+  let handle = 'one'
+  let samples = [{text: 'x', cells: 1}]
+  const layout = watchLayout(() => detectGeometry(inspectEndpoint({platform: 'browser', direction: 'output', handle,
+    widget: {columns: 16, rows: 9}}).output), () => ({samples,
+    context: {id: 'editor', font: 'face', providers: [{name: 'single', version: '1', measure: s => s.length}]}}))
+  assert.equal(layout.current.width.measure('x').action, 'fit')
+  handle = 'two'
+  samples = undefined
+  layout.refresh()
+  assert.equal(layout.current.width, undefined)
+  layout.close()
 })

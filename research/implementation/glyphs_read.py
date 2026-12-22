@@ -7,7 +7,7 @@ import sys
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from session_records import ROOT, inputs, load, require, report, digest, same_json
+from session_records import HERE, ROOT, inputs, load, require, report, digest, same_json
 from logical_read import read as earlier_controls
 
 MIXED = '[Aب12سZ]'
@@ -61,7 +61,11 @@ def substitute(cause='text.glyph'):
     return dict(kind='ascii', text='?', cause=cause)
 
 
-def read(record):
+def read(record, name='E137'):
+    study = (HERE/'D7.4.md').read_text()
+    receipt = study.split(f'### {name} archive\n', 1)[1].split('\n#', 1)[0]
+    require(any(line.startswith(f"Node {record['node']} passed") and record['sha256'] in line
+                for line in receipt.splitlines()), 'archive for '+name)
     old, data = inputs(record, 'Q09.2', 'M09.5', 'glyphs', ['evidence/E57.json', 'evidence/E136.json'],
                        '0.39.0', 'D7.4.md', dispatcher=False)
     cases = record['cases']
@@ -111,4 +115,4 @@ def read(record):
 
 
 if __name__ == '__main__':
-    report({name+'/'+key: value for name in ['E137', 'E138'] for key, value in read(load(name)).items()})
+    report({name+'/'+key: value for name in ['E137', 'E138', 'E139'] for key, value in read(load(name), name).items()})

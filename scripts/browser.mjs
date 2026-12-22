@@ -37,7 +37,7 @@ async function load(guarded) {
     if (panelLayout.current.geometry.columns !== 80) throw Error('Wrong live grid')
     const hostGrid = panelLayout.current.geometry
     const editorLayout = watchLayout(() => hostGrid, () => ({renderer: {
-      grid: hostGrid.cells.value && {...hostGrid.cells.value, id: 'editor'}, font: 'browser',
+      grid: hostGrid.cells.value && {...hostGrid.cells.value, id: 'panel'}, font: 'browser',
       glyphs: {x: 91}, samples: [{text: 'x', decoded: 'x'}]}}))
     if (!editorLayout.current.planText('x').glyph.usable) throw Error('Missing glyph observation')
     editorLayout.close()

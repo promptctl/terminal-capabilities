@@ -706,3 +706,7 @@ Replay the observations in an installed caller with no colour information. Check
 ## Q09.2 · M09.5b
 
 Retain M09.5 and the original widget inputs. Challenge a third ordering in the public tests. If the observed order matches neither the reference nor the logical control, require unknown as for the third Arabic raster. Also try pairing the renderer with another capture recipient. A different recipient must not inherit these observations. After enforcing both boundaries repeat the installed editor comparison under the original M09.5 registration. M09.5b adds only the two deterministic public cases.
+
+## Q09.2 · M09.5c
+
+Extend the M09.5b checks to an inspected widget and a pipe bound to that widget, without an explicit observation scope. Both expose the recipient handle. Change the recipient while retaining all dimensions. Reusing a foreign mapping challenges the rule. Also withhold one position, supply an empty resolved glyph run and disable an otherwise supported exact operation. Require an unknown order on incomplete positions and a substitute with no usable glyph. Keep the underlying positive observations when policy disables use. Repeat the M09.5 installed comparison on the release build and bind each run to its own package receipt.

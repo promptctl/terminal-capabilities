@@ -8,7 +8,8 @@ export function planText(input: Capture, sample: string, critical?: {ascii: stri
     throw new TypeError('Expected a text sample and an optional printable ASCII substitute')
   }
   const inspect = (operation: Extract<Operation, `text.${string}`>) => {
-    const {facts, delivery, blocks} = context(input, operation, sample)
+    const {facts, delivery, blocks, checkEnabled} = context(input, operation, sample)
+    checkEnabled()
     return Object.freeze({...facts, delivery, blocks: Object.freeze(blocks),
       usable: !blocks.length && facts.support === 'supported' && delivery.outcome === 'delivered'})
   }
