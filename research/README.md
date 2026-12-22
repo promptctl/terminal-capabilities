@@ -317,3 +317,7 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F104 · Preview paint and a competing owner](implementation/D6.5.md) · Replay with `python3 -IB research/implementation/paint_read.py`.
 
 [F105 · One-call CLI defaults and input handoff](implementation/simple.md) · Replay with `python3 -IB research/implementation/simple_read.py`.
+
+## Replay layout decisions
+
+[Coverage by recipient](coverage.md) · [F106 · Which grid?](implementation/D7.1.md) · `python3 -IB research/implementation/grids_read.py`

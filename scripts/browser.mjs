@@ -29,7 +29,10 @@ async function load(guarded) {
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
       keyEventStrategy, planMouse, planDiagnostic, selectWriter, selectInput,
-      detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
+      detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
+    const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
+      widget: {columns: 80, rows: 21}, backend: {columns: 64, rows: 16}})
+    if (detectGeometry(surface.output).columns !== 80) throw Error('Expected the current widget grid')
     const passive = {env: {COLORFGBG: '0;15'}, query: 'never'}
     if (detectColoursSync(passive).theme !== 'light' || await hasDarkBackground(passive)) {
       throw Error('Passive colour hint')

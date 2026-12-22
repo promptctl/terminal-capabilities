@@ -1,0 +1,15 @@
+# Terminal capability coverage
+
+Each row names what a caller can rely on for that operation and path. A dash means unverified. Recognised names come from the public API. The research column links the question, method and observations. Modelled results need caller evidence. Detected results follow from ordinary measurements. Integrated results ran through an installed consumer. Maintained results were checked after a change on an existing connection.
+
+| Operation and recipient | Recognised | Researched | Modelled | Detected | Integrated | Maintained |
+| --- | --- | --- | --- | --- | --- | --- |
+| macOS 27.3, Node 26.15, two private PTYs and pipe | cells | [M16.5, E128](implementation/D7.1.md) | writer | stream grid or redirected | 0.36.0 | — |
+| Chrome 159, xterm.js 6 widget behind a pipe | cells | [M16.4b, E58b](implementation/geometry.md) | widget and backend | forwarded widget grid | 0.36.0 replay | — |
+| Same widget, text area and cell pixels | pixels, cellPixels | [M16.4b](implementation/geometry.md) | CSS and attributed reports | — | — | — |
+| macOS tmux pane and client | cells, pixels | [F32, E27b](foundations/transport/study.md) | separate observations | — | — | — |
+| Native Windows, VS Code | cells | [E48b](implementation/B7.3.md) | writer and scoped reply | — | — | — |
+| WSL, VS Code | cells | [E48b](implementation/B7.3.md) | writer and scoped reply | — | — | — |
+| Native Linux, foreground terminals | cells | [observations](implementation/B7.1.md) | — | — | — | — |
+
+[Replay the installed comparison](implementation/D7.1.md). A requested grid is independent of cursor position, font coverage and the outer window.

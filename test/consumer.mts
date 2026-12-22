@@ -353,3 +353,7 @@ titleRestore.report('not-written')
 const obligations: readonly AppearanceHandoff[] = appearanceSession.appearance.handoff()
 if (obligations[0]?.reason !== 'failed' || obligations[0].savedValue !== 'custom') throw Error('Lost handoff')
 if (!appearanceSession.appearance.resolved(obligations[0])) throw Error('Could not acknowledge repair')
+
+import {detectGeometry, type Geometry} from 'terminal-capabilities'
+const layout: Geometry = detectGeometry({isTTY: true, columns: 64, rows: 16})
+if (layout.columns !== 64 || layout.rows !== 16 || layout.pixels.value) throw Error('Wrong layout')

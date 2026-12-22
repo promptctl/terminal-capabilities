@@ -1,0 +1,269 @@
+{
+  "questions": [
+    "Q16.1",
+    "Q16.2"
+  ],
+  "method": "M16.5",
+  "utc": "2026-12-22T18:48:50.884900+00:00",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "node": "v26.15.0",
+  "archive": "51b5104ff0f27af2748aadf93cde9673abfb8375ceba3b73ae9b2b770440d7e6",
+  "package": "0.36.0",
+  "digests": {
+    "grids.py": "0b71d46f33ee127a825c25f813326548ca1e76ad5c2ea3f5b7b16153955bedce",
+    "E58b.json": "387bd31c607aa5674f4feef9dbebdd57824afe7d782f01ed34784c2b59b56c8b",
+    "grids.mjs": "26da0deee6204e52a3854fdd58f3311527220557d937f8919ea7097dedec59ec"
+  },
+  "runs": [
+    {
+      "pipe": false,
+      "sizes": [
+        [
+          71,
+          19
+        ],
+        [
+          53,
+          14
+        ]
+      ],
+      "result": {
+        "stdout": {
+          "target": "writer",
+          "columns": 71,
+          "rows": 19,
+          "cells": {
+            "value": {
+              "columns": 71,
+              "rows": 19
+            },
+            "source": "writer"
+          },
+          "pixels": {
+            "reason": "missing"
+          },
+          "cellPixels": {
+            "reason": "missing"
+          }
+        },
+        "stderr": {
+          "target": "writer",
+          "columns": 53,
+          "rows": 14,
+          "cells": {
+            "value": {
+              "columns": 53,
+              "rows": 14
+            },
+            "source": "writer"
+          },
+          "pixels": {
+            "reason": "missing"
+          },
+          "cellPixels": {
+            "reason": "missing"
+          }
+        },
+        "grids": [
+          {
+            "target": "widget",
+            "columns": 64,
+            "rows": 16,
+            "cells": {
+              "value": {
+                "columns": 64,
+                "rows": 16
+              },
+              "source": "widget"
+            },
+            "pixels": {
+              "reason": "missing"
+            },
+            "cellPixels": {
+              "reason": "missing"
+            }
+          },
+          {
+            "target": "widget",
+            "columns": 80,
+            "rows": 21,
+            "cells": {
+              "value": {
+                "columns": 80,
+                "rows": 21
+              },
+              "source": "widget"
+            },
+            "pixels": {
+              "reason": "missing"
+            },
+            "cellPixels": {
+              "reason": "missing"
+            }
+          },
+          {
+            "target": "widget",
+            "columns": 80,
+            "rows": 21,
+            "cells": {
+              "value": {
+                "columns": 80,
+                "rows": 21
+              },
+              "source": "widget"
+            },
+            "pixels": {
+              "reason": "missing"
+            },
+            "cellPixels": {
+              "reason": "missing"
+            }
+          }
+        ],
+        "withheld": {
+          "target": "widget",
+          "cells": {
+            "reason": "missing"
+          },
+          "pixels": {
+            "reason": "missing"
+          },
+          "cellPixels": {
+            "reason": "missing"
+          }
+        }
+      },
+      "wire": [
+        "",
+        ""
+      ],
+      "stdout": "",
+      "exit": 0,
+      "unchanged": true,
+      "start": 736465901235291,
+      "closed": 736465964252250
+    },
+    {
+      "pipe": true,
+      "sizes": [
+        [
+          71,
+          19
+        ],
+        [
+          53,
+          14
+        ]
+      ],
+      "result": {
+        "stdout": {
+          "target": "writer",
+          "cells": {
+            "reason": "redirected"
+          },
+          "pixels": {
+            "reason": "redirected"
+          },
+          "cellPixels": {
+            "reason": "redirected"
+          }
+        },
+        "stderr": {
+          "target": "writer",
+          "columns": 53,
+          "rows": 14,
+          "cells": {
+            "value": {
+              "columns": 53,
+              "rows": 14
+            },
+            "source": "writer"
+          },
+          "pixels": {
+            "reason": "missing"
+          },
+          "cellPixels": {
+            "reason": "missing"
+          }
+        },
+        "grids": [
+          {
+            "target": "widget",
+            "columns": 64,
+            "rows": 16,
+            "cells": {
+              "value": {
+                "columns": 64,
+                "rows": 16
+              },
+              "source": "widget"
+            },
+            "pixels": {
+              "reason": "missing"
+            },
+            "cellPixels": {
+              "reason": "missing"
+            }
+          },
+          {
+            "target": "widget",
+            "columns": 80,
+            "rows": 21,
+            "cells": {
+              "value": {
+                "columns": 80,
+                "rows": 21
+              },
+              "source": "widget"
+            },
+            "pixels": {
+              "reason": "missing"
+            },
+            "cellPixels": {
+              "reason": "missing"
+            }
+          },
+          {
+            "target": "widget",
+            "columns": 80,
+            "rows": 21,
+            "cells": {
+              "value": {
+                "columns": 80,
+                "rows": 21
+              },
+              "source": "widget"
+            },
+            "pixels": {
+              "reason": "missing"
+            },
+            "cellPixels": {
+              "reason": "missing"
+            }
+          }
+        ],
+        "withheld": {
+          "target": "widget",
+          "cells": {
+            "reason": "missing"
+          },
+          "pixels": {
+            "reason": "missing"
+          },
+          "cellPixels": {
+            "reason": "missing"
+          }
+        }
+      },
+      "wire": [
+        "",
+        ""
+      ],
+      "stdout": "",
+      "exit": 0,
+      "unchanged": true,
+      "start": 736465964262958,
+      "closed": 736466024637833
+    }
+  ]
+}

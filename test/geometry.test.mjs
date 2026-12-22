@@ -179,3 +179,56 @@ test('a resize leaves the other recipient intact and replacement clears the old 
   first.attach({...target, scope: {...scope, generation: 2}})
   assert.deepEqual(readGeometry(first.snapshot()).supplied, {})
 })
+
+import {detectGeometry, selectGeometry, inspectEndpoint} from 'terminal-capabilities'
+
+test('A one-time request selects only its writer and keeps each measured unit', () => {
+  const first = {isTTY: true, columns: 53, rows: 14, pixels: extent([400, 300], 'device'),
+    write() { throw Error('Unexpected probe') }, on() { throw Error('Unexpected listener') }}
+  const result = detectGeometry(first)
+  assert.deepEqual(result.cells, {value: area([53, 14]), source: 'writer'})
+  assert.deepEqual(result.pixels.value, first.pixels)
+  assert.equal(result.cellPixels.reason, 'missing')
+  assert.equal(detectGeometry({...first, isTTY: false}).cells.reason, 'redirected')
+  assert.equal(detectGeometry({...first, columns: 0}).cells.reason, 'missing')
+  assert.equal(detectGeometry({kind: 'browser', columns: 71, rows: 13}).columns, 71)
+  first.columns = 21
+  assert.equal(result.columns, 53)
+  assert.equal(detectGeometry(first).columns, 21)
+})
+
+test('E58b • a bound widget wins over the pipe, including a resize before PTY propagation', () => {
+  for (const {sent, widget} of record('evidence/E58b.json').steps) {
+    const endpoint = grid => inspectEndpoint({platform: 'posix', handle: '1', direction: 'output',
+      transport: 'pipe', destination: {kind: 'widget', handle: 'panel', widget: grid, backend: area(sent.writer)}}).output
+    const result = detectGeometry({...endpoint(area(widget.grid)), pixels: extent([12, 34], 'pty')})
+    assert.equal(result.columns, widget.rows.at(-1).indexOf('X') + 1)
+    assert.equal(result.rows, widget.rows.length)
+    assert.equal(result.pixels.reason, 'missing')
+    assert.equal(detectGeometry(endpoint()).cells.reason, 'missing')
+  }
+})
+
+test('A reply must belong to the requested grid, and a conflict only affects its own measure', () => {
+  const s = createSession(target)
+  const report = {kind: 'window', measure: 'cells', width: 80, height: 24}
+  const at = {responder: 0}
+  s.resize([{source: 'writer', cells: area([64, 16])}, {source: 'controlling', cells: area([37, 11])}])
+  s.inject(report)
+  assert.equal(selectGeometry(s.snapshot(), 'widget', at).cells.reason, 'unattributed')
+  s.inject(report, at)
+  assert.equal(selectGeometry(s.snapshot(), 'writer').columns, 64)
+  assert.equal(selectGeometry(s.snapshot(), 'controlling').columns, 37)
+  assert.equal(selectGeometry(s.snapshot(), 'widget', at).columns, 80)
+  s.resize([{source: 'widget', cells: area([70, 18]), pixels: extent([768, 378], 'css')}])
+  assert.equal(selectGeometry(s.snapshot(), 'widget', at).columns, 70)
+  s.inject(report, at)
+  s.inject({...report, measure: 'cellPixels', width: 10, height: 18}, at)
+  const result = selectGeometry(s.snapshot(), 'widget', at)
+  assert.equal(result.cells.reason, 'conflict')
+  assert.equal(result.pixels.value.unit, 'css')
+  assert.equal(result.cellPixels.value.unit, 'reported')
+  s.suspend()
+  assert.equal(selectGeometry(s.snapshot(), 'widget', at).cells.reason, 'inactive')
+  s.close()
+})

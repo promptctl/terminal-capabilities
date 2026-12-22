@@ -656,3 +656,9 @@ E119's PTY arms completed. The private window's second control did not match the
 ## Q01.4 · M01.6
 
 In E120–121 only the successor cases waited for the parent. Exit could repair a leaked mode before the parent observed it in the other arms. Repeat M01.5 with every child blocked on a control socket after the answer, including kitty. Require a living child when the parent compares terminal settings, then release it and require natural exit. Keep the earlier records for their wire and result checks. Test the corrected common deadline and independent cleanup obligations with a controlled clock and thrown mode reset separately.
+
+## Q16.1 · M16.5
+
+D7.1, also Q16.2. Before measuring the 0.36.0 archive, predict that a command can get distinct grids from its writers with no requests and that an embedded caller can follow the widget while its backend lags. Run the installed caller on Node 26.15.0 on macOS 27.3. Connect stderr to a private PTY sized 53 × 14. Compare stdout on a second 71 × 19 PTY and a pipe. Read the kernel sizes at the masters, record output bytes separately from the result, close both ends and check the flags after exit. Exclude missing controls, a failed child or failed disposal. A wrong grid, a copied size on the pipe or any probe bytes refute the prediction.
+
+Replay M16.4b through an installed forwarded endpoint using only the observed host and backend sizes. Compare against the last occupied cell, withhold the widget grid as a negative control, and keep the next printable after pending wrap separate using M16.3. No claim of a fresh native window observation follows from replay.
