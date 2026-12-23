@@ -12,7 +12,10 @@ const link = uri => '\x1b]8;;' + uri + '\x1b\\'
 function encode(frame) {
   const {prefix, label, address, span, marks, url, theme} = frame
   const linked = url && span.link.kind === 'use' && span.link.route.every(step => step.kind === 'native')
-  const ink = span.foreground ? (theme.variant === 'light' ? '\x1b[34m' : '\x1b[36m') : ''
+  const light = theme.variant === 'light'
+  const foreground = {basic: light ? '34' : '36', indexed: light ? '38;5;21' : '38;5;51',
+    rgb: light ? '38;2;0;0;255' : '38;2;0;255;255'}
+  const ink = span.foreground ? '\x1b[' + foreground[span.foreground] + 'm' : ''
   const decorated = linked ? link(url) + label + link('') : label
   return prefix + sgr(span.begin) + ink + sgr(span.underline) + marks.open.map(sgr).join('') +
     decorated + marks.close.map(sgr).join('') + sgr(span.reset) + address
@@ -32,8 +35,9 @@ export async function draw(outputs, request, send) {
   }
   const partial = action.kind === 'partial'
   const open = partial ? '\x1b7' + margins(action.scroll) : '\x1b[?1049h'
+  // A refused write owns no state. The host handles any partially accepted batch.
+  await write(open, 'enter')
   try {
-    await write(open, 'enter')
     if (!frame.current()) return {frame, painted: false}
     const move = partial
       ? cup(action.scroll.row) + (action.scroll.direction === 'up' ? '\x1b[M' : '\x1bM') +

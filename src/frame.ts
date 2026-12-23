@@ -23,7 +23,7 @@ export type FrameRequest = Readonly<{
   symbol?: {readonly text: string; readonly ascii: string}
   attributes?: readonly Emphasis[]
   active?: readonly Emphasis[]
-  span?: Parameters<typeof planSpan>[1]
+  span?: Readonly<{ownsStyle?: boolean; startsAtDefault?: boolean}>
 }>
 
 // [LAW:single-enforcer] Rank all sinks, including the machine report, before consulting any layout.
@@ -50,17 +50,16 @@ export function planFrame(writers: readonly FrameWriter[], request: FrameRequest
 
   const theme = surface && 'status' in view ? readTheme(view, surface)
     : Object.freeze({variant: 'neutral', reason: 'unknown'} as const)
-  const {activation, ...owned} = request.span ?? {}
-  const subject = activation?.current
-  const applicable = activation && (!subject || (subject.label === label && subject.uri === url))
-  const span = planSpan(view, {...(active?.length ? {} : owned), ...(applicable && {activation})})
+  // [LAW:no-ambient-temporal-coupling] A new placement cannot inherit the previous label's click receipt.
+  const {ownsStyle = false, startsAtDefault = false} = request.span ?? {}
+  const span = planSpan(view, {ownsStyle: !active?.length && ownsStyle, startsAtDefault})
   const marks = planAttributes(view, attributes, active ?? (span.kind === 'write' && span.begin ? [] : undefined))
   if (span.kind !== 'write' || marks.kind !== 'write') return decline()
   const glyph = symbol && (matched && layout?.planText ? layout.planText(symbol.text, symbol, input)
     : planText(input, symbol.text, symbol))
   if (glyph?.action.kind === 'reroute') return decline()
   const prefix = glyph ? glyph.action.text + ' ' : ''
-  const address = url && span.link.text !== 'linked-label' ? ' ' + url : ''
+  const address = url ? ' ' + url : ''
   // [LAW:domain-language] The visible URL and actual substitute occupy cells too.
   const text = prefix + label + address
   const width = matched ? layout?.width?.measure(text) : undefined

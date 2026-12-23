@@ -62,8 +62,9 @@ def check_frame(steps, action, columns=16, theme='neutral', stale=False):
 
 
 def read(record, name='E149'):
+    encoder = 'd14/before/renderer.mjs' if name == 'E149' else '../../examples/renderer.mjs'
     cases = inspect(record, name, 'D14.2.md', 'frames', '0.43.0', 'Q14.1','M14.8b',
-        helpers=('../../examples/renderer.mjs','../../examples/run.mjs','../../test/probe-host.mjs',
+        helpers=(encoder,'../../examples/run.mjs','../../test/probe-host.mjs',
                  'region_pane.py','../clients.py'))
     require(cases['version'] == 'tmux 3.8a' and record['descriptions']['xterm-256color'] == dict(
         cup='\x1b[%i%p1%d;%p2%dH',el='\x1b[K',ed='\x1b[J',sc='\x1b7',rc='\x1b8',csr='\x1b[%i%p1%d;%p2%dr',
@@ -98,4 +99,4 @@ def read(record, name='E149'):
 
 
 if __name__ == '__main__':
-    replay(read, ['E149'])
+    replay(read, ['E149','E150'])

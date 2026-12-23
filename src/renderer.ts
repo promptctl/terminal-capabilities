@@ -1,4 +1,4 @@
-import {capture, type Capture, type Observation, type Operation} from './evidence.js'
+import {capture, sameScope, type Capture, type Observation, type Operation} from './evidence.js'
 import type {Geometry} from './geometry.js'
 import {planText} from './text.js'
 import type {WidthContext, WidthGrid} from './width.js'
@@ -99,11 +99,17 @@ export function rendererPlan(geometry: Geometry, context: WidthContext | undefin
   }
   return (sample: string, critical?: {ascii: string}, writer: Capture = base) => {
     // [LAW:one-source-of-truth] Keep the captured renderer readings, but apply the selected writer's policy.
-    const same = [writer.scope?.recipient, writer.receiver?.handle].every(handle => !handle || handle === id)
+    const paired = !base.scope || (writer.scope && sameScope(base.scope, writer.scope))
+    const same = paired && [writer.scope?.recipient, writer.receiver?.handle].every(handle => !handle || handle === id)
     const scope = writer.scope ?? Object.freeze({target: geometry.target, recipient: id || geometry.target, generation: 0})
     const fontGlyph = same ? glyphs.get(sample) : undefined
     const claims = same ? readings.get(sample) ?? [] : []
     const observations = [...writer.observations]
+    if (writer !== base && base.scope && paired) {
+      for (const entry of base.observations) {
+        if (entry.operation === 'glyph' || entry.operation.startsWith('text.')) observations.push(entry)
+      }
+    }
     function add({operation, value}: Claim, source: Observation['source']) {
       observations.push(Object.freeze({scope, sample, source, operation, value, kind: 'support', when: 'before'}))
     }

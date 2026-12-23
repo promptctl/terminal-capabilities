@@ -89,3 +89,47 @@ test('theme follows the selected session and its invalidations without taking in
   assert.equal(frame().theme.variant,'neutral')
   s.close()
 })
+
+test('a refused acquisition owns no cleanup and a changed width provider retires delayed paint', async () => {
+  const {writer} = host()
+  const steps = []
+  try {
+    await assert.rejects(draw([writer],diagnostic,async (_,bytes,step) => {
+      steps.push(step)
+      if (step === 'enter') throw Error('not accepted')
+    }), /not accepted/)
+    assert.deepEqual(steps, ['enter'])
+    steps.length = 0
+    await draw([writer],diagnostic,(_,bytes,step) => {
+      steps.push(step)
+      if (step === 'enter') provider.version = '2'
+    })
+    assert.deepEqual(steps,['enter','leave'])
+  } finally {
+    provider.version = '1'
+    writer.layout.close()
+  }
+})
+
+test('layout text observations still challenge a same-scope measurement', () => {
+  const scope = {target:'stderr',recipient:'editor',generation:1}
+  const view = snapshot({...base,scope})
+  const text = snapshot({...base,scope,observations:[{scope,operation:'text.glyph',sample:'✓',
+    kind:'support',when:'before',source:'host',value:false}]}).input
+  const layout = watchLayout(output, () => ({text,renderer:{grid:{id:'editor',columns:16,rows:6},
+    font:'A',samples:[{text:'✓',decoded:'✓',resolvedGlyphs:[9]}]}}))
+  const frame = planFrame([{view,layout}], diagnostic)
+  assert.equal(frame.glyph.glyph.support,'conflict')
+  assert.equal(frame.prefix,'! ')
+  const next = snapshot({...base, scope:{...scope,generation:2}})
+  assert.equal(planFrame([{view:next,layout}],diagnostic).glyph.glyph.support,'unknown')
+  layout.close()
+})
+
+test('the encoder uses the selected foreground, even with basic stripped', async () => {
+  const view = snapshot({...base,depth:'rgb',formatter:{'colour.basic':'strip'}})
+  let emitted
+  await draw([{view}], {...diagnostic,span:{ownsStyle:true}}, (_,bytes) => { emitted = bytes })
+  assert.ok(emitted.includes('\x1b[38;2;0;255;255m'))
+  assert.ok(!emitted.includes('\x1b[36m'))
+})

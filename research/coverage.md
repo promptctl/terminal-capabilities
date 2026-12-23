@@ -22,7 +22,7 @@ Each row names what a caller can rely on for that operation and path. A dash mea
 | Same widget | save, visibility and alternate screen | [E59 and E140](implementation/D14.1.md) | initial state and reverse operation | reversible pairs | 0.40.0 editor | interruption and initial visibility |
 | macOS tmux 3.8a pane and mounted xterm.js 6 | margins, relative origin, scroll, automatic and pending wrap | [E143–145](implementation/D14.1a.md) | caller state and route | eligible region and direction | 0.41.0 editor | inherited region, interruption and shell handoff |
 | xterm.js 6 direct, tmux 3.8a, Screen 4.00.03 | six attributes and selective resets | [E54, E147–148](implementation/D14.1b.md) | exact templates, build and path | scoped marks and reset effects | 0.42.0 nested renderer | destination and missing reset |
-| Node 20/26 and guarded Chrome 159 | planFrame and writer isolation | [E149](implementation/D14.2.md) | sinks, state and encoder | append, partial, full or decline | 0.43.0 diagnostic | stale frame retired |
-| Mounted xterm.js 6 and private tmux 3.8a | redraw, style, theme and shell recovery | [E149](implementation/D14.2.md) | host-controlled input and layout | fallback, exact link cells and background | 0.43.0 editor | resize, missing restore, interruption |
+| Node 20/26 and guarded Chrome 159 | planFrame and writer isolation | [E149–150](implementation/D14.2.md) | sinks, state and encoder | append, partial, full or decline | 0.43.0 diagnostic | stale frame retired |
+| Mounted xterm.js 6 and private tmux 3.8a | redraw, style, theme and shell recovery | [E149–150](implementation/D14.2.md) | host-controlled input and layout | fallback, exact link cells and background | 0.43.0 editor | resize, missing restore, interruption |
 
 [Replay the installed comparison](implementation/D7.1.md). A requested grid is independent of cursor position, font coverage and the outer window.
