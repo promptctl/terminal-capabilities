@@ -582,3 +582,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F113
 
 [D14.2](implementation/D14.2.md) · An installed diagnostic preserved adjacent rows, the report and the next shell prompt. It skipped an acquired frame on resize and appended when it lost a reset. The next theme followed a changed background without gating the first frame.
+
+## F114
+
+[D14.3](implementation/D14.3.md) · The installed 0.43.0 caller appended a readable diagnostic with ordinary writer facts. With measured width and screen ownership it redrew in place. Filtering the margin reset behind an unchanged declaration left rows 2–5 active even though the text, copied label, URI and NEXT position all passed. Declaring the filter made the same caller append.
