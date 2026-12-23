@@ -335,3 +335,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F112 · Nested attributes and selective resets](implementation/D14.1b.md) · `python3 -IB research/implementation/nested_read.py`
 
 [F113 · Renderer frame decisions and recovery](implementation/D14.2.md) · `python3 -IB research/implementation/frames_read.py`
+
+[F114 · Renderer adoption and remaining host checks](implementation/D14.3.md) · `python3 -IB research/implementation/adoption_read.py`

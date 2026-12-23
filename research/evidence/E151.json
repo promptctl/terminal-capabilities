@@ -1,0 +1,2711 @@
+{
+  "question": "Q30.1",
+  "method": "M30.5",
+  "node": "v26.15.0",
+  "package": "0.43.0",
+  "sha256": "ee17ff76d3f54cc1b166d49b1c538c1a4580abbe44039ed6197e13f923bd4f66",
+  "utc": "2026-12-23T00:08:33.588670+00:00",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "elapsed_ns": 2190852041,
+  "descriptions": {
+    "xterm-256color": {
+      "cup": "\u001b[%i%p1%d;%p2%dH",
+      "el": "\u001b[K",
+      "csr": "\u001b[%i%p1%d;%p2%dr",
+      "sc": "\u001b7",
+      "rc": "\u001b8",
+      "ind": "\n",
+      "dl1": "\u001b[M"
+    }
+  },
+  "tools": {
+    "drawing.py": "2278542c7171507a8e24028d659a48bd8fa8e3113680ce514e19385b4da49f95",
+    "widget.mjs": "e6aebac097bbd900ecc66c31bcb259ebd826c4ee39626b0fc5322a472366e312",
+    "renderer.mjs": "d9376aee046a9f77f0394b7d2681bac281a518241d5dd5374132116c8f2a5a76"
+  },
+  "recorder": "9a6ec7efed0c911e0bc1772f2efed4970ee49f39ba7f21f4320d2eb29b33bed8",
+  "caller": "fdbb69c820ede1b93ebf69dcffb2efeb381a2338500dc1e2213cd24fec83449c",
+  "exit": 0,
+  "diagnostics": "",
+  "controls": {
+    "display/package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1",
+    "evidence/E77.json": "4bea74ebecd93977fb210732d76a1df5af576c721dbacd0395d83c72ab7e78e4",
+    "evidence/E78.json": "289f2887b306c5ad0ab4ece941c4fdcc80f94f47bcb0d97b1f50d7bb9c1023ef",
+    "evidence/E79.json": "15109e14f788177711c8a13dca68b39dbe2168d60d62c014c8bca37900024fea",
+    "evidence/E79b.json": "66903f773b3d1da3b40c35c95397c0045058db2dd9e6e45ef702e5420de30222",
+    "evidence/E143.json": "3f56997b1009e1bf35d0f7796d91970240367ffa15bbb2a98f6d37c7f8a2672e",
+    "evidence/E146.json": "7b8add4a6e197f38e83664e6b2a882d8c95ad0d788e562090d8d17d73841c852",
+    "evidence/E150.json": "07d7520bd88c39fd621cadbb8922e26fb23a5eed0aa0029a64abc786f2bc7c96"
+  },
+  "result": {
+    "chrome": "159.0.8154.113",
+    "engine": "6.0.0",
+    "errors": [],
+    "cases": {
+      "local/direct": {
+        "caller": "local",
+        "change": "direct",
+        "sent": {
+          "enter": "\u001b7\u001b[2;5r",
+          "paint": "\u001b[5;1H\n! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a",
+          "leave": "\u001b[r\u001b8"
+        },
+        "seen": {
+          "enter": {
+            "bytes": "\u001b7\u001b[2;5r",
+            "ms": 190,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              0
+            ],
+            "base": 1,
+            "region": [
+              1,
+              4
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "A",
+              "B",
+              "C",
+              "D",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "A",
+              "B",
+              "C",
+              "D",
+              "FOOTER"
+            ]
+          },
+          "paint": {
+            "bytes": "\u001b[5;1H\n! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a",
+            "ms": 223.10000002384186,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              15,
+              4
+            ],
+            "base": 1,
+            "region": [
+              1,
+              4
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ]
+          },
+          "leave": {
+            "bytes": "\u001b[r\u001b8",
+            "ms": 256.8000000715256,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              2
+            ],
+            "base": 1,
+            "region": [
+              0,
+              5
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ]
+          }
+        },
+        "calibration": {
+          "bytes": "中Ω",
+          "ms": 123.5,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            3,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "中Ω",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "中Ω",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "inputs": {
+          "sink": "stderr",
+          "target": {
+            "output": {
+              "kind": "browser",
+              "columns": 16,
+              "rows": 6
+            },
+            "build": {
+              "product": "xterm.js",
+              "version": "6.0.0"
+            },
+            "env": {
+              "TERM": "xterm-256color"
+            },
+            "path": "direct",
+            "motion": "always",
+            "terminfo": {
+              "term": "xterm-256color",
+              "origin": "curses",
+              "status": "found",
+              "values": {
+                "cup": "\u001b[%i%p1%d;%p2%dH",
+                "el": "\u001b[K",
+                "csr": "\u001b[%i%p1%d;%p2%dr",
+                "sc": "\u001b7",
+                "rc": "\u001b8",
+                "ind": "\n",
+                "dl1": "\u001b[M"
+              }
+            },
+            "formatter": {}
+          },
+          "samples": [
+            {
+              "text": "中Ω",
+              "cells": 3
+            }
+          ],
+          "screen": {
+            "origin": "screen",
+            "buffer": "main",
+            "margins": {
+              "top": 1,
+              "bottom": 6
+            },
+            "saved": "free",
+            "autoWrap": true,
+            "pendingWrap": false
+          }
+        },
+        "hostNs": 29467792,
+        "seed": {
+          "bytes": "\u001b[H\u001b[2JHISTORY\r\nHEADER\r\nA\r\nB\r\nC\r\nD\r\nFOOTER\u001b[3;1H",
+          "ms": 156.80000007152557,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            2
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "firstNs": 139959,
+        "paintNs": 66104167,
+        "label": {
+          "cells": [
+            [
+              "!",
+              false,
+              null
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "中",
+              true,
+              "https://a"
+            ],
+            [
+              "",
+              true,
+              "https://a"
+            ],
+            [
+              "Ω",
+              true,
+              "https://a"
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "h",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "p",
+              false,
+              null
+            ],
+            [
+              "s",
+              false,
+              null
+            ],
+            [
+              ":",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "a",
+              false,
+              null
+            ],
+            [
+              "",
+              false,
+              null
+            ]
+          ],
+          "selection": "! 中Ω https://a",
+          "copy": "! 中Ω https://a"
+        },
+        "action": {
+          "kind": "partial"
+        },
+        "next": {
+          "bytes": "NEXT",
+          "ms": 290,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            4,
+            2
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "B",
+            "NEXT",
+            "D",
+            "! 中Ω https://a",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "B",
+            "NEXT",
+            "D",
+            "! 中Ω https://a",
+            "FOOTER"
+          ]
+        },
+        "disposed": true
+      },
+      "ordinary/direct": {
+        "caller": "ordinary",
+        "change": "direct",
+        "sent": {
+          "append": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n"
+        },
+        "seen": {
+          "append": {
+            "bytes": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n",
+            "ms": 390.10000002384186,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              4
+            ],
+            "base": 1,
+            "region": [
+              0,
+              5
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "A",
+              "B",
+              "! 中Ω https://a",
+              "D",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "A",
+              "B",
+              "! 中Ω https://a",
+              "D",
+              "FOOTER"
+            ]
+          }
+        },
+        "inputs": {
+          "sink": "stderr",
+          "target": {
+            "output": {
+              "kind": "browser",
+              "columns": 16,
+              "rows": 6
+            },
+            "build": {
+              "product": "xterm.js",
+              "version": "6.0.0"
+            },
+            "env": {
+              "TERM": "xterm-256color"
+            },
+            "path": "direct",
+            "motion": "always",
+            "terminfo": {
+              "term": "xterm-256color",
+              "origin": "curses",
+              "status": "found",
+              "values": {
+                "cup": "\u001b[%i%p1%d;%p2%dH",
+                "el": "\u001b[K",
+                "csr": "\u001b[%i%p1%d;%p2%dr",
+                "sc": "\u001b7",
+                "rc": "\u001b8",
+                "ind": "\n",
+                "dl1": "\u001b[M"
+              }
+            },
+            "formatter": {}
+          }
+        },
+        "hostNs": 8458,
+        "seed": {
+          "bytes": "\u001b[H\u001b[2JHISTORY\r\nHEADER\r\nA\r\nB\r\nC\r\nD\r\nFOOTER\u001b[3;1H",
+          "ms": 323.5,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            2
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "firstNs": 2430541,
+        "action": {
+          "kind": "append",
+          "reason": "width.unknown"
+        },
+        "position": {
+          "bytes": "\u001b[4;1H",
+          "ms": 356.7000000476837,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            3
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "paintNs": 66729333,
+        "label": {
+          "cells": [
+            [
+              "!",
+              false,
+              null
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "中",
+              true,
+              "https://a"
+            ],
+            [
+              "",
+              true,
+              "https://a"
+            ],
+            [
+              "Ω",
+              true,
+              "https://a"
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "h",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "p",
+              false,
+              null
+            ],
+            [
+              "s",
+              false,
+              null
+            ],
+            [
+              ":",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "a",
+              false,
+              null
+            ],
+            [
+              "",
+              false,
+              null
+            ]
+          ],
+          "selection": "! 中Ω https://a",
+          "copy": "! 中Ω https://a"
+        },
+        "next": {
+          "bytes": "NEXT",
+          "ms": 423.40000009536743,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            4,
+            4
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "! 中Ω https://a",
+            "NEXT",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "! 中Ω https://a",
+            "NEXT",
+            "FOOTER"
+          ]
+        },
+        "disposed": true
+      },
+      "host/direct": {
+        "caller": "host",
+        "change": "direct",
+        "sent": {
+          "enter": "\u001b7\u001b[2;5r",
+          "paint": "\u001b[2;1H\u001b[M\u001b[5;1H\u001b[K! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a",
+          "leave": "\u001b[r\u001b8"
+        },
+        "seen": {
+          "enter": {
+            "bytes": "\u001b7\u001b[2;5r",
+            "ms": 523.4000000953674,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              0
+            ],
+            "base": 1,
+            "region": [
+              1,
+              4
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "A",
+              "B",
+              "C",
+              "D",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "A",
+              "B",
+              "C",
+              "D",
+              "FOOTER"
+            ]
+          },
+          "paint": {
+            "bytes": "\u001b[2;1H\u001b[M\u001b[5;1H\u001b[K! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a",
+            "ms": 556.8000000715256,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              15,
+              4
+            ],
+            "base": 1,
+            "region": [
+              1,
+              4
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ]
+          },
+          "leave": {
+            "bytes": "\u001b[r\u001b8",
+            "ms": 590,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              2
+            ],
+            "base": 1,
+            "region": [
+              0,
+              5
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ]
+          }
+        },
+        "calibration": {
+          "bytes": "中Ω",
+          "ms": 456.7000000476837,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            3,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "中Ω",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "中Ω",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "inputs": {
+          "sink": "stderr",
+          "target": {
+            "output": {
+              "kind": "browser",
+              "columns": 16,
+              "rows": 6
+            },
+            "build": {
+              "product": "xterm.js",
+              "version": "6.0.0"
+            },
+            "env": {
+              "TERM": "xterm-256color"
+            },
+            "path": "direct",
+            "motion": "always",
+            "terminfo": {
+              "term": "xterm-256color",
+              "origin": "curses",
+              "status": "found",
+              "values": {
+                "cup": "\u001b[%i%p1%d;%p2%dH",
+                "el": "\u001b[K",
+                "csr": "\u001b[%i%p1%d;%p2%dr",
+                "sc": "\u001b7",
+                "rc": "\u001b8",
+                "ind": "\n",
+                "dl1": "\u001b[M"
+              }
+            },
+            "formatter": {}
+          },
+          "samples": [
+            {
+              "text": "中Ω",
+              "cells": 3
+            }
+          ],
+          "screen": {
+            "origin": "screen",
+            "buffer": "main",
+            "margins": {
+              "top": 1,
+              "bottom": 6
+            },
+            "saved": "free",
+            "autoWrap": true,
+            "pendingWrap": false
+          }
+        },
+        "hostNs": 30008208,
+        "seed": {
+          "bytes": "\u001b[H\u001b[2JHISTORY\r\nHEADER\r\nA\r\nB\r\nC\r\nD\r\nFOOTER\u001b[3;1H",
+          "ms": 490,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            2
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "firstNs": 1002625,
+        "action": {
+          "kind": "partial",
+          "scroll": {
+            "kind": "confine",
+            "top": 2,
+            "bottom": 5,
+            "direction": "up",
+            "row": 2,
+            "offset": 0,
+            "reset": {
+              "top": 1,
+              "bottom": 6
+            }
+          },
+          "paint": 5
+        },
+        "paintNs": 66750250,
+        "label": {
+          "cells": [
+            [
+              "!",
+              false,
+              null
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "中",
+              true,
+              "https://a"
+            ],
+            [
+              "",
+              true,
+              "https://a"
+            ],
+            [
+              "Ω",
+              true,
+              "https://a"
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "h",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "p",
+              false,
+              null
+            ],
+            [
+              "s",
+              false,
+              null
+            ],
+            [
+              ":",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "a",
+              false,
+              null
+            ],
+            [
+              "",
+              false,
+              null
+            ]
+          ],
+          "selection": "! 中Ω https://a",
+          "copy": "! 中Ω https://a"
+        },
+        "next": {
+          "bytes": "NEXT",
+          "ms": 623.5,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            4,
+            2
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "B",
+            "NEXT",
+            "D",
+            "! 中Ω https://a",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "B",
+            "NEXT",
+            "D",
+            "! 中Ω https://a",
+            "FOOTER"
+          ]
+        },
+        "disposed": true
+      },
+      "local/filtered": {
+        "caller": "local",
+        "change": "filtered",
+        "sent": {
+          "append": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n"
+        },
+        "seen": {
+          "append": {
+            "bytes": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n",
+            "ms": 756.8000000715256,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              4
+            ],
+            "base": 1,
+            "region": [
+              0,
+              5
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "A",
+              "B",
+              "! 中Ω https://a",
+              "D",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "A",
+              "B",
+              "! 中Ω https://a",
+              "D",
+              "FOOTER"
+            ]
+          }
+        },
+        "calibration": {
+          "bytes": "中Ω",
+          "ms": 656.8000000715256,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            3,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "中Ω",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "中Ω",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "inputs": {
+          "sink": "stderr",
+          "target": {
+            "output": {
+              "kind": "browser",
+              "columns": 16,
+              "rows": 6
+            },
+            "build": {
+              "product": "xterm.js",
+              "version": "6.0.0"
+            },
+            "env": {
+              "TERM": "xterm-256color"
+            },
+            "path": "direct",
+            "motion": "always",
+            "terminfo": {
+              "term": "xterm-256color",
+              "origin": "curses",
+              "status": "found",
+              "values": {
+                "cup": "\u001b[%i%p1%d;%p2%dH",
+                "el": "\u001b[K",
+                "csr": "\u001b[%i%p1%d;%p2%dr",
+                "sc": "\u001b7",
+                "rc": "\u001b8",
+                "ind": "\n",
+                "dl1": "\u001b[M"
+              }
+            },
+            "formatter": {
+              "margins.reset": "strip"
+            }
+          },
+          "samples": [
+            {
+              "text": "中Ω",
+              "cells": 3
+            }
+          ],
+          "screen": {
+            "origin": "screen",
+            "buffer": "main",
+            "margins": {
+              "top": 1,
+              "bottom": 6
+            },
+            "saved": "free",
+            "autoWrap": true,
+            "pendingWrap": false
+          }
+        },
+        "hostNs": 30101500,
+        "seed": {
+          "bytes": "\u001b[H\u001b[2JHISTORY\r\nHEADER\r\nA\r\nB\r\nC\r\nD\r\nFOOTER\u001b[3;1H",
+          "ms": 690.1000000238419,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            2
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "firstNs": 18125,
+        "position": {
+          "bytes": "\u001b[4;1H",
+          "ms": 723.6000000238419,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            3
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "paintNs": 67015583,
+        "label": {
+          "cells": [
+            [
+              "!",
+              false,
+              null
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "中",
+              true,
+              "https://a"
+            ],
+            [
+              "",
+              true,
+              "https://a"
+            ],
+            [
+              "Ω",
+              true,
+              "https://a"
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "h",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "p",
+              false,
+              null
+            ],
+            [
+              "s",
+              false,
+              null
+            ],
+            [
+              ":",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "a",
+              false,
+              null
+            ],
+            [
+              "",
+              false,
+              null
+            ]
+          ],
+          "selection": "! 中Ω https://a",
+          "copy": "! 中Ω https://a"
+        },
+        "action": {
+          "kind": "append"
+        },
+        "next": {
+          "bytes": "NEXT",
+          "ms": 790.2000000476837,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            4,
+            4
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "! 中Ω https://a",
+            "NEXT",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "! 中Ω https://a",
+            "NEXT",
+            "FOOTER"
+          ]
+        },
+        "disposed": true
+      },
+      "ordinary/filtered": {
+        "caller": "ordinary",
+        "change": "filtered",
+        "sent": {
+          "append": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n"
+        },
+        "seen": {
+          "append": {
+            "bytes": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n",
+            "ms": 890,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              4
+            ],
+            "base": 1,
+            "region": [
+              0,
+              5
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "A",
+              "B",
+              "! 中Ω https://a",
+              "D",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "A",
+              "B",
+              "! 中Ω https://a",
+              "D",
+              "FOOTER"
+            ]
+          }
+        },
+        "inputs": {
+          "sink": "stderr",
+          "target": {
+            "output": {
+              "kind": "browser",
+              "columns": 16,
+              "rows": 6
+            },
+            "build": {
+              "product": "xterm.js",
+              "version": "6.0.0"
+            },
+            "env": {
+              "TERM": "xterm-256color"
+            },
+            "path": "direct",
+            "motion": "always",
+            "terminfo": {
+              "term": "xterm-256color",
+              "origin": "curses",
+              "status": "found",
+              "values": {
+                "cup": "\u001b[%i%p1%d;%p2%dH",
+                "el": "\u001b[K",
+                "csr": "\u001b[%i%p1%d;%p2%dr",
+                "sc": "\u001b7",
+                "rc": "\u001b8",
+                "ind": "\n",
+                "dl1": "\u001b[M"
+              }
+            },
+            "formatter": {
+              "margins.reset": "strip"
+            }
+          }
+        },
+        "hostNs": 13625,
+        "seed": {
+          "bytes": "\u001b[H\u001b[2JHISTORY\r\nHEADER\r\nA\r\nB\r\nC\r\nD\r\nFOOTER\u001b[3;1H",
+          "ms": 823.6000000238419,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            2
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "firstNs": 725792,
+        "action": {
+          "kind": "append",
+          "reason": "width.unknown"
+        },
+        "position": {
+          "bytes": "\u001b[4;1H",
+          "ms": 856.8000000715256,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            3
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "paintNs": 66325042,
+        "label": {
+          "cells": [
+            [
+              "!",
+              false,
+              null
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "中",
+              true,
+              "https://a"
+            ],
+            [
+              "",
+              true,
+              "https://a"
+            ],
+            [
+              "Ω",
+              true,
+              "https://a"
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "h",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "p",
+              false,
+              null
+            ],
+            [
+              "s",
+              false,
+              null
+            ],
+            [
+              ":",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "a",
+              false,
+              null
+            ],
+            [
+              "",
+              false,
+              null
+            ]
+          ],
+          "selection": "! 中Ω https://a",
+          "copy": "! 中Ω https://a"
+        },
+        "next": {
+          "bytes": "NEXT",
+          "ms": 923.5,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            4,
+            4
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "! 中Ω https://a",
+            "NEXT",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "! 中Ω https://a",
+            "NEXT",
+            "FOOTER"
+          ]
+        },
+        "disposed": true
+      },
+      "host/filtered": {
+        "caller": "host",
+        "change": "filtered",
+        "sent": {
+          "append": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n"
+        },
+        "seen": {
+          "append": {
+            "bytes": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n",
+            "ms": 1056.8000000715256,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              4
+            ],
+            "base": 1,
+            "region": [
+              0,
+              5
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "A",
+              "B",
+              "! 中Ω https://a",
+              "D",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "A",
+              "B",
+              "! 中Ω https://a",
+              "D",
+              "FOOTER"
+            ]
+          }
+        },
+        "calibration": {
+          "bytes": "中Ω",
+          "ms": 956.7000000476837,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            3,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "中Ω",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "中Ω",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "inputs": {
+          "sink": "stderr",
+          "target": {
+            "output": {
+              "kind": "browser",
+              "columns": 16,
+              "rows": 6
+            },
+            "build": {
+              "product": "xterm.js",
+              "version": "6.0.0"
+            },
+            "env": {
+              "TERM": "xterm-256color"
+            },
+            "path": "direct",
+            "motion": "always",
+            "terminfo": {
+              "term": "xterm-256color",
+              "origin": "curses",
+              "status": "found",
+              "values": {
+                "cup": "\u001b[%i%p1%d;%p2%dH",
+                "el": "\u001b[K",
+                "csr": "\u001b[%i%p1%d;%p2%dr",
+                "sc": "\u001b7",
+                "rc": "\u001b8",
+                "ind": "\n",
+                "dl1": "\u001b[M"
+              }
+            },
+            "formatter": {
+              "margins.reset": "strip"
+            }
+          },
+          "samples": [
+            {
+              "text": "中Ω",
+              "cells": 3
+            }
+          ],
+          "screen": {
+            "origin": "screen",
+            "buffer": "main",
+            "margins": {
+              "top": 1,
+              "bottom": 6
+            },
+            "saved": "free",
+            "autoWrap": true,
+            "pendingWrap": false
+          }
+        },
+        "hostNs": 29963209,
+        "seed": {
+          "bytes": "\u001b[H\u001b[2JHISTORY\r\nHEADER\r\nA\r\nB\r\nC\r\nD\r\nFOOTER\u001b[3;1H",
+          "ms": 990.2000000476837,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            2
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "firstNs": 1461250,
+        "action": {
+          "kind": "append",
+          "reason": "formatter.strip"
+        },
+        "position": {
+          "bytes": "\u001b[4;1H",
+          "ms": 1023.5,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            3
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "paintNs": 66220250,
+        "label": {
+          "cells": [
+            [
+              "!",
+              false,
+              null
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "中",
+              true,
+              "https://a"
+            ],
+            [
+              "",
+              true,
+              "https://a"
+            ],
+            [
+              "Ω",
+              true,
+              "https://a"
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "h",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "p",
+              false,
+              null
+            ],
+            [
+              "s",
+              false,
+              null
+            ],
+            [
+              ":",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "a",
+              false,
+              null
+            ],
+            [
+              "",
+              false,
+              null
+            ]
+          ],
+          "selection": "! 中Ω https://a",
+          "copy": "! 中Ω https://a"
+        },
+        "next": {
+          "bytes": "NEXT",
+          "ms": 1090.2000000476837,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            4,
+            4
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "! 中Ω https://a",
+            "NEXT",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "! 中Ω https://a",
+            "NEXT",
+            "FOOTER"
+          ]
+        },
+        "disposed": true
+      },
+      "host/withheld": {
+        "caller": "host",
+        "change": "withheld",
+        "sent": {
+          "append": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n"
+        },
+        "seen": {
+          "append": {
+            "bytes": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n",
+            "ms": 1190.2000000476837,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              4
+            ],
+            "base": 1,
+            "region": [
+              0,
+              5
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "A",
+              "B",
+              "! 中Ω https://a",
+              "D",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "A",
+              "B",
+              "! 中Ω https://a",
+              "D",
+              "FOOTER"
+            ]
+          }
+        },
+        "inputs": {
+          "sink": "stderr",
+          "target": {
+            "output": {
+              "kind": "browser",
+              "columns": 16,
+              "rows": 6
+            },
+            "build": {
+              "product": "xterm.js",
+              "version": "6.0.0"
+            },
+            "env": {
+              "TERM": "xterm-256color"
+            },
+            "path": "direct",
+            "motion": "always",
+            "terminfo": {
+              "term": "xterm-256color",
+              "origin": "curses",
+              "status": "found",
+              "values": {
+                "cup": "\u001b[%i%p1%d;%p2%dH",
+                "el": "\u001b[K",
+                "csr": "\u001b[%i%p1%d;%p2%dr",
+                "sc": "\u001b7",
+                "rc": "\u001b8",
+                "ind": "\n",
+                "dl1": "\u001b[M"
+              }
+            },
+            "formatter": {}
+          },
+          "screen": {
+            "origin": "screen",
+            "buffer": "main",
+            "margins": {
+              "top": 1,
+              "bottom": 6
+            },
+            "saved": "free",
+            "autoWrap": true,
+            "pendingWrap": false
+          }
+        },
+        "hostNs": 6334,
+        "seed": {
+          "bytes": "\u001b[H\u001b[2JHISTORY\r\nHEADER\r\nA\r\nB\r\nC\r\nD\r\nFOOTER\u001b[3;1H",
+          "ms": 1123.4000000953674,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            2
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "firstNs": 1845875,
+        "action": {
+          "kind": "append",
+          "reason": "width.unknown"
+        },
+        "position": {
+          "bytes": "\u001b[4;1H",
+          "ms": 1156.8000000715256,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            3
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "paintNs": 66126500,
+        "label": {
+          "cells": [
+            [
+              "!",
+              false,
+              null
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "中",
+              true,
+              "https://a"
+            ],
+            [
+              "",
+              true,
+              "https://a"
+            ],
+            [
+              "Ω",
+              true,
+              "https://a"
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "h",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "p",
+              false,
+              null
+            ],
+            [
+              "s",
+              false,
+              null
+            ],
+            [
+              ":",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "a",
+              false,
+              null
+            ],
+            [
+              "",
+              false,
+              null
+            ]
+          ],
+          "selection": "! 中Ω https://a",
+          "copy": "! 中Ω https://a"
+        },
+        "next": {
+          "bytes": "NEXT",
+          "ms": 1223.5,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            4,
+            4
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "! 中Ω https://a",
+            "NEXT",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "! 中Ω https://a",
+            "NEXT",
+            "FOOTER"
+          ]
+        },
+        "disposed": true
+      },
+      "host/stale": {
+        "caller": "host",
+        "change": "stale",
+        "sent": {
+          "enter": "\u001b7\u001b[2;5r",
+          "paint": "\u001b[2;1H\u001b[M\u001b[5;1H\u001b[K! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a",
+          "leave": "\u001b[r\u001b8"
+        },
+        "seen": {
+          "enter": {
+            "bytes": "\u001b7\u001b[2;5r",
+            "ms": 1323.5,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              0
+            ],
+            "base": 1,
+            "region": [
+              1,
+              4
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "A",
+              "B",
+              "C",
+              "D",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "A",
+              "B",
+              "C",
+              "D",
+              "FOOTER"
+            ]
+          },
+          "paint": {
+            "bytes": "\u001b[2;1H\u001b[M\u001b[5;1H\u001b[K! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a",
+            "ms": 1356.9000000953674,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              15,
+              4
+            ],
+            "base": 1,
+            "region": [
+              1,
+              4
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ]
+          },
+          "leave": {
+            "bytes": "\u001b8",
+            "ms": 1390.3000000715256,
+            "reply": "",
+            "screen": "normal",
+            "hidden": false,
+            "painted": true,
+            "cursor": [
+              0,
+              2
+            ],
+            "base": 1,
+            "region": [
+              1,
+              4
+            ],
+            "wrap": true,
+            "origin": false,
+            "lines": [
+              "HISTORY",
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ],
+            "dom": [
+              "HEADER",
+              "B",
+              "C",
+              "D",
+              "! 中Ω https://a",
+              "FOOTER"
+            ]
+          }
+        },
+        "calibration": {
+          "bytes": "中Ω",
+          "ms": 1256.8000000715256,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            3,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "中Ω",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "中Ω",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "inputs": {
+          "sink": "stderr",
+          "target": {
+            "output": {
+              "kind": "browser",
+              "columns": 16,
+              "rows": 6
+            },
+            "build": {
+              "product": "xterm.js",
+              "version": "6.0.0"
+            },
+            "env": {
+              "TERM": "xterm-256color"
+            },
+            "path": "direct",
+            "motion": "always",
+            "terminfo": {
+              "term": "xterm-256color",
+              "origin": "curses",
+              "status": "found",
+              "values": {
+                "cup": "\u001b[%i%p1%d;%p2%dH",
+                "el": "\u001b[K",
+                "csr": "\u001b[%i%p1%d;%p2%dr",
+                "sc": "\u001b7",
+                "rc": "\u001b8",
+                "ind": "\n",
+                "dl1": "\u001b[M"
+              }
+            },
+            "formatter": {}
+          },
+          "samples": [
+            {
+              "text": "中Ω",
+              "cells": 3
+            }
+          ],
+          "screen": {
+            "origin": "screen",
+            "buffer": "main",
+            "margins": {
+              "top": 1,
+              "bottom": 6
+            },
+            "saved": "free",
+            "autoWrap": true,
+            "pendingWrap": false
+          }
+        },
+        "hostNs": 24727167,
+        "seed": {
+          "bytes": "\u001b[H\u001b[2JHISTORY\r\nHEADER\r\nA\r\nB\r\nC\r\nD\r\nFOOTER\u001b[3;1H",
+          "ms": 1290.1000000238419,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            0,
+            2
+          ],
+          "base": 1,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "A",
+            "B",
+            "C",
+            "D",
+            "FOOTER"
+          ]
+        },
+        "firstNs": 1295625,
+        "action": {
+          "kind": "partial",
+          "scroll": {
+            "kind": "confine",
+            "top": 2,
+            "bottom": 5,
+            "direction": "up",
+            "row": 2,
+            "offset": 0,
+            "reset": {
+              "top": 1,
+              "bottom": 6
+            }
+          },
+          "paint": 5
+        },
+        "paintNs": 66811584,
+        "label": {
+          "cells": [
+            [
+              "!",
+              false,
+              null
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "中",
+              true,
+              "https://a"
+            ],
+            [
+              "",
+              true,
+              "https://a"
+            ],
+            [
+              "Ω",
+              true,
+              "https://a"
+            ],
+            [
+              " ",
+              false,
+              null
+            ],
+            [
+              "h",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "t",
+              false,
+              null
+            ],
+            [
+              "p",
+              false,
+              null
+            ],
+            [
+              "s",
+              false,
+              null
+            ],
+            [
+              ":",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "/",
+              false,
+              null
+            ],
+            [
+              "a",
+              false,
+              null
+            ],
+            [
+              "",
+              false,
+              null
+            ]
+          ],
+          "selection": "! 中Ω https://a",
+          "copy": "! 中Ω https://a"
+        },
+        "next": {
+          "bytes": "NEXT",
+          "ms": 1423.5,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            4,
+            2
+          ],
+          "base": 1,
+          "region": [
+            1,
+            4
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "HISTORY",
+            "HEADER",
+            "B",
+            "NEXT",
+            "D",
+            "! 中Ω https://a",
+            "FOOTER"
+          ],
+          "dom": [
+            "HEADER",
+            "B",
+            "NEXT",
+            "D",
+            "! 中Ω https://a",
+            "FOOTER"
+          ]
+        },
+        "disposed": true
+      }
+    },
+    "closed": true,
+    "disconnected": true
+  }
+}

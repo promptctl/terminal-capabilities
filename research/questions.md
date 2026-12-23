@@ -119,6 +119,8 @@ See [F20–F25](findings.md#f20) for the first observations. Q21.1 and Q23.1 nar
 
 **Which detector work can an adopter actually delete?** Compare an incumbent caller, an installed package given pre-write facts, and the same package with the host's additional evidence. A decision may need a host fact, a local heuristic or neither. Record which branches disappear and whether the recipient still gets the intended effect and recovery. Challenge the distinction with the smallest omitted, stale or conflicting input. Start with [the twelve caller jobs](../design-docs/12-next-stage.md#twelve-workflows).
 
+The [renderer handoff](implementation/D14.3.md) adds a discriminator to Q30.1 and [Q14.1](comparisons.md#q141--m148b). Can a delivery change leave the same text and next marker while changing scroll margins? Compare the sender's reset with the bytes after the formatter. Check recovery at the recipient before another control write. Compare a current and a cached formatter declaration against the same changed path.
+
 ### Q31.1
 
 **When does a once-correct action point at the wrong recipient without a resize or reconnect?** In a [widget](findings.md#f52), replace the activation provider or destination under the same stationary pointer. Vary pointer motion and redraw separately. An integration needs to know whether the current label still opens the intended destination. Compare actual intercepted callbacks on the span and both neighbours with fresh-widget controls. A registration list alone cannot distinguish a cached old target.
