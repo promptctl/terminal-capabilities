@@ -86,7 +86,13 @@ export function watchLayout(source: Writer | (() => Geometry), profile: (grid: G
     close()
     throw error
   }
-  return Object.freeze({get current(): Layout { return current.view }, refresh, calibrate, subscribe, close})
+  function isCurrent(view: Layout) {
+    const {basis, context} = current
+    if (closed || current.view !== view) return false
+    if (basis && context && !basis.appliesTo(view.geometry, context)) return false
+    return !closed && current.view === view && current.revision === revision
+  }
+  return Object.freeze({get current(): Layout { return current.view }, isCurrent, refresh, calibrate, subscribe, close})
 }
 
 export type LiveLayout = ReturnType<typeof watchLayout>

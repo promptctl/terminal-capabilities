@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {snapshot, planSpan, assessActivation} from 'terminal-capabilities'
+import {planFrame, snapshot, planSpan, assessActivation} from 'terminal-capabilities'
 import {record} from './records.mjs'
 
 const scope = {target: 'output', recipient: 'surface', generation: 1}
@@ -12,6 +12,14 @@ const gestures = Array.from({length: 7}, (_, n) => ({row: 1, column: n+1, callba
 const observed = {subject: current, gestures}
 const evidence = {current, observed}
 const plan = (activation, change = {}) => planSpan(snapshot({...target, ...change}), {ownsStyle: true, activation})
+
+test('a future row cannot inherit an exact click on the displayed row', () => {
+  const frame = planFrame([{view:snapshot(target)}], {
+    label: current.label, url: current.uri, span:{activation:evidence}
+  })
+  assert.equal(frame.span.link.text,'include-url')
+  assert.equal(frame.address, ' ' + current.uri)
+})
 
 test('Only this provider lifetime, label, destination, frame, region and recipient can use the receipt', () => {
   assert.equal(plan(undefined, {activation: 'exact'}).link.text, 'include-url')

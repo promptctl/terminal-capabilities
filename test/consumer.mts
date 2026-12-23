@@ -395,3 +395,9 @@ if (!drawing.absolute.usable || drawing.alternate.usable) throw Error('Unpaired 
 import {detectRegion, type ScrollRequest} from 'terminal-capabilities'
 const bodyRows: ScrollRequest = {top: 2, bottom: 5, direction: 'down'}
 if (detectRegion(input, layout, {}, bodyRows).action.kind !== 'decline') throw Error('Unobserved margins')
+
+import {planFrame, type FramePlan} from 'terminal-capabilities'
+const rendered: FramePlan = planFrame([{view: shape}], {label:'中Ω', attributes:['bold'], active:[]})
+if (rendered.kind !== 'write' || rendered.action.kind !== 'append' || rendered.marks.open[0] !== 'bold') {
+  throw Error('Append a styled diagnostic')
+}
