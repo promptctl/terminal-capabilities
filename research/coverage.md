@@ -35,7 +35,7 @@ W4 and W5. `tmuxLink`, `planSpan`, `planAttributes` and `assessActivation` separ
 | tmux 3.8a to a linked label | native and wrapped OSC 8 | [D2.2](implementation/D2.2.md) | client facts, gate and route | native, wrapped or URL only | link writer | — |
 | Terminal, quantiser and less 668 | basic, indexed and RGB colour | [D3.1](implementation/D3.1.md), [D3.2](implementation/D3.2.md) | writer observations and launch options | per-writer depth and surviving encoding | CLI and pager | — |
 | xterm.js, tmux and Screen | single, double, curly, tint and reset | [D5.1](implementation/D5.1.md), [D5.2](implementation/D5.2.md) | build, settings and path | shape and colour eligibility separately | span renderer | — |
-| Linked diagnostic on those paths | underline, foreground and link together | [D5.3](implementation/D5.3.md) | recipient and route | fallback for competing marks | C8 renderer replay | — |
+| Linked diagnostic on those paths | underline, foreground and link together | [D5.3](implementation/D5.3.md) | recipient and route | fallback for competing marks | D5.3 span renderer, E105 | — |
 | Chrome and VS Code | destination under pointer | [D5.4](implementation/D5.4.md), [D5.5](implementation/D5.5.md) | registration and intercepted callback | activation evidence for this position | action replay | stale extension click after swap, recovered on pointer return |
 | xterm.js direct and behind tmux or Screen | intensity, italic, inverse, strike and overline | [E54, E147–148](implementation/D14.1b.md) | exact templates, build and path | scoped marks and selective reset effects | 0.42.0 nested renderer | enclosing intensity reapplied after inner reset |
 | Direct kitty and private PTYs | foreground and background | [CLI startup](implementation/simple.md) | eligible reader and writer | available defaults or unknown | Node 20 and 26 CLI | intervening keys reached successor |
@@ -101,8 +101,9 @@ W9–12. `planPreview`, `planProgress`, `planAttention`, `planLifecycle`, `planA
 | iTerm2 protocol through a relay | multipart images | [E74](implementation/C5.md) | largest frame, limit and reassembly | fit against supplied limit | — | — |
 | xterm.js add-on and competing OSC 9 handler | progress, clear and alert collision | [E67](implementation/C6.md) | actual handler and foreground | — | in-band fallback smoke test | — |
 | Isolated in-page handlers | bell, notification, action, dismissal | [E68](implementation/C6.md) | callback route, permission and close support | — | attention smoke test | — |
-| Widget and tmux | title, title stack, tab colour, badge and status | [E69 and E69b](implementation/C6.md) | independent surface ownership and saved values | — | appearance smoke test | — |
-| Widget cursor and CSS pointer | text cursor shape, colour and pointer | [E70](implementation/C6.md) | current values, shape and restoration support | — | — | — |
+| Widget and tmux | title, title stack, tab colour, badge and status | [E69 and E69b](implementation/C6.md) | independent surface ownership and saved values | — | [D6.4](implementation/D6.4.md) title replay only | newer title preserved in simulated handoff |
+| Widget cursor | text cursor shape and colour | [E70](implementation/C6.md), [D6.4](implementation/D6.4.md) | prior value, ownership and restore support | — | shape fallback smoke test and installed host replay | colour restored in simulated handoff |
+| CSS pointer | pointer shape | [E70](implementation/C6.md) | host support | — | [browser fallback check](../scripts/browser.mjs) | — |
 | Integrated shell handlers | OSC 133 and 633, command boundaries and exit | [E71](implementation/C6.md), [lifecycle](implementation/lifecycle.md) | emitter, consumer and working directory grant | — | skip smoke test | — |
 | tmux and private provider | OSC 52 copy and read | [E75](implementation/C7.md) | selection, direction, grant and gate | application gate from set-clipboard | blocked path smoke test | — |
 | Isolated clipboard models | OSC 52 and 5522 replies | [E76](implementation/C7.md) | protocol and responding provider | empty OSC 52 reply ambiguous | outcome smoke test | — |
