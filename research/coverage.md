@@ -110,7 +110,7 @@ W9–12. `planPreview`, `planProgress`, `planAttention`, `planLifecycle`, `planA
 
 ## Delivery tickets
 
-The [delivery map](../design-docs/12-next-stage.md#delivery-map) groups the outstanding work by consumer. Use the Lit parent and child suffix together, for example `lit show promptctl-input-owner-fjg.e8w`. Extend the corresponding rows when a recipient and installed application have been checked.
+The [delivery map](../design-docs/12-next-stage.md#delivery-map) groups the outstanding work by consumer. The [implementation map](../design-docs/13-implementation-map.md) links each ticket to its proposed contract, existing tests and studies. Use the Lit parent and child suffix together, for example `lit show promptctl-input-owner-fjg.e8w`. Extend the corresponding rows when a recipient and installed application have been checked.
 
 | Lit parent | Tickets in order |
 | --- | --- |

@@ -44,6 +44,8 @@ Run `python3 -I research/replay.py research/evidence/E01.json` from the checkout
 | [9. Implementation backlog](09-backlog.md) | How to extend the studies and build consumers of their findings |
 | [10. Field comparisons](10-field-study.md) | Where application outcomes contradicted the earlier predictions |
 | [11. Foundations](11-foundations.md) | What the sixteen comparisons change about the design and implementation checks |
+| [12. Next stage](12-next-stage.md) | Which application workflows and terminal effects each D-series epic targets |
+| [13. Implementation map](13-implementation-map.md) | Where to start each D8–D13 ticket, which typed stub to fill and which results to verify |
 
 **What survives a handoff?** In [the reader study](../research/findings.md#f06), a delayed reply to a cancelled request looked identical to a fresh reply in the next reader’s byte stream. In [the shared pane](../research/findings.md#f08), two tmux clients received different styles at the same time. The pane read one client’s queued input after it detached. The surviving client answered the earlier query after a same-size replacement joined. A host needs to track both who can see the output and which earlier requests could still answer.
 
