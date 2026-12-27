@@ -1,22 +1,25 @@
 import {createCoordinator, type ProbeHost} from './coordinator.js'
-import {createFramer, type Offer} from './framer.js'
+import {createFramer, type Offer, type Release} from './framer.js'
 import type {LiveLayout} from './layout.js'
 
 export type DispatchHost = Omit<ProbeHost, 'claim'> & Readonly<{
-  release(bytes: Uint8Array): void
+  release: Release
   layout?: LiveLayout
 }>
 export type Dispatcher = ReturnType<typeof createDispatcher>
 
 // [LAW:single-enforcer] One framer follows the physical reader, including unclaimed intervals.
 export function createDispatcher(host: DispatchHost) {
-  let release: DispatchHost['release'] = bytes => host.release(bytes)
+  let release: DispatchHost['release'] = (bytes, event) => host.release(bytes, event)
   let offer: Offer | undefined
   let closed = false
   const input = createFramer(frame => {
     refresh()
     return offer?.(frame) ?? false
-  }, bytes => release(bytes))
+  }, (bytes, event) => {
+    const pasted = (event === 'focus-gained' || event === 'focus-lost') && host.inspect().paste
+    release(bytes, pasted ? undefined : event)
+  })
   const queue: Uint8Array[] = []
   let reading = false
   function inspect() {

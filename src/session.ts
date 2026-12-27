@@ -12,13 +12,14 @@ import {queryResponder} from './routes.js'
 type InputOwner = ReturnType<typeof createCoordinator> & {readonly geometry?: Geometry | undefined}
 type Source = import('./links.js').DisplayIdentity['source']
 // [LAW:types-are-the-program] Each reading identifies one subject and a source within that attachment.
-type Reading = Readonly<{at: number; generation: number; source: Source; reply: Reply
+type Reading = Readonly<{sequence: number; at: number; generation: number; source: Source; reply: Reply
   responder?: number; timing?: ReplyTiming}>
 type Status = 'attached' | 'suspended' | 'detached' | 'closed'
 type Change = 'resize' | 'output' | 'theme' | Readonly<{mode: number}> | Readonly<{palette: number}>
 export type SessionSnapshot = Snapshot & Readonly<{
   generation: number
   attachmentId: symbol
+  observationSequence: number
   status: Status
   read(query: Query, at?: number): Reading | undefined
   readUnbound(query: UnboundQuery, at?: number): Reading | undefined
@@ -104,6 +105,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     grid = owner?.geometry
     invalidate('resize')
   }
+  let sequence = 0
   const readings = new Map<string, Reading>()
   const sizes = new Map<number, ReturnType<typeof copySizes>>()
   type Interest = {query: Query; at: number; key: string; order?: number; retire?: () => void}
@@ -125,7 +127,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     // [LAW:domain-language] A writer slot and an ordered reply alone cannot identify the display.
     const {input} = base
     const {path} = input
-    const attachment = {generation, status, attachmentId}
+    const attachment = {generation, status, attachmentId, observationSequence: sequence}
     const end = path === 'direct' ? 0 : typeof path === 'object' && 'hops' in path && path.end === 'display'
       ? path.hops.length : undefined
     const version = end === undefined ? undefined : retained.get(slot({kind: 'version'}, end, end))
@@ -171,8 +173,11 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     const key = slot(saved, at, responder)
     // [LAW:no-ambient-temporal-coupling] Commit before invoking cleanup that can change the attachment.
     if (saved.kind === 'palette') changes.observed()
-    readings.set(key, Object.freeze({at, generation, source, reply: saved, ...(timing && {timing}),
-      ...(responder !== undefined && {responder})}))
+    // [LAW:no-ambient-temporal-coupling] Compare successive observations even across an empty snapshot.
+    const reading = {at, generation, source, reply: saved, sequence: ++sequence,
+      ...(timing && {timing}), ...(responder !== undefined && {responder})}
+    Object.defineProperty(reading, 'sequence', {enumerable: false})
+    readings.set(key, Object.freeze(reading))
     if (source !== 'probe') retireWhere(entry => entry.key === key)
   }
 

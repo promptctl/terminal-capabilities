@@ -431,3 +431,9 @@ const windowAdvice: FrameWindow = detectFrameWindow(paintView,firstDraw,{
   owned:true,paired:true,echo:false,frameOpen:false,paste:false,buffered:'empty',history:'ordered'
 },'none')
 if (windowAdvice.update !== 'pair') throw Error('Installed frame window')
+
+import {createPicker, type PickerState} from 'terminal-capabilities'
+const nestedPicker = createPicker(createSession({output:{kind:'tty'},inputs:handles}).snapshot())
+nestedPicker.observe({stimulus:'focus-lost', callbacks:[]})
+const finished: PickerState = nestedPicker.exit()
+if (finished.events['focus-lost'] !== 'filtered' || finished.restore.length) throw Error('Focus filtering')
