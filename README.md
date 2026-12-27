@@ -450,7 +450,8 @@ else if (drag.keyboard.kind === 'available') editor.bindKeys(drag.keyboard.bindi
 ```
 
 Read the current tracking and encoding modes into the session. Each scoped
-trial carries the exact layout snapshot, stimulus, modifiers, one wire frame,
+trial carries a shared attempt ID for the ordered frames of one gesture,
+the exact layout snapshot, stimulus, modifiers, one wire frame,
 the callback's one-based cell, and lists of mode replies while active and
 after restoration. Pass the host's pixel unit and origin for pixel reports.
 Use the bytes reaching the application after any pane conversion. A click

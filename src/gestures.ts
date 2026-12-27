@@ -1,7 +1,7 @@
 import type {SessionSnapshot} from './session.js'
 import type {Layout, LiveLayout} from './layout.js'
 import type {Reply} from './replies.js'
-import {mouseChanges, mouseKeyboard, planTracking, trackers, type MouseOperation, type MouseRequest} from './mouse.js'
+import {mouseModes, inheritedTracking, mouseChanges, mouseKeyboard, planTracking, trackers, type MouseOperation, type MouseRequest} from './mouse.js'
 import {reason, sameScope, supportOf, type Observation, type Scope} from './evidence.js'
 
 export type Gesture = 'press' | 'release' | 'move' | 'drag' | 'wheel'
@@ -10,6 +10,7 @@ export type PointerReport = Extract<Reply, {kind:'mode'}>
 export type PointerTrial = Readonly<{
   scope: Scope
   layout: Layout
+  attempt: string
   stimulus: Gesture
   modifiers: readonly string[]
   bytes: Uint8Array
@@ -43,7 +44,7 @@ function protocol({active}: PointerTrial): MouseRequest | undefined {
   const pixel = state(active,1016) === 'set'
   const sgr = state(active,1006) === 'set'
   if (pixel && sgr) return
-  const unused = [...trackers,1006,1016].filter(n => n !== selected[0] && !(sgr && n===1006) && !(pixel && n===1016))
+  const unused = mouseModes().filter(n => n !== selected[0] && !(sgr && n===1006) && !(pixel && n===1016))
   if (unused.some(n => !['reset','permanent-reset','unrecognised'].includes(state(active,n)))) return
   return Object.freeze({mode:selected[0]!,encoding:sgr || pixel ? 'sgr' : 'legacy',coordinates:pixel ? 'pixel' : 'cell'})
 }
@@ -110,8 +111,14 @@ export function detectGestures(view: SessionSnapshot, source: Layout | LiveLayou
     const measurable = request && (request.coordinates !== 'pixel' || (scale && trial.pixels?.unit === scale.unit))
     const frame = request && wire(trial.bytes,request.encoding)
     const ok = measurable ? delivered(trial,request,modifiers,frame) : undefined
-    const restored = request && mouseChanges(request).every(n => state(trial.restored,n)==='reset')
-    return [{index,request,modifiers,button:frame?.button,kind:trial.stimulus,ok,restored,reserved:trial.reservedBy}]
+    const restored = mouseModes().every(mode => {
+      const original = view.read({kind:'mode',mode})?.reply
+      return original?.kind === 'mode' && state(trial.restored,mode) === original.status
+    })
+    const at = trial.callback?.at
+    const target = at && [at.column,at.row].join('/')
+    return [{index,request,modifiers,attempt:trial.attempt,target,button:frame?.button,kind:trial.stimulus,
+      ok,restored,reserved:trial.reservedBy}]
   })
   function support(key: Gesture | 'modifiers') {
     if (!valid()) return 'unknown'
@@ -128,22 +135,24 @@ export function detectGestures(view: SessionSnapshot, source: Layout | LiveLayou
     }
     if (!scope || !valid()) return fallback('stale')
     if (relevant.some(r=>r.reserved)) return fallback('reserved')
-    const inherited = [...trackers,1006,1016].some(mode => {
-      const current = view.read({kind:'mode',mode})?.reply
-      return current?.kind === 'mode' && (current.status === 'set' || current.status === 'permanent-set')
-    })
-    if (inherited) return fallback('inherited',true)
+    if (inheritedTracking(view)) return fallback('inherited',true)
+    if (samples.some(sample => !sample.restored)) return fallback('restoration-unverified')
     let preserve: string | undefined
-    for (const {request,ok,button} of relevant) {
-      if (!request || !ok) continue
-      const group = samples.filter(r=>r.modifiers===bits && r.request?.mode===request.mode &&
-        r.request.encoding===request.encoding && r.request.coordinates===request.coordinates)
-      const events: Gesture[] = gesture === 'press' || gesture === 'drag'
-        ? [...new Set<Gesture>(['press',gesture,'release'])] : [gesture]
-      if (!events.every(key => {
-        const attempts = group.filter(t => t.kind === key && (t.button === undefined || t.button === button))
-        return attempts.length > 0 && attempts.every(t => t.ok && t.restored)
-      })) continue
+    for (const {request,ok,button,attempt} of relevant) {
+      if (!request || !ok || !attempt) continue
+      const group = samples.filter(r => r.attempt === attempt)
+      if (!group.every(r=>r.ok && r.modifiers===bits && r.request?.mode===request.mode &&
+        r.request.encoding===request.encoding && r.request.coordinates===request.coordinates)) continue
+      if (gesture === 'press' || gesture === 'drag') {
+        const down = group[0]!, up = group.at(-1)!
+        const moves = group.slice(1,-1)
+        if (down.kind !== 'press' || up.kind !== 'release' ||
+            group.some(r => r.button !== undefined && r.button !== button)) continue
+        if (gesture === 'press' ? moves.length || down.target !== up.target
+          : !moves.length || moves.some(r=>r.kind!=='drag')) continue
+      }
+      const events: Gesture[] = gesture === 'drag' ? ['press','drag','release']
+        : gesture === 'press' ? ['press','release'] : [gesture]
       const required: MouseOperation[] = events.map(key => `mouse.${key}` as const)
       if (bits) required.push('mouse.modifier')
       const measured = new Set<MouseOperation>([...required,`mouse.encoding.${request.encoding}`,

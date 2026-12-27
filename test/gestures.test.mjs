@@ -12,7 +12,7 @@ function host(observations=[],current=states()){
   const s=createSession({output:{kind:'tty'},scope,path:'direct',inputs:[raw],observations})
   for(const state of current)s.declare(state)
   function trial(kind,frame,active=states(1002,1006)){
-    return {scope,layout:layout.current,stimulus:kind,active,restored:states(),bytes:Buffer.from('\x1b[<'+frame),
+    return {scope,attempt:'one',layout:layout.current,stimulus:kind,active,restored:states(),bytes:Buffer.from('\x1b[<'+frame),
       modifiers:[],callback:{kind,at:{column:3,row:2},modifiers:[]}}
   }
   const press=trial('press','0;3;2M'),release=trial('release','0;3;2m'),drag=trial('drag','32;3;2M')
@@ -21,13 +21,13 @@ function host(observations=[],current=states()){
 
 test('require compatible buttons and release in the same protocol and layout',()=>{
   const {layout,detect,press,release,drag,trial}=host()
-  const pointer=detect(press,release,drag)
+  const pointer=detect(press,drag,release)
   assert.deepEqual(pointer.choose('drag').action.tracking.action.finally,
     ['mouse.mode.1006.restore','mouse.mode.1002.restore'])
   for(const lost of [{...release,callback:undefined},trial('release','2;3;2m'),
     trial('release','0;4;2m'),trial('release','0;3;2m',states(1000,1006)),
     {...release,restored:states(1002)}, {...release,scope:{...scope,generation:0}}]){
-    assert.equal(detect(press,lost,drag).choose('drag').action.kind,'keyboard')
+    assert.equal(detect(press,drag,lost).choose('drag').action.kind,'keyboard')
   }
   assert.equal(detect(press,release,{...release,callback:undefined}).events.release,'conflict')
   layout.refresh()
@@ -52,4 +52,25 @@ test('a measured callback cannot override a denial, reservation or inherited tra
   const {detect,press,release}=host([],states(1003))
   assert.equal(detect(press,release).choose('press').action.kind,'preserve')
   assert.equal(detect({...press,reservedBy:'pane'},release).choose('press').action.kind,'keyboard')
+})
+
+test('another gesture cannot supply a missing release or mask a changed tracker',()=>{
+  const {detect,press,release,drag,trial}=host()
+  const elsewhere=trial('release','0;6;2m')
+  elsewhere.callback.at.column=6
+  assert.equal(detect(press,elsewhere).choose('press').action.kind,'keyboard')
+  assert.equal(detect(press,drag,{...release,attempt:'two'}).choose('drag').action.kind,'keyboard')
+  assert.equal(detect(press,release,drag).choose('drag').action.kind,'keyboard')
+  assert.equal(detect(press,release,{...release,attempt:'two',restored:states(1003)})
+    .choose('press').action.kind,'keyboard')
+})
+
+test('a display tracker survives reset reports from the pane',()=>{
+  const {layout,press,release}=host()
+  const handles=Object.fromEntries(['press','release','encoding.sgr','coordinates.cell',
+    'mode.1002.enable','mode.1006.enable','mode.1002.restore','mode.1006.restore'].map(x=>['mouse.'+x,'native']))
+  const s=createSession({output:{kind:'tty'},scope,inputs:[raw],path:{hops:[{kind:'layer',handles}],end:'display'}})
+  for(const report of states())s.declare(report,{responder:0})
+  s.declare({kind:'mode',mode:1003,status:'set'},{responder:1})
+  assert.equal(detectGestures(s.snapshot(),layout,[press,release]).choose('press').action.kind,'preserve')
 })

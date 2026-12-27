@@ -42,15 +42,15 @@ function run(row){
   const layout=watchLayout(writer)
   const s=session(entry),view=s.snapshot()
   function trials(name,sample=samples.press){
-    const stimuli={'drag-move':['drag'],motion:['move'],wheel:['wheel','wheel']}
+    const stimuli={'drag-down':['press'],'drag-move':['drag'],'drag-release':['release'],motion:['move'],wheel:['wheel','wheel']}
     const expected=stimuli[name] ?? ['press','release']
     return callbacks(segment(name),sample.geometry,pixel).map(({bytes,...callback},i)=>({
-      scope,layout:layout.current,active,restored,pixels:{unit:'css',origin:0},bytes,callback,
+      scope,attempt:name.startsWith('drag-')?'drag':name,layout:layout.current,active,restored,pixels:{unit:'css',origin:0},bytes,callback,
       stimulus:expected[i],modifiers:name==='control-click'?['control']:[]
     }))
   }
   const click=trials('press-release')
-  const rows=[...click,...['motion','drag-move','wheel','control-click'].flatMap(n=>trials(n))]
+  const rows=[...click,...['motion','drag-down','drag-move','drag-release','wheel','control-click'].flatMap(n=>trials(n))]
   const keys=[]
   if(segment('keyboard-control').toString()==='x')keys.push('cancel')
   const detector=detectGestures(view,layout,rows)
@@ -111,7 +111,7 @@ await observe(async({page,open,send,dispose})=>{
     const trial=prior.active.click.map((text,index)=>{
       const bytes=Buffer.from(text)
       const [{kind,at,modifiers}]=callbacks(bytes,null,false)
-      return {scope,layout:layout.current,bytes,stimulus:index?'release':'press',modifiers:[],callback:{kind,at,modifiers},
+      return {scope,attempt:'editor',layout:layout.current,bytes,stimulus:index?'release':'press',modifiers:[],callback:{kind,at,modifiers},
         active:reports(prior.active),restored:reports(prior.next)}
     })
     const plan=detectGestures(s.snapshot(),layout,trial).choose('press')
