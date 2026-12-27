@@ -52,7 +52,8 @@ try {
   assert.equal(diagnostic.stdout, '{"ok":false}\n')
   assert.equal(diagnostic.stderr, '! 中Ω https://a\r\n')
   // [LAW:verifiable-goals] Multiple comparisons can share one installed archive and hash.
-  const instruments = new Map([['--writers', ['writer.mjs', 'writers.py']], ['--pipes', ['pipe.mjs', 'pipe.py']],
+  const instruments = new Map([
+    ['--bindings', ['bindings.mjs', 'bindings.py', '../../test/probe-host.mjs']],['--writers', ['writer.mjs', 'writers.py']], ['--pipes', ['pipe.mjs', 'pipe.py']],
     ['--handoff', ['handoff.mjs', 'handoff.py']], ['--paste', ['../effects/paste.mjs', 'paste.py']],
     ['--pilot', ['pilot.mjs', 'pilot.py']], ['--audience', ['audience.mjs', 'audience.py']],
     ['--colour-path', ['colour_path.mjs', 'colour_path.py']],

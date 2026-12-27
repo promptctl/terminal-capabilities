@@ -28,7 +28,7 @@ async function load(guarded) {
     const {capture, catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
-      keyEventStrategy, planMouse, planDiagnostic, selectWriter, selectInput,
+      keyEventStrategy, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
       planAttributes, detectRegion, detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
     await import('/frame-consumer.mjs')
     const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
@@ -103,6 +103,11 @@ async function load(guarded) {
         planAttention(described.input, {protocol: 9, recipients: 1}).action.kind !== 'skip' ||
         planLifecycle(described.input, {protocol: 133, owner: 'ordinary', emitter: 'sole'}).cwd.action.kind !== 'skip') {
       throw Error('Unsupported widget effects')
+    }
+    const isolated = {provider: 'browser', version: '1', route: 'direct', screen: 'main',
+      attachmentGeneration: '1', protocolGeneration: '1'}
+    if (detectKeyboard(isolated, []).choose({key: 'x', modifiers: [], phase: 'press'}).action !== 'skip') {
+      throw Error('An unmeasured browser binding was advertised')
     }
     const unknownKeys = keyEventStrategy({scope: {provider: 'browser', version: '1', route: 'direct',
       screen: 'main', attachmentGeneration: '1'}, observations: [], preference: ['csi-u'], fallback: 'legacy'})

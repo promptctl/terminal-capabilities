@@ -1,12 +1,12 @@
 # Implementation map for D8–D13
 
-Start at [D8.1](../src/key-bindings.stub.d.ts) with `lit show promptctl-input-owner-fjg.45e`. The [coverage table](../research/coverage.md) records what the released package already does. This map assigns a home to each remaining ticket in the [delivery plan](12-next-stage.md#delivery-map). Lit owns order, state and acceptance.
+Use `lit next` to locate the current ticket. The [coverage table](../research/coverage.md) records what the released package already does. This map assigns a home to each remaining ticket in the [delivery plan](12-next-stage.md#delivery-map). Lit owns order, state and acceptance.
 
 ## How to fill one stub
 
 1. Read the Lit ID on the first line, its parent and the named study. Check the existing behaviour in the test file below. Each stub describes a proposed contract and a counterexample. Revise the contract when the evidence requires it.
 2. Use the [research skill](../.agents/skills/terminal-capabilities-research/SKILL.md). Reuse a sound control or [register a comparison](../research/README.md#from-a-question-to-a-finding) before collecting. A host can supply facts like a registration, a mode reply or a measured width. Derive the verdict in the library.
-3. Use the [implementation skill](../.agents/skills/terminal-capabilities-implementation/SKILL.md). For example, rename `src/key-bindings.stub.d.ts` to `src/key-bindings.ts`. Replace the STUB header and implement `detectKeyboard` against the `DetectKeyboard` signature. Keep types needed by later tickets. Update any type imports from `./key-bindings.stub.js` to `./key-bindings.js`. TypeScript resolves these NodeNext specifiers to source files.
+3. Use the [implementation skill](../.agents/skills/terminal-capabilities-implementation/SKILL.md). Rename the ticket's `*.stub.d.ts` file to `*.ts` and implement the call in its header. Keep types needed by later tickets. Update the corresponding type imports from `.stub.js` to `.js`. TypeScript resolves these NodeNext specifiers to source files.
 4. Export completed, tested calls and their public types through [src/index.ts](../src/index.ts). Keep helpers internal. Existing modules own the rules listed below. Extend them when an inference belongs there. See [the behaviour checks](09-backlog.md#completion-standard-for-every-behaviour-change) for tests, installed consumers and releases.
 5. Replace the stub link in this map with the implementation or completed study. Record the measured scope and the installed example in [coverage](../research/coverage.md), then update Lit with the evidence and release.
 
@@ -29,11 +29,11 @@ Read each group top to bottom. The test column names an existing suite to extend
 
 ### D8 · Input and live connections
 
-For the first ticket, follow a single key from [the keyboard report](../src/keyboard.ts) through the received bytes to the actual callback. The [current strategy](../src/key-events.ts) takes a preclassified encoding, phase and delivery flags. D8.1 derives those observations from paired trials. An editor should be able to ask whether Ctrl+C release is usable even when the press succeeds and a layer swallows the release.
+[D8.1](../research/implementation/D8.1.md) follows a single key from [the keyboard report](../src/keyboard.ts) through the received bytes to the actual callback. The [current strategy](../src/key-events.ts) takes a preclassified encoding, phase and delivery flags. D8.1 derives those observations from paired trials. An editor should be able to ask whether Ctrl+C release is usable even when the press succeeds and a layer swallows the release.
 
 | Ticket and source | Reuse and extend | Existing tests | Observation that matters |
 | --- | --- | --- | --- |
-| D8.1 [key-bindings](../src/key-bindings.stub.d.ts) | `keyboard.ts`, `key-events.ts` | [key events](../test/key-events.test.mjs) | Which binding, modifiers and phases survive a protocol change at the [application callback](../research/implementation/key-events.md)? |
+| D8.1 [key-bindings](../src/key-bindings.ts) | `keyboard.ts`, `key-events.ts` | [key events](../test/key-events.test.mjs) | Which binding, modifiers and phases survive a protocol change at the [application callback](../research/implementation/key-events.md)? |
 | D8.2 [dispatcher](../src/dispatcher.stub.d.ts) | Framer, coordinator, session and live layout | [coordinator](../test/coordinator.test.mjs) | One subscriber cancels during a split reply. Check the survivor, pasted bytes and [next reader](../research/implementation/C8.md). |
 | D8.3 [synchronised-frame](../src/synchronised-frame.stub.d.ts) | D8.2, `interaction.ts`, D14 frame | [interaction](../test/interaction.test.mjs) | Separate [2026 status](../research/implementation/C3.md), first visible paint and the time a probe can be committed. |
 | D8.4 [picker](../src/picker.stub.d.ts) | D8.2, `input.ts`, `interaction.ts` | [input](../test/input.test.mjs) | Check selection, focus events, paste boundaries and both the raw handoff and [accepted shell line](../research/findings.md#f25). |
