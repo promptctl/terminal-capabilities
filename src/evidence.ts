@@ -186,16 +186,23 @@ export function prepareWriter(target: Target, batch?: ReturnType<typeof writerBa
   const descriptor = batch?.outputs.get(output) ?? observeOutput(output)
   batch?.outputs.set(output, descriptor)
   const input = routing(target, environment, descriptor)
-  return {input, complete: () => presentation(target, input, env)}
+  return {input, output, complete: () => presentation(target, input, env)}
 }
 
 export function capture(target: Target) {
+  return captureTarget(target).input
+}
+
+// [LAW:one-source-of-truth] A connection measures dimensions on the same writer whose authority it captured.
+export function captureTarget(target: Target) {
   const {inputs, motion = 'auto', glyph = 'auto'} = target
   if (!['always', 'never', 'auto'].includes(motion) || !['unicode', 'ascii', 'auto'].includes(glyph)) {
     throw new TypeError('Invalid presentation intent')
   }
-  return Object.freeze({...prepareWriter(target).complete(), motion, glyph,
+  const {output, complete} = prepareWriter(target)
+  const input = Object.freeze({...complete(), motion, glyph,
     inputs: inputs === undefined ? undefined : selectInput(inputs)})
+  return {input, output}
 }
 
 export type DiagnosticFacts = ReturnType<typeof presentation>

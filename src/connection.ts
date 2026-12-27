@@ -3,12 +3,14 @@
 // borrows the D8.2 dispatcher and LiveLayout, and leaves scheduling with the host.
 import {openSession, type SessionSnapshot, type createSession} from './session.js'
 import type {LiveLayout, Layout} from './layout.js'
-import {reason, type Target, type Reasons} from './evidence.js'
+import {catalogue} from './catalogue.js'
+import type {Query} from './replies.js'
+import {captureTarget, reason, type Target, type Reasons} from './evidence.js'
 import type {Dispatcher} from './dispatcher.js'
-import {display} from './decision.js'
-import {detectGeometry, selectGeometry, type Geometry, type GeometryWriter} from './geometry.js'
+import {display, effect} from './decision.js'
+import {writerGeometry, refineGeometry, selectGeometry, type Geometry, type GeometryWriter} from './geometry.js'
 import {readDefaults} from './defaults.js'
-import type {Advice, Snapshot} from './snapshot.js'
+import {fromCapture, type Advice, type Snapshot} from './snapshot.js'
 
 type TerminalTarget = Target & {readonly output: GeometryWriter}
 export type TerminalView = Readonly<{
@@ -70,7 +72,7 @@ export function capability<K extends keyof Advice>(operation: K): CapabilitySele
     if (session.status !== 'attached') return answer(result, 'unavailable-now', 'session.' + session.status)
     if ((operation === 'input.raw' || operation === 'input.line') && result.action.kind !== 'use') {
       const mode = operation === 'input.raw' ? 'raw' : 'line'
-      const checks = session.input.inputs?.checks
+      const checks = session.input.inputs?.checks.filter(c => c.mode !== 'nonterminal')
       if (checks?.length && checks.every(c => c[mode] === 'reader.denied' || c[mode] === 'input.change-denied')) {
         return answer(result, 'denied', checks[0]![mode])
       }
@@ -139,11 +141,11 @@ function sameData(a: unknown, b: unknown): boolean {
 // [LAW:no-ambient-temporal-coupling] A widget's handler and dimensions may change on the same wire.
 function sameAttachment(before: Snapshot, after: Snapshot) {
   function binding({input}: Snapshot) {
-    const {scope, output, receiver, inputs, path, role, overlap, outputOnly, build} = input
+    const {scope, output, receiver, inputs, path, build} = input
     const e = output.endpoint
     const readers = inputs?.checks.map(({endpoint: e}) => [e.platform, e.handle, e.display, e.process, e.transport])
     return [scope, output.kind, output.isTTY, e?.platform, e?.handle, e?.display, e?.process, e?.transport,
-      receiver?.handle, path, role, overlap, outputOnly, build, readers]
+      receiver?.handle, path, build, readers]
   }
   const was = before.input.inputs?.raw
   const now = after.input.inputs?.raw
@@ -151,9 +153,13 @@ function sameAttachment(before: Snapshot, after: Snapshot) {
   return sameData(binding(before), binding(after))
 }
 
-function refusal(view: Snapshot) {
+function refusal(view: Snapshot, query: Query) {
   const {input} = view
   if (!display(input) || input.pager) return 'sink.noninteractive'
+  if (query.kind === 'cursor') {
+    const cursor = effect(input, 'cursor.query')
+    if (cursor.blocked) return cursor.reasons[0].rule
+  }
   const raw = view.check('input.raw').action
   if (raw.kind !== 'use') {
     // A widget can supply its own dispatcher without modelling a POSIX descriptor.
@@ -177,9 +183,15 @@ export function connectTerminal(target: TerminalTarget, host: ConnectionHost = {
   const {dispatcher, layout = dispatcher?.layout} = host
   if (dispatcher?.layout && dispatcher.layout !== layout) throw new Error('Dispatcher uses a different layout')
   let appearance = host.systemAppearance
-  const {output, ...rest} = target
-  const session = openSession({...rest, output}, dispatcher?.owner, undefined, refusal)
-  let grid = layout ? undefined : detectGeometry(output)
+  const rules = catalogue()
+  function capture(next: TerminalTarget) {
+    const {input, output} = captureTarget(next)
+    const view = fromCapture(input, rules)
+    return {view, geometry: layout ? undefined : writerGeometry(input, output)}
+  }
+  const initial = capture(target)
+  const session = openSession(initial.view, dispatcher?.owner, rules, refusal)
+  let grid = initial.geometry
   let closed = false
   function current(): TerminalView {
     const view = session.snapshot()
@@ -187,9 +199,9 @@ export function connectTerminal(target: TerminalTarget, host: ConnectionHost = {
     const recipient = candidate?.geometry.recipient
     const expected = view.input.receiver?.handle ?? view.input.scope?.recipient
     const live = recipient && expected && recipient !== expected ? undefined : candidate
-    const geometry = live?.geometry ?? (view.status === 'attached' ? grid : undefined) ??
+    const measured = live?.geometry ?? (view.status === 'attached' ? grid : undefined) ??
       selectGeometry(view, view.input.receiver || view.input.output.kind === 'browser' ? 'widget' : 'writer')
-    return Object.freeze({session: view, geometry, ...(live && {layout: live}),
+    return Object.freeze({session: view, geometry: refineGeometry(view, measured), ...(live && {layout: live}),
       ...(appearance && {systemAppearance: appearance})})
   }
 
@@ -216,8 +228,10 @@ export function connectTerminal(target: TerminalTarget, host: ConnectionHost = {
       if (listeners.delete(listener)) release?.()
     }
     const listener = {stop, send(view: TerminalView) {
+      const turn = revision
       const next = selector.select(view)
       if (previous && (selector.equal ?? sameData)(previous, next)) return
+      if (turn !== revision || !listeners.has(listener)) return
       previous = next
       notify(next)
     }}
@@ -238,13 +252,19 @@ export function connectTerminal(target: TerminalTarget, host: ConnectionHost = {
     last = next.geometry
     changed()
   })
-  function replace(next: TerminalTarget, resume: boolean) {
-    const {output, ...rest} = next
-    const geometry = layout ? undefined : detectGeometry(output)
-    if (resume) session.attach({...rest, output})
-    else session.refresh({...rest, output}, sameAttachment)
-    if (!sameData(geometry, grid)) session.invalidate('resize')
-    grid = geometry
+  function replace(next: TerminalTarget, resume: boolean, preference = appearance) {
+    let geometry: Geometry | undefined
+    session.refresh(() => {
+      const fresh = capture(next)
+      geometry = fresh.geometry
+      return fresh.view
+    }, resume ? undefined : sameAttachment, retained => {
+      // [LAW:no-ambient-temporal-coupling] A retiring writer can synchronously install a successor.
+      const resized = retained && !sameData(geometry, grid)
+      grid = geometry
+      appearance = preference
+      if (resized) session.invalidate('resize')
+    })
   }
   return Object.freeze({current, subscribe,
     read<T>(selector: CapabilitySelector<T>) { return selector.select(current()) },
@@ -261,8 +281,7 @@ export function connectTerminal(target: TerminalTarget, host: ConnectionHost = {
     },
     update(next, preference = appearance) {
       if (session.snapshot().status !== 'attached') throw new Error('Update needs an active connection')
-      replace(next, false)
-      appearance = preference
+      replace(next, false, preference)
       changed()
     },
     suspend() { session.suspend(); changed() },

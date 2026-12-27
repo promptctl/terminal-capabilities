@@ -1,0 +1,1049 @@
+{
+  "question": "Q30.1",
+  "method": "M30.6",
+  "node": "v26.15.0",
+  "package": "0.49.0",
+  "sha256": "fed7efafa80c830144d8805d9777e3da01d1820188f2a18ed6ee93545f0817d9",
+  "utc": "2026-12-27T05:23:06.766145+00:00",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "elapsed_ns": 2816251000,
+  "descriptions": {
+    "xterm-256color": {
+      "cup": "\u001b[%i%p1%d;%p2%dH",
+      "el": "\u001b[K",
+      "ed": "\u001b[J",
+      "sc": "\u001b7",
+      "rc": "\u001b8",
+      "csr": "\u001b[%i%p1%d;%p2%dr",
+      "dl1": "\u001b[M",
+      "ri": "\u001bM",
+      "smcup": "\u001b[?1049h",
+      "rmcup": "\u001b[?1049l"
+    }
+  },
+  "tools": {
+    "drawing.py": "2278542c7171507a8e24028d659a48bd8fa8e3113680ce514e19385b4da49f95",
+    "widget.mjs": "e6aebac097bbd900ecc66c31bcb259ebd826c4ee39626b0fc5322a472366e312",
+    "renderer.mjs": "d9376aee046a9f77f0394b7d2681bac281a518241d5dd5374132116c8f2a5a76"
+  },
+  "recorder": "47142c84404ef0d3f198ad208c775951d2822921bf51fa04c49669b8fd122ad8",
+  "caller": "38418a2c11894cee2e39a50b883272d799df97913b1c3897db5f7870b4c258d4",
+  "exit": 0,
+  "diagnostics": "",
+  "controls": {
+    "display/package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1",
+    "evidence/E151.json": "5d1a1fe027aa5d36caa07fe7bdd8ebe2d81cd40d4e8b68ced385fa6a052a9aee",
+    "evidence/E65.json": "69c6dad5664474e4830cfd7560fd5192fb98985ca87cad446b38c4a496e42d86",
+    "evidence/E65b.json": "495237f58cf3fd1c1c5355658e536804759b98d5560b3cd562836e68fedf841d"
+  },
+  "result": {
+    "chrome": "159.0.8154.113",
+    "engine": "6.0.0",
+    "errors": [],
+    "cases": {
+      "embedded": {
+        "updates": [
+          [
+            "first",
+            "action",
+            "partial"
+          ],
+          [
+            "first",
+            "grid",
+            [
+              16,
+              6
+            ]
+          ],
+          [
+            "first",
+            "provider",
+            "a"
+          ],
+          [
+            "first",
+            "os",
+            "light"
+          ],
+          [
+            "first",
+            "defaults",
+            "unknown"
+          ],
+          [
+            "first",
+            "paste",
+            null
+          ],
+          [
+            "mode",
+            "paste",
+            "reset"
+          ],
+          [
+            "provider",
+            "provider",
+            "b"
+          ],
+          [
+            "appearance",
+            "os",
+            "dark"
+          ],
+          [
+            "filter",
+            "action",
+            "append"
+          ]
+        ],
+        "frames": [
+          {
+            "phase": "first",
+            "wire": [
+              {
+                "bytes": "\u001b7\u001b[2;5r",
+                "ms": 157.19999998807907,
+                "reply": "",
+                "screen": "normal",
+                "hidden": false,
+                "painted": true,
+                "cursor": [
+                  0,
+                  0
+                ],
+                "base": 0,
+                "region": [
+                  1,
+                  4
+                ],
+                "wrap": true,
+                "origin": false,
+                "lines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "dom": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "bytes": "\u001b[2;1H\u001b[M\u001b[5;1H\u001b[K! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a",
+                "ms": 196.5,
+                "reply": "",
+                "screen": "normal",
+                "hidden": false,
+                "painted": true,
+                "cursor": [
+                  15,
+                  4
+                ],
+                "base": 0,
+                "region": [
+                  1,
+                  4
+                ],
+                "wrap": true,
+                "origin": false,
+                "lines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "! 中Ω https://a",
+                  ""
+                ],
+                "dom": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "! 中Ω https://a",
+                  ""
+                ]
+              },
+              {
+                "bytes": "\u001b[r\u001b8",
+                "ms": 223.79999995231628,
+                "reply": "",
+                "screen": "normal",
+                "hidden": false,
+                "painted": true,
+                "cursor": [
+                  0,
+                  0
+                ],
+                "base": 0,
+                "region": [
+                  0,
+                  5
+                ],
+                "wrap": true,
+                "origin": false,
+                "lines": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "! 中Ω https://a",
+                  ""
+                ],
+                "dom": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "! 中Ω https://a",
+                  ""
+                ]
+              }
+            ],
+            "action": "partial",
+            "after": {
+              "bytes": "NEXT",
+              "ms": 257,
+              "reply": "",
+              "screen": "normal",
+              "hidden": false,
+              "painted": true,
+              "cursor": [
+                4,
+                0
+              ],
+              "base": 0,
+              "region": [
+                0,
+                5
+              ],
+              "wrap": true,
+              "origin": false,
+              "lines": [
+                "NEXT",
+                "",
+                "",
+                "",
+                "! 中Ω https://a",
+                ""
+              ],
+              "dom": [
+                "NEXT",
+                "",
+                "",
+                "",
+                "! 中Ω https://a",
+                ""
+              ]
+            }
+          },
+          {
+            "phase": "filter",
+            "wire": [
+              {
+                "bytes": "! \u001b[1m\u001b]8;;https://a\u001b\\中Ω\u001b]8;;\u001b\\\u001b[22m https://a\r\n",
+                "ms": 323.69999998807907,
+                "reply": "",
+                "screen": "normal",
+                "hidden": false,
+                "painted": true,
+                "cursor": [
+                  0,
+                  2
+                ],
+                "base": 0,
+                "region": [
+                  0,
+                  5
+                ],
+                "wrap": true,
+                "origin": false,
+                "lines": [
+                  "NEXT! 中Ω https:",
+                  "//a",
+                  "",
+                  "",
+                  "! 中Ω https://a",
+                  ""
+                ],
+                "dom": [
+                  "NEXT! 中Ω https:",
+                  "//a",
+                  "",
+                  "",
+                  "! 中Ω https://a",
+                  ""
+                ]
+              }
+            ],
+            "action": "append",
+            "after": {
+              "bytes": "NEXT",
+              "ms": 357.0999999642372,
+              "reply": "",
+              "screen": "normal",
+              "hidden": false,
+              "painted": true,
+              "cursor": [
+                4,
+                2
+              ],
+              "base": 0,
+              "region": [
+                0,
+                5
+              ],
+              "wrap": true,
+              "origin": false,
+              "lines": [
+                "NEXT! 中Ω https:",
+                "//a",
+                "NEXT",
+                "",
+                "! 中Ω https://a",
+                ""
+              ],
+              "dom": [
+                "NEXT! 中Ω https:",
+                "//a",
+                "NEXT",
+                "",
+                "! 中Ω https://a",
+                ""
+              ]
+            }
+          }
+        ],
+        "provider": "c",
+        "paste": "reset",
+        "borrowed": true,
+        "disposed": true
+      },
+      "fixture": {
+        "reset": "\u001b[?2004;2$y",
+        "late": "\u001b[?1004;2$y",
+        "entry": [
+          "\u001b[?1000;2$y",
+          "\u001b[?1002;2$y",
+          "\u001b[?1003;2$y",
+          "\u001b[?1006;2$y",
+          "\u001b[?1016;2$y"
+        ],
+        "key": "j",
+        "active": [
+          "\u001b[?1000;1$y",
+          "\u001b[?1002;2$y",
+          "\u001b[?1003;2$y",
+          "\u001b[?1006;1$y",
+          "\u001b[?1016;2$y"
+        ],
+        "click": [
+          "\u001b[<0;4;3M",
+          "\u001b[<0;4;3m"
+        ],
+        "restored": [
+          "\u001b[?1000;2$y",
+          "\u001b[?1002;2$y",
+          "\u001b[?1003;2$y",
+          "\u001b[?1006;2$y",
+          "\u001b[?1016;2$y"
+        ],
+        "next": "NEXT\r",
+        "flags": "\u001b[?0u",
+        "lookalike": "781b5b3230307e611b5b3f323030343b312479621b5b3230317e79",
+        "successor": "1b5b343b31524e4558540a"
+      },
+      "node": {
+        "foreground": true,
+        "mode": {
+          "canonical": false,
+          "echo": false,
+          "signals": false,
+          "vmin": 1,
+          "vtime": 0
+        },
+        "unchanged": true,
+        "grid": [
+          8,
+          32
+        ],
+        "exit": 0,
+        "data": "{\"selected\":\"bravo\"}\n",
+        "app": {
+          "pipes": [
+            false,
+            false
+          ],
+          "terminal": true,
+          "wire": [
+            [
+              12826666,
+              "READY"
+            ],
+            [
+              13674416,
+              "\u001b[?2004$p"
+            ],
+            [
+              19830625,
+              "\u001b[?u"
+            ],
+            [
+              20638208,
+              "\u001b[?2004h"
+            ],
+            [
+              22754625,
+              "\u001b[?1000h"
+            ],
+            [
+              22775041,
+              "\u001b[?1006h"
+            ],
+            [
+              22835083,
+              "\u001b[?1006l"
+            ],
+            [
+              22845166,
+              "\u001b[?1000l"
+            ],
+            [
+              22854250,
+              "\r\nbravo"
+            ],
+            [
+              22925250,
+              "\u001b[?2004l"
+            ],
+            [
+              23031250,
+              "\u001b[?1004$p"
+            ]
+          ],
+          "events": [
+            "paste-start",
+            "paste-end"
+          ],
+          "widths": [
+            16,
+            32,
+            null,
+            32
+          ],
+          "modes": [
+            [
+              "unknown",
+              null
+            ],
+            [
+              "available",
+              "reset"
+            ]
+          ],
+          "keys": [
+            120,
+            27,
+            91,
+            50,
+            48,
+            48,
+            126,
+            97,
+            27,
+            91,
+            63,
+            50,
+            48,
+            48,
+            52,
+            59,
+            49,
+            36,
+            121,
+            98,
+            27,
+            91,
+            50,
+            48,
+            49,
+            126,
+            121,
+            106,
+            27,
+            91,
+            60,
+            48,
+            59,
+            52,
+            59,
+            51,
+            77,
+            27,
+            91,
+            60,
+            48,
+            59,
+            52,
+            59,
+            51,
+            109,
+            27,
+            91,
+            63,
+            49,
+            48,
+            48,
+            52,
+            59,
+            50,
+            36,
+            121
+          ],
+          "counts": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "refusal": {
+            "kind": "skipped",
+            "key": "mode/2004",
+            "reason": "input.unpaired",
+            "possibleLateReply": false
+          },
+          "before": 0,
+          "machine": {
+            "kind": "reroute",
+            "cause": "sink.machine"
+          },
+          "reader": {
+            "kind": "use",
+            "encoding": "input.raw",
+            "binding": {
+              "kind": "use",
+              "index": 0,
+              "mode": "inherited"
+            }
+          },
+          "frame": [
+            1,
+            "append",
+            "neutral"
+          ],
+          "grid": {
+            "target": "writer",
+            "columns": 32,
+            "rows": 8,
+            "cells": {
+              "value": {
+                "columns": 32,
+                "rows": 8
+              },
+              "source": "writer"
+            },
+            "pixels": {
+              "reason": "missing"
+            },
+            "cellPixels": {
+              "reason": "missing"
+            }
+          },
+          "shared": [
+            "cancelled",
+            "reply"
+          ],
+          "keyboard": {
+            "kind": "flags",
+            "flags": 0,
+            "origin": "ordered",
+            "timing": {
+              "sentAt": 8,
+              "receivedAt": 8
+            }
+          },
+          "mouse": "track",
+          "selected": [
+            "bravo",
+            "bravo"
+          ],
+          "outstanding": [],
+          "late": "\u001b[?1004;2$y",
+          "applied": false,
+          "resumed": [
+            2,
+            "unknown",
+            "unknown",
+            "formatter.strip"
+          ],
+          "line": "NEXT\r"
+        }
+      },
+      "observed": [
+        {
+          "bytes": "READY",
+          "ms": 1206.8999999761581,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\u001b[?2004$p",
+          "ms": 1240.5,
+          "reply": "\u001b[?2004;2$y",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\u001b[?u",
+          "ms": 1273.699999988079,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\u001b[?2004h",
+          "ms": 1307.0999999642372,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\u001b[?1000h",
+          "ms": 1340.3999999761581,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\u001b[?1006h",
+          "ms": 1373.7999999523163,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\u001b[?1006l",
+          "ms": 1407,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\u001b[?1000l",
+          "ms": 1439.699999988079,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\r\nbravo",
+          "ms": 1473.0999999642372,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            1
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "bravo",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "bravo",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\u001b[?2004l",
+          "ms": 1507.0999999642372,
+          "reply": "",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            1
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "bravo",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "bravo",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\u001b[?1004$p",
+          "ms": 1540.3999999761581,
+          "reply": "\u001b[?1004;2$y",
+          "screen": "normal",
+          "hidden": false,
+          "painted": true,
+          "cursor": [
+            5,
+            1
+          ],
+          "base": 0,
+          "region": [
+            0,
+            7
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "bravo",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "bravo",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "after": {
+        "paste": "\u001b[?2004;2$y",
+        "mouse": [
+          "\u001b[?1000;2$y",
+          "\u001b[?1002;2$y",
+          "\u001b[?1003;2$y",
+          "\u001b[?1006;2$y",
+          "\u001b[?1016;2$y"
+        ],
+        "next": "NEXT\r",
+        "disposed": true
+      }
+    },
+    "closed": true,
+    "disconnected": true
+  }
+}

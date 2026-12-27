@@ -5,8 +5,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drawing_read import inspect, load, require, report, same_json
 
-def read(record):
-    cases = inspect(record, 'E157', 'D8.6.md', 'connection', '0.49.0', 'Q30.1', 'M30.6', sources=["evidence/E151.json","evidence/E65.json","evidence/E65b.json"], helpers=['../../examples/renderer.mjs'])
+def read(record, name='E157b'):
+    cases = inspect(record, name, 'D8.6.md', 'connection', '0.49.0', 'Q30.1', 'M30.6', sources=["evidence/E151.json","evidence/E65.json","evidence/E65b.json"], helpers=['../../examples/renderer.mjs'])
     prior = load('E151')['result']['cases']
     require([(prior['host/'+k]['action']['kind'], prior['host/'+k]['next']['region'])
              for k in ['direct','filtered','stale']] == [('partial',[0,5]),('append',[0,5]),('partial',[1,4])],
@@ -66,4 +66,5 @@ def read(record):
     return checks
 
 if __name__ == '__main__':
-    report(read(load('E157')))
+    require(all(read(load('E157'), 'E157').values()), 'original comparison')
+    report(read(load('E157b')))

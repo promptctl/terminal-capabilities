@@ -206,3 +206,111 @@ test('a borrowed grid belongs to its recipient and a passive dimension expires o
   assert.equal(single.read(geometryCapability()).status,'unknown')
   single.close()
 })
+
+test('capture prototype policy and the actual writer once, including on refresh',async()=>{
+  let reads=0
+  class Target {
+    get role(){return 'machine'}
+    get output(){
+      return {get endpoint(){
+        return {platform:'browser',direction:'output',handle:String(++reads),widget:{columns:17,rows:8}}
+      }}
+    }
+  }
+  const h=host()
+  const c=connectTerminal(new Target(),h)
+  assert.equal(c.read(capability('text')).status,'unavailable-now')
+  assert.equal((await c.probe(query)).outcome.reason,'sink.machine')
+  assert.equal(c.current().geometry.recipient,'1')
+  c.update(new Target())
+  assert.equal(c.current().session.input.receiver.handle,'2')
+  assert.equal(c.current().geometry.recipient,'2')
+  assert.equal(reads,2)
+  assert.deepEqual(h.sent,[])
+  c.close()
+  h.dispatcher.close()
+})
+
+test('a machine policy or cursor refusal on the same attachment revokes even a queued write',async()=>{
+  let start
+  const h=host({write(q,begin){start=begin;return ()=>{}}})
+  const c=connectTerminal(target,h)
+  const mode=c.probe(query)
+  c.update({...target,role:'machine'})
+  assert.equal(start(),false)
+  assert.equal((await mode).outcome.kind,'retired')
+  c.update(target)
+  const cursor={kind:'cursor'}
+  const before=c.probe(cursor)
+  c.update({...target,observations:[{operation:'cursor.query',scope,when:'before',source:'host',kind:'permission',value:'deny'}]})
+  assert.equal(start(),false)
+  assert.equal((await before).outcome.kind,'retired')
+  assert.equal((await c.probe(cursor)).outcome.reason,'permission.denied')
+  const pipe={...raw,handle:'stdin',isTTY:false,transport:'pipe'}
+  c.close()
+  assert.equal(readCapability({...measured,inputs:[pipe,{...raw,reader:'denied'}]},capability('input.raw')).status,'denied')
+  h.dispatcher.close()
+})
+
+test('only attributed replies refine a matching grid, and disagreement withdraws it',async()=>{
+  const h=host()
+  const c=connectTerminal({...target,output:{kind:'browser'}},h)
+  const answer=geometryCapability()
+  const seen=[]
+  c.subscribe(answer,a=>seen.push([a.status,a.result.columns]))
+  const cells={kind:'window',measure:'cells'}
+  c.declare({...cells,width:60,height:24})
+  assert.equal(c.read(answer).status,'unknown')
+  const flight=c.probe(cells,{responder:0})
+  h.dispatcher.feed(Buffer.from('\x1b[8;24;80t'))
+  assert.equal((await flight).applied,true)
+  assert.deepEqual(seen.at(-1),['available',80])
+  c.update(target)
+  c.declare({...cells,width:90,height:20},{responder:0})
+  assert.deepEqual(seen.at(-1),['conflict',undefined])
+  c.invalidate('resize')
+  assert.deepEqual(seen.at(-1),['unknown',undefined])
+  c.declare({...cells,width:96,height:20},{responder:0})
+  assert.deepEqual(seen.at(-1),['available',96])
+  c.close()
+  h.dispatcher.close()
+})
+
+test('selection cannot send past a nested update, cancellation or close',()=>{
+  const c=connectTerminal(target)
+  const mode=modeCapability(2004)
+  const sent=[]
+  c.subscribe({select(view){
+    const a=mode.select(view)
+    if(a.result==='set')c.declare({...query,status:'reset'})
+    return a
+  }},v=>sent.push(v.result))
+  c.declare({...query,status:'set'})
+  assert.deepEqual(sent,[undefined,'reset'])
+  const stop=c.subscribe({...mode,equal(){stop();return false}},a=>sent.push(a.result))
+  c.invalidate({mode:2004})
+  assert.deepEqual(sent,[undefined,'reset','reset',undefined])
+  c.subscribe({select(view){c.close();return mode.select(view)}},()=>assert.fail('sent after close'))
+})
+
+test('a retiring writer can install another attachment without inheriting the interrupted update',async()=>{
+  const next=(generation,columns)=>({...target,output:{...output,columns},scope:{...scope,generation}})
+  const observed=[]
+  const h=host({write(q,start,end){
+    if(start())end('sent')
+    return ()=>{
+      const view=c.current()
+      observed.push([view.session.generation,view.geometry.columns,view.systemAppearance])
+      c.update(next(3,120),'light')
+    }
+  }})
+  const c=connectTerminal(target,h)
+  const result=c.probe({kind:'keyboard'})
+  c.update(next(2,40),'dark')
+  assert.equal((await result).applied,false)
+  assert.deepEqual(observed,[[2,40,'dark']])
+  const view=c.current()
+  assert.deepEqual([view.session.generation,view.geometry.columns,view.systemAppearance],[3,120,'light'])
+  c.close()
+  h.dispatcher.close()
+})
