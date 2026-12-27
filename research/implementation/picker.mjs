@@ -57,7 +57,8 @@ async function pick(fault){
   reader.on('data',bytes=>{
     if(waiting)received.push(...bytes)
     io.feed(bytes)
-    if(!io.pasting && bytes.at(-1)===27) io.flush()
+    // The fixture sends a final Escape only after the bracketed selection.
+    if(sample.events.at(-1)==='paste-end' && bytes.at(-1)===27)io.flush()
   })
   try{
     const answer=await session.probe(query,{timeoutMs:2000,responder:0})

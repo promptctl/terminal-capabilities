@@ -16,7 +16,10 @@ export function createDispatcher(host: DispatchHost) {
   const input = createFramer(frame => {
     refresh()
     return offer?.(frame) ?? false
-  }, (bytes, event) => release(bytes, event))
+  }, (bytes, event) => {
+    const pasted = (event === 'focus-gained' || event === 'focus-lost') && host.inspect().paste
+    release(bytes, pasted ? undefined : event)
+  })
   const queue: Uint8Array[] = []
   let reading = false
   function inspect() {

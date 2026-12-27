@@ -59,3 +59,45 @@ test('fragments in a paste never become dispatchable focus or mode replies',asyn
   assert.equal(all,input)
   io.close()
 })
+
+test('stale or unbound reports cannot discharge a pending restoration',()=>{
+  const s=panel()
+  const layered=createSession({output:{kind:'tty'},inputs:[raw],path:{end:'display',hops:[
+    {kind:'layer',handles:{'paste.enable':'native','paste.disable':'native','paste.event':'native'}}]}})
+  layered.declare({kind:'mode',mode:2004,status:'reset'},{responder:1})
+  for(const [session,at] of [[s,0],[layered,1]]){
+    const initial=session.snapshot(), p=createPicker(initial)
+    p.report(2004,'enable','accepted')
+    p.exit()
+    p.report(2004,'disable','uncertain')
+    session.invalidate({mode:2004})
+    assert.deepEqual(p.recheck(session.snapshot()).recheck,[2004])
+    assert.deepEqual(p.recheck(initial).recheck,[2004])
+    if(at){
+      session.declare({kind:'mode',mode:2004,status:'reset'},at)
+      assert.deepEqual(p.recheck(session.snapshot()).recheck,[2004])
+    }
+    session.declare({kind:'mode',mode:2004,status:'reset'},{responder:at})
+    assert.deepEqual(p.recheck(session.snapshot()).recheck,[])
+  }
+})
+
+test('an uncertain enable remains visible on exit even if a later query says set',()=>{
+  const s=panel(),p=createPicker(s.snapshot())
+  p.report(2004,'enable','uncertain')
+  s.declare({kind:'mode',mode:2004,status:'set'})
+  p.recheck(s.snapshot())
+  assert.deepEqual(p.exit().recheck,[2004])
+  assert.deepEqual(p.exit().restore,[])
+})
+
+test('an externally marked paste cannot announce focus',()=>{
+  let all=''
+  const io=createDispatcher({inspect:()=>({paste:true}),release(bytes,event){
+    assert.equal(event,undefined)
+    all+=Buffer.from(bytes)
+  }})
+  io.feed(Buffer.from('\x1b[I\x1b[O'))
+  assert.equal(all,'\x1b[I\x1b[O')
+  io.close()
+})

@@ -12,7 +12,7 @@ import {queryResponder} from './routes.js'
 type InputOwner = ReturnType<typeof createCoordinator> & {readonly geometry?: Geometry | undefined}
 type Source = import('./links.js').DisplayIdentity['source']
 // [LAW:types-are-the-program] Each reading identifies one subject and a source within that attachment.
-type Reading = Readonly<{at: number; generation: number; source: Source; reply: Reply
+type Reading = Readonly<{sequence: number; at: number; generation: number; source: Source; reply: Reply
   responder?: number; timing?: ReplyTiming}>
 type Status = 'attached' | 'suspended' | 'detached' | 'closed'
 type Change = 'resize' | 'output' | 'theme' | Readonly<{mode: number}> | Readonly<{palette: number}>
@@ -104,6 +104,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     grid = owner?.geometry
     invalidate('resize')
   }
+  let sequence = 0
   const readings = new Map<string, Reading>()
   const sizes = new Map<number, ReturnType<typeof copySizes>>()
   type Interest = {query: Query; at: number; key: string; order?: number; retire?: () => void}
@@ -171,8 +172,11 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     const key = slot(saved, at, responder)
     // [LAW:no-ambient-temporal-coupling] Commit before invoking cleanup that can change the attachment.
     if (saved.kind === 'palette') changes.observed()
-    readings.set(key, Object.freeze({at, generation, source, reply: saved, ...(timing && {timing}),
-      ...(responder !== undefined && {responder})}))
+    // [LAW:no-ambient-temporal-coupling] Compare successive observations even across an empty snapshot.
+    const reading = {at, generation, source, reply: saved, sequence: ++sequence,
+      ...(timing && {timing}), ...(responder !== undefined && {responder})}
+    Object.defineProperty(reading, 'sequence', {enumerable: false})
+    readings.set(key, Object.freeze(reading))
     if (source !== 'probe') retireWhere(entry => entry.key === key)
   }
 

@@ -28,7 +28,8 @@ def read(record):
         fail = 'restore' in case
         expected = ['paste-start','paste-end'] if app['result'] in ['accept','cancel'] else []
         checks[case+str(r['initial'])] = (result['flags_same'] and result['output_matches']
-            and result['paste_same'] is not fail and result['mode_same'] is not fail
+            and result['mode_same'] is not fail
+            and r['next']['data'] == ('\x1b[200~A\x01B\x1b[201~' if fail or r['initial'] else 'A\x01B')
             and app['binding'] == 1 and app['outstanding'] == ([2004] if fail else [])
             and app['events'] == expected)
     require(len(cases['edits']) == 6, 'ZLE matrix')
@@ -39,6 +40,11 @@ def read(record):
             edit, = [e for e in cases['edits'] if e['case']==case and e['suppress'] is suppress]
             require(edit['restored'] and edit['foreground'] and edit['exit']==edit['owner_exit']==0
                     and edit['stream'] == stream, 'ZLE control')
+            startup, = [bytes.fromhex(b) for _,name,b in edit['events'] if name=='editor']
+            forwarded, = [bytes.fromhex(b) for _,name,b in edit['events'] if name=='sent']
+            enable = b'\x1b[?2004h'
+            require(enable in startup and forwarded == (startup.replace(enable,b'') if suppress else startup),
+                    'editor writes')
             prior, = [bytes.fromhex(b) for _,name,b in edit['events'] if name=='prior']
             which = (not suppress or case=='restore')
             sent, = [bytes.fromhex(b) for _,name,b in edit['events'] if name=='input']
@@ -58,4 +64,4 @@ def read(record):
     return checks
 
 if __name__ == '__main__':
-    report(read(load('E155')))
+    report(read(load('E155b')))

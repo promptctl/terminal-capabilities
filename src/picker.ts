@@ -18,8 +18,8 @@ export function createPicker(initial: SessionSnapshot) {
   let view = initial
   let interval = 0
   let phase: Phase = 'active'
-  const acquired = new Set<PickerMode>()
-  const uncertain = new Set<PickerMode>()
+  const acquired = new Map<PickerMode, number>()
+  const uncertain = new Map<PickerMode, number>()
   const delivery = new Map<PickerEvent, Delivery>()
   const event = (key: PickerEvent) => delivery.get(key) ?? 'unknown'
 
@@ -47,10 +47,10 @@ export function createPicker(initial: SessionSnapshot) {
     const actions = Object.freeze({1004:action(1004),2004:action(2004)})
     const events = Object.freeze({'paste-start':event('paste-start'),'paste-end':event('paste-end'),
       'focus-gained':event('focus-gained'),'focus-lost':event('focus-lost')})
-    const restore = Object.freeze([...acquired].reverse().filter(id => !uncertain.has(id)))
+    const restore = Object.freeze([...acquired.keys()].reverse().filter(id => !uncertain.has(id)))
     const reasons = Object.freeze([reason('focus.' + actions[1004]), reason('paste.' + actions[2004])] as const)
     return Object.freeze({input, phase, modes, actions, events, restore, reasons,
-      recheck:Object.freeze([...uncertain])})
+      recheck:Object.freeze([...uncertain.keys()])})
   }
 
   function observe(trial: Readonly<{stimulus: PickerEvent; callbacks: readonly PickerEvent[]}>) {
@@ -64,8 +64,9 @@ export function createPicker(initial: SessionSnapshot) {
       throw new Error('Picker does not own this transition')
     }
     if (result === 'failed') return
-    if (result === 'uncertain') uncertain.add(mode)
-    else if (change === 'enable') acquired.add(mode)
+    const sequence = acquired.get(mode) ?? current().modes[mode].reading!.sequence
+    if (result === 'uncertain') uncertain.set(mode, sequence)
+    else if (change === 'enable') acquired.set(mode, sequence)
     else acquired.delete(mode)
     for (const key of delivery.keys()) if (family[key] === mode) delivery.delete(key)
   }
@@ -75,14 +76,15 @@ export function createPicker(initial: SessionSnapshot) {
     if (next.attachmentId !== view.attachmentId || next.status !== 'attached') {
       throw new Error('Picker needs its original attachment')
     }
-    const before = current().modes
     view = next
     const after = current().modes
-    for (const id of uncertain) {
-      const mode = after[id]
-      if (!mode.reading || mode.reading === before[id].reading) continue
-      if (mode.status === 'reset') acquired.delete(id)
-      else if (mode.status !== 'set') continue
+    for (const [id, sequence] of uncertain) {
+      const {reading, status} = after[id]
+      if (!reading || reading.sequence <= sequence || (reading.at && reading.responder !== reading.at)) continue
+      // Only a known owner can retry a failed inverse. Set alone cannot prove who enabled it.
+      if (status === 'reset') acquired.delete(id)
+      else if (status === 'set' && acquired.has(id)) acquired.set(id, reading.sequence)
+      else continue
       uncertain.delete(id)
     }
     return current()
