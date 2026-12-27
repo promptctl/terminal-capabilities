@@ -28,7 +28,7 @@ async function load(guarded) {
     const {capture, catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
-      keyEventStrategy, createDispatcher, createPicker, planFrame, detectFrameWindow, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
+      keyEventStrategy, createDispatcher, createPicker, detectGestures, planFrame, detectFrameWindow, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
       planAttributes, detectRegion, detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
     await import('/frame-consumer.mjs')
     const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
@@ -39,6 +39,8 @@ async function load(guarded) {
     if (nested.close.join() !== 'intensity.reset,bold') throw Error('Intensity restoration')
     const panelLayout = watchLayout(() => detectGeometry(surface.output))
     if (panelLayout.current.geometry.columns !== 80) throw Error('Wrong live grid')
+    const mouseView = createSession({output:surface.output}).snapshot()
+    if (detectGestures(mouseView,panelLayout,[]).choose('drag').action.kind === 'track') throw Error('No mouse trial')
     const hostGrid = panelLayout.current.geometry
     if (detectRegion(capture({output: surface.output}), hostGrid, {}, {top: 2, bottom: 4, direction: 'up'}).action.kind !== 'decline') throw Error('Unknown region')
     const editorLayout = watchLayout(() => hostGrid, () => ({renderer: {

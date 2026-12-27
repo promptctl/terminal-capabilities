@@ -602,3 +602,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F118
 
 [D8.4](implementation/D8.4.md) · Both failed inverse writes left the next paste bracketed even with matching termios. ZLE accepted the literal line with normal enablement. Filtered focus events left pasted replies intact.
+
+## F119
+
+[D8.5](implementation/D8.5.md) · The same item survived cell, pixel and pane conversion across resize. Legacy pane release dropped Control. A new click after interruption distinguished owned cleanup, inheritance and the omitted inverse.

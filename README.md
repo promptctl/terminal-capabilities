@@ -438,6 +438,28 @@ Supply your winning `call`, `flag`, `config` or `host` colour choice, or pass a 
 
 Use `motion: 'never'` for static output. Automatic motion needs positive evidence. The input decision uses the supplied reader and its grant. The library changes no modes. Glyph selection uses its own preference, observations and UTF-8 locale hint. Colour depth says nothing about font coverage or legibility. See [the caller comparison](research/implementation/A5.md).
 
+## Choose a pointer gesture
+
+```js
+import {detectGestures} from 'terminal-capabilities'
+
+const pointer = detectGestures(session.snapshot(), layout, trials)
+const drag = pointer.choose('drag', ['control'])
+if (drag.action.kind === 'track') editor.track(drag.action.tracking.action)
+else if (drag.keyboard.kind === 'available') editor.bindKeys(drag.keyboard.binding)
+```
+
+Read the current tracking and encoding modes into the session. Each scoped
+trial carries the exact layout snapshot, stimulus, modifiers, one wire frame,
+the callback's one-based cell, and lists of mode replies while active and
+after restoration. Pass the host's pixel unit and origin for pixel reports.
+Use the bytes reaching the application after any pane conversion. A click
+requires release with the same modifiers. A drag also needs press. Mark
+reserved gestures with `reservedBy`. A live layout withdraws old choices on
+refresh. Query again before acquiring. Preserve existing modes and undo
+only accepted changes in reverse order.
+[Installed editor, resize and next click](research/implementation/D8.5.md).
+
 ## Return a picker to its parent
 
 Give `createPicker` a snapshot of the controlling writer with `inputs` for

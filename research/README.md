@@ -345,3 +345,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F117 · First paint and the next probe window](implementation/D8.3.md) · `python3 -IB research/implementation/frame_window_read.py`
 
 [F118 · Picker ownership and the next accepted line](implementation/D8.4.md) · `python3 -IB research/implementation/picker_read.py`
+
+[F119 · Pointer events at the editor target](implementation/D8.5.md) · `python3 -IB research/implementation/gestures_read.py`

@@ -437,3 +437,9 @@ const nestedPicker = createPicker(createSession({output:{kind:'tty'},inputs:hand
 nestedPicker.observe({stimulus:'focus-lost', callbacks:[]})
 const finished: PickerState = nestedPicker.exit()
 if (finished.events['focus-lost'] !== 'filtered' || finished.restore.length) throw Error('Focus filtering')
+
+import {detectGestures, type GestureDecision} from 'terminal-capabilities'
+const pointerGrid = watchLayout({isTTY:true,columns:80,rows:24})
+const gestured: GestureDecision = detectGestures(paintView,pointerGrid,[])
+if (gestured.choose('wheel').action.kind === 'track') throw Error('Wheel needs delivery')
+pointerGrid.close()

@@ -84,7 +84,7 @@ W2, W7 and W8. `selectInput`, `interpretKeyboard`, `keyEventStrategy`, `planMode
 | Shared input and a successor | attributed queries and cancellation | [C8](implementation/C8.md), [D8.2](implementation/D8.2.md) | route, reader, framing and layout | attribution and shared exchange | 0.45.0 stream adapter | split cancellation and late cursor report to successor |
 | kitty and tmux | synchronised updates | [F64](findings.md#f64), [D8.3](implementation/D8.3.md) | responder, ownership and paint | reversible update and probe window | 0.46.0 scheduler | interruption, loss of writer and inherited frame |
 | Widget and nested picker | focus, paste and prior mode | [F67](findings.md#f67), [D8.4](implementation/D8.4.md) | acquired, inherited and uncertain modes | focus delivery and paste boundaries | 0.47.0 controlling picker | failure, ZLE repair and accepted line |
-| Direct and tmux | tracking, gestures and coordinates | [F66](implementation/mouse.md) | encoding and delivered units | — | mouse fallback smoke test | — |
+| Direct and tmux | tracking, gestures and coordinates | [F66](implementation/mouse.md), [D8.5](implementation/D8.5.md) | scoped frames, callbacks and scale | tracking, modifiers, units and targets | 0.48.0 editor | resize, raw denial and next click |
 | Clients sharing a pane | common choice or private delivery | [C8](implementation/C8.md), [F70](findings.md#f70) | membership and per-client paths | common eligibility from given routes | server replay, separate live clicks | controlled same-size replacement rejected old answer |
 | Remote session | reply timing and attribution | [C2](implementation/C2.md), [transport](foundations/transport/study.md) | return channel and timing budget | — | controlled delay only | — |
 
