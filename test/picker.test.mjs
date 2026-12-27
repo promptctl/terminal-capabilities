@@ -101,3 +101,16 @@ test('an externally marked paste cannot announce focus',()=>{
   assert.equal(all,'\x1b[I\x1b[O')
   io.close()
 })
+
+test('a report from before the disable attempt cannot make the inverse retryable',()=>{
+  const s=panel(),p=createPicker(s.snapshot())
+  p.report(2004,'enable','accepted')
+  s.declare({kind:'mode',mode:2004,status:'set'})
+  const before=s.snapshot()
+  p.recheck(before)
+  p.exit()
+  p.report(2004,'disable','uncertain')
+  assert.deepEqual(p.recheck(before).recheck,[2004])
+  s.declare({kind:'mode',mode:2004,status:'set'})
+  assert.deepEqual(p.recheck(s.snapshot()).restore,[2004])
+})

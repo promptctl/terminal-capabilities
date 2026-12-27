@@ -64,4 +64,5 @@ def read(record):
     return checks
 
 if __name__ == '__main__':
-    report(read(load('E155b')))
+    require(all(read(load('E155b')).values()), 'first reviewed trial')
+    report(read(load('E155c')))

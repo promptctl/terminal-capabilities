@@ -19,6 +19,7 @@ type Change = 'resize' | 'output' | 'theme' | Readonly<{mode: number}> | Readonl
 export type SessionSnapshot = Snapshot & Readonly<{
   generation: number
   attachmentId: symbol
+  observationSequence: number
   status: Status
   read(query: Query, at?: number): Reading | undefined
   readUnbound(query: UnboundQuery, at?: number): Reading | undefined
@@ -126,7 +127,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     // [LAW:domain-language] A writer slot and an ordered reply alone cannot identify the display.
     const {input} = base
     const {path} = input
-    const attachment = {generation, status, attachmentId}
+    const attachment = {generation, status, attachmentId, observationSequence: sequence}
     const end = path === 'direct' ? 0 : typeof path === 'object' && 'hops' in path && path.end === 'display'
       ? path.hops.length : undefined
     const version = end === undefined ? undefined : retained.get(slot({kind: 'version'}, end, end))
