@@ -1,0 +1,85 @@
+# Implementation map for D8–D13
+
+Start at [D8.1](../src/key-bindings.stub.d.ts) with `lit show promptctl-input-owner-fjg.45e`. The [coverage table](../research/coverage.md) records what the released package already does. This map assigns a home to each remaining ticket in the [delivery plan](12-next-stage.md#delivery-map). Lit owns order, state and acceptance.
+
+## How to fill one stub
+
+1. Read the Lit ID on the first line, its parent and the named study. Check the existing behaviour in the test file below. Each stub describes a proposed contract and a counterexample. Revise the contract when the evidence requires it.
+2. Use the [research skill](../.agents/skills/terminal-capabilities-research/SKILL.md). Reuse a sound control or [register a comparison](../research/README.md#from-a-question-to-a-finding) before collecting. A host can supply facts like a registration, a mode reply or a measured width. Derive the verdict in the library.
+3. Use the [implementation skill](../.agents/skills/terminal-capabilities-implementation/SKILL.md). For example, rename `src/key-bindings.stub.d.ts` to `src/key-bindings.ts`. Replace the STUB header and implement `detectKeyboard` against the `DetectKeyboard` signature. Keep types needed by later tickets. Update any type imports from `./key-bindings.stub.js` to `./key-bindings.js`. TypeScript resolves these NodeNext specifiers to source files.
+4. Export completed, tested calls and their public types through [src/index.ts](../src/index.ts). Keep helpers internal. Existing modules own the rules listed below. Extend them when an inference belongs there. See [the behaviour checks](09-backlog.md#completion-standard-for-every-behaviour-change) for tests, installed consumers and releases.
+5. Replace the stub link in this map with the implementation or completed study. Record the measured scope and the installed example in [coverage](../research/coverage.md), then update Lit with the evidence and release.
+
+The `src/*.stub.d.ts` files contain types only. The normal build checks them without emitting code or declarations into `dist/`. A live module must be reachable from the public entry point for [the packed check](../scripts/packed.mjs) to pass. Field studies have collection and replay plans under `research/implementation/` instead of runtime modules.
+
+## Shared responsibilities
+
+| Owner | What crosses the boundary |
+| --- | --- |
+| [evidence.ts](../src/evidence.ts), [operations.ts](../src/operations.ts), [decision.ts](../src/decision.ts) | Scoped observations, operation names, reasons and policy. Keep support, permission, current state and measured effects separate. Introduce new operations here only when they can fail independently. |
+| [framer.ts](../src/framer.ts), [coordinator.ts](../src/coordinator.ts), [session.ts](../src/session.ts) | One host input loop feeds D8.2. The coordinator shares the write and retains unresolved shapes. Each session associates readings with an attachment and responder. Disconnecting a subscriber must leave the host reader alive. |
+| [layout.ts](../src/layout.ts), [frame.ts](../src/frame.ts), D8.6 | First answer from supplied facts, then explicit optional probes. A selector reads an immutable view. A caller can subscribe to changes without recreating the session. Distinguish a changed formatter or registration from a resized grid. |
+| [routes.ts](../src/routes.ts), [audience.ts](../src/audience.ts) | D9.1 derives ordered hops. D9.2 extracts the existing envelope arithmetic in `audience.ts`. D10.2 and D13.2 supply protocol framing counts. Check each limit after escaping at that hop. |
+| [appearance.ts](../src/appearance.ts), [surfaces.ts](../src/surfaces.ts) | Record successful acquisitions and release them on the original surface. D11 and D12 use handler registrations and ownership changes to avoid clearing a successor's work. |
+| [examples](../examples/), [research/implementation](../research/implementation/) | The application owns encoding, scheduling and actual writes. Keep independent observers, development encoders, private providers and native harnesses outside the shipped graph. |
+
+## Ticket map
+
+Read each group top to bottom. The test column names an existing suite to extend. Use a focused sibling suite when adding a distinct workflow. Check the installed [TypeScript caller](../test/consumer.mts) and [browser caller](../scripts/browser.mjs) through the public entry.
+
+### D8 · Input and live connections
+
+For the first ticket, follow a single key from [the keyboard report](../src/keyboard.ts) through the received bytes to the actual callback. The [current strategy](../src/key-events.ts) takes a preclassified encoding, phase and delivery flags. D8.1 derives those observations from paired trials. An editor should be able to ask whether Ctrl+C release is usable even when the press succeeds and a layer swallows the release.
+
+| Ticket and source | Reuse and extend | Existing tests | Observation that matters |
+| --- | --- | --- | --- |
+| D8.1 [key-bindings](../src/key-bindings.stub.d.ts) | `keyboard.ts`, `key-events.ts` | [key events](../test/key-events.test.mjs) | Which binding, modifiers and phases survive a protocol change at the [application callback](../research/implementation/key-events.md)? |
+| D8.2 [dispatcher](../src/dispatcher.stub.d.ts) | Framer, coordinator, session and live layout | [coordinator](../test/coordinator.test.mjs) | One subscriber cancels during a split reply. Check the survivor, pasted bytes and [next reader](../research/implementation/C8.md). |
+| D8.3 [synchronised-frame](../src/synchronised-frame.stub.d.ts) | D8.2, `interaction.ts`, D14 frame | [interaction](../test/interaction.test.mjs) | Separate [2026 status](../research/implementation/C3.md), first visible paint and the time a probe can be committed. |
+| D8.4 [picker](../src/picker.stub.d.ts) | D8.2, `input.ts`, `interaction.ts` | [input](../test/input.test.mjs) | Check selection, focus events, paste boundaries and both the raw handoff and [accepted shell line](../research/findings.md#f25). |
+| D8.5 [gestures](../src/gestures.stub.d.ts) | D8.1–2, `mouse.ts`, live layout | [mouse](../test/mouse.test.mjs) | Follow a [pixel or cell event](../research/implementation/mouse.md) to the same target across resize. Check the independent keyboard option. |
+| D8.6 [connection](../src/connection.stub.d.ts) | D8.1–5, `endpoint.ts`, session, frame and layout | [session](../test/session.test.mjs) | Replace the [formatter](../research/implementation/D14.3.md) at fixed size. Check scoped withdrawals, listener release and unrelated subscriptions without colour. |
+
+### D9 · Routes and clients
+
+| Ticket and source | Reuse and extend | Existing tests | Observation that matters |
+| --- | --- | --- | --- |
+| D9.1 [layers](../src/layers.stub.d.ts) | `versions.ts`, `tmux.ts`, `routes.ts` | [routes](../test/routes.test.mjs) | Reverse the layer order. Compare [outer bytes](../research/implementation/D2.2.md) with the actual answering hop. |
+| D9.2 [delivery](../src/delivery.stub.d.ts) | D9.1, `audience.ts` | [audience](../test/audience.test.mjs) | Check [mixed client delivery](../research/findings.md#f49) with one common encoding, private writers and ambiguous returns. |
+| D9.3 [membership](../src/membership.stub.d.ts) | D8.6, D9.2 | [adoption](../test/adoption.test.mjs) | Replace a [live client](../research/implementation/C8.md) without resizing. Compare callbacks, late input and unaffected clients. |
+| D9.4 [remote PTY study](../research/implementation/D9.4.stub.md) | [Latency controls](../research/implementation/latency.md) | [timing](../research/implementation/test_latency.py) | Pair a real remote PTY and a local control. Keep simulated delay separate. |
+
+### D10 · Image viewers
+
+| Ticket and source | Reuse and extend | Existing tests | Observation that matters |
+| --- | --- | --- | --- |
+| D10.1 [graphics](../src/graphics.stub.d.ts) | D9.1, `replies.ts`, `operations.ts`, `preview.ts` | [transfers](../test/transfers.test.mjs) | Compare an [advertised but dropped image](../research/implementation/C5.md) and a silent placement. |
+| D10.2 [image-transfer](../src/image-transfer.stub.d.ts) | D9.2, D10.1 and `planPreview` | [transfers](../test/transfers.test.mjs) | Check the limiting frame, decoder assembly and [receiver file visibility](../research/foundations/images/study.md). |
+| D10.3 [viewer](../src/viewer.stub.d.ts) | D8.6, D10.1–2, live layout | [layout](../test/layout.test.mjs) | Observe [tile bounds and removal](../research/implementation/kitty-scroll.md) through scroll, resize and replacement. |
+| D10.4 [image-animation](../src/image-animation.stub.d.ts) | D10.1 and D10.3, `kittyFeatures` | [transfers](../test/transfers.test.mjs) | Compare two distinguishable frames, composition and placeholder anchoring. Verify static and text fallbacks. |
+
+### D11 · Progress and attention
+
+| Ticket and source | Reuse and extend | Existing tests | Observation that matters |
+| --- | --- | --- | --- |
+| D11.1 [progress-handler](../src/progress-handler.stub.d.ts) | `planProgress`, D9 routes | [surfaces](../test/surfaces.test.mjs) | Reverse [OSC 9 handler order](../research/implementation/C6.md). Count bars and alerts on update and clear. |
+| D11.2 [build-progress](../src/build-progress.stub.d.ts) | D8.6, D11.1, `writers.ts`, `screen.ts`, `text.ts` | [writers](../test/writers.test.mjs) | Check bar, spinner and bounded output after [formatter and pager changes](../research/implementation/D4.3.md). Preserve JSON. |
+| D11.3 [notifications](../src/notifications.stub.d.ts) | D11.1 registrations and `planAttention` | [surfaces](../test/surfaces.test.mjs) | Check one [intentional notice](../research/findings.md#f72), activation and dismissal independently. Observe bell effects separately. |
+| D11.4 [Windows and WSL study](../research/implementation/D11.4.stub.md) | [D4.4](../research/implementation/D4.4.md) and D11.1 | [Windows controls](../research/implementation/test_windows.py) | Check native progress and alert surfaces on matched Windows Terminal builds. |
+
+### D12 · Shell and editor surfaces
+
+| Ticket and source | Reuse and extend | Existing tests | Observation that matters |
+| --- | --- | --- | --- |
+| D12.1 [shell-marks](../src/shell-marks.stub.d.ts) | D9.1, `lifecycle.ts` | [lifecycle](../test/lifecycle.test.mjs) | Locate the [actual navigation consumer](../research/implementation/lifecycle.md) for OSC 133 and 633. |
+| D12.2 [commands](../src/commands.stub.d.ts) | D8.6, D12.1 and `planLifecycle` | [lifecycle](../test/lifecycle.test.mjs) | One stop per command after nesting, status 7 versus missing status and ownership after interruption. |
+| D12.3 [decorations](../src/decorations.stub.d.ts) | `planLifecycle`, `planAppearance`, session ownership | [appearance](../test/appearance.test.mjs) | Verify directory permission separately from marks and [surface restoration](../research/implementation/D6.4.md) separately from reset. |
+| D12.4 [indicators](../src/indicators.stub.d.ts) | D8.6, D12.3, `appearance.ts` | [appearance](../test/appearance.test.mjs) | Compare [cursor shape, colour and pointer](../research/findings.md#f74) through focus, replacement and handoff. |
+
+### D13 · Editor clipboard
+
+| Ticket and source | Reuse and extend | Existing tests | Observation that matters |
+| --- | --- | --- | --- |
+| D13.1 [selection-access](../src/selection-access.stub.d.ts) | D9.1, `tmuxClipboard`, `planClipboard` | [transfers](../test/transfers.test.mjs) | Identify [the changed provider](../research/implementation/C7.md) and prove routine inspection made no read. |
+| D13.2 [selection-size](../src/selection-size.stub.d.ts) | D9.2 envelope arithmetic, D13.1 | [transfers](../test/transfers.test.mjs) | Exact fit and first overflow after framing and escaping. Retain counts only. |
+| D13.3 [selection-exchange](../src/selection-exchange.stub.d.ts) | D8.2, D8.6, D13.1–2 and `clipboardOutcome` | [transfers](../test/transfers.test.mjs) | Revoke a grant and replace a provider mid-request. Verify one handoff, [ambiguous emptiness](../research/findings.md#f80) and intact user input. |
