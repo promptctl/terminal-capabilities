@@ -81,7 +81,7 @@ W2, W7 and W8. `selectInput`, `interpretKeyboard`, `keyEventStrategy`, `planMode
 | --- | --- | --- | --- | --- | --- | --- |
 | Piped stdin and controlling terminal | cooked line or raw key | [D1.2](implementation/D1.2.md) | reader, grant and starting mode | line, key or unavailable | picker | private input remained separate |
 | kitty and tmux | keyboard flags, modifiers and event phases | [F65](findings.md#f65), [D8.1](implementation/D8.1.md) | gesture, scope, bytes and callbacks | encoding, phase, modifier and collisions | 0.44.0 editor replay | protocol change and filtered release in replay |
-| Shared input and a successor | attributed queries and cancellation | [C2](implementation/C2.md), [C8](implementation/C8.md) | route, reader and scheduling | matching frame and eligible sharing | renderer with two subscribers | late cursor reply reached next reader in controlled schedule |
+| Shared input and a successor | attributed queries and cancellation | [C8](implementation/C8.md), [D8.2](implementation/D8.2.md) | route, reader, framing and layout | attribution and shared exchange | 0.45.0 stream adapter | split cancellation and late cursor report to successor |
 | kitty and tmux | synchronised updates | [F64](findings.md#f64), [C3](implementation/C3.md) | mode, ownership and paint observation | reported set or reset | mode planner smoke test | — |
 | Widget and nested picker | focus, paste and prior mode | [F67](findings.md#f67), [F69](findings.md#f69) | initial state, grant and restoration | action from current mode | controlled renderer | failed restore changed next paste |
 | Direct and tmux | tracking, gestures and coordinates | [F66](implementation/mouse.md) | encoding and delivered units | — | mouse fallback smoke test | — |

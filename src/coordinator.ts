@@ -40,11 +40,16 @@ type Subscriber = {deadline: number; finish: (result: ProbeResult) => void; clea
 // [LAW:domain-language] An unscoped attachment has its own identity. A bare probe has neither.
 type Subject = Scope | symbol | undefined
 
+export function measuresGrid(kind: Query['kind']) {
+  return kind === 'cursor' || kind === 'window'
+}
+
 function sameSubject(a: Subject, b: Subject) {
   return typeof a === 'object' && typeof b === 'object' ? sameScope(a, b) : a === b
 }
 
 type Exchange = {
+  kind: Query['kind']
   order: number
   key: string
   sentAt?: number
@@ -86,7 +91,7 @@ export function createCoordinatorUntil(host: ProbeHost, until: number) {
   }
 
   // [LAW:single-enforcer] Remove ownership before invoking host cleanup, which can reenter synchronously.
-  function settle(exchange: Exchange, decision: Decision, single?: Subscriber) {
+  function remove(exchange: Exchange, decision: Decision, single?: Subscriber) {
     if (!live(exchange) || (single && !exchange.subscribers.has(single))) return
     const leaving = single ? [single] : [...exchange.subscribers]
     for (const user of leaving) exchange.subscribers.delete(user)
@@ -106,13 +111,25 @@ export function createCoordinatorUntil(host: ProbeHost, until: number) {
     }
     if (last && exchange.cancel) cleanup.push(exchange.cancel)
     for (const user of leaving) cleanup.push(...user.cleanup)
-    let failed = false
-    for (const dispose of cleanup) {
-      try { dispose() } catch { failed = true }
+    return () => {
+      let failed = false
+      for (const dispose of cleanup) {
+        try { dispose() } catch { failed = true }
+      }
+      const result = Object.freeze({...decision, key: exchange.key, possibleLateReply,
+        ...(failed && {cleanupFailed: true as const})})
+      for (const user of leaving) user.finish(result)
     }
-    const result = Object.freeze({...decision, key: exchange.key, possibleLateReply,
-      ...(failed && {cleanupFailed: true as const})})
-    for (const user of leaving) user.finish(result)
+  }
+
+  function settle(exchange: Exchange, decision: Decision, single?: Subscriber) {
+    remove(exchange, decision, single)?.()
+  }
+
+  // [LAW:no-ambient-temporal-coupling] Unclaim before any writer's disposer can feed the successor.
+  function drain(leaving: Exchange[], kind: Stop) {
+    const finish = leaving.map(exchange => remove(exchange, {kind}))
+    for (const done of finish.reverse()) done?.()
   }
 
   function expire(exchange: Exchange) {
@@ -211,7 +228,7 @@ export function createCoordinatorUntil(host: ProbeHost, until: number) {
       return immediate({kind: 'skipped', reason: 'prior-subject'})
     }
     if (!existing && reason) return immediate({kind: 'skipped', reason})
-    const exchange: Exchange = existing ?? {key, subject, responder, order: ++nextOrder,
+    const exchange: Exchange = existing ?? {key, kind: query.kind, subject, responder, order: ++nextOrder,
       joinable: true, ordered: false, subscribers: new Set()}
     active.set(key, exchange)
     return new Promise<ProbeResult>(finish => {
@@ -243,7 +260,11 @@ export function createCoordinatorUntil(host: ProbeHost, until: number) {
   function retire(kind: 'suspended' | 'closed' | 'retired' = 'retired') {
     if (state === 'closed') return
     if (kind !== 'retired') state = kind
-    for (const exchange of [...active.values()]) settle(exchange, {kind})
+    drain([...active.values()], kind)
+  }
+
+  function retireGrid() {
+    drain([...active.values()].filter(e => measuresGrid(e.kind)), 'retired')
   }
 
   function boundary() {
@@ -253,7 +274,7 @@ export function createCoordinatorUntil(host: ProbeHost, until: number) {
   function probe(request: Query, options?: ProbeOptions) {
     return subscribe(request, options)
   }
-  return Object.freeze({probe, subscribe, retire, boundary, unresolved: () => Object.freeze([...unresolved]),
+  return Object.freeze({probe, subscribe, retire, retireGrid, boundary, unresolved: () => Object.freeze([...unresolved]),
     suspend: () => retire('suspended'), close: () => retire('closed'),
     resume() { if (state === 'suspended') state = 'open' }})
 }

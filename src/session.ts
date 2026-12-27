@@ -2,14 +2,14 @@ import type {Target} from './evidence.js'
 import {catalogue} from './catalogue.js'
 import {snapshot, withDisplay, releaseInput, type Snapshot} from './snapshot.js'
 import {statuses, copyRGB, copyCapability, copyWindow, replyKey, type Reply, type Query} from './replies.js'
-import {copySizes, type GeometrySample} from './geometry.js'
-import type {createCoordinator, ProbeOptions, ProbeResult, ReplyTiming} from './coordinator.js'
+import {copySizes, type Geometry, type GeometrySample} from './geometry.js'
+import {measuresGrid, type createCoordinator, type ProbeOptions, type ProbeResult, type ReplyTiming} from './coordinator.js'
 import {effect, probeRefusal} from './decision.js'
 import {appearance} from './appearance.js'
 import {readTheme, type ThemeSurface} from './theme.js'
 import {queryResponder} from './routes.js'
 
-type InputOwner = ReturnType<typeof createCoordinator>
+type InputOwner = ReturnType<typeof createCoordinator> & {readonly geometry?: Geometry | undefined}
 type Source = import('./links.js').DisplayIdentity['source']
 // [LAW:types-are-the-program] Each reading identifies one subject and a source within that attachment.
 type Reading = Readonly<{at: number; generation: number; source: Source; reply: Reply
@@ -95,6 +95,12 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
   // [LAW:domain-language] Sharing an input stream does not identify a common recipient.
   let subject = base.input.scope ?? Symbol()
   let status: Status = 'attached'
+  let grid = owner?.geometry
+  function syncGrid() {
+    if (grid === owner?.geometry) return
+    grid = owner?.geometry
+    invalidate('resize')
+  }
   const readings = new Map<string, Reading>()
   const sizes = new Map<number, ReturnType<typeof copySizes>>()
   type Interest = {query: Query; at: number; key: string; order?: number; retire?: () => void}
@@ -110,6 +116,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
 
   // [LAW:no-ambient-temporal-coupling] An earlier render keeps the exact set it saw.
   function view(): SessionSnapshot {
+    syncGrid()
     const retained = new Map(readings)
     const grids = new Map(sizes)
     // [LAW:domain-language] A writer slot and an ordered reply alone cannot identify the display.
@@ -151,6 +158,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
   }
 
   function remember(reply: Reply, source: Source, position: Position, timing?: ReplyTiming) {
+    syncGrid()
     const initial = base
     const at = typeof position === 'number' ? position : position.responder
     checkHop(at)
@@ -167,6 +175,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
 
   async function probe(query: Query, options?: ProbeOptions & {readonly responder?: number}) {
     // [LAW:no-ambient-temporal-coupling] A new writer cannot discharge an earlier reader's unanswered query.
+    syncGrid()
     const initial = base
     const request = Object.freeze({...query})
     const permission = request.kind === 'palette' ? effect(initial.input, 'palette.query') : undefined
@@ -192,6 +201,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
         entry.retire = retire
         return pending.has(entry)
       }, responder)
+      syncGrid()
       const applied = pending.has(entry) && outcome.kind === 'reply' && outcome.origin === 'ordered'
       if (applied) {
         remember(outcome.reply, 'probe', responder === undefined ? at : {responder}, outcome.timing)
@@ -209,7 +219,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
   // [LAW:single-enforcer] Readings and pending requests expire under the same change predicate.
   function expire(change: Change, at?: number) {
     const affects = (q: Query, hop: number) => (at === undefined || hop === at) &&
-      (change === 'resize' ? q.kind === 'window' || q.kind === 'cursor'
+      (change === 'resize' ? measuresGrid(q.kind)
         : change === 'output' ? q.kind === 'cursor'
           : change === 'theme' ? q.kind === 'colour' || q.kind === 'palette'
             : 'palette' in change ? q.kind === 'palette' && q.index === change.palette
@@ -259,6 +269,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
 
   function resize(samples: readonly GeometrySample[], at = 0) {
     checkHop(at)
+    syncGrid()
     sizes.set(at, copySizes(samples))
     expire('resize', at)
   }

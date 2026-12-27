@@ -339,3 +339,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F114 · Renderer adoption and remaining host checks](implementation/D14.3.md) · `python3 -IB research/implementation/adoption_read.py`
 
 [F115 · Keyboard bindings from delivered events](implementation/D8.1.md) · `python3 -IB research/implementation/bindings_read.py`
+
+[F116 · One dispatcher through a reader change](implementation/D8.2.md) · `python3 -IB research/implementation/input_loop_read.py`

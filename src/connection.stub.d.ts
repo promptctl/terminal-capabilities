@@ -5,7 +5,7 @@
 import type {SessionSnapshot, createSession} from './session.js'
 import type {LiveLayout, Layout} from './layout.js'
 import type {Target, Reasons} from './evidence.js'
-import type {Dispatcher} from './dispatcher.stub.js'
+import type {Dispatcher} from './dispatcher.js'
 
 export type TerminalView = Readonly<{
   session: SessionSnapshot

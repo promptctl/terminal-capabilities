@@ -590,3 +590,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F115
 
 [D8.1](implementation/D8.1.md) · The same modified key reached Ink as a legacy press through a pane and an explicit press and release directly. modifyOtherKeys bytes in the pane did not produce a callback. Neither filtered variant became usable through injection.
+
+## F116
+
+[D8.2](implementation/D8.2.md) · The survivor received the mode reply after mid-frame cancellation. A successor kept every input byte while the coordinator declined to reuse the old cursor reply.
