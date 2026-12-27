@@ -127,7 +127,8 @@ export function inspectEndpoint(source: Endpoint): Inspection {
       ? Object.freeze({...copyWidget(destination), kind: 'widget' as const, handle: name(destination.handle)}) : destination}
     : {...host, destination: destination === 'replay' ? destination : undefined}
   const processedOutput = flags === undefined ? undefined : (flags & 0x0001) !== 0
-  const endpoint = Object.freeze({...binding, direction, handle: facts.handle, transport})
+  const endpoint = Object.freeze({...binding, direction, handle: facts.handle, transport,
+    ...(facts.display && {display: facts.display}), ...(facts.process && {process: facts.process})})
   const output = Object.freeze({...writer(host, transport), endpoint})
   return Object.freeze({...facts, ...endpoint, processedOutput, output})
 }

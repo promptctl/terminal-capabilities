@@ -52,7 +52,10 @@ function inspect(source: InputHandle, names: Set<string>) {
   // [LAW:single-enforcer] A grant permits a transition. It is never needed to leave inherited state untouched.
   const raw = block ?? (mode === 'raw' ? 'inherited' : change === 'allow' ? 'acquire' :
     mode === 'unmeasured' ? 'mode.unknown' : change === 'deny' ? 'input.change-denied' : 'input.grant-required')
-  return Object.freeze({mode, line, raw})
+  // [LAW:effects-at-boundaries] Retain pairing facts locally, outside the shareable delivery report.
+  const check = {mode, line, raw, endpoint}
+  Object.defineProperty(check, 'endpoint', {enumerable: false})
+  return Object.freeze(check)
 }
 
 // [LAW:effects-at-boundaries] The host binds the chosen descriptor and restores only an acquired mode.

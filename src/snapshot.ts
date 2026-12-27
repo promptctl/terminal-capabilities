@@ -85,7 +85,7 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
   return Object.freeze(view)
 }
 
-export function withDisplay(input: Capture, rules: Catalogue, display: DisplayIdentity | undefined, named: NamedLookup) {
+export function fromCapture(input: Capture, rules: Catalogue, display?: DisplayIdentity, named?: NamedLookup) {
   return evaluate(input, rules, [], undefined, display, named)
 }
 
@@ -95,7 +95,7 @@ export function releaseInput(view: Snapshot, rules: Catalogue) {
 }
 
 export function snapshot(target: Target, rules = catalogue()): Snapshot {
-  return evaluate(capture(target), rules, [])
+  return fromCapture(capture(target), rules)
 }
 
 export function check<K extends keyof Advice>(operation: K, target: Target, rules?: Catalogue): Advice[K] {

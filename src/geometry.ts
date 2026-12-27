@@ -119,7 +119,10 @@ function unavailableWriter(input: WriterFacts) {
 
 // [LAW:effects-at-boundaries] Read just this output. A pipe may have an explicitly bound widget.
 export function detectGeometry(writer: GeometryWriter): Geometry {
-  const {input} = prepareWriter({output: writer})
+  return writerGeometry(prepareWriter({output: writer}).input, writer)
+}
+
+export function writerGeometry(input: WriterFacts, writer: GeometryWriter): Geometry {
   const widget = input.receiver !== undefined || input.output.kind === 'browser'
   const target = widget ? 'widget' : 'writer'
   const unavailable = widget && display(input) ? undefined : unavailableWriter(input)
@@ -134,6 +137,25 @@ export function detectGeometry(writer: GeometryWriter): Geometry {
   const {pixels, cellPixels} = current
   return select(target, {recipient: input.receiver?.handle, observed: sample({source: target, ...(cells && {cells}),
     ...(pixels && {pixels}), ...(cellPixels && {cellPixels})})})
+}
+
+// [LAW:domain-language] A widget can be behind a bridge. A report at the writer
+// cannot complete its grid unless this host has attributed it to the same receiver.
+export function refineGeometry(view: SessionSnapshot, grid: Geometry): Geometry {
+  if (view.status !== 'attached' || !grid.cells.value &&
+      grid.cells.reason !== 'missing' && grid.cells.reason !== 'unattributed') return grid
+  const {path} = view.input
+  const at = grid.target === 'writer' || path === 'direct' ? 0 :
+    grid.target === 'widget' && typeof path === 'object' && 'hops' in path && path.end === 'display'
+      ? path.hops.length : undefined
+  if (at === undefined) return grid
+  const {reported} = readGeometry(view, at)
+  if (!reported.cells && !reported.pixels && !reported.cellPixels) return grid
+  const extent = (value: Geometry['pixels']['value']) => value?.unit === 'reported' ? undefined : value
+  const observed = {source: grid.target, status: undefined, cells: grid.cells.value,
+    pixels: extent(grid.pixels.value), cellPixels: extent(grid.cellPixels.value)}
+  return select(grid.target, {recipient: grid.recipient, observed, reports: reported,
+    attributed: measure => view.read({kind: 'window', measure}, at)?.responder === at})
 }
 
 // [LAW:no-ambient-temporal-coupling] The session owns resize order. Never refill invalidated samples from attachment facts.

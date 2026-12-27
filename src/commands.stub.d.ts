@@ -2,7 +2,7 @@
 // W11 · F75, lifecycle.md E71. Derive planLifecycle's emitter from nested events.
 // [LAW:no-ambient-temporal-coupling] Bind boundaries to their command and current
 // integration. A replacement or interruption retires the old emitter before reuse.
-import type {Connection} from './connection.stub.js'
+import type {Connection} from './connection.js'
 import type {Boundary, ShellFacts} from './shell-marks.stub.js'
 import type {planLifecycle} from './lifecycle.js'
 import type {Reasons} from './evidence.js'

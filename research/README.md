@@ -347,3 +347,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F118 · Picker ownership and the next accepted line](implementation/D8.4.md) · `python3 -IB research/implementation/picker_read.py`
 
 [F119 · Pointer events at the editor target](implementation/D8.5.md) · `python3 -IB research/implementation/gestures_read.py`
+
+[F120 · One connection across input, repaint and replacement](implementation/D8.6.md) · `python3 -IB research/implementation/connection_read.py`

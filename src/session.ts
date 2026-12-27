@@ -1,6 +1,6 @@
 import type {Target} from './evidence.js'
 import {catalogue} from './catalogue.js'
-import {snapshot, withDisplay, releaseInput, type Snapshot} from './snapshot.js'
+import {snapshot, fromCapture, releaseInput, type Snapshot} from './snapshot.js'
 import {statuses, copyRGB, copyCapability, copyWindow, replyKey, type Reply, type Query} from './replies.js'
 import {copySizes, type Geometry, type GeometrySample} from './geometry.js'
 import {measuresGrid, type createCoordinator, type ProbeOptions, type ProbeResult, type ReplyTiming} from './coordinator.js'
@@ -92,7 +92,14 @@ type UnboundQuery = Extract<Query, {kind: 'capability' | 'colour' | 'palette' | 
 type Position = number | Readonly<{responder: number}>
 
 export function createSession(target: Target, owner?: InputOwner, rules = catalogue()) {
-  let base = snapshot(target, rules)
+  const {refresh: _refresh, ...session} = openSession(snapshot(target, rules), owner, rules)
+  return Object.freeze(session)
+}
+
+// [LAW:one-way-deps] The connection can constrain a probe before it joins a shared exchange.
+export function openSession(initial: Snapshot, owner: InputOwner | undefined, rules: ReturnType<typeof catalogue>,
+  refusalFor?: (view: Snapshot, query: Query) => string | undefined) {
+  let base = initial
   let generation = base.input.scope?.generation ?? 0
   // [LAW:domain-language] Releasing input changes the capture, but leaves the output attached.
   let attachmentId = Symbol()
@@ -134,7 +141,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     const identity = version?.reply.kind === 'version'
       ? {at: version.at, source: version.source, identity: version.reply.identity} : undefined
     // [LAW:domain-language] An intermediary can report its own template without speaking for the display.
-    const current = end === undefined || !retained.size ? base : withDisplay(input, rules, identity, name => {
+    const current = end === undefined || !retained.size ? base : fromCapture(input, rules, identity, name => {
       const answer = retained.get(slot({kind: 'capability', name}, end, end))
       return answer?.reply.kind === 'capability' ? answer.reply : undefined
     })
@@ -181,17 +188,21 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     if (source !== 'probe') retireWhere(entry => entry.key === key)
   }
 
+  function refusal(view: Snapshot, request: Query) {
+    const permission = request.kind === 'palette' ? effect(view.input, 'palette.query') : undefined
+    return status !== 'attached' ? status : probeRefusal(view.input) ?? refusalFor?.(view, request) ??
+      (permission?.blocked ? permission.reasons[0].rule : undefined)
+  }
+
   async function probe(query: Query, options?: ProbeOptions & {readonly responder?: number}) {
     // [LAW:no-ambient-temporal-coupling] A new writer cannot discharge an earlier reader's unanswered query.
     syncGrid()
     const initial = base
     const request = Object.freeze({...query})
-    const permission = request.kind === 'palette' ? effect(initial.input, 'palette.query') : undefined
-    const refusal = status !== 'attached' ? status : probeRefusal(initial.input) ??
-      (permission?.blocked ? permission.reasons[0].rule : undefined)
-    if (refusal || !owner) {
+    const denied = refusal(initial, request)
+    if (denied || !owner) {
       const key = replyKey(request)
-      const outcome: ProbeResult = Object.freeze({kind: 'skipped', key, reason: refusal ?? 'no-owner',
+      const outcome: ProbeResult = Object.freeze({kind: 'skipped', key, reason: denied ?? 'no-owner',
         possibleLateReply: owner?.unresolved().includes(key) ?? false})
       return Object.freeze({outcome, applied: false, snapshot: view()})
     }
@@ -294,12 +305,19 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
   }
 
   // [LAW:no-ambient-temporal-coupling] Same-size replacement still needs a fresh generation.
-  function attach(next: Target) {
+  function attach(next: () => Snapshot, compatible?: (before: Snapshot, after: Snapshot) => boolean,
+    commit?: (retained: boolean) => void) {
     if (status === 'closed') throw new Error('Session is closed')
     const previous = base
-    const fresh = snapshot(next, rules)
+    const fresh = next()
     // [LAW:no-ambient-temporal-coupling] A host getter can release or replace the attachment during capture.
     if (base !== previous) throw new Error('Session changed during attachment')
+    if (status === 'attached' && compatible?.(previous, fresh)) {
+      base = fresh
+      commit?.(true)
+      if (base === fresh) retireWhere(entry => !!refusal(fresh, entry.query))
+      return
+    }
     const nextGeneration = fresh.input.scope?.generation ?? generation + 1
     if (!Number.isSafeInteger(nextGeneration) || nextGeneration <= generation) throw new RangeError('Attachment needs a fresh generation')
     changes.leave()
@@ -310,9 +328,12 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     base = fresh
     subject = fresh.input.scope ?? Symbol()
     status = 'attached'
+    commit?.(false)
     retireWhere(() => true)
   }
-  return Object.freeze({snapshot: view, appearance: changes.api, probe, refineTheme, invalidate, resize, attach,
+  return Object.freeze({snapshot: view, appearance: changes.api, probe, refineTheme, invalidate, resize,
+    attach(next: Target) { attach(() => snapshot(next, rules)) },
+    refresh: attach,
     declare(reply: Reply, position: Position = 0) { remember(reply, 'declared', position) },
     inject(reply: Reply, position: Position = 0) { remember(reply, 'injected', position) },
     suspend() { if (status === 'attached') leave('suspended') },

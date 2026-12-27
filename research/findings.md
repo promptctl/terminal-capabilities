@@ -606,3 +606,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F119
 
 [D8.5](implementation/D8.5.md) · The same item survived cell, pixel and pane conversion across resize. Legacy pane release dropped Control. A new click after interruption distinguished owned cleanup, inheritance and the omitted inverse.
+
+## F120
+
+[D8.6](implementation/D8.6.md) · The installed 0.49.0 dashboard kept one foreground reader through a split mode answer and resize. The host received the delayed reply after replacement, machine stdout contained one selected item and the next paste was intact. At fixed size the widget withdrew confined redraw when told of the reset filter. Provider, OS preference and mode updates reached separate subscribers.

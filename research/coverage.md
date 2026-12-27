@@ -1,6 +1,6 @@
 # Terminal capability coverage
 
-The [project brief](../PROJECT.md#capabilities-to-cover) and the [public exports](../src/index.ts) define this audit through 0.43.0. Start with the operation and follow its evidence to the recipient. A dash means no verified result at that stage. The [delivery tickets](#delivery-tickets) identify the next checks for each family.
+The [project brief](../PROJECT.md#capabilities-to-cover) and the [public exports](../src/index.ts) define this audit through 0.49.0. Start with the operation and follow its evidence to the recipient. A dash means no verified result at that stage. The [delivery tickets](#delivery-tickets) identify the next checks for each family.
 
 - **Recognised** names the operation the package can describe. **Researched** links to the method, observations and limits, including measurements made outside the library.
 - **Modelled** lists inputs the host still has to supply, including grants, current state and any verdict on support. **Detected** lists what the package can derive from measurements or facts. A usable plan alone cannot prove a recipient effect.
@@ -69,7 +69,7 @@ W6 and the renderer handoff across W1, W4–6. `detectGeometry`, `selectGeometry
 | macOS tmux 3.8a pane and mounted xterm.js 6 | margins, relative origin, scroll, automatic and pending wrap | [E143–146](implementation/D14.1a.md) | caller state and route | eligible region and direction | 0.41.0 editor | inherited region, interruption and shell handoff |
 | Node 20/26 and guarded Chrome 159 | planFrame and writer isolation | [E149–150](implementation/D14.2.md) | sinks, state and encoder | append, partial, full or decline | 0.43.0 diagnostic | stale frame retired |
 | Mounted xterm.js 6 and private tmux 3.8a | redraw, style, theme and shell recovery | [E149–150](implementation/D14.2.md) | host-controlled input and layout | fallback, exact link cells and background | 0.43.0 editor | resize, missing restore, interruption |
-| Mounted xterm.js 6, direct and filtered | actual scroll recovery | [E151](implementation/D14.3.md) | formatter, width sample and ownership | append or confined redraw | public 0.43.0 diagnostic, stale filter left margins active [D8.6](#delivery-tickets) | — |
+| Mounted xterm.js 6, direct and filtered | actual scroll recovery | [E151](implementation/D14.3.md) | formatter, width sample and ownership | append or confined redraw | public 0.43.0 diagnostic, stale filter left margins active | [D8.6](implementation/D8.6.md) refreshed formatter at fixed size |
 
 [Replay the installed comparison](implementation/D7.1.md). A requested grid is independent of cursor position, font coverage and the outer window.
 
@@ -85,6 +85,8 @@ W2, W7 and W8. `selectInput`, `interpretKeyboard`, `keyEventStrategy`, `planMode
 | kitty and tmux | synchronised updates | [F64](findings.md#f64), [D8.3](implementation/D8.3.md) | responder, ownership and paint | reversible update and probe window | 0.46.0 scheduler | interruption, loss of writer and inherited frame |
 | Widget and nested picker | focus, paste and prior mode | [F67](findings.md#f67), [D8.4](implementation/D8.4.md) | acquired, inherited and uncertain modes | focus delivery and paste boundaries | 0.47.0 controlling picker | failure, ZLE repair and accepted line |
 | Direct and tmux | tracking, gestures and coordinates | [F66](implementation/mouse.md), [D8.5](implementation/D8.5.md) | scoped frames, callbacks and scale | tracking, modifiers, units and targets | 0.48.0 editor | resize, raw denial and next click |
+| Node dashboard on a foreground PTY | input and selection | [D8.6](implementation/D8.6.md) | key, click, paste and reader pairing | raw input and mode state | 0.49.0, machine stdout | resize during shared reply |
+| Widget and dashboard | connection lifecycle | [D8.6](implementation/D8.6.md) | generation, registration, host preference | changed answers only | 0.49.0, no default colours | late input, original modes, listener count and next paste |
 | Clients sharing a pane | common choice or private delivery | [C8](implementation/C8.md), [F70](findings.md#f70) | membership and per-client paths | common eligibility from given routes | server replay, separate live clicks | controlled same-size replacement rejected old answer |
 | Remote session | reply timing and attribution | [C2](implementation/C2.md), [transport](foundations/transport/study.md) | return channel and timing budget | — | controlled delay only | — |
 
@@ -110,11 +112,11 @@ W9–12. `planPreview`, `planProgress`, `planAttention`, `planLifecycle`, `planA
 
 ## Delivery tickets
 
-The [delivery map](../design-docs/12-next-stage.md#delivery-map) groups the outstanding work by consumer. The [implementation map](../design-docs/13-implementation-map.md) links each ticket to its proposed contract, existing tests and studies. Use the Lit parent and child suffix together, for example `lit show promptctl-input-owner-fjg.e8w`. Extend the corresponding rows when a recipient and installed application have been checked.
+The [delivery map](../design-docs/12-next-stage.md#delivery-map) groups the delivery work by consumer. The [implementation map](../design-docs/13-implementation-map.md) links each ticket to its proposed contract, existing tests and studies. Use the Lit parent and child suffix together, for example `lit show promptctl-input-owner-fjg.e8w`. Extend the corresponding rows when a recipient and installed application have been checked.
 
 | Lit parent | Tickets in order |
 | --- | --- |
-| `promptctl-input-owner-fjg` | D8.1 `.45e` keyboard protocol and phases · D8.2 `.ht4` dispatcher handoff · D8.3 `.7f2` synchronised paint and query windows · D8.4 `.w3m` paste and focus · D8.5 `.pu2` mouse gestures and units · D8.6 `.e8w` current connection and changed facts |
+| `promptctl-input-owner-fjg` | [Shipped 0.44–0.49](implementation/D8.6.md) · D8.1 `.45e` keyboard protocol and phases · D8.2 `.ht4` dispatcher handoff · D8.3 `.7f2` synchronised paint and query windows · D8.4 `.w3m` paste and focus · D8.5 `.pu2` mouse gestures and units · D8.6 `.e8w` current connection and changed facts |
 | `promptctl-multi-client-b9b` | D9.1 `.b3u` ordered layers · D9.2 `.a4b` common delivery · D9.3 `.20z` live membership · D9.4 `.03s` remote reply timing |
 | `promptctl-preview-5x1` | D10.1 `.cl4` graphics and placement · D10.2 `.fzd` encoded size · D10.3 `.1t5` resize and scroll · D10.4 `.jjj` animation, composition and placeholders |
 | `promptctl-attention-xkx` | D11.1 `.8c3` handler collisions · D11.2 `.zyw` build progress and spinners · D11.3 `.nd2` notification actions and dismissal · D11.4 `.50q` Windows and WSL |

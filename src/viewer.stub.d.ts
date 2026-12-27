@@ -1,7 +1,7 @@
 // STUB D10.3 · promptctl-preview-5x1.1t5 · createViewer
 // W9 · C5.md and kitty-scroll.md E73d. Re-evaluate transfer and placement on the
 // current D8.6 view after scroll, resize or a change of display at identical dimensions.
-import type {Connection} from './connection.stub.js'
+import type {Connection} from './connection.js'
 import type {ImageCandidate, SelectTransfer} from './image-transfer.stub.js'
 import type {GraphicsObservation} from './graphics.stub.js'
 import type {Scope, Reasons} from './evidence.js'
