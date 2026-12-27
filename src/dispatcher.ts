@@ -20,10 +20,12 @@ export function createDispatcher(host: DispatchHost) {
   const queue: Uint8Array[] = []
   let reading = false
   function inspect() {
-    const state = host.inspect()
+    // [LAW:effects-at-boundaries] A host may expose live readiness through prototype getters.
+    const {paired, owned, echo, frameOpen, paste, history, buffered, writable, cursor} = host.inspect()
     refresh()
-    return {...state, paste: state.paste || input.pasting,
-      buffered: reading || input.pending ? 'pending' as const : state.buffered}
+    return {paired, owned: owned && !closed, echo, frameOpen, history, paste: paste || input.pasting,
+      ...(writable !== undefined && {writable}), ...(cursor !== undefined && {cursor}),
+      buffered: reading || input.pending ? 'pending' as const : buffered}
   }
   const coordinator = createCoordinator({
     now: () => host.now(),

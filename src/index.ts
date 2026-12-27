@@ -81,3 +81,4 @@ export {detectScreen, type ScreenState, type ScreenControl, type ScreenCapabilit
 export {detectRegion, type Margins, type RegionState, type ScrollRequest, type RegionPlan} from './region.js'
 export {detectKeyboard, type KeyBinding, type KeyTrial, type KeyboardScope, type KeyboardDetection} from './key-bindings.js'
 export {createDispatcher, type Dispatcher, type DispatchHost} from './dispatcher.js'
+export {detectFrameWindow, type FrameWindow, type FrameOwner, type FrameReceipt} from './synchronised-frame.js'

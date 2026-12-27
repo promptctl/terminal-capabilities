@@ -90,7 +90,11 @@ export function planFrame(writers: readonly FrameWriter[], request: FrameRequest
   }
   const action = redraw()
   if (!current()) return decline()
-  return Object.freeze({kind: 'write', index: winner.index, checks, action, current, theme,
+  // [LAW:single-enforcer] Later mode decisions must follow the same selected attachment.
+  const selected = (candidate: SessionSnapshot) => matched && 'attachmentId' in view &&
+    candidate.attachmentId === view.attachmentId && candidate.status === 'attached'
+  return Object.freeze({kind: 'write', index: winner.index, sink: winner.entry.sink, selected,
+    checks, action, current, theme,
     prefix, label, address, url, text, glyph, width, screen, region, span, marks} as const)
 }
 

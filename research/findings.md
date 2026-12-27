@@ -594,3 +594,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F116
 
 [D8.2](implementation/D8.2.md) · The survivor received the mode reply after mid-frame cancellation. A successor kept every input byte while the coordinator declined to reuse the old cursor reply.
+
+## F117
+
+[D8.3](implementation/D8.3.md) · The first label was visible before the query. A later synchronised draw changed visible text on close. Interruption preserved the direct close obligation and an unbound pane answer failed to establish the display.

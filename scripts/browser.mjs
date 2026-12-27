@@ -28,7 +28,7 @@ async function load(guarded) {
     const {capture, catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
-      keyEventStrategy, createDispatcher, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
+      keyEventStrategy, createDispatcher, planFrame, detectFrameWindow, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
       planAttributes, detectRegion, detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
     await import('/frame-consumer.mjs')
     const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
@@ -159,6 +159,11 @@ async function load(guarded) {
       throw Error('Browser flags')
     }
     const live = createSession({output: panel.output})
+    const panelView = live.snapshot()
+    const panelPlan = planFrame([{view:panelView,sink:'panel'}],{label:'first'})
+    if (detectFrameWindow(panelView,panelPlan,{frameOpen:true},'inherited').update !== 'preserve') {
+      throw Error('Inherited browser update')
+    }
     const ad = matchReply({kind: 'capability', name: 'TN'}, new TextEncoder().encode('\x1bP0+r544e\x1b\\'))
     if (ad.kind !== 'matched' || ad.reply.status !== 'refused') throw Error('Browser named refusal')
     live.inject(ad.reply)

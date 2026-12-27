@@ -4,6 +4,7 @@ import {parseReply, replyKey, type Query, type Reply} from './replies.js'
 
 type Cleanup = () => void
 export type Readiness = Readonly<{
+  writable?: boolean
   paired: boolean
   owned: boolean
   echo: boolean
@@ -62,14 +63,15 @@ type Exchange = {
 }
 
 // [LAW:single-enforcer] Planning and the last synchronous check enforce the same host conditions.
-function obstacle(state: Readiness, query: Query) {
+export function obstacle(state: Readiness, query?: Query) {
+  if (state.writable === false) return 'writer-unavailable'
   if (!state.paired) return 'unpaired'
   if (!state.owned) return 'not-owner'
   if (state.echo !== false) return 'echo'
   if (state.paste !== false) return 'paste'
   if (state.frameOpen !== false) return 'open-frame'
   if (state.buffered !== 'empty') return 'buffered-input'
-  if (query.kind === 'cursor' && state.cursor === 'ambiguous') return 'cursor-key-overlap'
+  if (query?.kind === 'cursor' && state.cursor === 'ambiguous') return 'cursor-key-overlap'
   return undefined
 }
 

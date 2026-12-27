@@ -42,12 +42,12 @@ export type InteractionMode = keyof typeof controls
 
 // [LAW:effects-at-boundaries] A mode report authorizes no inference about paint or incoming events.
 // The host releases only a successful acquisition on this attachment, without waiting for another reply.
-export function planMode(view: SessionSnapshot, mode: InteractionMode) {
+export function planMode(view: SessionSnapshot, mode: InteractionMode, at = 0) {
   if (!Number.isInteger(mode) || !Object.hasOwn(controls, mode)) throw new TypeError('Invalid interaction mode')
   const [enter, leave, outcome] = controls[mode]
   const enable = effect(view.input, enter), disable = effect(view.input, leave)
   const observed = effect(view.input, outcome)
-  const reading = view.read({kind: 'mode', mode})
+  const reading = view.read({kind: 'mode', mode}, at)
   const status = reading?.reply.kind === 'mode' ? reading.reply.status : 'unknown'
   function choose() {
     const keep = (cause: string) => Object.freeze({kind: 'preserve', cause} as const)

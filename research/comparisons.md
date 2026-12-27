@@ -770,3 +770,11 @@ D8.2 · Feed C8's E65 prompt input through a Node PassThrough on macOS 27.3, Nod
 M06.6 reviewed build. Repeat unchanged stream inputs on the revised adapter as E153b. Require matching trial results. Independently inject bytes during cleanup and from a resize listener registered first, then resize after reply acceptance and before session commit. Expect ordered bytes, no stale cursor, and continued cursor eligibility on width calibration alone.
 
 E153c repeats M06.6 for the listener-order fix. Challenge with a fresh window request from a listener preceding the dispatcher and a stale report arriving while the host reads new dimensions. Only the former can be applied.
+
+## Q22.1 · M22.3
+
+D8.3 · In installed 0.46.0 compare an immediate ordinary READY frame against a blank 16×6 widget before feeding the mode 2026 answer. Count changed pixels on the first line against an empty neighbour. Record host monotonic times at dispatch commit, writer response, paint observation and feed. Use the real returned status. Separately exercise E60 direct and tmux reports with their independent image controls, normal completion and deliberate interruption. Predict a close obligation only after a local open, deferred probes inside, zero control writes to stderr, input preserved with unavailable synchronisation and no close after replacement. Reject lost keys, duplicate transitions, wrong recipient or leaked timer. Challenge the observed paint and ownership independently. Use macOS 27.3, Node 26.15.0, Chrome 159.0.8154.113 and xterm.js 6.0.0. Invalidate for a broken control, changed inputs, page errors or missing disposal. Close the private page and browser within 60 s. Archive the package digest, instruments and separate observations.
+
+E154b repeats the M22.3 controls under the reviewed archive. Require the same on-screen sequence, dispositions and independent event ordering. Also exercise an inherited pane around a reset display, writer loss before commit, resumed output and a mismatch between layout and writer in test/frame-window.test.mjs.
+
+E154c repeats M22.3 after accepting readiness facts from class accessors. The delayed commit test withdraws writer availability through a getter.
