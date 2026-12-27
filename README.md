@@ -438,6 +438,39 @@ Supply your winning `call`, `flag`, `config` or `host` colour choice, or pass a 
 
 Use `motion: 'never'` for static output. Automatic motion needs positive evidence. The input decision uses the supplied reader and its grant. The library changes no modes. Glyph selection uses its own preference, observations and UTF-8 locale hint. Colour depth says nothing about font coverage or legibility. See [the caller comparison](research/implementation/A5.md).
 
+## Time a synchronised update
+
+Draw immediately using `planFrame`. Ask about mode 2026 between frames through
+the existing dispatcher. The host scheduler controls all writes.
+
+```js
+import {detectFrameWindow, planFrame} from 'terminal-capabilities'
+
+const view = session.snapshot()
+const frame = planFrame([{view, sink: 'panel', layout}], {label:'READY'})
+const advice = detectFrameWindow(view, frame, input.inspect(), 'none')
+if (frame.kind === 'write' && frame.current()) {
+  const receipt = advice.update === 'pair' && panel.tryOpen() ? advice.acquisition : undefined
+  try {
+    panel.draw(frame.text)
+  } finally {
+    if (receipt) {
+      const end = detectFrameWindow(session.snapshot(), frame, input.inspect(), receipt)
+      if (end.update !== 'close-owned' || !panel.tryClose()) panel.keepPending(receipt)
+    }
+  }
+}
+```
+
+Give each writer a stable sink name. Keep the original frame for cleanup.
+A receipt belongs to the successful open on that attachment. A changed
+layout can prevent a redraw while the same writer still needs its close.
+If the writer disappears, pass `writable: false` in readiness and retain the
+obligation on the original sink. Report `frameOpen` through host inspection
+until close succeeds. Use `inherited` for someone else's open update. The
+probe window describes general readiness. Each specific request is checked
+again at commit. [Paint and probe measurements](research/implementation/D8.3.md).
+
 ## Choose a keyboard binding
 
 Use `detectKeyboard` on isolated, paired gesture captures. Pass the complete

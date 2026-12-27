@@ -421,3 +421,13 @@ const inputLoop: Dispatcher = createDispatcher({
 })
 if ((await inputLoop.owner.probe({kind:'keyboard'})).kind !== 'reply') throw Error('Immediate keyboard report')
 inputLoop.close()
+
+import {detectFrameWindow, type FrameWindow} from 'terminal-capabilities'
+const painting = createSession({output:{kind:'browser'},path:'direct'})
+painting.declare({kind:'mode',mode:2026,status:'reset'})
+const paintView = painting.snapshot()
+const firstDraw = planFrame([{view:paintView,sink:'ui'}],{label:'first'})
+const windowAdvice: FrameWindow = detectFrameWindow(paintView,firstDraw,{
+  owned:true,paired:true,echo:false,frameOpen:false,paste:false,buffered:'empty',history:'ordered'
+},'none')
+if (windowAdvice.update !== 'pair') throw Error('Installed frame window')
