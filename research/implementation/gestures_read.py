@@ -7,8 +7,8 @@ from drawing_read import inspect, load, require, report, same_json
 from mouse_read import read as matrix
 from mouse_exit_read import read as exits
 
-def read(record):
-    cases = inspect(record, 'E156b', 'D8.5.md', 'gestures', '0.48.0', 'Q17.1', 'M17.7', sources=["evidence/E62d.json","evidence/E62f.json"])
+def read(record, name='E156c'):
+    cases = inspect(record, name, 'D8.5.md', 'gestures', '0.48.0', 'Q17.1', 'M17.7', sources=["evidence/E62d.json","evidence/E62f.json"])
     controls = matrix(load('E62d'))['cases']
     exit_record = load('E62f')
     require(not exits(exit_record)['omit']['click'], 'omission control')
@@ -43,4 +43,5 @@ def read(record):
     return checks
 
 if __name__ == '__main__':
-    report(read(load('E156b')))
+    require(all(read(load('E156b'), 'E156b').values()), 'first review')
+    report(read(load('E156c')))

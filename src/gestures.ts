@@ -153,6 +153,11 @@ export function detectGestures(view: SessionSnapshot, source: Layout | LiveLayou
       }
       const events: Gesture[] = gesture === 'drag' ? ['press','drag','release']
         : gesture === 'press' ? ['press','release'] : [gesture]
+      // Losing a required phase on a second attempt contradicts this protocol,
+      // even though the first attempt by itself was complete.
+      if (samples.some(other => !other.ok && events.includes(other.kind) && other.modifiers === bits &&
+          (other.button === undefined || other.button === button) && other.request?.mode === request.mode &&
+          other.request.encoding === request.encoding && other.request.coordinates === request.coordinates)) continue
       const required: MouseOperation[] = events.map(key => `mouse.${key}` as const)
       if (bits) required.push('mouse.modifier')
       const measured = new Set<MouseOperation>([...required,`mouse.encoding.${request.encoding}`,

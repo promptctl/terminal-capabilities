@@ -74,3 +74,10 @@ test('a display tracker survives reset reports from the pane',()=>{
   s.declare({kind:'mode',mode:1003,status:'set'},{responder:1})
   assert.equal(detectGestures(s.snapshot(),layout,[press,release]).choose('press').action.kind,'preserve')
 })
+
+test('a second failed release contradicts the same click without merging attempts',()=>{
+  const {detect,press,release}=host()
+  const choices=detect(press,release,{...press,attempt:'two'},{...release,attempt:'two',callback:undefined})
+  assert.equal(choices.events.release,'conflict')
+  assert.equal(choices.choose('press').action.kind,'keyboard')
+})
