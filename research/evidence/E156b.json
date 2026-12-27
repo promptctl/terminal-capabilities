@@ -1,0 +1,663 @@
+{
+  "question": "Q17.1",
+  "method": "M17.7",
+  "node": "v26.15.0",
+  "package": "0.48.0",
+  "sha256": "0cd704ba5a0521b5074b55c8cb0389412bc232e449a081cc5cc959d7f14940d7",
+  "utc": "2026-12-27T05:01:36.158268+00:00",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "elapsed_ns": 1743615583,
+  "descriptions": {
+    "xterm-256color": {
+      "cup": "\u001b[%i%p1%d;%p2%dH",
+      "el": "\u001b[K",
+      "ed": "\u001b[J",
+      "sc": "\u001b7",
+      "rc": "\u001b8",
+      "csr": "\u001b[%i%p1%d;%p2%dr",
+      "dl1": "\u001b[M",
+      "ri": "\u001bM",
+      "smcup": "\u001b[?1049h",
+      "rmcup": "\u001b[?1049l"
+    }
+  },
+  "tools": {
+    "drawing.py": "2278542c7171507a8e24028d659a48bd8fa8e3113680ce514e19385b4da49f95",
+    "widget.mjs": "e6aebac097bbd900ecc66c31bcb259ebd826c4ee39626b0fc5322a472366e312"
+  },
+  "recorder": "390ff0d50477cd2a4e6b7aef53530cb7b973f80e5d45a5d2df6524300f749fca",
+  "caller": "b100db938c4256aaca9d3a63a41815e28ba37b8d1aaa546a3d99606194e96401",
+  "exit": 0,
+  "diagnostics": "",
+  "controls": {
+    "display/package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1",
+    "evidence/E62d.json": "aab342971f002116ce9c5c70fd9a3b9b49dd63ff019e6df0f4382dc72fb4c1af",
+    "evidence/E62f.json": "1f2732a359aa34b5c31f328522fe2c429ec6db46bc7bbacde2ddc0f1c63feea0"
+  },
+  "result": {
+    "chrome": "159.0.8154.113",
+    "engine": "6.0.0",
+    "errors": [],
+    "cases": {
+      "comparisons": [
+        {
+          "id": "legacy-1000",
+          "path": "direct",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "legacy",
+              "coordinates": "cell"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "legacy",
+              "coordinates": "cell"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "track",
+          "choices": [
+            "track",
+            "track",
+            "keyboard",
+            "keyboard",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "track",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        },
+        {
+          "id": "legacy-1000",
+          "path": "pane",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "legacy",
+              "coordinates": "cell"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "legacy",
+              "coordinates": "cell"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "track",
+          "choices": [
+            "track",
+            "track",
+            "keyboard",
+            "keyboard",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "keyboard",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        },
+        {
+          "id": "sgr-1000",
+          "path": "direct",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "track",
+          "choices": [
+            "track",
+            "track",
+            "keyboard",
+            "keyboard",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "track",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        },
+        {
+          "id": "sgr-1000",
+          "path": "pane",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "track",
+          "choices": [
+            "track",
+            "track",
+            "keyboard",
+            "keyboard",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "track",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        },
+        {
+          "id": "sgr-1002",
+          "path": "direct",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1002,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1002,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "track",
+          "choices": [
+            "track",
+            "track",
+            "track",
+            "keyboard",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "track",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        },
+        {
+          "id": "sgr-1002",
+          "path": "pane",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1002,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1002,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "track",
+          "choices": [
+            "track",
+            "track",
+            "track",
+            "keyboard",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "track",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        },
+        {
+          "id": "sgr-1003",
+          "path": "direct",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1003,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1003,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "track",
+          "choices": [
+            "track",
+            "track",
+            "track",
+            "track",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "track",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        },
+        {
+          "id": "sgr-1003",
+          "path": "pane",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1003,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1003,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "track",
+          "choices": [
+            "track",
+            "track",
+            "track",
+            "track",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "track",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        },
+        {
+          "id": "pixel-1016",
+          "path": "direct",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "sgr",
+              "coordinates": "pixel"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "sgr",
+              "coordinates": "pixel"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "keyboard",
+          "choices": [
+            "track",
+            "track",
+            "keyboard",
+            "keyboard",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "track",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        },
+        {
+          "id": "pixel-1016",
+          "path": "pane",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1000,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "track",
+          "choices": [
+            "track",
+            "track",
+            "keyboard",
+            "keyboard",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "track",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        },
+        {
+          "id": "tmux-reserved",
+          "path": "pane",
+          "before": {
+            "cell": {
+              "column": 4,
+              "row": 4
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1002,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "after": {
+            "cell": {
+              "column": 8,
+              "row": 7
+            },
+            "accepted": "bravo",
+            "request": {
+              "mode": 1002,
+              "encoding": "sgr",
+              "coordinates": "cell"
+            }
+          },
+          "stale": "keyboard",
+          "unscaled": "track",
+          "choices": [
+            "track",
+            "track",
+            "track",
+            "keyboard",
+            "track"
+          ],
+          "interventions": {
+            "reserved": "keyboard",
+            "lost": "keyboard",
+            "denied": "skip",
+            "keyboard": "blocked",
+            "modified": "track",
+            "control": [
+              "control"
+            ]
+          },
+          "keys": [
+            "cancel"
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "name": "owned",
+          "baseline": [],
+          "active": [
+            "\u001b[<0;4;3M",
+            "\u001b[<0;4;3m"
+          ],
+          "keyboard": [
+            "x"
+          ],
+          "next": [],
+          "sent": [
+            "\u001b[?1002h",
+            "\u001b[?1006h",
+            "\u001b[?1006l",
+            "\u001b[?1002l"
+          ],
+          "decision": "track",
+          "disposed": true
+        },
+        {
+          "name": "inherited",
+          "baseline": [
+            "\u001b[<0;4;3M",
+            "\u001b[<0;4;3m"
+          ],
+          "active": [
+            "\u001b[<0;4;3M",
+            "\u001b[<0;4;3m"
+          ],
+          "keyboard": [
+            "x"
+          ],
+          "next": [
+            "\u001b[<0;4;3M",
+            "\u001b[<0;4;3m"
+          ],
+          "sent": [],
+          "decision": "preserve",
+          "disposed": true
+        },
+        {
+          "name": "omitted",
+          "baseline": [],
+          "active": [
+            "\u001b[<0;4;3M",
+            "\u001b[<0;4;3m"
+          ],
+          "keyboard": [
+            "x"
+          ],
+          "next": [
+            "\u001b[<0;4;3M",
+            "\u001b[<0;4;3m"
+          ],
+          "sent": [
+            "\u001b[?1002h",
+            "\u001b[?1006h"
+          ],
+          "decision": "track",
+          "disposed": true
+        }
+      ]
+    },
+    "closed": true,
+    "disconnected": true
+  }
+}
