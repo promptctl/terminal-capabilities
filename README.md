@@ -438,6 +438,47 @@ Supply your winning `call`, `flag`, `config` or `host` colour choice, or pass a 
 
 Use `motion: 'never'` for static output. Automatic motion needs positive evidence. The input decision uses the supplied reader and its grant. The library changes no modes. Glyph selection uses its own preference, observations and UTF-8 locale hint. Colour depth says nothing about font coverage or legibility. See [the caller comparison](research/implementation/A5.md).
 
+## Return a picker to its parent
+
+Give `createPicker` a snapshot of the controlling writer with `inputs` for
+the data pipe and the foreground terminal. Check `current().input.raw`.
+If acquisition is needed the host enters raw mode and supplies updated facts.
+Probe modes 2004 and 1004 separately before entry and again on resume.
+
+```js
+import {createPicker} from 'terminal-capabilities'
+
+const picker = createPicker(session.snapshot())
+const events = []
+input.handoff((bytes, event) => {
+  if (event) events.push(event)
+  editor.feed(bytes)
+})
+for (const mode of [2004, 1004]) {
+  if (picker.current().actions[mode] === 'enable') {
+    picker.report(mode, 'enable', terminal.enable(mode))
+  }
+}
+try {
+  await editor.choose()
+} finally {
+  for (const mode of picker.exit().restore) {
+    picker.report(mode, 'disable', terminal.disable(mode))
+  }
+  parent.returnInput(picker.current())
+}
+```
+
+The host returns `accepted`, `failed` or `uncertain` for each write. Check
+`restore` for outstanding work and `recheck` for uncertain changes. Use
+`picker.recheck(freshView)` after new reports on that attachment. Run the
+same cleanup on `suspend()` before `resume(freshView)`. Keep the callback
+from `picker.observe` for one reader interval. Supply a known stimulus and
+the actual callbacks from that trial. Silence without a stimulus leaves
+delivery unknown. The dispatcher annotates the span ending each boundary
+and forwards it intact, so events can be split across reads.
+See the [two-pipe picker and editor trial](research/implementation/D8.4.md).
+
 ## Time a synchronised update
 
 Draw immediately using `planFrame`. Ask about mode 2026 between frames through

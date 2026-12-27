@@ -598,3 +598,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F117
 
 [D8.3](implementation/D8.3.md) · The first label was visible before the query. A later synchronised draw changed visible text on close. Interruption preserved the direct close obligation and an unbound pane answer failed to establish the display.
+
+## F118
+
+[D8.4](implementation/D8.4.md) · Both failed inverse writes left the next paste bracketed even with matching termios. ZLE accepted the literal line with normal enablement. Filtered focus events left pasted replies intact.

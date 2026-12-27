@@ -343,3 +343,5 @@ python3 -IB research/implementation/delegation_read.py research/evidence/E78.jso
 [F116 · One dispatcher through a reader change](implementation/D8.2.md) · `python3 -IB research/implementation/input_loop_read.py`
 
 [F117 · First paint and the next probe window](implementation/D8.3.md) · `python3 -IB research/implementation/frame_window_read.py`
+
+[F118 · Picker ownership and the next accepted line](implementation/D8.4.md) · `python3 -IB research/implementation/picker_read.py`

@@ -1,0 +1,1025 @@
+{
+  "question": "Q17.1",
+  "method": "M17.6",
+  "node": "v26.15.0",
+  "sha256": "3032cbd655f878cba70f2139ea4e319aad340a53ec2f6ed6b241bb5a17824a4a",
+  "package": "0.47.0",
+  "utc": "2026-12-27T04:48:00.360491+00:00",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "caller": "c20a4e55d90cfc94393d9ca9bf9f13821e46245f554cf3cbc5799c9e22d45933",
+  "recorder": "39e9c21ae911f1dbbed871bcbe5266f31a4034d0edce0ddc090c31a98ff6e1df",
+  "exit": 0,
+  "diagnostics": "",
+  "controls": {
+    "evidence/E63.json": "fbc84b6e828eaedd88d447a596f9211c8d9e51ae871bb781d2c39412233340a8",
+    "display/package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+  },
+  "editor": "0160afa802ec7ee7bfa7ba3bab1fa7d0f93235a64a3aa481f6f8ce5f7fa9ea2c",
+  "observer": "c6e62fd6231f621763ca5cfa4a841493cc7c5c70e8638f472ce2519685a9fa86",
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "node": "v26.15.0",
+    "playwright": "1.66.0",
+    "engine": "6.0.0",
+    "headless": true
+  },
+  "zsh": "zsh 5.9 (arm64-apple-darwin26.0)",
+  "binary": "b1d625b06713e183bca33d07bb5a6dd9e8219b46722e6b7b56932fcce04a9f8f",
+  "cases": {
+    "raw": {
+      "question": "Q14.1",
+      "method": "M14.2",
+      "utc": "2026-12-27T04:48:00.360491+00:00",
+      "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+      "node": "v26.15.0",
+      "python": "3.15.3",
+      "package": "0.47.0",
+      "sha256": "3032cbd655f878cba70f2139ea4e319aad340a53ec2f6ed6b241bb5a17824a4a",
+      "recorder_sha256": "ee0f30d409ab5efc11bc537169bba511f11e8c7570664de268004999548256ba",
+      "observer_sha256": "654cab66642bbb6ec3aa7f414f49330a4cb762ff7bd49cf31e5b7b2844711f20",
+      "helper_sha256": "c8ded28225a3ca7392a9ac90404375ecd7cd0dc70d7efa15858935a84efb3904",
+      "child_sha256": "c20a4e55d90cfc94393d9ca9bf9f13821e46245f554cf3cbc5799c9e22d45933",
+      "input_pipe": "616c7068610a627261766f0a",
+      "trials": [
+        {
+          "case": "accept",
+          "initial": false,
+          "before": {
+            "data": "",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "query": "1b5b3f323030342470",
+          "answer": {
+            "data": "\u001b[?2004;2$y",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "shown": "1b5b3f32303034685049434b",
+          "during": {
+            "data": "\u001b[200~brav\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "foreground": true,
+          "consumer": {
+            "pipes": [
+              true,
+              true
+            ],
+            "terminal": true,
+            "events": [
+              "paste-start",
+              "paste-end"
+            ],
+            "received": "1b5b3f323030343b322479",
+            "prior": "reset",
+            "binding": 1,
+            "action": "1b5b3230307e627261761b5b3230317e0d",
+            "result": "accept",
+            "outstanding": []
+          },
+          "unchanged": true,
+          "tail": "1b5b3f323030346c",
+          "next": {
+            "data": "A\u0001B",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "local_flags": [
+            1483,
+            65,
+            65,
+            536872395
+          ],
+          "restored": true,
+          "result_pipe": "627261766f0a",
+          "elapsed_ns": 207305333
+        },
+        {
+          "case": "cancel",
+          "initial": false,
+          "before": {
+            "data": "",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "query": "1b5b3f323030342470",
+          "answer": {
+            "data": "\u001b[?2004;2$y",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "shown": "1b5b3f32303034685049434b",
+          "during": {
+            "data": "\u001b[200~brav\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "foreground": true,
+          "consumer": {
+            "pipes": [
+              true,
+              true
+            ],
+            "terminal": true,
+            "events": [
+              "paste-start",
+              "paste-end"
+            ],
+            "received": "1b5b3f323030343b322479",
+            "prior": "reset",
+            "binding": 1,
+            "action": "1b5b3230307e627261761b5b3230317e1b",
+            "result": "cancel",
+            "outstanding": []
+          },
+          "unchanged": true,
+          "tail": "1b5b3f323030346c",
+          "next": {
+            "data": "A\u0001B",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "local_flags": [
+            1483,
+            65,
+            65,
+            536872395
+          ],
+          "restored": true,
+          "result_pipe": "",
+          "elapsed_ns": 204493250
+        },
+        {
+          "case": "interrupt",
+          "initial": false,
+          "before": {
+            "data": "",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "query": "1b5b3f323030342470",
+          "answer": {
+            "data": "\u001b[?2004;2$y",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "shown": "1b5b3f32303034685049434b",
+          "during": {
+            "data": "\u001b[200~brav\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "foreground": true,
+          "consumer": {
+            "pipes": [
+              true,
+              true
+            ],
+            "terminal": true,
+            "events": [],
+            "received": "1b5b3f323030343b322479",
+            "prior": "reset",
+            "binding": 1,
+            "result": "SIGINT",
+            "outstanding": []
+          },
+          "unchanged": true,
+          "tail": "1b5b3f323030346c",
+          "next": {
+            "data": "A\u0001B",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "local_flags": [
+            1483,
+            65,
+            65,
+            536872395
+          ],
+          "restored": true,
+          "result_pipe": "",
+          "elapsed_ns": 199788625
+        },
+        {
+          "case": "write",
+          "initial": false,
+          "before": {
+            "data": "",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "query": "1b5b3f323030342470",
+          "answer": {
+            "data": "\u001b[?2004;2$y",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "foreground": true,
+          "consumer": {
+            "pipes": [
+              true,
+              true
+            ],
+            "terminal": true,
+            "events": [],
+            "received": "1b5b3f323030343b322479",
+            "prior": "reset",
+            "binding": 1,
+            "result": "EBADF",
+            "outstanding": []
+          },
+          "unchanged": true,
+          "tail": "1b5b3f32303034681b5b3f323030346c",
+          "next": {
+            "data": "A\u0001B",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "local_flags": [
+            1483,
+            65,
+            65,
+            536872395
+          ],
+          "restored": true,
+          "result_pipe": "",
+          "elapsed_ns": 171223750
+        },
+        {
+          "case": "accept",
+          "initial": true,
+          "before": {
+            "data": "",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "query": "1b5b3f323030342470",
+          "answer": {
+            "data": "\u001b[?2004;1$y",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "shown": "5049434b",
+          "during": {
+            "data": "\u001b[200~brav\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "foreground": true,
+          "consumer": {
+            "pipes": [
+              true,
+              true
+            ],
+            "terminal": true,
+            "events": [
+              "paste-start",
+              "paste-end"
+            ],
+            "received": "1b5b3f323030343b312479",
+            "prior": "set",
+            "binding": 1,
+            "action": "1b5b3230307e627261761b5b3230317e0d",
+            "result": "accept",
+            "outstanding": []
+          },
+          "unchanged": true,
+          "tail": "",
+          "next": {
+            "data": "\u001b[200~A\u0001B\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "local_flags": [
+            1483,
+            65,
+            65,
+            536872395
+          ],
+          "restored": true,
+          "result_pipe": "627261766f0a",
+          "elapsed_ns": 194243792
+        },
+        {
+          "case": "cancel",
+          "initial": true,
+          "before": {
+            "data": "",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "query": "1b5b3f323030342470",
+          "answer": {
+            "data": "\u001b[?2004;1$y",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "shown": "5049434b",
+          "during": {
+            "data": "\u001b[200~brav\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "foreground": true,
+          "consumer": {
+            "pipes": [
+              true,
+              true
+            ],
+            "terminal": true,
+            "events": [
+              "paste-start",
+              "paste-end"
+            ],
+            "received": "1b5b3f323030343b312479",
+            "prior": "set",
+            "binding": 1,
+            "action": "1b5b3230307e627261761b5b3230317e1b",
+            "result": "cancel",
+            "outstanding": []
+          },
+          "unchanged": true,
+          "tail": "",
+          "next": {
+            "data": "\u001b[200~A\u0001B\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "local_flags": [
+            1483,
+            65,
+            65,
+            536872395
+          ],
+          "restored": true,
+          "result_pipe": "",
+          "elapsed_ns": 188680500
+        },
+        {
+          "case": "interrupt",
+          "initial": true,
+          "before": {
+            "data": "",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "query": "1b5b3f323030342470",
+          "answer": {
+            "data": "\u001b[?2004;1$y",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "shown": "5049434b",
+          "during": {
+            "data": "\u001b[200~brav\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "foreground": true,
+          "consumer": {
+            "pipes": [
+              true,
+              true
+            ],
+            "terminal": true,
+            "events": [],
+            "received": "1b5b3f323030343b312479",
+            "prior": "set",
+            "binding": 1,
+            "result": "SIGINT",
+            "outstanding": []
+          },
+          "unchanged": true,
+          "tail": "",
+          "next": {
+            "data": "\u001b[200~A\u0001B\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "local_flags": [
+            1483,
+            65,
+            65,
+            536872395
+          ],
+          "restored": true,
+          "result_pipe": "",
+          "elapsed_ns": 194722459
+        },
+        {
+          "case": "write",
+          "initial": true,
+          "before": {
+            "data": "",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "query": "1b5b3f323030342470",
+          "answer": {
+            "data": "\u001b[?2004;1$y",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "foreground": true,
+          "consumer": {
+            "pipes": [
+              true,
+              true
+            ],
+            "terminal": true,
+            "events": [],
+            "received": "1b5b3f323030343b312479",
+            "prior": "set",
+            "binding": 1,
+            "result": "EBADF",
+            "outstanding": []
+          },
+          "unchanged": true,
+          "tail": "",
+          "next": {
+            "data": "\u001b[200~A\u0001B\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "local_flags": [
+            1483,
+            65,
+            65,
+            536872395
+          ],
+          "restored": true,
+          "result_pipe": "",
+          "elapsed_ns": 177545917
+        },
+        {
+          "case": "restore",
+          "initial": false,
+          "before": {
+            "data": "",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "query": "1b5b3f323030342470",
+          "answer": {
+            "data": "\u001b[?2004;2$y",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "shown": "1b5b3f32303034685049434b",
+          "during": {
+            "data": "\u001b[200~brav\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "foreground": true,
+          "consumer": {
+            "pipes": [
+              true,
+              true
+            ],
+            "terminal": true,
+            "events": [
+              "paste-start",
+              "paste-end"
+            ],
+            "received": "1b5b3f323030343b322479",
+            "prior": "reset",
+            "binding": 1,
+            "action": "1b5b3230307e627261761b5b3230317e0d",
+            "result": "accept",
+            "restoreError": "EBADF",
+            "outstanding": [
+              2004
+            ]
+          },
+          "unchanged": true,
+          "tail": "",
+          "next": {
+            "data": "\u001b[200~A\u0001B\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "local_flags": [
+            1483,
+            65,
+            65,
+            536872395
+          ],
+          "restored": true,
+          "result_pipe": "627261766f0a",
+          "elapsed_ns": 212999625
+        },
+        {
+          "case": "write-restore",
+          "initial": false,
+          "before": {
+            "data": "",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "query": "1b5b3f323030342470",
+          "answer": {
+            "data": "\u001b[?2004;2$y",
+            "enabled": false,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "foreground": true,
+          "consumer": {
+            "pipes": [
+              true,
+              true
+            ],
+            "terminal": true,
+            "events": [],
+            "received": "1b5b3f323030343b322479",
+            "prior": "reset",
+            "binding": 1,
+            "result": "EBADF",
+            "restoreError": "EBADF",
+            "outstanding": [
+              2004
+            ]
+          },
+          "unchanged": true,
+          "tail": "1b5b3f3230303468",
+          "next": {
+            "data": "\u001b[200~A\u0001B\u001b[201~",
+            "enabled": true,
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "local_flags": [
+            1483,
+            65,
+            65,
+            536872395
+          ],
+          "restored": true,
+          "result_pipe": "",
+          "elapsed_ns": 185934834
+        }
+      ],
+      "browser_exit": 0,
+      "chrome": "159.0.8154.113",
+      "engine": "6.0.0"
+    },
+    "edits": [
+      {
+        "case": "cancel",
+        "suppress": false,
+        "stream": "1b5b3f323030346c1b5b3f3230303424701b5b3f32303034685049434b1b5b3f323030346c",
+        "events": [
+          [
+            24321750,
+            "prior",
+            "6e657874"
+          ],
+          [
+            79073208,
+            "editor",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+          ],
+          [
+            80813500,
+            "sent",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+          ],
+          [
+            81576875,
+            "input",
+            "1b5b3230307e4101421b5b3230317e0d"
+          ],
+          [
+            82687958,
+            "output",
+            "1b5b376d415e411b5b32376d1b5b376d421b5b32376d080808081b5b32376d411b5b32431b5b32376d421b5b3f323030346c0d0d0a"
+          ],
+          [
+            83230083,
+            "after",
+            "6e657874"
+          ]
+        ],
+        "prior_replies": [
+          "\u001b[?2004;2$y"
+        ],
+        "prompt_rows": [
+          "edit>"
+        ],
+        "exit": 0,
+        "value": "410142",
+        "foreground": true,
+        "lflag_delta": 536870912,
+        "restored": true,
+        "owner_exit": 0
+      },
+      {
+        "case": "cancel",
+        "suppress": true,
+        "stream": "1b5b3f323030346c1b5b3f3230303424701b5b3f32303034685049434b1b5b3f323030346c",
+        "events": [
+          [
+            3996583,
+            "prior",
+            "6e657874"
+          ],
+          [
+            48074625,
+            "editor",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+          ],
+          [
+            49733292,
+            "sent",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b"
+          ],
+          [
+            50330833,
+            "input",
+            "4101420d"
+          ],
+          [
+            50858583,
+            "output",
+            "41"
+          ],
+          [
+            51459625,
+            "output",
+            "084241081b5b3f323030346c0d0d0a"
+          ],
+          [
+            51973917,
+            "after",
+            "6e657874"
+          ]
+        ],
+        "prior_replies": [
+          "\u001b[?2004;2$y"
+        ],
+        "prompt_rows": [
+          "edit>"
+        ],
+        "exit": 0,
+        "value": "4241",
+        "foreground": true,
+        "lflag_delta": 536870912,
+        "restored": true,
+        "owner_exit": 0
+      },
+      {
+        "case": "interrupt",
+        "suppress": false,
+        "stream": "1b5b3f323030346c1b5b3f3230303424701b5b3f32303034685049434b1b5b3f323030346c",
+        "events": [
+          [
+            3051375,
+            "prior",
+            "6e657874"
+          ],
+          [
+            51161958,
+            "editor",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+          ],
+          [
+            52856000,
+            "sent",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+          ],
+          [
+            53324750,
+            "input",
+            "1b5b3230307e4101421b5b3230317e0d"
+          ],
+          [
+            54179917,
+            "output",
+            "1b5b376d415e411b5b32376d1b5b376d421b5b32376d080808081b5b32376d411b5b32431b5b32376d42"
+          ],
+          [
+            55033375,
+            "output",
+            "1b5b3f323030346c0d0d0a"
+          ],
+          [
+            55641708,
+            "after",
+            "6e657874"
+          ]
+        ],
+        "prior_replies": [
+          "\u001b[?2004;2$y"
+        ],
+        "prompt_rows": [
+          "edit>"
+        ],
+        "exit": 0,
+        "value": "410142",
+        "foreground": true,
+        "lflag_delta": 536870912,
+        "restored": true,
+        "owner_exit": 0
+      },
+      {
+        "case": "interrupt",
+        "suppress": true,
+        "stream": "1b5b3f323030346c1b5b3f3230303424701b5b3f32303034685049434b1b5b3f323030346c",
+        "events": [
+          [
+            3638542,
+            "prior",
+            "6e657874"
+          ],
+          [
+            47562750,
+            "editor",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+          ],
+          [
+            48812709,
+            "sent",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b"
+          ],
+          [
+            49410542,
+            "input",
+            "4101420d"
+          ],
+          [
+            50284042,
+            "output",
+            "41084241081b5b3f323030346c0d0d0a"
+          ],
+          [
+            50837584,
+            "after",
+            "6e657874"
+          ]
+        ],
+        "prior_replies": [
+          "\u001b[?2004;2$y"
+        ],
+        "prompt_rows": [
+          "edit>"
+        ],
+        "exit": 0,
+        "value": "4241",
+        "foreground": true,
+        "lflag_delta": 536870912,
+        "restored": true,
+        "owner_exit": 0
+      },
+      {
+        "case": "restore",
+        "suppress": false,
+        "stream": "1b5b3f323030346c1b5b3f3230303424701b5b3f32303034685049434b",
+        "events": [
+          [
+            3644375,
+            "prior",
+            "1b5b3230307e6e6578741b5b3230317e"
+          ],
+          [
+            49639666,
+            "editor",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+          ],
+          [
+            50961833,
+            "sent",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+          ],
+          [
+            51543208,
+            "input",
+            "1b5b3230307e4101421b5b3230317e0d"
+          ],
+          [
+            52300875,
+            "output",
+            "1b5b376d415e411b5b32376d1b5b376d421b5b32376d080808081b5b32376d411b5b32431b5b32376d421b5b3f323030346c0d0d0a"
+          ],
+          [
+            52807833,
+            "after",
+            "6e657874"
+          ]
+        ],
+        "prior_replies": [
+          "\u001b[?2004;2$y"
+        ],
+        "prompt_rows": [
+          "edit>"
+        ],
+        "exit": 0,
+        "value": "410142",
+        "foreground": true,
+        "lflag_delta": 536870912,
+        "restored": true,
+        "owner_exit": 0
+      },
+      {
+        "case": "restore",
+        "suppress": true,
+        "stream": "1b5b3f323030346c1b5b3f3230303424701b5b3f32303034685049434b",
+        "events": [
+          [
+            3629458,
+            "prior",
+            "1b5b3230307e6e6578741b5b3230317e"
+          ],
+          [
+            48719375,
+            "editor",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b1b5b3f3230303468"
+          ],
+          [
+            49895000,
+            "sent",
+            "0d1b5b306d1b5b32376d1b5b32346d1b5b4a656469743e201b5b4b"
+          ],
+          [
+            50363125,
+            "input",
+            "1b5b3230307e4101421b5b3230317e0d"
+          ],
+          [
+            51312666,
+            "output",
+            "1b5b376d415e411b5b32376d1b5b376d421b5b32376d080808081b5b32376d411b5b32431b5b32376d42"
+          ],
+          [
+            52279291,
+            "output",
+            "1b5b3f323030346c0d0d0a"
+          ],
+          [
+            53226250,
+            "after",
+            "6e657874"
+          ]
+        ],
+        "prior_replies": [
+          "\u001b[?2004;2$y"
+        ],
+        "prompt_rows": [
+          "edit>"
+        ],
+        "exit": 0,
+        "value": "410142",
+        "foreground": true,
+        "lflag_delta": 536870912,
+        "restored": true,
+        "owner_exit": 0
+      }
+    ],
+    "focus": [
+      {
+        "events": [
+          "focus-gained",
+          "focus-lost",
+          "paste-start",
+          "paste-end"
+        ],
+        "raw": "\u001b[I\u001b[O\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+        "delivery": {
+          "paste-start": "observed",
+          "paste-end": "observed",
+          "focus-gained": "observed",
+          "focus-lost": "observed"
+        },
+        "accepted": "reset",
+        "restore": []
+      },
+      {
+        "events": [
+          "paste-start",
+          "paste-end"
+        ],
+        "raw": "\u001b[200~a\u001b[?2004;1$yb\u001b[201~",
+        "delivery": {
+          "paste-start": "observed",
+          "paste-end": "observed",
+          "focus-gained": "filtered",
+          "focus-lost": "filtered"
+        },
+        "accepted": "reset",
+        "restore": []
+      }
+    ]
+  }
+}

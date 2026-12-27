@@ -82,3 +82,4 @@ export {detectRegion, type Margins, type RegionState, type ScrollRequest, type R
 export {detectKeyboard, type KeyBinding, type KeyTrial, type KeyboardScope, type KeyboardDetection} from './key-bindings.js'
 export {createDispatcher, type Dispatcher, type DispatchHost} from './dispatcher.js'
 export {detectFrameWindow, type FrameWindow, type FrameOwner, type FrameReceipt} from './synchronised-frame.js'
+export {createPicker, type Picker, type PickerState, type PickerEvent, type PickerMode} from './picker.js'

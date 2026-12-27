@@ -28,7 +28,7 @@ async function load(guarded) {
     const {capture, catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
-      keyEventStrategy, createDispatcher, planFrame, detectFrameWindow, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
+      keyEventStrategy, createDispatcher, createPicker, planFrame, detectFrameWindow, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
       planAttributes, detectRegion, detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
     await import('/frame-consumer.mjs')
     const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
@@ -160,6 +160,8 @@ async function load(guarded) {
     }
     const live = createSession({output: panel.output})
     const panelView = live.snapshot()
+    const menu = createPicker(panelView)
+    if (menu.exit().restore.length) throw Error('Browser acquired an unseen picker mode')
     const panelPlan = planFrame([{view:panelView,sink:'panel'}],{label:'first'})
     if (detectFrameWindow(panelView,panelPlan,{frameOpen:true},'inherited').update !== 'preserve') {
       throw Error('Inherited browser update')

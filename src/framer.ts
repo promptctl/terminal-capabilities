@@ -1,11 +1,13 @@
 import {frameLimit} from './replies.js'
 
+export type PickerEvent = 'paste-start' | 'paste-end' | 'focus-gained' | 'focus-lost'
+export type Release = (bytes: Uint8Array, event?: PickerEvent) => void
 export type Offer = (frame: Uint8Array) => boolean
 const pasteStart = '\x1b[200~'
 const pasteEnd = '\x1b[201~'
 
 // [LAW:effects-at-boundaries] One host owns the byte stream and decides when ambiguity expires.
-export function createFramer(offer: Offer, release: (bytes: Uint8Array) => void) {
+export function createFramer(offer: Offer, release: Release) {
   let pending: number[] = []
   let paste = false, closing = 0
   let string: 'osc' | 'other' | undefined
@@ -29,16 +31,22 @@ export function createFramer(offer: Offer, release: (bytes: Uint8Array) => void)
     escape = overflow = false
     const bytes = drain()
     if (discard || !bytes.length) return
-    if (String.fromCharCode(...bytes) === pasteStart) paste = true
+    const text = String.fromCharCode(...bytes)
+    if (text === pasteStart) paste = true
     // [LAW:effects-at-boundaries] A declining consumer cannot alter the host's retained input.
-    if (paste || !offer(bytes.slice())) release(bytes)
+    if (paste) release(bytes, 'paste-start')
+    else if (!offer(bytes.slice())) {
+      if (text === '\x1b[I') release(bytes, 'focus-gained')
+      else if (text === '\x1b[O') release(bytes, 'focus-lost')
+      else release(bytes)
+    }
   }
 
   function feed(chunk: Uint8Array) {
     // [LAW:carrying-cost] Forward ordinary input and large pastes as spans, without a callback per byte.
     let start = 0
-    function forward(end: number) {
-      if (start < end) release(chunk.subarray(start, end))
+    function forward(end: number, event?: PickerEvent) {
+      if (start < end) release(chunk.subarray(start, end), event)
       start = end
     }
     for (let i = 0; i < chunk.length; ++i) {
@@ -48,6 +56,7 @@ export function createFramer(offer: Offer, release: (bytes: Uint8Array) => void)
         if (closing === pasteEnd.length) {
           paste = false
           closing = 0
+          forward(i + 1, 'paste-end')
         }
         continue
       }
