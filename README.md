@@ -546,7 +546,30 @@ If the host owns raw bytes, call `createFramer(offer, release)` once for that st
 
 ## Share a probe
 
-Create one `createCoordinator(host)` per physical input loop. Two callers can await `coordinator.probe({kind: 'mode', mode: 2004}, {timeoutMs: 150, signal})`. The default budget is 200 ms. Identical requests share the host’s write, with separate deadlines. See the [small installed example](test/consumer.mts) and the [two host adapters](test/probe-host.mjs).
+For a byte stream use one `createDispatcher` for the lifetime of the host
+reader. Supply the writer, clock, scheduler and readiness from that loop.
+
+```js
+import {createDispatcher, createSession} from 'terminal-capabilities'
+
+const input = createDispatcher({...host, layout, release: editor.accept})
+reader.on('data', input.feed)
+const session = createSession(target, input.owner)
+const result = await session.probe({kind: 'mode', mode: 2004})
+session.close()
+input.handoff(picker.accept)
+```
+
+A handoff retires requests for **all** subscribers on this reader. Closing a
+single session affects just that session. Keep feeding chunks between probes.
+Use `input.pending`, `input.pasting` and `input.flush()` for the host's prefix
+timeout. The optional live layout retires cursor probes on refresh. A late
+reply still goes to the successor as input. Only certify a new ordering
+boundary when the host can account for outstanding bytes. At final disposal,
+`input.close()` flushes pending bytes and leaves the host reader and layout
+alive. See [the installed stream example](research/implementation/input_loop.mjs).
+
+For a host already supplying complete frames, create one `createCoordinator(host)` per physical input loop. Two callers can await `coordinator.probe({kind: 'mode', mode: 2004}, {timeoutMs: 150, signal})`. The default budget is 200 ms. Identical requests share the host’s write, with separate deadlines. See the [small installed example](test/consumer.mts) and the [two host adapters](test/probe-host.mjs).
 
 * Supply monotonic milliseconds through `now` and a cancellable `schedule` at an absolute deadline. `claim` registers a complete-frame offer with the existing owner. Release unclaimed input in order. Unregister and flush undecided prefixes at transfer.
 * `inspect` reports paired streams, ownership, echo, paste, open synchronized frames, buffered input and ordering. Only report ordered history with independent evidence. An empty local buffer alone cannot establish that a remote answer is no longer in flight.

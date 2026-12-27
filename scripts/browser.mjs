@@ -28,7 +28,7 @@ async function load(guarded) {
     const {capture, catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
-      keyEventStrategy, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
+      keyEventStrategy, createDispatcher, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
       planAttributes, detectRegion, detectScreen, watchLayout, calibrateWidth, detectGeometry, detectColours, detectColoursSync, hasDarkBackground} = await import('/index.js')
     await import('/frame-consumer.mjs')
     const surface = inspectEndpoint({platform: 'browser', handle: 'panel', direction: 'output',
@@ -132,6 +132,12 @@ async function load(guarded) {
     input.feed(Uint8Array.of(65, 27, 91, 63))
     input.feed(Uint8Array.of(48, 117, 66))
     if (accepted !== 1 || unclaimed.join() !== '65,66') throw Error('Browser reply routing')
+    const routed = []
+    const loop = createDispatcher({release: b => routed.push(...b)})
+    loop.feed(Uint8Array.of(27))
+    loop.handoff(b => routed.push(66, ...b))
+    loop.close()
+    if (routed.join() !== '66,27') throw Error('Lost browser input prefix')
     let offerFrame, timers = 0
     const coordinator = createCoordinator({
       now: () => 1,

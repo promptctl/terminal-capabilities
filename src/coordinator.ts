@@ -246,6 +246,12 @@ export function createCoordinatorUntil(host: ProbeHost, until: number) {
     for (const exchange of [...active.values()]) settle(exchange, {kind})
   }
 
+  // [LAW:single-enforcer] A grid change retires the cursor exchange, leaving other families live.
+  function retireQuery(query: Query) {
+    const exchange = active.get(replyKey(query))
+    if (exchange) settle(exchange, {kind: 'retired'})
+  }
+
   function boundary() {
     if (active.size) throw new Error('Retire active exchanges before certifying ordering')
     unresolved.clear()
@@ -253,7 +259,7 @@ export function createCoordinatorUntil(host: ProbeHost, until: number) {
   function probe(request: Query, options?: ProbeOptions) {
     return subscribe(request, options)
   }
-  return Object.freeze({probe, subscribe, retire, boundary, unresolved: () => Object.freeze([...unresolved]),
+  return Object.freeze({probe, subscribe, retire, retireQuery, boundary, unresolved: () => Object.freeze([...unresolved]),
     suspend: () => retire('suspended'), close: () => retire('closed'),
     resume() { if (state === 'suspended') state = 'open' }})
 }

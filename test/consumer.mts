@@ -408,3 +408,16 @@ const keysScope: KeyboardScope = {provider:'host', version:'1', route:'direct',
 const pressed = {key:'c', modifiers:['ctrl'], phase:'press'} as const
 if (detectKeyboard(keysScope, [{scope:keysScope, source:'physical', stimulus:pressed,
   bytes: Uint8Array.of(3), callbacks:[pressed]}]).choose(pressed).action !== 'bind') throw Error('Ctrl+C')
+
+import {createDispatcher, type Dispatcher} from 'terminal-capabilities'
+const inputLoop: Dispatcher = createDispatcher({
+  release: bytes => unclaimed.push(...bytes), now: () => 0, schedule: () => () => {},
+  inspect: () => ({paired:true, owned:true, paste:false, frameOpen:false, echo:false,
+    buffered:'empty', history:'ordered'}),
+  write(_q, begin, report) {
+    if (begin()) { inputLoop.feed(Uint8Array.of(27,91,63,48,117)); report('sent') }
+    return () => {}
+  }
+})
+if ((await inputLoop.owner.probe({kind:'keyboard'})).kind !== 'reply') throw Error('Immediate keyboard report')
+inputLoop.close()
