@@ -440,6 +440,33 @@ Use `motion: 'never'` for static output. Automatic motion needs positive evidenc
 
 ## Choose a keyboard binding
 
+Use `detectKeyboard` on isolated, paired gesture captures. Pass the complete
+delivered bytes and actual callback identities. Set `held: true` on a deliberate
+hold so a missing repeat counts against delivery. A tap cannot rule out repeat. Change `protocolGeneration`
+when the mode changes on an existing attachment.
+
+```js
+import {detectKeyboard} from 'terminal-capabilities'
+
+const scope = {provider: 'kitty', version: '0.51.1', route: 'direct',
+  screen: 'alternate', attachmentGeneration: '1', protocolGeneration: '2'}
+const key = {key: 'c', modifiers: ['ctrl']}
+const release = {...key, phase: 'release'}
+const keyboard = detectKeyboard(scope, [{scope, source: 'synthetic', stimulus: key,
+  bytes: new TextEncoder().encode('\x1b[99;5u\x1b[99;5:3u'),
+  callbacks: [{...key, phase: 'press'}, release]}])
+keyboard.choose(release).action // 'bind'
+```
+
+The detector recognises ASCII legacy keys, modifyOtherKeys, numeric CSI-u and explicit
+kitty event phases. Use the unshifted character or Tab, Enter, Backspace or Escape.
+Modifiers are shift, alt, ctrl, super, hyper, meta, capsLock and numLock. Treat only
+`bind` as verified. Conflicts, ambiguous aliases, injection and missing callbacks cannot
+enable a binding. Optional `{scope, result, fence}` supplies the separate negotiation
+report. See the [direct and pane comparison](research/implementation/D8.1.md).
+
+## Choose a reader
+
 A command with piped stdin can prompt through a foreground controlling terminal. Describe each input by its own name and observed mode, in preference order. The host opens the handles and owns the reader. A name is a local identifier and stays out of the returned choices.
 
 ```js

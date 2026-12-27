@@ -586,3 +586,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F114
 
 [D14.3](implementation/D14.3.md) · The installed 0.43.0 caller appended a readable diagnostic with ordinary writer facts. With measured width and screen ownership it redrew in place. Filtering the margin reset behind an unchanged declaration left rows 2–5 active even though the text, copied label, URI and NEXT position all passed. Declaring the filter made the same caller append.
+
+## F115
+
+[D8.1](implementation/D8.1.md) · The same modified key reached Ink as a legacy press through a pane and an explicit press and release directly. modifyOtherKeys bytes in the pane did not produce a callback. Neither filtered variant became usable through injection.

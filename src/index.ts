@@ -79,3 +79,4 @@ export {watchLayout, type Layout, type LayoutProfile, type LiveLayout} from './l
 export type {RenderedText, TextRenderer} from './renderer.js'
 export {detectScreen, type ScreenState, type ScreenControl, type ScreenCapabilities} from './screen.js'
 export {detectRegion, type Margins, type RegionState, type ScrollRequest, type RegionPlan} from './region.js'
+export {detectKeyboard, type KeyBinding, type KeyTrial, type KeyboardScope, type KeyboardDetection} from './key-bindings.js'

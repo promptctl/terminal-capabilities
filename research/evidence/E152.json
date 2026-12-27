@@ -1,0 +1,340 @@
+{
+  "utc": "2026-12-27T04:19:53.563906+00:00",
+  "question": "Q17.1",
+  "method": "M17.5",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.44.0",
+  "sha256": "67fc1f488495187660db197f98406662ce8ccdd4ef9b2bae261b7ab7b78d96f3",
+  "node": "v26.15.0",
+  "controls": {
+    "evidence/E61d.json": "46fa21acd0ad6da48f9c8233e9fa4b5a14a0fcfb367f1b2a8351a51ab45bdc1f",
+    "evidence/E61g.json": "ee3731786835331194977c308dc06b6d031dc31922b6e252a398b2371ffb2418"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a",
+    "probe-host.mjs": "6b16c2a87dddac34fd6c2a1607768f2e58f9e17ed4dc814bc142a81aefc10614"
+  },
+  "recorder": "1a32541d2ebbc1453350476b4e6a076e8b0da6df30a257374bb8f53a51bb6d7c",
+  "caller": "a110872f9008e7582be37ea090f319556e80a495ac9cc9072a3e0628bb84dac7",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 79047625,
+  "cases": {
+    "direct/legacy": {
+      "press": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ],
+      "release": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "repeat": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "shift": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "control": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ]
+    },
+    "direct/modifyOtherKeys": {
+      "press": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ],
+      "release": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "repeat": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "shift": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "control": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ]
+    },
+    "direct/csi_u": {
+      "press": [
+        "bind",
+        "delivered",
+        [
+          "csi-u"
+        ]
+      ],
+      "release": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "repeat": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "shift": [
+        "bind",
+        "delivered",
+        [
+          "csi-u"
+        ]
+      ],
+      "control": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ]
+    },
+    "direct/kitty_events": {
+      "press": [
+        "bind",
+        "delivered",
+        [
+          "csi-u"
+        ]
+      ],
+      "release": [
+        "bind",
+        "delivered",
+        [
+          "kitty-events"
+        ]
+      ],
+      "repeat": [
+        "bind",
+        "delivered",
+        [
+          "kitty-events"
+        ]
+      ],
+      "shift": [
+        "bind",
+        "delivered",
+        [
+          "csi-u"
+        ]
+      ],
+      "control": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ]
+    },
+    "tmux/legacy": {
+      "press": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ],
+      "release": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "repeat": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "shift": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "control": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ]
+    },
+    "tmux/modifyOtherKeys": {
+      "press": [
+        "skip",
+        "wire-only",
+        [
+          "modifyOtherKeys"
+        ]
+      ],
+      "release": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "repeat": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "shift": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "control": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ]
+    },
+    "tmux/csi_u": {
+      "press": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ],
+      "release": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "repeat": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "shift": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "control": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ]
+    },
+    "tmux/kitty_events": {
+      "press": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ],
+      "release": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "repeat": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "shift": [
+        "skip",
+        "unmeasured",
+        []
+      ],
+      "control": [
+        "bind",
+        "delivered",
+        [
+          "legacy"
+        ]
+      ]
+    },
+    "direct/before": [
+      "bind",
+      "delivered",
+      [
+        "kitty-events"
+      ]
+    ],
+    "direct/after": [
+      "skip",
+      "unmeasured",
+      []
+    ],
+    "pane/before": [
+      "bind",
+      "delivered",
+      [
+        "legacy"
+      ]
+    ],
+    "pane/after": [
+      "skip",
+      "unmeasured",
+      []
+    ],
+    "zero": {
+      "kind": "flags",
+      "flags": 0,
+      "origin": "ordered",
+      "timing": {
+        "sentAt": 0,
+        "receivedAt": 0
+      }
+    },
+    "refusal": {
+      "kind": "unknown",
+      "reason": "failed",
+      "result": {
+        "kind": "failed",
+        "reason": "write.skipped",
+        "key": "keyboard",
+        "possibleLateReply": true
+      }
+    },
+    "timeout": {
+      "kind": "unknown",
+      "reason": "timeout",
+      "result": {
+        "kind": "timeout",
+        "key": "keyboard",
+        "possibleLateReply": true
+      }
+    },
+    "alias": [
+      "ambiguous",
+      "wire-only",
+      [
+        "legacy"
+      ]
+    ]
+  }
+}

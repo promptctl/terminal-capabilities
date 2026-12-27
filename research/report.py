@@ -114,6 +114,7 @@ INDEX = {
     "F112": (["Q03.1"], ["E54","E104","E147","E148"], "Nested attributes and selective resets"),
     "F113": (["Q14.1","Q09.2","Q03.1"], ["E135","E142","E146","E148","E149","E150"], "Renderer frame decisions and recovery"),
     "F114": (["Q30.1"], ["E151"], "Renderer adoption and remaining host checks"),
+    "F115": (["Q17.1"], ["E152", "E152b"], "Keyboard bindings from delivered events"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}

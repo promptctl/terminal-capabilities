@@ -37,13 +37,13 @@ export type KeyEventStrategyOptions = Readonly<{
   fallback: 'legacy'
 }>
 
-function sameScope(a: KeyEventScope, b: KeyEventScope) {
+export function sameScope(a: KeyEventScope, b: KeyEventScope) {
   return a.provider === b.provider && a.version === b.version && a.route === b.route &&
     a.screen === b.screen && a.attachmentGeneration === b.attachmentGeneration
 }
 
 // [LAW:parse-dont-validate] Two absent identities cannot establish the same keyboard.
-function copyScope({provider, version, route, screen, attachmentGeneration}: KeyEventScope): KeyEventScope {
+export function copyScope({provider, version, route, screen, attachmentGeneration}: KeyEventScope): KeyEventScope {
   if (![provider, version, screen, attachmentGeneration].every(value => typeof value === 'string' && value.length) ||
       (route !== 'direct' && route !== 'pane')) throw new TypeError('Invalid keyboard scope')
   return Object.freeze({provider, version, route, screen, attachmentGeneration})

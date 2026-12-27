@@ -401,3 +401,10 @@ const rendered: FramePlan = planFrame([{view: shape}], {label:'中Ω', attribute
 if (rendered.kind !== 'write' || rendered.action.kind !== 'append' || rendered.marks.open[0] !== 'bold') {
   throw Error('Append a styled diagnostic')
 }
+
+import {detectKeyboard, type KeyboardScope} from 'terminal-capabilities'
+const keysScope: KeyboardScope = {provider:'host', version:'1', route:'direct',
+  screen:'main', attachmentGeneration:'1', protocolGeneration:'2'}
+const pressed = {key:'c', modifiers:['ctrl'], phase:'press'} as const
+if (detectKeyboard(keysScope, [{scope:keysScope, source:'physical', stimulus:pressed,
+  bytes: Uint8Array.of(3), callbacks:[pressed]}]).choose(pressed).action !== 'bind') throw Error('Ctrl+C')
