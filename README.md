@@ -441,7 +441,8 @@ Use `motion: 'never'` for static output. Automatic motion needs positive evidenc
 ## Choose a keyboard binding
 
 Use `detectKeyboard` on isolated, paired gesture captures. Pass the complete
-delivered bytes and actual callback identities. Change `protocolGeneration`
+delivered bytes and actual callback identities. Set `held: true` on a deliberate
+hold so a missing repeat counts against delivery. A tap cannot rule out repeat. Change `protocolGeneration`
 when the mode changes on an existing attachment.
 
 ```js

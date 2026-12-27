@@ -11,6 +11,7 @@ export type KeyTrial = Readonly<{
   scope: KeyboardScope
   source: KeyEventSource
   stimulus: Pick<KeyBinding, 'key' | 'modifiers'>
+  held?: boolean
   bytes: Uint8Array
   callbacks: readonly KeyBinding[]
 }>
@@ -87,25 +88,27 @@ export function detectKeyboard(scope: KeyboardScope, trials: readonly KeyTrial[]
   const samples = trials.flatMap((trial, index) => {
     if (!current(trial.scope) || trial.source === 'injected') return []
     const key = identity(trial.stimulus)
-    const callbacks = trial.callbacks.filter(c => identity(c).id === key.id).map(c => c.phase)
+    const callbacks = trial.callbacks.map(c => ({id: identity(c).id, phase: c.phase}))
     const events = decode(trial.bytes)
     const ambiguous = events.some(e => alias(e, key))
-    return [{index, key, source: trial.source, callbacks, events, ambiguous}]
+    const held = trial.held || events.some(e => e.phase === 'repeat') || callbacks.some(c => c.phase === 'repeat')
+    return [{index, key, source: trial.source, callbacks, events, ambiguous, held}]
   })
 
   function choose(binding: KeyBinding) {
     const key = identity(binding), phase = binding.phase
     if (key.code < 0 || !phases.includes(phase)) throw new TypeError('Expected one key and event phase')
-    const relevant = samples.filter(sample => sample.key.id === key.id)
+    const delivered = (s: typeof samples[number]) => s.callbacks.some(c => c.id === key.id && c.phase === phase)
+    const relevant = samples.filter(sample => sample.key.id === key.id && (phase !== 'repeat' || sample.held))
     const rows = relevant.map(sample => {
       const matches = sample.events.filter(e => e.code === key.code && e.mask === key.mask && e.phase === phase)
       const encodings = [...new Set(matches.map(e => e.encoding))]
-      return {...sample, encodings, dispatched: sample.callbacks.includes(phase)}
+      return {...sample, encodings, dispatched: delivered(sample)}
     })
     const candidates = Object.freeze([...new Set(rows.flatMap(row => row.encodings))])
-    const collision = candidates.length && samples.some(sample => sample.key.id !== key.id &&
-      sample.events.some(e => e.code === key.code && e.mask === key.mask && e.phase === phase))
-    const ambiguous = collision || (phase === 'press' && rows.some(row => row.ambiguous)) || candidates.length > 1
+    const collisions = samples.filter(sample => sample.key.id !== key.id && (delivered(sample) ||
+      sample.events.some(e => e.code === key.code && e.mask === key.mask && e.phase === phase)))
+    const ambiguous = (candidates.length > 0 && collisions.length > 0) || (phase === 'press' && rows.some(row => row.ambiguous)) || candidates.length > 1
     // [LAW:single-enforcer] A missing phase on a second trial must challenge an earlier success.
     const observations = candidates.flatMap(encoding => rows.map(row => ({
       scope: target, source: row.source, key: key.id, phase, encoding,
@@ -115,7 +118,7 @@ export function detectKeyboard(scope: KeyboardScope, trials: readonly KeyTrial[]
       observations}).choose(key.id, phase)
     const action = ambiguous ? 'ambiguous' : selection.kind === 'observed' ? 'bind' : 'skip'
     const cause = ambiguous ? 'ambiguous' : relevant.length && !candidates.length ? 'no-matching-event' : selection.outcome
-    const reasons = Object.freeze([reason('key.' + cause, relevant.map(row => row.index))] as const)
+    const reasons = Object.freeze([reason('key.' + cause, [...relevant, ...collisions].map(row => row.index))] as const)
     return Object.freeze({action, candidates, selection, reasons} as const)
   }
   return Object.freeze({choose, ...(report && {report})})

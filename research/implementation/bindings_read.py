@@ -44,9 +44,11 @@ def read(record):
         checks[route+'/filter'] = cases[route+'/before'] == bound(encoding) and cases[route+'/after'] == SKIP
     checks['zero'] = cases['zero']['kind'] == 'flags' and same_json(cases['zero']['flags'],0)
     checks['timeout'] = cases['timeout']['reason'] == 'timeout'
-    checks['refusal'] = cases['refusal']['result']['reason'] == 'write.skipped'
+    checks['refusal'] = cases['refusal']['result']['reason'] == 'host-declined' and cases['refusal']['result']['possibleLateReply'] is False
+    failed = load('E152')['cases']['refusal']['result']
+    checks['after commitment'] = failed['reason'] == 'write.skipped' and failed['possibleLateReply'] is True
     checks['alias'] = cases['alias'][0] == 'ambiguous'
     return checks
 
 if __name__ == '__main__':
-    report(read(load('E152')))
+    report(read(load('E152b')))

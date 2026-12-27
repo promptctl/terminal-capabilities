@@ -49,3 +49,18 @@ test('snapshots retain neither byte buffers nor mutable callbacks', () => {
   assert.equal(read(release).action,'bind')
   assert.throws(()=>read({...press,modifiers:['unknown']}),TypeError)
 })
+
+test('the host can erase a distinction the terminal preserved', () => {
+  const tab = {key:'Tab',modifiers:[],phase:'press'}
+  const first = {...sample,stimulus:tab,bytes:Buffer.from('\x1b[9u'),callbacks:[tab]}
+  const other = {...first,stimulus:{...press,key:'i'},bytes:Buffer.from('\x1b[105;5u')}
+  assert.equal(choose(first)(tab).action,'bind')
+  assert.equal(choose(first,other)(tab).action,'ambiguous')
+})
+
+test('only a hold can contradict observed repeat', () => {
+  const repeat = {...press, phase:'repeat'}
+  const held = {...sample,bytes:Buffer.from('\x1b[99;5:2u'),callbacks:[repeat]}
+  assert.equal(choose(held,sample)(repeat).action,'bind')
+  assert.equal(choose(held,{...sample,held:true})(repeat).selection.outcome,'conflicted')
+})

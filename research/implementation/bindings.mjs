@@ -43,7 +43,10 @@ for (const [route, proxy] of [['direct',trace.runs.direct.child.modes.kitty_even
 const scope = {...screen,route:'direct',protocolGeneration:'report'}
 for (const control of ['zero','refusal','timeout']) {
   const f = fixture(true)
-  f.host.transmit = (_, report) => report(control === 'refusal' ? 'skipped' : 'sent')
+  if (control === 'refusal') f.host.write = (_, begin, report) => {
+    report('skipped')
+    return () => {}
+  }
   const answer = f.coordinator.probe({kind:'keyboard'},{timeoutMs:200})
   if (control === 'zero') f.send(Buffer.from(trace.runs.direct.child.query_only.reply_hex,'hex'))
   f.advance(200)
