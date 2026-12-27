@@ -102,7 +102,11 @@ test('neither a reset beyond an open pane nor an unrelated grid permits a pair',
 
 test('a writer can disappear between authorisation and commit',async()=>{
   let commit,writable=true
-  const io=createDispatcher({inspect:()=>({...ready,writable}),now:()=>0,schedule:()=>()=>{},
+  class Writer {
+    get writable(){return writable}
+  }
+  const state=Object.assign(new Writer(),ready)
+  const io=createDispatcher({inspect:()=>state,now:()=>0,schedule:()=>()=>{},
     write(q,begin){commit=begin;return ()=>{}},release(){}})
   const request=io.owner.probe(query)
   writable=false

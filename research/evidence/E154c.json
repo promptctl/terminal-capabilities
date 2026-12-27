@@ -1,0 +1,265 @@
+{
+  "question": "Q22.1",
+  "method": "M22.3",
+  "node": "v26.15.0",
+  "package": "0.46.0",
+  "sha256": "db9aa12cb563d71131f57f2820267a19201570a0c291a6ef95647cadd9b8672a",
+  "utc": "2026-12-27T04:43:09.615017+00:00",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "elapsed_ns": 1319685666,
+  "descriptions": {
+    "xterm-256color": {
+      "cup": "\u001b[%i%p1%d;%p2%dH",
+      "el": "\u001b[K",
+      "ed": "\u001b[J",
+      "sc": "\u001b7",
+      "rc": "\u001b8",
+      "csr": "\u001b[%i%p1%d;%p2%dr",
+      "dl1": "\u001b[M",
+      "ri": "\u001bM",
+      "smcup": "\u001b[?1049h",
+      "rmcup": "\u001b[?1049l"
+    }
+  },
+  "tools": {
+    "drawing.py": "2278542c7171507a8e24028d659a48bd8fa8e3113680ce514e19385b4da49f95",
+    "widget.mjs": "e6aebac097bbd900ecc66c31bcb259ebd826c4ee39626b0fc5322a472366e312"
+  },
+  "recorder": "bffc4ac3c72888d1750ed09b4fb352e678fb4983101e49ae069a5198247a69ff",
+  "caller": "d012b86f033b9218d91b4b041fa7081b7f08e7e084b1942d1a4ac2da65dd5aec",
+  "exit": 0,
+  "diagnostics": "",
+  "controls": {
+    "display/package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1",
+    "evidence/E60.json": "7fcc3df0123320bd32251c736b5368fc016a77a5a4221655a3d75450bdfedaaf"
+  },
+  "result": {
+    "chrome": "159.0.8154.113",
+    "engine": "6.0.0",
+    "errors": [],
+    "cases": {
+      "baseline": [
+        0,
+        0
+      ],
+      "marked": [
+        198,
+        0
+      ],
+      "events": {
+        "submit": 651.665083,
+        "observed": 709.964333,
+        "commit": 710.33575,
+        "received": 736.750041,
+        "feed": 736.756291,
+        "inside": "open-frame"
+      },
+      "visible": {
+        "bytes": "READY",
+        "ms": 190.30000001192093,
+        "reply": "",
+        "screen": "normal",
+        "hidden": true,
+        "painted": false,
+        "cursor": [
+          5,
+          0
+        ],
+        "base": 0,
+        "region": [
+          0,
+          5
+        ],
+        "wrap": true,
+        "origin": false,
+        "lines": [
+          "READY",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "dom": [
+          "READY",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "initial": "unsynchronised",
+      "reply": "\u001b[?2026;2$y",
+      "outcome": {
+        "kind": "reply",
+        "reply": {
+          "kind": "mode",
+          "mode": 2026,
+          "status": "reset"
+        },
+        "timing": {
+          "sentAt": 710.32575,
+          "receivedAt": 737.118083
+        },
+        "origin": "ordered",
+        "key": "mode/2026",
+        "possibleLateReply": false
+      },
+      "update": "pair",
+      "keys": [
+        120,
+        121
+      ],
+      "writes": [
+        {
+          "bytes": "\u001b[?2026h",
+          "ms": 290.19999998807907,
+          "reply": "",
+          "screen": "normal",
+          "hidden": true,
+          "painted": false,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\rDONE ",
+          "ms": 323.60000002384186,
+          "reply": "",
+          "screen": "normal",
+          "hidden": true,
+          "painted": false,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "DONE ",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "READY",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "bytes": "\u001b[?2026l",
+          "ms": 356.9000000357628,
+          "reply": "",
+          "screen": "normal",
+          "hidden": true,
+          "painted": false,
+          "cursor": [
+            5,
+            0
+          ],
+          "base": 0,
+          "region": [
+            0,
+            5
+          ],
+          "wrap": true,
+          "origin": false,
+          "lines": [
+            "DONE ",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "dom": [
+            "DONE",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "path": "direct",
+          "interrupted": false,
+          "actions": [
+            "open",
+            "draw",
+            "close"
+          ],
+          "update": "pair",
+          "inherited": "preserve"
+        },
+        {
+          "path": "direct",
+          "interrupted": true,
+          "actions": [
+            "open",
+            "close"
+          ],
+          "update": "pair",
+          "inherited": "preserve"
+        },
+        {
+          "path": "tmux",
+          "interrupted": false,
+          "actions": [],
+          "update": "unsynchronised",
+          "inherited": "preserve"
+        },
+        {
+          "path": "tmux",
+          "interrupted": true,
+          "actions": [],
+          "update": "unsynchronised",
+          "inherited": "preserve"
+        }
+      ],
+      "timers": 0,
+      "disposed": true
+    },
+    "closed": true,
+    "disconnected": true
+  }
+}
