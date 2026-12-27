@@ -1,0 +1,84 @@
+{
+  "utc": "2026-12-27T04:33:08.668311+00:00",
+  "question": "Q06.1",
+  "method": "M06.6",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.45.0",
+  "sha256": "19644af54ba96a592909a236dbec4eed09ab49807ab91f4015d198df7523e71a",
+  "node": "v26.15.0",
+  "controls": {
+    "evidence/E65.json": "69c6dad5664474e4830cfd7560fd5192fb98985ca87cad446b38c4a496e42d86",
+    "evidence/E65b.json": "495237f58cf3fd1c1c5355658e536804759b98d5560b3cd562836e68fedf841d"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a"
+  },
+  "recorder": "ae1b2cc8047c3a1da4389261e45f431fe32a74404a60bcb6c156d22a31c8fd2f",
+  "caller": "a51099f56be2ede5b02558961b40edb924d4e849c8bab88957ad0f7127329354",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 83512333,
+  "cases": {
+    "writes": [
+      "1b5b3f323030342470",
+      "1b5b3f75",
+      "1b5b366e"
+    ],
+    "primary": "781b5b3230307e611b5b3f323030343b312479621b5b3230317e79",
+    "successor": "1b5b343b31524e4558540a",
+    "split": 3,
+    "cancelled": {
+      "kind": "cancelled",
+      "key": "mode/2004",
+      "possibleLateReply": true
+    },
+    "reply": {
+      "kind": "reply",
+      "reply": {
+        "kind": "mode",
+        "mode": 2004,
+        "status": "reset"
+      },
+      "timing": {
+        "sentAt": 0,
+        "receivedAt": 8
+      },
+      "origin": "ordered",
+      "key": "mode/2004",
+      "possibleLateReply": false
+    },
+    "applied": true,
+    "inline": {
+      "kind": "reply",
+      "reply": {
+        "kind": "keyboard",
+        "flags": 0
+      },
+      "timing": {
+        "sentAt": 8,
+        "receivedAt": 8
+      },
+      "origin": "ordered",
+      "key": "keyboard",
+      "possibleLateReply": false
+    },
+    "old": {
+      "kind": "retired",
+      "key": "cursor",
+      "possibleLateReply": true
+    },
+    "partial": 2,
+    "next": {
+      "kind": "skipped",
+      "reason": "unresolved-reply",
+      "key": "cursor",
+      "possibleLateReply": true
+    },
+    "pending": 0,
+    "timers": 0,
+    "active": 0,
+    "listeners": 1,
+    "live": true
+  }
+}

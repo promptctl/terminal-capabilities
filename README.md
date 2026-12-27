@@ -563,7 +563,7 @@ input.handoff(picker.accept)
 A handoff retires requests for **all** subscribers on this reader. Closing a
 single session affects just that session. Keep feeding chunks between probes.
 Use `input.pending`, `input.pasting` and `input.flush()` for the host's prefix
-timeout. The optional live layout retires cursor probes on refresh. A late
+timeout. The optional live layout retires cursor and window probes on grid changes. A late
 reply still goes to the successor as input. Only certify a new ordering
 boundary when the host can account for outstanding bytes. At final disposal,
 `input.close()` flushes pending bytes and leaves the host reader and layout

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {createDispatcher,watchLayout} from 'terminal-capabilities'
+import {createDispatcher,createSession,watchLayout} from 'terminal-capabilities'
 
 const cursor = {kind:'cursor'}, keys = {kind:'keyboard'}
 const bytes = value => Buffer.from(value)
@@ -80,4 +80,61 @@ test('a release callback cannot claim bytes already waiting in the same chunk',a
   io.feed(bytes('x\x1b[?0uy'))
   assert.equal((await result).reason,'buffered-input')
   assert.equal(all,'x\x1b[?0uyz')
+})
+
+test('all prior exchanges retire before a disposer can feed the successor',async()=>{
+  const {io,timers} = host({write(q,start,done){
+    if (start()) done('sent')
+    return ()=>{if(q.kind==='keyboard') io.feed(bytes('\x1b[1;2R'))}
+  }})
+  const a = io.owner.probe(keys), b = io.owner.probe(cursor)
+  let next = ''
+  io.handoff(chunk=>next+=Buffer.from(chunk))
+  assert.deepEqual([(await a).kind,(await b).kind],['retired','retired'])
+  assert.equal(next,'\x1b[1;2R')
+  assert.equal(timers.size,0)
+})
+
+test('closing during a release preserves the old prefix before cleanup input',()=>{
+  let all = ''
+  const {io}=host({release(chunk){
+    all+=Buffer.from(chunk)
+    if (all==='x'){io.close();io.feed(bytes('z'))}
+  }})
+  io.feed(bytes('x\x1b['))
+  assert.equal(all,'x\x1b[z')
+})
+
+test('a resize before either offer or session commit withdraws the old cursor',async()=>{
+  const screen = {isTTY:true,columns:80,rows:24}
+  const layout = watchLayout(screen)
+  layout.subscribe(()=>io.feed(bytes('\x1b[4;80R')))
+  const {io,text} = host({layout})
+  const session = createSession({output:{kind:'tty'},path:'direct'},io.owner)
+  const first = session.probe(cursor)
+  screen.columns=40
+  layout.refresh()
+  assert.equal((await first).outcome.kind,'retired')
+  assert.equal(text(),'\x1b[4;80R')
+  io.owner.boundary()
+  const second = session.probe(cursor)
+  io.feed(bytes('\x1b[4;40R'))
+  screen.columns=20
+  layout.refresh()
+  assert.equal((await second).applied,false)
+  assert.equal(session.snapshot().read(cursor),undefined)
+  io.close()
+  layout.close()
+})
+
+test('width calibration on the same grid preserves cursor interest',async()=>{
+  const context = {id:'terminal',font:'A',providers:[{name:'ascii',version:'1',measure:s=>s.length}]}
+  const layout=watchLayout({isTTY:true,columns:20,rows:6},()=>({context}))
+  const {io}=host({layout})
+  const answer=io.owner.probe(cursor)
+  assert.ok(layout.calibrate(layout.current,[{text:'a',cells:1}]))
+  io.feed(bytes('\x1b[1;2R'))
+  assert.equal((await answer).kind,'reply')
+  io.close()
+  layout.close()
 })

@@ -13,7 +13,10 @@ export function createDispatcher(host: DispatchHost) {
   let release: DispatchHost['release'] = bytes => host.release(bytes)
   let offer: Offer | undefined
   let closed = false
-  const input = createFramer(frame => offer?.(frame) ?? false, bytes => release(bytes))
+  const input = createFramer(frame => {
+    refresh()
+    return offer?.(frame) ?? false
+  }, bytes => release(bytes))
   const queue: Uint8Array[] = []
   let reading = false
   function inspect() {
@@ -21,7 +24,7 @@ export function createDispatcher(host: DispatchHost) {
     return {...state, paste: state.paste || input.pasting,
       buffered: reading || input.pending ? 'pending' as const : state.buffered}
   }
-  const owner = createCoordinator({
+  const coordinator = createCoordinator({
     now: () => host.now(),
     schedule: (deadline, expire) => host.schedule(deadline, expire),
     write: (query, begin, report) => host.write(query, begin, report),
@@ -32,7 +35,15 @@ export function createDispatcher(host: DispatchHost) {
     }
   })
   const layout = host.layout
-  const detach = layout?.subscribe(() => owner.retireQuery({kind:'cursor'}))
+  const owner = Object.freeze({...coordinator, get geometry() { return layout?.current.geometry }})
+  let grid = owner.geometry
+  function refresh() {
+    const current = owner.geometry
+    if (grid === current) return
+    grid = current
+    owner.retireGrid()
+  }
+  const detach = layout?.subscribe(refresh)
 
   // [LAW:no-ambient-temporal-coupling] A callback can synchronously supply more input.
   // Finish the original chunk before routing those bytes or permitting another write.
@@ -45,8 +56,13 @@ export function createDispatcher(host: DispatchHost) {
     try {
       let next: Uint8Array | undefined = bytes
       while (next) {
-        if (closed) release(next)
-        else input.feed(next)
+        if (closed) {
+          input.flush()
+          release(next)
+        } else {
+          refresh()
+          input.feed(next)
+        }
         next = queue.shift()
       }
     } finally {
@@ -62,8 +78,8 @@ export function createDispatcher(host: DispatchHost) {
   function close() {
     if (closed) return
     closed = true
-    owner.close()
     detach?.()
+    owner.close()
     if (!reading) input.flush()
   }
   return Object.freeze({owner, layout, inspect, feed, flush: input.flush, handoff, close,

@@ -32,4 +32,7 @@ def read(record):
     }
 
 if __name__ == '__main__':
-    report(read(load('E153')))
+    original = load('E153')
+    reviewed = load('E153b')
+    require(same_json(original['cases'], reviewed['cases']), 'reviewed schedule')
+    report({**read(original), **{'reviewed '+key: value for key, value in read(reviewed).items()}})
