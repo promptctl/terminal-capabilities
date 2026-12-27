@@ -138,3 +138,35 @@ test('width calibration on the same grid preserves cursor interest',async()=>{
   io.close()
   layout.close()
 })
+
+test('the first resize subscriber can request the fresh grid before dispatcher notification',async()=>{
+  const screen={isTTY:true,columns:80,rows:24}
+  const layout=watchLayout(screen)
+  let answer
+  layout.subscribe(()=>{answer=session.probe({kind:'window',measure:'cells'})})
+  const {io}=host({layout})
+  const session=createSession({output:{kind:'tty'},path:'direct'},io.owner)
+  screen.columns=40
+  layout.refresh()
+  io.feed(bytes('\x1b[8;24;40t'))
+  assert.equal((await answer).applied,true)
+  assert.deepEqual(io.owner.unresolved(),[])
+  io.close()
+  layout.close()
+})
+
+test('input during a grid refresh cannot certify the old column',async()=>{
+  const screen={isTTY:true,columns:80,rows:24}
+  const layout=watchLayout(screen,grid=>{
+    if (grid.columns===40) io.feed(bytes('\x1b[4;80R'))
+    return {}
+  })
+  const {io,text}=host({layout})
+  const answer=io.owner.probe(cursor)
+  screen.columns=40
+  layout.refresh()
+  assert.equal((await answer).kind,'retired')
+  assert.equal(text(),'\x1b[4;80R')
+  io.close()
+  layout.close()
+})

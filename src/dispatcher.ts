@@ -21,6 +21,7 @@ export function createDispatcher(host: DispatchHost) {
   let reading = false
   function inspect() {
     const state = host.inspect()
+    refresh()
     return {...state, paste: state.paste || input.pasting,
       buffered: reading || input.pending ? 'pending' as const : state.buffered}
   }
@@ -35,14 +36,25 @@ export function createDispatcher(host: DispatchHost) {
     }
   })
   const layout = host.layout
-  const owner = Object.freeze({...coordinator, get geometry() { return layout?.current.geometry }})
-  let grid = owner.geometry
+  function geometry() {
+    const view = layout?.current
+    return view && layout!.isCurrent(view) ? view.geometry : undefined
+  }
+  let grid = geometry()
   function refresh() {
-    const current = owner.geometry
+    const current = geometry()
     if (grid === current) return
     grid = current
-    owner.retireGrid()
+    coordinator.retireGrid()
   }
+  // [LAW:no-ambient-temporal-coupling] Earlier listeners can request the new grid before
+  // our resize notification. Reconcile before even joining an existing exchange.
+  function subscribe(...args: Parameters<typeof coordinator.subscribe>) {
+    refresh()
+    return coordinator.subscribe(...args)
+  }
+  const owner = Object.freeze({...coordinator, get geometry() { return geometry() }, subscribe,
+    probe: (...args: Parameters<typeof coordinator.probe>) => subscribe(...args)})
   const detach = layout?.subscribe(refresh)
 
   // [LAW:no-ambient-temporal-coupling] A callback can synchronously supply more input.
