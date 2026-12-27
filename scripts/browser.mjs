@@ -25,7 +25,7 @@ async function load(guarded) {
         }
       }
     }
-    const {capture, catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
+    const {connectTerminal, readCapability, capability, geometryCapability, capture, catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
       keyEventStrategy, createDispatcher, createPicker, detectGestures, planFrame, detectFrameWindow, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
@@ -39,6 +39,12 @@ async function load(guarded) {
     if (nested.close.join() !== 'intensity.reset,bold') throw Error('Intensity restoration')
     const panelLayout = watchLayout(() => detectGeometry(surface.output))
     if (panelLayout.current.geometry.columns !== 80) throw Error('Wrong live grid')
+    const livePanel = connectTerminal({output: surface.output}, {layout: panelLayout})
+    const seenColumns = []
+    livePanel.subscribe(geometryCapability(), answer => seenColumns.push(answer.result.columns))
+    if (readCapability({output: surface.output}, capability('text')).status !== 'available' ||
+        seenColumns.join() !== '80') throw Error('Connection needs a first answer')
+    livePanel.close()
     const mouseView = createSession({output:surface.output}).snapshot()
     if (detectGestures(mouseView,panelLayout,[]).choose('drag').action.kind === 'track') throw Error('No mouse trial')
     const hostGrid = panelLayout.current.geometry

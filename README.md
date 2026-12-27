@@ -4,6 +4,46 @@ We investigate which terminal operations work, along which paths and under which
 
 Start with the [project brief](PROJECT.md), [replay a real investigation](research/README.md) or explore the [research and design](design-docs/README.md).
 
+## Read one capability or follow changes
+
+A CLI can ask about one writer using the facts it already has.
+
+```js
+import {readCapability, capability} from 'terminal-capabilities'
+
+const link = readCapability({output: process.stderr, env: process.env}, capability('hyperlink'))
+if (link.status === 'available') useLink(link.result.action)
+else showAddress(link.reasons)
+```
+
+A framework can share its [dispatcher](#recognise-replies-in-the-host-input-loop) and layout. The application keeps its reader, scheduler and write queue. Subscribe for an immediate answer and changes to that answer, including its reasons.
+
+```js
+import {connectTerminal, geometryCapability, modeCapability, planFrame} from 'terminal-capabilities'
+
+const terminal = connectTerminal(target, {dispatcher, systemAppearance: 'dark'})
+const stop = terminal.subscribe(geometryCapability(), answer => resizePanel(answer.result.cells))
+try {
+  draw(planFrame([{view: terminal.current().session, layout: dispatcher.layout}], {label: 'READY'}))
+  const stopMode = terminal.subscribe(modeCapability(2004), showPasteState)
+  try {
+    await terminal.probe({kind: 'mode', mode: 2004}, {signal})
+    await runEditor(terminal)
+  } finally { stopMode() }
+} finally {
+  stop()
+  terminal.close()
+}
+```
+
+Supply the interactive writer as `target.output` and [measured handles](#choose-a-reader) as `target.inputs`. Set the same `endpoint.display` on the output and `display` on the reader when known. A mismatch, machine sink or required raw acquisition prevents a probe. The host still needs to confirm pairing and readiness at commit. An embedded browser dispatcher may own input directly. A passive read or subscription sends nothing. Use `declare(reply)` for observations the host already has.
+
+`status` summarises availability, with `denied`, `unsupported`, `conflict`, `unknown` and `unavailable-now` for different obstacles. Consult `result` for the actual state or fallback. An available mode report can say `reset`. Use [the picker](#return-a-picker-to-its-parent) to decide about acquisition. `linkProviderCapability()` tracks a registration name independently of OSC 8 support or a successful activation. `systemAppearanceCapability()` follows host preference separately from `defaultsCapability()` for the terminal's reported colours.
+
+Pass fresh, complete facts to `update(target, preference)` when a formatter, provider or preference changes. Use `invalidate({mode: 2004})` after changing that mode. Refresh a shared layout on resize. For a replacement use a newer scope generation, including on `resume(target)` after `suspend()`. Keep dispatching late input. Closing a connection releases its own interests and leaves the borrowed layout and dispatcher usable.
+
+A custom selector implements `select(view)` and can supply `subscribeFacts(changed)` returning a disposer. Use immutable plain data for answers or supply `equal(previous, next)` for opaque values. The [installed dashboard and widget](research/implementation/D8.6.md) exercise input, redraw and handoff together.
+
 ## Plan a renderer frame
 
 ```js

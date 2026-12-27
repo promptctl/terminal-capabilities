@@ -443,3 +443,19 @@ const pointerGrid = watchLayout({isTTY:true,columns:80,rows:24})
 const gestured: GestureDecision = detectGestures(paintView,pointerGrid,[])
 if (gestured.choose('wheel').action.kind === 'track') throw Error('Wheel needs delivery')
 pointerGrid.close()
+
+import {connectTerminal, readCapability, capability as selectCapability, geometryCapability, modeCapability, type Connection,
+  type CapabilityAnswer, type Advice} from 'terminal-capabilities'
+const ttyFacts = {output: {isTTY: true, columns: 90, rows: 24}, path: 'direct'} as const
+const initialText: CapabilityAnswer<Advice['text']> = readCapability(ttyFacts, selectCapability('text'))
+if (initialText.result.action.kind !== 'write') throw Error('Expected text')
+const liveConnection: Connection = connectTerminal(ttyFacts)
+const reports: (string | undefined)[] = []
+const unsubscribeMode = liveConnection.subscribe(modeCapability(2004), answer => reports.push(answer.result))
+liveConnection.declare({kind: 'mode', mode: 2004, status: 'reset'})
+unsubscribeMode()
+liveConnection.invalidate({mode: 2004})
+if (reports.join() !== ',reset' || liveConnection.read(geometryCapability()).result.columns !== 90) {
+  throw Error('Connection facts')
+}
+liveConnection.close()

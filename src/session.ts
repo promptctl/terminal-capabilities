@@ -92,6 +92,13 @@ type UnboundQuery = Extract<Query, {kind: 'capability' | 'colour' | 'palette' | 
 type Position = number | Readonly<{responder: number}>
 
 export function createSession(target: Target, owner?: InputOwner, rules = catalogue()) {
+  const {refresh: _refresh, ...session} = openSession(target, owner, rules)
+  return Object.freeze(session)
+}
+
+// [LAW:one-way-deps] The connection can constrain a probe before it joins a shared exchange.
+export function openSession(target: Target, owner?: InputOwner, rules = catalogue(),
+  refusalFor?: (view: Snapshot) => string | undefined) {
   let base = snapshot(target, rules)
   let generation = base.input.scope?.generation ?? 0
   // [LAW:domain-language] Releasing input changes the capture, but leaves the output attached.
@@ -181,17 +188,21 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     if (source !== 'probe') retireWhere(entry => entry.key === key)
   }
 
+  function refusal(view: Snapshot, request: Query) {
+    const permission = request.kind === 'palette' ? effect(view.input, 'palette.query') : undefined
+    return status !== 'attached' ? status : probeRefusal(view.input) ?? refusalFor?.(view) ??
+      (permission?.blocked ? permission.reasons[0].rule : undefined)
+  }
+
   async function probe(query: Query, options?: ProbeOptions & {readonly responder?: number}) {
     // [LAW:no-ambient-temporal-coupling] A new writer cannot discharge an earlier reader's unanswered query.
     syncGrid()
     const initial = base
     const request = Object.freeze({...query})
-    const permission = request.kind === 'palette' ? effect(initial.input, 'palette.query') : undefined
-    const refusal = status !== 'attached' ? status : probeRefusal(initial.input) ??
-      (permission?.blocked ? permission.reasons[0].rule : undefined)
-    if (refusal || !owner) {
+    const denied = refusal(initial, request)
+    if (denied || !owner) {
       const key = replyKey(request)
-      const outcome: ProbeResult = Object.freeze({kind: 'skipped', key, reason: refusal ?? 'no-owner',
+      const outcome: ProbeResult = Object.freeze({kind: 'skipped', key, reason: denied ?? 'no-owner',
         possibleLateReply: owner?.unresolved().includes(key) ?? false})
       return Object.freeze({outcome, applied: false, snapshot: view()})
     }
@@ -294,12 +305,17 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
   }
 
   // [LAW:no-ambient-temporal-coupling] Same-size replacement still needs a fresh generation.
-  function attach(next: Target) {
+  function attach(next: Target, compatible?: (before: Snapshot, after: Snapshot) => boolean) {
     if (status === 'closed') throw new Error('Session is closed')
     const previous = base
     const fresh = snapshot(next, rules)
     // [LAW:no-ambient-temporal-coupling] A host getter can release or replace the attachment during capture.
     if (base !== previous) throw new Error('Session changed during attachment')
+    if (status === 'attached' && compatible?.(previous, fresh)) {
+      base = fresh
+      retireWhere(entry => !!refusal(fresh, entry.query))
+      return
+    }
     const nextGeneration = fresh.input.scope?.generation ?? generation + 1
     if (!Number.isSafeInteger(nextGeneration) || nextGeneration <= generation) throw new RangeError('Attachment needs a fresh generation')
     changes.leave()
@@ -312,7 +328,9 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     status = 'attached'
     retireWhere(() => true)
   }
-  return Object.freeze({snapshot: view, appearance: changes.api, probe, refineTheme, invalidate, resize, attach,
+  return Object.freeze({snapshot: view, appearance: changes.api, probe, refineTheme, invalidate, resize,
+    attach(next: Target) { attach(next) },
+    refresh(next: Target, compatible: (before: Snapshot, after: Snapshot) => boolean) { attach(next, compatible) },
     declare(reply: Reply, position: Position = 0) { remember(reply, 'declared', position) },
     inject(reply: Reply, position: Position = 0) { remember(reply, 'injected', position) },
     suspend() { if (status === 'attached') leave('suspended') },

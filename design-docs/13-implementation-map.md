@@ -38,7 +38,7 @@ Read each group top to bottom. The test column names an existing suite to extend
 | D8.3 [synchronised-frame](../src/synchronised-frame.ts) | D8.2, `interaction.ts`, D14 frame | [interaction](../test/interaction.test.mjs) | Separate [2026 status](../research/implementation/C3.md), first visible paint and the time a probe can be committed. |
 | D8.4 [picker](../src/picker.ts) | D8.2, `input.ts`, `interaction.ts` | [input](../test/input.test.mjs) | Check selection, focus events, paste boundaries and both the raw handoff and [accepted shell line](../research/findings.md#f25). |
 | D8.5 [gestures](../src/gestures.ts) | D8.1–2, `mouse.ts`, live layout | [mouse](../test/mouse.test.mjs) | Follow a [pixel or cell event](../research/implementation/mouse.md) to the same target across resize. Check the independent keyboard option. |
-| D8.6 [connection](../src/connection.stub.d.ts) | D8.1–5, `endpoint.ts`, session, frame and layout | [session](../test/session.test.mjs) | Replace the [formatter](../research/implementation/D14.3.md) at fixed size. Check scoped withdrawals, listener release and unrelated subscriptions without colour. |
+| D8.6 [connection](../src/connection.ts) | D8.1–5, `endpoint.ts`, session, frame and layout | [session](../test/session.test.mjs) | Replace the [formatter](../research/implementation/D14.3.md) at fixed size. Check scoped withdrawals, listener release and unrelated subscriptions without colour. |
 
 ### D9 · Routes and clients
 

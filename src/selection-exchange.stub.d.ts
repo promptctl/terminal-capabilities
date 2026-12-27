@@ -3,7 +3,7 @@
 // D8.2 host dispatcher. Recheck the live registration, grant and D13.2 fit at commit.
 // [LAW:effects-at-boundaries] The editor matches and handles private data. Send only
 // metadata to clipboardOutcome. Keep unclaimed input available to the host.
-import type {Connection} from './connection.stub.js'
+import type {Connection} from './connection.js'
 import type {ClipboardAccess, SelectionProvider} from './selection-access.stub.js'
 import type {SelectionResponse, clipboardOutcome} from './clipboard.js'
 import type {Reasons} from './evidence.js'
