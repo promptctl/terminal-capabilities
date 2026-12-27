@@ -18,6 +18,7 @@ type Status = 'attached' | 'suspended' | 'detached' | 'closed'
 type Change = 'resize' | 'output' | 'theme' | Readonly<{mode: number}> | Readonly<{palette: number}>
 export type SessionSnapshot = Snapshot & Readonly<{
   generation: number
+  attachmentId: symbol
   status: Status
   read(query: Query, at?: number): Reading | undefined
   readUnbound(query: UnboundQuery, at?: number): Reading | undefined
@@ -92,6 +93,8 @@ type Position = number | Readonly<{responder: number}>
 export function createSession(target: Target, owner?: InputOwner, rules = catalogue()) {
   let base = snapshot(target, rules)
   let generation = base.input.scope?.generation ?? 0
+  // [LAW:domain-language] Releasing input changes the capture, but leaves the output attached.
+  let attachmentId = Symbol()
   // [LAW:domain-language] Sharing an input stream does not identify a common recipient.
   let subject = base.input.scope ?? Symbol()
   let status: Status = 'attached'
@@ -122,7 +125,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     // [LAW:domain-language] A writer slot and an ordered reply alone cannot identify the display.
     const {input} = base
     const {path} = input
-    const attachment = {generation, status}
+    const attachment = {generation, status, attachmentId}
     const end = path === 'direct' ? 0 : typeof path === 'object' && 'hops' in path && path.end === 'display'
       ? path.hops.length : undefined
     const version = end === undefined ? undefined : retained.get(slot({kind: 'version'}, end, end))
@@ -297,6 +300,7 @@ export function createSession(target: Target, owner?: InputOwner, rules = catalo
     changes.leave()
     readings.clear()
     sizes.clear()
+    attachmentId = Symbol()
     generation = nextGeneration
     base = fresh
     subject = fresh.input.scope ?? Symbol()

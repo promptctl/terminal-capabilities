@@ -71,3 +71,42 @@ test('open at delayed commit defers the request and keeps input live',async()=>{
   assert.equal(text,'a')
   io.close()
 })
+
+test('releasing input preserves the outstanding close on that attachment alone',()=>{
+  const s=createSession(target)
+  s.declare({...query,status:'reset'})
+  const view=s.snapshot(), frame=plan(view)
+  const receipt=detectFrameWindow(view,frame,ready,'none').acquisition
+  s.suspend()
+  assert.equal(detectFrameWindow(s.snapshot(),frame,ready,receipt).update,'preserve')
+  s.resume()
+  s.declare({...query,status:'set'})
+  assert.equal(detectFrameWindow(s.snapshot(),frame,ready,receipt).update,'close-owned')
+  assert.equal(windowFor(createSession(target).snapshot(),receipt).update,'preserve')
+})
+
+test('neither a reset beyond an open pane nor an unrelated grid permits a pair',()=>{
+  const hop={kind:'layer',handles:{'frame.open':'native','frame.close':'native','frame.paint':'native'}}
+  const s=createSession({...target,path:{hops:[hop],end:'display'}})
+  s.declare({...query,status:'set'},{responder:0})
+  s.declare({...query,status:'reset'},{responder:1})
+  assert.equal(windowFor(s.snapshot()).update,'preserve')
+  assert.equal(windowFor(s.snapshot()).probe,'defer')
+  const local=createSession({...target,scope:{target:'panel',recipient:'A',generation:1}})
+  local.declare({...query,status:'reset'})
+  const view=local.snapshot()
+  const layout=watchLayout(()=>({columns:50,rows:24,recipient:'B'}))
+  assert.equal(detectFrameWindow(view,plan(view,'panel',layout),ready,'none').probe,'decline')
+  layout.close()
+})
+
+test('a writer can disappear between authorisation and commit',async()=>{
+  let commit,writable=true
+  const io=createDispatcher({inspect:()=>({...ready,writable}),now:()=>0,schedule:()=>()=>{},
+    write(q,begin){commit=begin;return ()=>{}},release(){}})
+  const request=io.owner.probe(query)
+  writable=false
+  assert.equal(commit(),false)
+  assert.equal((await request).reason,'writer-unavailable')
+  io.close()
+})

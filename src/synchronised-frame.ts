@@ -16,7 +16,7 @@ export type FrameWindow = ReturnType<typeof detectFrameWindow>
 
 // [LAW:effects-at-boundaries] The scheduler retains the receipt only on accepted open,
 // and releases it only on accepted close. A delayed redraw does not cancel cleanup.
-export function detectFrameWindow(view: SessionSnapshot, frame: FramePlan, readiness: Readiness & {readonly writable?: boolean},
+export function detectFrameWindow(view: SessionSnapshot, frame: FramePlan, readiness: Readiness,
   owner: FrameOwner = 'unknown') {
   const {path} = view.input
   const end = path === 'direct' ? 0 : typeof path === 'object' && 'hops' in path && path.end === 'display'
@@ -26,7 +26,13 @@ export function detectFrameWindow(view: SessionSnapshot, frame: FramePlan, readi
   const sink = selected ? frame.sink : undefined
   const owned = typeof owner === 'object'
   const matches = end !== undefined && (end === 0 || mode.reading?.responder === end)
-  const set = mode.status === 'set' || mode.status === 'permanent-set'
+  const hops = typeof path === 'object' && 'hops' in path ? path.hops.length : 0
+  // [LAW:domain-language] A reset at the display cannot release a pane's inherited frame.
+  let set = false
+  for (let at = 0; at <= hops; at++) {
+    const state = view.read({kind:'mode',mode:2026},at)?.reply
+    if (state?.kind === 'mode' && (state.status === 'set' || state.status === 'permanent-set')) set = true
+  }
   const current = selected && frame.current()
   const inherited = owner === 'inherited' || set || readiness.frameOpen
   const delivered = (effect: typeof mode.enable) =>
@@ -52,7 +58,7 @@ export function detectFrameWindow(view: SessionSnapshot, frame: FramePlan, readi
     ? cause : owned ? 'preserve' : 'unsynchronised'
   const blocked = probeRefusal(view.input) ?? obstacle(readiness)
   const transient = blocked === 'paste' || blocked === 'open-frame' || blocked === 'buffered-input'
-  const probe = !selected || readiness.writable === false || (blocked && !transient) ? 'decline'
+  const probe = !selected || (blocked && !transient) ? 'decline'
     : owned || inherited || !current || blocked ? 'defer' : 'eligible'
   const reasons = Object.freeze([reason('frame.' + cause), reason('probe.' + (blocked ?? probe))] as const)
   const acquisition: FrameReceipt | undefined = update === 'pair' && selected && sink && end !== undefined

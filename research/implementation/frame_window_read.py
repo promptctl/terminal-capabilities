@@ -6,8 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drawing_read import inspect, load, require, report, same_json
 from interaction_read import frames
 
-def read(record):
-    cases = inspect(record, 'E154', 'D8.3.md', 'frame_window', '0.46.0', 'Q22.1', 'M22.3', sources=["evidence/E60.json"])
+def read(record, name='E154b'):
+    cases = inspect(record, name, 'D8.3.md', 'frame_window', '0.46.0', 'Q22.1', 'M22.3', sources=["evidence/E60.json"])
     control = frames(load('E60'))
     require(len(cases['routes']) == 4 and cases['disposed'] is True, 'complete')
     require(cases['baseline'] == [0,0] and cases['marked'][1] == 0, 'blank')
@@ -29,9 +29,12 @@ def read(record):
                     and trial['closed_ink'] == 985, 'pixel control')
             row, = [r for r in cases['routes'] if r['path'] == path and r['interrupted'] is bool(index)]
             pair = ['open','close'] if index else ['open','draw','close']
-            checks[path+str(index)] = row['inherited'] == 'preserve' and row['actions'] == (
+            checks[path+str(index)] = \
+                row['update'] == ('pair' if path == 'direct' else 'unsynchronised') and \
+                row['inherited'] == 'preserve' and row['actions'] == (
                 pair if path == 'direct' else [])
     return checks
 
 if __name__ == '__main__':
-    report(read(load('E154')))
+    require(all(read(load('E154'), 'E154').values()), 'original')
+    report(read(load('E154b')))
