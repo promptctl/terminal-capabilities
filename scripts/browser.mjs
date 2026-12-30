@@ -25,7 +25,7 @@ async function load(guarded) {
         }
       }
     }
-    const {detectDelivery, connectTerminal, readCapability, capability, geometryCapability, capture, catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
+    const {chooseDelivery, detectDelivery, connectTerminal, readCapability, capability, geometryCapability, capture, catalogue, tmuxLink, check, snapshot, createFramer, matchReply, createCoordinator, inspectEndpoint,
       createSession, interpretKeyboard, planText, widthStrategy, planPalette, readGeometry, planScreen, planMode,
       planProgress, planAttention, planAppearance, planLifecycle, planPreview, planClipboard,
       keyEventStrategy, createDispatcher, createPicker, detectGestures, planFrame, detectFrameWindow, detectKeyboard, planMouse, planDiagnostic, selectWriter, selectInput,
@@ -38,6 +38,9 @@ async function load(guarded) {
     if (recipient.responder !== 'display' || recipient.plan(new Uint8Array([27, 91, 54, 110]), 'paired').action !== 'native') {
       throw Error('Missing direct widget route')
     }
+    const shared = chooseDelivery({operation: 'text', payload: new Uint8Array([65]), reply: 'none'},
+      {complete: true, members: [{destination: {writer: {output: surface.output}, layers: []}, channel: 'unknown'}]})
+    if (shared.action.kind !== 'common' || shared.action.encoding !== 'native') throw Error('Missing audience route')
     if (detectGeometry(surface.output).columns !== 80) throw Error('Expected the current widget grid')
     if (detectScreen(capture({output: surface.output})).alternate.usable) throw Error('Unknown state')
     const nested = planAttributes(snapshot({output: surface.output, build: {product: 'xterm.js', version: '6.0.0'}}), ['faint'], ['bold'])

@@ -1,0 +1,330 @@
+{
+  "utc": "2026-12-30T16:11:42.094947+00:00",
+  "question": "Q08.1",
+  "method": "M08.6b",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.51.0",
+  "sha256": "73f94ed7e9b5e7dee919e39a272acbe13a391819c4c6aa5ca2a28bd0a6b6ca52",
+  "node": "v26.15.1",
+  "controls": {
+    "evidence/E86b.json": "788f702525fb8ad86525fdb4f1648e390eebc72cc956c36ff7f13037a3e9d1f2",
+    "evidence/E158c.json": "adad63ee8ae297aacb1861400b5845d9bfe33fc3a24456f7a7e71e9a28f3cfa6",
+    "evidence/E79b.json": "66903f773b3d1da3b40c35c95397c0045058db2dd9e6e45ef702e5420de30222",
+    "evidence/E79c.json": "c435d6c4e7c13352dd2c16e902c48c62034b7be6dfbbb082b762a44e3e0ea07f",
+    "evidence/E14.json": "48d85466cd985bb5e05091c37a6e95aa98f5488cc8d3f6a6e07538f787f16737"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a"
+  },
+  "recorder": "92972eaa96f66a2e1790f73294b08f33c1f80d6366f4fa5344c95a909694aa18",
+  "caller": "153664cf2c151843cf6520e6d5ea0caba41f64762be888c34569dd7e1953b843",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 78477000,
+  "cases": {
+    "native": {
+      "action": {
+        "kind": "common",
+        "encoding": "native"
+      },
+      "reasons": [
+        "common.native"
+      ],
+      "members": [
+        {
+          "reason": "eligible",
+          "wrapper": "gate.off",
+          "included": true
+        },
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": true
+        }
+      ],
+      "publicReport": "{\"action\":{\"kind\":\"common\",\"encoding\":\"native\"},\"reasons\":[{\"rule\":\"common.native\",\"evidence\":[]}],\"members\":[{\"reason\":\"eligible\",\"wrapper\":\"gate.off\",\"included\":true},{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":true}]}",
+      "bytes": [
+        "1b5b313b31485b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e44"
+      ]
+    },
+    "homogeneous": {
+      "action": {
+        "kind": "common",
+        "encoding": "wrapped",
+        "wrappers": [
+          "tmux"
+        ]
+      },
+      "reasons": [
+        "common.wrapped"
+      ],
+      "members": [
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": true
+        },
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": true
+        }
+      ],
+      "publicReport": "{\"action\":{\"kind\":\"common\",\"encoding\":\"wrapped\",\"wrappers\":[\"tmux\"]},\"reasons\":[{\"rule\":\"common.wrapped\",\"evidence\":[]}],\"members\":[{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":true},{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":true}]}",
+      "bytes": [
+        "1b50746d75783b1b1b5b313b31485b1b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b1b5d383b3b075d454e441b5c"
+      ]
+    },
+    "mixed": {
+      "action": {
+        "kind": "common",
+        "encoding": "text"
+      },
+      "reasons": [
+        "unreachable"
+      ],
+      "members": [
+        {
+          "reason": "eligible",
+          "wrapper": "gate.off",
+          "included": true
+        },
+        {
+          "reason": "unreachable",
+          "wrapper": "gate.off",
+          "included": true
+        }
+      ],
+      "publicReport": "{\"action\":{\"kind\":\"common\",\"encoding\":\"text\"},\"reasons\":[{\"rule\":\"unreachable\",\"evidence\":[]}],\"members\":[{\"reason\":\"eligible\",\"wrapper\":\"gate.off\",\"included\":true},{\"reason\":\"unreachable\",\"wrapper\":\"gate.off\",\"included\":true}]}",
+      "bytes": [
+        "5b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f7374756479"
+      ]
+    },
+    "private": {
+      "action": {
+        "kind": "private",
+        "writes": [
+          {
+            "index": 100,
+            "encoding": "wrapped",
+            "wrappers": [
+              "tmux"
+            ]
+          },
+          {
+            "index": 101,
+            "encoding": "native"
+          }
+        ]
+      },
+      "reasons": [
+        "private.all"
+      ],
+      "members": [
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": true
+        },
+        {
+          "reason": "eligible",
+          "wrapper": "gate.off",
+          "included": true
+        }
+      ],
+      "publicReport": "{\"reasons\":[{\"rule\":\"private.all\",\"evidence\":[]}],\"members\":[{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":true},{\"reason\":\"eligible\",\"wrapper\":\"gate.off\",\"included\":true}]}",
+      "bytes": [
+        "1b50746d75783b1b1b5b313b31485b1b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b1b5d383b3b075d454e441b5c",
+        "1b5b313b31485b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e44"
+      ]
+    },
+    "separate": {
+      "action": {
+        "kind": "private",
+        "writes": [
+          {
+            "index": 100,
+            "encoding": "wrapped",
+            "wrappers": [
+              "tmux"
+            ]
+          },
+          {
+            "index": 101,
+            "encoding": "wrapped",
+            "wrappers": [
+              "screen"
+            ]
+          }
+        ]
+      },
+      "reasons": [
+        "private.all"
+      ],
+      "members": [
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": true
+        },
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": true
+        }
+      ],
+      "publicReport": "{\"reasons\":[{\"rule\":\"private.all\",\"evidence\":[]}],\"members\":[{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":true},{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":true}]}",
+      "bytes": [
+        "1b50746d75783b1b1b5b313b31485b1b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b1b5d383b3b075d454e441b5c",
+        "1b501b5b313b31485b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e441b5c"
+      ]
+    },
+    "missing": {
+      "action": {
+        "kind": "decline"
+      },
+      "reasons": [
+        "audience.unknown"
+      ],
+      "members": [
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": false
+        },
+        {
+          "reason": "eligible",
+          "wrapper": "gate.off",
+          "included": false
+        }
+      ],
+      "publicReport": "{\"action\":{\"kind\":\"decline\"},\"reasons\":[{\"rule\":\"audience.unknown\",\"evidence\":[]}],\"members\":[{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":false},{\"reason\":\"eligible\",\"wrapper\":\"gate.off\",\"included\":false}]}",
+      "bytes": []
+    },
+    "duplicate": {
+      "action": {
+        "kind": "common",
+        "encoding": "text"
+      },
+      "reasons": [
+        "no-common-encoding"
+      ],
+      "members": [
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": true
+        },
+        {
+          "reason": "eligible",
+          "wrapper": "gate.off",
+          "included": true
+        }
+      ],
+      "publicReport": "{\"action\":{\"kind\":\"common\",\"encoding\":\"text\"},\"reasons\":[{\"rule\":\"no-common-encoding\",\"evidence\":[]}],\"members\":[{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":true},{\"reason\":\"eligible\",\"wrapper\":\"gate.off\",\"included\":true}]}",
+      "bytes": [
+        "5b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f7374756479"
+      ]
+    },
+    "blocked": {
+      "action": {
+        "kind": "private",
+        "writes": [
+          {
+            "index": 100,
+            "encoding": "wrapped",
+            "wrappers": [
+              "tmux"
+            ]
+          }
+        ]
+      },
+      "reasons": [
+        "private.partial"
+      ],
+      "members": [
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": true
+        },
+        {
+          "reason": "formatter.strip",
+          "wrapper": "formatter.strip",
+          "included": false
+        }
+      ],
+      "publicReport": "{\"reasons\":[{\"rule\":\"private.partial\",\"evidence\":[]}],\"members\":[{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":true},{\"reason\":\"formatter.strip\",\"wrapper\":\"formatter.strip\",\"included\":false}]}",
+      "bytes": [
+        "1b50746d75783b1b1b5b313b31485b1b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b1b5d383b3b075d454e441b5c"
+      ]
+    },
+    "exact": {
+      "action": {
+        "kind": "common",
+        "encoding": "wrapped",
+        "wrappers": [
+          "tmux",
+          "screen"
+        ]
+      },
+      "reasons": [
+        "common.wrapped"
+      ],
+      "members": [
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": true
+        }
+      ],
+      "publicReport": "{\"action\":{\"kind\":\"common\",\"encoding\":\"wrapped\",\"wrappers\":[\"tmux\",\"screen\"]},\"reasons\":[{\"rule\":\"common.wrapped\",\"evidence\":[]}],\"members\":[{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":true}]}",
+      "bytes": [
+        "1b50746d75783b1b1b501b1b5b313b31485b1b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b1b5d383b3b075d454e441b1b5c1b5c"
+      ]
+    },
+    "short": {
+      "action": {
+        "kind": "common",
+        "encoding": "text"
+      },
+      "reasons": [
+        "unreachable"
+      ],
+      "members": [
+        {
+          "reason": "unreachable",
+          "wrapper": "size-limit",
+          "included": true
+        }
+      ],
+      "publicReport": "{\"action\":{\"kind\":\"common\",\"encoding\":\"text\"},\"reasons\":[{\"rule\":\"unreachable\",\"evidence\":[]}],\"members\":[{\"reason\":\"unreachable\",\"wrapper\":\"size-limit\",\"included\":true}]}",
+      "bytes": [
+        "5b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f7374756479"
+      ]
+    },
+    "query": {
+      "action": {
+        "kind": "decline"
+      },
+      "reasons": [
+        "return.ambiguous"
+      ],
+      "members": [
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": false
+        },
+        {
+          "reason": "eligible",
+          "wrapper": "open",
+          "included": false
+        }
+      ],
+      "publicReport": "{\"action\":{\"kind\":\"decline\"},\"reasons\":[{\"rule\":\"return.ambiguous\",\"evidence\":[]}],\"members\":[{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":false},{\"reason\":\"eligible\",\"wrapper\":\"open\",\"included\":false}]}",
+      "bytes": []
+    }
+  }
+}

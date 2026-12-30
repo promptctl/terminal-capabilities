@@ -121,6 +121,7 @@ INDEX = {
     "F119": (["Q17.1"], ["E156", "E156b", "E156c"], "Pointer events at the editor target"),
     "F120": (["Q30.1"], ["E157", "E157b"], "One connection across input, repaint and replacement"),
     "F121": (["Q05.3"], ["E158", "E158b", "E158c", "E159", "E159b", "E159c"], "Ordered layer delivery and native responder"),
+    "F122": (["Q08.1"], ["E160", "E160b", "E160c"], "Shared and private delivery choices"),
 }
 # [LAW:one-source-of-truth] A reused stimulus can change a finding without answering its question.
 CONTROLS = {"F08": "E04", "F23": "E17", "F24": "E18", "F25": "E16", "F81": "E78", "F82": "E78"}

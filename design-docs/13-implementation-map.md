@@ -45,7 +45,7 @@ Read each group top to bottom. The test column names an existing suite to extend
 | Ticket and source | Reuse and extend | Existing tests | Observation that matters |
 | --- | --- | --- | --- |
 | D9.1 [layers](../src/layers.ts) | [observations](../src/relays.ts), `tmux.ts`, `routes.ts` | [layers](../test/layers.test.mjs) | [E158c and E159](../research/implementation/D9.1.md) separate native replies from the outer query, wrapper size and linked cells. |
-| D9.2 [delivery](../src/delivery.stub.d.ts) | D9.1, `audience.ts` | [audience](../test/audience.test.mjs) | Check [mixed client delivery](../research/findings.md#f49) with one common encoding, private writers and ambiguous returns. |
+| D9.2 [delivery](../src/delivery.ts) | D9.1, `audience.ts` | [delivery](../test/delivery.test.mjs) | [D9.2 study](../research/implementation/D9.2.md) compares common and private representations, limits and ambiguous input. |
 | D9.3 [membership](../src/membership.stub.d.ts) | D8.6, D9.2 | [connection](../test/connection.test.mjs) | Replace a [live client](../research/implementation/C8.md) without resizing. Compare callbacks, late input and unaffected clients. |
 | D9.4 [remote PTY study](../research/implementation/D9.4.stub.md) | [Latency controls](../research/implementation/latency.md) | [timing](../research/implementation/test_latency.py) | Pair a real remote PTY and a local control. Keep simulated delay separate. |
 

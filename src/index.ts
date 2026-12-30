@@ -87,3 +87,4 @@ export {detectFrameWindow, type FrameWindow, type FrameOwner, type FrameReceipt}
 export {createPicker, type Picker, type PickerState, type PickerEvent, type PickerMode} from './picker.js'
 export {detectGestures, type Gesture, type PointerTrial, type PointerReport, type GestureDecision} from './gestures.js'
 export {connectTerminal, readCapability, capability, modeCapability, geometryCapability, systemAppearanceCapability, defaultsCapability, linkProviderCapability, type TerminalView, type CapabilityAnswer, type CapabilitySelector, type Connection, type ConnectTerminal, type ReadCapability} from './connection.js'
+export {chooseDelivery, type ChooseDelivery, type DeliveryChoice, type Recipient, type Audience} from './delivery.js'

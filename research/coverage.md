@@ -79,6 +79,7 @@ W2, W7 and W8. `selectInput`, `interpretKeyboard`, `keyEventStrategy`, `planMode
 
 | Operation and recipient | Recognised | Researched | Modelled | Detected | Integrated | Maintained |
 | --- | --- | --- | --- | --- | --- | --- |
+| Shared and private renderer output | native links, envelopes and text | [D9.2](implementation/D9.2.md), [F49](findings.md#f49) | observed membership and explicit writer slots | common, private or declined | installed 0.51.0 server against independent receiver records | [replay](implementation/delivery_read.py) |
 | Renderer through ordered relays | links, cursor replies, style changes | [D9.1](implementation/D9.1.md), [F32](foundations/transport/study.md) | per-hop readbacks, version, return path and budget | native, consumed, transformed, wrapped and unknown | installed 0.50.0 caller on tmux, Screen, Zellij and local SSH controls | [replay and challenges](implementation/test_layers.py) |
 | Piped stdin and controlling terminal | cooked line or raw key | [D1.2](implementation/D1.2.md) | reader, grant and starting mode | line, key or unavailable | picker | private input remained separate |
 | kitty and tmux | keyboard flags, modifiers and event phases | [F65](findings.md#f65), [D8.1](implementation/D8.1.md) | gesture, scope, bytes and callbacks | encoding, phase, modifier and collisions | 0.44.0 editor replay | protocol change and filtered release in replay |
