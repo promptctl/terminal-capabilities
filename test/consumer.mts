@@ -496,3 +496,11 @@ if (selectTransfer(previewGraphics.input, previewGraphics, [previewCandidate]).p
   throw Error('Unmeasured image should fall back to text')
 }
 transferSession.close()
+import {createViewer, type PreviewPlan, type PreviewRemoval} from 'terminal-capabilities'
+const typedViewerConnection = connectTerminal({scope:graphicsScope,output:{kind:'browser',columns:12,rows:8}})
+const typedViewer = createViewer(typedViewerConnection)
+const typedPreview: PreviewPlan = typedViewer.plan(graphicsFacts,[previewCandidate],{row:1,column:1,rows:2,columns:4})
+const typedRemoval: PreviewRemoval = typedViewer.remove()
+if (typedPreview.action.kind !== 'text' || typedViewer.commit(typedRemoval)) throw Error('Expected preview text')
+typedViewer.close()
+typedViewerConnection.close()

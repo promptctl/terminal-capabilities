@@ -633,3 +633,6 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F126
 
 The largest command before escaping can differ from the limiting command after relay wrapping. A host assembler can reconstruct a complete decoder command bigger than each of its relayed parts. In a separate guest, a reference remained readable to its sender while Kitty refused it at the receiver. File and POSIX shared memory transfers need independently observed receiver access. E164 verifies one exact tmux envelope, each local Kitty medium, and the separate SSH namespace. E74 verifies widget assembly and refusal. E164b scores the installed selector with this evidence and commits chosen fixture bytes to a capturing sink. [Receiver comparison](implementation/D10.2.md).
+## F127
+
+Kept previews require both a current recipient and an attributed grid. A Kitty tile scrolled with its text and was placed again at a revised anchor after resize. A separate receiver at the same dimensions did not receive its queued write or cleanup. On the widget, disabled inline decoding left an eligible text fallback without opening a transfer. An observation of the old tile permits neither a fresh write to the replacement nor a claim about widget cleanup. [Installed viewer comparison](implementation/D10.3.md).

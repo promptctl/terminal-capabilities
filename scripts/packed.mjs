@@ -57,6 +57,8 @@ try {
     ['--delivery', ['delivery.mjs', 'delivery.py']],
     ['--graphics', ['graphics.mjs', 'graphics.py']],
     ['--image-transfer', ['image_transfer_trial.mjs', 'image_transfer_trial.py']],
+    ['--viewer', ['viewer_native.mjs', 'viewer_trial.py', 'viewer_widget.mjs']],
+
 
     ['--layers', ['layers.mjs', 'layers.py']],
     ['--connection', ['connection.mjs', 'connection.py', 'd14/widget.mjs']],
