@@ -7,6 +7,23 @@ import {kittyFeatures, previews} from './operations.js'
 type Medium = 'image.kitty.file' | 'image.kitty.shared'
 type Kitty = Readonly<{requires?: readonly (typeof kittyFeatures[number])[]}>
 
+// [LAW:single-enforcer] Every preview and replay uses the same media and placeholder policy.
+export function imageEffect(input: Capture, operation: Operation, options: Parameters<typeof effect>[2] = {}) {
+  let block = options.block
+  if (!block && operation === 'image.kitty.placeholders') {
+    const text = textDecision(input)
+    const indexed = effect(input,'colour.indexed')
+    const altersId = input.formatter.colour && input.formatter.colour !== 'preserve'
+    if (!text.usable || text.delivery.outcome !== 'delivered' ||
+        altersId || indexed.blocked || indexed.delivery.outcome !== 'delivered') {
+      block = 'image.placeholder-id-path'
+    }
+  }
+  const grant = previews.some(transfer => transfer === operation) || operation === 'image.kitty.frames' ||
+    operation === 'image.kitty.placeholders'
+  return effect(input,operation,{...options,block,...(grant && {grant:'image.grant-required'})})
+}
+
 export type Preview = Readonly<(
   {operation: 'image.sixel'; scrolling?: boolean} |
   ({operation: 'image.kitty.inline'} & Kitty) |
@@ -86,8 +103,8 @@ export function planPreview(input: Capture, candidates: readonly Preview[]) {
     const block = option.refusal ?? refusal ?? (limit === 'unknown' ? 'image.limit-unknown' : largestFrame > limit ? 'image.frame-too-large' :
       (option.operation === 'image.kitty.file' || option.operation === 'image.kitty.shared') &&
       option.resolved !== true ? 'image.unresolved-medium' : undefined)
-    const transfer = effect(input, operation, {block, grant: 'image.grant-required'})
-    const required = Object.freeze(constraints(option).map((op, index) => effect(input, op,
+    const transfer = imageEffect(input, operation, {block})
+    const required = Object.freeze(constraints(option).map((op, index) => imageEffect(input, op,
       index === 0 && option.framing && transfer.usable ? {packet:transfer.delivery} : {})))
     const failed = [transfer, ...required].find(step => !step.usable)
     return Object.freeze({index, operation, transfer, required, failure: failed?.reasons[0].rule, ...(frames && {frames}), ...(recipe && {recipe})})

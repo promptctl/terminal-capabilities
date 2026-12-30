@@ -504,3 +504,6 @@ const typedRemoval: PreviewRemoval = typedViewer.remove()
 if (typedPreview.action.kind !== 'text' || typedViewer.commit(typedRemoval)) throw Error('Expected preview text')
 typedViewer.close()
 typedViewerConnection.close()
+import {detectAnimation, type Animation} from 'terminal-capabilities'
+const typedAnimation: Animation = detectAnimation(typedPreview,['image.kitty.animation'])
+if (typedAnimation.action !== 'skip' || typedAnimation.current()) throw Error('Closed preview must not animate')

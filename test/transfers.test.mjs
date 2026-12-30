@@ -46,10 +46,10 @@ test('E35 · file visibility at the SSH receiver and advanced placement are sepa
   assert.equal(result.action.index,1)
   assert.equal(result.choices[0].failure,'image.unresolved-medium')
   assert.equal(planPreview(input,[{...file,resolved:true}]).action.kind,'preview')
-  for (const op of ['image.kitty.delete','image.kitty.animation','image.kitty.composition','image.kitty.placeholders']) {
+  for (const op of ['image.kitty.delete','image.kitty.frames','image.kitty.animation','image.kitty.composition','image.kitty.placeholders']) {
     const request = [{...inline,requires:[op]}]
     assert.equal(planPreview(input,request).action.kind,'text')
-    assert.equal(planPreview(view([...ops,op]),request).action.kind,'preview')
+    assert.equal(planPreview(view([...ops,op,grant(op)]),request).action.kind,'preview')
   }
 })
 

@@ -125,6 +125,7 @@ INDEX = {
     "F123": (["Q30.1"], ["E161", "E161b"], "Same-size audience replacement through a borrowed dispatcher"),
     "F124": (["Q06.1"], ["E162", "E162b", "E162c"], "Repeatable remote PTY, paint and reply timing"),
     "F125": (["Q10.1"], ["E163", "E163b", "E163c", "E163d"], "Per-operation graphics evidence and usable preview"),
+    "F128": (["Q10.1"], ["E166", "E166d"], "Kitty frame progression, composition and anchor cells"),
     "F127": (["Q10.1"], ["E165d"], "Preview placement, replacement and cleanup"),
     "F126": (["Q10.1"], ["E164", "E164b", "E164c"], "Receiver reference access and framed image transfer"),
 }
