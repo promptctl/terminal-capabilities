@@ -102,9 +102,9 @@ W9–12. `planPreview`, `planProgress`, `planAttention`, `planLifecycle`, `planA
 
 | Operation and recipient | Recognised | Researched | Modelled | Detected | Integrated | Maintained |
 | --- | --- | --- | --- | --- | --- | --- |
-| Sixel receiver | display and scroll | [E72](implementation/C5.md) | actual decoder and placement | — | text fallback smoke test | — |
-| kitty graphics | placement, scroll, deletion | [E73d](implementation/kitty-scroll.md) | protocol and acknowledgements | — | — | — |
-| iTerm2 protocol through a relay | multipart images | [E74](implementation/C5.md) | largest frame, limit and reassembly | fit against supplied limit | — | — |
+| Sixel receiver | display and scroll | [E72](implementation/C5.md) | decoder setting, route and placement | [D10.1](implementation/D10.1.md) checks a pinned widget | 0.53.0 installed graphics caller | independent reader |
+| kitty graphics | placement, scroll, deletion | [E73d](implementation/kitty-scroll.md) | acknowledgement separate from paint | observed placement, scroll and deletion | 0.53.0 scoped capabilities | quiet positives retained |
+| iTerm2 protocol through a relay | multipart images | [E74](implementation/C5.md) | largest frame, limit and reassembly | supplied assembly and measured cell or pixel sizing | 0.53.0 installed graphics caller | [E163 replay](implementation/graphics_read.py) |
 | xterm.js add-on and competing OSC 9 handler | progress, clear and alert collision | [E67](implementation/C6.md) | actual handler and foreground | — | in-band fallback smoke test | — |
 | Isolated in-page handlers | bell, notification, action, dismissal | [E68](implementation/C6.md) | callback route, permission and close support | — | attention smoke test | — |
 | Widget and tmux | title, title stack, tab colour, badge and status | [E69 and E69b](implementation/C6.md) | independent surface ownership and saved values | — | [D6.4](implementation/D6.4.md) title replay only | newer title preserved in simulated handoff |

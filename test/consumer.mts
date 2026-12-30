@@ -481,3 +481,10 @@ if (watched.choose({operation: 'text', payload: new Uint8Array([65]), reply: 'no
   throw Error('Empty live audience')
 }
 watched.close()
+
+import {detectGraphics, type GraphicsObservation} from 'terminal-capabilities'
+const graphicsScope = {target:'tile',recipient:'panel',generation:1}
+const graphicsFacts: GraphicsObservation = {scope:graphicsScope, trials:[]}
+const graphicsSession = createSession({scope:graphicsScope, output:{kind:'browser'}})
+if (detectGraphics(graphicsSession.snapshot(),graphicsFacts).check('image.kitty.place').usable) throw Error('Unexpected image support')
+graphicsSession.close()

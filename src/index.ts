@@ -89,3 +89,4 @@ export {detectGestures, type Gesture, type PointerTrial, type PointerReport, typ
 export {connectTerminal, readCapability, capability, modeCapability, geometryCapability, systemAppearanceCapability, defaultsCapability, linkProviderCapability, type TerminalView, type CapabilityAnswer, type CapabilitySelector, type Connection, type ConnectTerminal, type ReadCapability} from './connection.js'
 export {chooseDelivery, type ChooseDelivery, type DeliveryChoice, type Recipient, type Audience} from './delivery.js'
 export {watchAudience, type WatchAudience, type AudienceWatch, type Membership, type Member} from './membership.js'
+export {detectGraphics, type Graphics, type GraphicsObservation, type ImageOperation, type ImageTrial, type DetectGraphics} from './graphics.js'

@@ -71,7 +71,7 @@ export function asksForReply(operation: ReturnType<typeof operations>[number]) {
 export function operations() {
   return ['hyperlink', 'clipboard.write', 'colour', 'motion', 'glyph', 'input.raw', 'input.line',
     'text', 'cursor.query', 'prompt.mark', 'image', ...attributes(), ...previews, ...selections, ...kittyFeatures,
-    'image.kitty.place', 'image.iterm.cells', 'image.iterm.pixels', 'image.sixel.scroll',
+    'image.kitty.place', 'image.kitty.scroll', 'image.iterm.cells', 'image.iterm.pixels', 'image.sixel.scroll',
     ...palette, ...screen, ...mouse,
     'screen.main', 'cursor.restore', 'cursor.show', 'margins.reset', 'wrap.enable',
     'frame.open', 'frame.close', 'frame.paint', 'paste.enable', 'paste.disable', 'paste.event',

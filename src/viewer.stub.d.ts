@@ -3,7 +3,7 @@
 // current D8.6 view after scroll, resize or a change of display at identical dimensions.
 import type {Connection} from './connection.js'
 import type {ImageCandidate, SelectTransfer} from './image-transfer.stub.js'
-import type {GraphicsObservation} from './graphics.stub.js'
+import type {GraphicsObservation} from './graphics.js'
 import type {Scope, Reasons} from './evidence.js'
 
 export type Tile = Readonly<{row: number; column: number; columns: number; rows: number}>

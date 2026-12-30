@@ -2,7 +2,7 @@
 // F40/F78 · C5.md E74. Check every frame after D9.1 escaping and framing, including
 // multipart headers and final assembly. Feed per-candidate constraints into planPreview.
 import type {FrameSize} from './audience.js'
-import type {Graphics} from './graphics.stub.js'
+import type {Graphics} from './graphics.js'
 import type {Preview, planPreview} from './preview.js'
 import type {Capture, Reasons} from './evidence.js'
 
