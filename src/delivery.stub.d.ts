@@ -2,20 +2,12 @@
 // F49/F70 · C8.md. Derive Client inputs from detectDelivery. planAudience owns
 // common eligibility. A set of private successes does not establish a broadcast.
 import type {Transmission} from './audience.js'
-import type {Destination} from './layers.stub.js'
+import type {Destination} from './layers.js'
 import type {Reasons} from './evidence.js'
-import type {Forwarder} from './routes.js'
 
-// [LAW:single-enforcer] Extract measureEnvelope inside audience.ts from its forwarding
-// loop. Keep FrameSize with that helper. D10.2 and D13.2 supply framing counts only.
-// Apply wrappers inside out, checking each hop. Keep gate policy in audience.ts.
-export type FrameSize = Readonly<{bytes: number; escapes: number; containsST: boolean}>
-export type MeasureEnvelope = (frame: FrameSize, hops: readonly (Forwarder | 'unknown')[]) => Readonly<{
-  steps: readonly Readonly<{at: number; bytes: number; limit: number}>[]
-  outcome: 'fits' | 'too-large' | 'nested-terminator' | 'unknown'
-  reasons: Reasons<string>
-}>
-
+// [LAW:single-enforcer] D9.1 supplies detectDelivery(destination, request.operation).
+// Use delivery.client(channel) as the input to planAudience. It retains native and
+// wrapped candidates. Reuse measureFrame and measureEnvelope from audience.ts for counts.
 export type Recipient = Readonly<{
   destination: Destination
   channel: 'paired' | 'unpaired' | 'unknown'

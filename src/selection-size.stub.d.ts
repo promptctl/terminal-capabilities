@@ -1,6 +1,6 @@
 // STUB D13.2 · promptctl-selections-s2j.9c0 · measureClipboard
 // Q11.1 · C7.md E75. Apply protocol and selection framing to the source byte count,
-// then pass FrameSize to D9.2 for the ordered wrapper and escaping costs.
+// then pass FrameSize to measureEnvelope in audience.ts for the ordered wrapper and escaping costs.
 // [LAW:effects-at-boundaries] No selection value, encoded frame or OS path crosses this API.
 import type {ClipboardAccess} from './selection-access.stub.js'
 import type {SessionSnapshot} from './session.js'

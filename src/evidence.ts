@@ -100,7 +100,7 @@ export function copyObservation(item: Observation, vocabulary = operations()): O
   throw new TypeError('Invalid observation value or phase')
 }
 
-function copyBuild(build: Build) {
+export function copyBuild(build: Build) {
   const {product, version, binary, variant = 'upstream'} = build
   if (!products.includes(product) ||
     !['upstream', 'fork', 'backport', 'unknown'].includes(variant) ||

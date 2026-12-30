@@ -53,6 +53,7 @@ try {
   assert.equal(diagnostic.stderr, '! 中Ω https://a\r\n')
   // [LAW:verifiable-goals] Multiple comparisons can share one installed archive and hash.
   const instruments = new Map([
+    ['--layers', ['layers.mjs', 'layers.py']],
     ['--connection', ['connection.mjs', 'connection.py', 'd14/widget.mjs']],
     ['--gestures', ['gestures.mjs', 'gestures.py', 'd14/widget.mjs']],
     ['--picker', ['picker.mjs', 'picker.py']],

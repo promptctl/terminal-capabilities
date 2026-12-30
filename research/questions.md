@@ -136,3 +136,7 @@ The [renderer handoff](implementation/D14.3.md) adds a discriminator to Q30.1 an
 ### Q01.4
 
 **Can a short CLI read the defaults before its first write and then hand stdin to a normal prompt?** A session can already interpret replies. At startup the application has no dispatcher. Compare the same installed call with and without a responder, with a conflicting palette hint, with keys beside the last reply and with a different owner. Observe the bytes a second reader actually gets and whether the process exits.
+
+### Q05.3
+
+**Which layer handles this particular operation on this attachment?** A renderer needs to decide whether to use a native repaint, wrap the encoded payload, print a destination or decline a query. A link can survive where the same pane answers a cursor request locally. Compare both layer orders, feature readbacks, gate, visibility, budget and terminator while keeping the label and request fixed. Check the outgoing bytes, exact linked cells, response at each observed boundary and bytes reaching the writer. Challenge a stale environment, absent version and unknown relay. Build on [Q05.1](findings.md#f05), [Q08.1](findings.md#f08) and [Q16.1](foundations/transport/study.md#f32).
