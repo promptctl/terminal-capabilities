@@ -1,9 +1,9 @@
-import {capture, type Capture, type Target} from './evidence.js'
+import {capture, copyBuild, type Capture, type Target} from './evidence.js'
 import {catalogue} from './catalogue.js'
 import {keyboardDecisions} from './access.js'
 import {selectInput} from './input.js'
 import {textDecision} from './decision.js'
-import {linkDecision, type DisplayIdentity} from './links.js'
+import {linkDecision, linkIdentity, type DisplayIdentity} from './links.js'
 import {attributeDecision, type NamedLookup} from './underline.js'
 import {colourDecision, independent} from './presentation.js'
 import {amend, applicable, retain, details, type Correction, type Replacement} from './diagnostics.js'
@@ -12,6 +12,9 @@ import {attributes, type Attribute} from './operations.js'
 type Catalogue = ReturnType<typeof catalogue>
 function decisions(input: Capture, rules: Catalogue, display?: DisplayIdentity, named?: NamedLookup) {
   const text = textDecision(input)
+  // [LAW:one-source-of-truth] The display reporting its parser also receives the styled spans.
+  const reported = display && !input.build ? linkIdentity(input, display)?.build : undefined
+  const recipient = reported ? {...input, build: copyBuild(reported)} : input
   const result = {
     text, hyperlink: linkDecision(input, rules, text, display),
     colour: colourDecision(input, text, rules),
@@ -22,7 +25,7 @@ function decisions(input: Capture, rules: Catalogue, display?: DisplayIdentity, 
   for (const operation of attributes()) {
     let cached: ReturnType<typeof attributeDecision> | undefined
     Object.defineProperty(result, operation, {enumerable: true, get() {
-      return cached ??= attributeDecision(input, operation, text, rules, named)
+      return cached ??= attributeDecision(recipient, operation, text, rules, named)
     }})
   }
   return result as typeof result & {[K in Attribute]: ReturnType<typeof attributeDecision<K>>}

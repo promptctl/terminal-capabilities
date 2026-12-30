@@ -5,20 +5,23 @@ from layers_read import read, load, wire
 
 class Layers(unittest.TestCase):
     def test_installed(self):
-        self.assertTrue(all(read(load('E159')).values()))
+        self.assertTrue(all(read(load('E159b')).values()))
 
     def test_wrong_advice(self):
         for check, path, value in [
+            ('ssh-pipe.actions', ['transport','ssh-pipe','query','action'], 'decline'),
+            ('zellij.actions', ['transport','zellij','link','action'], 'text'),
             ('ssh-pipe.query', ['transport','ssh-pipe','query','responder'], 0),
             ('zellij.link', ['transport','zellij','link','outcome'], 'blocked'),
             ('features.1', ['features',1,'action'], 'native'),
             ('gap', ['origin',1,'responder'], 1),
             ('limits', ['boundaries',1,'action'], 'wrapped'),
             ('identity', ['contrast',1,'endpoint'], 'unsupported'),
+            ('10.reason', ['wire',10,'opaque'], 'gate.off'),
             ('13.size', ['wire',13,'sizes'], [1,2]),
             ('15.origin', ['wire',15,'responder'], 0)]:
             with self.subTest(check=check):
-                record = load('E159')
+                record = load('E159b')
                 item = record['cases']
                 for key in path[:-1]:
                     item = item[key]
@@ -33,7 +36,7 @@ class Layers(unittest.TestCase):
         cases[4]['sample']['outer']['hex'] = b'[there]END'.hex()
         cases[12]['sample']['early']['hex'] = ''
         cases[15]['sample']['later']['hex'] = ''
-        checks = wire(trial, load('E159')['cases']['wire'])
+        checks = wire(trial, load('E159b')['cases']['wire'])
         self.assertEqual({key for key, ok in checks.items() if not ok},
                          {'13.target','9.target','4.target','12.local','15.origin'})
 
@@ -43,8 +46,8 @@ class Layers(unittest.TestCase):
             trial = load('E158c')
             trial['cases'][case][key] = value
             with self.assertRaisesRegex(ValueError, error):
-                wire(trial, load('E159')['cases']['wire'])
+                wire(trial, load('E159b')['cases']['wire'])
         trial = load('E158c')
         trial['cases'][5]['sample']['barrier']['hex'] = ''
         with self.assertRaisesRegex(ValueError, 'barrier'):
-            wire(trial, load('E159')['cases']['wire'])
+            wire(trial, load('E159b')['cases']['wire'])

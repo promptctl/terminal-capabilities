@@ -80,6 +80,13 @@ def wire(trial, decisions):
         delivered = answer['opaque'] == 'open'
         if name != 'native':
             checks[f'{i}.size'] = same_json(sizes, answer['sizes'])
+            if trial['cases'][i]['before'] and trial['cases'][i]['before']['gate'] == 'off':
+                obstacle = 'gate.off'
+            elif path == ['screen', 'tmux'] or 'screen' in path and name == 'st':
+                obstacle = 'nested-terminator'
+            else:
+                obstacle = 'open'
+            checks[f'{i}.reason'] = answer['opaque'] == obstacle
         if name == 'forward':
             reached = raw.count(QUERY) == 1
             checks[f'{i}.origin'] = (not early and seen['replies'] == ([OUTER] if reached else []) and
@@ -104,7 +111,7 @@ def wire(trial, decisions):
 
 
 def read(record):
-    trial, grid, versions, audience, *_ = inputs(record, 'Q05.3','M05.4','layers', FILES,
+    trial, grid, versions, audience, *_ = inputs(record, 'Q05.3','M05.4b','layers', FILES,
                                                '0.50.0','D9.1.md', dispatcher=False)
     cases = record['cases']
     checks = wire(trial, cases['wire'])
@@ -113,6 +120,9 @@ def read(record):
     for path, frames in observations.items():
         link, query = (cases['transport'][path][k] for k in ('link', 'query'))
         nested = path in ('tmux-screen','screen-tmux')
+        if path in ('direct', 'ssh-pipe', 'ssh-pty', 'zellij'):
+            checks[path+'.actions'] = (link['action'] == 'native' and
+                query['action'] == ('decline' if path == 'zellij' else 'native'))
         checks[path+'.link'] = all((link['outcome'] == 'delivered') == (f['link'] == 'scoped') and
             f['link'] != 'other' and not f['neighbours'] and f['label'] == ([URI] if f['link'] == 'scoped' else [])
             for f in frames)
@@ -138,4 +148,4 @@ def read(record):
 
 
 if __name__ == '__main__':
-    report(read(load('E159')))
+    report(read(load('E159b')))

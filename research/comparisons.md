@@ -820,3 +820,7 @@ Feed only pre-write facts to an installed 0.50.0 caller. Compare its answers to 
 ## Q05.3 · M05.3b
 
 E158 stopped before the ST arm in Screen → tmux. No CONTROL2 appeared after the BEL sample. A wrapped frame can affect the next parser state. Run each of the twenty M05.3 arms on its own new outer parser, PTY and private server pair, with one plain marker. Keep the same observations, predictions and acceptance checks. E158b inadvertently launched the previous collector before the change was applied. Score only the isolated E158c attempts in M05.4.
+
+## Q05.3 · M05.4b
+
+Keep the installed caller and M05.4 controls fixed for E159b. Compare its revised 0.50.0 archive after review against the same receiver outcomes. Also require the exact native actions on direct and SSH and a native link but no outer query for Zellij. Keep E27b solely as a native topology contrast. Use controlled public tests for file or unpaired output, withdrawn evidence in a client list, saved wrapped versus native responses, inconsistent versions and reversible screen acquisition. A denied or unmeasured operation must not acquire an actionable plan just by adding a layer.

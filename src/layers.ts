@@ -1,4 +1,5 @@
 import {assess, capture, copyBuild, reason, type Capture, type Target, type Operation, type Reasons, type Support} from './evidence.js'
+import {display} from './decision.js'
 import {catalogue} from './catalogue.js'
 import {linkIdentity} from './links.js'
 import {fromCapture, type Snapshot} from './snapshot.js'
@@ -64,7 +65,6 @@ function receiving(operation: Operation, evidence: Evidence, rules: Rules): Supp
     if (replies.some(r => r.kind === 'cursor') ||
         build?.product === 'xterm.js' && build.version === '6.0.0' && build.variant === 'upstream') return 'supported'
   }
-  if (operation === 'palette.query' && replies.some(r => r.kind === 'palette')) return 'supported'
   if (!build) return 'unknown'
   if (operation === 'hyperlink') return rules.lookup(build, 'osc8.parser').inferred
   return routedStyle(operation) ? rules.lookup(build, operation).inferred : 'unknown'
@@ -78,11 +78,11 @@ export function detectDelivery(destination: Destination, operation: Operation, r
   const facts = assess(input, operation)
   const endpoint = facts.support === 'unknown' ? receiving(operation, evidence, rules) : facts.support
   const trace = tracePath(input, operation, rules)
-  const responder = trace.outcome === 'answered' && typeof trace.at === 'number' ? trace.at :
+  const responder = !display(input) ? 'unknown' : trace.outcome === 'answered' && typeof trace.at === 'number' ? trace.at :
     trace.outcome === 'delivered' && asksForReply(operation) && endpoint === 'supported' ? 'display' : 'unknown'
   const reasons: Reasons<string> = Object.freeze([reason('path.' + trace.outcome), reason('endpoint.' + endpoint),
     reason('identity.' + evidence.display.source), ...facts.reasons] as const)
-  const client = (channel: Client['channel']) => Object.freeze({input, endpoint, channel})
+  const client = (channel: Client['channel']) => Object.freeze({input, endpoint, channel, detection: Object.freeze({operation, rules})})
   function plan(payload: Uint8Array, channel: Client['channel'] = 'unknown') {
     return planAudience({operation, payload, reply: asksForReply(operation) ? 'required' : 'none'}, [client(channel)], true, rules)
   }

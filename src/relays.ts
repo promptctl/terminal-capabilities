@@ -1,6 +1,6 @@
 import {profileBinary} from './facts.js'
 import {copyClient, type TmuxClient} from './tmux.js'
-import {copyRGB, type Reply} from './replies.js'
+import {copyReply, type Reply} from './replies.js'
 import {parseVersion} from './versions.js'
 
 export type LayerObservation = Readonly<{
@@ -21,9 +21,7 @@ export function reports(replies: readonly Reply[] = []) {
   const result: Reply[] = []
   for (const reply of replies) {
     const {kind} = reply
-    if (kind === 'version') result.push(Object.freeze({kind, identity: reply.identity}))
-    if (kind === 'cursor') result.push(Object.freeze({kind, row: reply.row, column: reply.column}))
-    if (kind === 'palette') result.push(Object.freeze({kind, index: reply.index, rgb: copyRGB(reply.rgb)}))
+    if (kind === 'version' || kind === 'cursor') result.push(copyReply(reply))
   }
   return Object.freeze(result)
 }
@@ -40,16 +38,9 @@ export function copyLayer(layer: LayerObservation): LayerObservation {
   const common = {...(typeof version === 'string' && {version}), ...(limit !== undefined && {limit}),
     ...(replies && {replies: reports(replies)})}
   switch (kind) {
-    case 'unknown': return Object.freeze({kind})
+    case 'unknown': return Object.freeze({kind, ...common})
     case 'tmux': {
-      const client = copyClient(layer.client)
-      // F05. An incompatible current report prevents reusing an older client match.
-      const report = latestIdentity(common.replies)
-      const versions = [client.version, common.version, report].filter(v => v !== undefined)
-        .map(v => parseVersion('tmux', v.replace(/^tmux /, '')).exact)
-      const exact = versions.every(v => v === versions[0]) ? versions[0] : undefined
-      const effective = versions.length ? Object.freeze({...client, version: exact ?? 'unknown'}) : client
-      return Object.freeze({kind, ...common, client: effective})
+      return Object.freeze({kind, ...common, client: copyClient(layer.client)})
     }
     case 'screen': {
       const {binary, term, passthrough} = layer
@@ -69,6 +60,15 @@ export function copyLayer(layer: LayerObservation): LayerObservation {
   }
 }
 
+// [LAW:one-source-of-truth] Resolve conflicting versions without rewriting either observation.
+export function effectiveClient(layer: Extract<LayerObservation, {kind: 'tmux'}>): TmuxClient {
+  const {client, version, replies} = layer
+  const tokens = [client.version, version, latestIdentity(replies)].filter(v => v !== undefined)
+    .map(v => parseVersion('tmux', v.replace(/^tmux /, '')).exact)
+  const exact = tokens.every(v => v === tokens[0]) ? tokens[0] : undefined
+  return {...client, version: exact ?? 'unknown'}
+}
+
 // [LAW:verifiable-goals] E27 and E158c bound these matches to observed builds and effective settings.
 export function measured(layer: LayerObservation) {
   switch (layer.kind) {
@@ -79,7 +79,7 @@ export function measured(layer: LayerObservation) {
     case 'screen': return layer.version === '4.00.03' &&
       layer.binary === '62f72353da838904561822411b16470aaceb48e8b097bc98d07b534705e4e5a5'
     case 'tmux': {
-      const {version, binary, term, visible} = layer.client
+      const {version, binary, term, visible} = effectiveClient(layer)
       return version === '3.8a' && binary === profileBinary && visible === true &&
         (term === 'xterm-256color' || term === 'screen.xterm-256color')
     }

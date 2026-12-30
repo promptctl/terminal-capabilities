@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {capture, catalogue, detectDelivery, measureEnvelope, measureFrame, parseReply, planAudience, tracePath} from 'terminal-capabilities'
+import {capture, catalogue, createSession, planScreen, detectDelivery, measureEnvelope, measureFrame, parseReply, planAudience, tracePath} from 'terminal-capabilities'
 import {record} from './records.mjs'
 
 const trial = record('evidence/E158c.json')
@@ -104,4 +104,102 @@ test('support conflicts, sink and operation policy survive measured delivery', (
   assert.equal(infer([mux], 'hyperlink', {writer: {...writer, role: 'machine'}}).plan(bel).action, 'decline')
   assert.equal(infer([screen], 'hyperlink', {writer: {...writer, formatter: {hyperlink: 'strip'}}}).plan(bel).action, 'text')
   assert.equal(infer([screen], 'hyperlink', {writer: {...writer, activation: 'unsafe'}}).plan(bel).action, 'text')
+})
+
+test('a client keeps its own operation and withdrawals across composition', () => {
+  const rules = catalogue(undefined, ['F33'])
+  const limited = {...mux, client: {...client, features: '', request: 'default'}}
+  const request = {operation: 'hyperlink', payload: bel, reply: 'none'}
+  for (const layers of [[limited], [limited, limited]]) {
+    const control = detectDelivery({writer, layers, display}, 'hyperlink', rules)
+    assert.equal(control.plan(bel).action, 'text')
+    assert.equal(planAudience(request, [control.client('unknown')], true).action, 'text')
+    assert.equal(planAudience({...request, operation: 'text'}, [control.client('unknown')], true).reason, 'operation.mismatch')
+  }
+  assert.equal(infer([limited]).plan(bel).action, 'wrapped')
+  assert.equal(infer([limited, limited]).plan(bel).action, 'text')
+})
+
+test('one immutable readback supplies both the budget and the verdict', () => {
+  let reads = 0
+  const frame = measureFrame(Uint8Array.of(65))
+  const result = measureEnvelope(frame, [{kind: 'screen', enabled: true, get limit() { return ++reads === 1 ? 4 : 5 }}])
+  assert.equal(reads, 1)
+  assert.equal(result.steps[0].limit, 4)
+  assert.equal(result.reason, 'size-limit')
+  assert.throws(() => measureEnvelope(frame, [{kind: 'tmux', visible: true, limit: 100}]), /forwarding/)
+})
+
+test('pairing cannot promote a file, a detached pipe or a machine writer', () => {
+  for (const output of [{kind: 'file'}, {kind: 'pipe'}, {isTTY: false}]) {
+    const decision = infer([], 'cursor.query', {writer: {output}})
+    assert.equal(decision.responder, 'unknown')
+    assert.equal(decision.plan(cpr, 'paired').reason, 'sink.noninteractive')
+  }
+  assert.equal(infer([], 'cursor.query', {writer: {...writer, role: 'machine'}}).plan(cpr, 'paired').reason, 'sink.machine')
+  const remote = {kind: 'ssh', remotePty: false, implementation: 'AsyncSSH', version: '2.24.2', remotePlatform: 'linux'}
+  const output = {endpoint: {direction: 'output', handle: 'channel', platform: 'posix', transport: 'pipe', isTTY: false,
+    destination: {kind: 'widget', handle: 'private-widget'}}}
+  const link = infer([remote], 'cursor.query', {writer: {output}, localPlatform: 'darwin'})
+  assert.equal(link.evidence.localPlatform, 'darwin')
+  assert.equal(link.evidence.hops[0].remotePlatform, 'linux')
+  assert.equal(link.evidence.hops[0].remotePty, false)
+  assert.equal(link.plan(cpr, 'paired').action, 'native')
+  assert.equal(infer([{...remote, remotePty: undefined}], 'cursor.query').responder, 'unknown')
+})
+
+test('generic transport cannot grant permission or override a screen owner', () => {
+  const scope = {target: 'console', generation: 3, recipient: 'seat'}
+  const claim = (operation, kind = 'support', value = true) => ({operation, scope, kind, value, when: 'before', source: 'host'})
+  const observations = [claim('screen.main'), claim('screen.alternate'), claim('screen.alternate', 'state', 'disabled'),
+    claim('clipboard.52.clipboard.read')]
+  const input = {...writer, scope, observations, env: {NO_COLOR: '1'}}
+  for (const operation of ['clipboard.52.clipboard.read', 'underline.colour', 'screen.alternate']) {
+    const result = infer([], operation, {writer: input})
+    assert.equal(result.plan(bel, 'paired').reason, 'operation.policy-required')
+  }
+  const selected = capture(input)
+  assert.equal(planScreen(selected, 'screen.alternate').action.kind, 'pair')
+  const entry = {operation: 'screen.alternate', payload: Buffer.from('\x1b[?1049h'), reply: 'none'}
+  assert.equal(planAudience(entry, [{input: selected, channel: 'paired', endpoint: 'supported'}], true).action, 'native')
+})
+
+test('native and independently attributed wrapped cursor replies keep separate origins', () => {
+  const native = {kind: 'cursor', row: 3, column: 7}
+  const outer = {kind: 'cursor', row: 7, column: 13}
+  const position = {responder: 1, via: 'wrapped'}
+  const active = createSession({...writer, path: infer([mux], 'cursor.query').path})
+  active.inject(native, {responder: 0})
+  assert.throws(() => active.inject(outer, {responder: 1}), /Contradictory/)
+  active.inject(outer, position)
+  assert.deepEqual(active.snapshot().read({kind: 'cursor'}, 0).reply, native)
+  assert.deepEqual(active.snapshot().read({kind: 'cursor'}, 1).reply, outer)
+  active.close()
+  const closed = createSession({...writer, path: infer([{...mux, client: {...client, allowPassthrough: 'off'}}]).path})
+  assert.throws(() => closed.inject(outer, position), /Invalid wrapped/)
+  closed.close()
+  const named = {...unknown, replies: [native]}
+  assert.equal(infer([named], 'cursor.query').responder, 0)
+  assert.equal(infer([unknown, named], 'cursor.query').responder, 'unknown')
+  assert.doesNotMatch(JSON.stringify(infer([named]).view.explain('hyperlink')), /column/)
+  assert.throws(() => infer([], 'cursor.query', {display: {replies: [{...native, row: 0}]}}), /Invalid terminal/)
+  const index = {kind: 'palette', index: 0, rgb: ['aa','aa','aa']}
+  assert.equal(infer([{...screen, replies: [index]}], 'palette.query').responder, 'unknown')
+})
+
+test('conflicting readbacks remain visible and the reported display also supplies the attribute build', () => {
+  const facts = {...mux, client: {...client, version: '3.4'}, replies: [{kind: 'version', identity: 'tmux 3.8a'}]}
+  const conflict = infer([facts])
+  assert.equal(conflict.evidence.hops[0].client.version, '3.4')
+  assert.equal(conflict.evidence.hops[0].replies[0].identity, 'tmux 3.8a')
+  assert.equal(conflict.plan(bel).action, 'text')
+  const rules = catalogue({findings: [{finding: 'f', question: 'q', method: 'm', evidence: 'e'}],
+    rules: [{id: 'negative', finding: 'f', feature: 'italic', product: 'vte', version: '0.76.0', supported: false}]})
+  const terminal = {...writer, env: {TERM: 'xterm'}, terminfo: {term: 'xterm', status: 'found', origin: 'local',
+    values: {sitm: '\x1b[3m'}}}
+  const recipient = detectDelivery({writer: terminal, layers: [], display: {
+    replies: [{kind: 'version', identity: 'VTE(7600)'}]}}, 'italic', rules)
+  assert.equal(recipient.endpoint, 'unsupported')
+  assert.equal(recipient.view.check('italic').support, 'unsupported')
+  assert.equal(recipient.view.explain('hyperlink').parser.source, 'probe')
 })

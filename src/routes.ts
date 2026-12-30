@@ -1,7 +1,7 @@
 import {canSimplify, routedStyle, asksForReply, colourEncoding} from './operations.js'
 import type {catalogue} from './catalogue.js'
 import {measuredLine, tmuxLink} from './tmux.js'
-import {copyLayer, measured, type LayerObservation} from './relays.js'
+import {copyLayer, effectiveClient, measured, type LayerObservation} from './relays.js'
 import type {WriterFacts, Operation} from './evidence.js'
 
 const handling = ['native', 'blocked', 'unknown', 'consumed', 'answered', 'wrapped'] as const
@@ -12,7 +12,7 @@ export type Forwarder = Readonly<{limit: number} & (
   | {kind: 'screen'; enabled: boolean | 'unknown'}
 )>
 
-function copyForwarder(value: Forwarder): Forwarder {
+export function copyForwarder(value: Forwarder): Forwarder {
   const {kind, limit} = value
   if (!Number.isSafeInteger(limit) || limit < 0) throw new TypeError('Invalid envelope limit')
   if (kind === 'tmux') {
@@ -112,7 +112,7 @@ export function publicPath(path: WriterFacts['path']) {
   if (typeof path !== 'object' || !('hops' in path)) return path
   return Object.freeze({end: path.end, hops: Object.freeze(path.hops.map(hop =>
     'client' in hop ? Object.freeze({kind: 'tmux', client: Object.freeze({})} as const)
-      : hop.kind === 'ssh' || hop.kind === 'zellij' || hop.kind === 'screen' && !('profile' in hop)
+      : hop.kind === 'unknown' || hop.kind === 'ssh' || hop.kind === 'zellij' || hop.kind === 'screen' && !('profile' in hop)
         ? Object.freeze({kind: hop.kind}) : hop))})
 }
 
@@ -144,11 +144,12 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
   }
   if (!('profile' in hop)) {
     const source = hop.kind
-    const query = operation === 'cursor.query' ? 'cursor' : operation === 'palette.query' ? 'palette' : undefined
-    if (query && hop.replies?.some(reply => reply.kind === query)) return {at, kind: 'answered', source: 'reply'}
+    if (operation === 'cursor.query' && hop.replies?.some(r => r.kind === 'cursor')) {
+      return {at, kind: 'answered', source: 'reply'}
+    }
     const known = measured(hop)
     // F32 establishes a return from inside a nested path, without locating the exact pane.
-    if (operation === 'cursor.query' && known && single) {
+    if (operation === 'cursor.query' && known && single && (hop.kind !== 'tmux' || hop.client.term === 'xterm-256color')) {
       return {at, kind: source === 'ssh' ? 'native' : 'answered', source}
     }
     if (source === 'ssh' || source === 'zellij' || source === 'screen') {
@@ -158,7 +159,7 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
     }
   }
   if ((hop.kind === 'tmux' || hop.kind === 'screen') && routedStyle(operation)) {
-    const line = measuredLine('client' in hop ? hop.client : 'profile' in hop ? hop :
+    const line = measuredLine('client' in hop ? effectiveClient(hop) : 'profile' in hop ? hop :
       {kind: 'screen', profile: 'E04', version: hop.version!}, operation, rules)
     const source = hop.kind === 'tmux' ? 'tmux' : 'screen'
     if (line.effect) return {at, kind: 'transformed', effect: line.effect, source, line}
@@ -168,7 +169,7 @@ function step(hop: Hop, at: number, operation: Operation, single: boolean, rules
   if ('client' in hop) {
     if (operation === 'text' && hop.client.visible === true) return {at, kind: 'native', source: 'tmux'}
     if (operation !== 'hyperlink') return {at, kind: 'unknown', source: 'unknown'}
-    const tmux = tmuxLink(hop.client, rules)
+    const tmux = tmuxLink(effectiveClient(hop), rules)
     // [LAW:composability] A native repaint cannot construct an enclosing DCS for another layer.
     if (tmux.route === 'wrapped' && (!single || hop.limit !== undefined)) {
       return {at, kind: 'unknown', source: 'tmux', tmux, needs: single ? 'payload-size' : 'composition'}

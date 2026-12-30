@@ -1,12 +1,13 @@
 import type {Target} from './evidence.js'
 import {catalogue} from './catalogue.js'
 import {snapshot, fromCapture, releaseInput, type Snapshot} from './snapshot.js'
-import {statuses, copyRGB, copyCapability, copyWindow, replyKey, type Reply, type Query} from './replies.js'
+import {copyReply, replyKey, type Reply, type Query} from './replies.js'
 import {copySizes, type Geometry, type GeometrySample} from './geometry.js'
 import {measuresGrid, type createCoordinator, type ProbeOptions, type ProbeResult, type ReplyTiming} from './coordinator.js'
 import {effect, probeRefusal} from './decision.js'
 import {appearance} from './appearance.js'
 import {readTheme, type ThemeSurface} from './theme.js'
+import {forwardsCursor} from './audience.js'
 import {queryResponder} from './routes.js'
 
 type InputOwner = ReturnType<typeof createCoordinator> & {readonly geometry?: Geometry | undefined}
@@ -26,60 +27,6 @@ export type SessionSnapshot = Snapshot & Readonly<{
   sizes(at?: number): ReturnType<typeof copySizes>
 }>
 
-// [LAW:parse-dont-validate] Copy caller-owned lists and keep only fields belonging to the observation.
-function copy(reply: Reply): Reply {
-  const positive = (v: number) => Number.isSafeInteger(v) && v > 0
-  const {kind} = reply
-  switch (kind) {
-    case 'window': {
-      const saved = copyWindow(reply)
-      if (saved) return saved
-      break
-    }
-    case 'capability': {
-      const saved = copyCapability(reply)
-      if (saved) return saved
-      break
-    }
-    case 'version': {
-      const {identity} = reply
-      if (typeof identity !== 'string' || !identity) break
-      return Object.freeze({kind: 'version', identity})
-    }
-    case 'attributes': {
-      const {codes} = reply
-      if (!Array.isArray(codes)) break
-      const values = [...codes]
-      if (!values.length || !values.every(n => positive(n) || n === 0)) break
-      return Object.freeze({kind, codes: Object.freeze(values)})
-    }
-    case 'mode': {
-      const {mode, status} = reply
-      if (!statuses.includes(status)) break
-      return Object.freeze({kind, mode, status})
-    }
-    case 'keyboard': {
-      const {flags} = reply
-      if (!(positive(flags) || flags === 0)) break
-      return Object.freeze({kind, flags})
-    }
-    case 'cursor': {
-      const {row, column} = reply
-      if (!positive(row) || !positive(column)) break
-      return Object.freeze({kind, row, column})
-    }
-    case 'colour': return Object.freeze({kind, selector: reply.selector, rgb: copyRGB(reply.rgb)})
-    case 'palette': return Object.freeze({kind, index: reply.index, rgb: copyRGB(reply.rgb)})
-    case 'image': {
-      const {code, id, result} = reply
-      if (typeof code !== 'string' || !(result === 'ok' && code === 'OK' ||
-        result === 'error' && /^E[A-Z0-9_]+$/.test(code))) break
-      return Object.freeze({kind, id, result, code})
-    }
-  }
-  throw new TypeError('Invalid terminal observation')
-}
-
 // [LAW:one-source-of-truth] A writer-only observation must neither replace nor cancel an attributed one.
 function slot(query: Query, at: number, responder?: number) {
   const scope = (query.kind === 'version' || query.kind === 'capability' || query.kind === 'colour' ||
@@ -89,7 +36,7 @@ function slot(query: Query, at: number, responder?: number) {
 
 type UnboundQuery = Extract<Query, {kind: 'capability' | 'colour' | 'palette' | 'window'}> | {kind: 'version'}
 
-type Position = number | Readonly<{responder: number}>
+type Position = number | Readonly<{responder: number; via?: 'wrapped'}>
 
 export function createSession(target: Target, owner?: InputOwner, rules = catalogue()) {
   const {refresh: _refresh, ...session} = openSession(snapshot(target, rules), owner, rules)
@@ -174,9 +121,16 @@ export function openSession(initial: Snapshot, owner: InputOwner | undefined, ru
     const initial = base
     const at = typeof position === 'number' ? position : position.responder
     checkHop(at)
-    const saved = copy(reply)
+    const wrapped = typeof position !== 'number' && position.via === 'wrapped'
+    const saved = copyReply(reply)
     if (initial !== base) throw new Error('Session changed during observation')
-    const responder = typeof position === 'number' ? undefined : boundResponder(saved, at)
+    // [LAW:domain-language] Only a host with an independent return observation can attest a forwarded CPR.
+    if (wrapped) {
+      const {path} = initial.input
+      if (saved.kind !== 'cursor' || typeof path !== 'object' || !('hops' in path) ||
+          path.hops.length !== at || !forwardsCursor(initial.input)) throw new RangeError('Invalid wrapped responder')
+    }
+    const responder = typeof position === 'number' ? undefined : wrapped ? at : boundResponder(saved, at)
     const key = slot(saved, at, responder)
     // [LAW:no-ambient-temporal-coupling] Commit before invoking cleanup that can change the attachment.
     if (saved.kind === 'palette') changes.observed()

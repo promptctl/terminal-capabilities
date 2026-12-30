@@ -1,4 +1,4 @@
-"""M05.4. A private installation receives the observations for each route."""
+"""M05.4b. A private installation receives the observations for each route."""
 from pathlib import Path
 import sys
 
@@ -9,4 +9,4 @@ FILES = ['evidence/E158c.json', 'evidence/E86b.json', 'evidence/E06.json', 'evid
          *[f'foundations/transport/{name}.json' for name in ('E27a', 'E27b', 'E27c', 'clicks')]]
 
 if __name__ == '__main__':
-    run('Q05.3', 'M05.4', FILES)
+    run('Q05.3', 'M05.4b', FILES)

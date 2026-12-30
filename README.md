@@ -679,6 +679,10 @@ cursor.plan(Uint8Array.of(27, 91, 54, 110), 'paired').action  // wrapped, for th
 
 `trace` follows the operation through the writer and layers. `endpoint` describes the display's support. `plan` checks the actual unwrapped payload and returns `native`, `wrapped`, `text` or `decline`. The renderer encodes the selected representation. Apply wrappers farthest first. Read `audience[0].opaque.steps` for each resulting byte count and limit. For text fallback include the destination. A display query needs an explicitly paired return channel. This check performs no I/O.
 
+Use `plan` and the derived client for text, hyperlinks and cursor queries. For other operations inspect the trace and use the corresponding planner for permission, intent and cleanup. A call outside those three operations declines with `operation.policy-required`. A derived client retains its operation and catalogue, including withdrawals.
+
+A host that independently observed the return of a wrapped cursor request can record it in a session on this path using `session.inject(reply, {responder: cursor.path.hops.length, via: 'wrapped'})`. An ordinary probe still addresses the native pane. Matching bytes alone cannot identify an outer responder.
+
 Keep `input`, `path` and `evidence` local. The latter separates the process hint, each hop's build and settings, and the display's identity. Supply replies from `parseReply` only at the independently established origin. A current display version report displaces an environment hint. Supply a known executable as `display.build`. Mark a gap with `{kind: 'unknown'}`. Set `end: 'unknown'` when the tail is unaccounted for. Rebuild the observations after a client change.
 
 Use `link.view.explain('hyperlink')` for the size-independent decision. Pass `link.client('paired')` to `planAudience` for the same operation. `measureFrame(bytes)` and `measureEnvelope(counts, forwarders)` let protocol encoders check their own framing and limits without retaining the payload. See [tests](test/layers.test.mjs) for both Screen orders and the [installed caller](research/implementation/layers.mjs) for Zellij and the two SSH channel types.

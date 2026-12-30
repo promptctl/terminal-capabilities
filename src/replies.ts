@@ -187,3 +187,57 @@ export function queryBytes(query: Query): Uint8Array {
   }
   return Uint8Array.from(encode(), c => c.charCodeAt(0))
 }
+
+// [LAW:parse-dont-validate] Copy caller-owned lists and keep only fields belonging to the observation.
+export function copyReply(reply: Reply): Reply {
+  const positive = (v: number) => Number.isSafeInteger(v) && v > 0
+  const {kind} = reply
+  switch (kind) {
+    case 'window': {
+      const saved = copyWindow(reply)
+      if (saved) return saved
+      break
+    }
+    case 'capability': {
+      const saved = copyCapability(reply)
+      if (saved) return saved
+      break
+    }
+    case 'version': {
+      const {identity} = reply
+      if (typeof identity !== 'string' || !identity) break
+      return Object.freeze({kind: 'version', identity})
+    }
+    case 'attributes': {
+      const {codes} = reply
+      if (!Array.isArray(codes)) break
+      const values = [...codes]
+      if (!values.length || !values.every(n => positive(n) || n === 0)) break
+      return Object.freeze({kind, codes: Object.freeze(values)})
+    }
+    case 'mode': {
+      const {mode, status} = reply
+      if (!statuses.includes(status)) break
+      return Object.freeze({kind, mode, status})
+    }
+    case 'keyboard': {
+      const {flags} = reply
+      if (!(positive(flags) || flags === 0)) break
+      return Object.freeze({kind, flags})
+    }
+    case 'cursor': {
+      const {row, column} = reply
+      if (!positive(row) || !positive(column)) break
+      return Object.freeze({kind, row, column})
+    }
+    case 'colour': return Object.freeze({kind, selector: reply.selector, rgb: copyRGB(reply.rgb)})
+    case 'palette': return Object.freeze({kind, index: reply.index, rgb: copyRGB(reply.rgb)})
+    case 'image': {
+      const {code, id, result} = reply
+      if (typeof code !== 'string' || !(result === 'ok' && code === 'OK' ||
+        result === 'error' && /^E[A-Z0-9_]+$/.test(code))) break
+      return Object.freeze({kind, id, result, code})
+    }
+  }
+  throw new TypeError('Invalid terminal observation')
+}
