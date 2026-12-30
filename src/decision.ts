@@ -11,6 +11,11 @@ export function display(input: WriterFacts) {
   return kind === 'browser' || kind === 'tty' || (!kind && isTTY === true)
 }
 
+// [LAW:single-enforcer] A TTY behind a pager may carry styles without a usable return channel.
+export function interactive(input: WriterFacts) {
+  return display(input) && !input.pager
+}
+
 export function machineReason(input: WriterFacts) {
   return input.overlap === 'machine' ? reason('sink.shared-machine')
     : input.role === 'machine' ? reason('sink.machine') : undefined
@@ -60,7 +65,7 @@ export function context(input: WriterFacts, operation: Operation, sample?: strin
 export function effect(input: Capture, operation: Operation, options: {block?: string | undefined; grant?: string | undefined; initialState?: boolean} = {}) {
   const {facts, delivery, blocks, checkEnabled} = context(input, operation)
   if (options.block) blocks.push(reason(options.block))
-  if (!display(input) || input.role === 'pager') blocks.push(reason('sink.noninteractive'))
+  if (!interactive(input)) blocks.push(reason('sink.noninteractive'))
   if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
   checkEnabled(options.initialState ? 'preference' : 'both')
   const grants = facts.before.filter(i => {

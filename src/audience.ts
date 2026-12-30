@@ -4,7 +4,7 @@ import {tmuxGate, tmuxLink} from './tmux.js'
 import {linkPolicy} from './links.js'
 import {catalogue} from './catalogue.js'
 import type {Capture, Operation, Support} from './evidence.js'
-import {context, display, machineReason, probeRefusal, textDecision} from './decision.js'
+import {context, interactive, machineReason, probeRefusal, textDecision} from './decision.js'
 import {asksForReply, carriesText} from './operations.js'
 import {copyForwarder, tracePath, type Forwarder, type Hop} from './routes.js'
 
@@ -124,7 +124,7 @@ function forwarding(input: Capture, shape: FrameSize, operation: Operation, rule
 
 // [LAW:single-enforcer] The session can save a known outer CPR only on an eligible wrapped path.
 export function forwardsCursor(input: Capture) {
-  return display(input) && forwarding(input, measureFrame(queryBytes({kind: 'cursor'})), 'cursor.query').reason === 'open'
+  return interactive(input) && forwarding(input, measureFrame(queryBytes({kind: 'cursor'})), 'cursor.query').reason === 'open'
 }
 
 // [LAW:domain-language] A broadcast needs one representation. Independent per-client successes may differ.
@@ -151,7 +151,7 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
     const paired = channel === 'paired'
     const text = decision?.advice.action
     const refusal = (query ? probeRefusal(input) : machineReason(input)?.rule) ?? native.writer ?? link?.restriction
-      ?? (query && !display(input) ? 'sink.noninteractive' : undefined)
+      ?? (query && !interactive(input) ? 'sink.noninteractive' : undefined)
       ?? cursor?.blocks.find(b => b !== cursor.pathBlock)?.rule
     const reason = text?.kind === 'reroute' ? text.cause : refusal ?? (endpoint !== 'supported' ? 'endpoint.' + endpoint
       : query && !paired ? 'return.unpaired' : direct || opaque.reason === 'open' ? 'eligible' : 'unreachable')

@@ -1,5 +1,5 @@
 import {assess, capture, copyBuild, reason, type Capture, type Target, type Operation, type Reasons, type Support} from './evidence.js'
-import {display} from './decision.js'
+import {interactive} from './decision.js'
 import {catalogue} from './catalogue.js'
 import {linkIdentity} from './links.js'
 import {fromCapture, type Snapshot} from './snapshot.js'
@@ -78,7 +78,7 @@ export function detectDelivery(destination: Destination, operation: Operation, r
   const facts = assess(input, operation)
   const endpoint = facts.support === 'unknown' ? receiving(operation, evidence, rules) : facts.support
   const trace = tracePath(input, operation, rules)
-  const responder = !display(input) ? 'unknown' : trace.outcome === 'answered' && typeof trace.at === 'number' ? trace.at :
+  const responder = !interactive(input) ? 'unknown' : trace.outcome === 'answered' && typeof trace.at === 'number' ? trace.at :
     trace.outcome === 'delivered' && asksForReply(operation) && endpoint === 'supported' ? 'display' : 'unknown'
   const reasons: Reasons<string> = Object.freeze([reason('path.' + trace.outcome), reason('endpoint.' + endpoint),
     reason('identity.' + evidence.display.source), ...facts.reasons] as const)

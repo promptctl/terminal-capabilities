@@ -136,6 +136,11 @@ test('pairing cannot promote a file, a detached pipe or a machine writer', () =>
     assert.equal(decision.responder, 'unknown')
     assert.equal(decision.plan(cpr, 'paired').reason, 'sink.noninteractive')
   }
+  const pager = infer([], 'cursor.query', {writer: {...writer, role: 'pager'}})
+  assert.equal(pager.responder, 'unknown')
+  assert.equal(pager.plan(cpr, 'paired').reason, 'sink.noninteractive')
+  const request = {operation: 'cursor.query', payload: cpr, reply: 'required'}
+  assert.equal(planAudience(request, [pager.client('paired')], true).action, 'decline')
   assert.equal(infer([], 'cursor.query', {writer: {...writer, role: 'machine'}}).plan(cpr, 'paired').reason, 'sink.machine')
   const remote = {kind: 'ssh', remotePty: false, implementation: 'AsyncSSH', version: '2.24.2', remotePlatform: 'linux'}
   const output = {endpoint: {direction: 'output', handle: 'channel', platform: 'posix', transport: 'pipe', isTTY: false,

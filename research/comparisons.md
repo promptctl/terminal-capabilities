@@ -824,3 +824,5 @@ E158 stopped before the ST arm in Screen → tmux. No CONTROL2 appeared after th
 ## Q05.3 · M05.4b
 
 Keep the installed caller and M05.4 controls fixed for E159b. Compare its revised 0.50.0 archive after review against the same receiver outcomes. Also require the exact native actions on direct and SSH and a native link but no outer query for Zellij. Keep E27b solely as a native topology contrast. Use controlled public tests for file or unpaired output, withdrawn evidence in a client list, saved wrapped versus native responses, inconsistent versions and reversible screen acquisition. A denied or unmeasured operation must not acquire an actionable plan just by adding a layer.
+
+Run M05.4b again for E159c after aligning the pager rule with the screen and motion checks. Keep every stimulus, recipient control and scoring rule fixed. Give the same TTY a pager role and require a declined query and no display attribution in the public tests.
