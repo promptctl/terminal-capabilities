@@ -468,3 +468,8 @@ const recipient: Delivery = detectDelivery(peer, 'cursor.query')
 const cpr = new Uint8Array([27, 91, 54, 110])
 if (recipient.plan(cpr, 'paired').action !== 'native' || recipient.responder !== 'display') throw Error('SSH route')
 measureEnvelope(measureFrame(cpr), [{kind: 'screen', enabled: true, limit: 8}])
+
+import {chooseDelivery, type Audience} from 'terminal-capabilities'
+const audience: Audience = {complete: true, members: [{destination: peer, channel: 'paired'}]}
+const choice = chooseDelivery({operation: 'cursor.query', payload: cpr, reply: 'required'}, audience)
+if (choice.action.kind !== 'common' || choice.action.encoding !== 'native') throw Error('Common SSH route')

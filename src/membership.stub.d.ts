@@ -3,7 +3,7 @@
 // [LAW:no-ambient-temporal-coupling] Change the affected attachment generation before
 // dispatching further input, even on a same-grid replacement. Keep unrelated sessions live.
 import type {Connection} from './connection.js'
-import type {Audience, ChooseDelivery, Recipient} from './delivery.stub.js'
+import type {Audience, ChooseDelivery, Recipient} from './delivery.js'
 import type {Transmission} from './audience.js'
 import type {Scope} from './evidence.js'
 

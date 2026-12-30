@@ -614,3 +614,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F121
 
 [D9.1](implementation/D9.1.md) · The tmux → Screen path delivered the BEL link and wrapped cursor query. Screen → tmux delivered neither wrapper. Native links survived tmux even with passthrough disabled. The writer received the native cursor answer before the outer parser could answer in all five setups. The two nested setups locate it only inside the path. The installed caller used these distinctions to choose native output, a bounded wrapper, plain text or no display query.
+
+## F122
+
+[D9.2](implementation/D9.2.md) · The installed audience planner joined pre-write observations and the encoded payload. Both eligible tmux paths could receive the same measured envelope. Distinct tmux and Screen recipes worked in the independent receiver controls and were offered as separate writes only to private writers. Without private writers the mixed audience received the common plain destination. E14's unlabelled shared return left the query declined.

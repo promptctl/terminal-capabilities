@@ -167,6 +167,16 @@ export function planAudience(request: Transmission, clients: readonly Client[], 
   if (complete !== true || !routes.length) return finish('decline', 'audience.unknown')
   // [LAW:single-enforcer] E14 has multiple return paths with no sender ID at the pane.
   if (query && routes.length > 1) return finish('decline', 'return.ambiguous')
+  const selected = selectRepresentation(routes, query)
+  return finish(selected.action, selected.reason)
+}
+
+type Choice = 'native' | 'wrapped' | 'text' | 'decline'
+type Route = ReturnType<typeof planAudience>['audience'][number]
+
+// [LAW:single-enforcer] The same representation rules apply to a broadcast and an exclusive writer.
+export function selectRepresentation(routes: readonly Route[], query: boolean): {action: Choice; reason: string} {
+  const finish = (action: Choice, reason: string) => ({action, reason})
   const failed = routes.find(r => r.reason !== 'eligible')
   if (!failed) {
     if (routes.every(r => r.direct)) return finish('native', 'common.native')

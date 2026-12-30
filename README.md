@@ -705,6 +705,12 @@ const {delivery, advice} = view.explain('hyperlink')
 
 The style stops at hop 0 and single underline can reach the display. The link reaches the display boundary, where parser support still needs evidence. Declare hops from application to display. Use `{kind: 'unknown'}` for a gap or `end: 'unknown'` for an unidentified tail. Omitted operations on a layer stay unknown. `answered` identifies a known responder, `consumed` stops a mark locally and `wrapped` records a declared image route. Neither delivery nor a rewritten ID proves activation. The [E04 profiles](research/implementation/B1.md) apply only to their recorded builds and settings.
 
+## Choose shared or private delivery
+
+Call `chooseDelivery(request, {complete, members})` with observed destinations and return channels. An optional `privateWriter` is the host's index for an independently addressed output. For a common choice, write the selected representation once. For private delivery, apply each write to its listed writer. A wrapped choice includes its wrappers in application-to-display order. Apply them farthest first.
+
+The planner prefers a common native or wrapped representation. It can upgrade common plain text when private writers cover the whole audience. When no common choice works, a private result can omit recipients. Inspect `members[i].included` and `reasons` before reporting delivery. Only use `complete: true` for known membership. The private action is available as `result.action` and is excluded from serialized explanations. See the [installed example](research/implementation/delivery.mjs).
+
 ## Plan a broadcast
 
 `planAudience({operation, payload, reply}, clients, complete)` evaluates delivery of a renderer’s bytes. Supply the captured input, endpoint support for this operation and return channel for each client. Set `complete` only for a known membership list. Inspect `audience` in input order for native delivery, wrapper sizes, channel pairing and reasons. A layer's operation-specific `overrides` take precedence over `handles`. Its optional `forward` describes an independent opaque path. The limit applies to the entire envelope in bytes. See [tested examples](test/audience.test.mjs).
