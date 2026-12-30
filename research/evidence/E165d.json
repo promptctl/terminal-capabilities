@@ -1,0 +1,1188 @@
+{
+  "question": "Q10.1",
+  "method": "M10.7",
+  "archive": "5036e09898eaa67cf7f9363c9d83abb7f7628a141f247c6a15c385f6879c2db5",
+  "node": "v20.20.2",
+  "package": "0.55.0",
+  "evidence": {
+    "E73d": "c509389c74271a14f2dd6f624b121834f2fb6e637f3ddf8c5da3f8bc74e9a04f",
+    "E74": "6ad5c0136fa61d0d78c7b06e4cbda3f0d3e90a8a6082bbd177725c600cd98e18",
+    "E164": "5ce2483944ed30e23f568eb5add22ddcc54e409b10f0dd02afcb402e41e53d21"
+  },
+  "instruments": {
+    "viewer_trial.py": "8634fb5cdac1f0cadaea61c873d28a052e5f100690fd921045ca9500c373294e",
+    "viewer_native.py": "97bc24f859188af81ac5ffaac974e53a34c482e9b3bc57be31a577b657213b7d",
+    "viewer_native.mjs": "25e744e4c58dc42c372f45b6d7118f3ab8db3f04bc73de14dc2970ff67fff1cf",
+    "viewer_widget.mjs": "5b910afc3d88e2fa78858cc68cb86feb7ba9cfb7d999014e3f8f947f2494a329"
+  },
+  "native": {
+    "question": "Q10.1",
+    "method": "M10.7",
+    "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+    "build": "kitty 0.51.1 created by Kovid Goyal",
+    "runs": {
+      "A": {
+        "host_exit": 0,
+        "child": {
+          "size": [
+            80,
+            24
+          ],
+          "term": "xterm-kitty",
+          "foreground": true,
+          "blank": {
+            "sent": "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d",
+            "missing_ns": [],
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 135621625,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                17,
+                34,
+                51
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 438907125,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                21,
+                34,
+                50
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 581312125
+          },
+          "attach": {
+            "recipient": "A",
+            "grid": [
+              80,
+              24
+            ]
+          },
+          "initial": {
+            "plan": {
+              "action": {
+                "kind": "place",
+                "bounds": {
+                  "columns": 4,
+                  "rows": 2,
+                  "row": 20,
+                  "column": 76
+                },
+                "index": 0
+              },
+              "current": true,
+              "recipient": "A"
+            },
+            "commit": {
+              "wire": "1b5b32303b3736481b5f47613d542c433d312c743d642c663d32342c693d38352c733d382c763d382c633d342c723d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c",
+              "recipient": "A"
+            },
+            "scrolled": {
+              "sent": "1b5b32303b3736481b5f47613d542c433d312c743d642c663d32342c693d38352c733d382c763d382c633d342c723d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+              "reply": "1b5f47693d38353b4f4b1b5c1b5b32303b373652",
+              "end_ns": 460235042,
+              "kitty": {
+                "dimensions": [
+                  1522,
+                  842
+                ],
+                "elapsed_ns": 571556542,
+                "stripe": [
+                  1,
+                  1,
+                  19,
+                  35
+                ],
+                "reference": [
+                  0,
+                  240,
+                  32
+                ],
+                "box": [
+                  1426,
+                  666,
+                  1502,
+                  736
+                ],
+                "pixels": 5296,
+                "marker": [
+                  255,
+                  0,
+                  0
+                ]
+              },
+              "quartz": {
+                "dimensions": [
+                  1522,
+                  906
+                ],
+                "elapsed_ns": 611084333,
+                "stripe": [
+                  1,
+                  65,
+                  19,
+                  35
+                ],
+                "reference": [
+                  110,
+                  236,
+                  78
+                ],
+                "box": [
+                  1426,
+                  730,
+                  1502,
+                  800
+                ],
+                "pixels": 5280,
+                "marker": [
+                  234,
+                  51,
+                  35
+                ]
+              },
+              "size": [
+                80,
+                24
+              ],
+              "lines": [
+                [
+                  7,
+                  "[viewer-A]"
+                ]
+              ],
+              "observed_ns": 631011792
+            },
+            "receipt": {
+              "accepted": true
+            }
+          },
+          "scrolled": {
+            "sent": "1b5b531b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5b313b313152",
+            "end_ns": 454978875,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 565052250,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": [
+                1426,
+                631,
+                1502,
+                701
+              ],
+              "pixels": 5296,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 609120417,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": [
+                1426,
+                695,
+                1502,
+                765
+              ],
+              "pixels": 5280,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [
+              [
+                6,
+                "[viewer-A]"
+              ]
+            ],
+            "observed_ns": 628747459
+          },
+          "scroll_notice": {
+            "previous": false
+          },
+          "after_scroll": {
+            "plan": {
+              "action": {
+                "kind": "repaint",
+                "bounds": {
+                  "columns": 4,
+                  "rows": 2,
+                  "row": 19,
+                  "column": 76
+                },
+                "index": 0
+              },
+              "current": true,
+              "recipient": "A"
+            },
+            "commit": {
+              "wire": "1b5b31393b3736481b5f47613d542c433d312c743d642c663d32342c693d38352c733d382c763d382c633d342c723d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c",
+              "recipient": "A"
+            },
+            "scrolled": {
+              "sent": "1b5b31393b3736481b5f47613d542c433d312c743d642c663d32342c693d38352c733d382c763d382c633d342c723d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+              "reply": "1b5f47693d38353b4f4b1b5c1b5b31393b373652",
+              "end_ns": 451970417,
+              "kitty": {
+                "dimensions": [
+                  1522,
+                  842
+                ],
+                "elapsed_ns": 563787125,
+                "stripe": [
+                  1,
+                  1,
+                  19,
+                  35
+                ],
+                "reference": [
+                  0,
+                  240,
+                  32
+                ],
+                "box": [
+                  1426,
+                  631,
+                  1502,
+                  701
+                ],
+                "pixels": 5296,
+                "marker": [
+                  255,
+                  0,
+                  0
+                ]
+              },
+              "quartz": {
+                "dimensions": [
+                  1522,
+                  906
+                ],
+                "elapsed_ns": 613213250,
+                "stripe": [
+                  1,
+                  65,
+                  19,
+                  35
+                ],
+                "reference": [
+                  110,
+                  236,
+                  78
+                ],
+                "box": [
+                  1426,
+                  695,
+                  1502,
+                  765
+                ],
+                "pixels": 5280,
+                "marker": [
+                  234,
+                  51,
+                  35
+                ]
+              },
+              "size": [
+                80,
+                24
+              ],
+              "lines": [
+                [
+                  6,
+                  "[viewer-A]"
+                ]
+              ],
+              "observed_ns": 632526125
+            },
+            "receipt": {
+              "accepted": true
+            }
+          },
+          "resize_notice": {
+            "previous": false,
+            "grid": [
+              64,
+              20
+            ]
+          },
+          "before_resize_paint": {
+            "sent": "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b313b313152",
+            "end_ns": 455965667,
+            "kitty": {
+              "dimensions": [
+                1216,
+                700
+              ],
+              "elapsed_ns": 546159542,
+              "stripe": [
+                0,
+                0,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1216,
+                764
+              ],
+              "elapsed_ns": 582121584,
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              64,
+              20
+            ],
+            "lines": [
+              [
+                6,
+                "[viewer-A]"
+              ]
+            ],
+            "observed_ns": 600298167
+          },
+          "after_resize": {
+            "plan": {
+              "action": {
+                "kind": "repaint",
+                "bounds": {
+                  "columns": 4,
+                  "rows": 2,
+                  "row": 19,
+                  "column": 61
+                },
+                "index": 0
+              },
+              "current": true,
+              "recipient": "A"
+            },
+            "commit": {
+              "wire": "1b5b31393b3631481b5f47613d542c433d312c743d642c663d32342c693d38352c733d382c763d382c633d342c723d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c",
+              "recipient": "A"
+            },
+            "scrolled": {
+              "sent": "1b5b31393b3631481b5f47613d542c433d312c743d642c663d32342c693d38352c733d382c763d382c633d342c723d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+              "reply": "1b5f47693d38353b4f4b1b5c1b5b31393b363152",
+              "end_ns": 458886250,
+              "kitty": {
+                "dimensions": [
+                  1216,
+                  700
+                ],
+                "elapsed_ns": 552077417,
+                "stripe": [
+                  0,
+                  0,
+                  19,
+                  35
+                ],
+                "reference": [
+                  0,
+                  240,
+                  32
+                ],
+                "box": [
+                  1140,
+                  630,
+                  1216,
+                  700
+                ],
+                "pixels": 5296,
+                "marker": [
+                  255,
+                  0,
+                  0
+                ]
+              },
+              "quartz": {
+                "dimensions": [
+                  1216,
+                  764
+                ],
+                "elapsed_ns": 585223375,
+                "stripe": [
+                  0,
+                  64,
+                  19,
+                  35
+                ],
+                "reference": [
+                  110,
+                  236,
+                  78
+                ],
+                "box": [
+                  1140,
+                  694,
+                  1216,
+                  764
+                ],
+                "pixels": 5007,
+                "marker": [
+                  234,
+                  51,
+                  35
+                ]
+              },
+              "size": [
+                64,
+                20
+              ],
+              "lines": [
+                [
+                  6,
+                  "[viewer-A]"
+                ]
+              ],
+              "observed_ns": 603931167
+            },
+            "receipt": {
+              "accepted": true
+            }
+          },
+          "clean_A": {
+            "plan": {
+              "action": "remove",
+              "current": true,
+              "recipient": "A"
+            },
+            "commit": {
+              "wire": "1b5f47613d642c643d492c693d38351b5c",
+              "recipient": "A"
+            },
+            "deleted": {
+              "sent": "1b5f47613d642c643d492c693d38351b5c1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+              "reply": "1b5b31393b363152",
+              "end_ns": 460086250,
+              "kitty": {
+                "dimensions": [
+                  1216,
+                  700
+                ],
+                "elapsed_ns": 550971750,
+                "stripe": [
+                  0,
+                  0,
+                  19,
+                  35
+                ],
+                "reference": [
+                  0,
+                  240,
+                  32
+                ],
+                "box": null,
+                "pixels": 0,
+                "marker": [
+                  0,
+                  0,
+                  255
+                ]
+              },
+              "quartz": {
+                "dimensions": [
+                  1216,
+                  764
+                ],
+                "elapsed_ns": 584468375,
+                "stripe": [
+                  0,
+                  64,
+                  19,
+                  35
+                ],
+                "reference": [
+                  110,
+                  236,
+                  78
+                ],
+                "box": null,
+                "pixels": 0,
+                "marker": [
+                  0,
+                  0,
+                  245
+                ]
+              },
+              "size": [
+                64,
+                20
+              ],
+              "lines": [
+                [
+                  6,
+                  "[viewer-A]"
+                ]
+              ],
+              "observed_ns": 602658000
+            },
+            "receipt": {
+              "accepted": true
+            }
+          },
+          "last_A": {
+            "plan": {
+              "action": {
+                "kind": "place",
+                "bounds": {
+                  "columns": 4,
+                  "rows": 2,
+                  "row": 19,
+                  "column": 61
+                },
+                "index": 0
+              },
+              "current": true,
+              "recipient": "A"
+            },
+            "commit": {
+              "wire": "1b5b31393b3631481b5f47613d542c433d312c743d642c663d32342c693d38352c733d382c763d382c633d342c723d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c",
+              "recipient": "A"
+            },
+            "scrolled": {
+              "sent": "1b5b31393b3631481b5f47613d542c433d312c743d642c663d32342c693d38352c733d382c763d382c633d342c723d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+              "reply": "1b5f47693d38353b4f4b1b5c1b5b31393b363152",
+              "end_ns": 459837875,
+              "kitty": {
+                "dimensions": [
+                  1216,
+                  700
+                ],
+                "elapsed_ns": 541414166,
+                "stripe": [
+                  0,
+                  0,
+                  19,
+                  35
+                ],
+                "reference": [
+                  0,
+                  240,
+                  32
+                ],
+                "box": [
+                  1140,
+                  630,
+                  1216,
+                  700
+                ],
+                "pixels": 5296,
+                "marker": [
+                  255,
+                  0,
+                  0
+                ]
+              },
+              "quartz": {
+                "dimensions": [
+                  1216,
+                  764
+                ],
+                "elapsed_ns": 577390750,
+                "stripe": [
+                  0,
+                  64,
+                  19,
+                  35
+                ],
+                "reference": [
+                  110,
+                  236,
+                  78
+                ],
+                "box": [
+                  1140,
+                  694,
+                  1216,
+                  764
+                ],
+                "pixels": 5007,
+                "marker": [
+                  234,
+                  51,
+                  35
+                ]
+              },
+              "size": [
+                64,
+                20
+              ],
+              "lines": [
+                [
+                  6,
+                  "[viewer-A]"
+                ]
+              ],
+              "observed_ns": 596451708
+            },
+            "receipt": {
+              "accepted": true
+            }
+          },
+          "deferred": {
+            "place": true,
+            "kind": "repaint",
+            "remove": true
+          },
+          "restored": true
+        },
+        "removed": true
+      },
+      "B": {
+        "host_exit": 0,
+        "child": {
+          "size": [
+            80,
+            24
+          ],
+          "term": "xterm-kitty",
+          "foreground": true,
+          "blank": {
+            "sent": "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d",
+            "missing_ns": [],
+            "kitty": {
+              "dimensions": [
+                1216,
+                700
+              ],
+              "elapsed_ns": 100273083,
+              "stripe": [
+                0,
+                0,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                17,
+                34,
+                51
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1216,
+                764
+              ],
+              "elapsed_ns": 133991333,
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                21,
+                34,
+                50
+              ]
+            },
+            "size": [
+              64,
+              20
+            ],
+            "lines": [],
+            "observed_ns": 153302750
+          },
+          "attach": {
+            "recipient": "B",
+            "grid": [
+              64,
+              20
+            ]
+          },
+          "old": {
+            "wire": "",
+            "place": false,
+            "remove": false,
+            "received": false,
+            "released": false,
+            "recipient": "B"
+          },
+          "before_B": {
+            "sent": "1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b373b313152",
+            "end_ns": 457821625,
+            "kitty": {
+              "dimensions": [
+                1216,
+                700
+              ],
+              "elapsed_ns": 544824792,
+              "stripe": [
+                0,
+                0,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1216,
+                764
+              ],
+              "elapsed_ns": 580576334,
+              "stripe": [
+                0,
+                64,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              64,
+              20
+            ],
+            "lines": [
+              [
+                7,
+                "[viewer-B]"
+              ]
+            ],
+            "observed_ns": 599354334
+          },
+          "paint_B": {
+            "plan": {
+              "action": {
+                "kind": "place",
+                "bounds": {
+                  "columns": 4,
+                  "rows": 2,
+                  "row": 19,
+                  "column": 61
+                },
+                "index": 0
+              },
+              "current": true,
+              "recipient": "B"
+            },
+            "commit": {
+              "wire": "1b5b31393b3631481b5f47613d542c433d312c743d642c663d32342c693d38362c733d382c763d382c633d342c723d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c",
+              "recipient": "B"
+            },
+            "scrolled": {
+              "sent": "1b5b31393b3631481b5f47613d542c433d312c743d642c663d32342c693d38362c733d382c763d382c633d342c723d323b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+              "reply": "1b5f47693d38363b4f4b1b5c1b5b31393b363152",
+              "end_ns": 459020417,
+              "kitty": {
+                "dimensions": [
+                  1216,
+                  700
+                ],
+                "elapsed_ns": 542037958,
+                "stripe": [
+                  0,
+                  0,
+                  19,
+                  35
+                ],
+                "reference": [
+                  0,
+                  240,
+                  32
+                ],
+                "box": [
+                  1140,
+                  630,
+                  1216,
+                  700
+                ],
+                "pixels": 5296,
+                "marker": [
+                  255,
+                  0,
+                  0
+                ]
+              },
+              "quartz": {
+                "dimensions": [
+                  1216,
+                  764
+                ],
+                "elapsed_ns": 575821083,
+                "stripe": [
+                  0,
+                  64,
+                  19,
+                  35
+                ],
+                "reference": [
+                  110,
+                  236,
+                  78
+                ],
+                "box": [
+                  1140,
+                  694,
+                  1216,
+                  764
+                ],
+                "pixels": 5007,
+                "marker": [
+                  234,
+                  51,
+                  35
+                ]
+              },
+              "size": [
+                64,
+                20
+              ],
+              "lines": [
+                [
+                  7,
+                  "[viewer-B]"
+                ]
+              ],
+              "observed_ns": 594294750
+            },
+            "receipt": {
+              "accepted": true
+            }
+          },
+          "clean_B": {
+            "plan": {
+              "action": "remove",
+              "current": true,
+              "recipient": "B"
+            },
+            "commit": {
+              "wire": "1b5f47613d642c643d492c693d38361b5c",
+              "recipient": "B"
+            },
+            "deleted": {
+              "sent": "1b5f47613d642c643d492c693d38361b5c1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+              "reply": "1b5b31393b363152",
+              "end_ns": 460061375,
+              "kitty": {
+                "dimensions": [
+                  1216,
+                  700
+                ],
+                "elapsed_ns": 539461250,
+                "stripe": [
+                  0,
+                  0,
+                  19,
+                  35
+                ],
+                "reference": [
+                  0,
+                  240,
+                  32
+                ],
+                "box": null,
+                "pixels": 0,
+                "marker": [
+                  0,
+                  0,
+                  255
+                ]
+              },
+              "quartz": {
+                "dimensions": [
+                  1216,
+                  764
+                ],
+                "elapsed_ns": 587615917,
+                "stripe": [
+                  0,
+                  64,
+                  19,
+                  35
+                ],
+                "reference": [
+                  110,
+                  236,
+                  78
+                ],
+                "box": null,
+                "pixels": 0,
+                "marker": [
+                  0,
+                  0,
+                  245
+                ]
+              },
+              "size": [
+                64,
+                20
+              ],
+              "lines": [
+                [
+                  7,
+                  "[viewer-B]"
+                ]
+              ],
+              "observed_ns": 605169709
+            },
+            "receipt": {
+              "accepted": true
+            }
+          },
+          "restored": true
+        },
+        "removed": true
+      }
+    },
+    "closed": {
+      "closed": true
+    },
+    "exit": 0
+  },
+  "widget": {
+    "question": "Q10.1",
+    "method": "M10.7w",
+    "utc": "2026-12-30T17:27:31.384Z",
+    "recorder_sha256": "5b910afc3d88e2fa78858cc68cb86feb7ba9cfb7d999014e3f8f947f2494a329",
+    "harness_sha256": "8f116bf5f1c0e93d9d3602a1c1b974011277d415ab61c1bb9f389f216e3cf358",
+    "lock_sha256": "9dc8a8fe8b9d451f58dce0b325a21da029512aab3d200318daacc7cd63a075c4",
+    "system": "darwin",
+    "release": "27.3.0",
+    "arch": "arm64",
+    "node": "v20.20.2",
+    "chrome": "159.0.8154.113",
+    "playwright": "1.66.0",
+    "engine": "6.0.0",
+    "results": [
+      {
+        "enabled": true,
+        "action": {
+          "kind": "place",
+          "bounds": {
+            "columns": 4,
+            "rows": 2,
+            "row": 3,
+            "column": 4
+          },
+          "index": 0
+        },
+        "wire": "1b5b333b34481b5d313333373b46696c653d696e6c696e653d313b73697a653d3134363b7072657365727665417370656374526174696f3d303b77696474683d343b6865696768743d323a6956424f5277304b47676f414141414e5355684555674141414351414141415943415941414143537546394f4141414152306c455156523441657a534d516f41514167445166482f6634355032436146785235634652415a73356d6b3855746a737650737552416452434746534942794f3651514356427568785169416372746b45496b514c6b64556f67454b4438414141442f2f786d5635347341414141475355524256414d41666746727856464855715541414141415355564f524b35435949493d07",
+        "downloads": 0,
+        "clip": {
+          "x": 8,
+          "y": 8,
+          "width": 289,
+          "height": 192
+        },
+        "text": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "disposed": true,
+        "width": 289,
+        "height": 192,
+        "pixels": "eJzt1KENgFAQRMErhf6bopTDY8nPQ4wYvcmKNzM7AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAr+3sMfe1e91HJ/L/gG80CChpEFDSIKCkQUBJg4CSBgElDQJKGgSUNAgoaRBQ0iCgpEFASYOAkgYBJQ0CShoElDQIKGkQUNIgoKRBQEmDgJIGASUNAkoaBJQ0CChpEFDSIKCkQUBJg4CSBgElDQJKGgSUNAgoaRBQ0iCgpEFASYOAkgYBJQ0CShoElDQIKGkQUNIgoKRBQEmDgJIGASUNAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4O0BUpbi6A==",
+        "cleanup": "[viewer closed]",
+        "after": {
+          "clip": {
+            "x": 8,
+            "y": 8,
+            "width": 289,
+            "height": 192
+          },
+          "width": 289,
+          "height": 192,
+          "pixels": "eJzt3HuoZtMbB/ATiSRSJJGQJElEpCElSaREEpEiIppMQ6YIyR+akVBuuaYkl9yj5BYzbiGX3CNJLrnlllvsX9/drLf17vNeZ875ncx8Vn3i7L32evfZZ+9nr/Ws9c7MzEwzAwBA69RTT21uuummnvPPP3/BzwmOPPLIvvty+fLlC35OzI933nmnqcv3338/p+3vtNNOzTXXXCO2rYV99923eeSRR/pccMEFC35ec+HWW29tbr/99majjTbq2/7ggw/23Zd///33gp8r86PEoOeff7458cQTm0MOOWRO2z/ppJPa9n/55ZcF/13/q84555ymWz744IMFP6+5UMqWW27Zt3333Xdv78dLLrlEDFrHlRh0yy23zEv7YtDa23zzzZuDDjqo9fDDD68XMajYb7/9xKB13HzHoE022aTZe++9m1122WXBf9d1wfXXXy8GsU4ZFYM23HDD5rDDDmsOPfTQocdn7JY6G2+8cd/25DBy/xTpW487l+2226457bTT2hzkkiVLmp133rlv//77799+1mabbTaynT322KOtt80220zVfm2rrbZq29hrr73an9MXWbx4cXPjjTc2p5xyypxd/2233bY5+eST29iSvOsRRxwxsv40MWjHHXdszj777PaYnPuo33dmde4uebubb765ueqqq5rTTz+92XTTTYfWz9/h2GOPba699trmsssuaw444ICR7ec9tGzZsjY/eOCBB7bbxCBGxaAtttii+ffff9v9Rx111Kz9GRuUUj/vuTe7ZdxYLJ8/qCRelDo//PBDuy3xY1Rb3333XVuvzttO0n7t0ksvbfd/+eWX7TPTLa+++upaXfcNNtigufPOOwee008//TT0uEljUKnXLbfddtvA+nfcccfA+vn7D+rDZj41caFbXn/99TZed+snvnbLCy+80Pt/MWj9NW4s9t5777X7n3nmmVn7Hn/88Xbfp59+2rc9cxyPPfZYu//tt99u64yKQffff3/vXnzttdea6667rnnxxRd725KXTL2cQ8oTTzwxtK18domb6QdM036txKA///yz/e8ff/zRvPLKK+1z8+uvvzYffvjhWl33p556qvf577//fhsL77vvvl78HHbcJDEofY1SUi9t1/Ofl19+eV/9vF9Kye+VflDuh/K3y1i6rl9yfClffPFF2/5DDz3U/PPPP+22XKe6/gknnNCr/9FHH7Xtf/bZZ33xSAxaf42LQWVO5q+//mrf3fW+PJcpF1544dD2x+WkM0YrMePqq6/u21f6Lvns/Hzeeee1P3/11VdDP+/www9v6/z+++9Tt18rMSglz0v9bs91WLRo0Rpf84xZSrniiitm7b/44ouHHjtJDMq1Tnn55Zf7tj/99NO9a1P/LUsf6Mcff5zV1vbbb983b57jfv7557b+u+++21c3Y/ZS6nHZ559/3m7L+6yun3eXGMS4GJT7r7zfMldatpd3Z57vUTmDcTHohhtuaPfnM5LvyTt3n332aSUfU0ryS3keymeWZ+jbb79ttyXfMVM9o2+++ebU7dfnVcegkhOaK3fddVfb7qgx1zDjYlDGxKXk+a337bbbbr19dX4u/aISi5OfGvX5yeOUcuaZZ/ZdzyjxKePXckx5Bxx//PF9bSXfJAYxybzYSy+9NOu9+uyzz/Y968OMi0FZlzRJOffcc9v6v/32W/tzclFbb711b/+qVava/W+99Vb7c3Kqa9J+UWJQ+npzfc3feOONtu2c27THjotBpR/YDBnPlfdJxkdlW533y3+TA8sagEE55tIXHVfK2H2HHXbobevOESRHXooYtP6aJAYdd9xxbZ3cv+kXpQ+Sd2ZK5plGtT8uBiX/0KweBzz55JNDJebMVM/vlVde2ct75P4sY68So9LnWZP2ixKDvv766zm/5mVskvzPtMeOi0Hpm4x6Zkt+q7vOOnN9WSPfLRlvZX1F9/PT/qjrWfqldb+pey5pVwxi0vVBJfdz1lln9eJK7otujqhrXAwqudmcxyTnu2LFirZ+5qWSX857u+QzytgqsXJN2y/qebG5vubpTzYD8jWTKDFgWE48ayWGPfMz1bjomGOOGbg/6xcuuuiiXpxMWbp0aW9/nR+c5HyzxqGUjKXrfRkPikFMGoPKHFjGOpn3SMl4bFz742JQxkwp6b+Mi2czq9cdpSTvkHf6xx9/3OYhUvL/TWeebtr2i/mMQZkfb1aP87IGa5pjy3kNu555lkvprjVKHr2UrAUa91npa5W/edmW/E8pu+6660TnXOJe1irV29MXE4OYNAaV+zf3U8kpjFtPNzNBDEoOtLSXXG13f3ISWQNXb6vXpZS8T8ZipWTdzdq0H/MZg7LepjyXWcNQ78v45O677x56bL5PPizGFN98800vFpcYl/hb1ll057/yNxq0DrWMzZ577rm+7ZmXTPnkk09mrQVKXyf90nqeouToclyZY8v+euwnBq2/pvmuRpnzKP2KYfUeffTR9n6PPMMldpVtUc+xlfFVeT6SX844q9yjWY9Tt1/6Oyll/Vyek1K644xp24/5jEEznTWTmR/LOWU9TsnXjDq2fnZzbOYG8zuW/Vl3Xe9fuXJlb33noP5ImV9I3Yxxs3Yq16SU5APr+gcffHAvhuZ8k6PLuqmsFSqlzj/Xa1lzD+V3rdsXg9Zv08Sgel3vAw88MLReHauGlfqZieS2S86pLrnH77333r66+bceyv1cH9+sjnXdfwdi2vajfF87z9V8XfvMxZXcfl2yZnHUcRlHJR9U+ncpift1nTPOOGPWOubU787/zayO0YPOI9dm2NqvjImTr++WXP/cU931Gulr1eebku+9lJK5uUGfIwat+7r/ftB8zANNI3O5maNJPynf+/qvtb8mMked7z7ku1fd+eu1lfxN4lF3/dMge+65Z3tdsm4n84qDYnlXYsfRRx/dxviMa0cdk/Fg+lD5jHHf+bvnnnv67ksxaN2Vd1HGNkX3fQoLIesu6vsyY+eFPicAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD/73+OYIZr"
+        },
+        "cleared": true
+      },
+      {
+        "enabled": false,
+        "action": {
+          "kind": "text"
+        },
+        "wire": "1b5b333b34485b7072657669657720756e617661696c61626c655d",
+        "downloads": 0,
+        "clip": {
+          "x": 8,
+          "y": 8,
+          "width": 289,
+          "height": 192
+        },
+        "text": [
+          "",
+          "",
+          "   [preview unavailable]",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "disposed": true,
+        "width": 289,
+        "height": 192,
+        "pixels": "eJzt3H/ITvcfx/E7Ei2RZq1FQvKHtKwtS0i0EGmaJGuaLEuRTYgihJYo+ZFfTZIov4psjUasMb9iafIrEfIzvxoWJj7rdb7X++pzfe5zzn2uc9/399q9+/mpR1znOte5Pud8Pp/3+fw4111VVeWqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGojevXu7devWFa1Zs6bieQJQs1WrVpW03X79+lU8T3ksXbrUhalJkyYVz1d9mjhxolu+fLnr3r17xfOCmg0aNCgqr88++yxxH9XjPXv2lHjvvffq5Pu7du3qNm7c6ObPn5/5M/WZHxOmhtp/sBh079499/nnn7tRo0ZVPE/17e7du9E5z5gxo+J5Qc12794dldeRI0cS93n8+HG1NtmrV686+f4xY8ZEx3v69Gnmz9Rnfozaqtrs7du3/xMx6MqVKxXPy/8LMahhyRKD3n//fde3b9/I69evKx6D6jM/ofPnzxODGphOnTq5Dz74wLVs2bLieUHN2rZtG5VX1rHMq1evKh6D6jM/ocYQgwYMGOA++eST6P8ff/xx9JlZs2ZF4+S0ejNw4EDXo0eP6HWrVq3c5MmT3dq1a92XX34Z+5l27dq5r776KppfmzJliuvcuXO1fVSOOm6bNm1ij6G6qvfD+qpj9+zZs4TylHZtFKNGjBjhVqxYEc0FhHVI56/vat++fepx9N3ar1u3brnKSJ/T/TQ85+bNm0fbP/roo5LtHTp0iL6vS5cu0WuVneYv1e9TXuK+Q3OAw4YNi85z/fr10fW3svO988470bHD7zS6pnq/T58+uY7vX/uwvJLyHsra5nUOM2fOdN9//72bN2+e69+/v2vWrFm1/fwY1LRpUzd06NCovWte8d13362z/GRtA6H/egzSNbd08ODBamNctc+4z6lMlTRW1XximE6ePFmyv+plXFJZ+Ptp3kpp8+bNsXm18p40aVLJe3F5TxuLjRs3rngsP50+fboYu37++edo26FDh1Kv8U8//VTjWCKNjfdnz55dsl1tRunvv/8u2b5jx45o+++//+7u379fkn+dk+4p/v6KDXHnqnTu3DnXunXr4r7WHjW+UAwM86p7jJLmQ/Ic33zzzTfV9s16/Wpq86onf/31V2x+njx5Et3H/P3tnPUZKwtLug56vzb5KbcNhBpTDFK6efNmdN+w81YaO3Zstc9ZDHr58mX074sXL9yJEyfc4cOH3bNnz9ylS5eK++7cubN4rFOnTkX37KNHjxa3zZ07t7ivxbM///yz2nfq/mH1Iryfff3111EsEMtTUgz64osvSs5XdUBzEjau13n47eTBgwep19jq7Zw5c3KVUd4YZNdi7969UTyydO3atZL9dT9XunPnTrR+o7qs8rXzvXz5cnFf9Wf0fUrffvtttbzqWiht2LAh1/GN+ttWXnbfqasYpNippHp44MABt3r1avfbb78V64U+36JFi+L+FoMsqfwVL+xclTS+z5ufcttAqDHFoFu3bpWs21u91vbwcxaDrM774x4dQ88lVRXGGW/evIn2W7ZsWckx7L7gtzH1fS2pnvr7W36OHTuWes5pc9LKm+6FrnCP9t/TmMaS6pOfl7g+vLHzs7FRuWoTg/x1TsVAS/7+aj9x7WPq1KnF/TW2tu1qt0qq+/7+KktL/hii3OOHssxJ+2pq8yrjuPVfjYMs+fHVj0HKi21XnNL4TGnfvn2581NuGwg1phikOuO/p3FxXJ0WPwaljft13Vzhfq2Yon7whx9+GNG8giV//uHq1avRtl27dhW36d5m99WRI0emnnNaDNI8hqUJEyaU5EcsPqk/pv11L1XStdDrH3/8MXq9f//+6LVirSv0B/OWUd4YpOvh3zMUFyx17NgxsbzVJlQWeubN2oYf761c9J5/b9H42BXG30nnkuX4obqOQSHFSH2/WN9m5cqVxff9GBReN40JlB49epQ7P3nagK8xxSBdE/+9t956q/heeI+3GKQxWNr3//rrry5L8u9Lmg93hfG5bdP8Xda2nhaDpk2blik/ml/S/uqXK2keRK81RnSFfr5eL168OHp99uzZ3GWUNwbFjXEsTodluWDBguI9PS59+umnJftb7PXHlxafFy1aVO17yz2+rz5ikO5TGmcnJX++0WKQjhseR/OGSe9lzU+eNuBrTDEobm3UkuK1v91ikNp72vdrXsgV5jA1x5tE6z/2GcU+u3/aet2FCxei15o/qOmc02KQ5gasTqXlR2t82v+7776L9v/jjz+i9TH7rJLWzY4fPx7937+vlitvDNJ3h8eyGKR1JtumvFnSsVQmGltoHsmuc9i33L59e7RdfdKqwvyNpbfffrtk3zzH99V1DBo8eHAxP/p+zSWo36r8WJzU+dn+FoOeP39e7VhpY4Gs+cnTBnyNKQaF11DrGZbCPqq/Lpb2/Ta3UG4/4cyZM9HnVDYaD1hdDteE46TFIK2nxbXrJHoWzeqn1p2VlixZEv2ra2t9g6T6k4XaiFL4WwHdF+siBtlcrNYLwv2TYoSdtyvM5Vic8NcaanN8X94YZHOOId0vXGENLPxd0o0bNxJjkK5deCyN110N/e+a8pO3DZjGFIMWLlxY8p4/Tg4/lzUG2fdrXFXO79RsDUxlrzUDq1NZPpsWgzQWt5T2/JPP1onUJ7A5GG3TXHxS3S2H3Sdt/GesD1+bGOTfR/y4VBX0F+JihM2dKObaWrfGxP4+tTm+KTcG6X6QVL5V3ng5fK5EzyRZvIiLQS5mbnPbtm3Rdj0DkTc/eduAaUwxSGVnc5Dafv369cR7X9YYpPGdtYstW7ZUe199r7hnkFRWVl8056S0adOmTOdc0281tIZs1yR8jlHjLf1+UeNB22Yxwr+X6fknS+FaeLns2SbFWFsz1njHzru2/SDriyiW2DY9D2lr4kkxwsatlo+kZ4byHt+UG4P8ehn3LLzNA6k/5G+3/khaDNK6uW3XOpr18fxnEcrNT942YBpTDLJYrWcptA5gSfez8HNZY5DY2MUVxsQ6vsr64cOH0Tab3w3p2UA/JfVblD+Vk7Hy1r3LtvnPGfrrNapjWvPXOMKfw/Sfj7W1ESWdd1Ww7rx169ZaldHw4cOLx1Le1XaUL8tjbWOQ/6yXxiJ6LsXiStpYyV/Ldt5zU0ltJOvxFWf98rL5b/Un/O1Jz6fb+Miul8pZ8c7e95+ZVX375ZdfinXN8pMUg1xhjlPPf/jPE8U9Z5k1P7VpA1WNLAbpWT0/6Xrq2b+4z9n4SO02Sz40trJ66SeVs18ffEOGDCnup75L0rFtzSwtheN5rYNaf8lPqqPq6/j9IP1tCUsWm/wxSF38LYIffvihJB+6VnZeYQyy8YHaenicuHUxxRKbB/HLdvr06cUxVtLfzbDxptLo0aNj9yn3+P61S0uak0q6XlqHC5+F9t/3+zyWNE9u65z+fUO/TXeFfqhij58UG8I1xjz5ydsGqv5DMchP/pjUj0HqR6rtqa5pPUrv1XV+9Fsn/Z5M5f5v+Ps+ag/qh6h+qE+c9ixifdO8v9aC0563qg216fHjx6c+q/NvPn651I/SM/H6LUk55arfzNVnOWRtA9Zns9RQY5DOVc+R+Pz3wxhU6fwC+J+LFy+WtNukMUlDRwwCUEnEIACVpnWihvr3sgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgofgHTn0lNA==",
+        "cleanup": "[viewer closed]",
+        "after": {
+          "clip": {
+            "x": 8,
+            "y": 8,
+            "width": 289,
+            "height": 192
+          },
+          "width": 289,
+          "height": 192,
+          "pixels": "eJzt3HuoZtMbB/ATiSRSJJGQJElEpCElSaREEpEiIppMQ6YIyR+akVBuuaYkl9yj5BYzbiGX3CNJLrnlllvsX9/drLf17vNeZ875ncx8Vn3i7L32evfZZ+9nr/Ws9c7MzEwzAwBA69RTT21uuummnvPPP3/BzwmOPPLIvvty+fLlC35OzI933nmnqcv3338/p+3vtNNOzTXXXCO2rYV99923eeSRR/pccMEFC35ec+HWW29tbr/99majjTbq2/7ggw/23Zd///33gp8r86PEoOeff7458cQTm0MOOWRO2z/ppJPa9n/55ZcF/13/q84555ymWz744IMFP6+5UMqWW27Zt3333Xdv78dLLrlEDFrHlRh0yy23zEv7YtDa23zzzZuDDjqo9fDDD68XMajYb7/9xKB13HzHoE022aTZe++9m1122WXBf9d1wfXXXy8GsU4ZFYM23HDD5rDDDmsOPfTQocdn7JY6G2+8cd/25DBy/xTpW487l+2226457bTT2hzkkiVLmp133rlv//77799+1mabbTaynT322KOtt80220zVfm2rrbZq29hrr73an9MXWbx4cXPjjTc2p5xyypxd/2233bY5+eST29iSvOsRRxwxsv40MWjHHXdszj777PaYnPuo33dmde4uebubb765ueqqq5rTTz+92XTTTYfWz9/h2GOPba699trmsssuaw444ICR7ec9tGzZsjY/eOCBB7bbxCBGxaAtttii+ffff9v9Rx111Kz9GRuUUj/vuTe7ZdxYLJ8/qCRelDo//PBDuy3xY1Rb3333XVuvzttO0n7t0ksvbfd/+eWX7TPTLa+++upaXfcNNtigufPOOwee008//TT0uEljUKnXLbfddtvA+nfcccfA+vn7D+rDZj41caFbXn/99TZed+snvnbLCy+80Pt/MWj9NW4s9t5777X7n3nmmVn7Hn/88Xbfp59+2rc9cxyPPfZYu//tt99u64yKQffff3/vXnzttdea6667rnnxxRd725KXTL2cQ8oTTzwxtK18domb6QdM036txKA///yz/e8ff/zRvPLKK+1z8+uvvzYffvjhWl33p556qvf577//fhsL77vvvl78HHbcJDEofY1SUi9t1/Ofl19+eV/9vF9Kye+VflDuh/K3y1i6rl9yfClffPFF2/5DDz3U/PPPP+22XKe6/gknnNCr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"
+        },
+        "cleared": false
+      }
+    ],
+    "machine": {
+      "kind": "skip"
+    },
+    "addon_sha256": "1f28c132c9c43e7d649d49e5acddad63660291296855bed59511e60a0558b61e",
+    "errors": [],
+    "disconnected": true
+  }
+}

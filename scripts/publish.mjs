@@ -27,7 +27,22 @@ if (await status() === 'unpublished') {
     '--registry=' + registry], {stdio: 'inherit'})
 }
 const deadline = Date.now() + 10 * 60_000
-while (await status() !== 'ready') {
+async function available() {
+  if (await status() !== 'ready') return false
+  // [LAW:verifiable-goals] 0.54.0 metadata advanced while the public tarball still returned CDN 404s.
+  const url = registry + '/' + name + '/-/' + name + '-' + version + '.tgz'
+  const artifact = await fetch(url, {signal: AbortSignal.timeout(15000)})
+  if (artifact.status === 404) {
+    await artifact.body?.cancel()
+    return false
+  }
+  if (!artifact.ok) throw new Error('npm archive returned ' + artifact.status)
+  const received = 'sha512-' + createHash('sha512')
+    .update(Buffer.from(await artifact.arrayBuffer())).digest('base64')
+  assert.equal(received, integrity)
+  return true
+}
+while (!await available()) {
   if (Date.now() >= deadline) throw new Error('Check registry processing and latest before retrying')
   console.log('Waiting for ' + name + '@' + version + ' to be available as latest')
   await sleep(15000)

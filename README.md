@@ -938,6 +938,12 @@ Give `selectTransfer(graphics.input, graphics, candidates)` the complete encoded
 
 The selected index identifies the original candidate. Apply the candidate's wrapper recipe in order, then write with your own encoder and writer. Supply measured forwarding and relay limits for the actual display route. A text or skip action leaves candidate bytes and references with the caller. Refresh the graphics detection and selection when the capture changes. [Installed and live comparison](research/implementation/D10.2.md).
 
+## Keep a preview on the current display
+
+Use `createViewer(connection)` for one image tile that follows a live connection. Plan from current graphics observations, encoded candidates and a one-based tile position and extent. On scroll, invalidate the connection's output and pass the updated position. As the grid changes, the viewer can move a whole tile in from the right or bottom edge. Inspect `action.bounds` before sending the placement.
+
+Commit the exact plan immediately before sending bytes and confirm the completed write with `placed(plan)`. Call `cancel(plan)` if the write is abandoned. When `remove()` authorizes Kitty deletion, commit that removal before sending it and confirm completion with `removed(removal)`. Call `cleared(plan)` after a caller-owned widget erasure. Only the host sends bytes to or clears a surface. [Installed viewer comparison](research/implementation/D10.3.md).
+
 ## Choose a preview and keep private data local
 
 ```js
