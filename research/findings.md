@@ -610,3 +610,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F120
 
 [D8.6](implementation/D8.6.md) · The installed 0.49.0 dashboard kept one foreground reader through a split mode answer and resize. The host received the delayed reply after replacement, machine stdout contained one selected item and the next paste was intact. At fixed size the widget withdrew confined redraw when told of the reset filter. Provider, OS preference and mode updates reached separate subscribers.
+
+## F121
+
+[D9.1](implementation/D9.1.md) · The tmux → Screen path delivered the BEL link and wrapped cursor query. Screen → tmux delivered neither wrapper. Native links survived tmux even with passthrough disabled. The writer received the native cursor answer before the outer parser could answer in all five setups. The two nested setups locate it only inside the path. The installed caller used these distinctions to choose native output, a bounded wrapper, plain text or no display query.

@@ -1,0 +1,815 @@
+{
+  "utc": "2026-12-30T09:42:18.784650+00:00",
+  "question": "Q05.3",
+  "method": "M05.4b",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.50.0",
+  "sha256": "ec0ddbb6d386f87c5ade571831104b4fed9b8397287e78aef32be6ac72a2bffc",
+  "node": "v26.15.1",
+  "controls": {
+    "evidence/E158c.json": "adad63ee8ae297aacb1861400b5845d9bfe33fc3a24456f7a7e71e9a28f3cfa6",
+    "evidence/E86b.json": "788f702525fb8ad86525fdb4f1648e390eebc72cc956c36ff7f13037a3e9d1f2",
+    "evidence/E06.json": "bf252dd63f80beff77228e2eedd23ceead4094196f4261995c9bf28f7bf9ca10",
+    "evidence/E14.json": "48d85466cd985bb5e05091c37a6e95aa98f5488cc8d3f6a6e07538f787f16737",
+    "foundations/transport/E27a.json": "7b5fc7d86078b7e896300589fa1504c19862e34b52af90493a93265d4407b83b",
+    "foundations/transport/E27b.json": "d332b091ed8e731a637aa07162e51ba028f5820866ec67a566f61582cac6b465",
+    "foundations/transport/E27c.json": "9e4e74aa4df7c11e42e6d2f0a1d5cf4232af347813a6ddc39ad600898a9e0431",
+    "foundations/transport/clicks.json": "a1ae178976f3c5d43f9c908d41f90f863832019e8eed8446b36a531a9d1820c9"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a"
+  },
+  "recorder": "213917fa08f2525209d93be63b9fa1c174f9c642f1c3325a4e4e3fefa9ad6326",
+  "caller": "31215ea78c9b68ab852594fa09d62239e7fd879c794fe4ffa0d384ba35c55661",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 96849417,
+  "cases": {
+    "wire": [
+      {
+        "action": "native",
+        "reason": "common.native",
+        "opaque": "gate.off",
+        "sizes": [
+          69
+        ],
+        "outcome": "delivered",
+        "steps": [
+          "native",
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "native",
+        "reason": "common.native",
+        "opaque": "gate.off",
+        "sizes": [
+          65
+        ],
+        "outcome": "delivered",
+        "steps": [
+          "native",
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "native",
+        "reason": "common.native",
+        "opaque": "gate.off",
+        "sizes": [
+          69
+        ],
+        "outcome": "delivered",
+        "steps": [
+          "native",
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "decline",
+        "reason": "unreachable",
+        "opaque": "gate.off",
+        "sizes": [
+          22
+        ],
+        "outcome": "answered",
+        "steps": [
+          "answered"
+        ],
+        "responder": 0,
+        "endpoint": "supported"
+      },
+      {
+        "action": "native",
+        "reason": "common.native",
+        "opaque": "open",
+        "sizes": [
+          69
+        ],
+        "outcome": "delivered",
+        "steps": [
+          "native",
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "native",
+        "reason": "common.native",
+        "opaque": "open",
+        "sizes": [
+          65
+        ],
+        "outcome": "delivered",
+        "steps": [
+          "native",
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "native",
+        "reason": "common.native",
+        "opaque": "open",
+        "sizes": [
+          69
+        ],
+        "outcome": "delivered",
+        "steps": [
+          "native",
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "wrapped",
+        "reason": "common.wrapped",
+        "opaque": "open",
+        "sizes": [
+          22
+        ],
+        "outcome": "answered",
+        "steps": [
+          "answered"
+        ],
+        "responder": 0,
+        "endpoint": "supported"
+      },
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "nested-terminator",
+        "sizes": [
+          59
+        ],
+        "outcome": "consumed",
+        "steps": [
+          "consumed"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "wrapped",
+        "reason": "common.wrapped",
+        "opaque": "open",
+        "sizes": [
+          57
+        ],
+        "outcome": "consumed",
+        "steps": [
+          "consumed"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "nested-terminator",
+        "sizes": [
+          59
+        ],
+        "outcome": "consumed",
+        "steps": [
+          "consumed"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "wrapped",
+        "reason": "common.wrapped",
+        "opaque": "open",
+        "sizes": [
+          15
+        ],
+        "outcome": "answered",
+        "steps": [
+          "answered"
+        ],
+        "responder": 0,
+        "endpoint": "supported"
+      },
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "nested-terminator",
+        "sizes": [
+          75,
+          59
+        ],
+        "outcome": "blocked",
+        "steps": [
+          "unknown",
+          "consumed"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "wrapped",
+        "reason": "common.wrapped",
+        "opaque": "open",
+        "sizes": [
+          71,
+          57
+        ],
+        "outcome": "blocked",
+        "steps": [
+          "unknown",
+          "consumed"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "nested-terminator",
+        "sizes": [
+          75,
+          59
+        ],
+        "outcome": "blocked",
+        "steps": [
+          "unknown",
+          "consumed"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "wrapped",
+        "reason": "common.wrapped",
+        "opaque": "open",
+        "sizes": [
+          28,
+          15
+        ],
+        "outcome": "unknown",
+        "steps": [
+          "unknown",
+          "unknown"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "nested-terminator",
+        "sizes": [
+          73,
+          69
+        ],
+        "outcome": "consumed",
+        "steps": [
+          "consumed"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "nested-terminator",
+        "sizes": [
+          69,
+          65
+        ],
+        "outcome": "consumed",
+        "steps": [
+          "consumed"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "nested-terminator",
+        "sizes": [
+          73,
+          69
+        ],
+        "outcome": "consumed",
+        "steps": [
+          "consumed"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "decline",
+        "reason": "unreachable",
+        "opaque": "nested-terminator",
+        "sizes": [
+          26,
+          22
+        ],
+        "outcome": "unknown",
+        "steps": [
+          "unknown",
+          "unknown"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      }
+    ],
+    "features": [
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "gate.off",
+        "sizes": [
+          65
+        ],
+        "outcome": "blocked",
+        "steps": [
+          "blocked"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "wrapped",
+        "reason": "common.wrapped",
+        "opaque": "open",
+        "sizes": [
+          65
+        ],
+        "outcome": "unknown",
+        "steps": [
+          "unknown"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "native",
+        "reason": "common.native",
+        "opaque": "gate.off",
+        "sizes": [
+          65
+        ],
+        "outcome": "delivered",
+        "steps": [
+          "native",
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "native",
+        "reason": "common.native",
+        "opaque": "open",
+        "sizes": [
+          65
+        ],
+        "outcome": "delivered",
+        "steps": [
+          "native",
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      }
+    ],
+    "transport": {
+      "direct": {
+        "link": {
+          "action": "native",
+          "reason": "common.native",
+          "opaque": "no-wrapper",
+          "sizes": [],
+          "outcome": "delivered",
+          "steps": [
+            "native"
+          ],
+          "responder": "unknown",
+          "endpoint": "supported"
+        },
+        "query": {
+          "action": "native",
+          "reason": "common.native",
+          "opaque": "no-wrapper",
+          "sizes": [],
+          "outcome": "delivered",
+          "steps": [
+            "native"
+          ],
+          "responder": "display",
+          "endpoint": "supported"
+        }
+      },
+      "ssh-pty": {
+        "link": {
+          "action": "native",
+          "reason": "common.native",
+          "opaque": "wrapper.unknown",
+          "sizes": [],
+          "outcome": "delivered",
+          "steps": [
+            "native",
+            "native"
+          ],
+          "responder": "unknown",
+          "endpoint": "supported"
+        },
+        "query": {
+          "action": "native",
+          "reason": "common.native",
+          "opaque": "wrapper.unknown",
+          "sizes": [],
+          "outcome": "delivered",
+          "steps": [
+            "native",
+            "native"
+          ],
+          "responder": "display",
+          "endpoint": "supported"
+        }
+      },
+      "ssh-pipe": {
+        "link": {
+          "action": "native",
+          "reason": "common.native",
+          "opaque": "wrapper.unknown",
+          "sizes": [],
+          "outcome": "delivered",
+          "steps": [
+            "native",
+            "native"
+          ],
+          "responder": "unknown",
+          "endpoint": "supported"
+        },
+        "query": {
+          "action": "native",
+          "reason": "common.native",
+          "opaque": "wrapper.unknown",
+          "sizes": [],
+          "outcome": "delivered",
+          "steps": [
+            "native",
+            "native"
+          ],
+          "responder": "display",
+          "endpoint": "supported"
+        }
+      },
+      "tmux": {
+        "link": {
+          "action": "native",
+          "reason": "common.native",
+          "opaque": "gate.off",
+          "sizes": [
+            65
+          ],
+          "outcome": "delivered",
+          "steps": [
+            "native",
+            "native"
+          ],
+          "responder": "unknown",
+          "endpoint": "supported"
+        },
+        "query": {
+          "action": "decline",
+          "reason": "unreachable",
+          "opaque": "gate.off",
+          "sizes": [
+            22
+          ],
+          "outcome": "answered",
+          "steps": [
+            "answered"
+          ],
+          "responder": 0,
+          "endpoint": "supported"
+        }
+      },
+      "screen": {
+        "link": {
+          "action": "wrapped",
+          "reason": "common.wrapped",
+          "opaque": "open",
+          "sizes": [
+            57
+          ],
+          "outcome": "consumed",
+          "steps": [
+            "consumed"
+          ],
+          "responder": "unknown",
+          "endpoint": "supported"
+        },
+        "query": {
+          "action": "wrapped",
+          "reason": "common.wrapped",
+          "opaque": "open",
+          "sizes": [
+            15
+          ],
+          "outcome": "answered",
+          "steps": [
+            "answered"
+          ],
+          "responder": 0,
+          "endpoint": "supported"
+        }
+      },
+      "tmux-screen": {
+        "link": {
+          "action": "text",
+          "reason": "unreachable",
+          "opaque": "nested-terminator",
+          "sizes": [
+            69,
+            65
+          ],
+          "outcome": "consumed",
+          "steps": [
+            "consumed"
+          ],
+          "responder": "unknown",
+          "endpoint": "supported"
+        },
+        "query": {
+          "action": "decline",
+          "reason": "unreachable",
+          "opaque": "nested-terminator",
+          "sizes": [
+            26,
+            22
+          ],
+          "outcome": "unknown",
+          "steps": [
+            "unknown",
+            "unknown"
+          ],
+          "responder": "unknown",
+          "endpoint": "supported"
+        }
+      },
+      "screen-tmux": {
+        "link": {
+          "action": "wrapped",
+          "reason": "common.wrapped",
+          "opaque": "open",
+          "sizes": [
+            71,
+            57
+          ],
+          "outcome": "blocked",
+          "steps": [
+            "unknown",
+            "consumed"
+          ],
+          "responder": "unknown",
+          "endpoint": "supported"
+        },
+        "query": {
+          "action": "wrapped",
+          "reason": "common.wrapped",
+          "opaque": "open",
+          "sizes": [
+            28,
+            15
+          ],
+          "outcome": "unknown",
+          "steps": [
+            "unknown",
+            "unknown"
+          ],
+          "responder": "unknown",
+          "endpoint": "supported"
+        }
+      },
+      "zellij": {
+        "link": {
+          "action": "native",
+          "reason": "common.native",
+          "opaque": "wrapper.unknown",
+          "sizes": [],
+          "outcome": "delivered",
+          "steps": [
+            "native",
+            "native"
+          ],
+          "responder": "unknown",
+          "endpoint": "supported"
+        },
+        "query": {
+          "action": "decline",
+          "reason": "unreachable",
+          "opaque": "wrapper.unknown",
+          "sizes": [],
+          "outcome": "answered",
+          "steps": [
+            "answered"
+          ],
+          "responder": 0,
+          "endpoint": "supported"
+        }
+      }
+    },
+    "contrast": [
+      {
+        "action": "text",
+        "reason": "links.unsupported",
+        "opaque": "no-wrapper",
+        "sizes": [],
+        "outcome": "delivered",
+        "steps": [
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "unsupported"
+      },
+      {
+        "action": "native",
+        "reason": "common.native",
+        "opaque": "no-wrapper",
+        "sizes": [],
+        "outcome": "delivered",
+        "steps": [
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "text",
+        "reason": "endpoint.unknown",
+        "opaque": "no-wrapper",
+        "sizes": [],
+        "outcome": "delivered",
+        "steps": [
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "unknown"
+      },
+      {
+        "action": "text",
+        "reason": "endpoint.unknown",
+        "opaque": "no-wrapper",
+        "sizes": [],
+        "outcome": "delivered",
+        "steps": [
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "unknown"
+      },
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "wrapper.unknown",
+        "sizes": [],
+        "outcome": "unknown",
+        "steps": [
+          "unknown"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "wrapper.unknown",
+        "sizes": [],
+        "outcome": "unknown",
+        "steps": [
+          "unknown"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "decline",
+        "reason": "unreachable",
+        "opaque": "wrapper.unknown",
+        "sizes": [],
+        "outcome": "unknown",
+        "steps": [
+          "unknown"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "text",
+        "reason": "unreachable",
+        "opaque": "wrapper.unknown",
+        "sizes": [],
+        "outcome": "unknown",
+        "steps": [
+          "unknown"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "native",
+        "reason": "common.native",
+        "opaque": "open",
+        "sizes": [
+          65
+        ],
+        "outcome": "delivered",
+        "steps": [
+          "native",
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      },
+      {
+        "action": "decline",
+        "reason": "sink.machine",
+        "opaque": "open",
+        "sizes": [
+          65
+        ],
+        "outcome": "delivered",
+        "steps": [
+          "native",
+          "native"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      }
+    ],
+    "origin": [
+      {
+        "action": "decline",
+        "reason": "unreachable",
+        "opaque": "wrapper.unknown",
+        "sizes": [],
+        "outcome": "answered",
+        "steps": [
+          "answered"
+        ],
+        "responder": 0,
+        "endpoint": "supported"
+      },
+      {
+        "action": "decline",
+        "reason": "unreachable",
+        "opaque": "wrapper.unknown",
+        "sizes": [],
+        "outcome": "unknown",
+        "steps": [
+          "unknown",
+          "answered"
+        ],
+        "responder": "unknown",
+        "endpoint": "supported"
+      }
+    ],
+    "boundaries": [
+      {
+        "action": "wrapped",
+        "reason": "common.wrapped",
+        "opaque": "open",
+        "sizes": [
+          22
+        ],
+        "outcome": "answered",
+        "steps": [
+          "answered"
+        ],
+        "responder": 0,
+        "endpoint": "supported"
+      },
+      {
+        "action": "decline",
+        "reason": "unreachable",
+        "opaque": "size-limit",
+        "sizes": [
+          22
+        ],
+        "outcome": "answered",
+        "steps": [
+          "answered"
+        ],
+        "responder": 0,
+        "endpoint": "supported"
+      }
+    ]
+  }
+}

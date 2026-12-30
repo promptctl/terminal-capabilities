@@ -15,6 +15,10 @@ export type WatchAudience = (initial: Membership) => Readonly<{
   subscribe(notify: () => void): () => void
   close(): void
 }>
+// Reuse delivery.path from detectDelivery(recipient.destination, request.operation).
+// Match by attachment scope, independent of array order. Send Connection.update a
+// target with the new generation and path before dispatch. Close only detached owners.
+// Use E79b/c and test/connection.test.mjs for the stale and unaffected subscription arms.
 // Compare both physical outputs, old callback and successor input during a gated query.
 // On detach or a changed relay withdraw affected keyboard, screen and link answers.
 // Withhold membership once. Never infer that all clients are known from a pane size.

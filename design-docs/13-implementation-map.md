@@ -19,7 +19,7 @@ The `src/*.stub.d.ts` files contain types only. The normal build checks them wit
 | [evidence.ts](../src/evidence.ts), [operations.ts](../src/operations.ts), [decision.ts](../src/decision.ts) | Scoped observations, operation names, reasons and policy. Keep support, permission, current state and measured effects separate. Introduce new operations here only when they can fail independently. |
 | [framer.ts](../src/framer.ts), [coordinator.ts](../src/coordinator.ts), [session.ts](../src/session.ts) | One host input loop feeds D8.2. The coordinator shares the write and retains unresolved shapes. Each session associates readings with an attachment and responder. Disconnecting a subscriber must leave the host reader alive. |
 | [layout.ts](../src/layout.ts), [frame.ts](../src/frame.ts), D8.6 | First answer from supplied facts, then explicit optional probes. A selector reads an immutable view. A caller can subscribe to changes without recreating the session. Distinguish a changed formatter or registration from a resized grid. |
-| [routes.ts](../src/routes.ts), [audience.ts](../src/audience.ts) | D9.1 derives ordered hops. D9.2 extracts the existing envelope arithmetic in `audience.ts`. D10.2 and D13.2 supply protocol framing counts. Check each limit after escaping at that hop. |
+| [routes.ts](../src/routes.ts), [audience.ts](../src/audience.ts) | D9.1 derives ordered hops and exposes `measureFrame` and `measureEnvelope` in `audience.ts`. D10.2 and D13.2 supply protocol framing counts. Check each limit after escaping at that hop. |
 | [appearance.ts](../src/appearance.ts), [surfaces.ts](../src/surfaces.ts) | Record successful acquisitions and release them on the original surface. D11 and D12 use handler registrations and ownership changes to avoid clearing a successor's work. |
 | [examples](../examples/), [research/implementation](../research/implementation/) | The application owns encoding, scheduling and actual writes. Keep independent observers, development encoders, private providers and native harnesses outside the shipped graph. |
 
@@ -44,17 +44,21 @@ Read each group top to bottom. The test column names an existing suite to extend
 
 | Ticket and source | Reuse and extend | Existing tests | Observation that matters |
 | --- | --- | --- | --- |
-| D9.1 [layers](../src/layers.stub.d.ts) | `versions.ts`, `tmux.ts`, `routes.ts` | [routes](../test/routes.test.mjs) | Reverse the layer order. Compare [outer bytes](../research/implementation/D2.2.md) with the actual answering hop. |
+| D9.1 [layers](../src/layers.ts) | [observations](../src/relays.ts), `tmux.ts`, `routes.ts` | [layers](../test/layers.test.mjs) | [E158c and E159](../research/implementation/D9.1.md) separate native replies from the outer query, wrapper size and linked cells. |
 | D9.2 [delivery](../src/delivery.stub.d.ts) | D9.1, `audience.ts` | [audience](../test/audience.test.mjs) | Check [mixed client delivery](../research/findings.md#f49) with one common encoding, private writers and ambiguous returns. |
-| D9.3 [membership](../src/membership.stub.d.ts) | D8.6, D9.2 | [adoption](../test/adoption.test.mjs) | Replace a [live client](../research/implementation/C8.md) without resizing. Compare callbacks, late input and unaffected clients. |
+| D9.3 [membership](../src/membership.stub.d.ts) | D8.6, D9.2 | [connection](../test/connection.test.mjs) | Replace a [live client](../research/implementation/C8.md) without resizing. Compare callbacks, late input and unaffected clients. |
 | D9.4 [remote PTY study](../research/implementation/D9.4.stub.md) | [Latency controls](../research/implementation/latency.md) | [timing](../research/implementation/test_latency.py) | Pair a real remote PTY and a local control. Keep simulated delay separate. |
+
+1. **D9.2**. Follow the [installed caller](../research/implementation/layers.mjs). Use `detectDelivery(destination, request.operation).client(channel)` for each member. Ask `planAudience` for a common representation. Contrast E86b clients with opposite feature and gate settings. Two private successes may rely on different wrappers. Include an incomplete membership and two indistinguishable returns from [E14](../research/evidence/E14.json).
+2. **D9.3**. Start with the [D8.6 replacement controls](../research/implementation/D8.6.md). Compare [E79b](../research/evidence/E79b.json) and [E79c](../research/evidence/E79c.json). Gate a query across same-size replacement and a settings-only change. Check each affected connection, the unaffected subscriber and successor input.
+3. **D9.4**. Use [E27a](../research/foundations/transport/E27a.json) for local SSH and [E158c](../research/evidence/E158c.json) for the pane answer. Measure both peers on a dedicated remote PTY and pair each reply with an observed request before timing it.
 
 ### D10 · Image viewers
 
 | Ticket and source | Reuse and extend | Existing tests | Observation that matters |
 | --- | --- | --- | --- |
 | D10.1 [graphics](../src/graphics.stub.d.ts) | D9.1, `replies.ts`, `operations.ts`, `preview.ts` | [transfers](../test/transfers.test.mjs) | Compare an [advertised but dropped image](../research/implementation/C5.md) and a silent placement. |
-| D10.2 [image-transfer](../src/image-transfer.stub.d.ts) | D9.2, D10.1 and `planPreview` | [transfers](../test/transfers.test.mjs) | Check the limiting frame, decoder assembly and [receiver file visibility](../research/foundations/images/study.md). |
+| D10.2 [image-transfer](../src/image-transfer.stub.d.ts) | D9.1 envelope sizing, D10.1 and `planPreview` | [transfers](../test/transfers.test.mjs) | Check the limiting frame, decoder assembly and [receiver file visibility](../research/foundations/images/study.md). |
 | D10.3 [viewer](../src/viewer.stub.d.ts) | D8.6, D10.1–2, live layout | [layout](../test/layout.test.mjs) | Observe [tile bounds and removal](../research/implementation/kitty-scroll.md) through scroll, resize and replacement. |
 | D10.4 [image-animation](../src/image-animation.stub.d.ts) | D10.1 and D10.3, `kittyFeatures` | [transfers](../test/transfers.test.mjs) | Compare two distinguishable frames, composition and placeholder anchoring. Verify static and text fallbacks. |
 
@@ -81,5 +85,5 @@ Read each group top to bottom. The test column names an existing suite to extend
 | Ticket and source | Reuse and extend | Existing tests | Observation that matters |
 | --- | --- | --- | --- |
 | D13.1 [selection-access](../src/selection-access.stub.d.ts) | D9.1, `tmuxClipboard`, `planClipboard` | [transfers](../test/transfers.test.mjs) | Identify [the changed provider](../research/implementation/C7.md) and prove routine inspection made no read. |
-| D13.2 [selection-size](../src/selection-size.stub.d.ts) | D9.2 envelope arithmetic, D13.1 | [transfers](../test/transfers.test.mjs) | Exact fit and first overflow after framing and escaping. Retain counts only. |
+| D13.2 [selection-size](../src/selection-size.stub.d.ts) | D9.1 envelope arithmetic, D13.1 | [transfers](../test/transfers.test.mjs) | Exact fit and first overflow after framing and escaping. Retain counts only. |
 | D13.3 [selection-exchange](../src/selection-exchange.stub.d.ts) | D8.2, D8.6, D13.1–2 and `clipboardOutcome` | [transfers](../test/transfers.test.mjs) | Revoke a grant and replace a provider mid-request. Verify one handoff, [ambiguous emptiness](../research/findings.md#f80) and intact user input. |

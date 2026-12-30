@@ -459,3 +459,12 @@ if (reports.join() !== ',reset' || liveConnection.read(geometryCapability()).res
   throw Error('Connection facts')
 }
 liveConnection.close()
+
+import {detectDelivery, measureEnvelope, measureFrame, type Destination, type Delivery} from 'terminal-capabilities'
+const peer: Destination = {writer: {output: {kind: 'tty'}}, localPlatform: 'darwin',
+  layers: [{kind: 'ssh', implementation: 'AsyncSSH', version: '2.24.2', remotePlatform: 'linux', remotePty: true}],
+  display: {build: {product: 'xterm.js', version: '6.0.0'}}}
+const recipient: Delivery = detectDelivery(peer, 'cursor.query')
+const cpr = new Uint8Array([27, 91, 54, 110])
+if (recipient.plan(cpr, 'paired').action !== 'native' || recipient.responder !== 'display') throw Error('SSH route')
+measureEnvelope(measureFrame(cpr), [{kind: 'screen', enabled: true, limit: 8}])

@@ -1,5 +1,5 @@
 import type {catalogue} from './catalogue.js'
-import {context, display, type textDecision} from './decision.js'
+import {context, display, interactive, type textDecision} from './decision.js'
 import {hostDepths as bits, reason, type Capture, type DiagnosticFacts, type Reasons, type Support} from './evidence.js'
 import type {Depth} from './preferences.js'
 import {terminfoDepth} from './terminfo.js'
@@ -158,7 +158,7 @@ export function independent<K extends Independent>(input: Capture, operation: K)
     if (input.glyph === 'ascii') blocks.push(reason('glyph.ascii'))
     if (input.glyph === 'auto' && !utf8 && support === 'unknown') blocks.push(reason('glyph.unknown'))
   } else {
-    if (!display(input) || input.role === 'pager') blocks.push(reason('sink.noninteractive'))
+    if (!interactive(input)) blocks.push(reason('sink.noninteractive'))
     if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))
     if (input.motion === 'never') blocks.push(reason('motion.disabled'))
     if (input.motion === 'auto' && (continuousIntegration(input) || input.env.TERM === 'dumb' || support !== 'supported')) {

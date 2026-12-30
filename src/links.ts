@@ -43,7 +43,7 @@ function identify({source, identity}: DisplayIdentity): Build | undefined {
 }
 
 // [LAW:one-source-of-truth] An unmatched display identity also displaces a weaker environment hint.
-function identity(input: DiagnosticFacts, display?: DisplayIdentity) {
+export function linkIdentity(input: DiagnosticFacts, display?: DisplayIdentity) {
   if (input.build) return {build: input.build, source: 'declared'} as const
   if (display) return {build: identify(display), source: display.source, at: display.at} as const
   // [LAW:domain-language] A remote process environment cannot identify the receiving widget.
@@ -79,7 +79,7 @@ export function linkPolicy(input: DiagnosticFacts, rules: ReturnType<typeof cata
 export function linkDecision(input: DiagnosticFacts, rules: ReturnType<typeof catalogue>,
   text: ReturnType<typeof textDecision>, observed?: DisplayIdentity) {
   const plain = text.advice
-  const selected = identity(input, observed)
+  const selected = linkIdentity(input, observed)
   const parser = selected?.build && {...rules.lookup(selected.build, 'osc8.parser'),
     source: selected.source, ...('at' in selected && {at: selected.at})}
   const {facts, blocks, preference, support, delivery, forced} = linkPolicy(input, rules, parser?.inferred ?? 'unknown')

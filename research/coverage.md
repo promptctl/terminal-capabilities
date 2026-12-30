@@ -79,6 +79,7 @@ W2, W7 and W8. `selectInput`, `interpretKeyboard`, `keyEventStrategy`, `planMode
 
 | Operation and recipient | Recognised | Researched | Modelled | Detected | Integrated | Maintained |
 | --- | --- | --- | --- | --- | --- | --- |
+| Renderer through ordered relays | links, cursor replies, style changes | [D9.1](implementation/D9.1.md), [F32](foundations/transport/study.md) | per-hop readbacks, version, return path and budget | native, consumed, transformed, wrapped and unknown | installed 0.50.0 caller on tmux, Screen, Zellij and local SSH controls | [replay and challenges](implementation/test_layers.py) |
 | Piped stdin and controlling terminal | cooked line or raw key | [D1.2](implementation/D1.2.md) | reader, grant and starting mode | line, key or unavailable | picker | private input remained separate |
 | kitty and tmux | keyboard flags, modifiers and event phases | [F65](findings.md#f65), [D8.1](implementation/D8.1.md) | gesture, scope, bytes and callbacks | encoding, phase, modifier and collisions | 0.44.0 editor replay | protocol change and filtered release in replay |
 | Shared input and a successor | attributed queries and cancellation | [C8](implementation/C8.md), [D8.2](implementation/D8.2.md) | route, reader, framing and layout | attribution and shared exchange | 0.45.0 stream adapter | split cancellation and late cursor report to successor |
