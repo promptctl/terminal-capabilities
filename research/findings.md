@@ -622,3 +622,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F123
 
 [D9.3](implementation/D9.3.md) · An installed membership watcher switched a measured mixed audience from plain destinations to native links when one receiver changed at the same size. The old response retired and reached unhandled successor input before a key and paste. Its old state did not become current. The unaffected member retained its attachment and subscription. The control held the response to prove ordering.
+
+## F124
+
+[D9.4](implementation/D9.4.md) · The matched direct and host-only OpenSSH guest PTYs returned the same display CPR, with application prompt medians of 0.88 ms and 27.73 ms in three trials each. In four gated handoffs the same bytes reached only the successor before its ordinary key and bracketed paste. The first-frame pixel crop was positive before either path queried. Two deliberately suppressed returns remained censored. Scope the result to the recorded builds, actors and transport.

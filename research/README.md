@@ -224,6 +224,8 @@ The [registered comparisons](comparisons.md) extend this procedure. The [validat
 
 ## Check the library against the studies
 
+[Remote PTY delivery](implementation/D9.4.md) pairs a direct PTY with an actual OpenSSH guest and records first visible paint, return origin and late input. Replay the paired evidence with `python3 -IB research/implementation/remote_pty_read.py`. The reader uses no remote system or detector.
+
 [Ordered layers](implementation/D9.1.md) compares an installed renderer with private tmux and Screen PTYs, including reversed nesting, and with the [transport controls](foundations/transport/study.md). Replay the wire, grid, responder and four forwarding choices using `python3 -IB research/implementation/layers_read.py`. The study includes the commands for fresh collection and reader challenges.
 
 The [package boundary](implementation/A1.md), [scoped observations](implementation/A2.md), [version claims](implementation/A3.md) and [writer comparison](implementation/A4.md) record the implementation questions, controls, scripts and results. Replay the installed writers without npm using `python3 -IB research/implementation/read.py research/evidence/E37b.json`. A fresh POSIX measurement needs Node, Chrome, Python 3.10+ and the root development dependencies. Run `npm run test:packed -- --writers /path/to/new.json` with a fresh filename.
