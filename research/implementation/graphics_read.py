@@ -63,9 +63,11 @@ def compare(cases, sixel, kitty, inline):
 
 
 def read(record):
-    source = inputs(record,'Q10.1','M10.5b','graphics',FILES,'0.53.0','D10.1.md',dispatcher=False)
+    version = record['package']
+    require(version in ('0.53.0','0.53.1'), 'archive version')
+    source = inputs(record,'Q10.1','M10.5b','graphics',FILES,version,'D10.1.md',dispatcher=False)
     return compare(record['cases'], *source)
 
 
 if __name__ == '__main__':
-    report(read(load('E163c')))
+    report(read(load('E163d')))

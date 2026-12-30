@@ -9,7 +9,8 @@ from graphics_read import compare, load, read
 
 class Graphics(unittest.TestCase):
     def test_retained(self):
-        self.assertTrue(all(read(load('E163c')).values()))
+        for result in ('E163c','E163d'):
+            self.assertTrue(all(read(load(result)).values()))
 
     def test_reasons_and_results_are_independent(self):
         saved = load('E163c')
