@@ -1,7 +1,7 @@
-import {effect} from './decision.js'
+import type {effect} from './decision.js'
 import {copyScope, sameScope, type Capture, type Observation, type Operation, type Scope} from './evidence.js'
-import {operations, previews} from './operations.js'
-import {planPreview, type Preview} from './preview.js'
+import {operations} from './operations.js'
+import {imageEffect, planPreview, type Preview} from './preview.js'
 import {replyKey} from './replies.js'
 import type {SessionSnapshot} from './session.js'
 
@@ -143,11 +143,10 @@ export function detectGraphics(view: SessionSnapshot, observations: GraphicsObse
   const {scope, valid, evidence, current} = observe(view, observations)
   function check(operation: ImageOperation) {
     if (!images().includes(operation)) throw new TypeError('Unknown image operation')
-    const options = {block: valid ? undefined : 'image.stale-scope',
-      ...(previews.some(transfer => transfer === operation) && {grant: 'image.grant-required'})}
-    const initial = effect(current, operation, options)
+    const options = {block: valid ? undefined : 'image.stale-scope'}
+    const initial = imageEffect(current, operation, options)
     return initial.usable && initial.delivery.steps.some(step => step.kind === 'wrapped') ?
-      effect(current, operation, {...options, block:'image.framing-required'}) : initial
+      imageEffect(current, operation, {block:'image.framing-required'}) : initial
   }
   function plan(candidates: readonly Preview[]) {
     const selected = planPreview(current, valid ? candidates : [])

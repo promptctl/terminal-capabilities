@@ -636,3 +636,6 @@ The largest command before escaping can differ from the limiting command after r
 ## F127
 
 Kept previews require both a current recipient and an attributed grid. A Kitty tile scrolled with its text and was placed again at a revised anchor after resize. A separate receiver at the same dimensions did not receive its queued write or cleanup. On the widget, disabled inline decoding left an eligible text fallback without opening a transfer. An observation of the old tile permits neither a fresh write to the replacement nor a claim about widget cleanup. [Installed viewer comparison](implementation/D10.3.md).
+## F128
+
+A display's static graphics, frame uploads, playback, composition and placeholder anchors are independently observable. Kitty 0.51.1 advanced through distinct coloured frames without another sender write and moved both colours during scroll. An invalid composition preserved the old frame. Addressed glyphs anchored the four-colour fixture and ordinary text erasure removed the pixels. A current installed viewer used independent observations and path facts to select advanced operations, an ordinary static image, text or no write. [Animation and placeholder comparison](implementation/D10.4.md).

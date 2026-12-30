@@ -92,3 +92,4 @@ export {watchAudience, type WatchAudience, type AudienceWatch, type Membership, 
 export {detectGraphics, type Graphics, type GraphicsObservation, type ImageOperation, type ImageTrial, type DetectGraphics} from './graphics.js'
 export {selectTransfer, type ImageCandidate} from './image-transfer.js'
 export {createViewer, type Tile, type PreviewPlan, type PreviewRemoval, type CreateViewer} from './viewer.js'
+export {detectAnimation, type Animation, type AnimationFeature, type DetectAnimation} from './image-animation.js'

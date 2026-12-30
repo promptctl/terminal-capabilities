@@ -58,7 +58,7 @@ const mouse = ['mouse.press', 'mouse.move', 'mouse.drag', 'mouse.release', 'mous
   'mouse.mode.1016.enable', 'mouse.mode.1016.restore'] as const
 export const previews = ['image.sixel', 'image.kitty.inline', 'image.kitty.file', 'image.kitty.shared',
   'image.iterm.single', 'image.iterm.multipart'] as const
-export const kittyFeatures = ['image.kitty.delete', 'image.kitty.animation', 'image.kitty.composition',
+export const kittyFeatures = ['image.kitty.delete', 'image.kitty.frames', 'image.kitty.animation', 'image.kitty.composition',
   'image.kitty.placeholders'] as const
 const selections = ['clipboard.52.clipboard.write', 'clipboard.52.primary.write',
   'clipboard.52.clipboard.read', 'clipboard.52.primary.read', 'clipboard.5522.clipboard.write',

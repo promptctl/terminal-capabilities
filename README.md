@@ -944,6 +944,12 @@ Use `createViewer(connection)` for one image tile that follows a live connection
 
 Commit the exact plan immediately before sending bytes and confirm the completed write with `placed(plan)`. Call `cancel(plan)` if the write is abandoned. When `remove()` authorizes Kitty deletion, commit that removal before sending it and confirm completion with `removed(removal)`. Call `cleared(plan)` after a caller-owned widget erasure. Only the host sends bytes to or clears a surface. [Installed viewer comparison](research/implementation/D10.3.md).
 
+## Refine a Kitty preview with advanced graphics
+
+Pass the issued viewer plan to `detectAnimation(plan, requiredFeatures)`. Request `image.kitty.frames` for new frame data and `image.kitty.animation` for playback. The composition and placeholder operations can be requested independently. The result explains each effect on this display and can keep an ordinary static tile or the viewer's text fallback.
+
+Check `current()` before sending advanced commands. It authorizes the advanced action only after the viewer accepts the matching base placement. Use an ordinary visible encoding for static fallback. The caller owns the frame data, pixel composition rectangle, image IDs and placeholder cells. [Measured playback and fallbacks](research/implementation/D10.4.md).
+
 ## Choose a preview and keep private data local
 
 ```js

@@ -2,18 +2,20 @@ import type {Connection, TerminalView} from './connection.js'
 import {textDecision} from './decision.js'
 import {copyScope, reason, sameScope, type Reasons, type Scope} from './evidence.js'
 import {selectGeometry} from './geometry.js'
-import {detectGraphics, type GraphicsObservation, type ImageOperation} from './graphics.js'
+import {detectGraphics, type Graphics, type GraphicsObservation, type ImageOperation} from './graphics.js'
 import {selectTransfer, type ImageCandidate} from './image-transfer.js'
 
 export type Tile = Readonly<{row: number; column: number; columns: number; rows: number}>
 type Placement = Readonly<{kind: 'place' | 'repaint'; bounds: Tile; index: number}>
 type Otherwise = Readonly<{kind: 'text' | 'skip'}>
+export const placementGraphics = 'placementGraphics'
 export type PreviewPlan = Readonly<{
   scope: Scope
   transfer: ReturnType<typeof selectTransfer>
   action: Placement | Otherwise
   reasons: Reasons<string>
   current(): boolean
+  [placementGraphics](): Readonly<{graphics: Graphics; owns(): boolean}> | undefined
 }>
 export type PreviewRemoval = Readonly<{
   kind: 'remove'
@@ -101,7 +103,13 @@ export function createViewer(connection: Connection) {
         fresh.session.input === input && fresh.session.observationSequence === observationSequence &&
         fresh.layout === view.layout && size?.columns === freshSize?.columns && size?.rows === freshSize?.rows
     }
-    const result = Object.freeze({scope,transfer,action:Object.freeze(action),reasons,current})
+    function binding(this: PreviewPlan) {
+      if (this !== result || !current()) return
+      return Object.freeze({graphics,owns:() => current() && owned?.plan === result && !writing})
+    }
+    const result = {scope,transfer,action:Object.freeze(action),reasons,current,[placementGraphics]:binding}
+    Object.defineProperty(result,placementGraphics,{enumerable:false})
+    Object.freeze(result)
     next = {plan:result,attachment:attachmentId,
       observation:{scope:graphics.scope,trials:graphics.evidence.trials},family}
     return result

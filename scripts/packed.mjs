@@ -58,6 +58,8 @@ try {
     ['--graphics', ['graphics.mjs', 'graphics.py']],
     ['--image-transfer', ['image_transfer_trial.mjs', 'image_transfer_trial.py']],
     ['--viewer', ['viewer_native.mjs', 'viewer_trial.py', 'viewer_widget.mjs']],
+    ['--image-animation', ['image_animation_trial.mjs', 'image_animation_trial.py']],
+
 
 
     ['--layers', ['layers.mjs', 'layers.py']],
