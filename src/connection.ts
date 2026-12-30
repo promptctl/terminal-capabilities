@@ -4,6 +4,7 @@
 import {openSession, type SessionSnapshot, type createSession} from './session.js'
 import type {LiveLayout, Layout} from './layout.js'
 import {catalogue} from './catalogue.js'
+import type {DestinationCapture} from './layers.js'
 import type {Query} from './replies.js'
 import {captureTarget, reason, type Target, type Reasons} from './evidence.js'
 import type {Dispatcher} from './dispatcher.js'
@@ -13,6 +14,7 @@ import {readDefaults} from './defaults.js'
 import {fromCapture, type Advice, type Snapshot} from './snapshot.js'
 
 type TerminalTarget = Target & {readonly output: GeometryWriter}
+type Attachment = TerminalTarget | Readonly<{observed: DestinationCapture}>
 export type TerminalView = Readonly<{
   session: SessionSnapshot
   geometry: Geometry
@@ -39,9 +41,9 @@ export type Connection = Readonly<{
   probe: ReturnType<typeof createSession>['probe']
   declare: ReturnType<typeof createSession>['declare']
   invalidate: ReturnType<typeof createSession>['invalidate']
-  update(target: TerminalTarget, systemAppearance?: TerminalView['systemAppearance']): void
+  update(target: Attachment, systemAppearance?: TerminalView['systemAppearance']): void
   suspend(): void
-  resume(target: TerminalTarget): void
+  resume(target: Attachment): void
   close(): void
 }>
 export type ConnectTerminal = typeof connectTerminal
@@ -140,11 +142,11 @@ function sameData(a: unknown, b: unknown): boolean {
 
 // [LAW:no-ambient-temporal-coupling] A widget's handler and dimensions may change on the same wire.
 function sameAttachment(before: Snapshot, after: Snapshot) {
-  function binding({input}: Snapshot) {
+  function binding({input, displayIdentity}: Snapshot) {
     const {scope, output, receiver, inputs, path, build} = input
     const e = output.endpoint
     const readers = inputs?.checks.map(({endpoint: e}) => [e.platform, e.handle, e.display, e.process, e.transport])
-    return [scope, output.kind, output.isTTY, e?.platform, e?.handle, e?.display, e?.process, e?.transport,
+    return [scope, displayIdentity?.identity, output.kind, output.isTTY, e?.platform, e?.handle, e?.display, e?.process, e?.transport,
       receiver?.handle, path, build, readers]
   }
   const was = before.input.inputs?.raw
@@ -184,9 +186,10 @@ export function connectTerminal(target: TerminalTarget, host: ConnectionHost = {
   if (dispatcher?.layout && dispatcher.layout !== layout) throw new Error('Dispatcher uses a different layout')
   let appearance = host.systemAppearance
   const rules = catalogue()
-  function capture(next: TerminalTarget) {
-    const {input, output} = captureTarget(next)
-    const view = fromCapture(input, rules)
+  function capture(next: Attachment) {
+    const observed = 'observed' in next ? next.observed : undefined
+    const {input, output} = 'observed' in next ? next.observed : captureTarget(next)
+    const view = fromCapture(input, rules, observed?.report)
     return {view, geometry: layout ? undefined : writerGeometry(input, output)}
   }
   const initial = capture(target)
@@ -252,7 +255,7 @@ export function connectTerminal(target: TerminalTarget, host: ConnectionHost = {
     last = next.geometry
     changed()
   })
-  function replace(next: TerminalTarget, resume: boolean, preference = appearance) {
+  function replace(next: Attachment, resume: boolean, preference = appearance) {
     let geometry: Geometry | undefined
     session.refresh(() => {
       const fresh = capture(next)

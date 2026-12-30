@@ -49,6 +49,7 @@ export type Explanation<K extends keyof Advice> = ReturnType<typeof details> & R
 }>
 export type Snapshot = Readonly<{
   input: Capture
+  displayIdentity?: DisplayIdentity | undefined
   vtOutput: Capture['vtOutput']
   check<K extends keyof Advice>(operation: K): Advice[K]
   explain<K extends keyof Advice>(operation: K): Explanation<K>
@@ -84,7 +85,8 @@ function evaluate(input: Capture, rules: Catalogue, history: readonly Correction
   }
   // [LAW:effects-at-boundaries] The local input contains private data. Only explicit reports are for sharing.
   const view = {input, vtOutput: input.vtOutput, check, explain, correct, correctFor}
-  Object.defineProperty(view, 'input', {enumerable: false})
+  Object.defineProperties(view, {input: {enumerable: false},
+    displayIdentity: {value: display && Object.freeze({...display}), enumerable: false}})
   return Object.freeze(view)
 }
 

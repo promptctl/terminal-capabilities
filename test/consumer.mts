@@ -473,3 +473,11 @@ import {chooseDelivery, type Audience} from 'terminal-capabilities'
 const audience: Audience = {complete: true, members: [{destination: peer, channel: 'paired'}]}
 const choice = chooseDelivery({operation: 'cursor.query', payload: cpr, reply: 'required'}, audience)
 if (choice.action.kind !== 'common' || choice.action.encoding !== 'native') throw Error('Common SSH route')
+
+import {watchAudience, type Membership} from 'terminal-capabilities'
+const changing: Membership = {complete: true, members: []}
+const watched = watchAudience(changing)
+if (watched.choose({operation: 'text', payload: new Uint8Array([65]), reply: 'none'}).action.kind !== 'decline') {
+  throw Error('Empty live audience')
+}
+watched.close()

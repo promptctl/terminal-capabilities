@@ -1,8 +1,8 @@
-import {planAudience, selectRepresentation, type Transmission} from './audience.js'
+import {planAudience, selectRepresentation, type Client, type Transmission} from './audience.js'
 import {catalogue} from './catalogue.js'
 import {reason, type Reasons} from './evidence.js'
-import {detectDelivery, type Destination} from './layers.js'
-import {asksForReply} from './operations.js'
+import {captureDestination, detectedClient, type Destination} from './layers.js'
+import {asksForReply, operations} from './operations.js'
 import type {Forwarder} from './routes.js'
 
 export type Recipient = Readonly<{
@@ -48,15 +48,22 @@ function representation(encoding: Encoding, route: Assessed): Representation | u
 export type ChooseDelivery = (request: Transmission, audience: Audience, rules?: ReturnType<typeof catalogue>) => DeliveryChoice
 
 export function chooseDelivery(request: Transmission, audience: Audience, rules = catalogue()): DeliveryChoice {
+  return selectDelivery(request, operation => ({complete: audience.complete,
+    members: audience.members.map(({destination, channel, privateWriter}) => ({
+      client: detectedClient(captureDestination(destination), operation, channel, rules), privateWriter
+    }))}))
+}
+
+type Candidate = Readonly<{client: Client; privateWriter?: number | undefined}>
+export function selectDelivery(request: Transmission,
+    candidates: (operation: Transmission['operation']) => {complete: boolean; members: readonly Candidate[]}): DeliveryChoice {
   // [LAW:no-ambient-temporal-coupling] A destination resolver can call host code during capture.
   const {operation, reply, payload} = request
   if (!(payload instanceof Uint8Array)) throw new TypeError('Expected transmission bytes')
   const captured = {operation, reply, payload: Uint8Array.from(payload)}
-  const {complete} = audience
-  const members = audience.members.map(({destination, channel, privateWriter}) => ({
-    client: detectDelivery(destination, operation, rules).client(channel), privateWriter
-  }))
-  const common = planAudience(captured, members.map(member => member.client), complete, rules)
+  if (!operations().includes(operation)) throw new TypeError('Invalid operation')
+  const {complete, members} = candidates(operation)
+  const common = planAudience(captured, members.map(member => member.client), complete)
   const routes = common.audience
   const omissions = new Map<number, string>()
   function finish(action: Action, lead: string, included: ReadonlySet<number> = new Set()): DeliveryChoice {

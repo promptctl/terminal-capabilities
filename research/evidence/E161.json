@@ -1,0 +1,268 @@
+{
+  "utc": "2026-12-30T16:20:50.186332+00:00",
+  "question": "Q30.1",
+  "method": "M30.7",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.52.0",
+  "sha256": "5841a2e3cf605f1c05e55d413ca39e6c179e05567313b33eb0e2a1321e49a238",
+  "node": "v26.15.1",
+  "controls": {
+    "evidence/E79b.json": "66903f773b3d1da3b40c35c95397c0045058db2dd9e6e45ef702e5420de30222",
+    "evidence/E79c.json": "c435d6c4e7c13352dd2c16e902c48c62034b7be6dfbbb082b762a44e3e0ea07f",
+    "evidence/E86b.json": "788f702525fb8ad86525fdb4f1648e390eebc72cc956c36ff7f13037a3e9d1f2",
+    "evidence/E157b.json": "962ae2fe185c8818b8a893ac1b493454e2d16d8241d80bc0a46d23c52162a9af",
+    "evidence/E14.json": "48d85466cd985bb5e05091c37a6e95aa98f5488cc8d3f6a6e07538f787f16737"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a"
+  },
+  "recorder": "2c40d8e68648d8bb7a77985ce4833e5ad0f0d3998593642fa62dd7834ddc95d2",
+  "caller": "8a310dfa3435294869e7dd5cf4e47b7784e0c46aa7513bdd48485b8fdd4e89d1",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 2613552541,
+  "cases": {
+    "result": {
+      "before": {
+        "action": {
+          "kind": "common",
+          "encoding": "text"
+        },
+        "receivers": [
+          {
+            "grid": [
+              80,
+              24
+            ],
+            "text": "[there]END https://example.org/study",
+            "targets": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "reply": "",
+            "hex": "1b5b481b5b324a5b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f7374756479"
+          },
+          {
+            "grid": [
+              80,
+              24
+            ],
+            "text": "[there]END https://example.org/study",
+            "targets": [
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ],
+            "reply": "",
+            "hex": "1b5b481b5b324a5b74686572655d454e442068747470733a2f2f6578616d706c652e6f72672f7374756479"
+          }
+        ]
+      },
+      "after": {
+        "action": {
+          "kind": "common",
+          "encoding": "native"
+        },
+        "receivers": [
+          {
+            "grid": [
+              80,
+              24
+            ],
+            "text": "[there]END",
+            "targets": [
+              [],
+              [
+                "https://example.org/study"
+              ],
+              [
+                "https://example.org/study"
+              ],
+              [
+                "https://example.org/study"
+              ],
+              [
+                "https://example.org/study"
+              ],
+              [
+                "https://example.org/study"
+              ],
+              []
+            ],
+            "reply": "",
+            "hex": "1b5b481b5b324a5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e44"
+          },
+          {
+            "grid": [
+              80,
+              24
+            ],
+            "text": "[there]END",
+            "targets": [
+              [],
+              [
+                "https://example.org/study"
+              ],
+              [
+                "https://example.org/study"
+              ],
+              [
+                "https://example.org/study"
+              ],
+              [
+                "https://example.org/study"
+              ],
+              [
+                "https://example.org/study"
+              ],
+              []
+            ],
+            "reply": "",
+            "hex": "1b5b481b5b324a5b1b5d383b3b68747470733a2f2f6578616d706c652e6f72672f73747564790774686572651b5d383b3b075d454e44"
+          }
+        ]
+      },
+      "beforeState": {
+        "generation": 1,
+        "cells": [
+          80,
+          24
+        ],
+        "keyboard": 5,
+        "screen": 80,
+        "link": "fallback"
+      },
+      "afterState": {
+        "generation": 2,
+        "cells": [
+          80,
+          24
+        ],
+        "keyboard": null,
+        "screen": null,
+        "link": "use"
+      },
+      "missing": "audience.unknown",
+      "retained": "attached",
+      "query": "1b5b3f323030342470",
+      "observed": {
+        "reply": "\u001b[?2004;2$y",
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "expired": {
+        "applied": false,
+        "outcome": "retired"
+      },
+      "successor": [
+        [
+          "1b5b3f323030343b322479",
+          null
+        ],
+        [
+          "7a",
+          null
+        ],
+        [
+          "1b5b3230307e",
+          "paste-start"
+        ],
+        [
+          "4e4558541b5b3230317e",
+          "paste-end"
+        ]
+      ],
+      "afterWrites": 1,
+      "timers": [
+        0,
+        0
+      ],
+      "unaffected": {
+        "identity": true,
+        "seen": [
+          "reset"
+        ],
+        "reply": "reset"
+      },
+      "seenB": [
+        "fallback",
+        "use",
+        "fallback",
+        "fallback",
+        "use"
+      ],
+      "decisions": [
+        {
+          "kind": "common",
+          "encoding": "text"
+        },
+        {
+          "kind": "common",
+          "encoding": "text"
+        },
+        {
+          "kind": "common",
+          "encoding": "text"
+        },
+        {
+          "kind": "decline"
+        },
+        {
+          "kind": "common",
+          "encoding": "text"
+        },
+        {
+          "kind": "common",
+          "encoding": "native"
+        },
+        {
+          "kind": "common",
+          "encoding": "text"
+        },
+        {
+          "kind": "common",
+          "encoding": "native"
+        },
+        {
+          "kind": "common",
+          "encoding": "native"
+        }
+      ],
+      "settings": {
+        "action": {
+          "kind": "common",
+          "encoding": "text"
+        },
+        "generation": 3
+      },
+      "detached": "suspended",
+      "reconnected": {
+        "state": "attached",
+        "generation": 4
+      },
+      "cleanup": [
+        true,
+        true,
+        true
+      ]
+    },
+    "chrome": "159.0.8154.113",
+    "engine": "6.0.0",
+    "errors": [],
+    "disconnected": true,
+    "closed": true,
+    "observer": "0f86dc5756960024cbd3b1b98abefeec5843791357b81ababc655ebc5020e7bf"
+  }
+}
