@@ -99,11 +99,14 @@ test('one renderer retiring cannot take another subscriber’s claim', async () 
   h.clean()
 })
 
-test('E11 and E14 • a late reply with keys cannot cross the unchanged client grid', async () => {
+test('E11, E14 and E162c • a late reply with keys cannot cross the unchanged client grid', async () => {
   const paths = record('evidence/E11.json').paths
   const schedules = Object.values(paths).map(p => p.trials.held.findLast(e => e[1] === 'read')[2])
   const events = record('evidence/E14.json').events
   schedules.push(...events.filter(e => ['held', 'queued'].includes(e.label)).map(e => e.hex))
+  const held = record('evidence/E162c.json').cases.filter(row => row.arm === 'held')
+  assert.deepEqual(new Set(held.map(row => row.path)), new Set(['direct', 'ssh-guest']))
+  schedules.push(...held.map(row => row.application.successor.map(chunk => chunk.hex).join('')))
   assert.ok(events.filter(e => e.kind === 'membership').every(e => e.pane_grid.join() === '80,24'))
   for (const hex of schedules) {
     const h = fixture(true)

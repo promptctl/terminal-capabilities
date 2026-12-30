@@ -1,0 +1,2126 @@
+{
+  "question": "Q06.1",
+  "method": "M06.7c",
+  "utc": "2026-12-30T16:33:28.851983+00:00",
+  "host": {
+    "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "python": "3.15.3",
+    "build": "26C60"
+  },
+  "guest": {
+    "vm": "Tart dedicated Sonoma guest",
+    "network": "host-only",
+    "image": "ghcr.io/cirruslabs/macos-sonoma-base@sha256:e2ebdfc4d354b336fe00d729c11a8136a019b8046f41cc183a2fe51b85d18f49",
+    "product": "14.8.7",
+    "build": "23J520",
+    "python": "Python 3.9.6",
+    "client": "OpenSSH_10.6p1, LibreSSL 3.3.6",
+    "server": "OpenSSH_9.9p2, LibreSSL 3.3.6"
+  },
+  "tools": {
+    "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+    "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+    "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+  },
+  "cases": [
+    {
+      "trial": "b75eb43f1f92",
+      "arm": "prompt",
+      "path": "direct",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36380777304416,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d6237356562343366316639321b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36381001006166,
+            "hex": "1b5b4852454144592d6237356562343366316639321b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-b75eb43f1f92",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36381067622083,
+      "go_ns": 36381067623375,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36381067716958,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-b75eb43f1f92",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36381068778416,
+      "release_ns": 36381068782958,
+      "cancel_send_ns": null,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d623735656234336631663932",
+        "read": [
+          {
+            "ns": 36381068833541,
+            "hex": "1b5b353b314848414e444f46462d623735656234336631663932"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36381068846166,
+        "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d623735656234336631663932",
+        "read": [
+          {
+            "ns": 36381127931208,
+            "hex": "1b5b353b3148444f4e452d623735656234336631663932"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "b75eb43f1f92",
+        "arm": "prompt",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+          "machine": "arm64",
+          "python": "3.15.3",
+          "build": "26C60"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 36380836875791,
+        "start": [
+          {
+            "ns": 36381067673041,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 36381067689750,
+        "initial": [
+          {
+            "ns": 36381068800833,
+            "hex": "1b5b333b3752"
+          }
+        ],
+        "initial_end_ns": 36381068804333,
+        "cancel_ns": null,
+        "successor_generation": 2,
+        "ready_ns": 36381068812583,
+        "successor": [
+          {
+            "ns": 36381068861625,
+            "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 36381068864333,
+        "quiet": [],
+        "quiet_end_ns": 36381127507333,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "4ef6d554d252",
+      "arm": "prompt",
+      "path": "ssh-guest",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36381132782958,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d3465663664353534643235321b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36381441938416,
+            "hex": "1b5b4852454144592d3465663664353534643235321b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-4ef6d554d252",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36381502279833,
+      "go_ns": 36381502284708,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36381502930916,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-4ef6d554d252",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36381503776208,
+      "release_ns": 36381503786041,
+      "cancel_send_ns": null,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d346566366435353464323532",
+        "read": [
+          {
+            "ns": 36381530700750,
+            "hex": "1b5b353b314848414e444f46462d346566366435353464323532"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36381530718708,
+        "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d346566366435353464323532",
+        "read": [
+          {
+            "ns": 36381624839500,
+            "hex": "1b5b353b3148444f4e452d346566366435353464323532"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "4ef6d554d252",
+        "arm": "prompt",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-14.8.7-arm64-arm-64bit",
+          "machine": "arm64",
+          "python": "3.9.6",
+          "build": "23J520"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 142322625,
+        "start": [
+          {
+            "ns": 203472291,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 203483000,
+        "initial": [
+          {
+            "ns": 231214583,
+            "hex": "1b5b333b3752"
+          }
+        ],
+        "initial_end_ns": 231222791,
+        "cancel_ns": null,
+        "successor_generation": 2,
+        "ready_ns": 231246125,
+        "successor": [
+          {
+            "ns": 259744041,
+            "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 259752166,
+        "quiet": [],
+        "quiet_end_ns": 324468291,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "c72e1f989f70",
+      "arm": "held",
+      "path": "direct",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36381762291208,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d6337326531663938396637301b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36381949402291,
+            "hex": "1b5b4852454144592d6337326531663938396637301b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-c72e1f989f70",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36382013598083,
+      "go_ns": 36382013598875,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36382013690625,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-c72e1f989f70",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36382014478125,
+      "release_ns": 36382014525125,
+      "cancel_send_ns": 36382014485625,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d633732653166393839663730",
+        "read": [
+          {
+            "ns": 36382014522208,
+            "hex": "1b5b353b314848414e444f46462d633732653166393839663730"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36382014525125,
+        "hex": "1b5b333b37527a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d633732653166393839663730",
+        "read": [
+          {
+            "ns": 36382069452625,
+            "hex": "1b5b353b3148444f4e452d633732653166393839663730"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "c72e1f989f70",
+        "arm": "held",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+          "machine": "arm64",
+          "python": "3.15.3",
+          "build": "26C60"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 36381820317458,
+        "start": [
+          {
+            "ns": 36382013652000,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 36382013670333,
+        "initial": [
+          {
+            "ns": 36382014501166,
+            "hex": "63"
+          }
+        ],
+        "initial_end_ns": 36382014503208,
+        "cancel_ns": 36382014501166,
+        "successor_generation": 2,
+        "ready_ns": 36382014509666,
+        "successor": [
+          {
+            "ns": 36382014536166,
+            "hex": "1b5b333b37527a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 36382014537666,
+        "quiet": [],
+        "quiet_end_ns": 36382069009750,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "018972060349",
+      "arm": "held",
+      "path": "ssh-guest",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36382074866958,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d3031383937323036303334391b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36382380200208,
+            "hex": "1b5b4852454144592d3031383937323036303334391b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-018972060349",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36382442568208,
+      "go_ns": 36382442572333,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36382443151208,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-018972060349",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36382443935958,
+      "release_ns": 36382465903125,
+      "cancel_send_ns": 36382443942250,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d303138393732303630333439",
+        "read": [
+          {
+            "ns": 36382465887916,
+            "hex": "1b5b353b314848414e444f46462d303138393732303630333439"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36382465903125,
+        "hex": "1b5b333b37527a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d303138393732303630333439",
+        "read": [
+          {
+            "ns": 36382550043041,
+            "hex": "1b5b353b3148444f4e452d303138393732303630333439"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "018972060349",
+        "arm": "held",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-14.8.7-arm64-arm-64bit",
+          "machine": "arm64",
+          "python": "3.9.6",
+          "build": "23J520"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 144065791,
+        "start": [
+          {
+            "ns": 207198041,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 207216791,
+        "initial": [
+          {
+            "ns": 229831333,
+            "hex": "63"
+          }
+        ],
+        "initial_end_ns": 229839833,
+        "cancel_ns": 229831333,
+        "successor_generation": 2,
+        "ready_ns": 229861458,
+        "successor": [
+          {
+            "ns": 253386708,
+            "hex": "1b5b333b37527a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 253396875,
+        "quiet": [],
+        "quiet_end_ns": 313211708,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "4c1efe41c4ca",
+      "arm": "prompt",
+      "path": "direct",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36382683064791,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d3463316566653431633463611b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36382875646333,
+            "hex": "1b5b4852454144592d3463316566653431633463611b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-4c1efe41c4ca",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36382941505000,
+      "go_ns": 36382941505708,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36382941586791,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-4c1efe41c4ca",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36382942417375,
+      "release_ns": 36382942423583,
+      "cancel_send_ns": null,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d346331656665343163346361",
+        "read": [
+          {
+            "ns": 36382942467958,
+            "hex": "1b5b353b314848414e444f46462d346331656665343163346361"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36382942472375,
+        "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d346331656665343163346361",
+        "read": [
+          {
+            "ns": 36383000587416,
+            "hex": "1b5b353b3148444f4e452d346331656665343163346361"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "4c1efe41c4ca",
+        "arm": "prompt",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+          "machine": "arm64",
+          "python": "3.15.3",
+          "build": "26C60"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 36382743172458,
+        "start": [
+          {
+            "ns": 36382941552083,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 36382941567250,
+        "initial": [
+          {
+            "ns": 36382942443541,
+            "hex": "1b5b333b3752"
+          }
+        ],
+        "initial_end_ns": 36382942447458,
+        "cancel_ns": null,
+        "successor_generation": 2,
+        "ready_ns": 36382942455291,
+        "successor": [
+          {
+            "ns": 36382942482458,
+            "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 36382942483750,
+        "quiet": [],
+        "quiet_end_ns": 36383000135750,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "95d41dd02ef1",
+      "arm": "prompt",
+      "path": "ssh-guest",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36383005186833,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d3935643431646430326566311b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36383315912125,
+            "hex": "1b5b4852454144592d3935643431646430326566311b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-95d41dd02ef1",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36383384872583,
+      "go_ns": 36383384877625,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36383385566125,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-95d41dd02ef1",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36383386691416,
+      "release_ns": 36383386700000,
+      "cancel_send_ns": null,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d393564343164643032656631",
+        "read": [
+          {
+            "ns": 36383414655125,
+            "hex": "1b5b353b314848414e444f46462d393564343164643032656631"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36383414664125,
+        "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d393564343164643032656631",
+        "read": [
+          {
+            "ns": 36383504693458,
+            "hex": "1b5b353b3148444f4e452d393564343164643032656631"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "95d41dd02ef1",
+        "arm": "prompt",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-14.8.7-arm64-arm-64bit",
+          "machine": "arm64",
+          "python": "3.9.6",
+          "build": "23J520"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 142859291,
+        "start": [
+          {
+            "ns": 212648458,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 212658958,
+        "initial": [
+          {
+            "ns": 241716416,
+            "hex": "1b5b333b3752"
+          }
+        ],
+        "initial_end_ns": 241722708,
+        "cancel_ns": null,
+        "successor_generation": 2,
+        "ready_ns": 241745541,
+        "successor": [
+          {
+            "ns": 270245375,
+            "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 270252416,
+        "quiet": [],
+        "quiet_end_ns": 330899000,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "a1cdd8920c68",
+      "arm": "suppressed",
+      "path": "direct",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36383633701125,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d6131636464383932306336381b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36383817933041,
+            "hex": "1b5b4852454144592d6131636464383932306336381b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-a1cdd8920c68",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36383884016583,
+      "go_ns": 36383884017375,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36383884093375,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-a1cdd8920c68",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36383884964541,
+      "release_ns": null,
+      "cancel_send_ns": null,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d613163646438393230633638",
+        "read": [
+          {
+            "ns": 36384293626041,
+            "hex": "1b5b353b314848414e444f46462d613163646438393230633638"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36384293649875,
+        "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d613163646438393230633638",
+        "read": [
+          {
+            "ns": 36384350844458,
+            "hex": "1b5b353b3148444f4e452d613163646438393230633638"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "a1cdd8920c68",
+        "arm": "suppressed",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+          "machine": "arm64",
+          "python": "3.15.3",
+          "build": "26C60"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 36383689020875,
+        "start": [
+          {
+            "ns": 36383884056625,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 36383884071000,
+        "initial": [],
+        "initial_end_ns": 36384293478958,
+        "cancel_ns": null,
+        "successor_generation": 2,
+        "ready_ns": 36384293525875,
+        "successor": [
+          {
+            "ns": 36384293697333,
+            "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 36384293704291,
+        "quiet": [],
+        "quiet_end_ns": 36384350109208,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "7267d6d3cbb1",
+      "arm": "suppressed",
+      "path": "ssh-guest",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36384361704375,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d3732363764366433636262311b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36384662687583,
+            "hex": "1b5b4852454144592d3732363764366433636262311b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-7267d6d3cbb1",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36384725184750,
+      "go_ns": 36384725190666,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36384725860250,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-7267d6d3cbb1",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36384726650791,
+      "release_ns": null,
+      "cancel_send_ns": null,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d373236376436643363626231",
+        "read": [
+          {
+            "ns": 36385137575791,
+            "hex": "1b5b353b314848414e444f46462d373236376436643363626231"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36385137595541,
+        "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d373236376436643363626231",
+        "read": [
+          {
+            "ns": 36385214433583,
+            "hex": "1b5b353b3148444f4e452d373236376436643363626231"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "7267d6d3cbb1",
+        "arm": "suppressed",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-14.8.7-arm64-arm-64bit",
+          "machine": "arm64",
+          "python": "3.9.6",
+          "build": "23J520"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 139089000,
+        "start": [
+          {
+            "ns": 202378333,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 202388625,
+        "initial": [],
+        "initial_end_ns": 613086958,
+        "cancel_ns": null,
+        "successor_generation": 2,
+        "ready_ns": 613134541,
+        "successor": [
+          {
+            "ns": 622168416,
+            "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 622184541,
+        "quiet": [],
+        "quiet_end_ns": 688861916,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "bf623aebe59d",
+      "arm": "prompt",
+      "path": "direct",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36385351312083,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d6266363233616562653539641b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36385524529708,
+            "hex": "1b5b4852454144592d6266363233616562653539641b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-bf623aebe59d",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36385590099583,
+      "go_ns": 36385590100416,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36385590159250,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-bf623aebe59d",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36385590829458,
+      "release_ns": 36385590834458,
+      "cancel_send_ns": null,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d626636323361656265353964",
+        "read": [
+          {
+            "ns": 36385590867416,
+            "hex": "1b5b353b314848414e444f46462d626636323361656265353964"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36385590869833,
+        "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d626636323361656265353964",
+        "read": [
+          {
+            "ns": 36385645983083,
+            "hex": "1b5b353b3148444f4e452d626636323361656265353964"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "bf623aebe59d",
+        "arm": "prompt",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+          "machine": "arm64",
+          "python": "3.15.3",
+          "build": "26C60"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 36385408246875,
+        "start": [
+          {
+            "ns": 36385590132250,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 36385590144000,
+        "initial": [
+          {
+            "ns": 36385590846416,
+            "hex": "1b5b333b3752"
+          }
+        ],
+        "initial_end_ns": 36385590848583,
+        "cancel_ns": null,
+        "successor_generation": 2,
+        "ready_ns": 36385590855291,
+        "successor": [
+          {
+            "ns": 36385590876041,
+            "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 36385590877125,
+        "quiet": [],
+        "quiet_end_ns": 36385645585791,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "72217d4785e4",
+      "arm": "prompt",
+      "path": "ssh-guest",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36385650663041,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d3732323137643437383565341b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36385943539500,
+            "hex": "1b5b4852454144592d3732323137643437383565341b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-72217d4785e4",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36386017387583,
+      "go_ns": 36386017393500,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36386018046791,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-72217d4785e4",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36386018851875,
+      "release_ns": 36386018858291,
+      "cancel_send_ns": null,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d373232313764343738356534",
+        "read": [
+          {
+            "ns": 36386042477083,
+            "hex": "1b5b353b314848414e444f46462d373232313764343738356534"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36386042489375,
+        "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d373232313764343738356534",
+        "read": [
+          {
+            "ns": 36386129714125,
+            "hex": "1b5b353b3148444f4e452d373232313764343738356534"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "72217d4785e4",
+        "arm": "prompt",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-14.8.7-arm64-arm-64bit",
+          "machine": "arm64",
+          "python": "3.9.6",
+          "build": "23J520"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 137306208,
+        "start": [
+          {
+            "ns": 211980000,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 211999625,
+        "initial": [
+          {
+            "ns": 236381708,
+            "hex": "1b5b333b3752"
+          }
+        ],
+        "initial_end_ns": 236387416,
+        "cancel_ns": null,
+        "successor_generation": 2,
+        "ready_ns": 236409125,
+        "successor": [
+          {
+            "ns": 261347875,
+            "hex": "7a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 261358208,
+        "quiet": [],
+        "quiet_end_ns": 322154250,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "f112bbd62248",
+      "arm": "held",
+      "path": "direct",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36386266050958,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d6631313262626436323234381b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36386444892916,
+            "hex": "1b5b4852454144592d6631313262626436323234381b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-f112bbd62248",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36386510818416,
+      "go_ns": 36386510819208,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36386510892250,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-f112bbd62248",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36386511704125,
+      "release_ns": 36386511770083,
+      "cancel_send_ns": 36386511716125,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d663131326262643632323438",
+        "read": [
+          {
+            "ns": 36386511765291,
+            "hex": "1b5b353b314848414e444f46462d663131326262643632323438"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36386511770083,
+        "hex": "1b5b333b37527a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d663131326262643632323438",
+        "read": [
+          {
+            "ns": 36386566900250,
+            "hex": "1b5b353b3148444f4e452d663131326262643632323438"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "f112bbd62248",
+        "arm": "held",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+          "machine": "arm64",
+          "python": "3.15.3",
+          "build": "26C60"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 36386322080166,
+        "start": [
+          {
+            "ns": 36386510854208,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 36386510873000,
+        "initial": [
+          {
+            "ns": 36386511737791,
+            "hex": "63"
+          }
+        ],
+        "initial_end_ns": 36386511740958,
+        "cancel_ns": 36386511737791,
+        "successor_generation": 2,
+        "ready_ns": 36386511748750,
+        "successor": [
+          {
+            "ns": 36386511780291,
+            "hex": "1b5b333b37527a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 36386511781750,
+        "quiet": [],
+        "quiet_end_ns": 36386566434750,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    },
+    {
+      "trial": "de3f50203b3e",
+      "arm": "held",
+      "path": "ssh-guest",
+      "generation": 1,
+      "observer": {
+        "remote_pty.py": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "remote-display.mjs": "4b42d04f10ebf6a50aa61195c88cffe1c1739a6959cdb48a7bd94f8f3f6bf84b",
+        "package-lock.json": "6a8f3080cc16fdb3e07ddb887bea081cf3574f5db0f8456410a18cc3d772fba1"
+      },
+      "launch_ns": 36386572812333,
+      "blank": {
+        "replies": [],
+        "label": "",
+        "cursor": [
+          1,
+          1
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff000000ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAGUlEQVR4nIzHoQ0AAACDsIX/j55FUlcmtBwAAP//21Xz+QAAAAZJREFUAwABOAAJXXoAhwAAAABJRU5ErkJggg==",
+          "sha256": "265b9df6b470c2422f170a83534ff9f94515ee791162f212afd2a55896ab4c04"
+        }
+      },
+      "frame": {
+        "hex": "1b5b4852454144592d6465336635303230336233651b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d",
+        "read": [
+          {
+            "ns": 36386869261958,
+            "hex": "1b5b4852454144592d6465336635303230336233651b5b323b31481b5b34383b323b31313b3139373b3131336d202020201b5b306d"
+          }
+        ]
+      },
+      "paint": {
+        "replies": [],
+        "label": "READY-de3f50203b3e",
+        "cursor": [
+          2,
+          5
+        ],
+        "grid": [
+          80,
+          24
+        ],
+        "pixel": {
+          "clip": {
+            "x": 2,
+            "y": 21,
+            "width": 4,
+            "height": 4
+          },
+          "rgba": "0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff0bc571ff",
+          "png": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAIUlEQVR4nHTHoQ0AAAwCMLLM7dodyV8oEgx13ePDBqFHAAAA//9OYzfJAAAABklEQVQDAD/sAUzYo5anAAAAAElFTkSuQmCC",
+          "sha256": "4cd8235a7ff3cd38d681ab3549762b77b74f33ba61dd14d3141a03bbe8cdd7e9"
+        }
+      },
+      "paint_ns": 36386937771375,
+      "go_ns": 36386937775291,
+      "query": {
+        "hex": "1b5b333b37481b5b366e",
+        "read": [
+          {
+            "ns": 36386938460000,
+            "hex": "1b5b333b37481b5b366e"
+          }
+        ]
+      },
+      "parsed": {
+        "replies": [
+          "1b5b333b3752"
+        ],
+        "label": "READY-de3f50203b3e",
+        "cursor": [
+          3,
+          7
+        ],
+        "grid": [
+          80,
+          24
+        ]
+      },
+      "parsed_ns": 36386939463333,
+      "release_ns": 36386967000166,
+      "cancel_send_ns": 36386939472500,
+      "handoff": {
+        "hex": "1b5b353b314848414e444f46462d646533663530323033623365",
+        "read": [
+          {
+            "ns": 36386966989125,
+            "hex": "1b5b353b314848414e444f46462d646533663530323033623365"
+          }
+        ]
+      },
+      "input": {
+        "ns": 36386967000166,
+        "hex": "1b5b333b37527a1b5b3230307e4e4558541b5b3230317e"
+      },
+      "done": {
+        "hex": "1b5b353b3148444f4e452d646533663530323033623365",
+        "read": [
+          {
+            "ns": 36387059820875,
+            "hex": "1b5b353b3148444f4e452d646533663530323033623365"
+          }
+        ]
+      },
+      "exit": 0,
+      "stderr_empty": true,
+      "application": {
+        "trial": "de3f50203b3e",
+        "arm": "held",
+        "generation": 1,
+        "peer": {
+          "system": "macOS-14.8.7-arm64-arm-64bit",
+          "machine": "arm64",
+          "python": "3.9.6",
+          "build": "23J520"
+        },
+        "source": "440a82e8cf6e9acd4b66c645c70f57beee42f0e5eaffec7782177d3daf427fe6",
+        "setup": {
+          "paired": true,
+          "foreground": true,
+          "raw": true,
+          "terminal": "xterm-256color",
+          "grid": [
+            24,
+            80
+          ]
+        },
+        "frame_ns": 135545541,
+        "start": [
+          {
+            "ns": 204876791,
+            "hex": "67"
+          }
+        ],
+        "commit_ns": 204898000,
+        "initial": [
+          {
+            "ns": 233353041,
+            "hex": "63"
+          }
+        ],
+        "initial_end_ns": 233361416,
+        "cancel_ns": 233353041,
+        "successor_generation": 2,
+        "ready_ns": 233421000,
+        "successor": [
+          {
+            "ns": 262424750,
+            "hex": "1b5b333b37527a1b5b3230307e4e4558541b5b3230317e"
+          }
+        ],
+        "quiet_start_ns": 262432000,
+        "quiet": [],
+        "quiet_end_ns": 325252000,
+        "restore": {
+          "changed": [],
+          "local_flags": 0,
+          "before_size": "0000000000000000",
+          "after_size": "0000000000000000"
+        },
+        "restored": true
+      }
+    }
+  ],
+  "display": {
+    "engine": "6.0.0",
+    "chrome": "159.0.8154.113"
+  },
+  "teardown": {
+    "closed": true,
+    "errors": []
+  }
+}
