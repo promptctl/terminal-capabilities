@@ -488,3 +488,11 @@ const graphicsFacts: GraphicsObservation = {scope:graphicsScope, trials:[]}
 const graphicsSession = createSession({scope:graphicsScope, output:{kind:'browser'}})
 if (detectGraphics(graphicsSession.snapshot(),graphicsFacts).check('image.kitty.place').usable) throw Error('Unexpected image support')
 graphicsSession.close()
+import {selectTransfer, type ImageCandidate} from 'terminal-capabilities'
+const transferSession = createSession({scope:graphicsScope, output:{kind:'browser'}})
+const previewGraphics = detectGraphics(transferSession.snapshot(), graphicsFacts)
+const previewCandidate: ImageCandidate = {operation:'image.kitty.inline', frames:[measureFrame(cpr)], receiverLimit:128}
+if (selectTransfer(previewGraphics.input, previewGraphics, [previewCandidate]).plan.action.kind !== 'text') {
+  throw Error('Unmeasured image should fall back to text')
+}
+transferSession.close()

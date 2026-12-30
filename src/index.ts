@@ -90,3 +90,4 @@ export {connectTerminal, readCapability, capability, modeCapability, geometryCap
 export {chooseDelivery, type ChooseDelivery, type DeliveryChoice, type Recipient, type Audience} from './delivery.js'
 export {watchAudience, type WatchAudience, type AudienceWatch, type Membership, type Member} from './membership.js'
 export {detectGraphics, type Graphics, type GraphicsObservation, type ImageOperation, type ImageTrial, type DetectGraphics} from './graphics.js'
+export {selectTransfer, type ImageCandidate} from './image-transfer.js'

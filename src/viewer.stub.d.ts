@@ -2,14 +2,14 @@
 // W9 · C5.md and kitty-scroll.md E73d. Re-evaluate transfer and placement on the
 // current D8.6 view after scroll, resize or a change of display at identical dimensions.
 import type {Connection} from './connection.js'
-import type {ImageCandidate, SelectTransfer} from './image-transfer.stub.js'
+import type {ImageCandidate, selectTransfer} from './image-transfer.js'
 import type {GraphicsObservation} from './graphics.js'
 import type {Scope, Reasons} from './evidence.js'
 
 export type Tile = Readonly<{row: number; column: number; columns: number; rows: number}>
 export type PreviewPlan = Readonly<{
   scope: Scope
-  transfer: ReturnType<SelectTransfer>
+  transfer: ReturnType<typeof selectTransfer>
   action: Readonly<{kind: 'place' | 'repaint'; bounds: Tile; index: number} | {kind: 'text' | 'skip'}>
   reasons: Reasons<string>
   current(): boolean

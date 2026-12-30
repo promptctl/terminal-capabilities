@@ -1,3 +1,5 @@
+import {measureEnvelope, type FrameSize} from './audience.js'
+import {tracePath, type Forwarder} from './routes.js'
 import {textDecision, effect} from './decision.js'
 import type {Capture, Operation} from './evidence.js'
 import {kittyFeatures, previews} from './operations.js'
@@ -13,6 +15,11 @@ export type Preview = Readonly<(
 ) & {
   largestFrame: number
   limit: number | 'unknown'
+  /** Complete strings before forwarding. Required when the path wraps frames. */
+  framing?: readonly [FrameSize, ...FrameSize[]]
+  /** A receiver-stage refusal supplied by an adapter. */
+  refusal?: 'image.decoder-limit-unknown' | 'image.assembled-frame-too-large' | 'image.native-multipart-unverified'
+    | 'image.host-assembly-unverified' | 'image.reference-grant-required' | 'image.unresolved-medium'
 }>
 
 // [LAW:domain-language] The caller measures the largest complete string at the limiting hop.
@@ -32,19 +39,58 @@ function constraints(option: Preview): Operation[] {
   }
 }
 
+// [LAW:one-source-of-truth] D9.1 counts escaping and framing, including nested tmux.
+function measureFrames(input: Capture, option: Preview) {
+  const {steps} = tracePath(input, option.operation)
+  const {path} = input
+  const wrappers: (Forwarder | 'unknown')[] = []
+  const relays: {at: number; limit: number | undefined}[] = []
+  let refusal: string | undefined
+  for (const step of steps) {
+    if (step.source === 'endpoint') break
+    const hop = typeof path === 'object' && 'hops' in path ? path.hops[step.at] : undefined
+    if (step.kind === 'wrapped') {
+      // A native image operation before a wrapper does not establish DCS transparency.
+      if (step.at !== wrappers.length) refusal = 'image.wrapper-composition-unknown'
+      wrappers.push(hop?.kind === 'layer' ? hop.forward ?? 'unknown' : 'unknown')
+    } else if (step.kind === 'native') {
+      relays.push({at: step.at, limit: hop?.kind === 'layer' ? hop.imageLimit : undefined})
+    }
+  }
+  if (!option.framing) return {refusal: wrappers.length ? 'image.framing-required' : undefined}
+  if (!option.framing.length) throw new TypeError('Empty image framing')
+  if (refusal) return {refusal}
+  const frames = Object.freeze(Array.from(option.framing, (frame, index) => {
+    const envelope = measureEnvelope(frame, wrappers)
+    const relay = relays.find(({limit}) => limit === undefined || frame.bytes > limit)
+    const failure = envelope.reason !== 'open' ? envelope.reason
+      : relay ? relay.limit === undefined ? 'image.relay-limit-unknown' : 'image.relay-frame-too-large'
+      : option.limit === 'unknown' ? 'image.limit-unknown'
+      : frame.bytes > option.limit ? 'image.frame-too-large' : undefined
+    return Object.freeze({index, bytes: frame.bytes, envelope, ...(failure && {
+      failure, at: envelope.reason !== 'open' ? envelope.at : relay?.at,
+    })})
+  }))
+  const recipe = Object.freeze(wrappers.flatMap((layer, at) => layer === 'unknown' ? [] :
+    [Object.freeze({at, kind: layer.kind})]).reverse())
+  return {frames, recipe, refusal: frames.find(frame => frame.failure)?.failure}
+}
+
 // [LAW:effects-at-boundaries] E73d and E74. No paths, download intent or encoded bytes enter the plan.
 export function planPreview(input: Capture, candidates: readonly Preview[]) {
   const choices = Object.freeze(candidates.map((option, index) => {
     const {operation, largestFrame, limit} = option
     if (!previews.includes(operation) || !Number.isSafeInteger(largestFrame) || largestFrame < 1 ||
         (limit !== 'unknown' && (!Number.isSafeInteger(limit) || limit < 0))) throw new TypeError('Invalid preview')
-    const block = limit === 'unknown' ? 'image.limit-unknown' : largestFrame > limit ? 'image.frame-too-large' :
+    const {frames, recipe, refusal} = measureFrames(input, option)
+    const block = option.refusal ?? refusal ?? (limit === 'unknown' ? 'image.limit-unknown' : largestFrame > limit ? 'image.frame-too-large' :
       (option.operation === 'image.kitty.file' || option.operation === 'image.kitty.shared') &&
-      option.resolved !== true ? 'image.unresolved-medium' : undefined
+      option.resolved !== true ? 'image.unresolved-medium' : undefined)
     const transfer = effect(input, operation, {block, grant: 'image.grant-required'})
-    const required = Object.freeze(constraints(option).map(op => effect(input, op)))
+    const required = Object.freeze(constraints(option).map((op, index) => effect(input, op,
+      index === 0 && option.framing && transfer.usable ? {packet:transfer.delivery} : {})))
     const failed = [transfer, ...required].find(step => !step.usable)
-    return Object.freeze({index, operation, transfer, required, failure: failed?.reasons[0].rule})
+    return Object.freeze({index, operation, transfer, required, failure: failed?.reasons[0].rule, ...(frames && {frames}), ...(recipe && {recipe})})
   }))
   const best = choices.find(choice => !choice.failure)
   const text = textDecision(input).advice.action

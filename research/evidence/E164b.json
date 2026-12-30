@@ -1,0 +1,471 @@
+{
+  "utc": "2026-12-30T17:13:21.155104+00:00",
+  "question": "Q10.1",
+  "method": "M10.6b",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.54.0",
+  "sha256": "307fb7a76dae0fd5f5bd2ae054be52ae3e1c22d88353cd92699dbe6e5409a626",
+  "node": "v26.15.1",
+  "controls": {
+    "evidence/E164.json": "5ce2483944ed30e23f568eb5add22ddcc54e409b10f0dd02afcb402e41e53d21",
+    "evidence/E74.json": "6ad5c0136fa61d0d78c7b06e4cbda3f0d3e90a8a6082bbd177725c600cd98e18"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a"
+  },
+  "recorder": "b14dd6c185ef4de4517e6572e6a044d93fc64df12d8f657c58ea0dcc1f847b25",
+  "caller": "7ce7e93f9f72e24ed1e230a48427002744844b033aef21e02a25d0ccf54f4fc6",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 82793667,
+  "cases": [
+    {
+      "name": "inline",
+      "action": {
+        "kind": "preview",
+        "operation": "image.kitty.inline",
+        "index": 0
+      },
+      "writes": [
+        295
+      ],
+      "choices": [
+        {
+          "operation": "image.kitty.inline",
+          "limit": [
+            {
+              "bytes": 295,
+              "transmitted": 295
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "file",
+      "action": {
+        "kind": "preview",
+        "operation": "image.kitty.file",
+        "index": 0
+      },
+      "writes": [
+        79
+      ],
+      "choices": [
+        {
+          "operation": "image.kitty.file",
+          "limit": [
+            {
+              "bytes": 79,
+              "transmitted": 79
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "shared",
+      "action": {
+        "kind": "preview",
+        "operation": "image.kitty.shared",
+        "index": 0
+      },
+      "writes": [
+        65
+      ],
+      "choices": [
+        {
+          "operation": "image.kitty.shared",
+          "limit": [
+            {
+              "bytes": 65,
+              "transmitted": 65
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "missing-shared",
+      "action": {
+        "kind": "text",
+        "cause": "image.unresolved-medium"
+      },
+      "writes": [],
+      "choices": [
+        {
+          "operation": "image.kitty.shared",
+          "failure": "image.unresolved-medium",
+          "limit": [
+            {
+              "bytes": 65,
+              "transmitted": 65
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "ssh-visible",
+      "action": {
+        "kind": "preview",
+        "operation": "image.kitty.file",
+        "index": 0
+      },
+      "writes": [
+        99
+      ],
+      "choices": [
+        {
+          "operation": "image.kitty.file",
+          "limit": [
+            {
+              "bytes": 99,
+              "transmitted": 99
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "ssh-guest-only",
+      "action": {
+        "kind": "text",
+        "cause": "image.unresolved-medium"
+      },
+      "writes": [],
+      "choices": [
+        {
+          "operation": "image.kitty.file",
+          "failure": "image.unresolved-medium",
+          "limit": [
+            {
+              "bytes": 99,
+              "transmitted": 99
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "ssh-fallback",
+      "action": {
+        "kind": "preview",
+        "operation": "image.kitty.inline",
+        "index": 1
+      },
+      "writes": [
+        295
+      ],
+      "choices": [
+        {
+          "operation": "image.kitty.file",
+          "failure": "image.unresolved-medium",
+          "limit": [
+            {
+              "bytes": 99,
+              "transmitted": 99
+            }
+          ],
+          "recipe": []
+        },
+        {
+          "operation": "image.kitty.inline",
+          "limit": [
+            {
+              "bytes": 295,
+              "transmitted": 295
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "grant-refused",
+      "action": {
+        "kind": "text",
+        "cause": "image.reference-grant-required"
+      },
+      "writes": [],
+      "choices": [
+        {
+          "operation": "image.kitty.file",
+          "failure": "image.reference-grant-required",
+          "limit": [
+            {
+              "bytes": 99,
+              "transmitted": 99
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "wrapped-exact",
+      "action": {
+        "kind": "preview",
+        "operation": "image.kitty.inline",
+        "index": 0
+      },
+      "writes": [
+        306
+      ],
+      "choices": [
+        {
+          "operation": "image.kitty.inline",
+          "limit": [
+            {
+              "bytes": 295,
+              "transmitted": 306
+            }
+          ],
+          "recipe": [
+            {
+              "at": 0,
+              "kind": "tmux"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrapped-overflow",
+      "action": {
+        "kind": "text",
+        "cause": "size-limit"
+      },
+      "writes": [],
+      "choices": [
+        {
+          "operation": "image.kitty.inline",
+          "failure": "size-limit",
+          "limit": [
+            {
+              "bytes": 295,
+              "transmitted": 306,
+              "failure": "size-limit",
+              "at": 0
+            }
+          ],
+          "recipe": [
+            {
+              "at": 0,
+              "kind": "tmux"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "iterm-decoder",
+      "action": {
+        "kind": "preview",
+        "operation": "image.iterm.single",
+        "index": 0
+      },
+      "writes": [
+        266
+      ],
+      "choices": [
+        {
+          "operation": "image.iterm.single",
+          "limit": [
+            {
+              "bytes": 266,
+              "transmitted": 266
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "iterm-relay",
+      "action": {
+        "kind": "preview",
+        "operation": "image.iterm.multipart",
+        "index": 1
+      },
+      "writes": [
+        78,
+        81,
+        81,
+        81,
+        21,
+        15
+      ],
+      "choices": [
+        {
+          "operation": "image.iterm.single",
+          "failure": "image.relay-frame-too-large",
+          "limit": [
+            {
+              "bytes": 266,
+              "transmitted": 266,
+              "failure": "image.relay-frame-too-large",
+              "at": 0
+            }
+          ],
+          "recipe": []
+        },
+        {
+          "operation": "image.iterm.multipart",
+          "limit": [
+            {
+              "bytes": 78,
+              "transmitted": 78
+            },
+            {
+              "bytes": 81,
+              "transmitted": 81
+            },
+            {
+              "bytes": 81,
+              "transmitted": 81
+            },
+            {
+              "bytes": 81,
+              "transmitted": 81
+            },
+            {
+              "bytes": 21,
+              "transmitted": 21
+            },
+            {
+              "bytes": 15,
+              "transmitted": 15
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "iterm-native-parts",
+      "action": {
+        "kind": "text",
+        "cause": "image.native-multipart-unverified"
+      },
+      "writes": [],
+      "choices": [
+        {
+          "operation": "image.iterm.multipart",
+          "failure": "image.native-multipart-unverified",
+          "limit": [
+            {
+              "bytes": 78,
+              "transmitted": 78
+            },
+            {
+              "bytes": 81,
+              "transmitted": 81
+            },
+            {
+              "bytes": 81,
+              "transmitted": 81
+            },
+            {
+              "bytes": 81,
+              "transmitted": 81
+            },
+            {
+              "bytes": 21,
+              "transmitted": 21
+            },
+            {
+              "bytes": 15,
+              "transmitted": 15
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "iterm-assembly-overflow",
+      "action": {
+        "kind": "text",
+        "cause": "image.assembled-frame-too-large"
+      },
+      "writes": [],
+      "choices": [
+        {
+          "operation": "image.iterm.multipart",
+          "failure": "image.assembled-frame-too-large",
+          "limit": [
+            {
+              "bytes": 78,
+              "transmitted": 78
+            },
+            {
+              "bytes": 81,
+              "transmitted": 81
+            },
+            {
+              "bytes": 81,
+              "transmitted": 81
+            },
+            {
+              "bytes": 81,
+              "transmitted": 81
+            },
+            {
+              "bytes": 21,
+              "transmitted": 21
+            },
+            {
+              "bytes": 15,
+              "transmitted": 15
+            }
+          ],
+          "recipe": []
+        }
+      ]
+    },
+    {
+      "name": "shorter-frame-overflow",
+      "action": {
+        "kind": "text",
+        "cause": "size-limit"
+      },
+      "writes": [],
+      "choices": [
+        {
+          "operation": "image.iterm.multipart",
+          "failure": "size-limit",
+          "limit": [
+            {
+              "bytes": 82,
+              "transmitted": 105
+            },
+            {
+              "bytes": 81,
+              "transmitted": 107,
+              "failure": "size-limit",
+              "at": 0
+            }
+          ],
+          "recipe": [
+            {
+              "at": 1,
+              "kind": "tmux"
+            },
+            {
+              "at": 0,
+              "kind": "tmux"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
