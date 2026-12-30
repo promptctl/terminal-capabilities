@@ -58,7 +58,7 @@ Read each group top to bottom. The test column names an existing suite to extend
 | Ticket and source | Reuse and extend | Existing tests | Observation that matters |
 | --- | --- | --- | --- |
 | D10.1 [graphics](../src/graphics.ts) | D9.1, `replies.ts`, `operations.ts`, `preview.ts` | [graphics](../test/graphics.test.mjs) | Compare [receiver placement, scrolling and removal](../research/implementation/D10.1.md) with advertisements and acknowledgements. |
-| D10.2 [image-transfer](../src/image-transfer.stub.d.ts) | D9.1 envelope sizing, D10.1 and `planPreview` | [transfers](../test/transfers.test.mjs) | Check the limiting frame, decoder assembly and [receiver file visibility](../research/foundations/images/study.md). |
+| D10.2 [image-transfer](../src/image-transfer.ts) | D9.1 envelope sizing, D10.1 and `planPreview` | [image transfer](../test/image-transfer.test.mjs) | Check the limiting frame, decoder assembly and [receiver file visibility](../research/implementation/D10.2.md). |
 | D10.3 [viewer](../src/viewer.stub.d.ts) | D8.6, D10.1–2, live layout | [layout](../test/layout.test.mjs) | Observe [tile bounds and removal](../research/implementation/kitty-scroll.md) through scroll, resize and replacement. |
 | D10.4 [image-animation](../src/image-animation.stub.d.ts) | D10.1 and D10.3, `kittyFeatures` | [transfers](../test/transfers.test.mjs) | Compare two distinguishable frames, composition and placeholder anchoring. Verify static and text fallbacks. |
 

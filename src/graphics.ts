@@ -102,6 +102,7 @@ function observe(view: SessionSnapshot, observations: GraphicsObservation) {
   function claim(operation: ImageOperation, value: boolean) {
     derived.push(Object.freeze({scope, operation, value, kind:'support', source:'measurement', when:'before'}))
   }
+  let multipartPaths = {native: false, assembled: false}
   if (valid) {
     const profile = measuredWidget(view, widget)
     for (const [operation, value] of profile) claim(operation, value)
@@ -115,15 +116,26 @@ function observe(view: SessionSnapshot, observations: GraphicsObservation) {
     for (const row of evaluated) if (row.operation === 'image.iterm.single' && row.observer === 'decoder' &&
       row.result !== 'inconclusive') decoder.push(row.result === 'observed')
     const decoded = decoder.includes(true) && !decoder.includes(false)
-    // [LAW:domain-language] E74's assembler hands a new single string to the final decoder.
-    for (const {operation, observer, result} of evaluated) {
-      if (result === 'inconclusive' || result === 'observed' && observer === 'assembler' && !decoded) continue
-      claim(operation, result === 'observed')
+    // [LAW:domain-language] Host assembly and native multipart paint are alternative ways to decode.
+    for (const {operation, result} of evaluated) {
+      if (result !== 'inconclusive' && operation !== 'image.iterm.multipart') claim(operation, result === 'observed')
     }
+    const native = multipart('pixels')
+    const assembled = multipart('assembler')
+    multipartPaths = {native: native === 'positive', assembled: decoded && assembled === 'positive'}
+    const working = multipartPaths.native || multipartPaths.assembled
+    const conflict = native === 'conflict' || decoded && assembled === 'conflict'
+    if (working || conflict) claim('image.iterm.multipart', true)
+    if (!working && (conflict || native === 'negative' || assembled === 'negative')) claim('image.iterm.multipart', false)
+  }
+  function multipart(observer: 'pixels' | 'assembler') {
+    const observed = evaluated.some(t => t.operation === 'image.iterm.multipart' && t.observer === observer && t.result === 'observed')
+    const missing = evaluated.some(t => t.operation === 'image.iterm.multipart' && t.observer === observer && t.result === 'missing')
+    return observed ? missing ? 'conflict' : 'positive' : missing ? 'negative' : 'unknown'
   }
   // [LAW:domain-language] An attributes class precedes its extension features.
   const sixel = matched ? attributes.reply.codes.slice(1).includes(4) : undefined
-  const evidence = Object.freeze({sixel, kitty, registered: Object.freeze(registered), trials: Object.freeze(evaluated)})
+  const evidence = Object.freeze({sixel, kitty, multipart: Object.freeze(multipartPaths), registered: Object.freeze(registered), trials: Object.freeze(evaluated)})
   return {scope, valid, evidence, current: Object.freeze({...input, observations: Object.freeze([...input.observations,...derived])})}
 }
 
@@ -131,8 +143,11 @@ export function detectGraphics(view: SessionSnapshot, observations: GraphicsObse
   const {scope, valid, evidence, current} = observe(view, observations)
   function check(operation: ImageOperation) {
     if (!images().includes(operation)) throw new TypeError('Unknown image operation')
-    return effect(current, operation, {block: valid ? undefined : 'image.stale-scope',
-      ...(previews.some(transfer => transfer === operation) && {grant: 'image.grant-required'})})
+    const options = {block: valid ? undefined : 'image.stale-scope',
+      ...(previews.some(transfer => transfer === operation) && {grant: 'image.grant-required'})}
+    const initial = effect(current, operation, options)
+    return initial.usable && initial.delivery.steps.some(step => step.kind === 'wrapped') ?
+      effect(current, operation, {...options, block:'image.framing-required'}) : initial
   }
   function plan(candidates: readonly Preview[]) {
     const selected = planPreview(current, valid ? candidates : [])

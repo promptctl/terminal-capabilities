@@ -62,8 +62,11 @@ export function context(input: WriterFacts, operation: Operation, sample?: strin
 }
 
 // [LAW:single-enforcer] Scoped support, an interactive destination and a usable path precede a host effect.
-export function effect(input: Capture, operation: Operation, options: {block?: string | undefined; grant?: string | undefined; initialState?: boolean} = {}) {
-  const {facts, delivery, blocks, checkEnabled} = context(input, operation)
+export function effect(input: Capture, operation: Operation, options: {block?: string | undefined; grant?: string | undefined; initialState?: boolean; packet?: ReturnType<typeof tracePath>} = {}) {
+  const {facts, delivery: route, blocks, checkEnabled} = context(input, operation)
+  // [LAW:domain-language] An effect inside a measured packet shares that packet's path.
+  const delivery = options.packet && route.outcome === 'unknown' && typeof route.at === 'number' && !route.writer ?
+    Object.freeze({...options.packet, operation}) : route
   if (options.block) blocks.push(reason(options.block))
   if (!interactive(input)) blocks.push(reason('sink.noninteractive'))
   if (delivery.outcome === 'unknown') blocks.push(reason('path.unknown'))

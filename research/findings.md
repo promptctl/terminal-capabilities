@@ -630,3 +630,6 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F125
 
 [D10.1](implementation/D10.1.md) · The installed viewer distinguished an advertised Sixel operation from a proven delivery path, kept Kitty acknowledgement separate from quiet placement and removal, and required separate multipart assembly evidence. The scoped observations fed the existing transfer permission and route checks.
+## F126
+
+The largest command before escaping can differ from the limiting command after relay wrapping. A host assembler can reconstruct a complete decoder command bigger than each of its relayed parts. In a separate guest, a reference remained readable to its sender while Kitty refused it at the receiver. File and POSIX shared memory transfers need independently observed receiver access. E164 verifies one exact tmux envelope, each local Kitty medium, and the separate SSH namespace. E74 verifies widget assembly and refusal. E164b scores the installed selector with this evidence and commits chosen fixture bytes to a capturing sink. [Receiver comparison](implementation/D10.2.md).

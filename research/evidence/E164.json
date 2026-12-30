@@ -1,0 +1,1142 @@
+{
+  "question": "Q10.1",
+  "method": "M10.6",
+  "utc": "2026-12-30T17:09:08.196793+00:00",
+  "recorder_sha256": "e08b9144f911b5210b23cf1cbd1d876d65c53404088b4481f5569540121f6589",
+  "harness_sha256": "0ef3cbb7bb90ce4683b9d9d70c23f14e359398449f74361482044de194930a02",
+  "system": "27.3",
+  "arch": "arm64",
+  "python": "3.13.15",
+  "build": "kitty 0.51.1 created by Kovid Goyal",
+  "binary_sha256": "5624c8414b0972f89cf280c51b5dceedd4e026f7d5032b58683368f90e49dc1b",
+  "profile": [
+    "remember_window_size=no",
+    "initial_window_width=80c",
+    "initial_window_height=24c",
+    "background=#112233",
+    "foreground=#e8d8c8",
+    "macos_quit_when_last_window_closed=yes",
+    "allow_remote_control=socket-only",
+    "shell_integration=disabled",
+    "confirm_os_window_close=0",
+    "font_size=15",
+    "window_padding_width=0",
+    "cursor_blink_interval=0"
+  ],
+  "runs": {
+    "direct": {
+      "host_exit": 0,
+      "child": {
+        "raster_sha256": "0f03c7bb5a885d3fe4b281f21067e69b6bf12670cfedf9cfcf0e5b835d2da537",
+        "peer": [
+          "ProductName:\t\tmacOS",
+          "ProductVersion:\t\t14.8.7",
+          "BuildVersion:\t\t23J520",
+          "OpenSSH_9.9p2, LibreSSL 3.3.6",
+          "Python 3.9.6"
+        ],
+        "size": [
+          80,
+          24
+        ],
+        "term": "xterm-kitty",
+        "foreground": true,
+        "blank": {
+          "sent": "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d",
+          "missing_ns": [],
+          "kitty": {
+            "dimensions": [
+              1522,
+              842
+            ],
+            "elapsed_ns": 474763125,
+            "stripe": [
+              1,
+              1,
+              19,
+              35
+            ],
+            "reference": [
+              0,
+              240,
+              32
+            ],
+            "box": null,
+            "pixels": 0,
+            "marker": [
+              17,
+              34,
+              51
+            ]
+          },
+          "quartz": {
+            "dimensions": [
+              1522,
+              906
+            ],
+            "elapsed_ns": 801745583,
+            "stripe": [
+              1,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "box": null,
+            "pixels": 0,
+            "marker": [
+              21,
+              34,
+              50
+            ]
+          },
+          "size": [
+            80,
+            24
+          ],
+          "lines": [],
+          "observed_ns": 822469250
+        },
+        "inline": {
+          "scrolled": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b333b35481b5f47613d542c663d32342c733d382c763d382c693d38342c633d342c723d322c743d643b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5f47693d38343b4f4b1b5c1b5b343b3952",
+            "end_ns": 456015750,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 566513375,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": [
+                77,
+                71,
+                153,
+                141
+              ],
+              "pixels": 5296,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 611373000,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": [
+                77,
+                135,
+                153,
+                205
+              ],
+              "pixels": 5280,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 631483583,
+            "frame_bytes": 295,
+            "wire_bytes": 295,
+            "attempts": 1
+          },
+          "deleted": {
+            "sent": "1b5f47613d642c643d492c693d38341b5c1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b343b3952",
+            "end_ns": 453519500,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 564142167,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 601751583,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 621838583
+          }
+        },
+        "file": {
+          "scrolled": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b333b35481b5f47613d542c663d32342c733d382c763d382c693d38342c633d342c723d322c743d663b3c7265666572656e63653e1b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5f47693d38343b4f4b1b5c1b5b343b3952",
+            "end_ns": 459736125,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 569960250,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": [
+                77,
+                71,
+                153,
+                141
+              ],
+              "pixels": 5296,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 615153417,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": [
+                77,
+                135,
+                153,
+                205
+              ],
+              "pixels": 5280,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 635623250,
+            "frame_bytes": 79,
+            "wire_bytes": 79,
+            "attempts": 1
+          },
+          "deleted": {
+            "sent": "1b5f47613d642c643d492c693d38341b5c1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b343b3952",
+            "end_ns": 454328500,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 565232625,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 603571625,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 623670542
+          },
+          "removed": true
+        },
+        "shared": {
+          "present_before": true,
+          "scrolled": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b333b35481b5f47613d542c663d32342c733d382c763d382c693d38342c633d342c723d322c743d732c533d3139323b3c7265666572656e63653e1b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5f47693d38343b4f4b1b5c1b5b343b3952",
+            "end_ns": 455345000,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 566959125,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": [
+                77,
+                71,
+                153,
+                141
+              ],
+              "pixels": 5296,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 613233917,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": [
+                77,
+                135,
+                153,
+                205
+              ],
+              "pixels": 5280,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 634044750,
+            "frame_bytes": 65,
+            "wire_bytes": 65,
+            "attempts": 1
+          },
+          "deleted": {
+            "sent": "1b5f47613d642c643d492c693d38341b5c1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b343b3952",
+            "end_ns": 454278583,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 568391583,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 610887791,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 631532708
+          },
+          "present_after_receiver": false,
+          "present_after": false
+        },
+        "shared_missing": {
+          "scrolled": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b333b35481b5f47613d542c663d32342c733d382c763d382c693d38342c633d342c723d322c743d732c533d3139323b3c7265666572656e63653e1b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5f47693d38343b45424144463a4661696c656420746f207265616420696d6167652066696c651b5c1b5b333b3552",
+            "end_ns": 459729208,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 570781958,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 613147375,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 633139917,
+            "frame_bytes": 65,
+            "wire_bytes": 65,
+            "attempts": 1
+          },
+          "deleted": {
+            "sent": "1b5f47613d642c643d492c693d38341b5c1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b333b3552",
+            "end_ns": 455867334,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 568231791,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 605930375,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 626287041
+          }
+        },
+        "ssh_visible": {
+          "sender_sha256": "a69619964cb16295999e721c291008ba389ca0d13b168531b1f26adfaf018762",
+          "receiver_file": true,
+          "scrolled": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b333b35481b5f47613d542c663d32342c733d382c763d382c693d38342c633d342c723d322c743d663b3c7265666572656e63653e1b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5f47693d38343b4f4b1b5c1b5b343b3952",
+            "end_ns": 453467750,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 569372250,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": [
+                77,
+                71,
+                153,
+                141
+              ],
+              "pixels": 5296,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 614824667,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": [
+                77,
+                135,
+                153,
+                205
+              ],
+              "pixels": 5280,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 636064458,
+            "frame_bytes": 99,
+            "wire_bytes": 99,
+            "attempts": 1
+          },
+          "deleted": {
+            "sent": "1b5f47613d642c643d492c693d38341b5c1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b343b3952",
+            "end_ns": 459608084,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 572732000,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 615339542,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 635831292
+          },
+          "sender_cleanup": true,
+          "peer_exit": 0,
+          "receiver_cleanup": true
+        },
+        "ssh_guest_only": {
+          "sender_sha256": "a69619964cb16295999e721c291008ba389ca0d13b168531b1f26adfaf018762",
+          "receiver_file": false,
+          "scrolled": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b333b35481b5f47613d542c663d32342c733d382c763d382c693d38342c633d342c723d322c743d663b3c7265666572656e63653e1b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5f47693d38343b45424144463a4661696c656420746f207265616420696d6167652066696c651b5c1b5b333b3552",
+            "end_ns": 455401125,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 566317417,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 609826250,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 630008583,
+            "frame_bytes": 99,
+            "wire_bytes": 99,
+            "attempts": 1
+          },
+          "deleted": {
+            "sent": "1b5f47613d642c643d492c693d38341b5c1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b333b3552",
+            "end_ns": 460074875,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 574747000,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 611615708,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 632121333
+          },
+          "sender_cleanup": true,
+          "peer_exit": 0,
+          "receiver_cleanup": true
+        },
+        "restored": true
+      },
+      "removed": true
+    },
+    "tmux": {
+      "host_exit": 0,
+      "child": {
+        "raster_sha256": "0f03c7bb5a885d3fe4b281f21067e69b6bf12670cfedf9cfcf0e5b835d2da537",
+        "size": [
+          80,
+          24
+        ],
+        "term": "tmux-256color",
+        "foreground": true,
+        "blank": {
+          "sent": "1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d",
+          "missing_ns": [],
+          "kitty": {
+            "dimensions": [
+              1522,
+              842
+            ],
+            "elapsed_ns": 152859291,
+            "stripe": [
+              1,
+              1,
+              19,
+              35
+            ],
+            "reference": [
+              0,
+              240,
+              32
+            ],
+            "box": null,
+            "pixels": 0,
+            "marker": [
+              17,
+              34,
+              51
+            ]
+          },
+          "quartz": {
+            "dimensions": [
+              1526,
+              906
+            ],
+            "elapsed_ns": 191946250,
+            "stripe": [
+              2,
+              65,
+              19,
+              35
+            ],
+            "reference": [
+              110,
+              236,
+              78
+            ],
+            "box": null,
+            "pixels": 0,
+            "marker": [
+              21,
+              34,
+              50
+            ]
+          },
+          "size": [
+            80,
+            24
+          ],
+          "lines": [],
+          "observed_ns": 608990333
+        },
+        "wrapped": {
+          "cursor_preflight": {
+            "sent": "1b5b324a1b5b481b5b34383b323b303b3234303b33326d202020202020202020201b5b306d1b5b333b35481b5b366e",
+            "reply": "1b5b333b3552",
+            "end_ns": 457572917
+          },
+          "scrolled": {
+            "sent": "1b50746d75783b1b1b5f47613d542c663d32342c733d382c763d382c693d38342c633d342c723d322c743d643b2f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744772f7744771b1b5c1b5c1b371b5b31353b31481b5b34383b323b3235353b303b306d201b5b306d1b381b5b366e",
+            "reply": "1b5b333b35521b5f47693d38343b4f4b1b5c",
+            "end_ns": 456611917,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 566949667,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": [
+                77,
+                71,
+                153,
+                141
+              ],
+              "pixels": 5296,
+              "marker": [
+                255,
+                0,
+                0
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 615271708,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": [
+                77,
+                135,
+                153,
+                205
+              ],
+              "pixels": 5280,
+              "marker": [
+                234,
+                51,
+                35
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 634913500,
+            "frame_bytes": 295,
+            "wire_bytes": 306,
+            "attempts": 1
+          },
+          "deleted": {
+            "sent": "1b50746d75783b1b1b5f47613d642c643d492c693d38341b1b5c1b5c1b371b5b31353b31481b5b34383b323b303b303b3235356d201b5b306d1b381b5b366e",
+            "reply": "1b5b333b3552",
+            "end_ns": 456686042,
+            "kitty": {
+              "dimensions": [
+                1522,
+                842
+              ],
+              "elapsed_ns": 566578333,
+              "stripe": [
+                1,
+                1,
+                19,
+                35
+              ],
+              "reference": [
+                0,
+                240,
+                32
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                255
+              ]
+            },
+            "quartz": {
+              "dimensions": [
+                1522,
+                906
+              ],
+              "elapsed_ns": 603124333,
+              "stripe": [
+                1,
+                65,
+                19,
+                35
+              ],
+              "reference": [
+                110,
+                236,
+                78
+              ],
+              "box": null,
+              "pixels": 0,
+              "marker": [
+                0,
+                0,
+                245
+              ]
+            },
+            "size": [
+              80,
+              24
+            ],
+            "lines": [],
+            "observed_ns": 623845791
+          }
+        },
+        "restored": true
+      },
+      "removed": true
+    }
+  },
+  "tmux": "tmux 3.8a"
+}

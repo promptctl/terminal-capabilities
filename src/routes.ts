@@ -1,4 +1,4 @@
-import {canSimplify, routedStyle, asksForReply, colourEncoding} from './operations.js'
+import {canSimplify, routedStyle, asksForReply, colourEncoding, previews} from './operations.js'
 import type {catalogue} from './catalogue.js'
 import {measuredLine, tmuxLink} from './tmux.js'
 import {copyLayer, effectiveClient, measured, type LayerObservation} from './relays.js'
@@ -44,7 +44,7 @@ export type Hop =
   | Less
   | Readonly<{kind: 'quantize'; palette: 'xterm-256'}>
   | LayerObservation
-  | Readonly<{kind: 'layer'; handles: Declarations; overrides?: Declarations; forward?: Forwarder}>
+  | Readonly<{kind: 'layer'; handles: Declarations; overrides?: Declarations; forward?: Forwarder; imageLimit?: number}>
   | Readonly<{kind: 'tmux'; version: string; profile: 'E04'; hyperlinks: boolean; usstyle: boolean}>
   | Readonly<{kind: 'screen'; version: string; profile: 'E04'}>
 export type Path = Readonly<{hops: readonly Hop[]; end: 'display' | 'unknown'}>
@@ -77,15 +77,16 @@ export function copyPath(path: Path, operations: readonly Operation[]): Path {
             const value = rules[op]
             if (value === undefined) continue
             if (!handling.includes(value) || (value === 'answered' && op !== 'cursor.query' && op !== 'palette.query') ||
-                (value === 'wrapped' && op !== 'image' && !op.startsWith('clipboard.52.'))) throw new TypeError('Invalid handling for ' + op)
+                (value === 'wrapped' && op !== 'image' && !previews.some(transfer => transfer === op) && !op.startsWith('clipboard.52.'))) throw new TypeError('Invalid handling for ' + op)
             handles[op] = value
           }
           return Object.freeze(handles)
         }
-        const {handles, overrides, forward} = hop
+        const {handles, overrides, forward, imageLimit} = hop
+        if (imageLimit !== undefined && (!Number.isSafeInteger(imageLimit) || imageLimit < 0)) throw new TypeError('Invalid image relay limit')
         return Object.freeze({kind, handles: copyRules(handles),
           ...(overrides && {overrides: copyRules(overrides)}),
-          ...(forward && {forward: copyForwarder(forward)})})
+          ...(forward && {forward: copyForwarder(forward)}), ...(imageLimit !== undefined && {imageLimit})})
       }
       case 'tmux':
       case 'screen': {

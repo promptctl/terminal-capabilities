@@ -56,6 +56,8 @@ try {
     ['--membership', ['membership.mjs', 'membership.py', 'membership-observer.mjs']],
     ['--delivery', ['delivery.mjs', 'delivery.py']],
     ['--graphics', ['graphics.mjs', 'graphics.py']],
+    ['--image-transfer', ['image_transfer_trial.mjs', 'image_transfer_trial.py']],
+
     ['--layers', ['layers.mjs', 'layers.py']],
     ['--connection', ['connection.mjs', 'connection.py', 'd14/widget.mjs']],
     ['--gestures', ['gestures.mjs', 'gestures.py', 'd14/widget.mjs']],

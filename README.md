@@ -932,6 +932,12 @@ Pass the active session snapshot and its scope to `detectGraphics`. The selected
 
 Call `graphics.check(operation)` to inspect route, scoped support and restrictions. Call `graphics.plan(candidates)` with the sizes and limits for the viewer's encoded candidates. Transport still needs its own permission. The host owns the encoder and any actual write or file resolution. See the [installed graphics caller](research/implementation/graphics.mjs).
 
+## Select a transfer that fits the path
+
+Give `selectTransfer(graphics.input, graphics, candidates)` the complete encoded command sizes from `measureFrame`, plus the known receiver input limit. A multipart candidate includes every command, including its terminator. A host assembler also supplies its reconstructed byte count and the decoder limit. A file or shared-memory candidate needs access to its exact reference at the receiver and a candidate grant. The graphics operation grant applies independently.
+
+The selected index identifies the original candidate. Apply the candidate's wrapper recipe in order, then write with your own encoder and writer. Supply measured forwarding and relay limits for the actual display route. A text or skip action leaves candidate bytes and references with the caller. Refresh the graphics detection and selection when the capture changes. [Installed and live comparison](research/implementation/D10.2.md).
+
 ## Choose a preview and keep private data local
 
 ```js
