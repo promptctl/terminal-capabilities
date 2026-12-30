@@ -876,3 +876,5 @@ D10.1. Compare a clean installed 0.53.0 caller with retained xterm.js 6.0.0 imag
 Repeat the installed comparison for E163b. Derive the caller's Kitty input with the existing independent Kitty raster reader, including placement bounds and timed witness. Withdraw failed or inconclusive source observations. Score against the distinct Quartz series. Check the exact named protocol and recipe index, and compare calibrated stage positions as well as tile size and colour. Preserve E163 as the first installed result.
 
 Repeat M10.5b for E163c after separating assembled bytes from successful decoding. Verify that contradictory single-string decoder evidence withholds a host-assembled preview, while independently observed native multipart paint can still support that operation. Keep the same receiver controls, input binding and image bytes.
+
+E163d repeats the reviewed M10.5b comparison on the 0.53.1 archive. The 0.53.0 release check rejected the inherited release category before publication. The forward packaging correction changes the package version while leaving the deciding caller, graphics implementation and observer inputs fixed.
