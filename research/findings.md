@@ -618,3 +618,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F122
 
 [D9.2](implementation/D9.2.md) · The installed audience planner joined pre-write observations and the encoded payload. Both eligible tmux paths could receive the same measured envelope. Distinct tmux and Screen recipes worked in the independent receiver controls and were offered as separate writes only to private writers. Without private writers the mixed audience received the common plain destination. E14's unlabelled shared return left the query declined.
+
+## F123
+
+[D9.3](implementation/D9.3.md) · An installed membership watcher switched a measured mixed audience from plain destinations to native links when one receiver changed at the same size. The old response retired and reached unhandled successor input before a key and paste. Its old state did not become current. The unaffected member retained its attachment and subscription. The control held the response to prove ordering.

@@ -838,3 +838,13 @@ Repeat M08.6 for E160b after review. Keep the deciding caller, receiver inputs a
 ## Q08.1 · M08.6b
 
 Refine E160c's nested input using E158c's actual client feature list and effective gate rather than the feature list of the standalone control. Check emitted bytes independently for all selected writers and keep the E160/E160b captures. Do not score E14 as simultaneous natural replies. Its identical return came from a different injected client in each of two later arms. A duplicate private writer must be reported without exposing its slot.
+
+## Q30.1 · M30.7
+
+D9.3. Use two separate xterm.js 6.0.0 Chromium receivers at 80 × 24 and an installed 0.52.0 server with a dispatcher per independent input. Hold one mode response from B after its parser replies. Change B to C at the same cells while A keeps its connection. Move the host's renderer/input destination explicitly. Feed the old reply followed by a key and one bracketed paste into the same dispatcher. Capture both output grids, the outgoing query, incoming parser bytes, exact input release, retained or retired claims and timer cleanup. Sample the label, both brackets and handler targets. The widget observes bytes and has no detection dependency.
+
+Use E79b/c to check the real mixed-client link contrast, E14 for unchanged grid across attachment and E157b for an independent late-input and same-size replacement control. The old build and relay supplied to the caller are a controlled host event. Chromium runs the same measured parser in both receivers. Withhold membership once, reverse its order, update settings at the same size and exercise detach/reconnect. Predict withdrawal of B's keyboard, screen and link evidence, no applied old answer for C, intact successor input, and no refresh or subscription churn on A. A mismatched destination, duplicated input, changed unaffected reading, stale applied reply, changed grid or failed receiver teardown challenges the result.
+
+## Q30.1 · M30.7b
+
+Repeat M30.7 with labelled host release destinations. Move the active destination from B to C before the watcher retires the old interest. Retain the write owner captured at commitment and the destination active at cleanup. Check that exactly one old write lease retires and the replacement receives the original late reply and ordinary input. Exercise the same mixed audience once with independent writes, and require A's five handlers and B's visible plain URL. E161 is the previous observer with an unlabelled input release log. E161b adds the destination and private-write observations.

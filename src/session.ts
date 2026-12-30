@@ -86,7 +86,7 @@ export function openSession(initial: Snapshot, owner: InputOwner | undefined, ru
       ? path.hops.length : undefined
     const version = end === undefined ? undefined : retained.get(slot({kind: 'version'}, end, end))
     const identity = version?.reply.kind === 'version'
-      ? {at: version.at, source: version.source, identity: version.reply.identity} : undefined
+      ? {at: version.at, source: version.source, identity: version.reply.identity} : base.displayIdentity
     // [LAW:domain-language] An intermediary can report its own template without speaking for the display.
     const current = end === undefined || !retained.size ? base : fromCapture(input, rules, identity, name => {
       const answer = retained.get(slot({kind: 'capability', name}, end, end))
@@ -96,7 +96,8 @@ export function openSession(initial: Snapshot, owner: InputOwner | undefined, ru
       sizes: (at = 0) => grids.get(at) ?? copySizes([]),
       readUnbound: (query: UnboundQuery, at = 0) => retained.get(slot(query, at)),
       read: (query: Query, at = 0) => retained.get(slot(query, at, at)) ?? retained.get(slot(query, at))}
-    Object.defineProperty(result, 'input', {value: input, enumerable: false})
+    Object.defineProperties(result, {input: {value: input, enumerable: false},
+      displayIdentity: {value: current.displayIdentity, enumerable: false}})
     return Object.freeze(result)
   }
 

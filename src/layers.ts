@@ -1,4 +1,4 @@
-import {assess, capture, copyBuild, reason, type Capture, type Target, type Operation, type Reasons, type Support} from './evidence.js'
+import {assess, captureTarget, copyBuild, copyScope, reason, type Capture, type Target, type Scope, type Operation, type Reasons, type Support} from './evidence.js'
 import {interactive} from './decision.js'
 import {catalogue} from './catalogue.js'
 import {linkIdentity} from './links.js'
@@ -7,6 +7,7 @@ import {tracePath, type Path} from './routes.js'
 import {copyLayer, latestIdentity, reports, type LayerObservation} from './relays.js'
 import {asksForReply, operations, routedStyle} from './operations.js'
 import {planAudience, type Client} from './audience.js'
+import type {SessionSnapshot} from './session.js'
 import type {Reply} from './replies.js'
 import type {Build} from './versions.js'
 
@@ -20,7 +21,7 @@ export type Destination = Readonly<{
 }>
 
 type Rules = ReturnType<typeof catalogue>
-type Evidence = ReturnType<typeof observe>['evidence']
+type Evidence = DestinationCapture['evidence']
 export type Delivery = Readonly<{
   path: Path
   input: Capture
@@ -37,9 +38,10 @@ export type Delivery = Readonly<{
 export type DetectDelivery = (destination: Destination, operation: Operation, rules?: Rules) => Delivery
 
 // [LAW:domain-language] Process hints, relay reports and the receiving terminal describe different subjects.
-function observe({writer, localPlatform, layers, display, end = 'display'}: Destination) {
+export type DestinationCapture = ReturnType<typeof captureDestination>
+export function captureDestination({writer, localPlatform, layers, display, end = 'display'}: Destination, scope?: Scope) {
   if (!Array.isArray(layers) || (end !== 'display' && end !== 'unknown')) throw new TypeError('Invalid path')
-  const base = capture(writer)
+  const {input: base, output} = captureTarget(writer)
   const hops = Object.freeze(Array.from(layers, copyLayer))
   const path = Object.freeze({hops, end})
   const replies = reports(display?.replies)
@@ -49,12 +51,12 @@ function observe({writer, localPlatform, layers, display, end = 'display'}: Dest
   const build = declared ? copyBuild(declared) : base.build
   const {TERM_PROGRAM: program, TERM_PROGRAM_VERSION: version, ...rest} = base.env
   const env = hops.length || end === 'unknown' ? Object.freeze(rest) : base.env
-  const input = Object.freeze({...base, env, build, path})
+  const input = Object.freeze({...base, env, build, path, scope: scope ? copyScope(scope) : base.scope})
   const selected = linkIdentity(input, report)
   const evidence = Object.freeze({localPlatform, hint: Object.freeze({program, version}), hops,
     display: Object.freeze({source: selected?.source ?? 'unknown', replies,
       build: selected?.build && copyBuild(selected.build)})})
-  return {input, report, evidence}
+  return Object.freeze({input, output, report: report && Object.freeze(report), evidence})
 }
 
 // [LAW:one-source-of-truth] Keep parser support separate from what survived the path.
@@ -70,19 +72,33 @@ function receiving(operation: Operation, evidence: Evidence, rules: Rules): Supp
   return routedStyle(operation) ? rules.lookup(build, operation).inferred : 'unknown'
 }
 
+export function detectedClient({input, evidence}: DestinationCapture, operation: Operation, channel: Client['channel'],
+    rules: Rules, view?: SessionSnapshot): Client {
+  const support = assess(input, operation).support
+  const end = input.path.end === 'display' ? input.path.hops.length : undefined
+  // [LAW:domain-language] read() can fall back to an unbound report at the same slot.
+  const cursor = operation === 'cursor.query' && end !== undefined ? view?.read({kind: 'cursor'}, end) : undefined
+  const endpoint = support !== 'unknown' ? support : operation === 'hyperlink' && view
+    ? view.check('hyperlink').support : cursor && cursor.responder === end
+      ? 'supported' : receiving(operation, evidence, rules)
+  return Object.freeze({input, endpoint, channel, detection: Object.freeze({operation, rules})})
+}
+
 export function detectDelivery(destination: Destination, operation: Operation, rules = catalogue()): Delivery {
   if (!operations().includes(operation)) throw new TypeError('Invalid operation')
-  const {input, report, evidence} = observe(destination)
+  const observed = captureDestination(destination)
+  const {input, report, evidence} = observed
   const {path} = input
   const view = fromCapture(input, rules, report)
   const facts = assess(input, operation)
-  const endpoint = facts.support === 'unknown' ? receiving(operation, evidence, rules) : facts.support
+  const defaultClient = detectedClient(observed, operation, 'unknown', rules)
+  const {endpoint} = defaultClient
   const trace = tracePath(input, operation, rules)
   const responder = !interactive(input) ? 'unknown' : trace.outcome === 'answered' && typeof trace.at === 'number' ? trace.at :
     trace.outcome === 'delivered' && asksForReply(operation) && endpoint === 'supported' ? 'display' : 'unknown'
   const reasons: Reasons<string> = Object.freeze([reason('path.' + trace.outcome), reason('endpoint.' + endpoint),
     reason('identity.' + evidence.display.source), ...facts.reasons] as const)
-  const client = (channel: Client['channel']) => Object.freeze({input, endpoint, channel, detection: Object.freeze({operation, rules})})
+  const client = (channel: Client['channel']) => Object.freeze({...defaultClient, channel})
   function plan(payload: Uint8Array, channel: Client['channel'] = 'unknown') {
     return planAudience({operation, payload, reply: asksForReply(operation) ? 'required' : 'none'}, [client(channel)], true, rules)
   }

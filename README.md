@@ -711,6 +711,12 @@ Call `chooseDelivery(request, {complete, members})` with observed destinations a
 
 The planner prefers a common native or wrapped representation. It can upgrade common plain text when private writers cover the whole audience. When no common choice works, a private result can omit recipients. Inspect `members[i].included` and `reasons` before reporting delivery. Only use `complete: true` for known membership. The private action is available as `result.action` and is excluded from serialized explanations. See the [installed example](research/implementation/delivery.mjs).
 
+## Follow changing terminal membership
+
+Use `watchAudience({members, complete})` when a server holds long-lived connections to its recipients. Each member supplies a scope, a recipient as used by `chooseDelivery`, and an existing `Connection`. The watch uses that connection and leaves dispatch to its owner. Create a connection with its ordinary transport facts and use a fresh generation when binding the observed destination. Reuse the destination observation object while its facts hold.
+
+Call `update` with the current membership after attachment or settings events. A changed relay, responder or recipient needs a fresh generation. Incomplete enumerations withhold a delivery choice. A confirmed detach suspends that member's connection, which can be resumed with a more recent generation. `subscribe` lets a server recompute its selection after an update or live report. `choose` checks the current request and membership again before returning a plan. Close the watch to suspend its members and release its subscriptions. Use the host's dispatcher for input across the handoff. See the [installed renderer](research/implementation/membership.mjs).
+
 ## Plan a broadcast
 
 `planAudience({operation, payload, reply}, clients, complete)` evaluates delivery of a renderer’s bytes. Supply the captured input, endpoint support for this operation and return channel for each client. Set `complete` only for a known membership list. Inspect `audience` in input order for native delivery, wrapper sizes, channel pairing and reasons. A layer's operation-specific `overrides` take precedence over `handles`. Its optional `forward` describes an independent opaque path. The limit applies to the entire envelope in bytes. See [tested examples](test/audience.test.mjs).
