@@ -1,0 +1,167 @@
+{
+  "utc": "2026-12-30T16:58:15.720843+00:00",
+  "question": "Q10.1",
+  "method": "M10.5b",
+  "python": "3.15.3",
+  "system": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "package": "0.53.0",
+  "sha256": "2bc82ff9398fa122f94ce1c84ff3afd90887f58adfe3dfb3fb0d18642d510bac",
+  "node": "v26.15.1",
+  "controls": {
+    "evidence/E72.json": "5ac114112d0310ba9202368e0c2c477314d6a22b5a3c52bc8006af9311bc21d7",
+    "evidence/E73d.json": "c509389c74271a14f2dd6f624b121834f2fb6e637f3ddf8c5da3f8bc74e9a04f",
+    "evidence/E74.json": "6ad5c0136fa61d0d78c7b06e4cbda3f0d3e90a8a6082bbd177725c600cd98e18"
+  },
+  "tools": {
+    "session_trial.py": "d6fc0177e72ea0c617e70d4ed73d9aea59c0daf30518fdbe789c58071bb77a1a"
+  },
+  "recorder": "b74bedfd67076b59fccc67f3d346143cd7e0d5625c596bdf82dbf8d96dabb72c",
+  "caller": "7ea60d004ee7496ba24be987a86ee1a85fc2b5231495f6a9c3585e2a55562b47",
+  "exit": 0,
+  "diagnostics": "",
+  "elapsed_ns": 79199541,
+  "cases": {
+    "sixels": [
+      {
+        "name": "enabled",
+        "advertised": true,
+        "path": "delivered",
+        "placement": {
+          "kind": "preview",
+          "operation": "image.sixel",
+          "index": 0
+        },
+        "scroll": {
+          "kind": "preview",
+          "operation": "image.sixel",
+          "index": 0
+        }
+      },
+      {
+        "name": "disabled",
+        "advertised": false,
+        "path": "delivered",
+        "placement": {
+          "kind": "text",
+          "cause": "support.absent"
+        },
+        "scroll": {
+          "kind": "text",
+          "cause": "support.absent"
+        }
+      },
+      {
+        "name": "filter",
+        "advertised": true,
+        "path": "blocked",
+        "placement": {
+          "kind": "text",
+          "cause": "path.blocked"
+        },
+        "scroll": {
+          "kind": "text",
+          "cause": "path.blocked"
+        }
+      },
+      {
+        "name": "fixed",
+        "advertised": true,
+        "path": "delivered",
+        "placement": {
+          "kind": "preview",
+          "operation": "image.sixel",
+          "index": 0
+        },
+        "scroll": {
+          "kind": "text",
+          "cause": "support.absent"
+        }
+      }
+    ],
+    "kittens": [
+      {
+        "name": "normal",
+        "correct": {
+          "id": 72,
+          "result": "ok",
+          "code": "OK"
+        },
+        "foreign": null,
+        "replyOnly": {
+          "kind": "text",
+          "cause": "support.missing"
+        },
+        "preview": {
+          "kind": "preview",
+          "operation": "image.kitty.inline",
+          "index": 0
+        },
+        "scroll": true,
+        "removed": true,
+        "animation": "unknown"
+      },
+      {
+        "name": "quiet",
+        "correct": null,
+        "foreign": null,
+        "replyOnly": {
+          "kind": "text",
+          "cause": "support.missing"
+        },
+        "preview": {
+          "kind": "preview",
+          "operation": "image.kitty.inline",
+          "index": 0
+        },
+        "scroll": true,
+        "removed": true,
+        "animation": "unknown"
+      }
+    ],
+    "parts": [
+      {
+        "name": "cell",
+        "assembly": "unknown",
+        "plan": {
+          "kind": "preview",
+          "operation": "image.iterm.single",
+          "index": 0
+        }
+      },
+      {
+        "name": "pixel",
+        "assembly": "unknown",
+        "plan": {
+          "kind": "preview",
+          "operation": "image.iterm.single",
+          "index": 0
+        }
+      },
+      {
+        "name": "oversize",
+        "assembly": "unknown",
+        "plan": {
+          "kind": "text",
+          "cause": "image.frame-too-large"
+        }
+      },
+      {
+        "name": "native-parts",
+        "assembly": "unknown",
+        "plan": {
+          "kind": "text",
+          "cause": "support.missing"
+        }
+      },
+      {
+        "name": "joined",
+        "assembly": "supported",
+        "plan": {
+          "kind": "preview",
+          "operation": "image.iterm.multipart",
+          "index": 0
+        }
+      }
+    ]
+  }
+}

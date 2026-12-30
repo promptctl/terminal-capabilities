@@ -30,11 +30,11 @@ export type SessionSnapshot = Snapshot & Readonly<{
 // [LAW:one-source-of-truth] A writer-only observation must neither replace nor cancel an attributed one.
 function slot(query: Query, at: number, responder?: number) {
   const scope = (query.kind === 'version' || query.kind === 'capability' || query.kind === 'colour' ||
-    query.kind === 'window' || query.kind === 'palette') && responder !== undefined ? 'responder:' : ''
+    query.kind === 'window' || query.kind === 'palette' || query.kind === 'image' || query.kind === 'attributes') && responder !== undefined ? 'responder:' : ''
   return scope + at + ':' + replyKey(query)
 }
 
-type UnboundQuery = Extract<Query, {kind: 'capability' | 'colour' | 'palette' | 'window'}> | {kind: 'version'}
+type UnboundQuery = Extract<Query, {kind: 'capability' | 'colour' | 'palette' | 'window' | 'image'}> | {kind: 'version' | 'attributes'}
 
 type Position = number | Readonly<{responder: number; via?: 'wrapped'}>
 

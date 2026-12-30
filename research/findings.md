@@ -626,3 +626,7 @@ In [the installed command](implementation/D4.3.md), raw npm Display quoted OSC 8
 ## F124
 
 [D9.4](implementation/D9.4.md) · The matched direct and host-only OpenSSH guest PTYs returned the same display CPR, with application prompt medians of 0.88 ms and 27.73 ms in three trials each. In four gated handoffs the same bytes reached only the successor before its ordinary key and bracketed paste. The first-frame pixel crop was positive before either path queried. Two deliberately suppressed returns remained censored. Scope the result to the recorded builds, actors and transport.
+
+## F125
+
+[D10.1](implementation/D10.1.md) · The installed viewer distinguished an advertised Sixel operation from a proven delivery path, kept Kitty acknowledgement separate from quiet placement and removal, and required separate multipart assembly evidence. The scoped observations fed the existing transfer permission and route checks.

@@ -925,6 +925,13 @@ Use `keyEventStrategy({scope, observations, preference, fallback: 'legacy'})` wi
 
 `planMouse(session.snapshot(), {mode: 1002, encoding: 'sgr', coordinates: 'cell'})` reports tracking, event coverage, coordinate units and keyboard access independently. Check the actual recipient after a pane conversion, resize or client change. Keep the keyboard action for a reserved or uncertain gesture. Never disable a mode inherited from the parent.
 
+
+## Detect graphics on the current display
+
+Pass the active session snapshot and its scope to `detectGraphics`. The selected Kitty query ID and DA1 evidence describe replies attributed to the same display. They are available in `evidence`. Placement, scrolling, deletion and multipart assembly have separate answers. Supply calibrated `trials` for these effects, or the measured add-on identity and effective settings for the xterm.js decoder. When the display or route changes, take a new snapshot and supply observations for it.
+
+Call `graphics.check(operation)` to inspect route, scoped support and restrictions. Call `graphics.plan(candidates)` with the sizes and limits for the viewer's encoded candidates. Transport still needs its own permission. The host owns the encoder and any actual write or file resolution. See the [installed graphics caller](research/implementation/graphics.mjs).
+
 ## Choose a preview and keep private data local
 
 ```js
